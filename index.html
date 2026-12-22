@@ -3486,27 +3486,34 @@ boot();
   }
 
   let armed = false;
+  let playingAttempt = false;
+  const INTERACT_EVENTS = ['click', 'touchend', 'pointerup', 'keydown'];
   function onFirstInteract(e){
     const t = e.target;
     if(t && t.closest && t.closest('#redmaSoundBtn, .admin-btn, #adminView')) return;
     if(isAdmin()) return;
-    disarmIntro();
-    if(store.get(KEY_PLAYED) === '1') return;
-    playIntro().then(ok => { if(!ok) armIntro(); });
+    if(store.get(KEY_PLAYED) === '1'){ disarmIntro(); return; }
+    /* 같은 탭에서 touchend·pointerup·click이 연달아 들어와도 재생 시도는 1회만 */
+    if(playingAttempt) return;
+    playingAttempt = true;
+    /* 이벤트 핸들러 안에서 동기적으로 audio.play() 호출 (User Activation 유지 — Promise/setTimeout 금지) */
+    playIntro().then(ok => {
+      playingAttempt = false;
+      if(ok){ disarmIntro(); store.set(KEY_PLAYED, '1'); }
+      /* 실패 시 리스너 유지 → 다음 상호작용에서 재시도 */
+    });
   }
   function armIntro(){
     if(armed) return;
     if(store.get(KEY_PLAYED) === '1') return;
     if(isAdmin()) return;
     armed = true;
-    document.addEventListener('pointerdown', onFirstInteract, true);
-    document.addEventListener('keydown', onFirstInteract, true);
+    INTERACT_EVENTS.forEach(ev => document.addEventListener(ev, onFirstInteract, { capture: true, passive: true }));
   }
   function disarmIntro(){
     if(!armed) return;
     armed = false;
-    document.removeEventListener('pointerdown', onFirstInteract, true);
-    document.removeEventListener('keydown', onFirstInteract, true);
+    INTERACT_EVENTS.forEach(ev => document.removeEventListener(ev, onFirstInteract, { capture: true }));
   }
 
   /* 🔊 버튼: 세션 가드와 무관하게 currentTime=0 후 즉시 재생 (첫 클릭 리스너와 중복 재생 방지) */
