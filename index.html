@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>레드마 AI · 레이스픽 전문 — 시안 미리보기</title>
+<meta name="description" content="레드마 AI 공식 웹 서비스 및 ADMIN 콘솔 로컬 미리보기 시안 (시안 예시 데이터)">
+<link rel="icon" type="image/png" href="assets/favicon-256.png">
+<style>
+@font-face{
+  font-family:'Pretendard Variable';
+  font-style:normal;
+  font-weight:45 920;
+  font-display:swap;
+  src:url('assets/fonts/PretendardVariable.woff2') format('woff2-variations');
+}
+:root{
+  --bg:#070A12;
+  --panel:#0E1524;
+  --panel-2:#121B2D;
+  --panel-3:#17233A;
+  --line:rgba(148,163,184,.14);
+  --line-2:rgba(148,163,184,.26);
+  --text:#F3F6FB;
+  --muted:#94A3B8;
+  --dim:#64748B;
+  --red:#E11D48;
+  --red-b:#FF3D64;
+  --red-soft:rgba(225,29,72,.14);
+  --gold:#F5B942;
+  --gold-2:#FCD34D;
+  --gold-soft:rgba(245,185,66,.13);
+  --teal:#2DD4BF;
+  --blue:#60A5FA;
+  --violet:#A78BFA;
+  --radius:16px;
+  --maxw:1320px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(1100px 520px at 10% -10%, rgba(225,29,72,.18), transparent 62%),
+    radial-gradient(900px 480px at 94% 2%, rgba(59,130,246,.10), transparent 62%),
+    radial-gradient(800px 500px at 50% 110%, rgba(245,185,66,.05), transparent 60%),
+    #070A12;
+}
+button{font-family:inherit;color:inherit}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(225,29,72,.45)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px;border:2px solid #070A12}
+
+/* ============ shared buttons / chips / badges ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:10px;padding:9px 14px;
+  font-weight:800;font-size:13.5px;line-height:1.2;cursor:pointer;white-space:nowrap;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,#E11D48,#BE123C);color:#fff;box-shadow:0 8px 20px rgba(225,29,72,.28)}
+.btn-primary:hover{box-shadow:0 10px 26px rgba(225,29,72,.4)}
+.btn-gold{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:0 8px 20px rgba(245,185,66,.22)}
+.btn-dark{background:rgba(255,255,255,.06);color:#E2E8F0;border:1px solid var(--line-2)}
+.btn-dark:hover{background:rgba(255,255,255,.1)}
+.btn-ghost{background:transparent;color:#CBD5E1;border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn-mini{padding:5px 10px;font-size:12px;border-radius:7px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:#E2E8F0;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-mini:hover{background:rgba(255,255,255,.1)}
+.btn-mini.primary{background:linear-gradient(135deg,#E11D48,#BE123C);border-color:transparent;color:#fff}
+.btn-mini.gold{background:linear-gradient(135deg,#F7C455,#D99A1F);border-color:transparent;color:#1B1303}
+
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.035);color:var(--muted);
+  font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:all .15s ease;
+}
+.chip:hover{color:#E2E8F0;border-color:var(--line-2)}
+.chip.active{background:linear-gradient(135deg,#E11D48,#BE123C);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(225,29,72,.28)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1.25;white-space:nowrap;letter-spacing:0}
+.b-pro{background:linear-gradient(135deg,#F9CE6B,#D99A1F);color:#1B1303;box-shadow:0 2px 8px rgba(245,185,66,.25)}
+.b-semi{background:rgba(148,163,184,.16);color:#CBD5E1;border:1px solid rgba(148,163,184,.22)}
+.b-expert{background:rgba(167,139,250,.16);color:#C4B5FD;border:1px solid rgba(167,139,250,.3)}
+.b-ok{background:rgba(45,212,191,.13);color:#5EEAD4;border:1px solid rgba(45,212,191,.25)}
+.b-wait{background:rgba(245,185,66,.13);color:#FCD34D;border:1px solid rgba(245,185,66,.3)}
+.b-rej{background:rgba(225,29,72,.16);color:#FDA4AF;border:1px solid rgba(225,29,72,.3)}
+.b-live{background:#E11D48;color:#fff;box-shadow:0 0 0 4px rgba(225,29,72,.18)}
+.b-data{background:rgba(245,185,66,.12);color:#F5B942;border:1px solid rgba(245,185,66,.35)}
+.b-gray{background:rgba(148,163,184,.12);color:#94A3B8;border:1px solid rgba(148,163,184,.2)}
+.b-media-image{background:rgba(96,165,250,.14);color:#93C5FD;border:1px solid rgba(96,165,250,.28)}
+.b-media-voice{background:rgba(167,139,250,.16);color:#C4B5FD;border:1px solid rgba(167,139,250,.3)}
+
+/* ============ site header ============ */
+.site{position:relative;min-height:100vh;display:flex;flex-direction:column}
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(7,10,18,.86);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;padding:11px 24px;
+  display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer;border:none;background:none;padding:0;text-align:left}
+.brand-logo{
+  width:44px;height:44px;border-radius:12px;overflow:hidden;flex-shrink:0;
+  border:1.5px solid rgba(252,211,77,.7);background:#090D16;
+  box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 18px rgba(225,29,72,.22);
+}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand-title{font-size:19px;font-weight:900;letter-spacing:.2px;line-height:1.05;white-space:nowrap}
+.brand-title .ai{color:var(--gold-2)}
+.brand-sub{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--gold);opacity:.95;white-space:nowrap}
+.site-nav{display:flex;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0}
+.nav-btn{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  padding:9px 13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:all .15s ease;
+}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav-btn.active{color:#fff;background:linear-gradient(135deg,rgba(225,29,72,.95),rgba(190,18,60,.95));box-shadow:0 6px 16px rgba(225,29,72,.3)}
+.header-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.date-chip{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.admin-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:10px;cursor:pointer;
+  border:1px solid rgba(245,185,66,.55);background:rgba(245,185,66,.08);
+  color:var(--gold-2);font-weight:800;font-size:13px;letter-spacing:.02em;white-space:nowrap;
+  transition:all .15s ease;
+}
+.admin-btn:hover{background:rgba(245,185,66,.18);box-shadow:0 0 0 4px rgba(245,185,66,.08)}
+
+/* ============ main / views ============ */
+main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px 40px}
+.view{display:none}
+.view.active{display:block;animation:viewIn .25s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ============ hero carousel ============ */
+.hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.hero-track{display:flex;transition:transform .65s cubic-bezier(.22,.8,.24,1);will-change:transform}
+.hero-slide{
+  position:relative;min-width:100%;height:400px;
+  background-size:cover;background-position:center;
+  display:flex;align-items:center;padding:0 60px;
+}
+.hero-slide::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(4,7,14,.95) 0%, rgba(4,7,14,.8) 36%, rgba(4,7,14,.38) 68%, rgba(4,7,14,.08) 100%);
+}
+.hero-slide.s1::before{background:linear-gradient(90deg, rgba(4,7,14,.95) 0%, rgba(10,6,12,.78) 40%, rgba(10,6,12,.3) 78%, rgba(10,6,12,.12) 100%)}
+.hero-slide.s5{background-position:72% center}
+.hero-slide.s5::before{background:linear-gradient(90deg, rgba(3,10,8,.96) 0%, rgba(3,10,8,.82) 40%, rgba(3,10,8,.36) 70%, rgba(3,10,8,.08) 100%)}
+.hero-content{position:relative;z-index:2;max-width:640px;color:#fff}
+.hero-eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold-2);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.hero-title{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.12;margin:10px 0 0;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.hero-title .accent{color:var(--gold-2)}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.86);margin-top:10px;line-height:1.55;max-width:520px}
+.hero-title-sm{font-size:32px}
+.hero-logo-row{display:flex;align-items:center;gap:18px}
+.hero-logo{
+  width:108px;height:108px;border-radius:22px;overflow:hidden;flex-shrink:0;
+  border:2px solid rgba(252,211,77,.82);background:#090D16;
+  box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 40px rgba(225,29,72,.28);
+}
+.hero-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero-stat{
+  min-width:104px;padding:8px 12px;border-radius:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(6px);
+}
+.hero-stat span{display:block;font-size:10.5px;color:rgba(255,255,255,.62);font-weight:600}
+.hero-stat strong{display:block;font-size:15px;font-weight:900;margin-top:1px;color:#fff}
+.benefit-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.benefit-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12.5px;font-weight:700;backdrop-filter:blur(6px)}
+.hero-cta{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.hero-controls{position:absolute;left:0;right:0;bottom:16px;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.hero-dots{display:flex;gap:6px;pointer-events:auto}
+.hero-dot{width:8px;height:8px;border-radius:999px;border:none;background:rgba(255,255,255,.35);cursor:pointer;padding:0;transition:all .25s ease}
+.hero-dot.active{width:26px;background:var(--gold-2)}
+.hero-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+  background:rgba(5,8,16,.55);color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(6px);
+  display:grid;place-items:center;transition:all .15s ease;
+}
+.hero-arrow:hover{background:rgba(225,29,72,.85);border-color:transparent}
+.hero-arrow.prev{left:16px}
+.hero-arrow.next{right:16px}
+.hero-count{position:absolute;right:20px;bottom:18px;z-index:3;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+
+/* demo banner */
+.demo-banner{
+  margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:9px 14px;border-radius:12px;
+  background:rgba(245,185,66,.07);border:1px solid rgba(245,185,66,.22);
+  color:#E9D5A6;font-size:12px;line-height:1.45;
+}
+.demo-banner b{color:var(--gold-2)}
+
+/* ============ track bar / plan strip ============ */
+.track-bar{
+  margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+}
+.track-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.track-label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.track-chips{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.track-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+.plan-strip{
+  margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 18px;border-radius:14px;
+  background:linear-gradient(135deg, rgba(225,29,72,.15), rgba(245,185,66,.06) 70%, rgba(14,21,36,.4));
+  border:1px solid rgba(225,29,72,.32);
+}
+.plan-title{font-size:14px;font-weight:900;color:#fff}
+.plan-desc{font-size:12.5px;color:#C7D2E0;margin-top:3px;line-height:1.5}
+.plan-desc b{color:var(--gold-2);font-weight:800}
+.plan-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ============ section headers ============ */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 13px}
+.sec-title{font-size:20px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;line-height:1.25}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.sec-meta{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.data-note{margin-top:16px;font-size:12px;color:var(--dim);line-height:1.6;padding:0 2px}
+
+/* ============ race cards ============ */
+.race-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.race-card{
+  position:relative;display:flex;flex-direction:column;gap:9px;
+  padding:15px 15px 13px;border-radius:16px;min-width:0;
+  background:linear-gradient(180deg, var(--panel-2), var(--panel));
+  border:1px solid var(--line);
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.race-card:hover{transform:translateY(-2px);border-color:rgba(225,29,72,.45);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.race-card.unlocked{
+  border-color:rgba(245,185,66,.5);
+  background:linear-gradient(180deg, rgba(245,185,66,.08), var(--panel) 46%);
+  box-shadow:0 0 0 1px rgba(245,185,66,.1), 0 16px 36px rgba(0,0,0,.3);
+}
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rc-track{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--red-b);text-transform:uppercase}
+.rc-round{font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.15}
+.rc-status{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.st-done{background:rgba(45,212,191,.12);color:#5EEAD4;border:1px solid rgba(45,212,191,.25)}
+.st-live{background:rgba(225,29,72,.18);color:#FDA4AF;border:1px solid rgba(225,29,72,.4)}
+.st-soon{background:rgba(96,165,250,.12);color:#93C5FD;border:1px solid rgba(96,165,250,.25)}
+.st-live .pulse{width:6px;height:6px;border-radius:50%;background:#FF3D64;box-shadow:0 0 0 3px rgba(255,61,100,.25)}
+.rc-info{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rc-info b{color:#CBD5E1;font-weight:600}
+.rc-info .sep{color:var(--dim)}
+.rc-title{font-size:15px;font-weight:700;line-height:1.38;color:#E9EFF8;min-height:41px}
+.rc-pick{
+  margin-top:auto;border-radius:12px;padding:10px 12px 9px;
+  background:rgba(3,7,15,.55);border:1px solid rgba(148,163,184,.13);
+  position:relative;overflow:hidden;
+}
+.rc-pick.open{border-color:rgba(245,185,66,.42);background:linear-gradient(135deg, rgba(245,185,66,.12), rgba(225,29,72,.05))}
+.rc-pick-label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+.rc-pick-label .free{color:var(--gold-2)}
+.rc-nums{font-size:23px;font-weight:900;letter-spacing:.01em;line-height:1.25;margin-top:3px;color:#fff;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px}
+.rc-nums .dot{color:var(--red-b);font-size:17px}
+.rc-nums.masked{filter:blur(5.5px);opacity:.55;user-select:none}
+.rc-lock{font-size:11.5px;font-weight:800;color:#FCD34D;margin-top:2px;display:flex;align-items:center;gap:5px}
+.rc-conf{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);font-weight:600;white-space:nowrap}
+.rc-conf .bar{flex:1;height:5px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.rc-conf .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E11D48,#F5B942)}
+.rc-conf b{color:#CBD5E1;font-variant-numeric:tabular-nums}
+.rc-trial-flag{position:absolute;top:-1px;right:14px;padding:3px 9px;border-radius:0 0 8px 8px;background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;font-size:10px;font-weight:900;letter-spacing:.02em}
+
+/* ============ page hero (sub views) ============ */
+.page-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:26px 28px;border-radius:20px;
+  background:linear-gradient(135deg, rgba(225,29,72,.16), rgba(18,27,45,.85) 55%, rgba(96,165,250,.1));
+  border:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.page-hero::after{
+  content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle, rgba(225,29,72,.22), transparent 65%);pointer-events:none;
+}
+.page-hero .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold-2);text-transform:uppercase}
+.page-hero h2{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin:6px 0 0}
+.page-hero p{font-size:13.5px;color:var(--muted);line-height:1.6;margin:8px 0 0;max-width:640px}
+.ph-stats{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.ph-stat{min-width:96px;padding:10px 14px;border-radius:13px;background:rgba(3,7,15,.45);border:1px solid var(--line)}
+.ph-stat b{display:block;font-size:21px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.ph-stat span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+
+/* ============ tables ============ */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:16px}
+.data-table{width:100%;border-collapse:collapse;min-width:920px}
+.data-table th{
+  text-align:left;padding:11px 14px;font-size:11.5px;letter-spacing:.05em;color:var(--muted);font-weight:800;
+  background:rgba(255,255,255,.025);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.data-table td{padding:11px 14px;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:middle;font-size:13.5px;white-space:nowrap}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tbody tr{transition:background .15s ease}
+.data-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.data-table td.num{font-variant-numeric:tabular-nums;font-weight:700;color:#DCE5F2}
+.data-table td.roi{font-weight:900;color:#FF6B81;font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.panel-head{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.panel-title{font-size:15px;font-weight:900;display:flex;align-items:center;gap:7px}
+.panel-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.panel-body{padding:14px 16px}
+.panel-foot{padding:10px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.015)}
+
+.rank-badge{
+  display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:9px;
+  font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;
+  background:rgba(148,163,184,.12);color:#CBD5E1;border:1px solid rgba(148,163,184,.16);
+}
+.rank-badge.r1{background:linear-gradient(135deg,#F9CE6B,#C88A16);color:#1B1303;border-color:transparent;box-shadow:0 3px 10px rgba(245,185,66,.3)}
+.rank-badge.r2{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:#0F172A;border-color:transparent}
+.rank-badge.r3{background:linear-gradient(135deg,#E8A87C,#B45309);color:#1C0D03;border-color:transparent}
+.mgr-name{font-weight:800;color:#F1F5F9;font-size:14px}
+.mgr-style{font-size:11.5px;color:var(--dim);margin-top:1px}
+.pick-cell{font-size:12.5px;color:var(--muted);font-weight:600}
+.pick-cell.open{color:var(--gold-2);font-weight:800}
+.pick-cell .lock{color:var(--dim);margin-right:4px}
+
+/* ============ quant / expert ============ */
+.rule-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.rule-card{padding:15px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.rule-card .rc-ico{font-size:22px}
+.rule-card h4{margin:8px 0 3px;font-size:14.5px;font-weight:900}
+.rule-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.rules-note{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.6}
+
+.expert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.expert-card{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line)}
+.expert-card .ec-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ec-name{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.ec-role{font-size:12px;color:var(--muted);margin-top:-6px}
+.ec-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ec-stat{padding:9px 11px;border-radius:10px;background:rgba(3,7,15,.45);border:1px solid var(--line)}
+.ec-stat span{display:block;font-size:10.5px;color:var(--dim);font-weight:700}
+.ec-stat b{display:block;font-size:16px;font-weight:900;margin-top:1px;font-variant-numeric:tabular-nums}
+.ec-stat b.roi{color:#FF6B81}
+.ec-pick{font-size:12.5px;font-weight:700;padding:9px 11px;border-radius:10px;background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.22);color:#C7D2E0}
+.ec-pick .blk{display:block;margin-top:2px;font-size:11.5px;color:#FCD34D;font-weight:800}
+.ec-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;font-size:11.5px;color:var(--dim)}
+
+/* ============ japan ============ */
+.chip-scroll{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-bottom:2px}
+@media (max-width:760px){
+  .chip-scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;margin-right:-2px;padding:0 2px 4px}
+  .chip-scroll::-webkit-scrollbar{display:none}
+  .chip-scroll .chip{flex:0 0 auto}
+}
+
+/* ============ live ============ */
+.live-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.tv-stage{position:relative;cursor:pointer;background:#05070D;overflow:hidden}
+.tv-stage img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.tv-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);transition:background .2s ease}
+.tv-stage:hover .tv-overlay{background:rgba(0,0,0,.16)}
+.tv-play{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#fff;padding-left:4px;
+  background:linear-gradient(135deg,#E11D48,#BE123C);border:2.5px solid var(--gold-2);box-shadow:0 10px 30px rgba(0,0,0,.5), 0 0 0 8px rgba(225,29,72,.2)}
+.tv-live-tag{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(5,8,16,.7);border:1px solid rgba(255,255,255,.18);font-size:11px;font-weight:800;color:#fff;backdrop-filter:blur(6px)}
+.tv-live-tag i{width:7px;height:7px;border-radius:50%;background:#FF3D64;box-shadow:0 0 0 3px rgba(255,61,100,.3);display:inline-block}
+.tv-meta{padding:16px 18px 18px;background:linear-gradient(180deg, rgba(24,24,27,.6), rgba(63,10,10,.35))}
+.tv-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:700}
+.tv-race{color:var(--gold-2)}
+.tv-meta h3{margin:9px 0 0;font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+.tv-meta p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.live-list{display:flex;flex-direction:column}
+.live-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.08);cursor:pointer;background:transparent;border-left:none;border-right:none;border-top:none;text-align:left;width:100%;transition:background .15s ease}
+.live-item:last-child{border-bottom:none}
+.live-item:hover{background:rgba(255,255,255,.04)}
+.live-item.active{background:rgba(225,29,72,.1)}
+.live-rank{flex-shrink:0;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(225,29,72,.16);color:#FDA4AF;border:1px solid rgba(225,29,72,.3)}
+.live-item-body{min-width:0;flex:1}
+.live-item-title{font-size:13px;font-weight:800;color:#E9EFF8;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-item-sub{font-size:11.5px;color:var(--dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-viewers{font-size:11px;font-weight:800;color:#FDA4AF;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.vod-card{display:flex;gap:12px;padding:14px;border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);cursor:pointer;text-align:left;width:100%;transition:border-color .15s ease, transform .15s ease}
+.vod-card:hover{border-color:rgba(225,29,72,.45);transform:translateY(-2px)}
+.vod-thumb{flex-shrink:0;width:112px;height:66px;border-radius:10px;background:linear-gradient(135deg,#3F0A0A,#18181B);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-2);font-size:18px}
+.vod-title{font-size:13.5px;font-weight:800;line-height:1.4}
+.vod-sub{font-size:11.5px;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
+.vod-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* ============ talk ============ */
+.talk-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.chat-list{padding:6px 14px;max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.chat-msg{padding:9px 6px;border-bottom:1px solid rgba(148,163,184,.07)}
+.chat-msg:last-child{border-bottom:none}
+.chat-msg-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chat-user{font-size:12.5px;font-weight:800;color:#E2E8F0}
+.chat-time{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:auto}
+.chat-text{font-size:13px;color:#CBD5E1;margin-top:3px;line-height:1.5;word-break:break-word}
+.chat-likes{font-size:11px;color:var(--dim);margin-top:4px;display:flex;gap:10px}
+.chat-like-btn{border:none;background:none;padding:0;font-size:11px;color:var(--dim);cursor:pointer;font-weight:700}
+.chat-like-btn:hover{color:#FDA4AF}
+.chat-reply{margin-top:7px;margin-left:10px;padding:7px 10px;border-left:2px solid rgba(225,29,72,.5);background:rgba(225,29,72,.06);border-radius:0 8px 8px 0;font-size:12px;color:#B6C2D4;line-height:1.5}
+.chat-reply b{color:#E2E8F0}
+.chat-input-row{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.chat-input{flex:1;min-width:0;background:#0A1120;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none}
+.chat-input:focus{border-color:rgba(225,29,72,.6)}
+.chat-input::placeholder{color:var(--dim)}
+.hot-list{display:flex;flex-direction:column}
+.hot-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid rgba(148,163,184,.08);font-size:13px}
+.hot-row:last-child{border-bottom:none}
+.hot-row b{font-weight:800}
+.hot-row span{font-size:11.5px;color:var(--muted)}
+.rule-list{margin:0;padding:12px 16px 14px 30px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.talk-aside{display:flex;flex-direction:column;gap:14px}
+.talk-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ============ footer ============ */
+.site-footer{border-top:1px solid var(--line);background:rgba(4,7,13,.72);margin-top:auto}
+.footer-inner{max-width:var(--maxw);margin:0 auto;padding:34px 24px 26px;display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:28px}
+.f-brand{display:flex;align-items:center;gap:10px}
+.f-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin:12px 0 0;max-width:360px}
+.f-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.f-col h5{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.f-link{display:block;border:none;background:none;padding:4px 0;color:var(--muted);font-size:13px;cursor:pointer;text-align:left}
+.f-link:hover{color:#fff}
+.f-col p{margin:0 0 6px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.footer-bottom{max-width:var(--maxw);margin:0 auto;padding:14px 24px 22px;border-top:1px solid rgba(148,163,184,.09);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);line-height:1.6}
+
+/* ============ admin console ============ */
+.admin{display:flex;min-height:100vh;background:#060912;position:relative}
+.admin[hidden]{display:none}
+.admin-side{
+  width:238px;flex-shrink:0;background:#080D18;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:16px;padding:20px 14px 16px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.as-brand{display:flex;align-items:center;gap:9px;padding:0 6px}
+.as-brand img{width:36px;height:36px;border-radius:10px;border:1.5px solid rgba(252,211,77,.7);background:#090D16;object-fit:cover}
+.as-brand .t1{font-size:15px;font-weight:900;line-height:1.15}
+.as-brand .t2{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold);margin-top:1px}
+.as-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--dim);padding:0 8px;margin-top:4px}
+.side-nav{display:flex;flex-direction:column;gap:5px}
+.side-btn{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  font-size:13px;font-weight:700;text-align:left;cursor:pointer;white-space:nowrap;
+  transition:all .15s ease;
+}
+.side-btn .num{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:10.5px;font-weight:800;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 5px;line-height:1.2}
+.side-btn:hover{color:#E2E8F0;background:rgba(255,255,255,.04)}
+.side-btn.active{background:linear-gradient(135deg,rgba(225,29,72,.22),rgba(225,29,72,.07));color:#fff;border-color:rgba(225,29,72,.45)}
+.side-btn.active .num{color:#FFD1DC;border-color:rgba(225,29,72,.55)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.side-note{padding:10px 11px;border-radius:11px;background:rgba(245,185,66,.06);border:1px solid rgba(245,185,66,.2);font-size:11px;color:#D9C28F;line-height:1.5}
+.side-note b{color:var(--gold-2);display:block;margin-bottom:2px}
+.side-back{width:100%}
+
+.admin-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.admin-top{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:13px 26px;background:rgba(6,9,18,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.admin-top h1{margin:0;font-size:18px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.admin-top .crumb{font-size:11.5px;color:var(--dim);font-weight:600}
+.admin-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-user{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.admin-user .avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#E11D48,#7F1D1D);font-size:11px;font-weight:900;color:#fff}
+.admin-user span{font-size:12px;font-weight:700;color:#CBD5E1}
+.admin-body{padding:22px 26px 50px;max-width:1380px;width:100%}
+.atab{display:none}
+.atab.active{display:block;animation:viewIn .2s ease}
+.a-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.a-head h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.a-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.a-head-actions{display:flex;gap:7px;flex-wrap:wrap}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{position:relative;padding:13px 15px;border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-24px;top:-24px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,72,.18),transparent 70%)}
+.kpi.k-gold::after{background:radial-gradient(circle,rgba(245,185,66,.18),transparent 70%)}
+.kpi.k-teal::after{background:radial-gradient(circle,rgba(45,212,191,.16),transparent 70%)}
+.kpi .k-label{font-size:11.5px;font-weight:700;color:var(--muted)}
+.kpi .k-val{font-size:24px;font-weight:900;line-height:1.2;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .k-val small{font-size:12px;font-weight:700;color:var(--muted);margin-left:3px}
+.kpi .k-sub{font-size:11px;color:var(--dim);margin-top:2px}
+
+.a-filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.a-filters-left{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.a-filters-right{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.svc-tabs{display:inline-flex;padding:3px;gap:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.svc-tab{border:none;background:transparent;color:var(--muted);padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.svc-tab.active{background:linear-gradient(135deg,#E11D48,#BE123C);color:#fff;box-shadow:0 4px 12px rgba(225,29,72,.3)}
+
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{
+  text-align:left;padding:10px 14px;font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:800;
+  background:rgba(255,255,255,.025);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.admin-table td{padding:9px 14px;border-bottom:1px solid rgba(148,163,184,.08);vertical-align:middle;white-space:nowrap;font-size:13px}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tbody tr:hover{background:rgba(255,255,255,.025)}
+.admin-table td.num{font-variant-numeric:tabular-nums;font-weight:700;color:#DCE5F2}
+.admin-table td.roi{font-variant-numeric:tabular-nums;font-weight:900;color:#FF6B81}
+.admin-table .sub{font-size:11px;color:var(--dim);margin-top:1px;font-weight:500}
+.row-idx{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:11.5px;color:var(--dim);font-weight:700}
+.round-cell b{font-weight:900;font-size:13.5px;color:#F1F5F9}
+.round-cell span{display:block;font-size:11px;color:var(--dim);margin-top:1px}
+.pick-editor{display:inline-flex;align-items:center;gap:4px}
+.pick-editor .dash{color:var(--dim);font-weight:800;font-size:11px}
+.mini-input{
+  background:#0A1120;border:1px solid var(--line-2);color:var(--text);border-radius:8px;
+  padding:6px 9px;font-size:12.5px;font-weight:600;font-family:inherit;outline:none;min-width:0;
+}
+.mini-input:focus{border-color:rgba(225,29,72,.65);box-shadow:0 0 0 3px rgba(225,29,72,.12)}
+.mini-input.num{width:42px;text-align:center;padding:6px 2px;font-weight:800;font-variant-numeric:tabular-nums}
+.mini-input.wide{width:100%}
+.mini-input.title-in{font-weight:800;color:#F1F5F9;width:100%}
+.mini-select{
+  background:#0A1120;border:1px solid var(--line-2);color:var(--text);border-radius:8px;
+  padding:6px 24px 6px 9px;font-size:12.5px;font-weight:700;font-family:inherit;outline:none;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394A3B8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;
+}
+.mini-select:focus{border-color:rgba(225,29,72,.65)}
+.mini-select option{background:#0E1524;color:#F1F5F9}
+
+.switch{position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;font-weight:800;user-select:none;white-space:nowrap}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{width:36px;height:20px;border-radius:999px;background:#273449;position:relative;transition:background .18s ease;flex-shrink:0}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#94A3B8;transition:all .18s ease}
+.switch input:checked + .track{background:linear-gradient(135deg,#E11D48,#BE123C)}
+.switch input:checked + .track::after{left:19px;background:#fff}
+.switch .sw-label{color:var(--muted);min-width:24px}
+.switch input:checked ~ .sw-label{color:#FDA4AF}
+.switch.off input:checked + .track{background:#334155}
+.switch.off input:checked ~ .sw-label{color:#94A3B8}
+
+.row-dim{opacity:.55}
+.row-flag{background:rgba(225,29,72,.06)}
+.row-flag:hover{background:rgba(225,29,72,.1)!important}
+.row-hidden td{color:var(--dim)!important}
+.row-hidden .msg-text{text-decoration:line-through;color:var(--dim)!important}
+
+.slide-list{display:flex;flex-direction:column}
+.slide-row{
+  display:grid;grid-template-columns:34px 132px minmax(0,1fr) minmax(0,1.3fr) 108px;
+  gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(148,163,184,.08);
+}
+.slide-row:last-child{border-bottom:none}
+.slide-idx{font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:800;color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:4px 0;text-align:center}
+.slide-thumb{width:132px;height:54px;border-radius:9px;background-size:cover;background-position:center;border:1px solid var(--line-2);position:relative;overflow:hidden}
+.slide-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,14,.55),rgba(4,7,14,.1))}
+.slide-fields{display:flex;flex-direction:column;gap:5px;min-width:0}
+.slide-field-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--dim)}
+
+.notice-add{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:rgba(255,255,255,.015);align-items:center;flex-wrap:wrap}
+.notice-add .mini-input{flex:1;min-width:180px}
+.msg-text{font-weight:600;color:#DCE5F2;white-space:normal;max-width:320px;line-height:1.45}
+.msg-text.flag{color:#FDA4AF}
+
+.split-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  z-index:200;max-width:min(92vw,520px);
+  padding:11px 16px;border-radius:12px;
+  background:#111B2E;border:1px solid rgba(245,185,66,.45);color:#F8FAFC;
+  font-size:12.5px;font-weight:700;line-height:1.45;
+  box-shadow:0 18px 44px rgba(0,0,0,.55);
+  opacity:0;pointer-events:none;transition:all .25s ease;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ responsive ============ */
+@media (max-width:1180px){
+  .race-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .expert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .date-chip{display:none}
+}
+@media (max-width:980px){
+  .header-inner{flex-wrap:wrap;padding:10px 14px;gap:8px 10px}
+  .header-right{margin-left:auto}
+  .site-nav{order:3;flex:0 0 100%;width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 0 2px;margin:0 -2px}
+  .site-nav::-webkit-scrollbar{display:none}
+  .nav-btn{flex:0 0 auto;font-size:13.5px;padding:8px 12px}
+  .admin-btn{padding:7px 11px;font-size:12.5px}
+  main.site-main{padding:14px 14px 32px}
+  .hero-slide{height:330px;padding:0 22px}
+  .hero-slide::before, .hero-slide.s5::before{background:linear-gradient(90deg, rgba(4,7,14,.94) 0%, rgba(4,7,14,.82) 48%, rgba(4,7,14,.55) 100%)}
+  .hero-title{font-size:28px}
+  .hero-title-sm{font-size:23px}
+  .hero-sub{font-size:13px}
+  .hero-logo{width:74px;height:74px;border-radius:16px}
+  .hero-logo-row{gap:12px}
+  .hero-stats{gap:6px}
+  .hero-stat{min-width:0;padding:6px 9px}
+  .hero-stat strong{font-size:12.5px}
+  .hero-stat span{font-size:9.5px}
+  .hero-arrow{display:none}
+  .hero-count{right:14px;bottom:12px}
+  .race-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .page-hero{padding:18px 16px;border-radius:16px}
+  .page-hero h2{font-size:24px}
+  .rule-cards{grid-template-columns:1fr}
+  .expert-grid{grid-template-columns:1fr}
+  .live-layout,.talk-layout,.split-2{grid-template-columns:1fr}
+  .vod-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr;padding:26px 16px 18px;gap:20px}
+  .footer-bottom{padding:12px 16px 20px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin{flex-direction:column}
+  .admin-side{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line);padding:12px 14px;gap:10px}
+  .as-label,.side-foot{display:none}
+  .side-nav{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none;margin:0 -2px;padding:0 2px 2px}
+  .side-nav::-webkit-scrollbar{display:none}
+  .side-btn{flex:0 0 auto;font-size:12.5px;padding:8px 10px}
+  .admin-top{padding:11px 14px}
+  .admin-body{padding:16px 14px 40px}
+  .slide-row{grid-template-columns:30px 1fr;gap:8px 10px;padding:12px 14px}
+  .slide-row .slide-thumb{grid-column:2;width:100%;height:98px}
+  .slide-row .slide-fields{grid-column:2}
+  .slide-row .slide-switch{grid-column:2}
+}
+@media (max-width:540px){
+  .race-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .hero-slide{height:300px;padding:0 18px}
+  .hero-title{font-size:25px}
+  .hero-title-sm{font-size:21px}
+  .planet-strip{flex-direction:column}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .kpi .k-val{font-size:20px}
+  .brand-title{font-size:17px}
+  .brand-logo{width:38px;height:38px}
+  .sec-title{font-size:17px}
+  .sec-meta{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= PUBLIC SITE ======================= -->
+<div id="siteView" class="site">
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" onclick="goView('redma')" aria-label="레드마 AI 홈">
+        <span class="brand-logo"><img src="assets/ra-logo.png" alt="레드마 AI RA 로고"></span>
+        <span class="brand-copy">
+          <span class="brand-title">레드마 <span class="ai">AI</span></span>
+          <span class="brand-sub">레이스픽 전문</span>
+        </span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <button class="nav-btn active" data-view="redma" onclick="goView('redma')">레드마AI</button>
+        <button class="nav-btn" data-view="quant" onclick="goView('quant')">퀀트매니저</button>
+        <button class="nav-btn" data-view="expert" onclick="goView('expert')">전문위원</button>
+        <button class="nav-btn" data-view="japan" onclick="goView('japan')">일경 픽</button>
+        <button class="nav-btn" data-view="live" onclick="goView('live')">퀀트 라이브</button>
+        <button class="nav-btn" data-view="talk" onclick="goView('talk')">라이브 토론</button>
+      </nav>
+      <div class="header-right">
+        <span class="date-chip">2026.12.23 (수)</span>
+        <span class="badge b-data">시안 예시 데이터</span>
+        <button class="admin-btn" onclick="openAdmin(1)">⚙ ADMIN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- ============ VIEW: 레드마AI (main) ============ -->
+    <section class="view active" id="view-redma">
+      <div class="hero" id="hero">
+        <div class="hero-track" id="heroTrack">
+          <!-- 1. RA 로고 -->
+          <div class="hero-slide s1" style="background-image:url('assets/slide1.webp')">
+            <div class="hero-content">
+              <div class="hero-logo-row">
+                <div class="hero-logo"><img src="assets/ra-logo.png" alt="RA 로고"></div>
+                <div>
+                  <div class="hero-eyebrow">REDMA AI · OFFICIAL</div>
+                  <h1 class="hero-title">레드마 <span class="accent">AI</span></h1>
+                  <div class="hero-title-sm" style="font-weight:800;letter-spacing:.04em;color:var(--gold-2);margin-top:2px">레이스픽 전문</div>
+                </div>
+              </div>
+              <p class="hero-sub">AI 전개 분석과 퀀트 데이터로 증명하는 오늘의 승부수. 레드마 AI 픽과 퀀트 매니저 픽을 한 화면에서 확인하세요.</p>
+            </div>
+          </div>
+          <!-- 2. 일경 픽 오픈 -->
+          <div class="hero-slide s2" style="background-image:url('assets/slide2.webp')">
+            <div class="hero-content">
+              <div class="hero-eyebrow">🇯🇵 NEW OPEN · 일본 경마 픽 런칭 프로모션</div>
+              <h2 class="hero-title hero-title-sm">일경 픽 오픈<span class="accent">!</span></h2>
+              <p class="hero-sub">JRA · 반에이 12개 구장의 경주별 추천 마번. 일경 픽 런칭 혜택으로 시작해 보세요.</p>
+              <div class="hero-stats">
+                <div class="hero-stat"><span>런칭 혜택</span><strong>7일 무료</strong></div>
+                <div class="hero-stat"><span>첫 구독</span><strong>50% 할인</strong></div>
+                <div class="hero-stat"><span>지원 구장</span><strong>12곳 완비</strong></div>
+              </div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="goView('japan')">일경 픽 보기 →</button></div>
+            </div>
+          </div>
+          <!-- 3. 전문가 방송 오픈 -->
+          <div class="hero-slide s3" style="background-image:url('assets/slide3.webp')">
+            <div class="hero-content">
+              <div class="hero-eyebrow">📺 QUANT LIVE · 전문가 방송</div>
+              <h2 class="hero-title hero-title-sm">전문가 방송 오픈!</h2>
+              <p class="hero-sub">퀀트 매니저들이 꾸미는 실시간 방송 — 오늘의 픽과 노하우를 라이브로 만나보세요.</p>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="goView('live')">방송 보러가기 →</button></div>
+            </div>
+          </div>
+          <!-- 4. 1일 무료 체험 신청 -->
+          <div class="hero-slide s4" style="background-image:url('assets/slide4.webp')">
+            <div class="hero-content">
+              <div class="hero-eyebrow">🎁 1DAY FREE TRIAL · 첫 방문 혜택</div>
+              <h2 class="hero-title hero-title-sm">1일 무료 체험 신청</h2>
+              <p class="hero-sub">원하는 픽 1종을 고르면, 오늘 <b style="color:#fff">딱 1경주</b>의 추천 마번이 무료로 열립니다.</p>
+              <div class="hero-stats">
+                <div class="hero-stat"><span>체험 범위</span><strong>딱 1경주</strong></div>
+                <div class="hero-stat"><span>선택 가능</span><strong>픽 1종</strong></div>
+                <div class="hero-stat"><span>체험 비용</span><strong>0원</strong></div>
+              </div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다 (시안 예시 데이터)')">체험 신청 →</button></div>
+            </div>
+          </div>
+          <!-- 5. 퀀트 매니저 선발 대회 -->
+          <div class="hero-slide s5" style="background-image:url('assets/slide5.webp')">
+            <div class="hero-content">
+              <div class="hero-eyebrow">🏆 2027.01.15(금) 개최 · 선착순 대모집!</div>
+              <h2 class="hero-title hero-title-sm">제1회 퀀트 매니저<br>선발 대회</h2>
+              <div class="benefit-pills">
+                <span class="benefit-pill">🎖️ 매니저 활동</span>
+                <span class="benefit-pill">📺 채널 개설권</span>
+                <span class="benefit-pill">💰 운용금 지원</span>
+              </div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🏆 2027.01.15 제1회 퀀트 매니저 선발 대회 — 선착순 대모집 (시안 예시 데이터)')">참가 안내 →</button></div>
+            </div>
+          </div>
+        </div>
+        <button class="hero-arrow prev" onclick="heroStep(-1)" aria-label="이전 슬라이드">‹</button>
+        <button class="hero-arrow next" onclick="heroStep(1)" aria-label="다음 슬라이드">›</button>
+        <div class="hero-controls">
+          <div class="hero-dots" id="heroDots">
+            <button class="hero-dot active" onclick="setHero(0)" aria-label="1번 슬라이드"></button>
+            <button class="hero-dot" onclick="setHero(1)" aria-label="2번 슬라이드"></button>
+            <button class="hero-dot" onclick="setHero(2)" aria-label="3번 슬라이드"></button>
+            <button class="hero-dot" onclick="setHero(3)" aria-label="4번 슬라이드"></button>
+            <button class="hero-dot" onclick="setHero(4)" aria-label="5번 슬라이드"></button>
+          </div>
+        </div>
+        <div class="hero-count" id="heroCount">01 / 05</div>
+      </div>
+
+      <div class="demo-banner">
+        <span>🧪</span>
+        <span><b>로컬 미리보기 시안</b> — 모든 경주·마번·매니저·회원 정보는 <b>시안 예시 데이터</b>이며 실제 결제·베팅·실시간 연동이 없습니다.</span>
+      </div>
+
+      <div class="track-bar">
+        <div class="track-left">
+          <span class="track-label">🏁 지역 경마장</span>
+          <div class="track-chips" id="trackChips">
+            <button class="chip active" data-track="서울" onclick="setTrack('서울')">서울 12R</button>
+            <button class="chip" data-track="부경" onclick="setTrack('부경')">부경 8R</button>
+            <button class="chip" data-track="제주" onclick="setTrack('제주')">제주 8R</button>
+            <button class="chip" data-track="영천" onclick="setTrack('영천')">영천 8R</button>
+          </div>
+        </div>
+        <div class="track-right">
+          <span class="badge b-rej">🔒 유료 구독 전용</span>
+          <span class="badge b-gray">5경주 기준</span>
+        </div>
+      </div>
+
+      <div class="plan-strip">
+        <div>
+          <div class="plan-title">💳 레드마 AI 픽 · 5경주 기준 이용권</div>
+          <div class="plan-desc"><b>5경주 이용권 4,900원</b> · <b>월간 5경주 패스 29,000원</b> — 모든 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
+        </div>
+        <div class="plan-btns">
+          <button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다 (시안 예시 데이터)')">1일 무료 체험 신청</button>
+          <button class="btn btn-dark btn-sm" onclick="demoToast('💳 시안 미리보기 — 실제 결제 연동은 없습니다.')">구독 안내</button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div>
+          <div class="sec-title" id="raceSecTitle">🤖 레드마 AI 픽 · 서울 경마장</div>
+          <div class="sec-sub" id="raceSecSub">서울 12경주 · 카드를 누르면 상세 출마표와 AI 분석을 볼 수 있습니다 (시안)</div>
+        </div>
+        <div class="sec-meta">시안 예시 데이터 · 5경주 기준</div>
+      </div>
+
+      <div class="race-grid" id="raceGrid"></div>
+      <div class="data-note">※ 모든 경주·마번·배당·신뢰도 수치는 <b>시안 예시 데이터</b>입니다. 실제 경마 결과·베팅·결제와 연동되지 않습니다. 1일 무료 체험은 원하는 픽 1종의 딱 1경주에만 적용됩니다.</div>
+    </section>
+
+    <!-- ============ VIEW: 퀀트매니저 ============ -->
+    <section class="view" id="view-quant">
+      <div class="page-hero">
+        <div style="position:relative;z-index:1">
+          <div class="eyebrow">QUANT MANAGERS · 레이스픽 퀀트</div>
+          <h2>퀀트 매니저</h2>
+          <p>배당 왜곡과 기댓값을 노리는 퀀트 매니저 픽. 운용금 · 적중 상금 · 환수율 기준 순위표로 상위 10명을 먼저 보여드리고, 팔로우 구독은 5경주 기준입니다.</p>
+        </div>
+        <div class="ph-stats">
+          <div class="ph-stat"><b>30</b><span>등록 매니저</span></div>
+          <div class="ph-stat"><b>10</b><span>🏆 프로</span></div>
+          <div class="ph-stat"><b>12</b><span>세미</span></div>
+          <div class="ph-stat"><b>8</b><span>🎙️ 전문위원</span></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title" id="quantSecTitle">🏆 퀀트 매니저 TOP 10</div>
+        <div class="chip-row" id="quantFilter">
+          <button class="chip active" data-qf="all" onclick="setQuantFilter('all')">전체 순위</button>
+          <button class="chip" data-qf="프로" onclick="setQuantFilter('프로')">🏆 프로</button>
+          <button class="chip" data-qf="세미" onclick="setQuantFilter('세미')">세미</button>
+          <button class="chip" data-qf="전문위원" onclick="setQuantFilter('전문위원')">🎙️ 전문위원</button>
+          <button class="chip" data-qf="following" onclick="setQuantFilter('following')">팔로잉 <span id="myFollowCount">0</span></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:64px">순위</th>
+                <th>매니저</th>
+                <th>등급</th>
+                <th>오늘의 픽 (5경주 기준)</th>
+                <th style="text-align:right">운용금</th>
+                <th style="text-align:right">적중 상금</th>
+                <th style="text-align:right">환수율</th>
+                <th style="width:96px">팔로우</th>
+              </tr>
+            </thead>
+            <tbody id="quantBody"></tbody>
+          </table>
+        </div>
+        <div class="panel-foot" id="quantFoot">환수율 = 적중 상금 ÷ 운용금 기준 · 시안 예시 데이터</div>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:center">
+        <button class="btn btn-dark btn-sm" id="quantMoreBtn" onclick="toggleQuantMore()">퀀트 매니저 하위 모두 보기 (30명) ↓</button>
+      </div>
+
+      <div class="rule-cards">
+        <div class="rule-card">
+          <div class="rc-ico">🏆</div>
+          <h4>프로</h4>
+          <p>퀀트 매니저 대회 우승자. 골드 배지로 표시하며 실전 운용금 지원 대상입니다.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rc-ico">🎯</div>
+          <h4>세미</h4>
+          <p>아직 대회 우승 경력은 없지만 퀀트 데이터로 실전 픽을 발행하는 매니저입니다.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rc-ico">🎙️</div>
+          <h4>전문위원</h4>
+          <p>🖼️ 이미지 기반 픽과 🎙️ 음성 녹음 픽으로 현장 감각을 전하는 전문가입니다.</p>
+        </div>
+      </div>
+      <div class="rules-note">※ 팔로우 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 선택한 픽 1종의 <b>딱 1경주</b>만 열립니다. · 모든 수치는 시안 예시 데이터입니다.</div>
+    </section>
+
+    <!-- ============ VIEW: 전문위원 ============ -->
+    <section class="view" id="view-expert">
+      <div class="page-hero">
+        <div style="position:relative;z-index:1">
+          <div class="eyebrow">RACE EXPERTS · 전문위원</div>
+          <h2>전문위원</h2>
+          <p>눈으로 보는 <b style="color:#93C5FD">🖼️ 이미지 기반 픽</b>과 <b style="color:#C4B5FD">🎙️ 음성 녹음 픽</b>으로 경주를 읽는 전문위원. 구독 전에는 추천 마번이 가려집니다.</p>
+        </div>
+        <div class="ph-stats">
+          <div class="ph-stat"><b>9</b><span>등록 전문위원</span></div>
+          <div class="ph-stat"><b>5</b><span>🖼️ 이미지 기반</span></div>
+          <div class="ph-stat"><b>4</b><span>🎙️ 음성 녹음</span></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">🎙️ 전문위원 랭킹</div>
+        <div class="chip-row" id="expertFilter">
+          <button class="chip active" data-em="ALL" onclick="setExpertFilter('ALL')">전체 전문위원</button>
+          <button class="chip" data-em="image" onclick="setExpertFilter('image')">🖼️ 이미지 기반 픽</button>
+          <button class="chip" data-em="voice" onclick="setExpertFilter('voice')">🎙️ 음성 녹음 픽</button>
+        </div>
+      </div>
+      <div class="expert-grid" id="expertGrid"></div>
+      <div class="rules-note">※ 전문위원 5경주 이용권 5,900원 · 구독 전에는 추천 마번이 가려지며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다. · 모든 수치는 시안 예시 데이터입니다.</div>
+    </section>
+
+    <!-- ============ VIEW: 일경 픽 ============ -->
+    <section class="view" id="view-japan">
+      <div class="page-hero">
+        <div style="position:relative;z-index:1">
+          <div class="eyebrow">🇯🇵 JAPAN RACING · JRA / NAR / 반에이</div>
+          <h2>일경 픽</h2>
+          <p>일본 중앙·지방 경마 12개 구장의 경주별 추천 마번. 도쿄·나카야마·한신·교토·주쿄·니가타·고쿠라·삿포로·오이·가와사키·후나바시·오비히로(반에이)까지 한 곳에서 확인하세요.</p>
+        </div>
+        <div class="ph-stats">
+          <div class="ph-stat"><b>7일</b><span style="color:var(--gold-2)">런칭 무료</span></div>
+          <div class="ph-stat"><b>50%</b><span style="color:var(--gold-2)">첫 구독 할인</span></div>
+          <div class="ph-stat"><b>12곳</b><span>지원 구장</span></div>
+        </div>
+      </div>
+
+      <div class="chip-scroll" id="japanTracks"></div>
+
+      <div class="plan-strip">
+        <div>
+          <div class="plan-title">💳 일경 픽 · 5경주 기준 이용권</div>
+          <div class="plan-desc"><b>5경주 이용권 5,900원</b> · <b>월간 5경주 패스 34,000원</b> — 모든 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
+        </div>
+        <div class="plan-btns">
+          <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 픽 7일 무료 · 첫 구독 50% 할인 (시안 예시 데이터)')">런칭 혜택 받기</button>
+          <button class="btn btn-dark btn-sm" onclick="demoToast('💳 시안 미리보기 — 실제 결제 연동은 없습니다.')">구독 안내</button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div>
+          <div class="sec-title" id="japanSecTitle">🇯🇵 도쿄 경마장 · 1R ~ 12R</div>
+          <div class="sec-sub">일본 중앙·지방 경마 · 12개 구장 · 카드를 누르면 상세 분석 (시안)</div>
+        </div>
+        <div class="sec-meta">시안 예시 데이터 · 5경주 기준</div>
+      </div>
+      <div class="race-grid" id="japanGrid"></div>
+      <div class="data-note">※ 일경 픽의 경주·마번·배당은 모두 <b>시안 예시 데이터</b>입니다. 실제 JRA·NAR 경주 정보와 연동되지 않습니다.</div>
+    </section>
+
+    <!-- ============ VIEW: 퀀트 라이브 ============ -->
+    <section class="view" id="view-live">
+      <div class="page-hero">
+        <div style="position:relative;z-index:1">
+          <div class="eyebrow">QUANT LIVE · 퀀트 라이브 방송</div>
+          <h2>퀀트 라이브</h2>
+          <p>퀀트 매니저들이 꾸미는 실시간 라이브 방송 5개와 녹화 영상 4개. 방송을 눌러 오늘의 픽과 노하우를 확인하세요. (시안 미리보기 — 실제 스트리밍 연동 없음)</p>
+        </div>
+        <div class="ph-stats">
+          <div class="ph-stat"><b>5</b><span>🔴 실시간 라이브</span></div>
+          <div class="ph-stat"><b>4</b><span>🎬 녹화 영상</span></div>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:16px">
+        <div class="sec-title">📺 오늘의 방송</div>
+        <div class="chip-row" id="liveModeChips">
+          <button class="chip active" data-lm="live" onclick="setLiveMode('live')">🔴 실시간 라이브 (5)</button>
+          <button class="chip" data-lm="vod" onclick="setLiveMode('vod')">🎬 녹화 영상 (4)</button>
+        </div>
+      </div>
+
+      <div id="liveModeLive">
+        <div class="live-layout">
+          <div class="panel">
+            <div class="tv-stage" onclick="toggleTvDemo()">
+              <img id="tvImg" src="assets/quant-tv-poster.jpg" alt="퀀트 라이브 알파터프 서울 5R 브리핑 포스터 (시안)">
+              <div class="tv-overlay" id="tvOverlay"><div class="tv-play">▶</div></div>
+              <span class="tv-live-tag"><i></i> LIVE · 시안 데모</span>
+            </div>
+            <div class="tv-meta">
+              <div class="tv-row">
+                <span class="badge b-live">● LIVE</span>
+                <span id="tvHost">알파터프 (1위) · 1,420명 시청</span>
+                <span class="tv-race" id="tvRace">서울 5R · 추천 3번 · 7번</span>
+              </div>
+              <h3 id="tvTitle">알파터프의 서울 5R 핵심 픽 &amp; 스퍼트 노하우</h3>
+              <p id="tvDesc">“저 퀀트 매니저만 믿고 5경주 3번, 7번 따라오세요. 파이팅!” — 방송에서 자세한 근거를 확인하세요. (시안 예시 데이터)</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">📡 진행 중인 라이브 (5)</div>
+                <div class="panel-sub">원하는 채널을 선택하세요</div>
+              </div>
+            </div>
+            <div class="live-list" id="liveList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="liveModeVod" style="display:none">
+        <div class="vod-grid" id="vodGrid"></div>
+      </div>
+      <div class="data-note">※ 방송 제목·시청자 수·조회수는 모두 <b>시안 예시 데이터</b>입니다. 재생 버튼은 시안 데모 이미지를 보여 주는 용도이며 실제 영상 스트리밍이 아닙니다.</div>
+    </section>
+
+    <!-- ============ VIEW: 라이브 토론 ============ -->
+    <section class="view" id="view-talk">
+      <div class="page-hero">
+        <div style="position:relative;z-index:1">
+          <div class="eyebrow">LIVE TALK · 라이브 토론</div>
+          <h2>라이브 토론</h2>
+          <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 서울 5R 라운지에서 <b>1,284명</b>이 대화 중입니다. (시안 예시 데이터)</p>
+        </div>
+        <div class="ph-stats">
+          <div class="ph-stat"><b>1,284</b><span>실시간 접속 (시안)</span></div>
+          <div class="ph-stat"><b>4</b><span>지역 라운지</span></div>
+        </div>
+      </div>
+
+      <div class="talk-layout">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">💬 서울 5R 라운지</div>
+              <div class="panel-sub">실시간 채팅 · 광고·욕설 메시지는 자동 숨김 처리됩니다 (시안)</div>
+            </div>
+            <div class="chip-row" id="talkRooms">
+              <button class="chip active" data-room="서울" onclick="setTalkRoom('서울')">서울</button>
+              <button class="chip" data-room="부경" onclick="setTalkRoom('부경')">부경</button>
+              <button class="chip" data-room="제주" onclick="setTalkRoom('제주')">제주</button>
+              <button class="chip" data-room="영천" onclick="setTalkRoom('영천')">영천</button>
+            </div>
+          </div>
+          <div class="chat-list" id="chatList"></div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" maxlength="120" placeholder="메시지를 입력해 보세요 — 시안 미리보기, 저장되지 않습니다" onkeydown="if(event.key==='Enter') sendChat()">
+            <button class="btn btn-primary btn-sm" onclick="sendChat()">전송</button>
+          </div>
+        </div>
+        <aside class="talk-aside">
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">🔥 지금 뜨는 경주</div></div>
+            <div class="hot-list">
+              <div class="hot-row"><div><b>서울 5R</b><br><span>발주 12분 전 · 추천 3번 · 7번</span></div><span class="badge b-live">LIVE</span></div>
+              <div class="hot-row"><div><b>부경 3R</b><br><span>발주 임박 · 추천 5번 · 2번</span></div><span class="badge b-rej">인기</span></div>
+              <div class="hot-row"><div><b>제주 4R</b><br><span>다습 주로 · 추천 6번 · 4번</span></div><span class="badge b-gray">주목</span></div>
+              <div class="hot-row"><div><b>서울 11R</b><br><span>1등급 최강자전 · 추천 3번 · 6번</span></div><span class="badge b-wait">메인</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">📌 토론 규칙</div></div>
+            <ul class="rule-list">
+              <li>광고·외부 링크·텔레그램 유도는 즉시 숨김 처리됩니다.</li>
+              <li>욕설·비방·허위 정보는 신고 후 차단될 수 있습니다.</li>
+              <li>신고 3회 누적 시 자동 숨김 처리됩니다. (시안)</li>
+              <li>모든 대화는 시안 예시 데이터이며 실제 저장되지 않습니다.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="f-brand">
+          <span class="brand-logo"><img src="assets/ra-logo.png" alt="RA 로고"></span>
+          <span class="brand-copy">
+            <span class="brand-title">레드마 <span class="ai">AI</span></span>
+            <span class="brand-sub">레이스픽 전문</span>
+          </span>
+        </div>
+        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 퀀트 라이브 · 라이브 토론.</p>
+        <div class="f-tags"><span class="badge b-data">시안 예시 데이터</span><span class="badge b-gray">로컬 미리보기</span></div>
+      </div>
+      <div class="f-col">
+        <h5>서비스 메뉴</h5>
+        <button class="f-link" onclick="goView('redma')">레드마AI</button>
+        <button class="f-link" onclick="goView('quant')">퀀트매니저</button>
+        <button class="f-link" onclick="goView('expert')">전문위원</button>
+        <button class="f-link" onclick="goView('japan')">일경 픽</button>
+        <button class="f-link" onclick="goView('live')">퀀트 라이브</button>
+        <button class="f-link" onclick="goView('talk')">라이브 토론</button>
+      </div>
+      <div class="f-col">
+        <h5>이용 안내</h5>
+        <p>모든 유료 구독은 <b style="color:#E2E8F0">5경주 기준</b> (전 경주 아님)</p>
+        <p>1일 무료 체험은 원하는 픽 1종 · <b style="color:#E2E8F0">딱 1경주</b></p>
+        <p>표기 기준: 운용금 · 적중 상금 · 환수율</p>
+        <p>등급: 🏆 프로 / 세미 / 🎙️ 전문위원</p>
+      </div>
+      <div class="f-col">
+        <h5>관리</h5>
+        <p>픽·매니저·회원·보드판·토론 관리는 ADMIN 콘솔에서 확인하세요.</p>
+        <button class="btn btn-gold btn-sm" style="margin-top:4px" onclick="openAdmin(1)">⚙ ADMIN 콘솔 열기</button>
+        <p style="margin-top:12px;color:var(--dim)">로컬 미리보기 시안 v1 · 2026.12.23</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 REDMA AI · 레이스픽 전문 — 본 페이지는 로컬 미리보기 시안이며 모든 수치는 시안 예시 데이터입니다. 실제 결제·베팅·실시간 경주 연동이 없습니다.</span>
+      <span>제작: 부스터 · 미리보기 전용</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================= ADMIN CONSOLE ======================= -->
+<div id="adminView" class="admin" hidden>
+  <aside class="admin-side">
+    <div class="as-brand">
+      <img src="assets/ra-logo.png" alt="RA 로고">
+      <div>
+        <div class="t1">레드마 AI</div>
+        <div class="t2">ADMIN CONSOLE</div>
+      </div>
+    </div>
+    <div class="as-label">관리 메뉴</div>
+    <nav class="side-nav" id="sideNav">
+      <button class="side-btn active" data-atab="1" onclick="switchAdminTab(1)"><span class="num">01</span>🎯 픽 관리</button>
+      <button class="side-btn" data-atab="2" onclick="switchAdminTab(2)"><span class="num">02</span>🏆 매니저·전문위원</button>
+      <button class="side-btn" data-atab="3" onclick="switchAdminTab(3)"><span class="num">03</span>👥 회원·구독</button>
+      <button class="side-btn" data-atab="4" onclick="switchAdminTab(4)"><span class="num">04</span>📰 보드판·공지</button>
+      <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">05</span>💬 라이브 토론·신고</button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-note"><b>미리보기 데모</b>모든 데이터는 시안 예시 데이터이며, 변경 사항은 새로고침 시 초기화됩니다. 실제 서버 저장·결제 연동 없음.</div>
+      <button class="btn btn-dark btn-sm side-back" onclick="closeAdmin()">← 공개 사이트 보기</button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-top">
+      <div>
+        <h1>ADMIN 콘솔 <span class="crumb">레드마 AI · 관리자 시안</span></h1>
+      </div>
+      <div class="admin-top-right">
+        <span class="badge b-data">시안 예시 데이터</span>
+        <span class="badge b-gray">미리보기 데모 · 실제 저장 없음</span>
+        <div class="admin-user"><span class="avatar">관</span><span>관리자</span></div>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <!-- ===== ① 픽 관리 ===== -->
+      <section class="atab active" id="atab-1">
+        <div class="a-head">
+          <div>
+            <h2>① 픽 관리</h2>
+            <p>레드마 AI · 일경 픽 경주별 추천 마번을 등록하고 공개 상태를 토글합니다. (로컬 데모)</p>
+          </div>
+          <div class="a-head-actions">
+            <button class="btn btn-dark btn-sm" onclick="allPickToggle(true)">전체 공개</button>
+            <button class="btn btn-dark btn-sm" onclick="allPickToggle(false)">전체 잠금</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">오늘 등록 경주</div><div class="k-val">36<small>경주</small></div><div class="k-sub">레드마 AI 4개 지역 합산 (서울 · 부경 · 제주 · 영천)</div></div>
+          <div class="kpi k-teal"><div class="k-label">공개 상태</div><div class="k-val">12<small>공개 / 24 잠금</small></div><div class="k-sub">서울 · 부경 · 제주 · 영천 기준</div></div>
+          <div class="kpi k-gold"><div class="k-label">일경 픽 구장</div><div class="k-val">12<small>구장</small></div><div class="k-sub">JRA · NAR · 반에이 (구장별 12R)</div></div>
+          <div class="kpi"><div class="k-label">오늘 확정 경주</div><div class="k-val">4<small>R</small></div><div class="k-sub">시안 예시 데이터 기준</div></div>
+        </div>
+
+        <div class="a-filters">
+          <div class="a-filters-left">
+            <div class="svc-tabs">
+              <button class="svc-tab active" data-svc="redma" onclick="setPickService('redma')">🤖 레드마 AI 픽</button>
+              <button class="svc-tab" data-svc="japan" onclick="setPickService('japan')">🇯🇵 일경 픽</button>
+            </div>
+            <div class="chip-row" id="adminRegionChips">
+              <button class="chip active" data-region="서울" onclick="setPickRegion('서울')">서울 12R</button>
+              <button class="chip" data-region="부경" onclick="setPickRegion('부경')">부경 8R</button>
+              <button class="chip" data-region="제주" onclick="setPickRegion('제주')">제주 8R</button>
+              <button class="chip" data-region="영천" onclick="setPickRegion('영천')">영천 8R</button>
+            </div>
+            <select class="mini-select" id="adminJapanTrack" style="display:none" onchange="setPickJapanTrack(this.value)" aria-label="일본 경마장 선택"></select>
+          </div>
+          <div class="a-filters-right">
+            <span class="badge b-gray" id="pickCountBadge">서울 12경주</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title" id="pickPanelTitle">🤖 레드마 AI 픽 · 서울</div>
+              <div class="panel-sub">경주별 추천 마번 3개 · 공개 상태 토글 · 저장</div>
+            </div>
+            <span class="badge b-rej">🔒 유료 구독 5경주 기준</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table" id="pickTable">
+              <thead>
+                <tr>
+                  <th style="width:54px">No.</th>
+                  <th>경주</th>
+                  <th>발주</th>
+                  <th>거리 · 등급</th>
+                  <th>경주명</th>
+                  <th>추천 마번</th>
+                  <th>상태</th>
+                  <th style="width:112px">공개 상태</th>
+                  <th style="width:74px">저장</th>
+                </tr>
+              </thead>
+              <tbody id="pickTbody"></tbody>
+            </table>
+          </div>
+          <div class="panel-foot">※ 마번·공개 상태 변경은 이 화면에서만 반영되는 로컬 미리보기 데모입니다. 공개 사이트의 잠금 표시와 연동되지 않습니다.</div>
+        </div>
+      </section>
+
+      <!-- ===== ② 퀀트 매니저·전문위원 관리 ===== -->
+      <section class="atab" id="atab-2">
+        <div class="a-head">
+          <div>
+            <h2>② 퀀트 매니저·전문위원 관리</h2>
+            <p>등급(🏆 프로 / 세미 / 🎙️ 전문위원) · 승인 상태 · 운용금 · 적중 상금 · 환수율을 관리합니다.</p>
+          </div>
+          <div class="a-head-actions">
+            <button class="btn btn-primary btn-sm" onclick="demoToast('신규 매니저 초대 링크 발급은 시안 미리보기에서 제공되지 않습니다.')">+ 매니저 등록</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">등록 매니저</div><div class="k-val">30<small>명</small></div><div class="k-sub">승인 대기 3명 포함</div></div>
+          <div class="kpi k-gold"><div class="k-label">🏆 프로</div><div class="k-val">10<small>명</small></div><div class="k-sub">퀀트 매니저 대회 우승자</div></div>
+          <div class="kpi"><div class="k-label">세미</div><div class="k-val">12<small>명</small></div><div class="k-sub">대회 우승 경력 없음</div></div>
+          <div class="kpi k-teal"><div class="k-label">🎙️ 전문위원</div><div class="k-val">8<small>명</small></div><div class="k-sub">이미지 · 음성 녹음 픽</div></div>
+        </div>
+
+        <div class="a-filters">
+          <div class="a-filters-left chip-row" id="adminMgrFilter">
+            <button class="chip active" data-mf="all" onclick="setAdminMgrFilter('all')">전체 (30)</button>
+            <button class="chip" data-mf="프로" onclick="setAdminMgrFilter('프로')">🏆 프로 (10)</button>
+            <button class="chip" data-mf="세미" onclick="setAdminMgrFilter('세미')">세미 (12)</button>
+            <button class="chip" data-mf="전문위원" onclick="setAdminMgrFilter('전문위원')">🎙️ 전문위원 (8)</button>
+            <button class="chip" data-mf="pending" onclick="setAdminMgrFilter('pending')">승인 대기 (3)</button>
+          </div>
+          <div class="a-filters-right">
+            <input class="mini-input" id="adminMgrSearch" placeholder="매니저 검색" style="width:150px" oninput="renderAdminManagers()">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🏆 매니저 · 전문위원 목록</div>
+              <div class="panel-sub">등급 셀렉트와 승인 버튼은 로컬 데모에서만 반영됩니다</div>
+            </div>
+            <span class="badge b-gray" id="adminMgrCount">30명 표시</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:50px">순위</th>
+                  <th>매니저</th>
+                  <th>픽 스타일</th>
+                  <th style="width:132px">등급</th>
+                  <th style="width:100px">승인 상태</th>
+                  <th style="text-align:right">운용금</th>
+                  <th style="text-align:right">적중 상금</th>
+                  <th style="text-align:right">환수율</th>
+                  <th style="text-align:right">팔로워</th>
+                  <th style="width:112px">관리</th>
+                </tr>
+              </thead>
+              <tbody id="adminMgrBody"></tbody>
+            </table>
+          </div>
+          <div class="panel-foot">등급 표기: 🏆 프로(대회 우승) / 세미 / 🎙️ 전문위원 · 운용금·적중 상금·환수율은 시안 예시 데이터입니다.</div>
+        </div>
+      </section>
+
+      <!-- ===== ③ 회원·구독 관리 ===== -->
+      <section class="atab" id="atab-3">
+        <div class="a-head">
+          <div>
+            <h2>③ 회원·구독 관리</h2>
+            <p>5경주 패스 · 1일 무료 체험(딱 1경주) 현황을 확인합니다. 회원 정보는 마스킹된 시안 예시 데이터입니다.</p>
+          </div>
+          <div class="a-head-actions">
+            <button class="btn btn-dark btn-sm" onclick="demoToast('CSV 내보내기는 시안 미리보기에서 제공되지 않습니다.')">⬇ 내보내기</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">5경주 패스 이용 중</div><div class="k-val">1,248<small>명</small></div><div class="k-sub">월간 · 주간 · 5경주 이용권 합산</div></div>
+          <div class="kpi k-gold"><div class="k-label">1일 무료 체험 오늘</div><div class="k-val">386<small>건</small></div><div class="k-sub">픽 1종 · 딱 1경주 한정</div></div>
+          <div class="kpi k-teal"><div class="k-label">오늘 신규 가입</div><div class="k-val">42<small>명</small></div><div class="k-sub">시안 예시 데이터</div></div>
+          <div class="kpi"><div class="k-label">7일 내 만료 예정</div><div class="k-val">57<small>명</small></div><div class="k-sub">갱신 안내 대상</div></div>
+        </div>
+
+        <div class="a-filters">
+          <div class="a-filters-left chip-row" id="adminMemberFilter">
+            <button class="chip active" data-mef="all" onclick="setAdminMemberFilter('all')">전체</button>
+            <button class="chip" data-mef="이용 중" onclick="setAdminMemberFilter('이용 중')">이용 중</button>
+            <button class="chip" data-mef="체험 중" onclick="setAdminMemberFilter('체험 중')">체험 중</button>
+            <button class="chip" data-mef="만료" onclick="setAdminMemberFilter('만료')">만료</button>
+          </div>
+          <div class="a-filters-right">
+            <input class="mini-input" id="adminMemberSearch" placeholder="닉네임 · 상품 검색" style="width:170px" oninput="renderAdminMembers()">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">👥 회원 · 구독 현황</div>
+              <div class="panel-sub">모든 구독은 전 경주가 아닌 5경주 기준 · 1일 체험은 딱 1경주</div>
+            </div>
+            <span class="badge b-gray" id="adminMemberCount">10명 표시</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>회원 (닉네임)</th>
+                  <th>가입일</th>
+                  <th>이용 서비스</th>
+                  <th>상품</th>
+                  <th>상태</th>
+                  <th>만료 · 종료일</th>
+                  <th style="width:74px">관리</th>
+                </tr>
+              </thead>
+              <tbody id="adminMemberBody"></tbody>
+            </table>
+          </div>
+          <div class="panel-foot">※ 회원 이름·연락처는 표시하지 않으며, 모두 마스킹된 시안 예시 데이터입니다. 실제 결제·환불 연동 없음.</div>
+        </div>
+      </section>
+
+      <!-- ===== ④ 5단 보드판·공지 관리 ===== -->
+      <section class="atab" id="atab-4">
+        <div class="a-head">
+          <div>
+            <h2>④ 5단 보드판·공지 관리</h2>
+            <p>메인 5단 슬라이드 보드판의 제목·문구·노출 상태와 속보·공지를 관리합니다.</p>
+          </div>
+          <div class="a-head-actions">
+            <button class="btn btn-dark btn-sm" onclick="demoToast('보드판 순서 변경은 시안 미리보기에서 제공되지 않습니다.')">순서 편집</button>
+            <button class="btn btn-primary btn-sm" onclick="demoToast('5단 보드판 저장 (로컬 데모) — 실제 저장되지 않습니다.')">보드판 저장</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🖼️ 5단 슬라이드 보드판</div>
+              <div class="panel-sub">슬라이드 1~5 · 제목/문구 편집 · 노출 ON/OFF</div>
+            </div>
+            <span class="badge b-ok" id="slideOnCount">5 / 5 노출 ON</span>
+          </div>
+          <div class="slide-list" id="slideList">
+            <div class="slide-row">
+              <span class="slide-idx">01</span>
+              <div class="slide-thumb" style="background-image:url('assets/slide1.webp')"></div>
+              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="레드마 AI · 레이스픽 전문"></div>
+              <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="REDMA AI OFFICIAL — AI 전개 분석과 퀀트 데이터로 증명하는 오늘의 승부수"></div>
+              <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
+            </div>
+            <div class="slide-row">
+              <span class="slide-idx">02</span>
+              <div class="slide-thumb" style="background-image:url('assets/slide2.webp')"></div>
+              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="일경 픽 오픈 프로모션"></div>
+              <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="JRA · 반에이 12개 구장 — 7일 무료 · 첫 구독 50% 할인"></div>
+              <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
+            </div>
+            <div class="slide-row">
+              <span class="slide-idx">03</span>
+              <div class="slide-thumb" style="background-image:url('assets/slide3.webp')"></div>
+              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="전문가 방송 오픈"></div>
+              <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="퀀트 매니저들이 꾸미는 전문가 방송 — 실시간 픽 & 노하우 대공개"></div>
+              <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
+            </div>
+            <div class="slide-row">
+              <span class="slide-idx">04</span>
+              <div class="slide-thumb" style="background-image:url('assets/slide4.webp')"></div>
+              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="1일 무료 체험 신청"></div>
+              <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="원하는 픽 1종 · 딱 1경주 무료 체험 (체험 비용 0원)"></div>
+              <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
+            </div>
+            <div class="slide-row">
+              <span class="slide-idx">05</span>
+              <div class="slide-thumb" style="background-image:url('assets/slide5.webp');background-position:72% center"></div>
+              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="제1회 퀀트 매니저 선발 대회"></div>
+              <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="2027.01.15(금) 선착순 대모집 — 매니저 활동 · 채널 개설권 · 운용금 지원"></div>
+              <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
+            </div>
+          </div>
+          <div class="panel-foot">※ 슬라이드 문구 변경·노출 토글은 로컬 미리보기 데모에서만 반영됩니다.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">📢 공지 · 속보 관리</div>
+              <div class="panel-sub">상단 공지 및 속보 노출 상태 · 고정(PIN)</div>
+            </div>
+            <span class="badge b-gray" id="noticeCount">5건</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:56px">No.</th>
+                  <th style="width:76px">구분</th>
+                  <th>제목</th>
+                  <th style="width:110px">게시일</th>
+                  <th style="width:86px">고정</th>
+                  <th style="width:100px">노출</th>
+                  <th style="width:76px">관리</th>
+                </tr>
+              </thead>
+              <tbody id="noticeBody"></tbody>
+            </table>
+          </div>
+          <div class="notice-add">
+            <select class="mini-select" id="noticeType"><option>공지</option><option>속보</option><option>이벤트</option></select>
+            <input class="mini-input" id="noticeTitle" placeholder="새 공지 제목을 입력하세요 (시안 미리보기 — 저장되지 않습니다)" style="flex:1;min-width:200px">
+            <button class="btn btn-primary btn-sm" onclick="addNotice()">+ 공지 추가</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ⑤ 라이브 토론·신고 관리 ===== -->
+      <section class="atab" id="atab-5">
+        <div class="a-head">
+          <div>
+            <h2>⑤ 라이브 토론·신고 관리</h2>
+            <p>라이브 토론 채팅을 모니터링하고 신고된 메시지를 숨김·차단 처리합니다. (로컬 데모)</p>
+          </div>
+          <div class="a-head-actions">
+            <button class="btn btn-dark btn-sm" onclick="demoToast('신고 내역 CSV 내보내기는 시안 미리보기에서 제공되지 않습니다.')">⬇ 신고 내역</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">실시간 접속</div><div class="k-val">1,284<small>명</small></div><div class="k-sub">서울 · 부경 · 제주 · 영천 라운지</div></div>
+          <div class="kpi k-teal"><div class="k-label">오늘 메시지</div><div class="k-val">8,412<small>건</small></div><div class="k-sub">자동 숨김 23건 포함</div></div>
+          <div class="kpi k-gold"><div class="k-label">신고 접수</div><div class="k-val">17<small>건</small></div><div class="k-sub">오늘 누적 · 처리 대기 2건</div></div>
+          <div class="kpi"><div class="k-label">차단 회원</div><div class="k-val">4<small>명</small></div><div class="k-sub">광고 · 도박 유도 반복</div></div>
+        </div>
+
+        <div class="split-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">💬 실시간 채팅 모니터링</div>
+                <div class="panel-sub">신고 · 자동 필터에 걸린 메시지 우선 표시</div>
+              </div>
+              <div class="chip-row" id="adminChatFilter">
+                <button class="chip active" data-cf="all" onclick="setAdminChatFilter('all')">전체</button>
+                <button class="chip" data-cf="reported" onclick="setAdminChatFilter('reported')">신고 있음</button>
+                <button class="chip" data-cf="hidden" onclick="setAdminChatFilter('hidden')">숨김됨</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table" id="adminChatTable">
+                <thead>
+                  <tr>
+                    <th style="width:52px">시간</th>
+                    <th style="width:74px">채널</th>
+                    <th style="width:96px">작성자</th>
+                    <th>메시지</th>
+                    <th style="width:50px;text-align:center">신고</th>
+                    <th style="width:76px">상태</th>
+                    <th style="width:118px">조치</th>
+                  </tr>
+                </thead>
+                <tbody id="adminChatBody"></tbody>
+              </table>
+            </div>
+            <div class="panel-foot">※ 채팅·신고·작성자 닉네임은 모두 시안 예시 데이터입니다.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="panel">
+              <div class="panel-head"><div class="panel-title">🛡️ 자동 관리 규칙</div></div>
+              <div class="panel-body" style="display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                  <div><div style="font-size:13px;font-weight:800">욕설·비속어 자동 필터</div><div style="font-size:11.5px;color:var(--dim)">금칙어 포함 시 자동 숨김</div></div>
+                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경 (로컬 데모)')"><span class="track"></span><span class="sw-label">ON</span></label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                  <div><div style="font-size:13px;font-weight:800">신고 3회 누적 자동 숨김</div><div style="font-size:11.5px;color:var(--dim)">운영자 검토 전 임시 숨김</div></div>
+                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경 (로컬 데모)')"><span class="track"></span><span class="sw-label">ON</span></label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                  <div><div style="font-size:13px;font-weight:800">외부 링크 · 광고 차단</div><div style="font-size:11.5px;color:var(--dim)">텔레그램 · URL 유도 메시지 차단</div></div>
+                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경 (로컬 데모)')"><span class="track"></span><span class="sw-label">ON</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title">🚫 차단 사용자</div>
+                <span class="badge b-rej">4명</span>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table" style="min-width:0">
+                  <thead><tr><th>닉네임</th><th>사유</th><th style="width:70px">관리</th></tr></thead>
+                  <tbody id="blockedBody">
+                    <tr><td><b>스팸판매왕**</b></td><td><span class="badge b-rej">광고 5회</span></td><td><button class="btn-mini" onclick="unblockUser(this)">해제</button></td></tr>
+                    <tr><td><b>도박유도**</b></td><td><span class="badge b-rej">신고 4회</span></td><td><button class="btn-mini" onclick="unblockUser(this)">해제</button></td></tr>
+                    <tr><td><b>픽판다**</b></td><td><span class="badge b-wait">광고 3회</span></td><td><button class="btn-mini" onclick="unblockUser(this)">해제</button></td></tr>
+                    <tr><td><b>링크봇**</b></td><td><span class="badge b-rej">외부 링크</span></td><td><button class="btn-mini" onclick="unblockUser(this)">해제</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   레드마 AI 웹 미리보기 — 모든 데이터는 시안 예시 데이터입니다.
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const won = n => n.toLocaleString('ko-KR');
+
+let toastTimer = null;
+function demoToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ---------- global view routing ---------- */
+const VIEWS = ['redma','quant','expert','japan','live','talk'];
+let currentView = 'redma';
+
+function goView(v){
+  if(!VIEWS.includes(v)) v = 'redma';
+  currentView = v;
+  $$('#siteView .view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
+  $$('#siteNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  try{ history.replaceState(null, '', v === 'redma' ? location.pathname + location.search : '#' + v); }catch(e){}
+  window.scrollTo({top:0, behavior:'instant'});
+  if(v === 'live') setLiveMode(liveMode);
+  if(v === 'talk') renderChat();
+}
+
+function openAdmin(tab){
+  tab = Math.min(5, Math.max(1, Number(tab) || 1));
+  $('#siteView').style.display = 'none';
+  $('#adminView').hidden = false;
+  document.body.style.background = '#060912';
+  switchAdminTab(tab);
+  try{ history.replaceState(null, '', '#admin' + (tab === 1 ? '' : '-' + tab)); }catch(e){}
+  window.scrollTo({top:0, behavior:'instant'});
+}
+function closeAdmin(){
+  $('#adminView').hidden = true;
+  $('#siteView').style.display = 'flex';
+  document.body.style.background = '';
+  goView(currentView);
+}
+function switchAdminTab(n){
+  n = Math.min(5, Math.max(1, Number(n) || 1));
+  $$('.atab').forEach(el => el.classList.toggle('active', el.id === 'atab-' + n));
+  $$('#sideNav .side-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.atab) === n));
+  try{ history.replaceState(null, '', '#admin' + (n === 1 ? '' : '-' + n)); }catch(e){}
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ---------- hero carousel ---------- */
+let heroIndex = 0;
+const HERO_LEN = 5;
+let heroTimer = null;
+function setHero(i, restart=true){
+  heroIndex = (i + HERO_LEN) % HERO_LEN;
+  $('#heroTrack').style.transform = 'translateX(-' + (heroIndex * 100) + '%)';
+  $$('#heroDots .hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === heroIndex));
+  $('#heroCount').textContent = String(heroIndex + 1).padStart(2,'0') + ' / 0' + HERO_LEN;
+  if(restart){
+    clearInterval(heroTimer);
+    heroTimer = setInterval(()=>setHero(heroIndex + 1, false), 6500);
+  }
+}
+function heroStep(d){ setHero(heroIndex + d); }
+
+/* ---------- race data (시안 예시 데이터) ---------- */
+const RACES = {
+  '서울': [
+    {r:1, time:'10:35', dist:'1000m', grade:'국6등급', status:'done', st:'확정 · 2-5-8', title:'신마 데뷔 단거리전', ai:[2,5,8], conf:78, open:true},
+    {r:2, time:'11:25', dist:'1200m', grade:'국6등급', status:'done', st:'확정 · 6-1-4', title:'미승리마 첫 승 도전', ai:[6,1,4], conf:81, open:false},
+    {r:3, time:'12:15', dist:'1300m', grade:'국5등급', status:'done', st:'확정 · 4-9-2', title:'선입·추입 혼전 경주', ai:[4,9,2], conf:74, open:false},
+    {r:4, time:'13:45', dist:'1800m', grade:'국3등급', status:'done', st:'확정 · 3-7-1', title:'장거리 스태미나 대결', ai:[3,7,1], conf:79, open:true},
+    {r:5, time:'14:20', dist:'1400m', grade:'혼4등급', status:'live', st:'발주 12분 전', title:'스피드·추입 정면 승부전', ai:[3,7,1], conf:82, open:true},
+    {r:6, time:'14:55', dist:'1200m', grade:'혼4등급', status:'soon', st:'발주 47분 전', title:'스피드 스프린터 격돌', ai:[4,2,8], conf:85, open:true},
+    {r:7, time:'15:30', dist:'1400m', grade:'국4등급', status:'soon', st:'발주 1시간 22분 전', title:'중단거리 밸런스 승부', ai:[1,6,9], conf:79, open:false},
+    {r:8, time:'16:05', dist:'1700m', grade:'국3등급', status:'soon', st:'발주 1시간 57분 전', title:'장거리 지구력 테스트', ai:[5,3,7], conf:76, open:false},
+    {r:9, time:'16:40', dist:'1200m', grade:'혼3등급', status:'soon', st:'발주 2시간 32분 전', title:'핸디캡 단거리 격전', ai:[8,4,1], conf:83, open:false},
+    {r:10, time:'17:10', dist:'1800m', grade:'2등급', status:'soon', st:'발주 3시간 2분 전', title:'상위군 장거리 메인전', ai:[2,7,10], conf:88, open:false},
+    {r:11, time:'17:35', dist:'2000m', grade:'1등급', status:'soon', st:'발주 3시간 27분 전', title:'서울 최강자전 (1등급)', ai:[3,6,1], conf:90, open:false},
+    {r:12, time:'18:00', dist:'1400m', grade:'국4등급', status:'soon', st:'발주 3시간 52분 전', title:'마지막 피날레 핸디캡', ai:[7,2,5], conf:72, open:false}
+  ]
+};
+function genRegionRaces(track, total, baseHour){
+  const dists = ['1000m','1200m','1300m','1400m','1600m','1700m','1800m'];
+  const grades = ['국6등급','국5등급','혼4등급','국4등급','국3등급','2등급','1등급'];
+  const arr = [];
+  for(let r=1; r<=total; r++){
+    const mins = baseHour * 60 + (r - 1) * 35;
+    const hh = String(Math.floor(mins / 60)).padStart(2,'0');
+    const mm = String(mins % 60).padStart(2,'0');
+    const g1 = ((r*3) % 9) + 1, g2 = ((r*3 + 2) % 9) + 1, g3 = ((r*3 + 5) % 9) + 1;
+    const conf = 72 + ((r*7) % 20);
+    arr.push({
+      r, time: hh + ':' + mm,
+      dist: dists[(r-1) % dists.length],
+      grade: grades[Math.min(grades.length-1, Math.floor((r-1)/2))],
+      status: r <= 2 ? 'done' : r === 3 ? 'live' : 'soon',
+      st: r <= 2 ? '확정' : r === 3 ? '발주 임박' : hh + ':' + mm + ' 발주',
+      title: track + ' ' + r + '경주 ' + (r >= total - 1 ? '메인 승부전' : '정규 경주'),
+      ai: [g1, g2, g3], conf,
+      open: (r === 1 || r === 4)
+    });
+  }
+  return arr;
+}
+RACES['부경'] = genRegionRaces('부경', 8, 12);
+RACES['제주'] = genRegionRaces('제주', 8, 13);
+RACES['영천'] = genRegionRaces('영천', 8, 13);
+
+const TRACK_META = {
+  '서울': {total:12, desc:'서울 12경주'},
+  '부경': {total:8, desc:'부경 8경주'},
+  '제주': {total:8, desc:'제주 8경주'},
+  '영천': {total:8, desc:'영천 8경주'}
+};
+let pubTrack = '서울';
+
+function pickMarkup(nums, conf, isOpen, openLabel){
+  if(isOpen){
+    return '<div class="rc-pick open">' +
+      '<div class="rc-pick-label"><span>🤖 AI 추천 마번</span><span class="free">' + openLabel + '</span></div>' +
+      '<div class="rc-nums">' + nums.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
+      '</div>';
+  }
+  return '<div class="rc-pick locked">' +
+    '<div class="rc-pick-label"><span>🤖 AI 추천 마번</span><span>잠금</span></div>' +
+    '<div style="position:relative">' +
+      '<div class="rc-nums masked" aria-hidden="true">' + nums.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
+      '<div class="rc-lock" style="position:absolute;left:0;top:50%;transform:translateY(-50%)">🔒 5경주 패스 구독 후 공개</div>' +
+    '</div>' +
+    '</div>';
+}
+function raceCardHTML(track, race, opts){
+  opts = opts || {};
+  const stCls = race.status === 'done' ? 'st-done' : race.status === 'live' ? 'st-live' : 'st-soon';
+  const stTxt = race.status === 'done' ? (opts.isOpen ? race.st : '확정') : race.st;
+  const isOpen = !!opts.isOpen;
+  const openLabel = opts.openLabel || '공개';
+  return '<article class="race-card' + (isOpen ? ' unlocked' : '') + '">' +
+    (isOpen && opts.trial ? '<span class="rc-trial-flag">🎁 1일 무료 체험 · 딱 1경주</span>' : '') +
+    '<div class="rc-top">' +
+      '<div><div class="rc-track">' + track + ' RACE</div><div class="rc-round">' + track + ' ' + race.r + 'R</div></div>' +
+      '<span class="rc-status ' + stCls + '">' + (race.status === 'live' ? '<i class="pulse"></i>' : '') + stTxt + '</span>' +
+    '</div>' +
+    '<div class="rc-info"><b>' + race.time + '</b><span class="sep">·</span><span>' + race.dist + '</span><span class="sep">·</span><span>' + race.grade + '</span></div>' +
+    '<div class="rc-title">' + race.title + '</div>' +
+    pickMarkup(race.ai, race.conf, isOpen, openLabel) +
+    '<div class="rc-conf"><span>AI 신뢰도</span><span class="bar"><i style="width:' + race.conf + '%"></i></span><b>' + race.conf + '%</b></div>' +
+  '</article>';
+}
+
+function renderPublicRaces(){
+  const list = RACES[pubTrack] || [];
+  const meta = TRACK_META[pubTrack];
+  $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · ' + pubTrack + ' 경마장';
+  $('#raceSecSub').textContent = pubTrack + ' ' + meta.total + '경주 · 카드를 누르면 상세 출마표와 AI 분석을 볼 수 있습니다 (시안)';
+  $('#raceGrid').innerHTML = list.map(race => {
+    const isTrial = pubTrack === '서울' && race.r === 1;
+    return raceCardHTML(pubTrack, race, {isOpen: isTrial, trial: isTrial, openLabel: '무료 체험 공개'});
+  }).join('');
+}
+function setTrack(track){
+  if(!RACES[track]) return;
+  pubTrack = track;
+  $$('#trackChips .chip').forEach(c => c.classList.toggle('active', c.dataset.track === track));
+  renderPublicRaces();
+}
+
+/* ---------- quant managers ---------- */
+const QNAMES = ['알파터프','퀀트제왕','EV헌터','시그마레이스','데이터마왕','켈리공식','배당스나이퍼','백테스트랩','포아송픽','샤프레이싱',
+  '모멘텀99','언더밸류','오즈메이커','델타트랙','베타질주','감마복승','뉴럴터프','벡터기수','매트릭스픽','로그수익',
+  '프랙탈마','코사인런','아비트라지','몬테카를로','시계열승부','마코프체인','베이즈예상','회귀분석가','하이브리드Q','제로리스크'];
+const QSTYLES = ['배당왜곡 EV','삼복승 헌터','축마 고정형','쌍승 역배당','켈리 비중배분'];
+const QPRO = new Set([0,1,4,5,9,10,14,16,22,25]);
+const QEXPERT = new Set([2,6,8,12,15,19,24,28]);
+const QPENDING = new Set([12,19,28]);
+
+const QUANT_MANAGERS = QNAMES.map((name, i) => {
+  const rank = i + 1;
+  const roi = Number((218.5 - i * 4.3).toFixed(1));
+  const hit = 58 - (i % 14);
+  const followers = Math.max(42, 1480 - i * 44 + (i % 3) * 19);
+  const g1 = ((i*3) % 9) + 1, g2 = ((i*3 + 2) % 9) + 1, g3 = ((i*3 + 5) % 9) + 1;
+  const fund = Math.max(1000, 8500 - i * 210);
+  const prize = Math.round(fund * (roi / 100));
+  const grade = QPRO.has(i) ? '프로' : (QEXPERT.has(i) ? '전문위원' : '세미');
+  const approval = QPENDING.has(i) ? '검토 중' : '승인 완료';
+  return {
+    id:'qm_' + rank, rank, name, grade, style: QSTYLES[i % QSTYLES.length],
+    roi, hit, followers, fund, prize, approval,
+    todayPick: '서울 ' + ((i % 7) + 5) + 'R · ' + g1 + '-' + g2 + '-' + g3
+  };
+});
+let quantFilter = 'all';
+let quantShowAll = false;
+const followedManagers = new Set();
+
+function gradeBadge(grade){
+  if(grade === '프로') return '<span class="badge b-pro">🏆 프로</span>';
+  if(grade === '전문위원') return '<span class="badge b-expert">🎙️ 전문위원</span>';
+  return '<span class="badge b-semi">세미</span>';
+}
+function renderManagers(){
+  let list = QUANT_MANAGERS.slice();
+  if(quantFilter === 'following'){
+    list = list.filter(m => followedManagers.has(m.id));
+  } else if(quantFilter !== 'all'){
+    list = list.filter(m => m.grade === quantFilter);
+  }
+  if(quantFilter === 'all' && !quantShowAll) list = list.slice(0, 10);
+  const title = quantFilter === 'all' ? ('🏆 퀀트 매니저 ' + (quantShowAll ? '전체 30명' : 'TOP 10'))
+    : quantFilter === 'following' ? '⭐ 팔로잉 매니저' : ('🏆 퀀트 매니저 · ' + quantFilter);
+  $('#quantSecTitle').textContent = title;
+  $('#myFollowCount').textContent = followedManagers.size;
+
+  if(list.length === 0){
+    $('#quantBody').innerHTML = '<tr><td colspan="8" style="padding:34px 14px;text-align:center;color:var(--dim)">아직 팔로우한 매니저가 없습니다. <b style="color:#CBD5E1">전체 순위</b>에서 매니저를 팔로우해 보세요. (시안)</td></tr>';
+  } else {
+    $('#quantBody').innerHTML = list.map(m => {
+      const isF = followedManagers.has(m.id);
+      const rCls = m.rank <= 3 ? ' r' + m.rank : '';
+      const pickHTML = isF
+        ? '<span class="pick-cell open">' + m.todayPick + ' · 구독 중</span>'
+        : '<span class="pick-cell"><span class="lock">🔒</span>' + m.todayPick.split(' · ')[0] + ' · 마번 5경주 구독 후 공개</span>';
+      return '<tr>' +
+        '<td><span class="rank-badge' + rCls + '">' + m.rank + '</span></td>' +
+        '<td><div class="mgr-name">' + m.name + '</div><div class="mgr-style">' + m.style + '</div></td>' +
+        '<td>' + gradeBadge(m.grade) + '</td>' +
+        '<td>' + pickHTML + '</td>' +
+        '<td class="num" style="text-align:right">' + won(m.fund) + '만원</td>' +
+        '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
+        '<td class="roi" style="text-align:right">' + m.roi.toFixed(1) + '%</td>' +
+        '<td><button class="btn-mini' + (isF ? ' gold' : ' primary') + '" onclick="toggleFollow(\'' + m.id + '\')">' + (isF ? '팔로잉 ✓' : '+ 팔로우') + '</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+  const moreBtn = $('#quantMoreBtn');
+  if(moreBtn){
+    moreBtn.style.display = quantFilter === 'all' ? '' : 'none';
+    moreBtn.textContent = quantShowAll ? '퀀트 매니저 TOP 10만 보기 ↑' : '퀀트 매니저 하위 모두 보기 (30명) ↓';
+  }
+  $('#quantFoot').textContent = '환수율 = 적중 상금 ÷ 운용금 기준 · 5경주 기준 · 총 ' + list.length + '명 표시 · 시안 예시 데이터';
+}
+function setQuantFilter(f){
+  quantFilter = f;
+  $$('#quantFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.qf === f));
+  renderManagers();
+}
+function toggleQuantMore(){
+  quantShowAll = !quantShowAll;
+  renderManagers();
+}
+function toggleFollow(id){
+  const m = QUANT_MANAGERS.find(x => x.id === id);
+  if(!m) return;
+  if(followedManagers.has(id)){
+    followedManagers.delete(id);
+    demoToast(m.name + ' 팔로우를 해제했습니다 (로컬 데모)');
+  } else {
+    followedManagers.add(id);
+    demoToast('⭐ ' + m.name + ' 팔로우 — 5경주 기준 구독 (시안 미리보기, 실제 결제 없음)');
+  }
+  renderManagers();
+}
+
+/* ---------- experts ---------- */
+const EXPERTS = [
+  {rank:1, name:'디바이', media:'image', roi:'445.8%', hit:'62%', pick:'서울 5R 3-7 복승 주력'},
+  {rank:2, name:'조훈현AI', media:'voice', roi:'317.4%', hit:'58%', pick:'부경 3R 5축-2,8'},
+  {rank:3, name:'찬이형님', media:'image', roi:'279.0%', hit:'54%', pick:'서울 5R 3-7-1 삼복'},
+  {rank:4, name:'천상대간', media:'voice', roi:'194.2%', hit:'49%', pick:'제주 4R 6-4-10 박스'},
+  {rank:5, name:'버드나무', media:'image', roi:'168.5%', hit:'51%', pick:'영천 2R 1-3 쌍승'},
+  {rank:6, name:'오룡', media:'voice', roi:'128.9%', hit:'48%', pick:'장거리 삼복승 고배당 공략'},
+  {rank:7, name:'백토', media:'image', roi:'119.2%', hit:'56%', pick:'서울 단거리 강세'},
+  {rank:8, name:'분당갑부', media:'voice', roi:'112.4%', hit:'45%', pick:'기수·조교사 조합'},
+  {rank:9, name:'대라마선', media:'image', roi:'108.7%', hit:'50%', pick:'안정형 복승 위주'}
+];
+let expertFilter = 'ALL';
+function renderExperts(){
+  const list = expertFilter === 'ALL' ? EXPERTS : EXPERTS.filter(e => e.media === expertFilter);
+  $('#expertGrid').innerHTML = list.map(e => {
+    const rCls = e.rank <= 3 ? ' r' + e.rank : '';
+    const mediaBadge = e.media === 'image'
+      ? '<span class="badge b-media-image">🖼️ 이미지 기반 픽</span>'
+      : '<span class="badge b-media-voice">🎙️ 음성 녹음 픽</span>';
+    return '<article class="expert-card">' +
+      '<div class="ec-top"><span class="rank-badge' + rCls + '">' + e.rank + '</span>' + mediaBadge + '</div>' +
+      '<div><div class="ec-name">' + e.name + '</div><div class="ec-role">🎙️ 전문위원 · ' + (e.media === 'image' ? '이미지 기반 픽' : '음성 녹음 픽') + '</div></div>' +
+      '<div class="ec-stats">' +
+        '<div class="ec-stat"><span>환수율</span><b class="roi">' + e.roi + '</b></div>' +
+        '<div class="ec-stat"><span>적중률</span><b>' + e.hit + '</b></div>' +
+      '</div>' +
+      '<div class="ec-pick">오늘의 픽 · ' + e.pick + '<span class="blk">🔒 구독 전 마번 가림 · 5경주 기준</span></div>' +
+      '<div class="ec-foot"><span>전문위원 5경주 이용권 5,900원</span><button class="btn-mini primary" onclick="demoToast(\'' + e.name + ' 전문위원 구독 안내 — 시안 미리보기, 실제 결제 없음\')">구독 안내</button></div>' +
+    '</article>';
+  }).join('');
+}
+function setExpertFilter(f){
+  expertFilter = f;
+  $$('#expertFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.em === f));
+  renderExperts();
+}
+
+/* ---------- japan picks ---------- */
+const JAPAN_TRACKS = [
+  {name:'도쿄', label:'도쿄(12R)'},
+  {name:'나카야마', label:'나카야마(12R)'},
+  {name:'한신', label:'한신(12R)'},
+  {name:'교토', label:'교토(12R)'},
+  {name:'주쿄', label:'주쿄(12R)'},
+  {name:'니가타', label:'니가타(12R)'},
+  {name:'고쿠라', label:'고쿠라(12R)'},
+  {name:'삿포로', label:'삿포로(12R)'},
+  {name:'오이', label:'오이(야간)'},
+  {name:'가와사키', label:'가와사키(지방)'},
+  {name:'후나바시', label:'후나바시(지방)'},
+  {name:'오비히로', label:'오비히로(반에이)'}
+];
+function genJapanRaces(track){
+  const dists = ['1200m','1400m','1600m','1800m','2000m','2400m'];
+  const grades = ['신마','미승리','1승','2승','3승','오픈'];
+  const arr = [];
+  for(let r=1; r<=12; r++){
+    const mins = 9 * 60 + 50 + (r - 1) * 30;
+    const hh = String(Math.floor(mins / 60)).padStart(2,'0');
+    const mm = String(mins % 60).padStart(2,'0');
+    const g1 = ((r*5 + 1) % 10) + 1, g2 = ((r*5 + 4) % 10) + 1, g3 = ((r*5 + 7) % 10) + 1;
+    const conf = 70 + ((r*11) % 23);
+    arr.push({
+      r, time: hh + ':' + mm, dist: dists[(r-1) % dists.length],
+      grade: grades[Math.min(grades.length-1, Math.floor((r-1)/2))],
+      status: r <= 2 ? 'done' : r === 3 ? 'live' : 'soon',
+      st: r <= 2 ? '확정' : r === 3 ? '발주 임박' : hh + ':' + mm + ' 발주',
+      title: track + ' ' + r + 'R ' + (r === 12 ? '메인 경주' : '일반 경주'),
+      ai: [g1, g2, g3], conf, open: false
+    });
+  }
+  return arr;
+}
+let japanTrack = '도쿄';
+let japanRaceCache = {};
+function renderJapanTracks(){
+  $('#japanTracks').innerHTML = JAPAN_TRACKS.map(t =>
+    '<button class="chip' + (t.name === japanTrack ? ' active' : '') + '" onclick="selectJapanTrack(\'' + t.name + '\')">' + t.label + '</button>'
+  ).join('');
+}
+function renderJapanRaces(){
+  if(!japanRaceCache[japanTrack]) japanRaceCache[japanTrack] = genJapanRaces(japanTrack);
+  const races = japanRaceCache[japanTrack];
+  $('#japanSecTitle').textContent = '🇯🇵 ' + japanTrack + ' 경마장 · 1R ~ 12R';
+  $('#japanGrid').innerHTML = races.map(race => raceCardHTML(japanTrack, race, {isOpen:false})).join('');
+}
+function selectJapanTrack(name){
+  japanTrack = name;
+  renderJapanTracks();
+  renderJapanRaces();
+}
+
+/* ---------- quant live ---------- */
+const LIVE_LIST = [
+  {host:'알파터프 (1위)', viewers:'1,420명', race:'서울 5R · 추천 3번 · 7번', title:'알파터프의 서울 5R 핵심 픽 & 스퍼트 노하우', desc:'“저 퀀트 매니저만 믿고 5경주 3번, 7번 따라오세요. 파이팅!” — 방송에서 자세한 근거를 확인하세요. (시안 예시 데이터)'},
+  {host:'퀀트제왕 (2위)', viewers:'1,105명', race:'서울 7R · 추천 1번 · 6번', title:'퀀트제왕의 중단거리 EV 모델 브리핑', desc:'중단거리 경주에서 배당 흐름과 기대값이 어긋나는 구간을 짚어 보는 라이브. (시안 예시 데이터)'},
+  {host:'EV헌터 (3위)', viewers:'864명', race:'부경 3R · 추천 5번 · 2번', title:'EV헌터의 배당 왜곡 구간 공략', desc:'인기마에 쏠린 배당 사이에서 저평가 복병마를 찾는 기준을 공유합니다. (시안 예시 데이터)'},
+  {host:'시그마레이스 (4위)', viewers:'612명', race:'제주 4R · 추천 6번 · 4번', title:'시그마레이스의 다습 주로 패턴 분석', desc:'주로 함수율 변화에 따른 선행·추입 유불리 데이터를 설명합니다. (시안 예시 데이터)'},
+  {host:'데이터마왕 (5위)', viewers:'540명', race:'영천 2R · 추천 1번 · 3번', title:'데이터마왕의 현장 조교 체크 포인트', desc:'새벽 조교 움직임에서 눈에 띈 복병마를 짚어 보는 방송입니다. (시안 예시 데이터)'}
+];
+const VOD_LIST = [
+  {title:'퀀트제왕 — 주말 12경주 EV 모델링 실전', sub:'VOD 18:24 · 조회 3,840회', desc:'지난주 서울·부경 20경주 백테스트 결과와 환수율 210%를 기록한 삼복승 조합 공식 공개 방송입니다.'},
+  {title:'EV헌터 — 고배당 복승·삼복승 축마 선별법', sub:'VOD 24:10 · 조회 2,910회', desc:'선행마 경합 구도에서 복병마를 찾는 퀀트 필터링 기준을 실제 출마표로 설명합니다.'},
+  {title:'시그마레이스 — 제주·부경 주로 상태별 배당 패턴', sub:'VOD 15:40 · 조회 1,960회', desc:'습도·주로 함수율 변화에 따른 선행/추입 유불리 데이터 분석 녹화본입니다.'},
+  {title:'데이터마왕 — 11월 대상경주 복기 & 스퍼트 분석', sub:'VOD 21:05 · 조회 4,210회', desc:'11월 주요 대상경주 결승선 200m 구간 랩타임과 배당 적중 복기 영상입니다.'}
+];
+let liveMode = 'live';
+let liveIndex = 0;
+let tvPlaying = false;
+
+function renderLiveList(){
+  $('#liveList').innerHTML = LIVE_LIST.map((it, i) =>
+    '<button class="live-item' + (i === liveIndex ? ' active' : '') + '" onclick="selectLive(' + i + ')">' +
+      '<span class="live-rank">' + (i + 1) + '</span>' +
+      '<span class="live-item-body"><span class="live-item-title">' + it.title + '</span><span class="live-item-sub" style="display:block">' + it.host + ' · ' + it.race + '</span></span>' +
+      '<span class="live-viewers">● ' + it.viewers + '</span>' +
+    '</button>'
+  ).join('');
+}
+function selectLive(i){
+  liveIndex = i;
+  const it = LIVE_LIST[i];
+  $('#tvHost').textContent = it.host + ' · ' + it.viewers + ' 시청';
+  $('#tvRace').textContent = it.race;
+  $('#tvTitle').textContent = it.title;
+  $('#tvDesc').textContent = it.desc;
+  stopTvDemo();
+  renderLiveList();
+  demoToast('📺 ' + it.host + ' 라이브 선택 (시안 예시 데이터)');
+}
+function toggleTvDemo(){
+  tvPlaying = !tvPlaying;
+  const img = $('#tvImg');
+  const overlay = $('#tvOverlay');
+  if(tvPlaying){
+    img.src = 'assets/quant-tv-demo.gif';
+    overlay.style.display = 'none';
+    demoToast('▶ 시안 데모 재생 중 — 실제 영상 스트리밍이 아닙니다.');
+  } else {
+    stopTvDemo();
+  }
+}
+function stopTvDemo(){
+  tvPlaying = false;
+  const img = $('#tvImg');
+  if(img) img.src = 'assets/quant-tv-poster.jpg';
+  const overlay = $('#tvOverlay');
+  if(overlay) overlay.style.display = 'flex';
+}
+function setLiveMode(mode){
+  liveMode = mode;
+  $$('#liveModeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.lm === mode));
+  $('#liveModeLive').style.display = mode === 'live' ? '' : 'none';
+  $('#liveModeVod').style.display = mode === 'vod' ? '' : 'none';
+}
+function renderVod(){
+  $('#vodGrid').innerHTML = VOD_LIST.map(v =>
+    '<button class="vod-card" onclick="demoToast(\'🎬 녹화 영상 재생은 시안 미리보기에서 제공되지 않습니다.\')">' +
+      '<span class="vod-thumb">▶</span>' +
+      '<span><span class="vod-title" style="display:block">' + v.title + '</span><span class="vod-sub" style="display:block">' + v.sub + '</span><span class="vod-desc" style="display:block">' + v.desc + '</span></span>' +
+    '</button>'
+  ).join('');
+}
+
+/* ---------- live talk ---------- */
+const CHAT_DATA = [
+  {room:'서울', user:'겨울바람', badge:'고수', text:'서울 5R 3번 선행 굳히기 각인데요', time:'14:07', likes:12},
+  {room:'서울', user:'천둥소리', badge:'회원', text:'7번 천둥소리 조교 탄력 좋다던데 확인하신 분 계세요?', time:'14:07', likes:8,
+    reply:{user:'마부작침', text:'새벽 조교 영상 보면 걸음이 확실히 가볍습니다. 3-7 복승 축으로 봅니다.', time:'14:08'}},
+  {room:'서울', user:'초보탈출', badge:'새싹', text:'삼복승이랑 삼쌍승 차이 알려주세요 ㅠ', time:'14:08', likes:5,
+    reply:{user:'오룡', text:'삼복승은 1·2·3착 순서 무관, 삼쌍승은 순서까지 맞혀야 해요. 조합계산기에서 확인해 보세요!', time:'14:09'}},
+  {room:'서울', user:'한강바람', badge:'회원', text:'오늘 서울 주로 건조라 선행 마들이 한 번에 안 지치네요', time:'14:09', likes:3},
+  {room:'서울', user:'마부작침', badge:'고수', text:'4R 3-7-1 삼복승 62.4배 적중 흐름 정리해 둔 글 보셨나요?', time:'14:10', likes:9},
+  {room:'서울', user:'승부사킴', badge:'회원', text:'11R 1등급 최강자전은 3번·6번 2강 구도로 봅니다', time:'14:10', likes:6,
+    reply:{user:'백토', text:'동감합니다. 9번은 삼복 노림으로 추천이요.', time:'14:11'}},
+  {room:'부경', user:'부경사랑', badge:'회원', text:'부경 3R 5번 질풍황제 단승 2.1배 인기 1위네요', time:'14:09', likes:4},
+  {room:'부경', user:'서승운팬', badge:'고수', text:'부경은 3R 이후부터 흐름 보이기 시작합니다', time:'14:10', likes:2},
+  {room:'제주', user:'청계산', badge:'회원', text:'제주 다습 주로면 선행이 유리한가요?', time:'14:09', likes:3,
+    reply:{user:'백토', text:'함수율 10% 넘으면 앞선 버티기가 잘 나오는 편입니다.', time:'14:10'}},
+  {room:'제주', user:'한라산맥', badge:'회원', text:'4R 6번 한라별빛 컨디션 좋다는 소문이 있네요', time:'14:10', likes:2},
+  {room:'영천', user:'경북질주', badge:'회원', text:'영천 2R은 1-3 쌍승 조합 많이들 보시나요', time:'14:11', likes:1},
+  {room:'영천', user:'새벽조교', badge:'고수', text:'영천은 내측 게이트 이점이 뚜렷한 날입니다', time:'14:11', likes:2}
+];
+let talkRoom = '서울';
+const localChats = [];
+
+function escHTML(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function badgeClass(b){
+  if(b === '고수') return 'b-wait';
+  if(b === '새싹') return 'b-ok';
+  return 'b-gray';
+}
+function renderChat(){
+  const all = CHAT_DATA.concat(localChats);
+  const list = all.filter(m => m.room === talkRoom);
+  const box = $('#chatList');
+  if(!box) return;
+  box.innerHTML = list.map((m, i) => {
+    let reply = '';
+    if(m.reply) reply = '<div class="chat-reply"><b>' + m.reply.user + '</b> · ' + m.reply.time + '<br>' + m.reply.text + '</div>';
+    return '<div class="chat-msg">' +
+      '<div class="chat-msg-top"><span class="chat-user">' + m.user + '</span><span class="badge ' + badgeClass(m.badge) + '">' + m.badge + '</span><span class="chat-time">' + m.time + '</span></div>' +
+      '<div class="chat-text">' + m.text + '</div>' +
+      '<div class="chat-likes"><button class="chat-like-btn" onclick="likeChat(' + i + ')">👍 ' + m.likes + '</button><span>답글 ' + (m.reply ? 1 : 0) + '</span></div>' +
+      reply +
+    '</div>';
+  }).join('');
+}
+function likeChat(i){
+  const all = CHAT_DATA.concat(localChats).filter(m => m.room === talkRoom);
+  if(all[i]){ all[i].likes++; renderChat(); }
+}
+function setTalkRoom(r){
+  talkRoom = r;
+  $$('#talkRooms .chip').forEach(c => c.classList.toggle('active', c.dataset.room === r));
+  renderChat();
+}
+function sendChat(){
+  const input = $('#chatInput');
+  if(!input) return;
+  const v = input.value.trim();
+  if(!v){ demoToast('메시지를 입력해 주세요. (시안 미리보기)'); return; }
+  localChats.push({room: talkRoom, user:'나', badge:'회원', text: escHTML(v), time:'지금', likes:0});
+  input.value = '';
+  renderChat();
+  const list = $('#chatList');
+  list.scrollTop = list.scrollHeight;
+  demoToast('💬 메시지가 이 화면에만 표시되었습니다 (시안 미리보기 — 저장되지 않음)');
+}
+
+/* ============================================================
+   ADMIN CONSOLE
+   ============================================================ */
+/* ---------- ① picks ---------- */
+let pickService = 'redma';
+let pickRegion = '서울';
+let pickJapanTrack = '도쿄';
+const JAPAN_PICK_CACHE = {};
+
+function buildJapanPickRaces(track){
+  if(JAPAN_PICK_CACHE[track]) return JAPAN_PICK_CACHE[track];
+  const races = genJapanRaces(track).map((r, i) => ({
+    r: r.r, time: r.time, dist: r.dist, grade: r.grade, title: r.title,
+    status: r.status, st: r.st, ai: r.ai.slice(), conf: r.conf,
+    open: i < 2
+  }));
+  JAPAN_PICK_CACHE[track] = races;
+  return races;
+}
+function pickStatusBadge(status){
+  if(status === 'done') return '<span class="badge b-ok">확정</span>';
+  if(status === 'live') return '<span class="badge b-live">● 진행 중</span>';
+  return '<span class="badge b-wait">발주 전</span>';
+}
+function renderAdminPicks(){
+  const isJapan = pickService === 'japan';
+  $('#adminRegionChips').style.display = isJapan ? 'none' : '';
+  $('#adminJapanTrack').style.display = isJapan ? '' : 'none';
+
+  let trackName, races;
+  if(isJapan){
+    trackName = pickJapanTrack;
+    races = buildJapanPickRaces(pickJapanTrack);
+  } else {
+    trackName = pickRegion;
+    races = RACES[pickRegion] || [];
+  }
+  $('#pickPanelTitle').textContent = (isJapan ? '🇯🇵 일경 픽 · ' : '🤖 레드마 AI 픽 · ') + trackName;
+  $('#pickCountBadge').textContent = trackName + ' ' + races.length + '경주';
+  const openCount = races.filter(r => r.open).length;
+
+  $('#pickTbody').innerHTML = races.map((race, idx) => {
+    const inputs = race.ai.map((n, k) =>
+      '<input class="mini-input num" type="number" min="1" max="16" value="' + n + '" data-idx="' + idx + '" data-k="' + k + '" onchange="onPickNum(this)" aria-label="' + trackName + ' ' + race.r + 'R 추천 마번">'
+    ).join('<span class="dash">·</span>');
+    return '<tr id="pickrow-' + idx + '" class="' + (race.open ? '' : 'row-dim') + '">' +
+      '<td><span class="row-idx">' + String(race.r).padStart(2,'0') + '</span></td>' +
+      '<td class="round-cell"><b>' + trackName + ' ' + race.r + 'R</b></td>' +
+      '<td class="num">' + race.time + '</td>' +
+      '<td>' + race.dist + ' <span style="color:var(--dim)">·</span> ' + race.grade + '</td>' +
+      '<td style="max-width:240px;overflow:hidden;text-overflow:ellipsis">' + race.title + '</td>' +
+      '<td><span class="pick-editor">' + inputs + '</span></td>' +
+      '<td>' + pickStatusBadge(race.status) + '</td>' +
+      '<td><label class="switch"><input type="checkbox" ' + (race.open ? 'checked' : '') + ' onchange="onPickToggle(this, ' + idx + ')"><span class="track"></span><span class="sw-label">' + (race.open ? '공개' : '잠금') + '</span></label></td>' +
+      '<td><button class="btn-mini' + (race.open ? ' primary' : '') + '" onclick="savePickRow(' + idx + ')">저장</button></td>' +
+    '</tr>';
+  }).join('');
+  $('#pickTbody').dataset.openCount = openCount;
+  $('#pickTbody').dataset.total = races.length;
+}
+function currentPickRaces(){
+  if(pickService === 'japan') return buildJapanPickRaces(pickJapanTrack);
+  return RACES[pickRegion] || [];
+}
+function onPickNum(inp){
+  const races = currentPickRaces();
+  const idx = Number(inp.dataset.idx), k = Number(inp.dataset.k);
+  let v = Math.max(1, Math.min(16, Number(inp.value) || 1));
+  inp.value = v;
+  if(races[idx]) races[idx].ai[k] = v;
+}
+function onPickToggle(el, idx){
+  const races = currentPickRaces();
+  if(races[idx]) races[idx].open = el.checked;
+  const label = el.parentElement.querySelector('.sw-label');
+  if(label) label.textContent = el.checked ? '공개' : '잠금';
+  const row = document.getElementById('pickrow-' + idx);
+  if(row) row.classList.toggle('row-dim', !el.checked);
+  const btn = row ? row.querySelector('button.btn-mini') : null;
+  if(btn) btn.className = 'btn-mini' + (el.checked ? ' primary' : '');
+  demoToast((pickService === 'japan' ? pickJapanTrack : pickRegion) + ' ' + races[idx].r + 'R 공개 상태를 ' + (el.checked ? '공개' : '잠금') + '로 변경했습니다 (로컬 데모)');
+}
+function savePickRow(idx){
+  const races = currentPickRaces();
+  const race = races[idx];
+  if(!race) return;
+  const track = pickService === 'japan' ? pickJapanTrack : pickRegion;
+  demoToast('💾 ' + track + ' ' + race.r + 'R 추천 마번 ' + race.ai.join(' · ') + ' 저장 (로컬 데모 — 실제 저장되지 않음)');
+}
+function allPickToggle(open){
+  const races = currentPickRaces();
+  races.forEach((race, idx) => {
+    race.open = open;
+    const row = document.getElementById('pickrow-' + idx);
+    if(!row) return;
+    const cb = row.querySelector('.switch input');
+    if(cb) cb.checked = open;
+    const label = row.querySelector('.sw-label');
+    if(label) label.textContent = open ? '공개' : '잠금';
+    row.classList.toggle('row-dim', !open);
+    const btn = row.querySelector('button.btn-mini');
+    if(btn) btn.className = 'btn-mini' + (open ? ' primary' : '');
+  });
+  demoToast('전체 ' + (open ? '공개' : '잠금') + '로 변경했습니다 (로컬 데모)');
+}
+function setPickService(svc){
+  pickService = svc;
+  $$('.svc-tab').forEach(t => t.classList.toggle('active', t.dataset.svc === svc));
+  if(svc === 'japan'){
+    const sel = $('#adminJapanTrack');
+    if(!sel.options.length){
+      sel.innerHTML = JAPAN_TRACKS.map(t => '<option value="' + t.name + '">' + t.label + '</option>').join('');
+    }
+    sel.value = pickJapanTrack;
+  }
+  renderAdminPicks();
+}
+function setPickRegion(region){
+  pickRegion = region;
+  $$('#adminRegionChips .chip').forEach(c => c.classList.toggle('active', c.dataset.region === region));
+  renderAdminPicks();
+}
+function setPickJapanTrack(name){
+  pickJapanTrack = name;
+  renderAdminPicks();
+}
+
+/* ---------- ② managers ---------- */
+let adminMgrFilter = 'all';
+const adminMgrState = QUANT_MANAGERS.map(m => ({approval: m.approval}));
+
+function renderAdminManagers(){
+  const q = ($('#adminMgrSearch') ? $('#adminMgrSearch').value : '').trim();
+  let list = QUANT_MANAGERS.map((m, i) => ({m, i}));
+  if(adminMgrFilter === 'pending') list = list.filter(x => adminMgrState[x.i].approval === '검토 중');
+  else if(adminMgrFilter !== 'all') list = list.filter(x => x.m.grade === adminMgrFilter);
+  if(q) list = list.filter(x => x.m.name.includes(q) || x.m.style.includes(q));
+
+  $('#adminMgrCount').textContent = list.length + '명 표시';
+  $('#adminMgrBody').innerHTML = list.map(({m, i}) => {
+    const st = adminMgrState[i].approval;
+    const stBadge = st === '승인 완료' ? '<span class="badge b-ok">승인 완료</span>' : st === '검토 중' ? '<span class="badge b-wait">검토 중</span>' : '<span class="badge b-rej">반려</span>';
+    const sel = '<select class="mini-select" onchange="onGradeChange(this, ' + i + ')">' +
+      '<option value="프로"' + (m.grade === '프로' ? ' selected' : '') + '>🏆 프로</option>' +
+      '<option value="세미"' + (m.grade === '세미' ? ' selected' : '') + '>세미</option>' +
+      '<option value="전문위원"' + (m.grade === '전문위원' ? ' selected' : '') + '>🎙️ 전문위원</option>' +
+    '</select>';
+    return '<tr id="mgrrow-' + i + '">' +
+      '<td><span class="row-idx">' + String(m.rank).padStart(2,'0') + '</span></td>' +
+      '<td><div class="mgr-name">' + m.name + '</div><div class="sub">오늘 픽 ' + m.todayPick + '</div></td>' +
+      '<td>' + m.style + '</td>' +
+      '<td>' + sel + '</td>' +
+      '<td>' + stBadge + '</td>' +
+      '<td class="num" style="text-align:right">' + won(m.fund) + '만원</td>' +
+      '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
+      '<td class="roi" style="text-align:right">' + m.roi.toFixed(1) + '%</td>' +
+      '<td class="num" style="text-align:right">' + won(m.followers) + '</td>' +
+      '<td style="display:flex;gap:4px"><button class="btn-mini gold" onclick="setApproval(' + i + ', \'승인 완료\')">승인</button><button class="btn-mini" onclick="setApproval(' + i + ', \'반려\')">반려</button></td>' +
+    '</tr>';
+  }).join('') || '<tr><td colspan="10" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 매니저가 없습니다. (시안)</td></tr>';
+}
+function setAdminMgrFilter(f){
+  adminMgrFilter = f;
+  $$('#adminMgrFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.mf === f));
+  renderAdminManagers();
+}
+function onGradeChange(sel, i){
+  const m = QUANT_MANAGERS[i];
+  m.grade = sel.value;
+  demoToast('🏆 ' + m.name + ' 등급을 ' + (sel.value === '프로' ? '🏆 프로' : sel.value === '전문위원' ? '🎙️ 전문위원' : '세미') + '(으)로 변경했습니다 (로컬 데모)');
+}
+function setApproval(i, status){
+  adminMgrState[i].approval = status;
+  renderAdminManagers();
+  demoToast('🏆 ' + QUANT_MANAGERS[i].name + ' 승인 상태: ' + status + ' (로컬 데모)');
+}
+
+/* ---------- ③ members ---------- */
+const MEMBERS = [
+  {nick:'겨울바람**', joined:'2026.11.28', service:'레드마 AI 픽', product:'월간 5경주 패스 (29,000원)', status:'이용 중', expiry:'2026.12.28'},
+  {nick:'마부작침**', joined:'2026.11.30', service:'레드마 AI 픽 + 일경 픽', product:'월간 5경주 패스 (34,000원)', status:'이용 중', expiry:'2027.01.05'},
+  {nick:'초보탈출**', joined:'2026.12.23', service:'레드마 AI 픽', product:'1일 무료 체험 (딱 1경주)', status:'체험 중', expiry:'2026.12.23'},
+  {nick:'청계산**', joined:'2026.12.02', service:'전문위원 · 디바이', product:'전문위원 5경주 이용권 (5,900원)', status:'이용 중', expiry:'2026.12.26'},
+  {nick:'스카이뷰**', joined:'2026.12.05', service:'퀀트매니저 팔로우 · 알파터프', product:'주간 5경주 구독 (9,900원)', status:'이용 중', expiry:'2026.12.25'},
+  {nick:'승부사킴**', joined:'2026.12.23', service:'일경 픽', product:'1일 무료 체험 (딱 1경주)', status:'체험 중', expiry:'2026.12.23'},
+  {nick:'한강바람**', joined:'2026.11.20', service:'레드마 AI 픽', product:'5경주 이용권 (4,900원)', status:'만료', expiry:'2026.12.18'},
+  {nick:'백두산맥**', joined:'2026.12.08', service:'일경 픽', product:'월간 5경주 패스 (34,000원)', status:'이용 중', expiry:'2027.01.08'},
+  {nick:'새벽조교**', joined:'2026.12.23', service:'퀀트매니저 팔로우 · 퀀트제왕', product:'1일 무료 체험 (딱 1경주)', status:'체험 중', expiry:'2026.12.23'},
+  {nick:'복승헌터**', joined:'2026.12.04', service:'레드마 AI 픽', product:'월간 5경주 패스 (29,000원)', status:'이용 중', expiry:'2026.12.30'}
+];
+let adminMemberFilter = 'all';
+function memberBadge(st){
+  if(st === '이용 중') return '<span class="badge b-ok">이용 중</span>';
+  if(st === '체험 중') return '<span class="badge b-wait">체험 중</span>';
+  return '<span class="badge b-gray">만료</span>';
+}
+function renderAdminMembers(){
+  const q = ($('#adminMemberSearch') ? $('#adminMemberSearch').value : '').trim();
+  let list = MEMBERS.slice();
+  if(adminMemberFilter !== 'all') list = list.filter(m => m.status === adminMemberFilter);
+  if(q) list = list.filter(m => m.nick.includes(q) || m.product.includes(q) || m.service.includes(q));
+  $('#adminMemberCount').textContent = list.length + '명 표시';
+  $('#adminMemberBody').innerHTML = list.map(m =>
+    '<tr>' +
+      '<td><b>' + m.nick + '</b></td>' +
+      '<td class="num">' + m.joined + '</td>' +
+      '<td>' + m.service + '</td>' +
+      '<td>' + m.product + '</td>' +
+      '<td>' + memberBadge(m.status) + '</td>' +
+      '<td class="num">' + m.expiry + '</td>' +
+      '<td><button class="btn-mini" onclick="demoToast(\'' + m.nick + ' 회원 상세 — 시안 미리보기\')">상세</button></td>' +
+    '</tr>'
+  ).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 회원이 없습니다. (시안)</td></tr>';
+}
+function setAdminMemberFilter(f){
+  adminMemberFilter = f;
+  $$('#adminMemberFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.mef === f));
+  renderAdminMembers();
+}
+
+/* ---------- ④ board / notices ---------- */
+function onSlideToggle(el){
+  const label = el.parentElement.querySelector('.sw-label');
+  if(label) label.textContent = el.checked ? '노출 ON' : '노출 OFF';
+  const total = $$('#slideList .switch input').length;
+  const on = $$('#slideList .switch input').filter(x => x.checked).length;
+  $('#slideOnCount').textContent = on + ' / ' + total + ' 노출 ON';
+  demoToast('보드판 슬라이드 노출 상태를 변경했습니다 (로컬 데모)');
+}
+const NOTICES = [
+  {type:'공지', title:'12월 4주차 대상경주 출전표 및 배당 업데이트', date:'2026.12.23', pin:true, on:true},
+  {type:'이벤트', title:'일경 픽 런칭 프로모션 — 7일 무료 · 첫 구독 50% 할인', date:'2026.12.22', pin:true, on:true},
+  {type:'속보', title:'서울 5R 발주 12분 전 — 추천 3번 · 7번', date:'2026.12.23', pin:false, on:true},
+  {type:'공지', title:'2027.01.15 제1회 퀀트 매니저 선발 대회 접수 안내', date:'2026.12.20', pin:false, on:true},
+  {type:'공지', title:'라이브 토론 채팅 이용 규칙 안내', date:'2026.12.18', pin:false, on:true}
+];
+function noticeTypeBadge(t){
+  if(t === '속보') return '<span class="badge b-live">속보</span>';
+  if(t === '이벤트') return '<span class="badge b-wait">이벤트</span>';
+  return '<span class="badge b-gray">공지</span>';
+}
+function renderNotices(){
+  $('#noticeBody').innerHTML = NOTICES.map((n, i) =>
+    '<tr class="' + (n.on ? '' : 'row-dim') + '" id="noticerow-' + i + '">' +
+      '<td><span class="row-idx">' + String(i + 1).padStart(2,'0') + '</span></td>' +
+      '<td>' + noticeTypeBadge(n.type) + '</td>' +
+      '<td style="white-space:normal;max-width:420px;font-weight:600">' + n.title + '</td>' +
+      '<td class="num">' + n.date + '</td>' +
+      '<td><label class="switch"><input type="checkbox" ' + (n.pin ? 'checked' : '') + ' onchange="onNoticePin(this, ' + i + ')"><span class="track"></span><span class="sw-label">' + (n.pin ? '고정' : '일반') + '</span></label></td>' +
+      '<td><label class="switch"><input type="checkbox" ' + (n.on ? 'checked' : '') + ' onchange="onNoticeOn(this, ' + i + ')"><span class="track"></span><span class="sw-label">' + (n.on ? '노출' : '숨김') + '</span></label></td>' +
+      '<td><button class="btn-mini" onclick="removeNotice(' + i + ')">삭제</button></td>' +
+    '</tr>'
+  ).join('');
+  $('#noticeCount').textContent = NOTICES.length + '건';
+}
+function onNoticePin(el, i){
+  NOTICES[i].pin = el.checked;
+  renderNotices();
+  demoToast('공지 고정 상태를 변경했습니다 (로컬 데모)');
+}
+function onNoticeOn(el, i){
+  NOTICES[i].on = el.checked;
+  renderNotices();
+  demoToast('공지 노출 상태를 변경했습니다 (로컬 데모)');
+}
+function addNotice(){
+  const titleEl = $('#noticeTitle');
+  const title = titleEl.value.trim();
+  if(!title){ demoToast('공지 제목을 입력해 주세요.'); titleEl.focus(); return; }
+  NOTICES.unshift({type: $('#noticeType').value, title: escHTML(title), date:'2026.12.23', pin:false, on:true});
+  titleEl.value = '';
+  renderNotices();
+  demoToast('📢 공지가 추가되었습니다 (로컬 데모 — 저장되지 않음)');
+}
+function removeNotice(i){
+  NOTICES.splice(i, 1);
+  renderNotices();
+  demoToast('공지를 삭제했습니다 (로컬 데모)');
+}
+
+/* ---------- ⑤ chat moderation ---------- */
+const ADMIN_CHAT = [
+  {time:'14:07', room:'서울 5R', user:'겨울바람', text:'3번 황금질주 선행 굳히기 각 나오는데요', reports:0, state:'normal'},
+  {time:'14:07', room:'서울 5R', user:'한강바람', text:'7번 천둥소리 조교 탄력 좋다던데 확인하신 분?', reports:0, state:'normal'},
+  {time:'14:08', room:'서울 5R', user:'스팸판매왕', text:'[광고] 고배당 픽 무료공유 → 텔레그램 링크', reports:5, state:'hidden'},
+  {time:'14:08', room:'서울 5R', user:'초보탈출', text:'삼복승이랑 삼쌍승 차이 알려주세요 ㅠ', reports:0, state:'normal'},
+  {time:'14:09', room:'부경 3R', user:'부경사랑', text:'5번 질풍황제 단승 2.1배 인기 1위네요', reports:0, state:'normal'},
+  {time:'14:09', room:'제주 4R', user:'청계산', text:'다습 주로면 선행이 유리한가요?', reports:0, state:'normal'},
+  {time:'14:10', room:'서울 5R', user:'도박유도', text:'확실한 적중 픽 판매합니다 문의 주세요', reports:4, state:'hidden'},
+  {time:'14:10', room:'서울 5R', user:'마부작침', text:'오늘 4R 복기 보신 분들은 아실 듯', reports:0, state:'normal'}
+];
+let adminChatFilter = 'all';
+function chatStateBadge(st, reports){
+  if(st === 'hidden') return '<span class="badge b-rej">숨김됨</span>';
+  if(st === 'blocked') return '<span class="badge b-rej">차단됨</span>';
+  if(reports > 0) return '<span class="badge b-wait">신고 접수</span>';
+  return '<span class="badge b-ok">정상</span>';
+}
+function renderAdminChat(){
+  let list = ADMIN_CHAT.map((c, i) => ({c, i}));
+  if(adminChatFilter === 'reported') list = list.filter(x => x.c.reports > 0);
+  else if(adminChatFilter === 'hidden') list = list.filter(x => x.c.state === 'hidden' || x.c.state === 'blocked');
+  $('#adminChatBody').innerHTML = list.map(({c, i}) => {
+    const isHidden = c.state === 'hidden' || c.state === 'blocked';
+    const flag = c.reports > 0;
+    return '<tr id="chatrow-' + i + '" class="' + (flag ? 'row-flag ' : '') + (isHidden ? 'row-hidden' : '') + '">' +
+      '<td class="num">' + c.time + '</td>' +
+      '<td>' + c.room + '</td>' +
+      '<td><b>' + c.user + '**</b></td>' +
+      '<td><div class="msg-text' + (flag ? ' flag' : '') + '">' + c.text + '</div></td>' +
+      '<td style="text-align:center">' + (c.reports > 0 ? '<span class="badge b-rej">' + c.reports + '</span>' : '<span style="color:var(--dim)">0</span>') + '</td>' +
+      '<td>' + chatStateBadge(c.state, c.reports) + '</td>' +
+      '<td><button class="btn-mini" onclick="toggleHideChat(' + i + ')">' + (isHidden ? '해제' : '숨김') + '</button> <button class="btn-mini" ' + (c.state === 'blocked' ? 'disabled style="opacity:.4;cursor:default"' : 'onclick="blockChatUser(' + i + ')"') + '>차단</button></td>' +
+    '</tr>';
+  }).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 메시지가 없습니다. (시안)</td></tr>';
+}
+function setAdminChatFilter(f){
+  adminChatFilter = f;
+  $$('#adminChatFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.cf === f));
+  renderAdminChat();
+}
+function toggleHideChat(i){
+  const c = ADMIN_CHAT[i];
+  if(c.state === 'blocked'){ demoToast('차단된 사용자의 메시지는 해제할 수 없습니다.'); return; }
+  c.state = c.state === 'hidden' ? 'normal' : 'hidden';
+  renderAdminChat();
+  demoToast('메시지를 ' + (c.state === 'hidden' ? '숨김 처리했습니다' : '숨김 해제했습니다') + ' (로컬 데모)');
+}
+function blockChatUser(i){
+  const c = ADMIN_CHAT[i];
+  c.state = 'blocked';
+  renderAdminChat();
+  demoToast('🚫 ' + c.user + ' 님을 차단했습니다 (로컬 데모)');
+}
+function unblockUser(btn){
+  const row = btn.closest('tr');
+  if(row){ row.style.opacity = '.45'; btn.textContent = '해제됨'; btn.disabled = true; }
+  demoToast('차단을 해제했습니다 (로컬 데모)');
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  setHero(0);
+  renderPublicRaces();
+  renderManagers();
+  renderExperts();
+  renderJapanTracks();
+  renderJapanRaces();
+  renderLiveList();
+  renderVod();
+  renderChat();
+  renderAdminPicks();
+  renderAdminManagers();
+  renderAdminMembers();
+  renderNotices();
+  renderAdminChat();
+
+  // hash route
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  if(h.startsWith('admin')){
+    const n = parseInt(h.split('-')[1] || '1', 10) || 1;
+    openAdmin(n);
+  } else if(VIEWS.includes(h)){
+    goView(h);
+  } else {
+    goView('redma');
+  }
+}
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  if(h.startsWith('admin')){
+    const n = parseInt(h.split('-')[1] || '1', 10) || 1;
+    if($('#adminView').hidden) openAdmin(n); else switchAdminTab(n);
+  } else if(VIEWS.includes(h)){
+    if(!$('#adminView').hidden){ $('#adminView').hidden = true; $('#siteView').style.display = 'flex'; }
+    if(currentView !== h) goView(h);
+  }
+});
+boot();
+</script>
+</body>
+</html>
