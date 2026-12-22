@@ -388,7 +388,7 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
 /* ============ live ============ */
 .live-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .tv-stage{position:relative;cursor:pointer;background:#05070D;overflow:hidden}
-.tv-stage img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.tv-stage img,.tv-stage video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
 .tv-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);transition:background .2s ease}
 .tv-stage:hover .tv-overlay{background:rgba(0,0,0,.16)}
 .tv-play{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#fff;padding-left:4px;
@@ -1982,10 +1982,10 @@ body::before{
       <div id="liveModeLive">
         <div class="live-layout">
           <div class="panel">
-            <div class="tv-stage" onclick="toggleTvDemo()">
-              <img id="tvImg" src="assets/quant-tv-poster.jpg" alt="퀀트 라이브 알파터프 서울 5R 브리핑 포스터 (시안)">
-              <div class="tv-overlay" id="tvOverlay"><div class="tv-play">▶</div></div>
-              <span class="tv-live-tag"><i></i> LIVE · 시안 데모</span>
+            <div class="tv-stage">
+              <video id="tvVideo" controls playsinline preload="metadata" poster="assets/quant-tv-poster.jpg" src="assets/alpha-turf-seoul5r-v2-hd.mp4?v=tv2" onended="stopTvDemo()"></video>
+              <div class="tv-overlay" id="tvOverlay" onclick="toggleTvDemo()"><div class="tv-play">▶</div></div>
+              <span class="tv-live-tag" style="pointer-events:none"><i></i> LIVE · 시안 데모</span>
             </div>
             <div class="tv-meta">
               <div class="tv-row">
@@ -2012,7 +2012,7 @@ body::before{
       <div id="liveModeVod" style="display:none">
         <div class="vod-grid" id="vodGrid"></div>
       </div>
-      <div class="data-note">※ 방송 제목·시청자 수·조회수는 모두 <b>시안 예시 데이터</b>입니다. 재생 버튼은 시안 데모 이미지를 보여 주는 용도이며 실제 영상 스트리밍이 아닙니다.</div>
+      <div class="data-note">※ 방송 제목·시청자 수·조회수는 모두 <b>시안 예시 데이터</b>입니다. 재생 버튼은 시안 데모 영상(알파터프 서울 5R 브리핑)을 재생하는 용도이며 실제 라이브 스트리밍이 아닙니다.</div>
     </section>
 
     <!-- ============ VIEW: 라이브 토론 ============ -->
@@ -2958,21 +2958,22 @@ function selectLive(i){
   demoToast('📺 ' + it.host + ' 라이브 선택 (시안 예시 데이터)');
 }
 function toggleTvDemo(){
-  tvPlaying = !tvPlaying;
-  const img = $('#tvImg');
+  const v = $('#tvVideo');
   const overlay = $('#tvOverlay');
-  if(tvPlaying){
-    img.src = 'assets/quant-tv-demo.gif';
-    overlay.style.display = 'none';
-    demoToast('▶ 시안 데모 재생 중 — 실제 영상 스트리밍이 아닙니다.');
+  if(!v) return;
+  if(v.paused){
+    tvPlaying = true;
+    if(overlay) overlay.style.display = 'none';
+    v.play().catch(() => { tvPlaying = false; if(overlay) overlay.style.display = 'flex'; demoToast('▶ 재생을 시작할 수 없습니다. 영상의 ▶ 버튼을 눌러 주세요.'); });
+    demoToast('▶ 알파터프 서울 5R 브리핑 재생 중 — 1080p · 소리 포함');
   } else {
     stopTvDemo();
   }
 }
 function stopTvDemo(){
   tvPlaying = false;
-  const img = $('#tvImg');
-  if(img) img.src = 'assets/quant-tv-poster.jpg';
+  const v = $('#tvVideo');
+  if(v){ v.pause(); try{ v.currentTime = 0; }catch(e){} }
   const overlay = $('#tvOverlay');
   if(overlay) overlay.style.display = 'flex';
 }
