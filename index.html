@@ -2021,11 +2021,11 @@ body::before{
         <div style="position:relative;z-index:1">
           <div class="eyebrow">LIVE TALK · 라이브 토론</div>
           <h2>라이브 토론</h2>
-          <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 서울 5R 라운지에서 <b>1,284명</b>이 대화 중입니다. (시안 예시 데이터)</p>
+          <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다. (시안 예시 데이터)</p>
         </div>
         <div class="ph-stats">
           <div class="ph-stat"><b>1,284</b><span>실시간 접속 (시안)</span></div>
-          <div class="ph-stat"><b>4</b><span>지역 라운지</span></div>
+          <div class="ph-stat"><b>1</b><span>통합 라운지</span></div>
         </div>
       </div>
 
@@ -2033,14 +2033,8 @@ body::before{
         <div class="panel">
           <div class="panel-head">
             <div>
-              <div class="panel-title">💬 서울 5R 라운지</div>
+              <div class="panel-title">💬 통합 라운지</div>
               <div class="panel-sub">실시간 채팅 · 광고·욕설 메시지는 자동 숨김 처리됩니다 (시안)</div>
-            </div>
-            <div class="chip-row" id="talkRooms">
-              <button class="chip active" data-room="서울" onclick="setTalkRoom('서울')">서울</button>
-              <button class="chip" data-room="부경" onclick="setTalkRoom('부경')">부경</button>
-              <button class="chip" data-room="제주" onclick="setTalkRoom('제주')">제주</button>
-              <button class="chip" data-room="영천" onclick="setTalkRoom('영천')">영천</button>
             </div>
           </div>
           <div class="chat-list" id="chatList"></div>
@@ -3016,7 +3010,6 @@ const CHAT_DATA = [
   {room:'영천', user:'경북질주', badge:'회원', text:'영천 2R은 1-3 쌍승 조합 많이들 보시나요', time:'14:11', likes:1},
   {room:'영천', user:'새벽조교', badge:'고수', text:'영천은 내측 게이트 이점이 뚜렷한 날입니다', time:'14:11', likes:2}
 ];
-let talkRoom = '서울';
 const localChats = [];
 
 function escHTML(s){
@@ -3027,16 +3020,18 @@ function badgeClass(b){
   if(b === '새싹') return 'b-ok';
   return 'b-gray';
 }
+function talkAll(){
+  return CHAT_DATA.concat(localChats).sort((a, b) => a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
+}
 function renderChat(){
-  const all = CHAT_DATA.concat(localChats);
-  const list = all.filter(m => m.room === talkRoom);
+  const list = talkAll();
   const box = $('#chatList');
   if(!box) return;
   box.innerHTML = list.map((m, i) => {
     let reply = '';
     if(m.reply) reply = '<div class="chat-reply"><b>' + m.reply.user + '</b> · ' + m.reply.time + '<br>' + m.reply.text + '</div>';
     return '<div class="chat-msg">' +
-      '<div class="chat-msg-top"><span class="chat-user">' + m.user + '</span><span class="badge ' + badgeClass(m.badge) + '">' + m.badge + '</span><span class="chat-time">' + m.time + '</span></div>' +
+      '<div class="chat-msg-top"><span class="chat-user">' + m.user + '</span><span class="badge ' + badgeClass(m.badge) + '">' + m.badge + '</span>' + (m.room ? '<span class="badge b-rej">' + m.room + '</span>' : '') + '<span class="chat-time">' + m.time + '</span></div>' +
       '<div class="chat-text">' + m.text + '</div>' +
       '<div class="chat-likes"><button class="chat-like-btn" onclick="likeChat(' + i + ')">👍 ' + m.likes + '</button><span>답글 ' + (m.reply ? 1 : 0) + '</span></div>' +
       reply +
@@ -3044,20 +3039,15 @@ function renderChat(){
   }).join('');
 }
 function likeChat(i){
-  const all = CHAT_DATA.concat(localChats).filter(m => m.room === talkRoom);
+  const all = talkAll();
   if(all[i]){ all[i].likes++; renderChat(); }
-}
-function setTalkRoom(r){
-  talkRoom = r;
-  $$('#talkRooms .chip').forEach(c => c.classList.toggle('active', c.dataset.room === r));
-  renderChat();
 }
 function sendChat(){
   const input = $('#chatInput');
   if(!input) return;
   const v = input.value.trim();
   if(!v){ demoToast('메시지를 입력해 주세요. (시안 미리보기)'); return; }
-  localChats.push({room: talkRoom, user:'나', badge:'회원', text: escHTML(v), time:'지금', likes:0});
+  localChats.push({room: '', user:'나', badge:'회원', text: escHTML(v), time:'지금', likes:0});
   input.value = '';
   renderChat();
   const list = $('#chatList');
