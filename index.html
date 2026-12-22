@@ -1386,8 +1386,57 @@ body::before{
   .kpi{border-top-width:3px}
 }
 </style>
+<style id="redma-sound-css">
+/* ===== 🔊 사운드 로고 다시 듣기 버튼 (기존 헤더 다크/라이트 토글 옆 · crisp 3D 스타일) ===== */
+.red-sound-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:37px;padding:0;flex:0 0 auto;
+  border-radius:10px;cursor:pointer;white-space:nowrap;
+  border:1px solid rgba(148,163,184,.45);
+  background:linear-gradient(180deg,#2A3650 0%,#1B253A 100%);
+  color:#EAF0FA;font-size:17px;line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 2px 0 rgba(3,6,12,.92), 0 3px 5px rgba(0,0,0,.35);
+  transition:background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+.red-sound-btn:hover{background:linear-gradient(180deg,#33425F 0%,#222E46 100%)}
+.red-sound-btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(0,0,0,.40), 0 1px 0 rgba(3,6,12,.92)}
+.red-sound-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.red-sound-btn.is-playing{
+  border-color:#FCD34D;color:#FCD34D;
+  background:linear-gradient(180deg,#3A2F14 0%,#26200F 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.45), 0 0 0 2px rgba(252,211,77,.45), 0 2px 0 rgba(3,6,12,.92), 0 3px 5px rgba(0,0,0,.35);
+}
+[data-theme="light"] .red-sound-btn{
+  background:linear-gradient(180deg,#FFFFFF 0%,#E8EEF6 100%);
+  border-color:rgba(15,23,42,.28);color:#0F172A;
+  box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.10), 0 2px 0 rgba(15,23,42,.22), 0 3px 5px rgba(15,23,42,.08);
+}
+[data-theme="light"] .red-sound-btn:hover{background:linear-gradient(180deg,#FFFFFF 0%,#EEF2F7 100%)}
+[data-theme="light"] .red-sound-btn.is-playing{
+  border-color:#B45309;color:#6B3406;
+  background:linear-gradient(180deg,#FFE9B5 0%,#FBD878 100%);
+  box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(160,90,0,.30), 0 0 0 2px rgba(180,83,9,.32), 0 2px 0 rgba(120,70,0,.55), 0 3px 5px rgba(15,23,42,.10);
+}
+@media (max-width:980px){
+  .red-sound-btn{width:32px;height:31px;font-size:15px;border-radius:8px}
+}
+@media (max-width:540px){
+  .red-sound-btn{width:26px;height:29px;font-size:14px;border-radius:8px}
+}
+/* 단일 행 헤더에서 메뉴(6버튼)가 빠듯한 좁은 데스크톱 구간: 기존 줄바꿈·가로스크롤을 건드리지 않도록 버튼만 숨김 */
+@media (min-width:1121px) and (max-width:1283px){
+  #redmaSoundBtn{display:none}
+}
+/* 390px 미만(360·375 등)은 한 줄 헤더에 버튼 자리가 없어 기존 헤더 줄바꿈을 지키기 위해 버튼만 숨김 (첫 터치 자동 재생은 그대로 동작) */
+@media (max-width:389px){
+  #redmaSoundBtn{display:none}
+}
+</style>
 </head>
 <body>
+
+<!-- 🔊 레드마 AI 사운드 로고 (레드마! A.I.! · 1.40초 · 2026-12-23 최종 확정본) -->
+<audio id="redmaSoundLogo" src="assets/redmaai-sound-logo.mp3?v=sound1" preload="auto"></audio>
 
 <!-- ======================= PUBLIC SITE ======================= -->
 <div id="siteView" class="site">
@@ -1412,6 +1461,7 @@ body::before{
         <span class="date-chip">2026.12.23 (수)</span>
         <span class="badge b-data">시안 예시 데이터</span>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
+        <button type="button" id="redmaSoundBtn" class="red-sound-btn" aria-label="레드마 AI 사운드 로고 듣기" title="사운드 로고 듣기"><span aria-hidden="true">🔊</span></button>
         <button class="admin-btn" onclick="openAdmin(1)">⚙ ADMIN</button>
       </div>
     </div>
@@ -2508,7 +2558,7 @@ function demoToast(msg){
 const VIEWS = ['redma','quant','expert','japan','live','talk'];
 let currentView = 'redma';
 
-function refreshSite(){ window.location.reload(); }
+function refreshSite(){ try{ sessionStorage.setItem('redma_intro_replay','1'); }catch(e){} window.location.reload(); }
 function applyTheme(t){
   const light = t === 'light';
   if(light) document.documentElement.setAttribute('data-theme','light');
@@ -3395,6 +3445,93 @@ window.addEventListener('hashchange', () => {
   }
 });
 boot();
+
+/* ============================================================
+   🔊 레드마 AI 사운드 로고 (레드마! A.I.! · 1.40초)
+   - 진입 시 1회 재생 시도 → 자동 재생 차단 시 탭 세션 첫 상호작용에 1회 재생
+   - 로고/헤더 새로고침(refreshSite) 또는 🔊 버튼 클릭 시 언제든 다시 재생
+   - ADMIN 화면에서는 자동 재생 생략
+   ============================================================ */
+(function initRedmaSoundLogo(){
+  const audio = document.getElementById('redmaSoundLogo');
+  const btn = document.getElementById('redmaSoundBtn');
+  if(!audio || !btn) return;
+
+  const KEY_PLAYED = 'redma_intro_played';
+  const KEY_REPLAY = 'redma_intro_replay';
+  const store = {
+    get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+    set(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} },
+    del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+  };
+  const isAdmin = () => { const av = document.getElementById('adminView'); return !!(av && !av.hidden); };
+
+  audio.addEventListener('play', () => btn.classList.add('is-playing'));
+  audio.addEventListener('playing', () => btn.classList.add('is-playing'));
+  audio.addEventListener('ended', () => btn.classList.remove('is-playing'));
+  audio.addEventListener('pause', () => btn.classList.remove('is-playing'));
+  audio.addEventListener('error', () => btn.classList.remove('is-playing'));
+
+  function playIntro(){
+    if(isAdmin()) return Promise.resolve(false);
+    try{ audio.currentTime = 0; }catch(e){}
+    let p;
+    try{ p = audio.play(); }catch(e){ btn.classList.remove('is-playing'); return Promise.resolve(false); }
+    if(p && typeof p.then === 'function'){
+      return p.then(() => { store.set(KEY_PLAYED, '1'); return true; })
+              .catch(() => { btn.classList.remove('is-playing'); return false; });
+    }
+    store.set(KEY_PLAYED, '1');
+    return Promise.resolve(true);
+  }
+
+  let armed = false;
+  function onFirstInteract(e){
+    const t = e.target;
+    if(t && t.closest && t.closest('#redmaSoundBtn, .admin-btn, #adminView')) return;
+    if(isAdmin()) return;
+    disarmIntro();
+    if(store.get(KEY_PLAYED) === '1') return;
+    playIntro().then(ok => { if(!ok) armIntro(); });
+  }
+  function armIntro(){
+    if(armed) return;
+    if(store.get(KEY_PLAYED) === '1') return;
+    if(isAdmin()) return;
+    armed = true;
+    document.addEventListener('pointerdown', onFirstInteract, true);
+    document.addEventListener('keydown', onFirstInteract, true);
+  }
+  function disarmIntro(){
+    if(!armed) return;
+    armed = false;
+    document.removeEventListener('pointerdown', onFirstInteract, true);
+    document.removeEventListener('keydown', onFirstInteract, true);
+  }
+
+  /* 🔊 버튼: 세션 가드와 무관하게 currentTime=0 후 즉시 재생 (첫 클릭 리스너와 중복 재생 방지) */
+  btn.addEventListener('pointerdown', e => e.stopPropagation());
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    disarmIntro();
+    try{ audio.currentTime = 0; }catch(err){}
+    btn.classList.remove('is-playing');
+    playIntro();
+  });
+
+  /* 로고/헤더 새로고침으로 들어온 경우 세션 가드를 풀고 다시 재생 */
+  const replay = store.get(KEY_REPLAY) === '1';
+  store.del(KEY_REPLAY);
+  if(isAdmin()) return;
+  if(replay) store.del(KEY_PLAYED);
+
+  /* 1) 페이지 진입 시 1회 play() 시도 (자동 재생 차단 시 조용히 실패) */
+  playIntro().then(ok => {
+    if(ok) return;
+    /* 2) 차단된 경우, 이 탭 세션에서 아직 재생 전이면 첫 상호작용(pointerdown/keydown)에 1회 재생 */
+    if(store.get(KEY_PLAYED) !== '1') armIntro();
+  });
+})();
 </script>
 </body>
 </html>
