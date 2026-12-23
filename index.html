@@ -5553,7 +5553,7 @@ function renderAuth(){
     '<div class="sa-body">' +
       '<div class="sa-tabs"><button class="sa-tab' + (!isSignup ? ' active' : '') + '" onclick="setAuthMode(\'login\')">로그인</button><button class="sa-tab' + (isSignup ? ' active' : '') + '" id="tabSignup" onclick="setAuthMode(\'signup\')">회원가입</button></div>' +
       (authMsg ? '<div class="sa-msg' + (authMsgOk ? ' ok' : '') + '">' + escHTML(authMsg) + '</div>' : '') +
-      '<div class="sa-field"><label>이메일</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>' +
+      '<div class="sa-field"><label>' + (isSignup ? '이메일' : '이메일 (관리자는 admin)') + '</label><input id="authEmail" type="' + (isSignup ? 'email' : 'text') + '" autocomplete="' + (isSignup ? 'email' : 'username') + '" placeholder="' + (isSignup ? 'you@example.com' : '이메일 또는 admin') + '"></div>' +
       (isSignup ? '<div class="sa-field"><label>닉네임 (채팅 표시 이름)</label><input id="authNick" maxlength="20" placeholder="예: 겨울바람"></div>' : '') +
       '<div class="sa-field"><label>비밀번호</label><input id="authPw" type="password" autocomplete="' + (isSignup ? 'new-password' : 'current-password') + '" placeholder="' + (isSignup ? '6자 이상' : '비밀번호') + '" onkeydown="if(event.key===\'Enter\') authSubmit()"></div>' +
       '<div class="sa-actions"><button class="btn btn-primary" id="authSubmitBtn" onclick="authSubmit()">' + (isSignup ? '가입하고 시작하기' : '로그인') + '</button></div>' +
@@ -5568,7 +5568,9 @@ let authBusy = false;
 async function authSubmit(){
   if(authBusy || !sb) return;
   const emailEl = document.getElementById('authEmail'), pwEl = document.getElementById('authPw'), nickEl = document.getElementById('authNick');
-  const e = emailEl ? emailEl.value.trim() : '';
+  const rawEmail = emailEl ? emailEl.value.trim() : '';
+  // 로그인 전용 단축 아이디: 'admin' 입력 시 admin@redmaai.com으로 자동 연결 (회원가입은 이메일 그대로)
+  const e = (authMode !== 'signup' && rawEmail.toLowerCase() === 'admin') ? 'admin@redmaai.com' : rawEmail;
   const pw = pwEl ? pwEl.value : '';
   if(!e || !pw){ authMsg = '이메일과 비밀번호를 입력해 주세요.'; authMsgOk = false; renderAuth(); return; }
   if(authMode === 'signup' && pw.length < 6){ authMsg = '비밀번호는 6자 이상이어야 합니다.'; authMsgOk = false; renderAuth(); return; }
