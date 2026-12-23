@@ -1463,6 +1463,34 @@ body::before{
 .promo-ok:hover{filter:brightness(1.07)}
 .promo-note{flex:1;font-size:12.5px;color:var(--dim)}
 @media (max-width:720px){.promo-eyebrow{padding-right:46px;font-size:12px;letter-spacing:.08em}.promo-title{padding-right:38px}.promo-grid{grid-template-columns:1fr}.promo-title{font-size:23px}.promo-head{padding:20px 18px 14px}.promo-foot{padding:12px 16px 16px}.promo-note{display:none}}
+/* ===== 화이트(라이트) 모드: 신규 서비스 12종 시작 팝업 (고대비 · 다크/라이트 톤 통일) ===== */
+[data-theme="light"] .promo-card{
+  background:radial-gradient(120% 80% at 0% 0%,rgba(225,29,72,.07),transparent 55%),radial-gradient(100% 70% at 100% 0%,rgba(245,185,66,.14),transparent 55%),linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);
+  border-color:rgba(180,83,9,.42);
+  box-shadow:inset 0 1px 0 #FFFFFF, 0 5px 0 rgba(15,23,42,.16), 0 14px 28px rgba(15,23,42,.20);
+}
+[data-theme="light"] .promo-close{background:#FFFFFF;color:#0F172A;border-color:rgba(15,23,42,.24);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.15)}
+[data-theme="light"] .promo-close:hover{background:#E11D48;border-color:#96102F;color:#fff}
+[data-theme="light"] .promo-head{border-bottom-color:rgba(15,23,42,.14)}
+[data-theme="light"] .promo-eyebrow{color:#92400E}
+[data-theme="light"] .promo-eyebrow .dot{background:#E11D48;box-shadow:0 0 0 4px rgba(225,29,72,.15)}
+[data-theme="light"] .promo-title{color:#0F172A}
+[data-theme="light"] .promo-title em{color:#92400E}
+[data-theme="light"] .promo-sub{color:#334155}
+[data-theme="light"] .promo-grid{background:transparent}
+[data-theme="light"] .promo-item{background:#FFFFFF;border-color:rgba(15,23,42,.16);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.08)}
+[data-theme="light"] .promo-item.ready{background:linear-gradient(180deg,#FFF8E6 0%,#FCEFCB 100%);border-color:rgba(180,83,9,.52);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(180,83,9,.28)}
+[data-theme="light"] .promo-num{color:#3A2600;background:linear-gradient(180deg,#FCD34D 0%,#F5B942 100%);border:1px solid rgba(180,83,9,.38);box-shadow:0 1px 0 rgba(180,83,9,.30)}
+[data-theme="light"] .promo-item:not(.ready) .promo-num{color:#334155;background:#E2E8F0;border:1px solid rgba(15,23,42,.14);box-shadow:none}
+[data-theme="light"] .promo-name{color:#0F172A}
+[data-theme="light"] .promo-desc{color:#475569}
+[data-theme="light"] .promo-tag.on{background:#FEF3C7;color:#92400E;border-color:rgba(180,83,9,.45)}
+[data-theme="light"] .promo-tag.soon{background:#EFF6FF;color:#1D4ED8;border-color:rgba(29,78,216,.32)}
+[data-theme="light"] .promo-foot{background:#F8FAFC;border-top-color:rgba(15,23,42,.14)}
+[data-theme="light"] .promo-note{color:#475569}
+[data-theme="light"] .promo-hide{color:#334155}
+[data-theme="light"] .promo-hide input{accent-color:#B45309}
+[data-theme="light"] .promo-ok{background:linear-gradient(180deg,#E11D48 0%,#BE123C 55%,#9F1239 100%);border-color:#96102F;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 2px 0 #6D0A23}
 </style>
 <style id="redma-race-modal-css">
 /* ===== 레드마 AI 경주 카드 클릭 + 상세·패스 선택·구매 모달 (시안) ===== */
@@ -1634,11 +1662,157 @@ body::before{
   .rm-warn{font-size:13px;padding:10px 11px}
 }
 </style>
+<style id="redma-supa-css">
+  /* ===== 실서버(Supabase) 연동 UI: 로그인·내 구독·구매(결제 제외)·관리 편집 ===== */
+  @media (min-width:981px) and (max-width:1420px){ .site-header .date-chip{display:none} }
+  .site-header .header-right{gap:8px}
+  /* ===== PC 헤더 2줄 정리 (겹침 0) : 윗줄 = 로고 ↔ 우측 버튼, 아랫줄 = 6개 메뉴 ===== */
+  @media (min-width:981px){
+    .site-header .header-inner{flex-wrap:wrap;padding:8px 24px;gap:4px 12px}
+    .site-header .header-right{margin-left:auto}
+    .site-header .site-nav{order:3;flex:0 0 100%;width:100%;justify-content:center;overflow:visible;padding:0;margin:0}
+  }
+  .auth-btn{padding:8px 11px;font-size:15px}
+  @media (max-width:1120px){ .auth-btn{padding:7px 10px;font-size:14px} }
+  @media (max-width:540px){ .auth-btn{padding:6px 9px;font-size:13.5px} }
+  .auth-btn{white-space:nowrap}
+  .admin-btn.is-on{border-color:var(--gold,#f5c542);color:var(--gold-2,#ffe08a)}
+  .sa-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px}
+  .sa-head{padding:20px 22px 4px;display:flex;flex-direction:column;gap:6px}
+  .sa-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--gold-2,#ffe08a);text-transform:uppercase}
+  .sa-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime,#c6ff00);display:inline-block}
+  .sa-title{margin:0;font-size:24px;font-weight:900;color:var(--strong,#fff);letter-spacing:-.01em}
+  .sa-sub{margin:0;font-size:14px;color:var(--dim,#a9b0bd);line-height:1.5}
+  .sa-tabs{display:flex;gap:8px}
+  .sa-tab{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.14));background:transparent;color:var(--dim,#a9b0bd);font-weight:800;font-size:15px;cursor:pointer}
+  .sa-tab.active{background:var(--gold,#f5c542);color:#181818;border-color:transparent}
+  .sa-field{display:flex;flex-direction:column;gap:5px}
+  .sa-field label{font-size:13px;font-weight:700;color:var(--dim,#a9b0bd)}
+  .sa-field input{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--input-bg,rgba(255,255,255,.05));color:var(--strong,#fff);font-size:15px;font-weight:600;box-sizing:border-box}
+  .sa-field input:focus{outline:2px solid var(--gold,#f5c542);outline-offset:1px}
+  .sa-msg{font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:10px;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.35);color:#ffb3b3}
+  .sa-msg.ok{background:rgba(70,220,140,.12);border-color:rgba(70,220,140,.35);color:#9ff0c4}
+  .sa-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .sa-actions .btn{flex:1;min-width:120px;justify-content:center}
+  .sa-user{border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+  .sa-user b{font-size:17px;color:var(--strong,#fff)}
+  .sa-user span{font-size:13px;color:var(--dim,#a9b0bd)}
+  .sa-sub-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto}
+  .sa-sub-row{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13.5px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.1));color:var(--strong,#fff)}
+  .sa-sub-row small{color:var(--dim,#a9b0bd);font-size:12px;white-space:nowrap}
+  .sa-note{font-size:12.5px;color:var(--dim,#a9b0bd);line-height:1.45}
+  .buy-head{padding:22px 22px 6px;display:flex;flex-direction:column;gap:8px}
+  .buy-name{font-size:26px;font-weight:900;color:var(--strong,#fff);margin:0}
+  .buy-desc{font-size:15px;color:var(--dim,#a9b0bd);line-height:1.5;margin:0}
+  .buy-price{margin-top:4px;display:flex;align-items:baseline;gap:8px}
+  .buy-price b{font-size:30px;font-weight:900;color:var(--gold-2,#ffe08a)}
+  .buy-price small{font-size:13px;color:var(--dim,#a9b0bd)}
+  .buy-body{padding:6px 22px 4px;display:flex;flex-direction:column;gap:10px}
+  .buy-foot{padding:12px 22px 18px;display:flex;gap:8px;flex-wrap:wrap}
+  .buy-foot .btn{flex:1;min-width:130px;justify-content:center}
+  .buy-done{padding:26px 22px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+  .buy-done .ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:rgba(70,220,140,.16);color:#6df0a8;border:1px solid rgba(70,220,140,.4)}
+  /* ===== 로그인/구독 배지 · 내 구독 모달 · 모바일 헤더 줄바꿈 ===== */
+  .sub-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:900;line-height:1.35;vertical-align:middle;margin-left:2px}
+  .sub-badge.off{background:rgba(148,163,184,.25);color:#cbd5e1;border:1px solid rgba(148,163,184,.45)}
+  .sub-badge.on{background:linear-gradient(180deg,#f7d36b,#e2a626);color:#3a2600;border:1px solid #f7d36b;box-shadow:0 0 0 3px rgba(245,197,66,.18)}
+  [data-theme="light"] .sub-badge.off{background:#E2E8F0;color:#475569;border-color:#CBD5E1}
+  [data-theme="light"] .sub-badge.on{background:linear-gradient(180deg,#f7d36b,#e2a626);color:#3a2600}
+  .sa-t8-line{padding:10px 13px;border-radius:10px;border:1px solid rgba(245,197,66,.4);background:rgba(245,197,66,.1);font-size:14.5px;font-weight:800;color:var(--gold-2,#ffe08a)}
+  [data-theme="light"] .sa-t8-line{background:#FFF8E6;color:#6B4E00;border-color:rgba(180,83,9,.35)}
+  .sa-title .sub-badge{font-size:14px;padding:3px 11px}
+  @media (max-width:640px){
+    .site-header .header-inner{flex-wrap:wrap}
+    .site-header .header-right{flex-wrap:wrap;justify-content:flex-end;width:100%;margin-left:0;order:2;gap:6px}
+    .site-header .site-nav{order:3}
+  }
+    /* ===== 이용 안내 모달 / ADMIN 사용 설명서 (큰 글씨, 다크·라이트 공통) ===== */
+  .guide-card{width:min(860px, calc(100vw - 32px));max-height:88vh}
+  .guide-scroll{max-height:calc(88vh - 40px)}
+  .guide-modal .gd-wrap{padding:26px 30px 30px}
+  .gd-wrap{font-size:17.5px;line-height:1.72;color:var(--strong,#eef2f7);font-weight:500;word-break:keep-all}
+  .gd-title{font-size:27px;font-weight:900;margin:0 0 6px;color:var(--strong,#fff);letter-spacing:-.01em}
+  .gd-h{font-size:22px;font-weight:900;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line,rgba(255,255,255,.14));color:var(--gold-2,#ffe08a)}
+  .gd-h4{font-size:19px;font-weight:900;margin:16px 0 6px;color:var(--strong,#fff)}
+  .gd-p{margin:8px 0}
+  .gd-ol,.gd-ul{margin:8px 0 8px 0;padding-left:24px;display:flex;flex-direction:column;gap:6px}
+  .gd-ol li,.gd-ul li{padding-left:2px}
+  .gd-ul.gd-sub{margin:6px 0 2px;padding-left:20px;gap:4px;list-style:circle}
+  .gd-ul.gd-check{list-style:none;padding-left:4px}
+  .gd-ul.gd-check li{font-weight:700}
+  .gd-tip{margin:12px 0;padding:12px 15px;border-radius:12px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.4);color:var(--strong,#fff);font-weight:700}
+  .gd-sep{border:none;border-top:1px solid var(--line,rgba(255,255,255,.12));margin:20px 0}
+  .gd-ui{display:inline-block;padding:1px 8px;border-radius:7px;background:rgba(245,197,66,.15);border:1px solid rgba(245,197,66,.4);color:var(--gold-2,#ffe08a);font-weight:800;font-size:.94em;line-height:1.55}
+  [data-theme="light"] .gd-wrap{color:#0F172A}
+  [data-theme="light"] .gd-title,[data-theme="light"] .gd-h4{color:#0F172A}
+  [data-theme="light"] .gd-h{color:#92400E}
+  [data-theme="light"] .gd-ui{background:rgba(180,83,9,.12);border-color:rgba(180,83,9,.35);color:#92400E}
+  [data-theme="light"] .gd-tip{background:#FFF8E6;border-color:rgba(180,83,9,.35);color:#6B4E00}
+  @media (max-width:760px){
+    .guide-modal .gd-wrap{padding:22px 18px 24px}
+    .gd-wrap{font-size:16.5px}
+    .gd-title{font-size:23px}
+    .gd-h{font-size:20px}
+    .gd-h4{font-size:18px}
+  }
+    /* ADMIN 픽 관리 표: 1280 데스크톱에서 저장 버튼까지 한 화면에 들어오게 압축 */
+  #pickTable{font-size:14.5px}
+  #pickTable th, #pickTable td{padding:8px 7px;font-size:14px}
+  #pickTable .mini-input{padding:6px 6px;font-size:14px}
+  #pickTable .mini-input.num{width:38px}
+  #pickTable td:nth-child(5){min-width:0!important;width:150px}
+  #pickTable .pick-editor{display:inline-flex;align-items:center;gap:1px}
+  #pickTable .dash{margin:0 1px}
+  #pickTable .row-idx{font-size:13px}
+  #pickTable .switch .sw-label{font-size:11px}
+    /* ADMIN ② 매니저 표 압축: 1280에서 관리 버튼까지 한 화면에 */
+  #atab-2 .admin-table th, #atab-2 .admin-table td{padding:8px 5px;font-size:13.5px}
+  #atab-2 .admin-table .btn-mini{padding:5px 6px;font-size:12px}
+  #atab-2 .pe-today-in{width:78px}
+  #atab-2 .pe-today-in.nums{width:48px}
+  #atab-2 .admin-table .mgr-name{font-size:15px}
+  #atab-2 .admin-table th[style*="168px"]{width:132px!important}
+  #atab-2 .admin-table td:nth-child(6), #atab-2 .admin-table td:nth-child(7){font-size:13px}
+  /* ADMIN ⑤ 채팅 모니터를 한 줄 전체 폭으로 (메시지가 세로로 찌그러지지 않게) */
+  #atab-5 .split-2{grid-template-columns:1fr}
+  #atab-5 #adminChatTable .msg-text{white-space:normal;min-width:220px}
+    /* ADMIN 편집 패널 */
+  .pe-grid{display:flex;flex-direction:column;gap:6px}
+  .pe-row{display:grid;grid-template-columns:44px 44px 1.1fr 1fr 2fr;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.1))}
+  .pe-row.pass-row{grid-template-columns:1.1fr .8fr .9fr 2fr}
+  .pe-row.slide-row{grid-template-columns:38px 1fr 2fr 92px}
+  .pe-num{font-weight:900;color:var(--dim,#a9b0bd);font-size:13px;text-align:center}
+  .pe-row input[type=text],.pe-row input:not([type]){width:100%;padding:7px 8px;border-radius:7px;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--input-bg,rgba(255,255,255,.05));color:var(--strong,#fff);font-size:13px;font-weight:600;box-sizing:border-box}
+  .pe-row .switch{display:flex;align-items:center;gap:6px;justify-content:center}
+  .pe-row .sw-label{font-size:11px;min-width:30px;text-align:center}
+  .pe-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0 10px}
+  .pe-head input{padding:8px 9px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--input-bg,rgba(255,255,255,.05));color:var(--strong,#fff);font-size:13px;font-weight:600}
+  .pe-tabs td{padding-top:8px;padding-bottom:8px}
+  .pe-today-in{width:86px;margin-right:4px}
+  .pe-today-in.nums{width:74px}
+  .bc-list{display:flex;flex-direction:column;gap:8px}
+  .bc-item{border:1px solid var(--line,rgba(255,255,255,.14));border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+  .bc-item .bc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bc-item .bc-key{font-weight:900;color:var(--strong,#fff);font-size:15px}
+  .bc-item .bc-script{font-size:13.5px;color:var(--strong,#fff);line-height:1.5;white-space:pre-wrap}
+  .bc-item .bc-meta{font-size:12px;color:var(--dim,#a9b0bd)}
+  .bc-form textarea{width:100%;min-height:88px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--input-bg,rgba(255,255,255,.05));color:var(--strong,#fff);font-size:14px;font-weight:600;box-sizing:border-box;font-family:inherit;resize:vertical}
+  .bc-form .bc-line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .bc-form .mini-input{min-width:120px}
+  @media (max-width:760px){
+    .pe-row, .pe-row.pass-row, .pe-row.slide-row{grid-template-columns:1fr 1fr}
+    .pe-row .pe-num{text-align:left}
+  }
+</style>
+<!-- Supabase JS v2 (공개 CDN) — 실서버 연동 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 
-<!-- 🔊 레드마 AI 사운드 로고 (레드마! A.I.! · 1.40초 · 2026-12-23 최종 확정본) -->
-<audio id="redmaSoundLogo" src="assets/redmaai-sound-logo.mp3?v=sound4" preload="auto"></audio>
+<!-- 🔊 레드마 AI 사운드 로고 (레드마! A.I.! · 1.40초 · 2026-12-23 최종 확정본)
+     ⏸ 2026-12-23 박태승 님 지시로 사운드 로고 일시 비활성화 — 파일(assets/redmaai-sound-logo.mp3)은 저장소에 그대로 보관.
+     다시 켤 때: 아래 audio·헤더 🔊 버튼 주석 해제 + initRedmaSoundLogo 의 REDMA_SOUND_ON = true -->
+<audio id="redmaSoundLogo" src="assets/redmaai-sound-logo.mp3?v=sound4" preload="none"></audio>
 
 <!-- ======================= PUBLIC SITE ======================= -->
 <div id="siteView" class="site">
@@ -1660,10 +1834,12 @@ body::before{
         <button class="nav-btn" data-view="talk" onclick="goView('talk')">라이브 토론</button>
       </nav>
       <div class="header-right">
+        <button type="button" class="admin-btn guide-btn" id="guideBtn" onclick="openGuide()" aria-label="레드마 AI 이용 안내 열기">📖 이용 안내</button>
+        <button type="button" class="admin-btn auth-btn" id="authBtn" onclick="openAuth()">👤 로그인 / 회원가입</button>
         <span class="date-chip">2026.12.23 (수)</span>
-        <span class="badge b-data">시안 예시 데이터</span>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
-        <button type="button" id="redmaSoundBtn" class="red-sound-btn" aria-label="레드마 AI 사운드 로고 듣기" title="사운드 로고 듣기"><span aria-hidden="true">🔊</span></button>
+        <!-- ⏸ 사운드 로고 일시 비활성화(2026-12-23) — 다시 켤 때 아래 버튼 주석 해제
+        <button type="button" id="redmaSoundBtn" class="red-sound-btn" aria-label="레드마 AI 사운드 로고 듣기" title="사운드 로고 듣기"><span aria-hidden="true">🔊</span></button> -->
         <button class="admin-btn" onclick="openAdmin(1)">⚙ ADMIN</button>
       </div>
     </div>
@@ -1979,9 +2155,9 @@ body::before{
       </div>
 
       <div class="demo-banner">
-        <span>🧪</span>
-        <span><b>로컬 미리보기 시안</b> — 모든 경주·마번·매니저·회원 정보는 <b>시안 예시 데이터</b>이며 실제 결제·베팅·실시간 연동이 없습니다.</span>
-        <button type="button" class="rm-reset-top" id="raceDemoResetBtn" onclick="resetRaceDemo()" title="이 브라우저에 저장된 경주 모달 시안 잠금 해제 상태를 초기화합니다">🧪 시안 초기화</button>
+        <span>⚡</span>
+        <span><b>실서버 연동</b> — 경주·픽·매니저·전문위원·라운지 채팅·ADMIN 수정이 Supabase DB에 저장되어 즉시 반영됩니다. 결제(PG)만 제외한 <b>구독 테스트</b>입니다.</span>
+        <button type="button" class="rm-reset-top" id="raceDemoResetBtn" onclick="resetRaceDemo()" title="내 테스트 구독을 모두 회수합니다">🔄 내 구독 초기화</button>
       </div>
 
       <div class="track-bar">
@@ -2003,7 +2179,7 @@ body::before{
       <div class="plan-strip">
         <div>
           <div class="plan-title">💳 레드마 AI 픽 · 5경주 기준 이용권</div>
-          <div class="plan-desc"><b>5경주 이용권 4,900원</b> · <b>월간 5경주 패스 29,000원</b> — 모든 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
+          <div class="plan-desc" id="planDesc"><b>5경주 이용권 4,900원</b> · <b>월간 5경주 패스 29,000원</b> — 모든 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
         </div>
         <div class="plan-btns">
           <button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다 (시안 예시 데이터)')">1일 무료 체험 신청</button>
@@ -2281,7 +2457,7 @@ body::before{
           </span>
         </button>
         <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 퀀트 라이브 · 라이브 토론.</p>
-        <div class="f-tags"><span class="badge b-data">시안 예시 데이터</span><span class="badge b-gray">로컬 미리보기</span></div>
+        <div class="f-tags"><span class="badge b-data">⚡ 실서버 연동</span><span class="badge b-gray">결제(PG) 제외 · 구독 테스트</span></div>
       </div>
       <div class="f-col">
         <h5>서비스 메뉴</h5>
@@ -2298,17 +2474,18 @@ body::before{
         <p>1일 무료 체험은 원하는 픽 1종 · <b style="color:var(--strong)">딱 1경주</b></p>
         <p>표기 기준: 운용금 · 적중 상금 · 환수율</p>
         <p>등급: 🏆 프로 / 세미 / 🎙️ 전문위원</p>
+        <button type="button" class="f-link" onclick="openGuide()">📖 이용 안내 자세히 보기</button>
       </div>
       <div class="f-col">
         <h5>관리</h5>
-        <p>픽·매니저·회원·보드판·토론 관리는 ADMIN 콘솔에서 확인하세요.</p>
+        <p>픽·매니저·회원·보드판·토론·전화 픽 관리는 ADMIN 콘솔에서 확인하세요.</p>
         <button class="btn btn-gold btn-sm" style="margin-top:4px" onclick="openAdmin(1)">⚙ ADMIN 콘솔 열기</button>
-        <p style="margin-top:12px;color:var(--dim)">로컬 미리보기 시안 v1 · 2026.12.23</p>
+        <p style="margin-top:12px;color:var(--dim)">실서버 연동 v2 · 2026.12.23</p>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 REDMA AI · 레이스픽 전문 — 본 페이지는 로컬 미리보기 시안이며 모든 수치는 시안 예시 데이터입니다. 실제 결제·베팅·실시간 경주 연동이 없습니다.</span>
-      <span>제작: 부스터 · 미리보기 전용</span>
+      <span>© 2026 REDMA AI · 레이스픽 전문 — 경주·픽·라운지·ADMIN은 실서버에 저장됩니다. 결제(PG)·베팅·전화 발신은 제외된 테스트 단계이며, 픽은 참고용 예시 데이터입니다.</span>
+      <span>제작: 부스터</span>
     </div>
   </footer>
 </div>
@@ -2330,9 +2507,11 @@ body::before{
       <button class="side-btn" data-atab="3" onclick="switchAdminTab(3)"><span class="num">03</span>👥 회원·구독</button>
       <button class="side-btn" data-atab="4" onclick="switchAdminTab(4)"><span class="num">04</span>📰 보드판·공지</button>
       <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">05</span>💬 라이브 토론·신고</button>
+      <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">06</span>📞 전화 픽 (T-8)</button>
+      <button class="side-btn" data-atab="7" onclick="switchAdminTab(7)"><span class="num">📘</span>사용 설명서</button>
     </nav>
     <div class="side-foot">
-      <div class="side-note"><b>미리보기 데모</b>모든 데이터는 시안 예시 데이터이며, 변경 사항은 새로고침 시 초기화됩니다. 실제 서버 저장·결제 연동 없음.</div>
+      <div class="side-note"><b>실서버 연동</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 결제(PG)만 제외된 구독 테스트입니다.</div>
       <button class="btn btn-dark btn-sm side-back" onclick="closeAdmin()">← 공개 사이트 보기</button>
     </div>
   </aside>
@@ -2342,12 +2521,12 @@ body::before{
       <div class="admin-top-left">
         <button type="button" class="btn btn-gold admin-home-btn" onclick="closeAdmin()" aria-label="외부 서비스 화면으로 돌아가기">← 사이트로 돌아가기</button>
         <div>
-          <h1>ADMIN 콘솔 <span class="crumb">레드마 AI · 관리자 시안</span></h1>
+          <h1>ADMIN 콘솔 <span class="crumb">레드마 AI · 관리자</span></h1>
         </div>
       </div>
       <div class="admin-top-right">
-        <span class="badge b-data">시안 예시 데이터</span>
-        <span class="badge b-gray">미리보기 데모 · 실제 저장 없음</span>
+        <span class="badge b-data">⚡ DB 실연동</span>
+        <span class="badge b-ok" id="adminWho">관리자</span>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
         <div class="admin-user"><span class="avatar">관</span><span>관리자</span></div>
       </div>
@@ -2359,17 +2538,18 @@ body::before{
         <div class="a-head">
           <div>
             <h2>① 픽 관리</h2>
-            <p>레드마 AI · 일경 픽 경주별 추천 마번을 등록하고 공개 상태를 토글합니다. (로컬 데모)</p>
+            <p>레드마 AI · 일경 픽 경주별 추천 마번을 등록·수정하고 공개(잠금 해제)·무료 체험을 지정합니다. 저장하면 DB에 반영됩니다.</p>
           </div>
           <div class="a-head-actions">
+            <button class="btn btn-primary btn-sm" onclick="addAdminRace()">＋ 경주 추가</button>
             <button class="btn btn-dark btn-sm" onclick="allPickToggle(true)">전체 공개</button>
             <button class="btn btn-dark btn-sm" onclick="allPickToggle(false)">전체 잠금</button>
           </div>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><div class="k-label">오늘 등록 경주</div><div class="k-val">36<small>경주</small></div><div class="k-sub">레드마 AI 4개 지역 합산 (서울 · 부경 · 제주 · 영천)</div></div>
-          <div class="kpi k-teal"><div class="k-label">공개 상태</div><div class="k-val">12<small>공개 / 24 잠금</small></div><div class="k-sub">서울 · 부경 · 제주 · 영천 기준</div></div>
+          <div class="kpi"><div class="k-label">오늘 등록 경주</div><div class="k-val" id="pickKpiTotal">36<small>경주</small></div><div class="k-sub">레드마 AI 4개 지역 합산 (서울 · 부경 · 제주 · 영천)</div></div>
+          <div class="kpi k-teal"><div class="k-label">공개 상태</div><div class="k-val" id="pickKpiOpen">0<small>공개</small></div><div class="k-sub">공개 설정 + 무료 체험 경주</div></div>
           <div class="kpi k-gold"><div class="k-label">일경 픽 구장</div><div class="k-val">12<small>구장</small></div><div class="k-sub">JRA · NAR · 반에이 (구장별 12R)</div></div>
           <div class="kpi"><div class="k-label">오늘 확정 경주</div><div class="k-val">4<small>R</small></div><div class="k-sub">시안 예시 데이터 기준</div></div>
         </div>
@@ -2419,7 +2599,7 @@ body::before{
               <tbody id="pickTbody"></tbody>
             </table>
           </div>
-          <div class="panel-foot">※ 마번·공개 상태 변경은 이 화면에서만 반영되는 로컬 미리보기 데모입니다. 공개 사이트의 잠금 표시와 연동되지 않습니다.</div>
+          <div class="panel-foot">※ 저장을 누르면 <b>redma_races · redma_race_picks</b>에 바로 저장되고, 공개 화면의 잠금 표시·추천 마번이 바로 바뀝니다. (공개 사이트는 DB가 기준)</div>
         </div>
       </section>
 
@@ -2459,7 +2639,7 @@ body::before{
           <div class="panel-head">
             <div>
               <div class="panel-title">🏆 매니저 · 전문위원 목록</div>
-              <div class="panel-sub">등급 셀렉트와 승인 버튼은 로컬 데모에서만 반영됩니다</div>
+              <div class="panel-sub">등급·승인·오늘 픽 변경은 즉시 DB에 저장됩니다 (오늘 픽 칸에서 마번까지 수정 후 저장)</div>
             </div>
             <span class="badge b-gray" id="adminMgrCount">30명 표시</span>
           </div>
@@ -2476,13 +2656,39 @@ body::before{
                   <th style="text-align:right">적중 상금</th>
                   <th style="text-align:right">환수율</th>
                   <th style="text-align:right">팔로워</th>
-                  <th style="width:112px">관리</th>
+                  <th style="width:168px">관리</th>
                 </tr>
               </thead>
               <tbody id="adminMgrBody"></tbody>
             </table>
           </div>
-          <div class="panel-foot">등급 표기: 🏆 프로(대회 우승) / 세미 / 🎙️ 전문위원 · 운용금·적중 상금·환수율은 시안 예시 데이터입니다.</div>
+          <div class="panel-foot">등급 표기: 🏆 프로(대회 우승) / 세미 / 🎙️ 전문위원 · 등급·승인·오늘 픽은 redma_quant_managers · redma_quant_picks 에 저장됩니다.</div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🎙️ 전문위원 관리</div>
+              <div class="panel-sub">환수율·적중률·오늘의 픽 문구 수정 → redma_experts · redma_expert_picks 저장</div>
+            </div>
+            <span class="badge b-gray" id="adminExpertCount">9명</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:46px">순위</th>
+                  <th>이름</th>
+                  <th style="width:120px">픽 방식</th>
+                  <th style="width:96px">환수율</th>
+                  <th style="width:84px">적중률</th>
+                  <th>오늘의 픽 문구 (구독자 공개)</th>
+                  <th style="width:74px">저장</th>
+                </tr>
+              </thead>
+              <tbody id="adminExpertBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -2491,7 +2697,7 @@ body::before{
         <div class="a-head">
           <div>
             <h2>③ 회원·구독 관리</h2>
-            <p>5경주 패스 · 1일 무료 체험(딱 1경주) 현황을 확인합니다. 회원 정보는 마스킹된 시안 예시 데이터입니다.</p>
+            <p>실제 가입 회원의 모의 구독(결제 제외) 목록입니다. 구독을 수동으로 회수하거나 복원할 수 있습니다.</p>
           </div>
           <div class="a-head-actions">
             <button class="btn btn-dark btn-sm" onclick="demoToast('CSV 내보내기는 시안 미리보기에서 제공되지 않습니다.')">⬇ 내보내기</button>
@@ -2499,17 +2705,17 @@ body::before{
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><div class="k-label">5경주 패스 이용 중</div><div class="k-val">1,248<small>명</small></div><div class="k-sub">월간 · 주간 · 5경주 이용권 합산</div></div>
-          <div class="kpi k-gold"><div class="k-label">1일 무료 체험 오늘</div><div class="k-val">386<small>건</small></div><div class="k-sub">픽 1종 · 딱 1경주 한정</div></div>
-          <div class="kpi k-teal"><div class="k-label">오늘 신규 가입</div><div class="k-val">42<small>명</small></div><div class="k-sub">시안 예시 데이터</div></div>
-          <div class="kpi"><div class="k-label">7일 내 만료 예정</div><div class="k-val">57<small>명</small></div><div class="k-sub">갱신 안내 대상</div></div>
+          <div class="kpi"><div class="k-label">이용 중 구독</div><div class="k-val" id="memKpi1">0<small>건</small></div><div class="k-sub">유효 기간 내 · 회수되지 않은 구독</div></div>
+          <div class="kpi k-gold"><div class="k-label">회수된 구독</div><div class="k-val" id="memKpi2">0<small>건</small></div><div class="k-sub">관리자가 수동 회수</div></div>
+          <div class="kpi k-teal"><div class="k-label">가입 회원</div><div class="k-val" id="memKpi3">0<small>명</small></div><div class="k-sub">가입 계정 기준</div></div>
+          <div class="kpi"><div class="k-label">만료된 구독</div><div class="k-val" id="memKpi4">0<small>건</small></div><div class="k-sub">유효 기간 경과</div></div>
         </div>
 
         <div class="a-filters">
           <div class="a-filters-left chip-row" id="adminMemberFilter">
             <button class="chip active" data-mef="all" onclick="setAdminMemberFilter('all')">전체</button>
             <button class="chip" data-mef="이용 중" onclick="setAdminMemberFilter('이용 중')">이용 중</button>
-            <button class="chip" data-mef="체험 중" onclick="setAdminMemberFilter('체험 중')">체험 중</button>
+            <button class="chip" data-mef="회수됨" onclick="setAdminMemberFilter('회수됨')">회수됨</button>
             <button class="chip" data-mef="만료" onclick="setAdminMemberFilter('만료')">만료</button>
           </div>
           <div class="a-filters-right">
@@ -2531,17 +2737,17 @@ body::before{
                 <tr>
                   <th>회원 (닉네임)</th>
                   <th>가입일</th>
-                  <th>이용 서비스</th>
-                  <th>상품</th>
+                  <th>대상</th>
+                  <th>패스 · 상품</th>
                   <th>상태</th>
-                  <th>만료 · 종료일</th>
-                  <th style="width:74px">관리</th>
+                  <th>만료 · 회수일</th>
+                  <th style="width:118px">관리</th>
                 </tr>
               </thead>
               <tbody id="adminMemberBody"></tbody>
             </table>
           </div>
-          <div class="panel-foot">※ 회원 이름·연락처는 표시하지 않으며, 모두 마스킹된 시안 예시 데이터입니다. 실제 결제·환불 연동 없음.</div>
+          <div class="panel-foot">※ 실제 가입 회원의 이메일·닉네임과 모의 구독 기록입니다. 실제 결제·환불 연동은 없습니다.</div>
         </div>
       </section>
 
@@ -2554,7 +2760,7 @@ body::before{
           </div>
           <div class="a-head-actions">
             <button class="btn btn-dark btn-sm" onclick="demoToast('보드판 순서 변경은 시안 미리보기에서 제공되지 않습니다.')">순서 편집</button>
-            <button class="btn btn-primary btn-sm" onclick="demoToast('5단 보드판 저장 (로컬 데모) — 실제 저장되지 않습니다.')">보드판 저장</button>
+            <button class="btn btn-primary btn-sm" onclick="saveSlides()">보드판 저장</button>
           </div>
         </div>
 
@@ -2603,7 +2809,7 @@ body::before{
               <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
             </div>
           </div>
-          <div class="panel-foot">※ 슬라이드 문구 변경·노출 토글은 로컬 미리보기 데모에서만 반영됩니다.</div>
+          <div class="panel-foot">※ 슬라이드 문구·노출 토글은 <b>redma_site_settings 'slides'</b>에 저장되고, 공개 사이트 히어로 보드판에 바로 반영됩니다. (저장 버튼을 누르세요)</div>
         </div>
 
         <div class="panel">
@@ -2632,9 +2838,41 @@ body::before{
           </div>
           <div class="notice-add">
             <select class="mini-select" id="noticeType"><option>공지</option><option>속보</option><option>이벤트</option></select>
-            <input class="mini-input" id="noticeTitle" placeholder="새 공지 제목을 입력하세요 (시안 미리보기 — 저장되지 않습니다)" style="flex:1;min-width:200px">
+            <input class="mini-input" id="noticeTitle" placeholder="새 공지 제목을 입력하세요 (DB에 저장됩니다)" style="flex:1;min-width:200px">
             <button class="btn btn-primary btn-sm" onclick="addNotice()">+ 공지 추가</button>
           </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">📣 신규 서비스 12종 팝업</div>
+              <div class="panel-sub">진입·새로고침 팝업 문구와 12개 항목 ON/OFF · 문구를 수정합니다 → redma_site_settings 'promo' 저장</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <label class="switch"><input type="checkbox" id="promoEnabled" onchange="onPromoToggle(this)"><span class="track"></span><span class="sw-label" id="promoEnabledLabel">ON</span></label>
+              <button class="btn btn-primary btn-sm" onclick="savePromo()">팝업 저장</button>
+            </div>
+          </div>
+          <div class="pe-head">
+            <input type="text" id="promoTitleIn" placeholder="팝업 제목 (강조어 앞부분)" style="flex:1;min-width:200px">
+            <input type="text" id="promoHighlightIn" placeholder="강조어" style="width:110px">
+            <input type="text" id="promoSubIn" placeholder="부제" style="flex:2;min-width:260px">
+          </div>
+          <div class="pe-grid" id="promoAdminList"></div>
+          <div class="panel-foot">※ 저장 즉시 공개 사이트의 팝업에 반영됩니다. (오늘 하루 보지 않기 기능은 기존과 동일)</div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">💳 패스 가격표</div>
+              <div class="panel-sub">경주 구매 모달의 패스 3종 이름·가격·설명 → redma_site_settings 'passes' 저장</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="savePasses()">가격표 저장</button>
+          </div>
+          <div class="pe-grid" id="passAdminList"></div>
+          <div class="panel-foot">※ 저장 즉시 공개 사이트의 구매 모달과 상단 이용권 문구에 반영됩니다.</div>
         </div>
       </section>
 
@@ -2643,7 +2881,7 @@ body::before{
         <div class="a-head">
           <div>
             <h2>⑤ 라이브 토론·신고 관리</h2>
-            <p>라이브 토론 채팅을 모니터링하고 신고된 메시지를 숨김·차단 처리합니다. (로컬 데모)</p>
+            <p>라이브 토론 채팅을 모니터링하고 숨김·차단·삭제 처리합니다. 조치는 즉시 DB에 저장되어 공개 라운지에 반영됩니다.</p>
           </div>
           <div class="a-head-actions">
             <button class="btn btn-dark btn-sm" onclick="demoToast('신고 내역 CSV 내보내기는 시안 미리보기에서 제공되지 않습니다.')">⬇ 신고 내역</button>
@@ -2651,10 +2889,10 @@ body::before{
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><div class="k-label">실시간 접속</div><div class="k-val">1,284<small>명</small></div><div class="k-sub">서울 · 부경 · 제주 · 영천 라운지</div></div>
-          <div class="kpi k-teal"><div class="k-label">오늘 메시지</div><div class="k-val">8,412<small>건</small></div><div class="k-sub">자동 숨김 23건 포함</div></div>
-          <div class="kpi k-gold"><div class="k-label">신고 접수</div><div class="k-val">17<small>건</small></div><div class="k-sub">오늘 누적 · 처리 대기 2건</div></div>
-          <div class="kpi"><div class="k-label">차단 회원</div><div class="k-val">4<small>명</small></div><div class="k-sub">광고 · 도박 유도 반복</div></div>
+          <div class="kpi"><div class="k-label">라운지 전체 메시지</div><div class="k-val" id="chatKpi1">0<small>건</small></div><div class="k-sub">숨김·차단 포함 DB 저장 메시지</div></div>
+          <div class="kpi k-teal"><div class="k-label">공개 메시지</div><div class="k-val" id="chatKpi2">0<small>건</small></div><div class="k-sub">라운지에 정상 표시 중</div></div>
+          <div class="kpi k-gold"><div class="k-label">신고 접수</div><div class="k-val" id="chatKpi3">0<small>건</small></div><div class="k-sub">메시지별 누적 신고 수</div></div>
+          <div class="kpi"><div class="k-label">차단 회원</div><div class="k-val" id="chatKpi4">0<small>명</small></div><div class="k-sub">차단 처리된 작성자</div></div>
         </div>
 
         <div class="split-2">
@@ -2686,7 +2924,7 @@ body::before{
                 <tbody id="adminChatBody"></tbody>
               </table>
             </div>
-            <div class="panel-foot">※ 채팅·신고·작성자 닉네임은 모두 시안 예시 데이터입니다.</div>
+            <div class="panel-foot">※ 실제 회원이 작성한 라운지 메시지입니다. 숨김·차단·삭제는 즉시 DB에 저장되어 공개 라운지에 반영됩니다.</div>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:14px">
@@ -2711,7 +2949,7 @@ body::before{
             <div class="panel">
               <div class="panel-head">
                 <div class="panel-title">🚫 차단 사용자</div>
-                <span class="badge b-rej">4명</span>
+                <span class="badge b-rej" id="blockedCount">0명</span>
               </div>
               <div class="table-wrap">
                 <table class="admin-table" style="min-width:0">
@@ -2728,11 +2966,480 @@ body::before{
           </div>
         </div>
       </section>
+
+      <!-- ===== ⑥ T-8 전화 픽 (문구·예약 상태만 저장) ===== -->
+      <section class="atab" id="atab-6">
+        <div class="a-head">
+          <div>
+            <h2>⑥ 📞 전화 픽 (T-8분)</h2>
+            <p>발주 8분 전 자동 전화 픽 문구와 예약 상태를 입력·미리보기로 저장합니다. <b>실제 전화 발신 API는 이번 범위에서 제외</b>되며, 문구와 예약 상태만 DB(redma_broadcasts)에 저장됩니다.</p>
+          </div>
+          <div class="a-head-actions">
+            <span class="badge b-rej">📵 실제 발신 제외</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">📞 T-8 전화 픽 문구 작성</div>
+              <div class="panel-sub">경주를 고르면 발주 시각 기준 T-8분 예약 시각이 자동 계산됩니다</div>
+            </div>
+            <span class="badge b-gray" id="bcCount">0건 저장</span>
+          </div>
+          <div class="panel-body bc-form">
+            <div class="bc-line">
+              <select class="mini-select" id="bcRace" onchange="onBcRaceChange()" aria-label="경주 선택"></select>
+              <span class="badge b-wait" id="bcCallAt">T-8 시각 —</span>
+              <select class="mini-select" id="bcStatus" aria-label="예약 상태">
+                <option value="draft">작성 중</option>
+                <option value="preview">미리보기 확정</option>
+                <option value="scheduled">예약 (발신은 별도)</option>
+              </select>
+            </div>
+            <textarea id="bcScript" placeholder="예) 안녕하세요, 레드마 AI입니다. 곧 서울 5R 발주입니다. 오늘의 추천 마번은 3번, 7번, 1번입니다. 파이팅!"></textarea>
+            <div class="bc-line" style="margin-top:8px;justify-content:flex-end">
+              <button class="btn btn-primary btn-sm" onclick="saveBroadcast()">💾 문구 저장</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">📋 저장된 전화 픽 문구</div>
+              <div class="panel-sub">미리보기 — 실제 전화는 걸리지 않습니다</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="bc-list" id="bcList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ⑦ 사용 설명서 (ADMIN 콘솔 안에서 바로 보는 관리자 매뉴얼) ===== -->
+      <section class="atab" id="atab-7">
+        <div class="a-head">
+          <div>
+            <h2>📘 ADMIN 사용 설명서</h2>
+            <p>ADMIN 콘솔에서 무엇을 어디서 바꾸고, 공개 사이트 어디에 반영되는지 쉽게 따라 할 수 있게 정리했습니다.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-body">
+            <div class="gd-wrap">
+            <h2 class="gd-title">레드마 AI ADMIN 사용 설명서</h2>
+            <p class="gd-p">이 설명서는 ADMIN 콘솔에서 <strong>어디를 누르고 무엇을 바꾸면 공개 사이트 어디가 바뀌는지</strong>를 쉬운 말로 정리했습니다. 모든 작업은 <strong>① 어디에 있나요? → ② 뭘 누르나요? → ③ 어떻게 바뀌나요?</strong> 순서로 적었습니다.</p>
+            <div class="gd-tip"><strong>꼭 지켜 주세요</strong> : 관리자 비밀번호는 이 문서에 적지 않습니다. 안전하게 보관된 비밀번호 보관함(볼트)에서 확인하시고, 채팅·메모·화면 캡처에 남기지 마세요. 작업을 마치면 반드시 <strong>로그아웃</strong>해 주세요.</div>
+            <hr class="gd-sep">
+            <h3 class="gd-h">1. ADMIN 콘솔 들어가기</h3>
+            <ol class="gd-ol">
+            <li>사이트 오른쪽 위 <strong>⚙ ADMIN</strong> 버튼을 누릅니다. (맨 아래 푸터의 <strong>⚙ ADMIN 콘솔 열기</strong> 도 같은 창을 엽니다)</li>
+            <li>로그인 창이 나오면 <strong>이메일</strong>에 <span class="gd-ui">enterpath1@gmail.com</span> 을 넣습니다.</li>
+            <li><strong>비밀번호</strong>는 비밀번호 보관함(볼트)에 안전하게 저장된 값을 넣고 <strong>로그인</strong> 을 누릅니다.</li>
+            <li>관리자 계정이면 곧바로 <strong>ADMIN 콘솔</strong> 이 열립니다. 관리자가 아닌 계정이면 "관리자 계정으로 로그인해야 열립니다" 안내만 나오고 열리지 않습니다.</li>
+            <li>콘솔 왼쪽 맨 위의 노란 버튼 <strong>← 사이트로 돌아가기</strong> 를 누르면 공개 사이트로 돌아갑니다. (왼쪽 아래 <strong>← 공개 사이트 보기</strong> 도 같은 역할)</li>
+            </li></ol>
+            <h4 class="gd-h4">ADMIN 콘솔 화면 구성</h4>
+            <ul class="gd-ul">
+            <li><strong>왼쪽 사이드바(관리 메뉴)</strong> — 7개:</li>
+            </li></ul>
+            <p class="gd-p">- <span class="gd-ui">01 🎯 픽 관리</span><br>- <span class="gd-ui">02 🏆 매니저·전문위원</span><br>- <span class="gd-ui">03 👥 회원·구독</span><br>- <span class="gd-ui">04 📰 보드판·공지</span><br>- <span class="gd-ui">05 💬 라이브 토론·신고</span><br>- <span class="gd-ui">06 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">📘 사용 설명서</span> (지금 보고 있는 이 설명서가 콘솔 안에 그대로 나옵니다)</p>
+            <ul class="gd-ul">
+            <li><strong>위쪽 맨줄</strong> — 왼쪽에 <strong>← 사이트로 돌아가기</strong> 와 "ADMIN 콘솔", 오른쪽에 <span class="gd-ui">⚡ DB 실연동</span> 표시, 관리자 이름, <strong>☀️ 라이트 / 🌙 다크</strong> 버튼, 관리자 아이콘이 있습니다.</li>
+            <li>공개 사이트에서 바꾼 내용은 <strong>저장하는 순간 바로</strong> 공개 사이트에 반영됩니다. 공개 사이트를 새로고침하면 확실히 확인할 수 있습니다.</li>
+            </li></ul>
+            <hr class="gd-sep">
+            <h3 class="gd-h">2. 01 픽 관리 — 경주·AI 픽 등록·수정</h3>
+            <h4 class="gd-h4">2-1. 어디에 있나요?</h4>
+            <p class="gd-p">왼쪽 메뉴 맨 위 <strong>01 🎯 픽 관리</strong> 입니다. 맨 위에 서비스 탭 <strong>🤖 레드마 AI 픽 / 🇯🇵 일경 픽</strong> 이 있고, 그 아래 <strong>서울 12R · 부경 8R · 제주 8R · 영천 8R</strong> 칩(또는 일본 구장 고르는 칸)으로 구장을 고릅니다.</p>
+            <p class="gd-p">표의 칸은 왼쪽부터 <strong>No. · 경주 · 발주 · 거리 · 등급 · 경주명 · 추천 마번 · 상태 · 공개 상태 · 저장</strong> 입니다.</p>
+            <h4 class="gd-h4">2-2. 경주 제목 바꾸기</h4>
+            <ol class="gd-ol">
+            <li>바꾸고 싶은 줄의 <strong>경주명</strong> 칸(글자 입력칸)을 누릅니다.</li>
+            <li>새 제목을 씁니다. (예: 스피드 스프린터 격돌 → 새 제목)</li>
+            <li>그 줄 맨 오른쪽 <strong>저장</strong> 버튼을 누릅니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">2-3. AI 추천 마번 바꾸기</h4>
+            <ol class="gd-ol">
+            <li>그 줄의 <strong>추천 마번</strong> 에 있는 숫자 칸 3개에 새 번호를 넣습니다. (1~16 사이 숫자)</li>
+            <li><strong>저장</strong> 을 누릅니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">2-4. 공개(잠금 해제) 로 바꾸기 / 다시 잠그기</h4>
+            <ol class="gd-ol">
+            <li><strong>공개 상태</strong> 칸의 위쪽 스위치를 봅니다. 회색이면 <span class="gd-ui">잠금</span>, 분홍색이면 <span class="gd-ui">공개</span> 입니다.</li>
+            <li>스위치를 눌러 <strong>공개</strong> 로 바꾸고 <strong>저장</strong> 을 누릅니다.</li>
+            <li><strong>공개</strong> 로 저장한 경주는 로그인하지 않은 방문자도 공개 사이트 카드에서 추천 마번을 바로 볼 수 있습니다. <strong>잠금</strong> 으로 저장하면 다시 🔒 로 가려집니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">2-5. 무료 체험으로 지정하기</h4>
+            <ol class="gd-ol">
+            <li><strong>공개 상태</strong> 칸의 아래쪽 스위치 <strong>🎁 무료</strong> 를 켜고 <strong>저장</strong> 을 누릅니다.</li>
+            <li>공개 사이트 그 경주 카드에 <strong>🎁 1일 무료 체험 · 딱 1경주</strong> 표시가 붙고, 추천 마번이 누구에게나 열립니다.</li>
+            <li>무료 체험을 해제하려면 같은 스위치를 끄고 <strong>저장</strong> 합니다. (처음에는 서울 1R만 무료 체험입니다)</li>
+            </li></ol>
+            <h4 class="gd-h4">2-6. 구장 전체를 한 번에 공개 / 잠금</h4>
+            <ol class="gd-ol">
+            <li>맨 위 <strong>전체 공개</strong> 또는 <strong>전체 잠금</strong> 버튼을 누릅니다.</li>
+            <li>지금 고른 구장(예: 서울)의 모든 경주가 한 번에 바뀝니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">2-7. 경주 새로 추가하기</h4>
+            <ol class="gd-ol">
+            <li>맨 위 분홍색 <strong>＋ 경주 추가</strong> 버튼을 누릅니다.</li>
+            <li>지금 구장의 다음 회차(예: 서울 13R)가 아래에 새 줄로 생깁니다. 처음에는 경주명 "새 경주", 마번 1 · 2 · 3 입니다.</li>
+            <li><strong>경주명</strong> 과 <strong>추천 마번</strong> 을 원하는 대로 고치고 <strong>저장</strong> 을 누릅니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">2-8. 공개 사이트 어디에 바뀌나요?</h4>
+            <ul class="gd-ul">
+            <li><strong>레드마AI</strong> 첫 화면(또는 <strong>일경 픽</strong> 화면)의 해당 경주 카드: 제목·마번·잠금 표시·무료 체험 표시가 바뀝니다.</li>
+            <li>카드를 눌렀을 때 열리는 경주 상세 창(또는 패스 선택 창)에도 바뀐 제목·마번이 나옵니다.</li>
+            </li></ul>
+            <hr class="gd-sep">
+            <h3 class="gd-h">3. 02 매니저·전문위원 — 등급·승인·오늘의 픽</h3>
+            <h4 class="gd-h4">3-1. 어디에 있나요?</h4>
+            <p class="gd-p">왼쪽 메뉴 <strong>02 🏆 매니저·전문위원</strong> 입니다. 위쪽에 <strong>전체 (30) · 🏆 프로 (10) · 세미 (12) · 🎙️ 전문위원 (8) · 승인 대기 (3)</strong> 칩과 <strong>매니저 검색</strong> 칸이 있고, 아래에 매니저 표와 전문위원 표가 있습니다.</p>
+            <h4 class="gd-h4">3-2. 매니저 등급 바꾸기</h4>
+            <ol class="gd-ol">
+            <li>그 줄 <strong>등급</strong> 칸의 회색 상자(<strong>🏆 프로 / 세미 / 🎙️ 전문위원</strong>)를 눌러 원하는 등급을 고릅니다.</li>
+            <li>고르는 즉시 저장되고, 공개 사이트 <strong>퀀트매니저</strong> 화면의 등급 표시가 바뀝니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">3-3. 매니저 승인 / 반려</h4>
+            <ol class="gd-ol">
+            <li>그 줄 <strong>관리</strong> 칸의 <strong>승인</strong> 또는 <strong>반려</strong> 버튼을 누릅니다.</li>
+            <li><strong>승인 상태</strong> 칸이 <span class="gd-ui">승인 완료</span> 또는 <span class="gd-ui">반려</span> 로 바뀌고 바로 저장됩니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">3-4. 매니저의 오늘의 픽 (경주·마번) 바꾸기</h4>
+            <ol class="gd-ol">
+            <li>매니저 이름 아래 <strong>오늘 픽</strong> 옆의 두 칸을 봅니다.<ul class="gd-ul gd-sub"><li>앞칸: 경주 이름 (예: 서울 5R)</li><li>뒷칸: 마번 (예: 2-3-4)</li></ul></li>
+            <li>두 칸을 고친 뒤 <strong>픽 저장</strong> 버튼을 누릅니다.</li>
+            <li>공개 사이트 <strong>퀀트매니저</strong> 표의 "오늘의 픽"이 바뀌고, 그 매니저를 구독(팔로우)한 회원에게 새 마번이 보입니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">3-5. 전문위원 픽·환수율·적중률 바꾸기</h4>
+            <ol class="gd-ol">
+            <li>아래쪽 <strong>🎙️ 전문위원 관리</strong> 표에서 그 줄을 찾습니다.</li>
+            <li><strong>픽 방식</strong>(이미지/음성), <strong>환수율</strong>, <strong>적중률</strong>, <strong>오늘의 픽 문구</strong> 를 고칩니다.</li>
+            <li>그 줄 <strong>저장</strong> 버튼을 누릅니다.</li>
+            <li>공개 사이트 <strong>전문위원</strong> 카드의 숫자와 픽 문구가 바뀝니다. (픽 문구는 구독한 회원에게만 보입니다)</li>
+            </li></ol>
+            <h4 class="gd-h4">3-6. 참고</h4>
+            <ul class="gd-ul">
+            <li>맨 위 <strong>＋ 매니저 등록</strong> 버튼은 아직 준비 중이라 안내 메시지만 나옵니다.</li>
+            <li>맨 위 숫자 카드(등록 매니저·프로·세미·전문위원)는 지금 목록 기준으로 표시됩니다.</li>
+            </li></ul>
+            <hr class="gd-sep">
+            <h3 class="gd-h">4. 03 회원·구독 — 구독 목록·회수·복원</h3>
+            <h4 class="gd-h4">4-1. 어디에 있나요?</h4>
+            <p class="gd-p">왼쪽 메뉴 <strong>03 👥 회원·구독</strong> 입니다. 맨 위 숫자 카드 4개: <strong>이용 중 구독 · 회수된 구독 · 가입 회원 · 만료된 구독</strong>.</p>
+            <h4 class="gd-h4">4-2. 구독 목록 보기</h4>
+            <ol class="gd-ol">
+            <li>칩 <strong>전체 · 이용 중 · 회수됨 · 만료</strong> 로 보고 싶은 것만 고릅니다.</li>
+            <li><strong>닉네임 · 상품 검색</strong> 칸에 이름을 넣으면 그 회원만 보입니다.</li>
+            <li>표에는 <strong>회원(닉네임) · 가입일 · 대상 · 패스·상품 · 상태 · 만료·회수일 · 관리</strong> 가 나옵니다. (대상은 이용 중인 경주·매니저·전문위원 이름입니다)</li>
+            </li></ol>
+            <h4 class="gd-h4">4-3. 구독 수동으로 회수하기 (잠금 다시 걸기)</h4>
+            <ol class="gd-ol">
+            <li>그 줄 <strong>관리</strong> 칸의 <strong>회수</strong> 버튼을 누릅니다.</li>
+            <li>상태가 <span class="gd-ui">회수됨</span> 으로 바뀝니다. 그 회원의 공개 사이트에서 해당 경주·매니저·전문위원 픽이 다시 잠깁니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">4-4. 회수한 구독 되살리기</h4>
+            <ol class="gd-ol">
+            <li>상태가 <span class="gd-ui">회수됨</span> 인 줄에서 <strong>복원</strong> 버튼을 누릅니다.</li>
+            <li>상태가 <span class="gd-ui">이용 중</span> 으로 돌아오고 잠금이 다시 풀립니다. (기간이 이미 지났다면 오늘부터 30일 연장됩니다)</li>
+            </li></ol>
+            <h4 class="gd-h4">4-5. 참고</h4>
+            <ul class="gd-ul">
+            <li>맨 위 <strong>⬇ 내보내기</strong> 버튼은 아직 준비 중이라 안내 메시지만 나옵니다.</li>
+            <li>구독 테스트는 실제 결제 없이 회원이 직접 구매 모달에서 만든 기록입니다.</li>
+            </li></ul>
+            <hr class="gd-sep">
+            <h3 class="gd-h">5. 04 보드판·공지 — 첫 화면 보드판·12종 팝업·가격표·공지</h3>
+            <h4 class="gd-h4">5-1. 어디에 있나요?</h4>
+            <p class="gd-p">왼쪽 메뉴 <strong>04 📰 보드판·공지</strong> 입니다. 위에서부터 ① 5단 슬라이드 보드판 ② 공지·속보 관리 ③ 신규 서비스 12종 팝업 ④ 패스 가격표 가 있습니다.</p>
+            <h4 class="gd-h4">5-2. 5단 슬라이드 보드판 문구·노출 바꾸기</h4>
+            <ol class="gd-ol">
+            <li><strong>5단 슬라이드 보드판</strong> 에서 슬라이드 1~5줄의 <strong>제목</strong> 과 <strong>문구</strong> 칸을 고칩니다. (오른쪽 스위치가 <span class="gd-ui">노출 ON</span> / <span class="gd-ui">노출 OFF</span>)</li>
+            <li>맨 위 <strong>보드판 저장</strong> 버튼을 누릅니다.</li>
+            <li>공개 사이트 첫 화면 맨 위 <strong>5단 보드판</strong> 의 문구가 바뀝니다. <span class="gd-ui">노출 OFF</span> 로 저장하면 그 줄의 글자가 사라지고 아래 점 표시에서도 빠집니다.</li>
+            <li>맨 위 <strong>순서 편집</strong> 버튼은 아직 준비 중이라 안내 메시지만 나옵니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">5-3. 공지·속보 추가·숨김·삭제</h4>
+            <ol class="gd-ol">
+            <li><strong>📢 공지 · 속보 관리</strong> 아래 표에서 <strong>고정</strong> 스위치(<span class="gd-ui">고정</span>/<span class="gd-ui">일반</span>), <strong>노출</strong> 스위치(<span class="gd-ui">노출</span>/<span class="gd-ui">숨김</span>)를 누르면 즉시 저장됩니다.</li>
+            <li>새로 추가: <strong>구분</strong>(공지/속보/이벤트) 고르기 → 제목을 입력 → <strong>+ 공지 추가</strong>.</li>
+            <li>지우기: 그 줄 <strong>삭제</strong> 버튼.</li>
+            </li></ol>
+            <h4 class="gd-h4">5-4. 12종 팝업 ON/OFF·문구 바꾸기</h4>
+            <ol class="gd-ol">
+            <li><strong>📣 신규 서비스 12종 팝업</strong> 의 맨 위 스위치가 팝업 전체 <strong>ON/OFF</strong> 입니다.</li>
+            <li><strong>제목(강조어 앞부분)</strong> · <strong>강조어</strong>(예: 12가지) · <strong>부제</strong> 칸을 고칩니다.</li>
+            <li>12줄에서 각 항목의 <strong>ON 스위치</strong>(그 항목만 보이기/숨기기), <strong>이름</strong>, <strong>태그</strong>(예: 시안 완성), <strong>설명</strong> 을 고칩니다.</li>
+            <li><strong>팝업 저장</strong> 을 누릅니다.</li>
+            <li>공개 사이트의 팝업에 바로 반영됩니다. 항목을 OFF 하면 그 항목이 목록에서 빠지고, 전체를 OFF 하면 팝업이 아예 뜨지 않습니다.</li>
+            </li></ol>
+            <h4 class="gd-h4">5-5. 패스 가격표 바꾸기</h4>
+            <ol class="gd-ol">
+            <li><strong>💳 패스 가격표</strong> 에서 3줄(5경주 패스 / 1일 전체 패스 / 단일 경주)의 <strong>패스 이름 · 가격 · 가격 비고 · 설명</strong> 을 고칩니다.</li>
+            <li><strong>가격표 저장</strong> 을 누릅니다.</li>
+            <li>공개 사이트 첫 화면 <strong>이용권 안내 줄</strong> 과 경주 카드를 눌렀을 때 나오는 <strong>패스 선택 창</strong> 의 가격이 바뀝니다.</li>
+            </li></ol>
+            <hr class="gd-sep">
+            <h3 class="gd-h">6. 05 라이브 토론·신고 — 채팅 숨김·차단·삭제</h3>
+            <h4 class="gd-h4">6-1. 어디에 있나요?</h4>
+            <p class="gd-p">왼쪽 메뉴 <strong>05 💬 라이브 토론·신고</strong> 입니다. 맨 위 숫자 카드: <strong>라운지 전체 메시지 · 공개 메시지 · 신고 접수 · 차단 회원</strong>.</p>
+            <h4 class="gd-h4">6-2. 메시지 숨기기 / 되살리기</h4>
+            <ol class="gd-ol">
+            <li><strong>전체 · 신고 있음 · 숨김됨</strong> 칩으로 목록을 고릅니다.</li>
+            <li>그 줄 <strong>조치</strong> 칸의 <strong>숨김</strong> 을 누르면 공개 사이트 <strong>라이브 토론</strong> 에서 그 메시지가 바로 사라집니다.</li>
+            <li>다시 보이게 하려면 <strong>해제</strong> 를 누릅니다. (상태가 <span class="gd-ui">숨김됨</span> 으로 바뀝니다)</li>
+            </li></ol>
+            <h4 class="gd-h4">6-3. 작성자 차단 / 차단 해제</h4>
+            <ol class="gd-ol">
+            <li>그 줄의 <strong>차단</strong> 을 누르면 그 작성자의 메시지가 모두 가려집니다.</li>
+            <li>오른쪽 아래 <strong>🚫 차단 사용자</strong> 목록에 그 이름이 나오고, <strong>해제</strong> 를 누르면 차단이 풀립니다. (풀린 메시지는 숨김 상태로 남습니다)</li>
+            </li></ol>
+            <h4 class="gd-h4">6-4. 메시지 삭제</h4>
+            <ol class="gd-ol">
+            <li>그 줄 <strong>삭제</strong> 를 누르면 메시지가 완전히 지워집니다. <strong>되돌릴 수 없습니다.</strong></li>
+            </li></ol>
+            <h4 class="gd-h4">6-5. 참고</h4>
+            <ul class="gd-ul">
+            <li><strong>자동 관리 규칙</strong>(욕설 필터 / 신고 3회 자동 숨김 / 외부 링크 차단) 스위치는 지금은 켜고 끄는 표시만 되고 자동 처리는 아직 연결 전입니다.</li>
+            <li>맨 위 <strong>⬇ 신고 내역</strong> 버튼은 아직 준비 중이라 안내 메시지만 나옵니다.</li>
+            </li></ul>
+            <hr class="gd-sep">
+            <h3 class="gd-h">7. 06 전화 픽 (T-8) — 문구 작성·미리보기 저장</h3>
+            <div class="gd-tip"><strong>중요</strong> : 이 메뉴에서는 <strong>문구와 예약 상태만 저장</strong> 됩니다. <strong>실제로 전화가 걸리지는 않습니다.</strong> (자동 전화 발신은 이번 범위에서 빠져 있습니다)</div>
+            <h4 class="gd-h4">7-1. 어디에 있나요?</h4>
+            <p class="gd-p">왼쪽 메뉴 <strong>06 📞 전화 픽 (T-8)</strong> 입니다.</p>
+            <h4 class="gd-h4">7-2. 문구 쓰고 저장하기</h4>
+            <ol class="gd-ol">
+            <li>맨 위 <strong>경주 고르는 칸</strong> 에서 경주를 고릅니다. (예: 서울 7R · 15:30 · 1400m)</li>
+            <li>고르면 옆에 <strong>T-8 예약 시각 · 15:22 (발신 제외)</strong> 처럼 발주 8분 전 시각이 자동으로 표시됩니다.</li>
+            <li><strong>상태</strong> 칸에서 <span class="gd-ui">작성 중</span> / <span class="gd-ui">미리보기 확정</span> / <span class="gd-ui">예약 (발신은 별도)</span> 중 하나를 고릅니다.</li>
+            <li>아래 큰 칸에 전화로 안내할 문구를 씁니다.</li>
+            <li><strong>💾 문구 저장</strong> 을 누릅니다.</li>
+            <li>아래 <strong>📋 저장된 전화 픽 문구</strong> 에 카드로 쌓입니다. <strong>불러오기</strong> 로 다시 불러와 고칠 수 있고, <strong>삭제</strong> 로 지울 수 있습니다.</li>
+            </li></ol>
+            <hr class="gd-sep">
+            <h3 class="gd-h">8. 📘 사용 설명서 탭</h3>
+            <ul class="gd-ul">
+            <li>왼쪽 메뉴 맨 아래 <strong>📘 사용 설명서</strong> 를 누르면 지금 보고 있는 이 설명서가 콘솔 안에 그대로 표시됩니다. 공개 사이트에서는 보이지 않고, ADMIN 콘솔에 들어온 관리자만 볼 수 있습니다.</li>
+            </li></ul>
+            <hr class="gd-sep">
+            <h3 class="gd-h">9. 작업 후 반영 확인 체크리스트</h3>
+            <ul class="gd-ul gd-check">
+            <li>☐ <strong>경주 제목·마번·공개·무료 체험</strong> 을 저장했다면 → 공개 사이트 <strong>레드마AI</strong>(또는 <strong>일경 픽</strong>)를 새로고침해서 그 카드가 바뀌었는지 확인</li>
+            <li>☐ <strong>매니저 등급·승인·오늘의 픽</strong> 을 바꿨다면 → 공개 사이트 <strong>퀀트매니저</strong> 화면 확인</li>
+            <li>☐ <strong>전문위원 픽</strong> 을 바꿨다면 → 구독한 계정으로 <strong>전문위원</strong> 화면 확인</li>
+            <li>☐ <strong>구독 회수</strong> 를 했다면 → 그 회원 화면에서 해당 픽이 다시 잠겼는지 확인</li>
+            <li>☐ <strong>12종 팝업·패스 가격표·보드판</strong> 을 바꿨다면 → 공개 사이트를 새로고침(팝업은 새 창)해서 확인</li>
+            <li>☐ <strong>채팅 숨김·차단·삭제</strong> 를 했다면 → 공개 사이트 <strong>라이브 토론</strong> 에서 확인</li>
+            <li>☐ <strong>전화 픽 문구</strong> 를 저장했다면 → 아래 저장 목록에 카드가 생겼는지 확인</li>
+            <li>☐ 작업이 끝나면 오른쪽 위 내 닉네임 → <strong>로그아웃</strong></li>
+            </li></ol>
+            <hr class="gd-sep">
+            <h3 class="gd-h">10. 꼭 알아 두실 범위와 주의사항</h3>
+            <ol class="gd-ol">
+            <li><strong>실제 결제(PG)는 없습니다.</strong> 구매 모달의 "결제 제외 · 구독 테스트"는 돈이 오가지 않고 구독 기록만 저장됩니다.</li>
+            <li><strong>실제 전화 발신은 없습니다.</strong> 전화 픽은 문구와 예약 상태만 저장됩니다.</li>
+            <li><strong>베팅·실시간 경주 연동은 없습니다.</strong> 픽과 수치는 참고용 예시 데이터입니다.</li>
+            <li><strong>공개</strong> 로 바꾼 경주는 로그인하지 않은 방문자도 마번을 볼 수 있습니다. 꼭 필요한 경주만 공개해 주세요.</li>
+            <li><strong>삭제</strong>(공지 삭제, 채팅 삭제, 전화 픽 삭제, 경주 삭제)는 되돌리기 어렵습니다. 한 번 더 확인한 뒤 누르세요.</li>
+            <li>관리자 비밀번호는 비밀번호 보관함(볼트)에만 두고, 채팅·메모·캡처에 남기지 마세요. 자리를 비울 때는 <strong>로그아웃</strong> 해 주세요.</li>
+            <li>화면 오른쪽 위 <strong>☀️ 라이트 / 🌙 다크</strong> 버튼으로 밝은 화면과 어두운 화면을 바꿀 수 있습니다.</li>
+            </li></ol>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== 로그인 / 내 구독 모달 ===== -->
+<div class="race-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+  <div class="rm-card" id="authCard">
+    <button type="button" class="rm-close" id="authClose" onclick="closeAuth()" aria-label="모달 닫기 (Esc)">✕</button>
+    <div class="rm-scroll" id="authBody"></div>
+  </div>
+</div>
+
+<!-- ===== 구매(결제 제외 · 구독 테스트) 모달 ===== -->
+<div class="race-modal" id="buyModal" role="dialog" aria-modal="true" aria-labelledby="buyHeading" hidden>
+  <div class="rm-card" id="buyCard">
+    <button type="button" class="rm-close" id="buyClose" onclick="closeBuy()" aria-label="모달 닫기 (Esc)">✕</button>
+    <div class="rm-scroll" id="buyScroll"></div>
+  </div>
+</div>
+
+<!-- ===== 이용 안내 모달 (사용자 매뉴얼 — 화면에서 바로 열람) ===== -->
+<div class="race-modal guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+  <div class="rm-card guide-card" id="guideCard">
+    <button type="button" class="rm-close" id="guideClose" onclick="closeGuide()" aria-label="이용 안내 닫기 (Esc)">✕</button>
+    <div class="rm-scroll guide-scroll" id="guideBody">
+      <div class="gd-wrap">
+<h2 class="gd-title">레드마 AI 이용 안내 (사용자 매뉴얼)</h2>
+<p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다.</p>
+<hr class="gd-sep">
+<h3 class="gd-h">1. 화면 전체 모습 한눈에 보기</h3>
+<p class="gd-p">사이트에 들어오면 맨 위에 <strong>상단 헤더(머리글)</strong> 가 있고, 그 아래로 큰 보드판과 경주 카드들이 이어집니다.</p>
+<h4 class="gd-h4">① 상단 헤더 — 왼쪽부터</h4>
+<ol class="gd-ol">
+<li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. (맨 앞의 두 사슴·산타 썰매 그림도 같은 역할)</li>
+<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>전문위원</strong> : 전문위원 9명 카드</li><li><strong>일경 픽</strong> : 일본 경마 12개 구장 픽</li><li><strong>퀀트 라이브</strong> : AI 앵커 방송(영상)과 녹화 영상</li><li><strong>라이브 토론</strong> : 통합 라운지 실시간 채팅</li></ul></li>
+</li></ol>
+<h4 class="gd-h4">② 상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
+<ol class="gd-ol">
+<li><strong>📖 이용 안내</strong> — 지금 보고 있는 이 안내서를 화면에서 바로 엽니다.</li>
+<li><strong>👤 로그인 / 회원가입</strong> — 로그인·회원가입 창을 엽니다.<ul class="gd-ul gd-sub"><li>로그인하기 전에는 버튼에 <strong>로그인 / 회원가입</strong> 이라고 적혀 있습니다.</li><li>로그인하면 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.</li><li>아직 연 픽이 없으면 회색 <strong>무료</strong> 배지</li><li>하나라도 구독(테스트 포함) 중이면 금색 <strong>● 구독 중</strong> 배지</li><li>누르면 <strong>내 구독</strong> 창이 열립니다.</li></ul></li>
+<li><strong>☀️ 라이트 / 🌙 다크</strong> — 화면 밝기를 바꿉니다. (지금이 어두운 화면이면 ☀️ 라이트, 밝은 화면이면 🌙 다크로 보입니다)</li>
+<li><strong>🔊 (동그란 소리 버튼)</strong> — 레드마 AI 소리 로고를 다시 들려줍니다.</li>
+<li><strong>⚙ ADMIN</strong> — 관리자 전용 콘솔로 들어가는 버튼입니다. (관리자가 아니면 열리지 않습니다)</li>
+</li></ol>
+<h4 class="gd-h4">③ 헤더 아래 장식</h4>
+<ul class="gd-ul">
+<li><strong>산타 썰매</strong> — 헤더 맨 아래 선 위를 사슴 두 마리가 끄는 산타 썰매가 천천히 지나갑니다. 손가락으로 눌러도 아무 일도 일어나지 않는 장식입니다.</li>
+</li></ul>
+<h4 class="gd-h4">④ 첫 화면(레드마AI) 위에서부터</h4>
+<ol class="gd-ol">
+<li><strong>5단 보드판(큰 그림 5장)</strong> — 6.5초마다 자동으로 넘어갑니다. 좌우의 <strong>‹ › 화살표</strong> 또는 아래 <strong>점 5개</strong>를 누르면 원하는 장을 바로 볼 수 있습니다.</li>
+<li><strong>안내 띠</strong> — "실서버 연동" 안내와 오른쪽의 <strong>🔄 내 구독 초기화</strong> 버튼이 있습니다.</li>
+<li><strong>지역 경마장 칩</strong> — <strong>서울 12R · 부경 8R · 제주 8R · 영천 8R</strong> 중 하나를 누르면 그 지역 경주 카드가 바뀝니다.</li>
+<li><strong>이용권 안내 줄</strong> — 5경주 패스·1일 전체 패스·단일 경주 가격이 한 줄로 보이고, 오른쪽에 무료 체험 신청 버튼이 있습니다.</li>
+<li><strong>경주 카드 12장 (서울 기준)</strong> — 카드 한 장에 구장·회차, 상태, 발주 시각·거리·등급, 경주명, AI 추천 마번, AI 신뢰도가 들어 있습니다.</li>
+</li></ol>
+<h4 class="gd-h4">⑤ 맨 아래 푸터(바닥글)</h4>
+<ul class="gd-ul">
+<li>서비스 메뉴 6개 바로 가기, 이용 안내 요약, <strong>📖 이용 안내 자세히 보기</strong> 버튼, <strong>⚙ ADMIN 콘솔 열기</strong> 버튼이 있습니다.</li>
+</li></ul>
+<hr class="gd-sep">
+<h3 class="gd-h">2. 경주 카드 읽는 법 (레드마AI 화면)</h3>
+<p class="gd-p">카드마다 이렇게 생겼습니다.</p>
+<ul class="gd-ul">
+<li><strong>왼쪽 위</strong> : 구장 이름과 회차 (예: 서울 2R)</li>
+<li><strong>오른쪽 위 상태</strong> : <span class="gd-ui">확정</span> / <span class="gd-ui">● 진행 중</span> / <span class="gd-ui">발주 47분 전</span> 처럼 지금 상황</li>
+<li><strong>가운데 줄</strong> : 발주 시각 · 거리 · 등급 (예: 11:25 · 1200m · 국6등급)</li>
+<li><strong>굵은 제목</strong> : 경주 이름 (예: 미승리마 첫 승 도전)</li>
+<li><strong>🤖 AI 추천 마번</strong> : 무료 체험이거나 이미 열어 둔 경주는 숫자 3개(예: 6 · 1 · 4)가 보이고, 나머지는 <strong>🔒 5경주 패스 구독 후 공개</strong> 로 가려져 있습니다.</li>
+<li><strong>AI 신뢰도</strong> : 막대와 퍼센트 (예: 81%)</li>
+</li></ul>
+<h4 class="gd-h4">무료 체험 경주 (서울 1R)</h4>
+<ul class="gd-ul">
+<li>맨 앞 카드 왼쪽 위에 <strong>🎁 1일 무료 체험 · 딱 1경주</strong> 표시가 붙어 있고, 추천 마번이 처음부터 열려 있습니다.</li>
+<li>카드를 누르면 <strong>경주 상세 창</strong>이 열립니다: 추천 마번, AI 신뢰도, 경주 전개 요약, <strong>다음 경주: 서울 2R … [다음 경주 보러 가기 →]</strong> 버튼.</li>
+</li></ul>
+<h4 class="gd-h4">잠긴 경주 (서울 2R 이후)</h4>
+<ul class="gd-ul">
+<li>카드를 누르면 <strong>패스 선택 창</strong>이 열립니다. (아래 3번에서 이어서 설명)</li>
+</li></ul>
+<hr class="gd-sep">
+<h3 class="gd-h">3. 30초 따라 하기 — 잠긴 경주 하나 열어 보기</h3>
+<ol class="gd-ol">
+<li>오른쪽 위 <strong>👤 로그인 / 내 구독</strong> 버튼을 누릅니다.</li>
+<li>처음이라면 <strong>회원가입</strong> 탭을 눌러 <strong>이메일</strong>, <strong>닉네임(채팅에 보일 이름)</strong>, <strong>비밀번호(6자 이상)</strong> 를 넣고 <strong>가입하고 시작하기</strong> 를 누릅니다.</li>
+<li>창을 닫고, 열어 보고 싶은 경주 카드를 누릅니다. (예: 서울 2R)</li>
+<li><strong>패스 선택</strong> 창에서 원하는 패스를 고릅니다.<ul class="gd-ul gd-sub"><li><strong>5경주 패스</strong> (추천 · 기본 선택) — 29,000원</li><li><strong>1일 전체 패스</strong> — 12,000원 (시안)</li><li><strong>단일 경주</strong> — 3,000원 (시안)</li></ul></li>
+<li>맨 아래 분홍색 <strong>결제 제외 · 구독 테스트 진행하기</strong> 를 누릅니다.</li>
+<li>확인 화면에서 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누릅니다.</li>
+<li><strong>구독 테스트 완료</strong> 화면이 나오고 추천 마번 3개가 바로 열립니다. <strong>카드에서 확인하기</strong> 를 누르면 카드로 돌아갑니다.</li>
+</li></ol>
+<div class="gd-tip"><strong>중요</strong> : 이 단계에서는 <strong>실제 결제가 이뤄지지 않습니다.</strong> 돈이 빠져나가지 않습니다. "구독 테스트"로 열어 둔 상태가 내 계정에 저장되어, 새로고침하거나 다른 기기에서 같은 계정으로 로그인해도 그대로 유지됩니다.</div>
+<h4 class="gd-h4">열어 둔 것을 모두 되돌리기</h4>
+<ol class="gd-ol">
+<li>첫 화면 안내 띠 오른쪽의 <strong>🔄 내 구독 초기화</strong> 를 누릅니다. (로그인이 필요합니다)</li>
+<li>내 테스트 구독이 모두 되돌려지고, <strong>서울 1R 무료 체험</strong>만 다시 열린 상태가 됩니다.</li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">4. 회원가입 · 로그인 · 내 구독</h3>
+<ol class="gd-ol">
+<li>오른쪽 위 <strong>👤 로그인 / 회원가입</strong> 버튼을 누릅니다.</li>
+<li><strong>로그인</strong> 탭에서 이메일·비밀번호를 넣고 <strong>로그인</strong> 을 누릅니다. (처음이면 <strong>회원가입</strong> 탭에서 이메일·닉네임·비밀번호를 넣고 <strong>가입하고 시작하기</strong>)</li>
+<li>로그인되면 오른쪽 위 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.<ul class="gd-ul gd-sub"><li>구독이 없으면 회색 <strong>무료</strong></li><li>하나라도 열어 두면 금색 <strong>● 구독 중</strong></li></ul></li>
+<li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 / 매니저 / 전문위원 / 1일 전체 패스)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 테스트 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">5. 퀀트매니저 화면</h3>
+<ol class="gd-ol">
+<li>위쪽 가운데 메뉴에서 <strong>퀀트매니저</strong> 를 누릅니다.</li>
+<li>맨 위에 4개의 숫자 카드가 있습니다: <strong>등록 매니저 30 / 🏆 프로 10 / 세미 12 / 🎙️ 전문위원 8</strong>.</li>
+<li>그 아래 <strong>전체 순위 · 🏆 프로 · 세미 · 🎙️ 전문위원 · 팔로잉 0</strong> 칩으로 보고 싶은 것만 고릅니다. (처음에는 상위 10명만 보이고, 맨 아래 <strong>퀀트 매니저 하위 모두 보기 (30명) ↓</strong> 를 누르면 30명 전부 보입니다)</li>
+<li>표의 각 줄에는 <strong>순위 · 매니저(이름·스타일) · 등급 · 오늘의 픽 · 운용금 · 적중 상금 · 환수율 · 팔로우</strong> 가 있습니다.</li>
+<li><strong>+ 팔로우</strong> 를 누르면 구독 창이 열립니다. 내용을 확인하고 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누르면<ul class="gd-ul gd-sub"><li>오늘의 픽 마번이 공개되고 <strong>팔로잉 ✓</strong> 로 바뀝니다.</li><li>같은 매니저를 다시 누르면 "이미 구독 중" 안내가 나옵니다.</li></ul></li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">6. 전문위원 화면</h3>
+<ol class="gd-ol">
+<li>메뉴에서 <strong>전문위원</strong> 을 누릅니다.</li>
+<li>위쪽 <strong>전체 전문위원 · 🖼️ 이미지 기반 픽 · 🎙️ 음성 녹음 픽</strong> 칩으로 걸러 볼 수 있습니다.</li>
+<li>카드에는 순위, 픽 방식 배지, 이름, 환수율, 적중률, 오늘의 픽, <strong>전문위원 5경주 이용권 5,900원</strong> 이 있습니다.</li>
+<li><strong>구독 안내</strong> 를 누르고 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누르면 오늘의 픽 문구가 공개되고 버튼이 <strong>구독 중 ✓</strong> 로 바뀝니다.</li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">7. 일경 픽 화면 (일본 경마)</h3>
+<ol class="gd-ol">
+<li>메뉴에서 <strong>일경 픽</strong> 을 누릅니다.</li>
+<li>구장 칩 12곳(도쿄 · 나카야마 · 한신 · 교토 · 주쿄 · 니가타 · 고쿠라 · 삿포로 · 오이 · 가와사키 · 후나바시 · 오비히로) 중 하나를 고릅니다.</li>
+<li>1R ~ 12R 카드가 나오고, 카드를 누르면 국내 경주와 같은 <strong>패스 선택 창</strong>이 열립니다.</li>
+<li>패스를 고르고 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누르면 그 경주의 추천 마번이 공개됩니다.</li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">8. 퀀트 라이브 화면</h3>
+<ol class="gd-ol">
+<li>메뉴에서 <strong>퀀트 라이브</strong> 를 누릅니다.</li>
+<li>오른쪽 위 칩 <strong>● 실시간 라이브 (5)</strong> / <strong>🎞 녹화 영상 (4)</strong> 으로 바꿔 볼 수 있습니다.</li>
+<li>실시간 라이브에서는 왼쪽 큰 영상(알파터프의 서울 5R 브리핑, 1080p · 소리 포함)을 <strong>▶</strong> 버튼으로 재생합니다. 다시 누르면 멈춥니다.</li>
+<li>오른쪽 <strong>진행 중 라이브 (5)</strong> 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다.</li>
+<li>녹화 영상은 카드로 보여 주며, 누르면 "녹화 영상 재생은 시안 미리보기에서 제공되지 않습니다" 안내가 나옵니다.</li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">9. 라이브 토론 (통합 라운지) — 실시간 채팅</h3>
+<ol class="gd-ol">
+<li>메뉴에서 <strong>라이브 토론</strong> 을 누릅니다.</li>
+<li>서울·부경·제주·영천의 메시지가 <strong>한 방</strong>에 시간순으로 모여 있습니다. 메시지마다 작성자, 배지(회원/고수/새싹), 구장 배지, 시간이 표시됩니다.</li>
+<li>맨 아래 <strong>입력칸(메시지를 입력해 보세요)</strong> 에 글을 쓰고 <strong>Enter</strong>(모바일은 키보드의 보내기/완료)를 누르면 올라갑니다. (로그인 필요)</li>
+<li>메시지의 <strong>👍 숫자 버튼</strong> 을 누르면 좋아요가 하나 올라가고, 다시 누르면 취소됩니다. (로그인 필요)</li>
+<li>다른 사람이 새로 쓴 글·좋아요는 새로고침하지 않아도 바로 나타납니다.</li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">10. 12종 팝업 안내</h3>
+<ol class="gd-ol">
+<li>사이트에 처음 들어오거나 새로고침하면 잠시 뒤 <strong>레드마 AI가 준비하는 12가지</strong> 팝업이 뜹니다.</li>
+<li>닫는 방법: 오른쪽 위 <strong>✕</strong> / 맨 아래 <strong>확인</strong> / 팝업 바깥 어두운 곳을 누르기 / 키보드 <strong>Esc</strong>.</li>
+<li><strong>오늘 하루 보지 않기</strong> 를 체크하고 닫으면 그날은 다시 뜨지 않고, <strong>다음 날</strong> 다시 볼 수 있습니다.</li>
+</li></ol>
+<hr class="gd-sep">
+<h3 class="gd-h">11. 소리가 안 날 때 · 화면 밝기 · 자주 묻는 질문</h3>
+<h4 class="gd-h4">🔊 소리가 안 나요</h4>
+<ol class="gd-ol">
+<li>화면 아무 곳이나 <strong>한 번 눌러(터치해)</strong> 보세요. 처음 한 번 누를 때 소리 로고가 재생됩니다.</li>
+<li>그래도 안 들리면 상단 오른쪽 <strong>🔊 버튼</strong> 을 누르세요. 언제든 다시 들려줍니다.</li>
+<li>기기(휴대폰·컴퓨터)의 <strong>음량</strong>과 <strong>무음 모드</strong>를 확인해 주세요.</li>
+</li></ol>
+<h4 class="gd-h4">☀️🌙 다크/라이트 모드</h4>
+<ol class="gd-ol">
+<li>상단 오른쪽 <strong>☀️ 라이트</strong>(또는 <strong>🌙 다크</strong>)를 누르면 밝은 화면과 어두운 화면이 번갈아 바뀝니다.</li>
+<li>고른 모드는 이 기기에 기억됩니다.</li>
+</li></ol>
+<h4 class="gd-h4">자주 묻는 질문</h4>
+<ul class="gd-ul">
+<li><strong>Q. 돈이 결제되나요?</strong> — 아니요. 지금은 결제(PG) 없이 구독을 시험해 보는 단계입니다. 버튼 이름도 "결제 제외 · 구독 테스트"입니다.</li>
+<li><strong>Q. 잠금을 푼 게 다른 기기에서도 되나요?</strong> — 네. 같은 이메일로 로그인하면 그대로 유지됩니다.</li>
+<li><strong>Q. 잠금이 다시 걸렸어요.</strong> — 로그아웃 상태이거나, 관리자가 구독을 회수했거나, 이용 기간이 끝난 경우입니다. 다시 로그인하거나 새로 구독 테스트를 해 보세요.</li>
+<li><strong>Q. 무료 체험은 어떻게 하나요?</strong> — 서울 1R 카드에 🎁 표시가 붙어 있고 마번이 열려 있습니다. 카드를 누르면 상세가 보입니다. (관리자가 다른 경주를 무료 체험으로 지정하면 그 카드에도 🎁 표시가 붙습니다)</li>
+<li><strong>Q. 비밀번호를 잊었어요.</strong> — 로그인한 상태라면 <strong>내 구독</strong> 창의 <strong>새 비밀번호</strong> 칸에서 바꿀 수 있습니다. 로그인할 수 없다면 관리자에게 문의해 주세요.</li>
+<li><strong>Q. 팝업을 다시 보고 싶어요.</strong> — <strong>오늘 하루 보지 않기</strong>를 체크하지 않았다면 새로고침 때 다시 뜹니다. 체크했다면 다음 날 다시 보입니다.</li>
+</li></ul>
+<hr class="gd-sep">
+<h3 class="gd-h">12. PC와 휴대폰 화면 차이 팁</h3>
+<ul class="gd-ul">
+<li><strong>PC(넓은 화면)</strong> : 메뉴 6개가 한 줄에 나오고, 경주 카드는 한 줄에 4장 정도 보입니다.</li>
+<li><strong>휴대폰(좁은 화면)</strong> : 메뉴가 두 번째 줄로 내려가고 <strong>좌우로 밀어서</strong> 옮길 수 있습니다. 경주 카드는 화면에 맞춰 1~2장씩 크게 보입니다.</li>
+<li>표(퀀트 매니저 등)가 화면보다 넓으면 <strong>표를 좌우로 밀어</strong> 나머지 칸을 볼 수 있습니다.</li>
+<li>50·60대도 편하게 보시도록 전체 글자를 크게 두었습니다. 밝게 보려면 <strong>☀️ 라이트</strong> 모드를 추천합니다.</li>
+</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ===== 레드마 AI 경주 상세·패스 선택·구매 모달 (시안 — 실제 결제 없음) ===== -->
 <div class="race-modal" id="raceModal" role="dialog" aria-modal="true" aria-labelledby="rmHeading" hidden>
@@ -2749,6 +3456,16 @@ body::before{
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const won = n => n.toLocaleString('ko-KR');
+
+/* ===== 실서버(Supabase) 연동 상태 — 아래 'SUPABASE REAL INTEGRATION' 스크립트에서 채운다 ===== */
+var sb = null;
+var SUPA = window.SUPA || {
+  ready: false, session: null, profile: null, isAdmin: false, allRacesUnlocked: false,
+  unlockedRaces: new Set(), unlockedManagers: new Set(), unlockedExperts: new Set(),
+  subscriptions: [], myLikes: new Set(), managerPicks: {}, expertPicks: {}, settings: {}, loungeRows: [],
+  refreshAccess: async function(){} 
+};
+window.SUPA = SUPA;
 
 let toastTimer = null;
 function demoToast(msg){
@@ -2799,13 +3516,20 @@ function goView(v){
 }
 
 function openAdmin(tab){
-  tab = Math.min(5, Math.max(1, Number(tab) || 1));
+  tab = Math.min(7, Math.max(1, Number(tab) || 1));
+  if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
+    window.authPendingAdminTab = tab;
+    if(typeof openAuth === 'function') openAuth('login', '🔐 ADMIN 콘솔은 관리자 계정(redma_profiles.role = admin)으로 로그인해야 열립니다.');
+    else demoToast('관리자 로그인 후 ADMIN 콘솔을 열 수 있습니다.');
+    return;
+  }
   $('#siteView').style.display = 'none';
   $('#adminView').hidden = false;
   document.body.style.background = 'var(--bg)';
   switchAdminTab(tab);
   try{ history.replaceState(null, '', '#admin' + (tab === 1 ? '' : '-' + tab)); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
+  if(typeof supaAdminOnOpen === 'function') supaAdminOnOpen(tab);
 }
 function closeAdmin(){
   $('#adminView').hidden = true;
@@ -2814,7 +3538,7 @@ function closeAdmin(){
   goView(currentView);
 }
 function switchAdminTab(n){
-  n = Math.min(5, Math.max(1, Number(n) || 1));
+  n = Math.min(7, Math.max(1, Number(n) || 1));
   $$('.atab').forEach(el => el.classList.toggle('active', el.id === 'atab-' + n));
   $$('#sideNav .side-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.atab) === n));
   try{ history.replaceState(null, '', '#admin' + (n === 1 ? '' : '-' + n)); }catch(e){}
@@ -2841,17 +3565,17 @@ function heroStep(d){ setHero(heroIndex + d); }
 const RACES = {
   '서울': [
     {r:1, time:'10:35', dist:'1000m', grade:'국6등급', status:'done', st:'확정 · 2-5-8', title:'신마 데뷔 단거리전', ai:[2,5,8], conf:78, open:true},
-    {r:2, time:'11:25', dist:'1200m', grade:'국6등급', status:'done', st:'확정 · 6-1-4', title:'미승리마 첫 승 도전', ai:[6,1,4], conf:81, open:false},
-    {r:3, time:'12:15', dist:'1300m', grade:'국5등급', status:'done', st:'확정 · 4-9-2', title:'선입·추입 혼전 경주', ai:[4,9,2], conf:74, open:false},
-    {r:4, time:'13:45', dist:'1800m', grade:'국3등급', status:'done', st:'확정 · 3-7-1', title:'장거리 스태미나 대결', ai:[3,7,1], conf:79, open:true},
-    {r:5, time:'14:20', dist:'1400m', grade:'혼4등급', status:'live', st:'발주 12분 전', title:'스피드·추입 정면 승부전', ai:[3,7,1], conf:82, open:true},
-    {r:6, time:'14:55', dist:'1200m', grade:'혼4등급', status:'soon', st:'발주 47분 전', title:'스피드 스프린터 격돌', ai:[4,2,8], conf:85, open:true},
-    {r:7, time:'15:30', dist:'1400m', grade:'국4등급', status:'soon', st:'발주 1시간 22분 전', title:'중단거리 밸런스 승부', ai:[1,6,9], conf:79, open:false},
-    {r:8, time:'16:05', dist:'1700m', grade:'국3등급', status:'soon', st:'발주 1시간 57분 전', title:'장거리 지구력 테스트', ai:[5,3,7], conf:76, open:false},
-    {r:9, time:'16:40', dist:'1200m', grade:'혼3등급', status:'soon', st:'발주 2시간 32분 전', title:'핸디캡 단거리 격전', ai:[8,4,1], conf:83, open:false},
-    {r:10, time:'17:10', dist:'1800m', grade:'2등급', status:'soon', st:'발주 3시간 2분 전', title:'상위군 장거리 메인전', ai:[2,7,10], conf:88, open:false},
-    {r:11, time:'17:35', dist:'2000m', grade:'1등급', status:'soon', st:'발주 3시간 27분 전', title:'서울 최강자전 (1등급)', ai:[3,6,1], conf:90, open:false},
-    {r:12, time:'18:00', dist:'1400m', grade:'국4등급', status:'soon', st:'발주 3시간 52분 전', title:'마지막 피날레 핸디캡', ai:[7,2,5], conf:72, open:false}
+    {r:2, time:'11:25', dist:'1200m', grade:'국6등급', status:'done', st:'확정', title:'미승리마 첫 승 도전', ai:null, conf:81, open:false},
+    {r:3, time:'12:15', dist:'1300m', grade:'국5등급', status:'done', st:'확정', title:'선입·추입 혼전 경주', ai:null, conf:74, open:false},
+    {r:4, time:'13:45', dist:'1800m', grade:'국3등급', status:'done', st:'확정', title:'장거리 스태미나 대결', ai:null, conf:79, open:true},
+    {r:5, time:'14:20', dist:'1400m', grade:'혼4등급', status:'live', st:'발주 12분 전', title:'스피드·추입 정면 승부전', ai:null, conf:82, open:true},
+    {r:6, time:'14:55', dist:'1200m', grade:'혼4등급', status:'soon', st:'발주 47분 전', title:'스피드 스프린터 격돌', ai:null, conf:85, open:true},
+    {r:7, time:'15:30', dist:'1400m', grade:'국4등급', status:'soon', st:'발주 1시간 22분 전', title:'중단거리 밸런스 승부', ai:null, conf:79, open:false},
+    {r:8, time:'16:05', dist:'1700m', grade:'국3등급', status:'soon', st:'발주 1시간 57분 전', title:'장거리 지구력 테스트', ai:null, conf:76, open:false},
+    {r:9, time:'16:40', dist:'1200m', grade:'혼3등급', status:'soon', st:'발주 2시간 32분 전', title:'핸디캡 단거리 격전', ai:null, conf:83, open:false},
+    {r:10, time:'17:10', dist:'1800m', grade:'2등급', status:'soon', st:'발주 3시간 2분 전', title:'상위군 장거리 메인전', ai:null, conf:88, open:false},
+    {r:11, time:'17:35', dist:'2000m', grade:'1등급', status:'soon', st:'발주 3시간 27분 전', title:'서울 최강자전 (1등급)', ai:null, conf:90, open:false},
+    {r:12, time:'18:00', dist:'1400m', grade:'국4등급', status:'soon', st:'발주 3시간 52분 전', title:'마지막 피날레 핸디캡', ai:null, conf:72, open:false}
   ]
 };
 function genRegionRaces(track, total, baseHour){
@@ -2871,7 +3595,7 @@ function genRegionRaces(track, total, baseHour){
       status: r <= 2 ? 'done' : r === 3 ? 'live' : 'soon',
       st: r <= 2 ? '확정' : r === 3 ? '발주 임박' : hh + ':' + mm + ' 발주',
       title: track + ' ' + r + '경주 ' + (r >= total - 1 ? '메인 승부전' : '정규 경주'),
-      ai: [g1, g2, g3], conf,
+      ai: null, conf, // 마번은 redma_race_picks(DB)에서 RPC로만 받아옴
       open: (r === 1 || r === 4)
     });
   }
@@ -2887,19 +3611,21 @@ const TRACK_META = {
   '제주': {total:8, desc:'제주 8경주'},
   '영천': {total:8, desc:'영천 8경주'}
 };
+const KR_TRACKS = ['서울', '부경', '제주', '영천'];
 let pubTrack = '서울';
 
 function pickMarkup(nums, conf, isOpen, openLabel){
-  if(isOpen){
+  if(isOpen && nums && nums.length === 3){
     return '<div class="rc-pick open">' +
       '<div class="rc-pick-label"><span>🤖 AI 추천 마번</span><span class="free">' + openLabel + '</span></div>' +
       '<div class="rc-nums">' + nums.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
       '</div>';
   }
+  /* 잠금 카드: 마번은 DB(RPC)에서 권한 있는 사용자에게만 내려오므로 DOM에 값이 없다 */
   return '<div class="rc-pick locked">' +
     '<div class="rc-pick-label"><span>🤖 AI 추천 마번</span><span>잠금</span></div>' +
     '<div style="position:relative">' +
-      '<div class="rc-nums masked" aria-hidden="true">' + nums.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
+      '<div class="rc-nums masked" aria-hidden="true"><span>0</span><span class="dot">·</span><span>0</span><span class="dot">·</span><span>0</span></div>' +
       '<div class="rc-lock" style="position:absolute;left:0;top:50%;transform:translateY(-50%)">🔒 5경주 패스 구독 후 공개</div>' +
     '</div>' +
     '</div>';
@@ -2912,11 +3638,11 @@ function raceCardHTML(track, race, opts){
   const openLabel = opts.openLabel || '공개';
   const clickable = !!opts.clickable;
   const attrs = clickable
-    ? ' data-track="' + track + '" data-r="' + race.r + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + track + ' ' + race.r + '경주 ' + (isOpen ? '상세 보기' : '패스 선택 및 구매') + ' (시안)"'
+    ? ' data-track="' + track + '" data-r="' + race.r + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + track + ' ' + race.r + '경주 ' + (isOpen ? '상세 보기' : '패스 선택 및 구매') + '"'
     : '';
   return '<article class="race-card' + (isOpen ? ' unlocked' : '') + (opts.demoUnlocked ? ' demo-unlocked' : '') + (clickable ? ' clickable' : '') + '"' + attrs + '>' +
     (isOpen && opts.trial ? '<span class="rc-trial-flag">🎁 1일 무료 체험 · 딱 1경주</span>' : '') +
-    (opts.demoUnlocked ? '<span class="rc-demo-flag">🧪 시안 결제 완료</span>' : '') +
+    (opts.demoUnlocked ? '<span class="rc-demo-flag">✅ 구독 공개</span>' : '') +
     '<div class="rc-top">' +
       '<div><div class="rc-track">' + track + ' RACE</div><div class="rc-round">' + track + ' ' + race.r + 'R</div></div>' +
       '<span class="rc-status ' + stCls + '">' + (race.status === 'live' ? '<i class="pulse"></i>' : '') + stTxt + '</span>' +
@@ -2930,15 +3656,15 @@ function raceCardHTML(track, race, opts){
 
 function renderPublicRaces(){
   const list = RACES[pubTrack] || [];
-  const meta = TRACK_META[pubTrack];
+  const meta = TRACK_META[pubTrack] || {total: list.length};
   $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · ' + pubTrack + ' 경마장';
-  $('#raceSecSub').textContent = pubTrack + ' ' + meta.total + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다 (시안)';
+  $('#raceSecSub').textContent = pubTrack + ' ' + meta.total + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다';
   $('#raceGrid').innerHTML = list.map(race => {
-    const isTrial = pubTrack === '서울' && race.r === 1;
-    const demo = isDemoUnlocked(pubTrack, race.r);
-    const isOpen = isTrial || demo;
-    const openLabel = isTrial ? '무료 체험 공개' : (demo ? '시안 결제 완료 · 공개' : '공개');
-    return raceCardHTML(pubTrack, race, {isOpen: isOpen, trial: isTrial, demoUnlocked: demo, openLabel: openLabel, clickable: true});
+    const isTrial = isTrialRace(pubTrack, race);
+    const revealed = isRaceRevealed(pubTrack, race);
+    const isOpen = revealed;
+    const openLabel = isTrial ? '무료 체험 공개' : '공개';
+    return raceCardHTML(pubTrack, race, {isOpen: isOpen, trial: isTrial, demoUnlocked: (!isTrial && revealed), openLabel: openLabel, clickable: true});
   }).join('');
   updateRaceDemoResetBtn();
 }
@@ -2964,30 +3690,34 @@ function loadRaceDemoState(){
     raceDemoUnlocked = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
   }catch(e){ raceDemoUnlocked = {}; }
 }
-function saveRaceDemoState(){ try{ localStorage.setItem(RACE_DEMO_KEY, JSON.stringify(raceDemoUnlocked)); }catch(e){} }
+function saveRaceDemoState(){ /* 실서버(redma_subscriptions) 기준으로 전환 — localStorage 미사용 */ }
 function raceDemoKey(track, r){ return track + ':' + r; }
-function isDemoUnlocked(track, r){ return !!raceDemoUnlocked[raceDemoKey(track, r)]; }
+function isDemoUnlocked(track, r){ return false; }
 function updateRaceDemoResetBtn(){
   const btn = document.getElementById('raceDemoResetBtn');
   if(!btn) return;
-  const n = Object.keys(raceDemoUnlocked).length;
-  btn.textContent = n > 0 ? '🧪 시안 초기화 (' + n + '경주 해제)' : '🧪 시안 초기화';
+  const n = (typeof SUPA !== 'undefined' && SUPA.subscriptions) ? SUPA.subscriptions.length : 0;
+  btn.textContent = n > 0 ? '🔄 내 구독 초기화 (' + n + '건)' : '🔄 내 구독 초기화';
   btn.classList.toggle('has-unlock', n > 0);
 }
-function resetRaceDemo(){
-  raceDemoUnlocked = {};
-  try{ localStorage.removeItem(RACE_DEMO_KEY); }catch(e){}
-  if(raceModalOpen) closeRaceModal();
-  renderPublicRaces();
-  demoToast('🧪 경주 모달 시안 상태를 초기화했습니다. 서울 1R 무료 체험만 공개됩니다.');
+async function resetRaceDemo(){
+  if(typeof SUPA === 'undefined' || !SUPA.session){ openAuth('login', '내 테스트 구독 초기화는 로그인 후 이용할 수 있습니다.'); return; }
+  try{
+    const { data, error } = await sb.rpc('redma_clear_my_subscriptions');
+    if(error) throw error;
+    if(raceModalOpen) closeRaceModal();
+    await supaRefreshAccess();
+    renderPublicRaces(); renderManagers(); renderExperts(); renderJapanRaces();
+    demoToast('🔄 내 테스트 구독을 모두 되돌렸습니다 (' + (data || 0) + '건). 서울 1R 무료 체험만 공개됩니다.');
+  }catch(e){ demoToast('⚠️ 초기화 실패: ' + (e.message || e)); }
 }
 
 let raceModalOpen = false, raceModalStep = 'select', raceModalTrack = null, raceModalRace = null, raceModalPassId = 'p5';
 let raceModalLastFocus = null;
 
 function findRaceByNo(track, r){ return (RACES[track] || []).find(x => x.r === Number(r)) || null; }
-function isTrialRace(track, race){ return track === '서울' && race.r === 1; }
-function isRaceRevealed(track, race){ return isTrialRace(track, race) || isDemoUnlocked(track, race.r); }
+function isTrialRace(track, race){ if(!race) return false; if(race.trial === true) return true; if(race.trial === false) return false; return track === '서울' && race.r === 1; }
+function isRaceRevealed(track, race){ return !!(race && Array.isArray(race.ai) && race.ai.length === 3); }
 function raceHeadingHTML(track, race){
   return '<span>' + track + ' ' + race.r + 'R</span><span class="sep">·</span><span>' + race.time + '</span><span class="sep">·</span><span>' + race.dist + '</span><span class="sep">·</span><span>' + race.grade + '</span>';
 }
@@ -3001,7 +3731,7 @@ function raceFlowSummary(race){
     '초반 ' + a + '번과 ' + b + '번이 앞에서 주도권을 다투고, ' + c + '번이 직선에서 뒤집는 흐름이 예상됩니다.',
     '중반까지 ' + a + '번이 앞서고, ' + b + '번이 추입, ' + c + '번이 마지막 가속하는 구도가 예상됩니다.'
   ];
-  return lines[(race.r - 1) % lines.length] + ' (시안 예시 데이터)';
+  return lines[(race.r - 1) % lines.length];
 }
 function raceModalPass(){ return RACE_PASSES.find(p => p.id === raceModalPassId) || RACE_PASSES[0]; }
 
@@ -3020,28 +3750,28 @@ function raceModalSelectHTML(track, race){
     '</label>';
   }).join('');
   return '<div class="rm-head">' +
-      '<div class="rm-eyebrow"><span class="dot"></span>RACE PICK · 경주 상세 · 시안</div>' +
+      '<div class="rm-eyebrow"><span class="dot"></span>RACE PICK · 경주 상세</div>' +
       '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
       '<div class="rm-title">' + race.title + '</div>' +
       raceConfRowHTML(race) +
       '<div class="rm-t8">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
     '</div>' +
     '<div class="rm-body">' +
-      '<div class="rm-sec-title">패스 선택 <span class="rm-demo-tag">시안</span></div>' +
+      '<div class="rm-sec-title">패스 선택</div>' +
       '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + opts + '</div>' +
-      '<div class="rm-note">※ 실제 결제가 이뤄지지 않는 시안입니다. 5경주 패스는 기존 사이트 표기(<b>월간 5경주 패스 29,000원</b> · <b>5경주 이용권 4,900원</b>)를 따랐고, 1일 전체 패스·단일 경주 가격은 (시안)입니다.</div>' +
+      '<div class="rm-note">※ 실제 결제는 이뤄지지 않으며, 선택한 패스로 <b>구독 테스트</b>가 내 계정에 저장됩니다. 5경주 패스는 기존 사이트 표기(<b>월간 5경주 패스 29,000원</b> · <b>5경주 이용권 4,900원</b>)를 따랐고, 1일 전체 패스·단일 경주 가격은 (시안)입니다.</div>' +
     '</div>' +
     '<div class="rm-foot">' +
-      '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">시안 초기화</button>' +
+      '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">내 구독 초기화</button>' +
       '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
-      '<button type="button" class="btn btn-primary rm-btn-main" id="rmPayBtn" onclick="raceModalGoConfirm()">결제 시안 진행하기</button>' +
+      '<button type="button" class="btn btn-primary rm-btn-main" id="rmPayBtn" onclick="raceModalGoConfirm()">결제 제외 · 구독 테스트 진행하기</button>' +
     '</div>';
 }
 function raceModalConfirmHTML(track, race){
   const p = raceModalPass();
   const scope = p.id === 'single' ? '이 경주 1개' : (p.id === 'day' ? '오늘 1일 전체' : '5경주 기준');
   return '<div class="rm-head">' +
-      '<div class="rm-eyebrow"><span class="dot"></span>PAYMENT PREVIEW · 시안 결제 확인</div>' +
+      '<div class="rm-eyebrow"><span class="dot"></span>SUBSCRIPTION TEST · 구독 테스트 확인</div>' +
       '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
       '<div class="rm-title">' + race.title + '</div>' +
     '</div>' +
@@ -3051,36 +3781,37 @@ function raceModalConfirmHTML(track, race){
         '<div class="rm-sum-row"><span>결제 금액</span><b>' + p.price + ' <span class="rm-sum-note">' + p.priceNote + '</span></b></div>' +
         '<div class="rm-sum-row"><span>이용 범위</span><b>' + scope + '</b></div>' +
       '</div>' +
-      '<div class="rm-warn"><span aria-hidden="true">⚠️</span><span>시안 결제 확인 단계입니다. <b>실제 결제는 이뤄지지 않으며</b> 돈이 빠져나가지 않습니다. 확인을 누르면 이 브라우저에서만 <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀립니다.</span></div>' +
+      '<div class="rm-warn"><span aria-hidden="true">⚠️</span><span>실제 결제 없이 모의 구독만 저장됩니다. <b>결제가 이뤄지지 않으며</b> 돈이 빠져나가지 않습니다. 확인을 누르면 <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀려 새로고침·다른 기기에서도 그대로 유지됩니다.</span></div>' +
     '</div>' +
     '<div class="rm-foot">' +
       '<button type="button" class="btn rm-btn-ghost" onclick="raceModalBack()">← 이전</button>' +
-      '<button type="button" class="btn btn-gold rm-btn-main" id="rmConfirmBtn" onclick="raceModalConfirm()">시안 결제 확인</button>' +
+      '<button type="button" class="btn btn-gold rm-btn-main" id="rmConfirmBtn" onclick="raceModalConfirm()">결제 제외 · 구독 테스트 완료하기</button>' +
     '</div>';
 }
 function raceModalDoneHTML(track, race){
   const p = raceModalPass();
   const priceExtra = p.priceNote.indexOf('시안') >= 0 ? ' ' + p.priceNote : '';
+  const nums = Array.isArray(race.ai) ? race.ai : [];
   return '<div class="rm-done">' +
       '<div class="rm-done-ico" aria-hidden="true">✓</div>' +
-      '<div class="rm-eyebrow"><span class="dot"></span>PURCHASE COMPLETE · 시안</div>' +
-      '<h3 id="rmHeading">구매 완료 <span class="rm-demo-tag">시안</span></h3>' +
-      '<p>실제 결제는 이뤄지지 않았습니다. 이 브라우저에만 시안 상태가 저장되어 <b>' + track + ' ' + race.r + 'R</b> 잠금이 바로 풀렸습니다.</p>' +
+      '<div class="rm-eyebrow"><span class="dot"></span>SUBSCRIPTION SAVED · 구독 테스트 완료 (결제 없음)</div>' +
+      '<h3 id="rmHeading">구독 테스트 완료 <span class="rm-demo-tag">결제 없음</span></h3>' +
+      '<p>실제 결제 없이 내 계정에 저장되었습니다. <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀려 새로고침·다른 기기에서도 그대로 유지됩니다.</p>' +
       '<div class="rm-pick-reveal">' +
         '<div class="rm-pick-label"><span>🤖 AI 추천 마번</span><span class="rm-demo-tag">공개됨</span></div>' +
-        '<div class="rm-pick-nums">' + race.ai.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
+        '<div class="rm-pick-nums">' + nums.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
         '<div class="rm-pick-sub">AI 신뢰도 ' + race.conf + '% · ' + p.name + ' (' + p.price + priceExtra + ')</div>' +
       '</div>' +
-      '<div class="rm-done-note">💾 새로고침해도 저장된 시안 상태로 잠금이 유지됩니다. 상단 <b>🧪 시안 초기화</b>로 되돌릴 수 있습니다.</div>' +
+      '<div class="rm-done-note">💾 저장되어 어느 기기에서 로그인해도 그대로 유지됩니다. 상단 <b>🔄 내 구독 초기화</b>로 되돌릴 수 있습니다.</div>' +
     '</div>' +
     '<div class="rm-foot">' +
-      '<button type="button" class="btn rm-btn-ghost" onclick="resetRaceDemo()">시안 초기화</button>' +
+      '<button type="button" class="btn rm-btn-ghost" onclick="resetRaceDemo()">내 구독 초기화</button>' +
       '<button type="button" class="btn btn-primary rm-btn-main" onclick="raceModalShowCard()">카드에서 확인하기</button>' +
     '</div>';
 }
 function raceModalDetailHTML(track, race){
   const trial = isTrialRace(track, race);
-  const eyebrow = trial ? 'FREE TRIAL · 1일 무료 체험 · 딱 1경주 · 시안' : 'RACE DETAIL · 시안 결제 완료 · 공개';
+  const eyebrow = trial ? 'FREE TRIAL · 1일 무료 체험 · 딱 1경주' : 'RACE DETAIL · 구독 공개';
   const next = findRaceByNo(track, race.r + 1);
   const nextHtml = next
     ? '<div class="rm-next"><span>다음 경주: <b>' + track + ' ' + next.r + 'R</b> · ' + next.time + ' · ' + next.dist + ' · ' + next.grade + '</span><button type="button" class="btn btn-gold btn-sm" onclick="raceModalNextRace()">다음 경주 보러 가기 →</button></div>'
@@ -3094,15 +3825,15 @@ function raceModalDetailHTML(track, race){
     '</div>' +
     '<div class="rm-body">' +
       '<div class="rm-pick-reveal">' +
-        '<div class="rm-pick-label"><span>🤖 AI 추천 마번</span><span class="rm-demo-tag">' + (trial ? '무료 체험 공개' : '시안 결제 완료 · 공개') + '</span></div>' +
+        '<div class="rm-pick-label"><span>🤖 AI 추천 마번</span><span class="rm-demo-tag">' + (trial ? '무료 체험 공개' : '구독 공개') + '</span></div>' +
         '<div class="rm-pick-nums">' + race.ai.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
         '<div class="rm-pick-sub">AI 신뢰도 ' + race.conf + '% · 1순위 ' + race.ai[0] + '번</div>' +
       '</div>' +
-      '<div class="rm-flow"><div class="rm-sec-title">경주 전개 요약 <span class="rm-demo-tag">시안</span></div><p>' + raceFlowSummary(race) + '</p></div>' +
+      '<div class="rm-flow"><div class="rm-sec-title">경주 전개 요약</div><p>' + raceFlowSummary(race) + '</p></div>' +
       nextHtml +
     '</div>' +
     '<div class="rm-foot">' +
-      (trial ? '' : '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">시안 초기화</button>') +
+      (trial ? '' : '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">내 구독 초기화</button>') +
       '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
     '</div>';
 }
@@ -3146,20 +3877,33 @@ function closeRaceModal(){
 }
 function raceModalGoConfirm(){ if(!raceModalOpen) return; raceModalStep = 'confirm'; renderRaceModal(); }
 function raceModalBack(){ if(!raceModalOpen) return; raceModalStep = 'select'; renderRaceModal(); }
-function raceModalConfirm(){
-  if(!raceModalOpen || !raceModalRace) return;
+let raceConfirmBusy = false;
+async function raceModalConfirm(){
+  if(!raceModalOpen || !raceModalRace || raceConfirmBusy) return;
   const p = raceModalPass();
-  raceDemoUnlocked[raceDemoKey(raceModalTrack, raceModalRace.r)] = {passId: p.id, passName: p.name, price: p.price, at: new Date().toISOString()};
-  saveRaceDemoState();
-  renderPublicRaces();
-  raceModalStep = 'done';
-  renderRaceModal();
-  demoToast('🧪 시안 구매 완료 — ' + raceModalTrack + ' ' + raceModalRace.r + 'R 잠금을 해제했습니다. (실제 결제 없음)');
+  if(typeof SUPA === 'undefined' || !SUPA.session){ closeRaceModal(); openAuth('login', '구독 테스트를 저장하려면 로그인이 필요합니다.'); return; }
+  const track = raceModalTrack, r = raceModalRace.r;
+  const passType = p.id === 'p5' ? '5race' : (p.id === 'day' ? 'day' : 'single');
+  raceConfirmBusy = true;
+  const btn = document.getElementById('rmConfirmBtn');
+  if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  try{
+    const { error } = await sb.rpc('redma_purchase', { p_target_type: 'race', p_target_key: track + ':' + r, p_pass_type: passType, p_race_key: track + ':' + r });
+    if(error) throw error;
+    await supaRefreshAccess();
+    raceModalStep = 'done';
+    renderRaceModal();
+    renderPublicRaces(); renderJapanRaces(); renderManagers(); renderExperts();
+    demoToast('✅ 구독 테스트 완료 — ' + track + ' ' + r + 'R 잠금이 풀렸습니다. (실제 결제 없음)');
+  }catch(e){
+    demoToast('⚠️ 구독 저장 실패: ' + (e.message || e));
+    if(btn){ btn.disabled = false; btn.textContent = '결제 제외 · 구독 테스트 완료하기'; }
+  }finally{ raceConfirmBusy = false; }
 }
 function raceModalShowCard(){
   const track = raceModalTrack, r = raceModalRace ? raceModalRace.r : 0;
   closeRaceModal();
-  const card = document.querySelector('#raceGrid .race-card[data-track="' + track + '"][data-r="' + r + '"]');
+  const card = document.querySelector('#raceGrid .race-card[data-track="' + track + '"][data-r="' + r + '"]') || document.querySelector('#japanGrid .race-card[data-track="' + track + '"][data-r="' + r + '"]');
   if(!card) return;
   card.scrollIntoView({behavior: 'smooth', block: 'center'});
   card.classList.add('rm-flash');
@@ -3187,8 +3931,9 @@ function trapRaceModalFocus(e){
 
 (function initRaceModalEvents(){
   loadRaceDemoState();
-  const grid = document.getElementById('raceGrid');
-  if(grid){
+  ['raceGrid', 'japanGrid'].forEach(gridId => {
+    const grid = document.getElementById(gridId);
+    if(!grid) return;
     const activateCard = card => {
       if(!card) return;
       const race = findRaceByNo(card.dataset.track, card.dataset.r);
@@ -3205,7 +3950,7 @@ function trapRaceModalFocus(e){
       e.preventDefault();
       activateCard(card);
     });
-  }
+  });
   const modal = document.getElementById('raceModal');
   if(modal){
     modal.addEventListener('click', e => { if(e.target === modal) closeRaceModal(); });
@@ -3248,7 +3993,7 @@ const QUANT_MANAGERS = QNAMES.map((name, i) => {
   return {
     id:'qm_' + rank, rank, name, grade, style: QSTYLES[i % QSTYLES.length],
     roi, hit, followers, fund, prize, approval,
-    todayPick: '서울 ' + ((i % 7) + 5) + 'R · ' + g1 + '-' + g2 + '-' + g3
+    todayPick: '서울 ' + ((i % 7) + 5) + 'R' // 마번은 redma_quant_picks(DB) → 구독자 RPC로만
   };
 });
 let quantFilter = 'all';
@@ -3263,7 +4008,7 @@ function gradeBadge(grade){
 function renderManagers(){
   let list = QUANT_MANAGERS.slice();
   if(quantFilter === 'following'){
-    list = list.filter(m => followedManagers.has(m.id));
+    list = list.filter(m => SUPA.unlockedManagers.has(m.id));
   } else if(quantFilter !== 'all'){
     list = list.filter(m => m.grade === quantFilter);
   }
@@ -3271,25 +4016,28 @@ function renderManagers(){
   const title = quantFilter === 'all' ? ('🏆 퀀트 매니저 ' + (quantShowAll ? '전체 30명' : 'TOP 10'))
     : quantFilter === 'following' ? '⭐ 팔로잉 매니저' : ('🏆 퀀트 매니저 · ' + quantFilter);
   $('#quantSecTitle').textContent = title;
-  $('#myFollowCount').textContent = followedManagers.size;
+  $('#myFollowCount').textContent = SUPA.unlockedManagers.size;
 
   if(list.length === 0){
-    $('#quantBody').innerHTML = '<tr><td colspan="8" style="padding:34px 14px;text-align:center;color:var(--dim)">아직 팔로우한 매니저가 없습니다. <b style="color:var(--strong)">전체 순위</b>에서 매니저를 팔로우해 보세요. (시안)</td></tr>';
+    $('#quantBody').innerHTML = '<tr><td colspan="8" style="padding:34px 14px;text-align:center;color:var(--dim)">아직 팔로우한 매니저가 없습니다. <b style="color:var(--strong)">전체 순위</b>에서 매니저를 팔로우해 보세요.</td></tr>';
   } else {
     $('#quantBody').innerHTML = list.map(m => {
-      const isF = followedManagers.has(m.id);
+      const isF = SUPA.unlockedManagers.has(m.id);
       const rCls = m.rank <= 3 ? ' r' + m.rank : '';
-      const pickHTML = isF
-        ? '<span class="pick-cell open">' + m.todayPick + ' · 구독 중</span>'
-        : '<span class="pick-cell"><span class="lock">🔒</span>' + m.todayPick.split(' · ')[0] + ' · 마번 5경주 구독 후 공개</span>';
+      const race = m.todayPick || m.today_race || '오늘 픽';
+      const nums = SUPA.managerPicks ? SUPA.managerPicks[m.id] : null;
+      const pickHTML = (isF && nums)
+        ? '<span class="pick-cell open">' + race + ' · ' + nums + ' · 구독 중</span>'
+        : '<span class="pick-cell"><span class="lock">🔒</span>' + race + ' · 마번 5경주 구독 후 공개</span>';
+      const roi = typeof m.roi === 'number' ? m.roi : Number(m.roi);
       return '<tr>' +
         '<td><span class="rank-badge' + rCls + '">' + m.rank + '</span></td>' +
-        '<td><div class="mgr-name">' + m.name + '</div><div class="mgr-style">' + m.style + '</div></td>' +
+        '<td><div class="mgr-name">' + escHTML(m.name) + '</div><div class="mgr-style">' + escHTML(m.style || '') + '</div></td>' +
         '<td>' + gradeBadge(m.grade) + '</td>' +
         '<td>' + pickHTML + '</td>' +
         '<td class="num" style="text-align:right">' + won(m.fund) + '만원</td>' +
         '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
-        '<td class="roi" style="text-align:right">' + m.roi.toFixed(1) + '%</td>' +
+        '<td class="roi" style="text-align:right">' + roi.toFixed(1) + '%</td>' +
         '<td><button class="btn-mini' + (isF ? ' gold' : ' primary') + '" onclick="toggleFollow(\'' + m.id + '\')">' + (isF ? '팔로잉 ✓' : '+ 팔로우') + '</button></td>' +
       '</tr>';
     }).join('');
@@ -3299,7 +4047,7 @@ function renderManagers(){
     moreBtn.style.display = quantFilter === 'all' ? '' : 'none';
     moreBtn.textContent = quantShowAll ? '퀀트 매니저 TOP 10만 보기 ↑' : '퀀트 매니저 하위 모두 보기 (30명) ↓';
   }
-  $('#quantFoot').textContent = '환수율 = 적중 상금 ÷ 운용금 기준 · 5경주 기준 · 총 ' + list.length + '명 표시 · 시안 예시 데이터';
+  $('#quantFoot').textContent = '환수율 = 적중 상금 ÷ 운용금 기준 · 5경주 기준 · 총 ' + list.length + '명 표시 · DB 실데이터';
 }
 function setQuantFilter(f){
   quantFilter = f;
@@ -3313,27 +4061,24 @@ function toggleQuantMore(){
 function toggleFollow(id){
   const m = QUANT_MANAGERS.find(x => x.id === id);
   if(!m) return;
-  if(followedManagers.has(id)){
-    followedManagers.delete(id);
-    demoToast(m.name + ' 팔로우를 해제했습니다 (로컬 데모)');
-  } else {
-    followedManagers.add(id);
-    demoToast('⭐ ' + m.name + ' 팔로우 — 5경주 기준 구독 (시안 미리보기, 실제 결제 없음)');
+  if(SUPA.unlockedManagers.has(id)){
+    demoToast('⭐ ' + m.name + ' 구독 중입니다 (관리자가 회수할 때까지 유지)');
+    return;
   }
-  renderManagers();
+  if(!SUPA.session){ openAuth('login', '퀀트 매니저 픽 구독은 로그인 후 이용할 수 있습니다.'); return; }
+  openBuyModal({kind:'manager', id: m.id, name: m.name, title:'퀀트 매니저 팔로우', desc: (m.todayPick || m.today_race || '오늘의 픽') + ' · 마번 공개 · 5경주 기준', price:'9,900원', priceNote:'(시안) · 주간 5경주 구독'});
 }
-
 /* ---------- experts ---------- */
 const EXPERTS = [
-  {rank:1, name:'디바이', media:'image', roi:'445.8%', hit:'62%', pick:'서울 5R 3-7 복승 주력'},
-  {rank:2, name:'조훈현AI', media:'voice', roi:'317.4%', hit:'58%', pick:'부경 3R 5축-2,8'},
-  {rank:3, name:'찬이형님', media:'image', roi:'279.0%', hit:'54%', pick:'서울 5R 3-7-1 삼복'},
-  {rank:4, name:'천상대간', media:'voice', roi:'194.2%', hit:'49%', pick:'제주 4R 6-4-10 박스'},
-  {rank:5, name:'버드나무', media:'image', roi:'168.5%', hit:'51%', pick:'영천 2R 1-3 쌍승'},
-  {rank:6, name:'오룡', media:'voice', roi:'128.9%', hit:'48%', pick:'장거리 삼복승 고배당 공략'},
-  {rank:7, name:'백토', media:'image', roi:'119.2%', hit:'56%', pick:'서울 단거리 강세'},
-  {rank:8, name:'분당갑부', media:'voice', roi:'112.4%', hit:'45%', pick:'기수·조교사 조합'},
-  {rank:9, name:'대라마선', media:'image', roi:'108.7%', hit:'50%', pick:'안정형 복승 위주'}
+  {id:1, rank:1, name:'디바이', media:'image', roi:'445.8%', hit:'62%', pick:'서울 5R'},
+  {id:2, rank:2, name:'조훈현AI', media:'voice', roi:'317.4%', hit:'58%', pick:'부경 3R'},
+  {id:3, rank:3, name:'찬이형님', media:'image', roi:'279.0%', hit:'54%', pick:'서울 5R'},
+  {id:4, rank:4, name:'천상대간', media:'voice', roi:'194.2%', hit:'49%', pick:'제주 4R'},
+  {id:5, rank:5, name:'버드나무', media:'image', roi:'168.5%', hit:'51%', pick:'영천 2R'},
+  {id:6, rank:6, name:'오룡', media:'voice', roi:'128.9%', hit:'48%', pick:'장거리 삼복승 고배당 공략'},
+  {id:7, rank:7, name:'백토', media:'image', roi:'119.2%', hit:'56%', pick:'서울 단거리 강세'},
+  {id:8, rank:8, name:'분당갑부', media:'voice', roi:'112.4%', hit:'45%', pick:'기수·조교사 조합'},
+  {id:9, rank:9, name:'대라마선', media:'image', roi:'108.7%', hit:'50%', pick:'안정형 복승 위주'}
 ];
 let expertFilter = 'ALL';
 function renderExperts(){
@@ -3343,15 +4088,24 @@ function renderExperts(){
     const mediaBadge = e.media === 'image'
       ? '<span class="badge b-media-image">🖼️ 이미지 기반 픽</span>'
       : '<span class="badge b-media-voice">🎙️ 음성 녹음 픽</span>';
+    const unlocked = SUPA.unlockedExperts.has(String(e.id));
+    const detail = unlocked ? (SUPA.expertPicks || {})[String(e.id)] : null;
+    const hint = e.pick || e.pick_hint || '';
+    const pickBody = detail
+      ? '<div class="ec-pick">오늘의 픽 · ' + escHTML(detail) + '</div>'
+      : '<div class="ec-pick">오늘의 픽 · ' + escHTML(hint) + '<span class="blk">🔒 구독 전 마번 가림 · 5경주 기준</span></div>';
+    const btn = unlocked
+      ? '<button class="btn-mini gold" onclick="demoToast(\'' + e.name + ' 전문위원 구독 중입니다\')">구독 중 ✓</button>'
+      : '<button class="btn-mini primary" onclick="openBuyModal({kind:\'expert\', id:\'' + e.id + '\', name:\'' + e.name + '\', title:\'전문위원 구독\', desc:\'오늘의 픽 · 5경주 기준\', price:\'5,900원\', priceNote:\'(전문위원 5경주 이용권)\'})">구독 안내</button>';
     return '<article class="expert-card">' +
       '<div class="ec-top"><span class="rank-badge' + rCls + '">' + e.rank + '</span>' + mediaBadge + '</div>' +
-      '<div><div class="ec-name">' + e.name + '</div><div class="ec-role">🎙️ 전문위원 · ' + (e.media === 'image' ? '이미지 기반 픽' : '음성 녹음 픽') + '</div></div>' +
+      '<div><div class="ec-name">' + escHTML(e.name) + '</div><div class="ec-role">🎙️ 전문위원 · ' + (e.media === 'image' ? '이미지 기반 픽' : '음성 녹음 픽') + '</div></div>' +
       '<div class="ec-stats">' +
-        '<div class="ec-stat"><span>환수율</span><b class="roi">' + e.roi + '</b></div>' +
-        '<div class="ec-stat"><span>적중률</span><b>' + e.hit + '</b></div>' +
+        '<div class="ec-stat"><span>환수율</span><b class="roi">' + escHTML(e.roi) + '</b></div>' +
+        '<div class="ec-stat"><span>적중률</span><b>' + escHTML(e.hit) + '</b></div>' +
       '</div>' +
-      '<div class="ec-pick">오늘의 픽 · ' + e.pick + '<span class="blk">🔒 구독 전 마번 가림 · 5경주 기준</span></div>' +
-      '<div class="ec-foot"><span>전문위원 5경주 이용권 5,900원</span><button class="btn-mini primary" onclick="demoToast(\'' + e.name + ' 전문위원 구독 안내 — 시안 미리보기, 실제 결제 없음\')">구독 안내</button></div>' +
+      pickBody +
+      '<div class="ec-foot"><span>전문위원 5경주 이용권 5,900원</span>' + btn + '</div>' +
     '</article>';
   }).join('');
 }
@@ -3392,30 +4146,32 @@ function genJapanRaces(track){
       status: r <= 2 ? 'done' : r === 3 ? 'live' : 'soon',
       st: r <= 2 ? '확정' : r === 3 ? '발주 임박' : hh + ':' + mm + ' 발주',
       title: track + ' ' + r + 'R ' + (r === 12 ? '메인 경주' : '일반 경주'),
-      ai: [g1, g2, g3], conf, open: false
+      ai: null, conf, open: false
     });
   }
   return arr;
 }
 let japanTrack = '도쿄';
 let japanRaceCache = {};
+JAPAN_TRACKS.forEach(t => { if(!RACES[t.name]) RACES[t.name] = genJapanRaces(t.name); });
 function renderJapanTracks(){
   $('#japanTracks').innerHTML = JAPAN_TRACKS.map(t =>
     '<button class="chip' + (t.name === japanTrack ? ' active' : '') + '" onclick="selectJapanTrack(\'' + t.name + '\')">' + t.label + '</button>'
   ).join('');
 }
 function renderJapanRaces(){
-  if(!japanRaceCache[japanTrack]) japanRaceCache[japanTrack] = genJapanRaces(japanTrack);
-  const races = japanRaceCache[japanTrack];
+  const races = RACES[japanTrack] || [];
   $('#japanSecTitle').textContent = '🇯🇵 ' + japanTrack + ' 경마장 · 1R ~ 12R';
-  $('#japanGrid').innerHTML = races.map(race => raceCardHTML(japanTrack, race, {isOpen:false})).join('');
+  $('#japanGrid').innerHTML = races.map(race => {
+    const revealed = isRaceRevealed(japanTrack, race);
+    return raceCardHTML(japanTrack, race, {isOpen: revealed, clickable: true, openLabel: '공개'});
+  }).join('');
 }
 function selectJapanTrack(name){
   japanTrack = name;
   renderJapanTracks();
   renderJapanRaces();
 }
-
 /* ---------- quant live ---------- */
 const LIVE_LIST = [
   {host:'알파터프 (1위)', viewers:'1,420명', race:'서울 5R · 추천 3번 · 7번', title:'알파터프의 서울 5R 핵심 픽 & 스퍼트 노하우', desc:'“저 퀀트 매니저만 믿고 5경주 3번, 7번 따라오세요. 파이팅!” — 방송에서 자세한 근거를 확인하세요. (시안 예시 데이터)'},
@@ -3519,110 +4275,143 @@ function badgeClass(b){
   return 'b-gray';
 }
 function talkAll(){
-  return CHAT_DATA.concat(localChats).sort((a, b) => a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
+  return (SUPA.loungeRows || []).slice().sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : (Number(a.id) - Number(b.id))));
+}
+function chatTimeLabel(m){
+  if(m.time_label) return m.time_label;
+  try{
+    const d = new Date(m.posted_at || m.created_at);
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }catch(e){ return ''; }
 }
 function renderChat(){
   const list = talkAll();
   const box = $('#chatList');
   if(!box) return;
-  box.innerHTML = list.map((m, i) => {
-    let reply = '';
-    if(m.reply) reply = '<div class="chat-reply"><b>' + m.reply.user + '</b> · ' + m.reply.time + '<br>' + m.reply.text + '</div>';
-    return '<div class="chat-msg">' +
-      '<div class="chat-msg-top"><span class="chat-user">' + m.user + '</span><span class="badge ' + badgeClass(m.badge) + '">' + m.badge + '</span>' + (m.room ? '<span class="badge b-rej">' + m.room + '</span>' : '') + '<span class="chat-time">' + m.time + '</span></div>' +
-      '<div class="chat-text">' + m.text + '</div>' +
-      '<div class="chat-likes"><button class="chat-like-btn" onclick="likeChat(' + i + ')">👍 ' + m.likes + '</button><span>답글 ' + (m.reply ? 1 : 0) + '</span></div>' +
-      reply +
+  if(!list.length){
+    box.innerHTML = '<div class="chat-msg" style="text-align:center;color:var(--dim)">아직 메시지가 없습니다. 첫 메시지를 남겨 보세요.</div>';
+    return;
+  }
+  box.innerHTML = list.map(m => {
+    const id = m.id;
+    const liked = SUPA.myLikes && SUPA.myLikes.has(Number(id));
+    const replyUser = m.reply_user || (m.reply && m.reply.user) || '';
+    const replyTime = m.reply_time || (m.reply && m.reply.time) || '';
+    const replyBody = m.reply_body || (m.reply && m.reply.text) || '';
+    const hasReply = !!(replyBody || replyUser);
+    const replyHtml = hasReply ? '<div class="chat-reply"><b>' + escHTML(replyUser) + '</b> · ' + escHTML(replyTime) + '<br>' + escHTML(replyBody) + '</div>' : '';
+    const body = m.body != null ? m.body : (m.text || '');
+    const user = m.author_name || m.user || '';
+    return '<div class="chat-msg" data-mid="' + id + '">' +
+      '<div class="chat-msg-top"><span class="chat-user">' + escHTML(user) + '</span><span class="badge ' + badgeClass(m.badge) + '">' + escHTML(m.badge || '회원') + '</span>' + (m.room ? '<span class="badge b-rej">' + escHTML(m.room) + '</span>' : '') + '<span class="chat-time">' + escHTML(chatTimeLabel(m)) + '</span></div>' +
+      '<div class="chat-text">' + escHTML(body) + '</div>' +
+      '<div class="chat-likes"><button class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ')">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + (hasReply ? 1 : 0) + '</span></div>' +
+      replyHtml +
     '</div>';
   }).join('');
 }
-function likeChat(i){
-  const all = talkAll();
-  if(all[i]){ all[i].likes++; renderChat(); }
+async function likeChat(id){
+  if(!SUPA.session){ openAuth('login', '좋아요는 로그인 후 누를 수 있습니다.'); return; }
+  try{
+    const { data, error } = await sb.rpc('redma_toggle_like', { p_message_id: Number(id) });
+    if(error) throw error;
+    const row = (SUPA.loungeRows || []).find(m => Number(m.id) === Number(id));
+    if(row && data){ row.likes = data.likes; if(data.liked) SUPA.myLikes.add(Number(id)); else SUPA.myLikes.delete(Number(id)); }
+    renderChat();
+    if(typeof SUPA.isAdmin !== 'undefined' && SUPA.isAdmin && typeof renderAdminChat === 'function') renderAdminChat();
+  }catch(e){ demoToast('⚠️ 좋아요 실패: ' + (e.message || e)); }
 }
-function sendChat(){
+let chatSending = false;
+async function sendChat(){
   const input = $('#chatInput');
   if(!input) return;
   const v = input.value.trim();
-  if(!v){ demoToast('메시지를 입력해 주세요. (시안 미리보기)'); return; }
-  localChats.push({room: '', user:'나', badge:'회원', text: escHTML(v), time:'지금', likes:0});
-  input.value = '';
-  renderChat();
-  const list = $('#chatList');
-  list.scrollTop = list.scrollHeight;
-  demoToast('💬 메시지가 이 화면에만 표시되었습니다 (시안 미리보기 — 저장되지 않음)');
+  if(!v){ demoToast('메시지를 입력해 주세요.'); return; }
+  if(!SUPA.session){ openAuth('login', '라이브 토론 채팅은 로그인 후 작성할 수 있습니다.'); return; }
+  if(chatSending) return;
+  chatSending = true;
+  try{
+    const nick = (SUPA.profile && SUPA.profile.nickname) || (SUPA.session.user && SUPA.session.user.email ? SUPA.session.user.email.split('@')[0] : '회원');
+    const { data, error } = await sb.from('redma_lounge_messages').insert({ room: '', author_id: SUPA.session.user.id, author_name: nick, badge: '회원', body: v }).select().single();
+    if(error) throw error;
+    if(data && !(SUPA.loungeRows || []).some(m => Number(m.id) === Number(data.id))){ SUPA.loungeRows.push(data); }
+    input.value = '';
+    renderChat();
+    const list = $('#chatList'); if(list) list.scrollTop = list.scrollHeight;
+    demoToast('💬 메시지가 저장되어 라운지에 바로 표시됩니다.');
+  }catch(e){ demoToast('⚠️ 메시지 저장 실패: ' + (e.message || e)); }
+  finally{ chatSending = false; }
 }
-
 /* ============================================================
    ADMIN CONSOLE
    ============================================================ */
-/* ---------- ① picks ---------- */
+/* ---------- ① picks (DB 실연동) ---------- */
 let pickService = 'redma';
 let pickRegion = '서울';
 let pickJapanTrack = '도쿄';
-const JAPAN_PICK_CACHE = {};
 
-function buildJapanPickRaces(track){
-  if(JAPAN_PICK_CACHE[track]) return JAPAN_PICK_CACHE[track];
-  const races = genJapanRaces(track).map((r, i) => ({
-    r: r.r, time: r.time, dist: r.dist, grade: r.grade, title: r.title,
-    status: r.status, st: r.st, ai: r.ai.slice(), conf: r.conf,
-    open: i < 2
-  }));
-  JAPAN_PICK_CACHE[track] = races;
-  return races;
-}
 function pickStatusBadge(status){
   if(status === 'done') return '<span class="badge b-ok">확정</span>';
   if(status === 'live') return '<span class="badge b-live">● 진행 중</span>';
   return '<span class="badge b-wait">발주 전</span>';
 }
+function currentPickRaces(){
+  if(pickService === 'japan') return RACES[pickJapanTrack] || [];
+  return RACES[pickRegion] || [];
+}
 function renderAdminPicks(){
   const isJapan = pickService === 'japan';
-  $('#adminRegionChips').style.display = isJapan ? 'none' : '';
-  $('#adminJapanTrack').style.display = isJapan ? '' : 'none';
+  const rc = $('#adminRegionChips'); if(rc) rc.style.display = isJapan ? 'none' : '';
+  const js = $('#adminJapanTrack'); if(js) js.style.display = isJapan ? '' : 'none';
+  if(js && !js.options.length){ js.innerHTML = JAPAN_TRACKS.map(t => '<option value="' + t.name + '">' + t.label + '</option>').join(''); }
+  if(js) js.value = pickJapanTrack;
 
-  let trackName, races;
-  if(isJapan){
-    trackName = pickJapanTrack;
-    races = buildJapanPickRaces(pickJapanTrack);
-  } else {
-    trackName = pickRegion;
-    races = RACES[pickRegion] || [];
-  }
-  $('#pickPanelTitle').textContent = (isJapan ? '🇯🇵 일경 픽 · ' : '🤖 레드마 AI 픽 · ') + trackName;
-  $('#pickCountBadge').textContent = trackName + ' ' + races.length + '경주';
-  const openCount = races.filter(r => r.open).length;
+  const trackName = isJapan ? pickJapanTrack : pickRegion;
+  const races = currentPickRaces();
+  const panelTitle = $('#pickPanelTitle'); if(panelTitle) panelTitle.textContent = (isJapan ? '🇯🇵 일경 픽 · ' : '🤖 레드마 AI 픽 · ') + trackName;
+  const badge = $('#pickCountBadge'); if(badge) badge.textContent = trackName + ' ' + races.length + '경주';
 
-  $('#pickTbody').innerHTML = races.map((race, idx) => {
-    const inputs = race.ai.map((n, k) =>
-      '<input class="mini-input num" type="number" min="1" max="16" value="' + n + '" data-idx="' + idx + '" data-k="' + k + '" onchange="onPickNum(this)" aria-label="' + trackName + ' ' + race.r + 'R 추천 마번">'
+  // KPI (국내 4개 구장)
+  const krRaces = KR_TRACKS.reduce((acc, t) => acc.concat(RACES[t] || []), []);
+  const kTotal = $('#pickKpiTotal'); if(kTotal) kTotal.innerHTML = krRaces.length + '<small>경주</small>';
+  const kOpen = $('#pickKpiOpen'); if(kOpen) kOpen.innerHTML = krRaces.filter(r => r.open || r.trial).length + '<small>공개</small>';
+
+  const tbody = $('#pickTbody');
+  if(!tbody) return;
+  tbody.innerHTML = races.map((race, idx) => {
+    const ai = Array.isArray(race.ai) ? race.ai : ['', '', ''];
+    const inputs = [0,1,2].map(k =>
+      '<input class="mini-input num" type="number" min="1" max="16" value="' + (ai[k] != null ? ai[k] : '') + '" data-idx="' + idx + '" data-k="' + k + '" onchange="onPickNum(this)" aria-label="' + trackName + ' ' + race.r + 'R 추천 마번">'
     ).join('<span class="dash">·</span>');
     return '<tr id="pickrow-' + idx + '" class="' + (race.open ? '' : 'row-dim') + '">' +
       '<td><span class="row-idx">' + String(race.r).padStart(2,'0') + '</span></td>' +
       '<td class="round-cell"><b>' + trackName + ' ' + race.r + 'R</b></td>' +
-      '<td class="num">' + race.time + '</td>' +
-      '<td>' + race.dist + ' <span style="color:var(--dim)">·</span> ' + race.grade + '</td>' +
-      '<td style="max-width:240px;overflow:hidden;text-overflow:ellipsis">' + race.title + '</td>' +
+      '<td class="num">' + escHTML(race.time || '') + '</td>' +
+      '<td>' + escHTML(race.dist || '') + ' <span style="color:var(--dim)">·</span> ' + escHTML(race.grade || '') + '</td>' +
+      '<td style="min-width:170px"><input class="mini-input" id="pick-title-' + idx + '" value="' + escHTML(race.title || '') + '" onchange="onPickTitle(this, ' + idx + ')" style="width:100%" aria-label="경주명"></td>' +
       '<td><span class="pick-editor">' + inputs + '</span></td>' +
       '<td>' + pickStatusBadge(race.status) + '</td>' +
-      '<td><label class="switch"><input type="checkbox" ' + (race.open ? 'checked' : '') + ' onchange="onPickToggle(this, ' + idx + ')"><span class="track"></span><span class="sw-label">' + (race.open ? '공개' : '잠금') + '</span></label></td>' +
+      '<td><label class="switch sw-open"><input type="checkbox" ' + (race.open ? 'checked' : '') + ' onchange="onPickToggle(this, ' + idx + ')"><span class="track"></span><span class="sw-label">' + (race.open ? '공개' : '잠금') + '</span></label>' +
+        '<label class="switch sw-trial" style="margin-top:5px"><input type="checkbox" ' + (race.trial ? 'checked' : '') + ' onchange="onPickTrial(this, ' + idx + ')"><span class="track"></span><span class="sw-label">' + (race.trial ? '🎁 무료' : '무료') + '</span></label></td>' +
       '<td><button class="btn-mini' + (race.open ? ' primary' : '') + '" onclick="savePickRow(' + idx + ')">저장</button></td>' +
     '</tr>';
-  }).join('');
-  $('#pickTbody').dataset.openCount = openCount;
-  $('#pickTbody').dataset.total = races.length;
+  }).join('') || '<tr><td colspan="9" style="padding:30px;text-align:center;color:var(--dim)">경주가 없습니다. [+ 경주 추가]로 등록하세요.</td></tr>';
+  tbody.dataset.openCount = races.filter(r => r.open).length;
+  tbody.dataset.total = races.length;
 }
-function currentPickRaces(){
-  if(pickService === 'japan') return buildJapanPickRaces(pickJapanTrack);
-  return RACES[pickRegion] || [];
+function onPickTitle(inp, idx){
+  const races = currentPickRaces();
+  if(races[idx]) races[idx].title = inp.value;
 }
 function onPickNum(inp){
   const races = currentPickRaces();
   const idx = Number(inp.dataset.idx), k = Number(inp.dataset.k);
   let v = Math.max(1, Math.min(16, Number(inp.value) || 1));
   inp.value = v;
-  if(races[idx]) races[idx].ai[k] = v;
+  if(races[idx]){
+    if(!Array.isArray(races[idx].ai)) races[idx].ai = [1, 1, 1];
+    races[idx].ai[k] = v;
+  }
 }
 function onPickToggle(el, idx){
   const races = currentPickRaces();
@@ -3633,40 +4422,89 @@ function onPickToggle(el, idx){
   if(row) row.classList.toggle('row-dim', !el.checked);
   const btn = row ? row.querySelector('button.btn-mini') : null;
   if(btn) btn.className = 'btn-mini' + (el.checked ? ' primary' : '');
-  demoToast((pickService === 'japan' ? pickJapanTrack : pickRegion) + ' ' + races[idx].r + 'R 공개 상태를 ' + (el.checked ? '공개' : '잠금') + '로 변경했습니다 (로컬 데모)');
+  demoToast((pickService === 'japan' ? pickJapanTrack : pickRegion) + ' ' + races[idx].r + 'R 공개 상태 → ' + (el.checked ? '공개' : '잠금') + ' (저장을 누르면 DB 반영)');
 }
-function savePickRow(idx){
+function onPickTrial(el, idx){
+  const races = currentPickRaces();
+  if(races[idx]) races[idx].trial = el.checked;
+  const label = el.parentElement.querySelector('.sw-label');
+  if(label) label.textContent = el.checked ? '🎁 무료' : '무료';
+  demoToast((pickService === 'japan' ? pickJapanTrack : pickRegion) + ' ' + races[idx].r + 'R 무료 체험 ' + (el.checked ? '지정' : '해제') + ' (저장을 누르면 DB 반영)');
+}
+async function savePickRow(idx){
+  if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
   const races = currentPickRaces();
   const race = races[idx];
   if(!race) return;
   const track = pickService === 'japan' ? pickJapanTrack : pickRegion;
-  demoToast('💾 ' + track + ' ' + race.r + 'R 추천 마번 ' + race.ai.join(' · ') + ' 저장 (로컬 데모 — 실제 저장되지 않음)');
+  const ai = Array.isArray(race.ai) ? race.ai.map(Number) : [];
+  if(ai.length !== 3 || ai.some(n => !Number.isFinite(n) || n < 1 || n > 16)){
+    demoToast('⚠️ 추천 마번 3개를 1~16 사이 숫자로 입력해 주세요.');
+    return;
+  }
+  const titleEl = document.getElementById('pick-title-' + idx);
+  const title = titleEl ? titleEl.value.trim() : (race.title || '');
+  const openEl = document.querySelector('#pickrow-' + idx + ' .sw-open input');
+  const trialEl = document.querySelector('#pickrow-' + idx + ' .sw-trial input');
+  const isOpen = openEl ? openEl.checked : !!race.open;
+  const isTrial = trialEl ? trialEl.checked : !!race.trial;
+  try{
+    const { data: row, error } = await sb.from('redma_races')
+      .update({ title, is_open: isOpen, is_free_trial: isTrial, updated_at: new Date().toISOString() })
+      .eq('track', track).eq('race_no', race.r).select('id').single();
+    if(error) throw error;
+    const { error: e2 } = await sb.from('redma_race_picks')
+      .upsert({ race_id: row.id, pick_1: ai[0], pick_2: ai[1], pick_3: ai[2], updated_at: new Date().toISOString() });
+    if(e2) throw e2;
+    await supaReloadRaces();
+    await supaRefreshAccess();
+    renderAdminPicks(); renderPublicRaces(); renderJapanRaces();
+    demoToast('💾 ' + track + ' ' + race.r + 'R 저장 완료 — 마번 ' + ai.join(' · ') + ' · ' + (isOpen ? '공개' : '잠금') + (isTrial ? ' · 무료 체험' : ''));
+  }catch(e){ demoToast('⚠️ 저장 실패: ' + (e.message || e)); }
 }
-function allPickToggle(open){
+async function allPickToggle(open){
+  if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
+  const track = pickService === 'japan' ? pickJapanTrack : pickRegion;
+  try{
+    const { error } = await sb.from('redma_races').update({ is_open: open, updated_at: new Date().toISOString() }).eq('track', track);
+    if(error) throw error;
+    await supaReloadRaces();
+    await supaRefreshAccess();
+    renderAdminPicks(); renderPublicRaces(); renderJapanRaces();
+    demoToast('💾 ' + track + ' 전체 ' + (open ? '공개' : '잠금') + ' 저장 완료');
+  }catch(e){ demoToast('⚠️ 일괄 저장 실패: ' + (e.message || e)); }
+}
+async function addAdminRace(){
+  if(!SUPA.isAdmin){ demoToast('관리자만 추가할 수 있습니다.'); return; }
+  const isJapan = pickService === 'japan';
+  const track = isJapan ? pickJapanTrack : pickRegion;
+  const country = isJapan ? 'JP' : 'KR';
   const races = currentPickRaces();
-  races.forEach((race, idx) => {
-    race.open = open;
-    const row = document.getElementById('pickrow-' + idx);
-    if(!row) return;
-    const cb = row.querySelector('.switch input');
-    if(cb) cb.checked = open;
-    const label = row.querySelector('.sw-label');
-    if(label) label.textContent = open ? '공개' : '잠금';
-    row.classList.toggle('row-dim', !open);
-    const btn = row.querySelector('button.btn-mini');
-    if(btn) btn.className = 'btn-mini' + (open ? ' primary' : '');
-  });
-  demoToast('전체 ' + (open ? '공개' : '잠금') + '로 변경했습니다 (로컬 데모)');
+  const nextNo = races.reduce((m, r) => Math.max(m, r.r), 0) + 1;
+  if(nextNo > 30){ demoToast('이 구장은 최대 30경주까지 등록할 수 있습니다.'); return; }
+  try{
+    const { data: row, error } = await sb.from('redma_races').insert({
+      country, track, race_no: nextNo, start_time: '00:00', dist: '1200m', grade: '국5등급',
+      status: 'soon', status_text: '발주 전', title: '새 경주', conf: 75,
+      is_open: false, is_free_trial: false, sort_order: nextNo
+    }).select('id').single();
+    if(error) throw error;
+    const { error: e2 } = await sb.from('redma_race_picks').insert({ race_id: row.id, pick_1: 1, pick_2: 2, pick_3: 3 });
+    if(e2) throw e2;
+    await supaReloadRaces();
+    await supaRefreshAccess();
+    renderAdminPicks(); renderPublicRaces(); renderJapanRaces();
+    demoToast('➕ ' + track + ' ' + nextNo + 'R 추가 — 경주명·마번을 수정해 저장하세요.');
+  }catch(e){ demoToast('⚠️ 경주 추가 실패: ' + (e.message || e)); }
 }
 function setPickService(svc){
   pickService = svc;
   $$('.svc-tab').forEach(t => t.classList.toggle('active', t.dataset.svc === svc));
   if(svc === 'japan'){
     const sel = $('#adminJapanTrack');
-    if(!sel.options.length){
+    if(sel && !sel.options.length){
       sel.innerHTML = JAPAN_TRACKS.map(t => '<option value="' + t.name + '">' + t.label + '</option>').join('');
     }
-    sel.value = pickJapanTrack;
   }
   renderAdminPicks();
 }
@@ -3680,217 +4518,580 @@ function setPickJapanTrack(name){
   renderAdminPicks();
 }
 
-/* ---------- ② managers ---------- */
+/* ---------- ② managers · experts (DB 실연동) ---------- */
 let adminMgrFilter = 'all';
-const adminMgrState = QUANT_MANAGERS.map(m => ({approval: m.approval}));
 
 function renderAdminManagers(){
   const q = ($('#adminMgrSearch') ? $('#adminMgrSearch').value : '').trim();
   let list = QUANT_MANAGERS.map((m, i) => ({m, i}));
-  if(adminMgrFilter === 'pending') list = list.filter(x => adminMgrState[x.i].approval === '검토 중');
+  if(adminMgrFilter === 'pending') list = list.filter(x => x.m.approval === '검토 중');
   else if(adminMgrFilter !== 'all') list = list.filter(x => x.m.grade === adminMgrFilter);
-  if(q) list = list.filter(x => x.m.name.includes(q) || x.m.style.includes(q));
+  if(q) list = list.filter(x => (x.m.name || '').includes(q) || (x.m.style || '').includes(q));
 
   $('#adminMgrCount').textContent = list.length + '명 표시';
   $('#adminMgrBody').innerHTML = list.map(({m, i}) => {
-    const st = adminMgrState[i].approval;
+    const st = m.approval || '승인 완료';
     const stBadge = st === '승인 완료' ? '<span class="badge b-ok">승인 완료</span>' : st === '검토 중' ? '<span class="badge b-wait">검토 중</span>' : '<span class="badge b-rej">반려</span>';
     const sel = '<select class="mini-select" onchange="onGradeChange(this, ' + i + ')">' +
       '<option value="프로"' + (m.grade === '프로' ? ' selected' : '') + '>🏆 프로</option>' +
       '<option value="세미"' + (m.grade === '세미' ? ' selected' : '') + '>세미</option>' +
       '<option value="전문위원"' + (m.grade === '전문위원' ? ' selected' : '') + '>🎙️ 전문위원</option>' +
     '</select>';
+    const roi = Number(m.roi);
+    const nums = (SUPA.managerPicks || {})[m.id] || '';
+    const race = m.todayPick || m.today_race || '';
     return '<tr id="mgrrow-' + i + '">' +
       '<td><span class="row-idx">' + String(m.rank).padStart(2,'0') + '</span></td>' +
-      '<td><div class="mgr-name">' + m.name + '</div><div class="sub">오늘 픽 ' + m.todayPick + '</div></td>' +
-      '<td>' + m.style + '</td>' +
+      '<td><div class="mgr-name">' + escHTML(m.name) + '</div>' +
+        '<div class="sub" style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:4px">오늘 픽 ' +
+        '<input class="mini-input pe-today-in" id="mgr-race-' + i + '" value="' + escHTML(race) + '" aria-label="오늘 픽 경주">' +
+        '<input class="mini-input pe-today-in nums" id="mgr-nums-' + i + '" value="' + escHTML(nums) + '" placeholder="1-2-3" aria-label="오늘 픽 마번">' +
+        '</div></td>' +
+      '<td>' + escHTML(m.style || '') + '</td>' +
       '<td>' + sel + '</td>' +
       '<td>' + stBadge + '</td>' +
       '<td class="num" style="text-align:right">' + won(m.fund) + '만원</td>' +
       '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
-      '<td class="roi" style="text-align:right">' + m.roi.toFixed(1) + '%</td>' +
+      '<td class="roi" style="text-align:right">' + roi.toFixed(1) + '%</td>' +
       '<td class="num" style="text-align:right">' + won(m.followers) + '</td>' +
-      '<td style="display:flex;gap:4px"><button class="btn-mini gold" onclick="setApproval(' + i + ', \'승인 완료\')">승인</button><button class="btn-mini" onclick="setApproval(' + i + ', \'반려\')">반려</button></td>' +
+      '<td style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-mini gold" onclick="setApproval(' + i + ', \'승인 완료\')">승인</button><button class="btn-mini" onclick="setApproval(' + i + ', \'반려\')">반려</button><button class="btn-mini primary" onclick="saveManagerPick(' + i + ')">픽 저장</button></td>' +
     '</tr>';
-  }).join('') || '<tr><td colspan="10" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 매니저가 없습니다. (시안)</td></tr>';
+  }).join('') || '<tr><td colspan="10" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 매니저가 없습니다.</td></tr>';
 }
 function setAdminMgrFilter(f){
   adminMgrFilter = f;
   $$('#adminMgrFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.mf === f));
   renderAdminManagers();
 }
-function onGradeChange(sel, i){
-  const m = QUANT_MANAGERS[i];
-  m.grade = sel.value;
-  demoToast('🏆 ' + m.name + ' 등급을 ' + (sel.value === '프로' ? '🏆 프로' : sel.value === '전문위원' ? '🎙️ 전문위원' : '세미') + '(으)로 변경했습니다 (로컬 데모)');
+async function onGradeChange(sel, i){
+  const m = QUANT_MANAGERS[i]; if(!m) return;
+  const g = sel.value;
+  try{
+    const { error } = await sb.from('redma_quant_managers').update({ grade: g, updated_at: new Date().toISOString() }).eq('id', m.id);
+    if(error) throw error;
+    m.grade = g;
+    renderManagers(); renderAdminManagers();
+    demoToast('🏆 ' + m.name + ' 등급 → ' + g + ' (DB 저장)');
+  }catch(e){ demoToast('⚠️ 등급 저장 실패: ' + (e.message || e)); }
 }
-function setApproval(i, status){
-  adminMgrState[i].approval = status;
-  renderAdminManagers();
-  demoToast('🏆 ' + QUANT_MANAGERS[i].name + ' 승인 상태: ' + status + ' (로컬 데모)');
+async function setApproval(i, status){
+  const m = QUANT_MANAGERS[i]; if(!m) return;
+  try{
+    const { error } = await sb.from('redma_quant_managers').update({ approval: status, updated_at: new Date().toISOString() }).eq('id', m.id);
+    if(error) throw error;
+    m.approval = status;
+    renderAdminManagers();
+    demoToast('🏆 ' + m.name + ' 승인 상태 → ' + status + ' (DB 저장)');
+  }catch(e){ demoToast('⚠️ 승인 저장 실패: ' + (e.message || e)); }
+}
+async function saveManagerPick(i){
+  const m = QUANT_MANAGERS[i]; if(!m) return;
+  const raceEl = document.getElementById('mgr-race-' + i);
+  const numsEl = document.getElementById('mgr-nums-' + i);
+  const race = raceEl ? raceEl.value.trim() : '';
+  const nums = numsEl ? numsEl.value.trim() : '';
+  if(!race){ demoToast('오늘 픽 경주를 입력해 주세요 (예: 서울 5R).'); return; }
+  try{
+    const { error } = await sb.from('redma_quant_managers').update({ today_race: race, updated_at: new Date().toISOString() }).eq('id', m.id);
+    if(error) throw error;
+    if(nums){
+      const { error: e2 } = await sb.from('redma_quant_picks').upsert({ manager_id: m.id, pick_nums: nums, updated_at: new Date().toISOString() });
+      if(e2) throw e2;
+    }
+    await supaRefreshAccess();
+    renderAdminManagers(); renderManagers();
+    demoToast('💾 ' + m.name + ' 오늘 픽 저장 — ' + race + (nums ? ' · ' + nums : ''));
+  }catch(e){ demoToast('⚠️ 픽 저장 실패: ' + (e.message || e)); }
+}
+function renderAdminExperts(){
+  const body = $('#adminExpertBody'); if(!body) return;
+  const cnt = $('#adminExpertCount'); if(cnt) cnt.textContent = EXPERTS.length + '명';
+  body.innerHTML = EXPERTS.map((e, i) => {
+    const detail = (SUPA.expertPicks || {})[String(e.id)] || '';
+    return '<tr id="exprow-' + i + '">' +
+      '<td><span class="row-idx">' + String(e.rank).padStart(2,'0') + '</span></td>' +
+      '<td><b>' + escHTML(e.name) + '</b><div class="sub">' + escHTML(e.pick || e.pick_hint || '') + '</div></td>' +
+      '<td><select class="mini-select" id="exp-media-' + i + '"><option value="image"' + (e.media === 'image' ? ' selected' : '') + '>🖼️ 이미지</option><option value="voice"' + (e.media === 'voice' ? ' selected' : '') + '>🎙️ 음성</option></select></td>' +
+      '<td><input class="mini-input" id="exp-roi-' + i + '" value="' + escHTML(e.roi || '') + '" style="width:86px"></td>' +
+      '<td><input class="mini-input" id="exp-hit-' + i + '" value="' + escHTML(e.hit || '') + '" style="width:70px"></td>' +
+      '<td><input class="mini-input" id="exp-pick-' + i + '" value="' + escHTML(detail) + '" style="width:100%;min-width:220px"></td>' +
+      '<td><button class="btn-mini primary" onclick="saveExpert(' + i + ')">저장</button></td>' +
+    '</tr>';
+  }).join('');
+}
+async function saveExpert(i){
+  const e = EXPERTS[i]; if(!e) return;
+  const mediaEl = document.getElementById('exp-media-' + i);
+  const roiEl = document.getElementById('exp-roi-' + i);
+  const hitEl = document.getElementById('exp-hit-' + i);
+  const pickEl = document.getElementById('exp-pick-' + i);
+  const media = mediaEl ? mediaEl.value : e.media;
+  const roi = roiEl ? roiEl.value.trim() : e.roi;
+  const hit = hitEl ? hitEl.value.trim() : e.hit;
+  const pick = pickEl ? pickEl.value.trim() : '';
+  try{
+    const { error } = await sb.from('redma_experts').update({ media, roi, hit, updated_at: new Date().toISOString() }).eq('id', e.id);
+    if(error) throw error;
+    if(pick){
+      const { error: e2 } = await sb.from('redma_expert_picks').upsert({ expert_id: e.id, pick_text: pick, updated_at: new Date().toISOString() });
+      if(e2) throw e2;
+    }
+    await supaRefreshAccess();
+    renderAdminExperts(); renderExperts();
+    demoToast('💾 ' + e.name + ' 전문위원 저장 완료');
+  }catch(err){ demoToast('⚠️ 저장 실패: ' + (err.message || err)); }
 }
 
-/* ---------- ③ members ---------- */
-const MEMBERS = [
-  {nick:'겨울바람**', joined:'2026.11.28', service:'레드마 AI 픽', product:'월간 5경주 패스 (29,000원)', status:'이용 중', expiry:'2026.12.28'},
-  {nick:'마부작침**', joined:'2026.11.30', service:'레드마 AI 픽 + 일경 픽', product:'월간 5경주 패스 (34,000원)', status:'이용 중', expiry:'2027.01.05'},
-  {nick:'초보탈출**', joined:'2026.12.23', service:'레드마 AI 픽', product:'1일 무료 체험 (딱 1경주)', status:'체험 중', expiry:'2026.12.23'},
-  {nick:'청계산**', joined:'2026.12.02', service:'전문위원 · 디바이', product:'전문위원 5경주 이용권 (5,900원)', status:'이용 중', expiry:'2026.12.26'},
-  {nick:'스카이뷰**', joined:'2026.12.05', service:'퀀트매니저 팔로우 · 알파터프', product:'주간 5경주 구독 (9,900원)', status:'이용 중', expiry:'2026.12.25'},
-  {nick:'승부사킴**', joined:'2026.12.23', service:'일경 픽', product:'1일 무료 체험 (딱 1경주)', status:'체험 중', expiry:'2026.12.23'},
-  {nick:'한강바람**', joined:'2026.11.20', service:'레드마 AI 픽', product:'5경주 이용권 (4,900원)', status:'만료', expiry:'2026.12.18'},
-  {nick:'백두산맥**', joined:'2026.12.08', service:'일경 픽', product:'월간 5경주 패스 (34,000원)', status:'이용 중', expiry:'2027.01.08'},
-  {nick:'새벽조교**', joined:'2026.12.23', service:'퀀트매니저 팔로우 · 퀀트제왕', product:'1일 무료 체험 (딱 1경주)', status:'체험 중', expiry:'2026.12.23'},
-  {nick:'복승헌터**', joined:'2026.12.04', service:'레드마 AI 픽', product:'월간 5경주 패스 (29,000원)', status:'이용 중', expiry:'2026.12.30'}
-];
+/* ---------- ③ members · subscriptions (DB 실연동) ---------- */
 let adminMemberFilter = 'all';
+let adminProfiles = [];
+let adminSubs = [];
 function memberBadge(st){
   if(st === '이용 중') return '<span class="badge b-ok">이용 중</span>';
+  if(st === '회수됨') return '<span class="badge b-rej">회수됨</span>';
   if(st === '체험 중') return '<span class="badge b-wait">체험 중</span>';
   return '<span class="badge b-gray">만료</span>';
 }
+function subStateOf(s){
+  if(s.status === 'revoked') return '회수됨';
+  if(s.expires_at && new Date(s.expires_at).getTime() <= Date.now()) return '만료';
+  return '이용 중';
+}
+function subTargetText(s){
+  const base = s.target_type === 'race' ? '경주 픽'
+    : s.target_type === 'pass' ? (s.target_key === 'day' ? '1일 전체 패스' : '5경주 패스')
+    : s.target_type === 'manager' ? '퀀트 매니저' : '전문위원';
+  if(s.target_type === 'race' || s.target_type === 'pass'){
+    const keys = (s.race_keys || []).join(', ');
+    return base + (keys ? ' · ' + keys : (s.target_key && s.target_key !== 'p5' ? ' · ' + s.target_key : ''));
+  }
+  return base + ' · ' + s.target_key;
+}
 function renderAdminMembers(){
   const q = ($('#adminMemberSearch') ? $('#adminMemberSearch').value : '').trim();
-  let list = MEMBERS.slice();
-  if(adminMemberFilter !== 'all') list = list.filter(m => m.status === adminMemberFilter);
-  if(q) list = list.filter(m => m.nick.includes(q) || m.product.includes(q) || m.service.includes(q));
-  $('#adminMemberCount').textContent = list.length + '명 표시';
-  $('#adminMemberBody').innerHTML = list.map(m =>
-    '<tr>' +
-      '<td><b>' + m.nick + '</b></td>' +
-      '<td class="num">' + m.joined + '</td>' +
-      '<td>' + m.service + '</td>' +
-      '<td>' + m.product + '</td>' +
-      '<td>' + memberBadge(m.status) + '</td>' +
-      '<td class="num">' + m.expiry + '</td>' +
-      '<td><button class="btn-mini" onclick="demoToast(\'' + m.nick + ' 회원 상세 — 시안 미리보기\')">상세</button></td>' +
-    '</tr>'
-  ).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 회원이 없습니다. (시안)</td></tr>';
+  const profById = {};
+  (adminProfiles || []).forEach(p => { profById[p.user_id] = p; });
+  let rows = (adminSubs || []).map(s => ({s, p: profById[s.user_id] || {}}));
+  if(adminMemberFilter !== 'all') rows = rows.filter(x => subStateOf(x.s) === adminMemberFilter);
+  if(q) rows = rows.filter(x => ((x.p.nickname || '') + (x.p.email || '') + (x.s.pass_name || '') + subTargetText(x.s)).includes(q));
+  $('#adminMemberCount').textContent = rows.length + '건 표시';
+  $('#adminMemberBody').innerHTML = rows.map(({s, p}) => {
+    const st = subStateOf(s);
+    const joined = p.created_at ? String(p.created_at).slice(0,10).replace(/-/g,'.') : '-';
+    const when = s.revoked_at ? String(s.revoked_at).slice(0,10).replace(/-/g,'.') : (s.expires_at ? String(s.expires_at).slice(0,10).replace(/-/g,'.') : '-');
+    const btn = st === '회수됨'
+      ? '<button class="btn-mini gold" onclick="adminRestoreSub(\'' + s.id + '\')">복원</button>'
+      : '<button class="btn-mini" onclick="adminRevokeSub(\'' + s.id + '\')">회수</button>';
+    return '<tr id="subrow-' + s.id + '">' +
+      '<td><b>' + escHTML(p.nickname || '(닉네임 없음)') + '</b><div class="sub">' + escHTML(p.email || '') + '</div></td>' +
+      '<td class="num">' + joined + '</td>' +
+      '<td>' + escHTML(subTargetText(s)) + '</td>' +
+      '<td>' + escHTML((s.pass_name || '-') + ' (' + (s.price || '') + ')') + '</td>' +
+      '<td>' + memberBadge(st) + '</td>' +
+      '<td class="num">' + when + '</td>' +
+      '<td>' + btn + '</td>' +
+    '</tr>';
+  }).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 구독이 없습니다. (회원이 구매 모달에서 구독 테스트를 완료하면 여기에 표시됩니다)</td></tr>';
+
+  const all = adminSubs || [];
+  const setK = (id, n) => { const el = document.getElementById(id); if(el) el.firstChild ? (el.innerHTML = n + el.querySelector('small').outerHTML) : (el.textContent = n); };
+  setK('memKpi1', all.filter(s => subStateOf(s) === '이용 중').length);
+  setK('memKpi2', all.filter(s => subStateOf(s) === '회수됨').length);
+  setK('memKpi3', (adminProfiles || []).length);
+  setK('memKpi4', all.filter(s => subStateOf(s) === '만료').length);
 }
 function setAdminMemberFilter(f){
   adminMemberFilter = f;
   $$('#adminMemberFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.mef === f));
   renderAdminMembers();
 }
+async function adminRevokeSub(id){
+  try{
+    const { error } = await sb.from('redma_subscriptions').update({ status: 'revoked', revoked_at: new Date().toISOString() }).eq('id', id);
+    if(error) throw error;
+    await supaAdminLoadMembers();
+    renderAdminMembers();
+    demoToast('🔒 구독을 회수했습니다. (공개 화면 잠금이 다시 켜집니다)');
+  }catch(e){ demoToast('⚠️ 회수 실패: ' + (e.message || e)); }
+}
+async function adminRestoreSub(id){
+  const s = (adminSubs || []).find(x => x.id === id); if(!s) return;
+  const now = new Date();
+  let exp = s.expires_at ? new Date(s.expires_at) : null;
+  if(!exp || exp.getTime() <= now.getTime()) exp = new Date(now.getTime() + 30 * 86400000);
+  try{
+    const { error } = await sb.from('redma_subscriptions').update({ status: 'active', revoked_at: null, expires_at: exp.toISOString() }).eq('id', id);
+    if(error) throw error;
+    await supaAdminLoadMembers();
+    renderAdminMembers();
+    demoToast('✅ 구독을 복원했습니다.');
+  }catch(e){ demoToast('⚠️ 복원 실패: ' + (e.message || e)); }
+}
 
-/* ---------- ④ board / notices ---------- */
+/* ---------- ④ board · notices · promo · passes (DB 실연동) ---------- */
+function renderSlideList(){
+  const box = $('#slideList'); if(!box) return;
+  const slides = (SUPA.settings && SUPA.settings.slides) || [];
+  box.innerHTML = slides.map((s, i) => {
+    const img = s.img ? ('assets/' + s.img) : ('assets/slide' + (i + 1) + '.webp');
+    const bgpos = (s.idx === 5 || i === 4) ? ';background-position:72% center' : '';
+    return '<div class="slide-row" data-si="' + i + '">' +
+      '<span class="slide-idx">' + String(s.idx || (i + 1)).padStart(2, '0') + '</span>' +
+      '<div class="slide-thumb" style="background-image:url(\'' + img + '\')' + bgpos + '"></div>' +
+      '<div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" id="slide-title-' + i + '" value="' + escHTML(s.title || '') + '"></div>' +
+      '<div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" id="slide-desc-' + i + '" value="' + escHTML(s.desc || '') + '"></div>' +
+      '<label class="switch slide-switch"><input type="checkbox" id="slide-on-' + i + '"' + (s.on !== false ? ' checked' : '') + ' onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">' + (s.on !== false ? '노출 ON' : '노출 OFF') + '</span></label>' +
+    '</div>';
+  }).join('');
+  updateSlideCount();
+}
+function updateSlideCount(){
+  const total = (SUPA.settings && SUPA.settings.slides || []).length;
+  const on = $$('#slideList .switch input').filter(x => x.checked).length;
+  const el = $('#slideOnCount'); if(el) el.textContent = on + ' / ' + total + ' 노출 ON';
+}
 function onSlideToggle(el){
   const label = el.parentElement.querySelector('.sw-label');
   if(label) label.textContent = el.checked ? '노출 ON' : '노출 OFF';
-  const total = $$('#slideList .switch input').length;
-  const on = $$('#slideList .switch input').filter(x => x.checked).length;
-  $('#slideOnCount').textContent = on + ' / ' + total + ' 노출 ON';
-  demoToast('보드판 슬라이드 노출 상태를 변경했습니다 (로컬 데모)');
+  updateSlideCount();
+  demoToast('노출 상태를 변경했습니다 — [보드판 저장]을 누르면 DB에 반영됩니다.');
 }
-const NOTICES = [
-  {type:'공지', title:'12월 4주차 대상경주 출전표 및 배당 업데이트', date:'2026.12.23', pin:true, on:true},
-  {type:'이벤트', title:'일경 픽 런칭 프로모션 — 7일 무료 · 첫 구독 50% 할인', date:'2026.12.22', pin:true, on:true},
-  {type:'속보', title:'서울 5R 발주 12분 전 — 추천 3번 · 7번', date:'2026.12.23', pin:false, on:true},
-  {type:'공지', title:'2027.01.15 제1회 퀀트 매니저 선발 대회 접수 안내', date:'2026.12.20', pin:false, on:true},
-  {type:'공지', title:'라이브 토론 채팅 이용 규칙 안내', date:'2026.12.18', pin:false, on:true}
-];
+async function saveSlides(){
+  if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
+  const cur = (SUPA.settings && SUPA.settings.slides) || [];
+  const slides = cur.map((s, i) => ({
+    idx: s.idx || (i + 1),
+    img: s.img || ('slide' + (i + 1) + '.webp'),
+    title: (document.getElementById('slide-title-' + i) || {}).value != null ? document.getElementById('slide-title-' + i).value : s.title,
+    desc: (document.getElementById('slide-desc-' + i) || {}).value != null ? document.getElementById('slide-desc-' + i).value : s.desc,
+    on: document.getElementById('slide-on-' + i) ? document.getElementById('slide-on-' + i).checked : s.on
+  }));
+  const ok = await supaSaveSetting('slides', slides);
+  if(ok){ renderSlideList(); applyHeroSlides(); demoToast('💾 5단 보드판 저장 완료 — 공개 사이트 히어로에 반영됩니다.'); }
+}
 function noticeTypeBadge(t){
   if(t === '속보') return '<span class="badge b-live">속보</span>';
   if(t === '이벤트') return '<span class="badge b-wait">이벤트</span>';
   return '<span class="badge b-gray">공지</span>';
 }
 function renderNotices(){
-  $('#noticeBody').innerHTML = NOTICES.map((n, i) =>
+  const body = $('#noticeBody'); if(!body) return;
+  const list = (SUPA.settings && SUPA.settings.notices) || [];
+  body.innerHTML = list.map((n, i) =>
     '<tr class="' + (n.on ? '' : 'row-dim') + '" id="noticerow-' + i + '">' +
       '<td><span class="row-idx">' + String(i + 1).padStart(2,'0') + '</span></td>' +
       '<td>' + noticeTypeBadge(n.type) + '</td>' +
-      '<td style="white-space:normal;max-width:420px;font-weight:600">' + n.title + '</td>' +
-      '<td class="num">' + n.date + '</td>' +
+      '<td style="white-space:normal;max-width:420px;font-weight:600">' + escHTML(n.title) + '</td>' +
+      '<td class="num">' + escHTML(n.date || '') + '</td>' +
       '<td><label class="switch"><input type="checkbox" ' + (n.pin ? 'checked' : '') + ' onchange="onNoticePin(this, ' + i + ')"><span class="track"></span><span class="sw-label">' + (n.pin ? '고정' : '일반') + '</span></label></td>' +
       '<td><label class="switch"><input type="checkbox" ' + (n.on ? 'checked' : '') + ' onchange="onNoticeOn(this, ' + i + ')"><span class="track"></span><span class="sw-label">' + (n.on ? '노출' : '숨김') + '</span></label></td>' +
       '<td><button class="btn-mini" onclick="removeNotice(' + i + ')">삭제</button></td>' +
     '</tr>'
-  ).join('');
-  $('#noticeCount').textContent = NOTICES.length + '건';
+  ).join('') || '<tr><td colspan="7" style="padding:26px;text-align:center;color:var(--dim)">공지가 없습니다.</td></tr>';
+  const cnt = $('#noticeCount'); if(cnt) cnt.textContent = list.length + '건';
 }
-function onNoticePin(el, i){
-  NOTICES[i].pin = el.checked;
-  renderNotices();
-  demoToast('공지 고정 상태를 변경했습니다 (로컬 데모)');
+async function persistNotices(){ await supaSaveSetting('notices', (SUPA.settings && SUPA.settings.notices) || []); }
+async function onNoticePin(el, i){
+  const list = SUPA.settings.notices || []; if(!list[i]) return;
+  list[i].pin = el.checked;
+  await persistNotices(); renderNotices();
+  demoToast('공지 고정 상태를 저장했습니다.');
 }
-function onNoticeOn(el, i){
-  NOTICES[i].on = el.checked;
-  renderNotices();
-  demoToast('공지 노출 상태를 변경했습니다 (로컬 데모)');
+async function onNoticeOn(el, i){
+  const list = SUPA.settings.notices || []; if(!list[i]) return;
+  list[i].on = el.checked;
+  await persistNotices(); renderNotices();
+  demoToast('공지 노출 상태를 저장했습니다.');
 }
-function addNotice(){
+async function addNotice(){
   const titleEl = $('#noticeTitle');
   const title = titleEl.value.trim();
   if(!title){ demoToast('공지 제목을 입력해 주세요.'); titleEl.focus(); return; }
-  NOTICES.unshift({type: $('#noticeType').value, title: escHTML(title), date:'2026.12.23', pin:false, on:true});
+  const type = ($('#noticeType') || {}).value || '공지';
+  const d = new Date();
+  const date = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+  const list = (SUPA.settings.notices = SUPA.settings.notices || []);
+  list.unshift({ type, title, date, pin: false, on: true });
   titleEl.value = '';
-  renderNotices();
-  demoToast('📢 공지가 추가되었습니다 (로컬 데모 — 저장되지 않음)');
+  await persistNotices(); renderNotices();
+  demoToast('📢 공지를 추가해 DB에 저장했습니다.');
 }
-function removeNotice(i){
-  NOTICES.splice(i, 1);
-  renderNotices();
-  demoToast('공지를 삭제했습니다 (로컬 데모)');
+async function removeNotice(i){
+  const list = SUPA.settings.notices || [];
+  list.splice(i, 1);
+  await persistNotices(); renderNotices();
+  demoToast('공지를 삭제했습니다.');
+}
+function renderPromoAdmin(){
+  const cfg = (SUPA.settings && SUPA.settings.promo) || { items: [] };
+  const en = $('#promoEnabled'); if(en) en.checked = cfg.enabled !== false;
+  const lbl = $('#promoEnabledLabel'); if(lbl) lbl.textContent = cfg.enabled !== false ? 'ON' : 'OFF';
+  const hl = cfg.highlight || '12가지';
+  const prefix = cfg.title_prefix != null ? cfg.title_prefix : String(cfg.title || '').replace(hl, '').trim();
+  const ti = $('#promoTitleIn'); if(ti) ti.value = prefix;
+  const hi = $('#promoHighlightIn'); if(hi) hi.value = hl;
+  const si = $('#promoSubIn'); if(si) si.value = cfg.sub || '';
+  const box = $('#promoAdminList'); if(!box) return;
+  box.innerHTML = (cfg.items || []).map((it, i) =>
+    '<div class="pe-row">' +
+      '<span class="pe-num">' + (it.num || (i + 1)) + '</span>' +
+      '<label class="switch"><input type="checkbox" id="promo-on-' + i + '"' + (it.enabled !== false ? ' checked' : '') + ' onchange="this.parentElement.querySelector(\'.sw-label\').textContent=this.checked?\'ON\':\'OFF\'"><span class="track"></span><span class="sw-label">' + (it.enabled !== false ? 'ON' : 'OFF') + '</span></label>' +
+      '<input type="text" id="promo-name-' + i + '" value="' + escHTML(it.name || '') + '" placeholder="이름">' +
+      '<input type="text" id="promo-tag-' + i + '" value="' + escHTML(it.tag || '') + '" placeholder="태그">' +
+      '<input type="text" id="promo-desc-' + i + '" value="' + escHTML(it.desc || '') + '" placeholder="설명">' +
+    '</div>'
+  ).join('');
+}
+function onPromoToggle(el){
+  const lbl = $('#promoEnabledLabel'); if(lbl) lbl.textContent = el.checked ? 'ON' : 'OFF';
+}
+async function savePromo(){
+  if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
+  const cfg = (SUPA.settings && SUPA.settings.promo) || { items: [] };
+  const items = (cfg.items || []).map((it, i) => ({
+    num: it.num || (i + 1),
+    name: document.getElementById('promo-name-' + i) ? document.getElementById('promo-name-' + i).value : it.name,
+    tag: document.getElementById('promo-tag-' + i) ? document.getElementById('promo-tag-' + i).value : it.tag,
+    tag_type: it.tag_type || 'soon',
+    desc: document.getElementById('promo-desc-' + i) ? document.getElementById('promo-desc-' + i).value : it.desc,
+    enabled: document.getElementById('promo-on-' + i) ? document.getElementById('promo-on-' + i).checked : it.enabled !== false
+  }));
+  const next = Object.assign({}, cfg, {
+    enabled: $('#promoEnabled') ? $('#promoEnabled').checked : true,
+    title_prefix: $('#promoTitleIn') ? $('#promoTitleIn').value : '',
+    highlight: ($('#promoHighlightIn') && $('#promoHighlightIn').value) || '12가지',
+    sub: $('#promoSubIn') ? $('#promoSubIn').value : cfg.sub,
+    items
+  });
+  next.title = (next.title_prefix + ' ' + next.highlight).trim();
+  const ok = await supaSaveSetting('promo', next);
+  if(ok){ renderPromoAdmin(); supaApplyPromo(); demoToast('💾 12종 팝업 저장 완료 — 공개 사이트에 바로 반영됩니다.'); }
+}
+function renderPassAdmin(){
+  const box = $('#passAdminList'); if(!box) return;
+  const passes = (SUPA.settings && SUPA.settings.passes) || [];
+  box.innerHTML = passes.map((p, i) =>
+    '<div class="pe-row pass-row">' +
+      '<input type="text" id="pass-name-' + i + '" value="' + escHTML(p.name || '') + '" placeholder="패스 이름">' +
+      '<input type="text" id="pass-price-' + i + '" value="' + escHTML(p.price || '') + '" placeholder="가격">' +
+      '<input type="text" id="pass-note-' + i + '" value="' + escHTML(p.priceNote || '') + '" placeholder="가격 비고">' +
+      '<input type="text" id="pass-desc-' + i + '" value="' + escHTML(p.desc || '') + '" placeholder="설명">' +
+    '</div>'
+  ).join('');
+}
+async function savePasses(){
+  if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
+  const passes = ((SUPA.settings && SUPA.settings.passes) || []).map((p, i) => Object.assign({}, p, {
+    name: document.getElementById('pass-name-' + i) ? document.getElementById('pass-name-' + i).value : p.name,
+    price: document.getElementById('pass-price-' + i) ? document.getElementById('pass-price-' + i).value : p.price,
+    priceNote: document.getElementById('pass-note-' + i) ? document.getElementById('pass-note-' + i).value : p.priceNote,
+    desc: document.getElementById('pass-desc-' + i) ? document.getElementById('pass-desc-' + i).value : p.desc
+  }));
+  const ok = await supaSaveSetting('passes', passes);
+  if(ok){ supaApplyPasses(); renderPassAdmin(); demoToast('💾 패스 가격표 저장 완료 — 구매 모달·상단 문구에 반영됩니다.'); }
 }
 
-/* ---------- ⑤ chat moderation ---------- */
-const ADMIN_CHAT = [
-  {time:'14:07', room:'서울 5R', user:'겨울바람', text:'3번 황금질주 선행 굳히기 각 나오는데요', reports:0, state:'normal'},
-  {time:'14:07', room:'서울 5R', user:'한강바람', text:'7번 천둥소리 조교 탄력 좋다던데 확인하신 분?', reports:0, state:'normal'},
-  {time:'14:08', room:'서울 5R', user:'스팸판매왕', text:'[광고] 고배당 픽 무료공유 → 텔레그램 링크', reports:5, state:'hidden'},
-  {time:'14:08', room:'서울 5R', user:'초보탈출', text:'삼복승이랑 삼쌍승 차이 알려주세요 ㅠ', reports:0, state:'normal'},
-  {time:'14:09', room:'부경 3R', user:'부경사랑', text:'5번 질풍황제 단승 2.1배 인기 1위네요', reports:0, state:'normal'},
-  {time:'14:09', room:'제주 4R', user:'청계산', text:'다습 주로면 선행이 유리한가요?', reports:0, state:'normal'},
-  {time:'14:10', room:'서울 5R', user:'도박유도', text:'확실한 적중 픽 판매합니다 문의 주세요', reports:4, state:'hidden'},
-  {time:'14:10', room:'서울 5R', user:'마부작침', text:'오늘 4R 복기 보신 분들은 아실 듯', reports:0, state:'normal'}
-];
+/* ---------- ⑤ chat moderation (DB 실연동) ---------- */
 let adminChatFilter = 'all';
+let adminChatRows = [];
 function chatStateBadge(st, reports){
   if(st === 'hidden') return '<span class="badge b-rej">숨김됨</span>';
   if(st === 'blocked') return '<span class="badge b-rej">차단됨</span>';
   if(reports > 0) return '<span class="badge b-wait">신고 접수</span>';
   return '<span class="badge b-ok">정상</span>';
 }
+function renderBlocked(){
+  const body = $('#blockedBody'); if(!body) return;
+  const map = {};
+  (adminChatRows || []).forEach(c => { if(c.state === 'blocked') map[c.author_name] = (map[c.author_name] || 0) + 1; });
+  const names = Object.keys(map);
+  body.innerHTML = names.map(n =>
+    '<tr><td><b>' + escHTML(n) + '</b></td><td><span class="badge b-rej">차단 · 메시지 ' + map[n] + '건</span></td><td><button class="btn-mini" onclick="unblockChatUser(this, \'' + escHTML(n).replace(/'/g, "\\'") + '\')">해제</button></td></tr>'
+  ).join('') || '<tr><td colspan="3" style="padding:18px;text-align:center;color:var(--dim)">차단된 사용자가 없습니다.</td></tr>';
+}
 function renderAdminChat(){
-  let list = ADMIN_CHAT.map((c, i) => ({c, i}));
+  const body = $('#adminChatBody'); if(!body) return;
+  let list = (adminChatRows || []).map((c, i) => ({c, i}));
   if(adminChatFilter === 'reported') list = list.filter(x => x.c.reports > 0);
   else if(adminChatFilter === 'hidden') list = list.filter(x => x.c.state === 'hidden' || x.c.state === 'blocked');
-  $('#adminChatBody').innerHTML = list.map(({c, i}) => {
+  body.innerHTML = list.map(({c, i}) => {
     const isHidden = c.state === 'hidden' || c.state === 'blocked';
     const flag = c.reports > 0;
     return '<tr id="chatrow-' + i + '" class="' + (flag ? 'row-flag ' : '') + (isHidden ? 'row-hidden' : '') + '">' +
-      '<td class="num">' + c.time + '</td>' +
-      '<td>' + c.room + '</td>' +
-      '<td><b>' + c.user + '**</b></td>' +
-      '<td><div class="msg-text' + (flag ? ' flag' : '') + '">' + c.text + '</div></td>' +
+      '<td class="num">' + escHTML(chatTimeLabel(c)) + '</td>' +
+      '<td>' + escHTML(c.room || '-') + '</td>' +
+      '<td><b>' + escHTML(c.author_name || '') + '</b></td>' +
+      '<td><div class="msg-text' + (flag ? ' flag' : '') + '">' + escHTML(c.body || '') + '</div></td>' +
       '<td style="text-align:center">' + (c.reports > 0 ? '<span class="badge b-rej">' + c.reports + '</span>' : '<span style="color:var(--dim)">0</span>') + '</td>' +
       '<td>' + chatStateBadge(c.state, c.reports) + '</td>' +
-      '<td><button class="btn-mini" onclick="toggleHideChat(' + i + ')">' + (isHidden ? '해제' : '숨김') + '</button> <button class="btn-mini" ' + (c.state === 'blocked' ? 'disabled style="opacity:.4;cursor:default"' : 'onclick="blockChatUser(' + i + ')"') + '>차단</button></td>' +
+      '<td><button class="btn-mini" onclick="toggleHideChat(' + Number(c.id) + ')">' + (isHidden ? '해제' : '숨김') + '</button> <button class="btn-mini" ' + (c.state === 'blocked' ? 'disabled style="opacity:.4;cursor:default"' : 'onclick="blockChatUser(' + Number(c.id) + ')"') + '>차단</button> <button class="btn-mini" onclick="deleteChat(' + Number(c.id) + ')">삭제</button></td>' +
     '</tr>';
-  }).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 메시지가 없습니다. (시안)</td></tr>';
+  }).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 메시지가 없습니다.</td></tr>';
+  renderBlocked();
+  const all = adminChatRows || [];
+  const blockedNames = new Set();
+  all.forEach(c => { if(c.state === 'blocked') blockedNames.add(c.author_name); });
+  const setK = (id, v, unit) => { const el = document.getElementById(id); if(el) el.innerHTML = v + '<small>' + unit + '</small>'; };
+  setK('chatKpi1', all.length, '건');
+  setK('chatKpi2', all.filter(c => c.state === 'normal').length, '건');
+  setK('chatKpi3', all.reduce((sum, c) => sum + (Number(c.reports) || 0), 0), '건');
+  setK('chatKpi4', blockedNames.size, '명');
+  const bc = document.getElementById('blockedCount'); if(bc) bc.textContent = blockedNames.size + '명';
 }
 function setAdminChatFilter(f){
   adminChatFilter = f;
   $$('#adminChatFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.cf === f));
   renderAdminChat();
 }
-function toggleHideChat(i){
-  const c = ADMIN_CHAT[i];
+async function toggleHideChat(id){
+  const c = (adminChatRows || []).find(x => Number(x.id) === Number(id)); if(!c) return;
   if(c.state === 'blocked'){ demoToast('차단된 사용자의 메시지는 해제할 수 없습니다.'); return; }
-  c.state = c.state === 'hidden' ? 'normal' : 'hidden';
-  renderAdminChat();
-  demoToast('메시지를 ' + (c.state === 'hidden' ? '숨김 처리했습니다' : '숨김 해제했습니다') + ' (로컬 데모)');
+  const next = c.state === 'hidden' ? 'normal' : 'hidden';
+  try{
+    const { error } = await sb.from('redma_lounge_messages').update({ state: next }).eq('id', id);
+    if(error) throw error;
+    await supaAdminLoadChat();
+    renderAdminChat();
+    demoToast('메시지를 ' + (next === 'hidden' ? '숨김 처리했습니다' : '숨김 해제했습니다') + ' (DB 저장)');
+  }catch(e){ demoToast('⚠️ 처리 실패: ' + (e.message || e)); }
 }
-function blockChatUser(i){
-  const c = ADMIN_CHAT[i];
-  c.state = 'blocked';
-  renderAdminChat();
-  demoToast('🚫 ' + c.user + ' 님을 차단했습니다 (로컬 데모)');
+async function blockChatUser(id){
+  const c = (adminChatRows || []).find(x => Number(x.id) === Number(id)); if(!c) return;
+  try{
+    const { error } = await sb.from('redma_lounge_messages').update({ state: 'blocked' }).eq('author_name', c.author_name).in('state', ['normal', 'hidden']);
+    if(error) throw error;
+    await supaAdminLoadChat();
+    renderAdminChat();
+    demoToast('🚫 ' + c.author_name + ' 님의 메시지를 차단 처리했습니다 (DB 저장)');
+  }catch(e){ demoToast('⚠️ 차단 실패: ' + (e.message || e)); }
 }
-function unblockUser(btn){
-  const row = btn.closest('tr');
-  if(row){ row.style.opacity = '.45'; btn.textContent = '해제됨'; btn.disabled = true; }
-  demoToast('차단을 해제했습니다 (로컬 데모)');
+async function unblockChatUser(btn, name){
+  try{
+    const { error } = await sb.from('redma_lounge_messages').update({ state: 'hidden' }).eq('author_name', name).eq('state', 'blocked');
+    if(error) throw error;
+    await supaAdminLoadChat();
+    renderAdminChat();
+    demoToast('차단을 해제했습니다 (메시지는 숨김 상태로 남습니다).');
+  }catch(e){ demoToast('⚠️ 해제 실패: ' + (e.message || e)); }
+}
+async function deleteChat(id){
+  try{
+    const { error } = await sb.from('redma_lounge_messages').delete().eq('id', id);
+    if(error) throw error;
+  }catch(e){ demoToast('⚠️ 삭제 실패: ' + (e.message || e)); return; }
+  await supaAdminLoadChat();
+  renderAdminChat();
+  demoToast('🗑️ 메시지를 삭제했습니다.');
+}
+
+/* ---------- ⑥ T-8 전화 픽 (문구·예약 상태만 저장) ---------- */
+let bcEditingId = null;
+let adminBroadcasts = [];
+function bcCallAtText(race){
+  if(!race || !race.time) return '—';
+  const parts = String(race.time).split(':').map(Number);
+  if(parts.length < 2 || !Number.isFinite(parts[0])) return '—';
+  let mins = parts[0] * 60 + parts[1] - 8;
+  if(mins < 0) mins += 24 * 60;
+  return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+}
+function bcCallAtISO(race){
+  if(!race || !race.time) return null;
+  try{
+    const parts = String(race.time).split(':').map(Number);
+    let mins = parts[0] * 60 + parts[1] - 8;
+    if(mins < 0) mins += 24 * 60;
+    const d = new Date(); d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+    return d.toISOString();
+  }catch(e){ return null; }
+}
+function renderBroadcastForm(){
+  const sel = $('#bcRace'); if(!sel) return;
+  if(!sel.options.length){
+    const opts = [];
+    KR_TRACKS.concat(JAPAN_TRACKS.map(t => t.name)).forEach(t => (RACES[t] || []).forEach(r => {
+      opts.push('<option value="' + t + ':' + r.r + '">' + t + ' ' + r.r + 'R · ' + (r.time || '--:--') + ' · ' + (r.dist || '') + '</option>');
+    }));
+    sel.innerHTML = opts.join('');
+  }
+  onBcRaceChange();
+}
+function onBcRaceChange(){
+  const sel = $('#bcRace'); if(!sel || !sel.value) return;
+  const parts = sel.value.split(':');
+  const race = findRaceByNo(parts[0], parts[1]);
+  const badge = $('#bcCallAt');
+  if(badge) badge.textContent = 'T-8 예약 시각 · ' + bcCallAtText(race) + ' (발신 제외)';
+}
+async function saveBroadcast(){
+  if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
+  const sel = $('#bcRace'); const scriptEl = $('#bcScript'); const stEl = $('#bcStatus');
+  if(!sel || !sel.value){ demoToast('경주를 선택해 주세요.'); return; }
+  const script = (scriptEl.value || '').trim();
+  if(!script){ demoToast('전화 픽 문구를 입력해 주세요.'); scriptEl.focus(); return; }
+  const parts = sel.value.split(':');
+  const race = findRaceByNo(parts[0], parts[1]);
+  const payload = {
+    race_key: sel.value, track: parts[0], race_no: Number(parts[1]),
+    call_at: bcCallAtISO(race), script, status: stEl.value,
+    note: '실제 전화 발신 제외 — 문구/예약 상태만 저장',
+    created_by: SUPA.session ? SUPA.session.user.id : null,
+    updated_at: new Date().toISOString()
+  };
+  try{
+    const res = bcEditingId
+      ? await sb.from('redma_broadcasts').update(payload).eq('id', bcEditingId)
+      : await sb.from('redma_broadcasts').insert(payload);
+    if(res.error) throw res.error;
+    bcEditingId = null;
+    scriptEl.value = '';
+    await supaAdminLoadBroadcasts();
+    renderBroadcasts();
+    demoToast('💾 T-8 전화 픽 문구를 저장했습니다 (실제 전화 발신 제외).');
+  }catch(e){ demoToast('⚠️ 저장 실패: ' + (e.message || e)); }
+}
+function renderBroadcasts(){
+  const box = $('#bcList'); if(!box) return;
+  const list = adminBroadcasts || [];
+  const cnt = $('#bcCount'); if(cnt) cnt.textContent = list.length + '건 저장';
+  const statusLabel = s => s === 'scheduled' ? '예약 (발신 제외)' : s === 'preview' ? '미리보기 확정' : '작성 중';
+  box.innerHTML = list.map(b => {
+    let t = '—';
+    try{ if(b.call_at) t = new Date(b.call_at).toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit', hour12:false}); }catch(e){}
+    return '<div class="bc-item" data-bcid="' + b.id + '">' +
+      '<div class="bc-top"><span class="bc-key">' + escHTML((b.track || '') + ' ' + (b.race_no || '') + 'R') + '</span>' +
+        '<span class="badge ' + (b.status === 'scheduled' ? 'b-ok' : b.status === 'preview' ? 'b-wait' : 'b-gray') + '">' + statusLabel(b.status) + '</span>' +
+        '<span class="bc-meta">T-8 예약 ' + escHTML(t) + ' · 📵 실제 발신 없음</span></div>' +
+      '<div class="bc-script">' + escHTML(b.script) + '</div>' +
+      '<div class="bc-top" style="justify-content:flex-end">' +
+        '<button class="btn-mini" onclick="loadBroadcast(' + Number(b.id) + ')">불러오기</button>' +
+        '<button class="btn-mini" onclick="deleteBroadcast(' + Number(b.id) + ')">삭제</button>' +
+      '</div>' +
+    '</div>';
+  }).join('') || '<div class="bc-meta" style="padding:14px;text-align:center;color:var(--dim)">저장된 전화 픽 문구가 없습니다.</div>';
+}
+function loadBroadcast(id){
+  const b = (adminBroadcasts || []).find(x => Number(x.id) === Number(id)); if(!b) return;
+  bcEditingId = b.id;
+  const sel = $('#bcRace'); if(sel) sel.value = b.race_key;
+  const sc = $('#bcScript'); if(sc) sc.value = b.script;
+  const st = $('#bcStatus'); if(st) st.value = b.status;
+  onBcRaceChange();
+  demoToast('📝 불러왔습니다 — 수정 후 [문구 저장]을 누르세요.');
+}
+async function deleteBroadcast(id){
+  try{
+    const { error } = await sb.from('redma_broadcasts').delete().eq('id', id);
+    if(error) throw error;
+  }catch(e){ demoToast('⚠️ 삭제 실패: ' + (e.message || e)); return; }
+  await supaAdminLoadBroadcasts();
+  renderBroadcasts();
+  demoToast('삭제했습니다.');
+}
+async function renderAdminAll(){
+  renderAdminPicks(); renderAdminManagers(); renderAdminExperts(); renderAdminMembers();
+  renderSlideList(); renderNotices(); renderPromoAdmin(); renderPassAdmin();
+  renderAdminChat(); renderBroadcastForm(); renderBroadcasts();
 }
 
 /* ---------- boot ---------- */
@@ -3905,11 +5106,7 @@ function boot(){
   renderLiveList();
   renderVod();
   renderChat();
-  renderAdminPicks();
-  renderAdminManagers();
-  renderAdminMembers();
-  renderNotices();
-  renderAdminChat();
+  if(typeof renderAdminAll === 'function') renderAdminAll();
 
   // hash route
   const h = (location.hash || '').replace(/^#\/?/, '');
@@ -3926,6 +5123,7 @@ window.addEventListener('hashchange', () => {
   const h = (location.hash || '').replace(/^#\/?/, '');
   if(h.startsWith('admin')){
     const n = parseInt(h.split('-')[1] || '1', 10) || 1;
+    if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){ goView('redma'); openAdmin(n); return; }
     if($('#adminView').hidden) openAdmin(n); else switchAdminTab(n);
   } else if(VIEWS.includes(h)){
     if(!$('#adminView').hidden){ $('#adminView').hidden = true; $('#siteView').style.display = 'flex'; }
@@ -3941,6 +5139,10 @@ boot();
    - ADMIN 화면에서는 자동 재생 생략
    ============================================================ */
 (function initRedmaSoundLogo(){
+  /* ⏸ 2026-12-23 사운드 로고 일시 비활성화 — 진입·첫 클릭/터치·새로고침 어디서도 재생하지 않음.
+     다시 켤 때: REDMA_SOUND_ON = true + 헤더 🔊 버튼·audio 태그 주석 해제 (mp3 파일은 assets 에 그대로 보관) */
+  const REDMA_SOUND_ON = false;
+  if(!REDMA_SOUND_ON) return;
   const audio = document.getElementById('redmaSoundLogo');
   const btn = document.getElementById('redmaSoundBtn');
   if(!audio || !btn) return;
@@ -4029,55 +5231,646 @@ boot();
 })();
 </script>
 <!-- ===== 신규 서비스 12종 팝업 (시안) ===== -->
+<script>
+/* ============================================================
+   SUPABASE REAL INTEGRATION — 레드마 AI 실서버(redmaai) 연동
+   · 공개 URL + publishable(anon) 키만 포함 (비밀 키 없음)
+   · 로그인/회원가입(Auth) · 경주/매니저/전문위원/설정 조회 · 모의 구독 · 실시간 라운지 · ADMIN 저장
+   ============================================================ */
+const SUPA_URL = 'https://ggblsbarjqlquujqvfdw.supabase.co';
+const SUPA_KEY = 'sb_publishable_YtpeEnAt-GVlT-mRHctUHw_PeoYJaAT';
+try{
+  if(window.supabase && window.supabase.createClient){
+    sb = window.supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  }
+}catch(e){ console.warn('supabase init failed', e); }
+
+SUPA.settings = SUPA.settings || {};
+SUPA.loungeRows = SUPA.loungeRows || [];
+SUPA.managerPicks = SUPA.managerPicks || {};
+SUPA.expertPicks = SUPA.expertPicks || {};
+SUPA.myLikes = (SUPA.myLikes instanceof Set) ? SUPA.myLikes : new Set();
+SUPA.unlockedManagers = (SUPA.unlockedManagers instanceof Set) ? SUPA.unlockedManagers : new Set();
+SUPA.unlockedExperts = (SUPA.unlockedExperts instanceof Set) ? SUPA.unlockedExperts : new Set();
+SUPA.unlockedRaces = (SUPA.unlockedRaces instanceof Set) ? SUPA.unlockedRaces : new Set();
+SUPA.refreshAccess = function(){ return supaRefreshAccess(); };
+
+function supaMapLounge(row){
+  return {
+    id: row.id, room: row.room, author_id: row.author_id, author_name: row.author_name,
+    badge: row.badge, body: row.body, reply_user: row.reply_user, reply_body: row.reply_body,
+    reply_time: row.reply_time, posted_at: row.posted_at, time_label: row.time_label,
+    likes: row.likes, state: row.state, reports: row.reports, created_at: row.created_at,
+    sortKey: Date.parse(row.posted_at || row.created_at) || 0
+  };
+}
+function supaMapManager(m){
+  return { id: m.id, rank: m.rank, name: m.name, grade: m.grade, style: m.style, roi: Number(m.roi),
+    hit: m.hit, followers: m.followers, fund: m.fund, prize: m.prize, approval: m.approval,
+    todayPick: m.today_race || '', today_race: m.today_race || '' };
+}
+function supaMapExpert(e){
+  return { id: e.id, rank: e.rank, name: e.name, media: e.media, roi: e.roi, hit: e.hit,
+    pick: e.pick_hint || '', pick_hint: e.pick_hint || '', is_active: e.is_active };
+}
+function supaMapRace(row, picks){
+  const key = row.track + ':' + row.race_no;
+  return {
+    id: row.id, r: row.race_no, time: row.start_time, dist: row.dist, grade: row.grade,
+    status: row.status, st: row.status_text, title: row.title, conf: row.conf,
+    open: !!row.is_open, trial: !!row.is_free_trial, country: row.country, track: row.track,
+    ai: picks && picks[key] ? picks[key].slice() : null
+  };
+}
+function supaApplyRaceRows(raceRows, picks){
+  const byTrack = {};
+  (raceRows || []).forEach(row => { (byTrack[row.track] = byTrack[row.track] || []).push(supaMapRace(row, picks || {})); });
+  Object.keys(RACES).forEach(k => { delete RACES[k]; });
+  KR_TRACKS.forEach(t => { if(byTrack[t]) RACES[t] = byTrack[t]; });
+  JAPAN_TRACKS.forEach(t => { if(byTrack[t.name]) RACES[t.name] = byTrack[t.name]; });
+  Object.keys(byTrack).forEach(t => { if(!RACES[t]) RACES[t] = byTrack[t]; });
+  KR_TRACKS.forEach(t => { if(TRACK_META[t] && RACES[t]) TRACK_META[t].total = RACES[t].length; });
+}
+function supaPickMapFromRows(rows){
+  const map = {};
+  (rows || []).forEach(p => { map[p.track + ':' + p.race_no] = [p.pick_1, p.pick_2, p.pick_3]; });
+  return map;
+}
+async function supaReloadRaces(){
+  if(!sb) return;
+  const [rRes, pRes] = await Promise.all([
+    sb.from('redma_races').select('*').order('sort_order', { ascending: true }).order('race_no', { ascending: true }),
+    sb.rpc('redma_get_race_picks')
+  ]);
+  if(rRes.error){ console.warn(rRes.error); return; }
+  supaApplyRaceRows(rRes.data, supaPickMapFromRows(pRes.data));
+}
+function supaApplyPicksToRaces(pickMap){
+  Object.keys(RACES).forEach(track => {
+    (RACES[track] || []).forEach(race => {
+      const key = track + ':' + race.r;
+      if(pickMap && pickMap[key]) race.ai = pickMap[key].slice();
+      else if(!isTrialRace(track, race)) race.ai = null;
+      else if(!Array.isArray(race.ai)) race.ai = null;
+    });
+  });
+}
+async function supaReloadManagers(){
+  if(!sb) return;
+  const { data } = await sb.from('redma_quant_managers').select('*').order('rank', { ascending: true });
+  if(data && data.length){ QUANT_MANAGERS.length = 0; data.forEach(m => QUANT_MANAGERS.push(supaMapManager(m))); }
+}
+async function supaReloadExperts(){
+  if(!sb) return;
+  const { data } = await sb.from('redma_experts').select('*').order('rank', { ascending: true });
+  if(data && data.length){ EXPERTS.length = 0; data.forEach(e => EXPERTS.push(supaMapExpert(e))); }
+}
+
+/* ---------- 설정 반영 ---------- */
+function supaApplyPasses(){
+  if(Array.isArray(SUPA.settings.passes) && SUPA.settings.passes.length){
+    RACE_PASSES.length = 0;
+    SUPA.settings.passes.forEach(p => RACE_PASSES.push(p));
+  }
+  const desc = document.getElementById('planDesc');
+  if(desc && RACE_PASSES.length){
+    const p5 = RACE_PASSES.find(p => p.id === 'p5'), day = RACE_PASSES.find(p => p.id === 'day'), single = RACE_PASSES.find(p => p.id === 'single');
+    const parts = [];
+    if(p5) parts.push('<b>' + escHTML(p5.name) + ' ' + escHTML(p5.price) + '</b>');
+    if(day) parts.push('<b>' + escHTML(day.name) + ' ' + escHTML(day.price) + '</b>');
+    if(single) parts.push('<b>' + escHTML(single.name) + ' ' + escHTML(single.price) + '</b>');
+    desc.innerHTML = parts.join(' · ') + ' — 모든 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.';
+  }
+}
+function supaApplyPromo(){
+  const cfg = SUPA.settings.promo;
+  if(cfg && typeof renderPromoModal === 'function'){
+    renderPromoModal(cfg);
+    if(typeof maybeShowPromo === 'function') maybeShowPromo(cfg);
+  }
+}
+function applyHeroSlides(){
+  const slides = SUPA.settings.slides;
+  if(!Array.isArray(slides) || !slides.length) return;
+  $$('#heroTrack .hero-slide').forEach((el, i) => {
+    const s = slides[i]; if(!s) return;
+    const content = el.querySelector('.hero-content');
+    if(content) content.style.display = (s.on !== false) ? '' : 'none';
+    const sub = el.querySelector('.hero-sub');
+    if(sub && s.desc) sub.textContent = s.desc;
+  });
+  $$('#heroDots .hero-dot').forEach((d, i) => { const s = slides[i]; if(s) d.style.display = (s.on !== false) ? '' : 'none'; });
+}
+
+/* ---------- 공개 데이터 로드 ---------- */
+async function supaLoadPublicData(){
+  if(!sb) return;
+  const [mRes, eRes, sRes] = await Promise.all([
+    sb.from('redma_quant_managers').select('*').order('rank', { ascending: true }),
+    sb.from('redma_experts').select('*').order('rank', { ascending: true }),
+    sb.from('redma_site_settings').select('*')
+  ]);
+  if(mRes.data && mRes.data.length){ QUANT_MANAGERS.length = 0; mRes.data.forEach(m => QUANT_MANAGERS.push(supaMapManager(m))); }
+  if(eRes.data && eRes.data.length){ EXPERTS.length = 0; eRes.data.forEach(e => EXPERTS.push(supaMapExpert(e))); }
+  if(sRes.data){ sRes.data.forEach(row => { SUPA.settings[row.key] = row.value; }); }
+  supaApplyPasses();
+  await supaReloadRaces();
+}
+async function supaLoadLounge(){
+  if(!sb) return;
+  const { data, error } = await sb.from('redma_lounge_messages').select('*').eq('state', 'normal').order('posted_at', { ascending: true }).order('id', { ascending: true });
+  if(error){ console.warn(error); return; }
+  SUPA.loungeRows = (data || []).map(supaMapLounge);
+  renderChat();
+}
+async function supaLoadMyLikes(){
+  if(!sb || !SUPA.session){ SUPA.myLikes = new Set(); return; }
+  const { data } = await sb.rpc('redma_my_likes');
+  SUPA.myLikes = new Set((data || []).map(Number));
+}
+
+/* ---------- 접근 권한 / 잠긴 픽 ---------- */
+async function supaRefreshAccess(){
+  if(!sb) return;
+  if(!SUPA.session){
+    SUPA.isAdmin = false; SUPA.profile = null; SUPA.subscriptions = [];
+    SUPA.allRacesUnlocked = false;
+    SUPA.unlockedRaces = new Set(); SUPA.unlockedManagers = new Set(); SUPA.unlockedExperts = new Set();
+    SUPA.managerPicks = {}; SUPA.expertPicks = {}; SUPA.myLikes = new Set();
+    try{
+      const pubRes = await sb.rpc('redma_get_race_picks');
+      supaApplyPicksToRaces(supaPickMapFromRows(pubRes.data));
+    }catch(e){ supaApplyPicksToRaces({}); }
+  } else {
+    const [accRes, pickRes, mpRes, epRes] = await Promise.all([
+      sb.rpc('redma_my_access'), sb.rpc('redma_get_race_picks'),
+      sb.rpc('redma_get_manager_picks'), sb.rpc('redma_get_expert_picks')
+    ]);
+    const acc = accRes.data || {};
+    SUPA.isAdmin = !!acc.is_admin;
+    SUPA.allRacesUnlocked = !!acc.all_races;
+    SUPA.unlockedRaces = new Set(acc.unlocked_races || []);
+    SUPA.unlockedManagers = new Set(acc.unlocked_managers || []);
+    SUPA.unlockedExperts = new Set((acc.unlocked_experts || []).map(String));
+    SUPA.subscriptions = acc.subscriptions || [];
+    SUPA.managerPicks = {}; (mpRes.data || []).forEach(x => { SUPA.managerPicks[x.manager_id] = x.pick_nums; });
+    SUPA.expertPicks = {}; (epRes.data || []).forEach(x => { SUPA.expertPicks[String(x.expert_id)] = x.pick_text; });
+    supaApplyPicksToRaces(supaPickMapFromRows(pickRes.data));
+    await supaLoadMyLikes();
+    const { data: prof } = await sb.from('redma_profiles').select('*').eq('user_id', SUPA.session.user.id).maybeSingle();
+    SUPA.profile = prof || { user_id: SUPA.session.user.id, email: SUPA.session.user.email, nickname: ((SUPA.session.user.email || '').split('@')[0]), role: 'user' };
+    SUPA.isAdmin = SUPA.isAdmin || SUPA.profile.role === 'admin';
+  }
+  supaUpdateHeaderBtn();
+  updateRaceDemoResetBtn();
+}
+
+/* ---------- ADMIN 데이터 로드 ---------- */
+async function supaAdminLoadMembers(){
+  if(!sb || !SUPA.isAdmin) return;
+  const [pRes, sRes] = await Promise.all([
+    sb.from('redma_profiles').select('user_id,email,nickname,role,created_at').order('created_at', { ascending: false }),
+    sb.from('redma_subscriptions').select('*').order('created_at', { ascending: false })
+  ]);
+  if(pRes.data) adminProfiles = pRes.data;
+  if(sRes.data) adminSubs = sRes.data;
+}
+async function supaAdminLoadChat(){
+  if(!sb || !SUPA.isAdmin) return;
+  const { data } = await sb.from('redma_lounge_messages').select('*').order('posted_at', { ascending: false }).order('id', { ascending: false });
+  if(data) adminChatRows = data.map(supaMapLounge);
+}
+async function supaAdminLoadBroadcasts(){
+  if(!sb || !SUPA.isAdmin) return;
+  const { data } = await sb.from('redma_broadcasts').select('*').order('created_at', { ascending: false });
+  if(data) adminBroadcasts = data;
+}
+async function supaAdminLoadAll(){
+  if(!sb || !SUPA.isAdmin) return;
+  await supaAdminLoadMembers();
+  await supaAdminLoadChat();
+  await supaAdminLoadBroadcasts();
+  await supaRefreshAccess();
+}
+async function supaAdminOnOpen(tab){
+  if(!SUPA.isAdmin) return;
+  await supaAdminLoadAll();
+  renderAdminAll();
+}
+async function supaSaveSetting(key, value){
+  if(!sb || !SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return false; }
+  const { error } = await sb.from('redma_site_settings').upsert({ key, value, updated_at: new Date().toISOString() });
+  if(error){ demoToast('⚠️ 설정 저장 실패: ' + error.message); return false; }
+  SUPA.settings[key] = value;
+  return true;
+}
+
+/* ---------- Realtime ---------- */
+function supaOnLoungeChange(payload){
+  const ev = payload.eventType;
+  const row = ev === 'DELETE' ? payload.old : payload.new;
+  if(row && row.id != null){
+    const id = Number(row.id);
+    if(ev === 'DELETE' || row.state !== 'normal'){
+      SUPA.loungeRows = (SUPA.loungeRows || []).filter(m => Number(m.id) !== id);
+    } else {
+      const mapped = supaMapLounge(row);
+      const idx = (SUPA.loungeRows || []).findIndex(m => Number(m.id) === id);
+      if(idx >= 0) SUPA.loungeRows[idx] = mapped; else SUPA.loungeRows.push(mapped);
+    }
+  }
+  if(typeof renderChat === 'function') renderChat();
+  if(SUPA.isAdmin && !document.getElementById('adminView').hidden){
+    await_then: (async () => { await supaAdminLoadChat(); if(!document.getElementById('adminView').hidden) renderAdminChat(); })();
+  }
+}
+function supaSettingsChanged(key){
+  if(key === 'promo'){ supaApplyPromo(); if(typeof renderPromoAdmin === 'function') renderPromoAdmin(); }
+  if(key === 'slides'){ applyHeroSlides(); if(typeof renderSlideList === 'function') renderSlideList(); }
+  if(key === 'passes'){ supaApplyPasses(); if(typeof renderPassAdmin === 'function') renderPassAdmin(); }
+  if(key === 'notices'){ if(typeof renderNotices === 'function') renderNotices(); }
+}
+function supaBindRealtime(){
+  if(!sb || typeof sb.channel !== 'function') return;
+  try{
+    sb.channel('redma-lounge')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_lounge_messages' }, payload => supaOnLoungeChange(payload))
+      .subscribe();
+    sb.channel('redma-settings')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_site_settings' }, payload => {
+        const row = payload.new || {};
+        if(row.key){ SUPA.settings[row.key] = row.value; supaSettingsChanged(row.key); }
+      })
+      .subscribe();
+    sb.channel('redma-races')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_races' }, async () => {
+        await supaReloadRaces(); await supaRefreshAccess();
+        renderPublicRaces(); renderJapanRaces();
+        if(SUPA.isAdmin && !document.getElementById('adminView').hidden) renderAdminPicks();
+      })
+      .subscribe();
+    sb.channel('redma-managers')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_quant_managers' }, async () => {
+        await supaReloadManagers(); renderManagers();
+        if(SUPA.isAdmin) renderAdminManagers();
+      })
+      .subscribe();
+    sb.channel('redma-experts')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_experts' }, async () => {
+        await supaReloadExperts(); renderExperts();
+        if(SUPA.isAdmin) renderAdminExperts();
+      })
+      .subscribe();
+  }catch(e){ console.warn('realtime bind', e); }
+}
+
+/* ---------- 로그인 / 내 구독 모달 ---------- */
+let authMode = 'login';
+let authMsg = '';
+let authMsgOk = false;
+if(typeof window.authPendingAdminTab === 'undefined') window.authPendingAdminTab = null;
+
+function supaUpdateHeaderBtn(){
+  const b = document.getElementById('authBtn'); if(!b) return;
+  if(SUPA.session && SUPA.profile){
+    const nick = SUPA.profile.nickname || String(SUPA.profile.email || '').split('@')[0] || '회원';
+    const hasSub = (SUPA.subscriptions || []).length > 0;
+    b.innerHTML = '👤 ' + escHTML(nick) + ' <span class="sub-badge ' + (hasSub ? 'on' : 'off') + '">' + (hasSub ? '● 구독 중' : '무료') + '</span>';
+    b.classList.add('is-on');
+    b.setAttribute('aria-label', '내 구독 — ' + nick + (hasSub ? ' 구독 중' : ' 무료'));
+  } else {
+    b.textContent = '👤 로그인 / 회원가입';
+    b.classList.remove('is-on');
+    b.setAttribute('aria-label', '로그인 또는 회원가입');
+  }
+  const who = document.getElementById('adminWho');
+  if(who && SUPA.profile) who.textContent = (SUPA.isAdmin ? '관리자 · ' : '') + (SUPA.profile.nickname || SUPA.profile.email || '');
+}
+function openAuth(mode, msg){
+  authMode = mode || (SUPA.session ? 'account' : 'login');
+  authMsg = msg || '';
+  authMsgOk = false;
+  const modal = document.getElementById('authModal');
+  if(!modal) return;
+  modal.hidden = false; modal.classList.add('open'); document.body.style.overflow = 'hidden';
+  renderAuth();
+  setTimeout(() => { const first = document.querySelector('#authBody input'); if(first){ try{ first.focus(); }catch(e){} } }, 40);
+}
+function closeAuth(){
+  const modal = document.getElementById('authModal'); if(!modal) return;
+  modal.classList.remove('open'); modal.hidden = true;
+  if(!document.querySelector('.race-modal.open')) document.body.style.overflow = '';
+}
+function renderAuth(){
+  const box = document.getElementById('authBody'); if(!box) return;
+  if(SUPA.session){
+    const prof = SUPA.profile || {};
+    const subs = SUPA.subscriptions || [];
+    const hasSub = subs.length > 0;
+    const keyLabel = k => {
+      const parts = String(k).split(':');
+      if(parts.length === 2 && parts[1] !== '') return parts[0] + ' ' + parts[1] + 'R';
+      if(k === 'day') return '오늘 하루 전체';
+      if(k === 'p5') return '5경주 패스';
+      return String(k);
+    };
+    const subKinds = s => {
+      if(s.target_type === 'manager'){
+        const m = QUANT_MANAGERS.find(x => x.id === s.target_key);
+        return '매니저 · ' + (m ? m.name : s.target_key);
+      }
+      if(s.target_type === 'expert'){
+        const e = EXPERTS.find(x => String(x.id) === String(s.target_key));
+        return '전문위원 · ' + (e ? e.name : s.target_key);
+      }
+      const keys = s.race_keys || [];
+      const kr = keys.filter(k => KR_TRACKS.includes(k.split(':')[0]));
+      const jp = keys.filter(k => JAPAN_TRACKS.some(t => t.name === k.split(':')[0]));
+      if(!keys.length) return '경주 · ' + (s.target_key === 'day' ? '오늘 하루 전체 (1일 전체 패스)' : keyLabel(s.target_key));
+      const parts = [];
+      if(kr.length) parts.push('경주 · ' + kr.map(keyLabel).join(', '));
+      if(jp.length) parts.push('일경 · ' + jp.map(keyLabel).join(', '));
+      return parts.join(' / ');
+    };
+    const rows = subs.map(s => {
+      const exp = s.expires_at ? String(s.expires_at).slice(0, 10).replace(/-/g, '.') : '-';
+      return '<div class="sa-sub-row"><span>' + escHTML(subKinds(s)) + ' <small style="color:var(--dim)">' + escHTML(s.pass_name || '') + '</small></span><small>' + escHTML(exp) + ' 만료</small></div>';
+    }).join('');
+    box.innerHTML =
+      '<div class="sa-head"><div class="sa-eyebrow"><span class="dot"></span>MY SUBSCRIPTIONS · 내 구독</div>' +
+        '<h3 class="sa-title" id="authTitle">내 구독 <span class="sub-badge ' + (hasSub ? 'on' : 'off') + '">' + (hasSub ? '● 구독 중' : '무료') + '</span></h3>' +
+        '<p class="sa-sub">👤 ' + escHTML(prof.nickname || '회원') + (SUPA.isAdmin ? ' · <span class="badge b-pro">관리자</span>' : '') + ' · ' + escHTML(prof.email || (SUPA.session.user && SUPA.session.user.email) || '') + '</p></div>' +
+      '<div class="sa-body">' +
+        (authMsg ? '<div class="sa-msg' + (authMsgOk ? ' ok' : '') + '">' + escHTML(authMsg) + '</div>' : '') +
+        '<div class="sa-t8-line">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
+        '<div class="sa-field"><label>이용 중인 패스 (' + subs.length + '건)</label><div class="sa-sub-list">' + (rows || '<div class="sa-note">아직 이용 중인 패스가 없습니다. 경주 카드·퀀트 매니저·전문위원·일경 픽에서 구독 테스트를 해 보세요.</div>') + '</div></div>' +
+        '<div class="sa-field"><label>닉네임</label><div style="display:flex;gap:8px"><input id="authNickname" value="' + escHTML(prof.nickname || '') + '" maxlength="20"><button class="btn btn-dark btn-sm" onclick="saveNickname()">저장</button></div></div>' +
+        '<div class="sa-field"><label>새 비밀번호 (변경할 때만 입력)</label><div style="display:flex;gap:8px"><input id="authNewPw" type="password" placeholder="6자 이상" autocomplete="new-password"><button class="btn btn-dark btn-sm" onclick="changePassword()">변경</button></div></div>' +
+        '<div class="sa-actions">' +
+          '<button class="btn btn-dark btn-sm" onclick="resetRaceDemo()">🔄 내 테스트 구독 초기화</button>' +
+          (SUPA.isAdmin ? '<button class="btn btn-gold btn-sm" onclick="closeAuth(); authOpenAdmin()">⚙ ADMIN 콘솔 열기</button>' : '') +
+          '<button class="btn btn-primary btn-sm" id="authLogoutBtn" onclick="authLogout()">로그아웃</button>' +
+        '</div>' +
+        '<div class="sa-note">※ 실제 결제 없이 저장된 테스트 구독입니다. 새로고침하거나 다른 기기에서 로그인해도 그대로 유지됩니다.</div>' +
+      '</div>';
+    return;
+  }
+  const isSignup = authMode === 'signup';
+  box.innerHTML =
+    '<div class="sa-head"><div class="sa-eyebrow"><span class="dot"></span>REDMA AI · MEMBER</div>' +
+      '<h3 class="sa-title" id="authTitle">' + (isSignup ? '회원가입' : '로그인') + '</h3>' +
+      '<p class="sa-sub">이메일과 비밀번호로 로그인하면 한 번 연 픽과 내 구독이 계정에 그대로 저장되어, 새로고침하거나 다른 기기에서도 이어집니다.</p></div>' +
+    '<div class="sa-body">' +
+      '<div class="sa-tabs"><button class="sa-tab' + (!isSignup ? ' active' : '') + '" onclick="setAuthMode(\'login\')">로그인</button><button class="sa-tab' + (isSignup ? ' active' : '') + '" id="tabSignup" onclick="setAuthMode(\'signup\')">회원가입</button></div>' +
+      (authMsg ? '<div class="sa-msg' + (authMsgOk ? ' ok' : '') + '">' + escHTML(authMsg) + '</div>' : '') +
+      '<div class="sa-field"><label>이메일</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>' +
+      (isSignup ? '<div class="sa-field"><label>닉네임 (채팅 표시 이름)</label><input id="authNick" maxlength="20" placeholder="예: 겨울바람"></div>' : '') +
+      '<div class="sa-field"><label>비밀번호</label><input id="authPw" type="password" autocomplete="' + (isSignup ? 'new-password' : 'current-password') + '" placeholder="' + (isSignup ? '6자 이상' : '비밀번호') + '" onkeydown="if(event.key===\'Enter\') authSubmit()"></div>' +
+      '<div class="sa-actions"><button class="btn btn-primary" id="authSubmitBtn" onclick="authSubmit()">' + (isSignup ? '가입하고 시작하기' : '로그인') + '</button></div>' +
+      '<div class="sa-note">※ 실제 결제 없이 이용하는 구독 테스트 단계입니다. 가입하면 바로 회원 정보가 저장됩니다.</div>' +
+    '</div>';
+}
+function authOpenAdmin(){
+  const t = authPendingAdminTab || 1; authPendingAdminTab = null; openAdmin(t);
+}
+function setAuthMode(m){ authMode = m; authMsg = ''; authMsgOk = false; renderAuth(); }
+let authBusy = false;
+async function authSubmit(){
+  if(authBusy || !sb) return;
+  const emailEl = document.getElementById('authEmail'), pwEl = document.getElementById('authPw'), nickEl = document.getElementById('authNick');
+  const e = emailEl ? emailEl.value.trim() : '';
+  const pw = pwEl ? pwEl.value : '';
+  if(!e || !pw){ authMsg = '이메일과 비밀번호를 입력해 주세요.'; authMsgOk = false; renderAuth(); return; }
+  if(authMode === 'signup' && pw.length < 6){ authMsg = '비밀번호는 6자 이상이어야 합니다.'; authMsgOk = false; renderAuth(); return; }
+  authBusy = true;
+  const btn = document.getElementById('authSubmitBtn'); if(btn){ btn.disabled = true; btn.textContent = '처리 중…'; }
+  try{
+    if(authMode === 'signup'){
+      const nickname = (nickEl && nickEl.value.trim()) || e.split('@')[0];
+      const { data, error } = await sb.auth.signUp({ email: e, password: pw, options: { data: { nickname } } });
+      if(error) throw error;
+      if(!data.session){ authMsg = '가입 완료. 이메일 확인 후 로그인해 주세요.'; authMsgOk = true; authMode = 'login'; renderAuth(); return; }
+      authMsg = '🎉 가입 완료 — ' + nickname + ' 님, 로그인되었습니다.'; authMsgOk = true;
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email: e, password: pw });
+      if(error) throw error;
+      authMsg = '로그인되었습니다.'; authMsgOk = true;
+    }
+  }catch(err){
+    authMsg = (err && err.message) ? err.message : String(err);
+    if(/Invalid login/i.test(authMsg)) authMsg = '이메일 또는 비밀번호가 올바르지 않습니다.';
+    authMsgOk = false;
+  }finally{
+    authBusy = false;
+    const { data: sd } = await sb.auth.getSession();
+    await supaHandleSession(sd.session);
+    if(authMsgOk && SUPA.session && authPendingAdminTab != null && SUPA.isAdmin){
+      const t = authPendingAdminTab; authPendingAdminTab = null;
+      closeAuth();
+      openAdmin(t);
+      return;
+    }
+    renderAuth();
+  }
+}
+async function authLogout(){
+  if(sb) await sb.auth.signOut();
+  authPendingAdminTab = null;
+  await supaHandleSession(null);
+  authMsg = '로그아웃되었습니다.'; authMsgOk = true;
+  if(!document.getElementById('adminView').hidden) closeAdmin();
+  supaUpdateHeaderBtn();
+  renderAuth();
+}
+async function saveNickname(){
+  if(!SUPA.session) return;
+  const v = ((document.getElementById('authNickname') || {}).value || '').trim();
+  if(!v){ authMsg = '닉네임을 입력해 주세요.'; authMsgOk = false; renderAuth(); return; }
+  const { error } = await sb.from('redma_profiles').update({ nickname: v }).eq('user_id', SUPA.session.user.id);
+  if(error){ authMsg = '닉네임 저장 실패: ' + error.message; authMsgOk = false; renderAuth(); return; }
+  SUPA.profile = Object.assign({}, SUPA.profile, { nickname: v });
+  supaUpdateHeaderBtn();
+  authMsg = '닉네임을 저장했습니다.'; authMsgOk = true;
+  renderAuth();
+}
+async function changePassword(){
+  if(!SUPA.session) return;
+  const v = ((document.getElementById('authNewPw') || {}).value || '').trim();
+  if(v.length < 6){ authMsg = '새 비밀번호는 6자 이상이어야 합니다.'; authMsgOk = false; renderAuth(); return; }
+  const { error } = await sb.auth.updateUser({ password: v });
+  if(error){ authMsg = '비밀번호 변경 실패: ' + error.message; authMsgOk = false; renderAuth(); return; }
+  authMsg = '비밀번호를 변경했습니다.'; authMsgOk = true;
+  renderAuth();
+}
+
+/* ---------- 구매(결제 제외 · 구독 테스트) 모달 — 매니저 / 전문위원 ---------- */
+let buyOpt = null, buyStep = 'select', buyBusy = false;
+function openBuyModal(opt){
+  if(!SUPA.session){ openAuth('login', '구독은 로그인 후 이용할 수 있습니다.'); return; }
+  buyOpt = opt; buyStep = 'select'; buyBusy = false;
+  const m = document.getElementById('buyModal'); if(!m) return;
+  m.hidden = false; m.classList.add('open'); document.body.style.overflow = 'hidden';
+  renderBuyModal();
+}
+function closeBuy(){
+  const m = document.getElementById('buyModal'); if(!m) return;
+  m.classList.remove('open'); m.hidden = true;
+  if(!document.querySelector('.race-modal.open')) document.body.style.overflow = '';
+  buyOpt = null;
+}
+function renderBuyModal(){
+  const box = document.getElementById('buyScroll'); if(!box || !buyOpt) return;
+  const o = buyOpt;
+  if(buyStep === 'done'){
+    box.innerHTML = '<div class="buy-done"><div class="ico">✓</div>' +
+      '<div class="sa-eyebrow"><span class="dot"></span>SUBSCRIPTION SAVED · 구독 테스트 완료</div>' +
+      '<h3 class="sa-title" id="buyHeading">구독 테스트 완료 <span class="rm-demo-tag">결제 없음</span></h3>' +
+      '<p class="buy-desc">실제 결제 없이 내 계정에 저장되었습니다. <b>' + escHTML(o.name) + '</b> 픽이 지금부터 공개됩니다. 새로고침·다른 기기에서도 그대로 유지됩니다.</p>' +
+      '<div class="sa-actions" style="width:100%"><button class="btn btn-primary" onclick="closeBuy()">확인</button></div></div>';
+    return;
+  }
+  box.innerHTML = '<div class="buy-head"><div class="sa-eyebrow"><span class="dot"></span>' + escHTML(o.title || '구독') + '</div>' +
+      '<h3 class="buy-name" id="buyHeading">' + escHTML(o.name) + '</h3>' +
+      '<p class="buy-desc">' + escHTML(o.desc || '') + '</p>' +
+      '<div class="buy-price"><b>' + escHTML(o.price || '') + '</b><small>' + escHTML(o.priceNote || '') + '</small></div></div>' +
+    '<div class="buy-body"><div class="rm-warn"><span aria-hidden="true">⚠️</span><span>실제 결제 없이 모의 구독만 저장됩니다. <b>결제가 이뤄지지 않으며</b> 돈이 빠져나가지 않습니다.</span></div></div>' +
+    '<div class="buy-foot"><button class="btn rm-btn-ghost" onclick="closeBuy()">닫기</button>' +
+      '<button class="btn btn-gold rm-btn-main" id="buyConfirmBtn" onclick="buyConfirm()">결제 제외 · 구독 테스트 완료하기</button></div>';
+}
+async function buyConfirm(){
+  if(!buyOpt || buyBusy || !sb) return;
+  buyBusy = true;
+  const btn = document.getElementById('buyConfirmBtn'); if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  try{
+    const { error } = await sb.rpc('redma_purchase', { p_target_type: buyOpt.kind, p_target_key: String(buyOpt.id), p_pass_type: '5race', p_race_key: null });
+    if(error) throw error;
+    await supaRefreshAccess();
+    renderManagers(); renderExperts(); renderPublicRaces(); renderJapanRaces();
+    buyStep = 'done';
+    renderBuyModal();
+    demoToast('✅ 구독 테스트 완료 — ' + buyOpt.name + ' 픽이 공개되었습니다. (실제 결제 없음)');
+  }catch(e){
+    demoToast('⚠️ 구독 저장 실패: ' + (e.message || e));
+    if(btn){ btn.disabled = false; btn.textContent = '결제 제외 · 구독 테스트 완료하기'; }
+  }finally{ buyBusy = false; }
+}
+
+/* ---------- 세션 처리 ---------- */
+async function supaHandleSession(session){
+  SUPA.session = session || null;
+  await supaRefreshAccess();
+  renderPublicRaces(); renderManagers(); renderExperts(); renderJapanRaces();
+  renderChat();
+  if(SUPA.isAdmin){
+    await supaAdminLoadAll();
+    renderAdminAll();
+  }
+  renderAuth();
+}
+
+/* ---------- 초기화 ---------- */
+(async function initRedmaSupa(){
+  if(!sb){ console.warn('supabase-js not loaded — static fallback'); return; }
+  try{
+    await supaLoadPublicData();
+    supaApplyPasses();
+    supaApplyPromo();
+    applyHeroSlides();
+    await supaLoadLounge();
+    const { data: sd } = await sb.auth.getSession();
+    await supaHandleSession(sd.session);
+    renderAdminAll();
+    if(SUPA.isAdmin && !document.getElementById('adminView').hidden) supaAdminOnOpen(1);
+    sb.auth.onAuthStateChange((event, session) => {
+      if(event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') return;
+      supaHandleSession(session);
+    });
+    supaBindRealtime();
+    SUPA.ready = true;
+  }catch(e){ console.warn('supa init error', e); }
+})();
+/* ---------- 이용 안내 모달 (사용자 매뉴얼) ---------- */
+function openGuide(){
+  const m = document.getElementById('guideModal'); if(!m) return;
+  m.hidden = false; m.classList.add('open'); document.body.style.overflow = 'hidden';
+  const body = document.getElementById('guideBody'); if(body) body.scrollTop = 0;
+  const c = document.getElementById('guideClose'); if(c){ try{ c.focus({preventScroll:true}); }catch(e){} }
+}
+function closeGuide(){
+  const m = document.getElementById('guideModal'); if(!m) return;
+  m.classList.remove('open'); m.hidden = true;
+  if(!document.querySelector('.race-modal.open')) document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  const gm = document.getElementById('guideModal'); if(gm && gm.classList.contains('open')) closeGuide();
+  const am = document.getElementById('authModal'); if(am && am.classList.contains('open')) closeAuth();
+  const bm = document.getElementById('buyModal'); if(bm && bm.classList.contains('open')) closeBuy();
+});
+[['authModal', closeAuth], ['buyModal', closeBuy], ['guideModal', closeGuide]].forEach(pair => {
+  const m = document.getElementById(pair[0]);
+  if(m) m.addEventListener('click', e => { if(e.target === m) pair[1](); });
+});
+</script>
+
+<!-- ===== 신규 서비스 12종 팝업 (redma_site_settings 'promo' 실연동) ===== -->
 <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle" hidden>
   <div class="promo-card" id="promoCard">
     <button type="button" class="promo-close" onclick="closePromo()" aria-label="닫기">✕</button>
     <div class="promo-head">
-      <div class="promo-eyebrow"><span class="dot"></span>COMING SOON · 레드마 AI 신규 서비스</div>
+      <div class="promo-eyebrow"><span class="dot"></span><span id="promoEyebrowText">COMING SOON · 레드마 AI 신규 서비스</span></div>
       <h2 class="promo-title" id="promoTitle">레드마 AI가 준비하는 <em>12가지</em></h2>
-      <p class="promo-sub">레이스 픽을 넘어, 전화로 불러 주고 토론으로 모으고 함께 검증하는 새로운 서비스를 준비 중입니다.</p>
+      <p class="promo-sub" id="promoSub">레이스 픽을 넘어, 전화로 불러 주고 토론으로 모으고 함께 검증하는 새로운 서비스를 준비 중입니다.</p>
     </div>
-    <div class="promo-grid">
-      <div class="promo-item ready"><div class="promo-num">1</div><div><div class="promo-name">전화 픽 <span class="promo-tag on">T-8 CALL · 시안 완성</span></div><div class="promo-desc">발주 8분 전, 픽을 전화로 먼저 불러 주는 시스템</div></div></div>
-      <div class="promo-item ready"><div class="promo-num">2</div><div><div class="promo-name">집단 픽 <span class="promo-tag on">시안 완성</span></div><div class="promo-desc">라이브 토론에서 회원들이 가장 많이 지목한 마번을 AI가 실시간 집계</div></div></div>
-      <div class="promo-item ready"><div class="promo-num">3</div><div><div class="promo-name">컨센서스 픽 <span class="promo-tag on">시안 완성</span></div><div class="promo-desc">두 명 이상 퀀트 매니저가 같은 마번을 찍은 경주만 모아 보여줌</div></div></div>
-      <div class="promo-item"><div class="promo-num">4</div><div><div class="promo-name">배당 레이더 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">발주 전 배당이 급변하는 마번을 AI가 잡아 전화·알림으로 알림</div></div></div>
-      <div class="promo-item"><div class="promo-num">5</div><div><div class="promo-name">픽 원장 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">픽을 발주 전에 잠그고 시각을 기록 — 사후에 바꾸지 않는다는 걸 직접 확인</div></div></div>
-      <div class="promo-item"><div class="promo-num">6</div><div><div class="promo-name">티켓 빌더 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">고른 마번으로 복승·삼복승 조합과 예상 환수금을 자동 계산</div></div></div>
-      <div class="promo-item"><div class="promo-num">7</div><div><div class="promo-name">AI 라이브 해설 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">레이스가 도는 동안 AI가 실시간으로 음성 해설</div></div></div>
-      <div class="promo-item"><div class="promo-num">8</div><div><div class="promo-name">1:1 음성 질문 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">발주 전, 전문위원에게 음성으로 한 경주만 묻기</div></div></div>
-      <div class="promo-item"><div class="promo-num">9</div><div><div class="promo-name">레이스 리플레이 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">경주가 끝난 뒤 AI가 음성으로 다시 짚어 주는 해설</div></div></div>
-      <div class="promo-item"><div class="promo-num">10</div><div><div class="promo-name">연속 적중 프리 패스 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">연속 적중하면 다음 주 무료 패스를 드리는 혜택</div></div></div>
-      <div class="promo-item"><div class="promo-num">11</div><div><div class="promo-name">1위 픽 공개 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">1위 퀀트 매니저의 픽을 하루 한 경주 무료 공개</div></div></div>
-      <div class="promo-item"><div class="promo-num">12</div><div><div class="promo-name">라이브 VIP 초대 <span class="promo-tag soon">준비 중</span></div><div class="promo-desc">라이브 방송에서 전문위원에게 직접 묻는 VIP 초대권</div></div></div>
-    </div>
+    <div class="promo-grid" id="promoGrid"></div>
     <div class="promo-foot">
-      <span class="promo-note">시안 예시이며, 준비 중인 서비스는 출시 전 변경될 수 있습니다.</span>
+      <span class="promo-note" id="promoNote">시안 예시이며, 준비 중인 서비스는 출시 전 변경될 수 있습니다.</span>
       <label class="promo-hide"><input type="checkbox" id="promoHideToday">오늘 하루 보지 않기</label>
       <button type="button" class="promo-ok" onclick="closePromo()">확인</button>
     </div>
   </div>
 </div>
 <script>
+/* 신규 서비스 12종 팝업 — redma_site_settings('promo') 기반 렌더/노출 */
 (function(){
   var M = document.getElementById('promoModal');
   if(!M) return;
   var KEY = 'redma_promo_hide_';
-  var today = new Date();
-  var ymd = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+  var shown = false;
+  function ymdToday(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
   window.closePromo = function(){
-    try{ if(document.getElementById('promoHideToday').checked) localStorage.setItem(KEY, ymd); else localStorage.removeItem(KEY); }catch(e){}
+    try{ if(document.getElementById('promoHideToday').checked) localStorage.setItem(KEY, ymdToday()); else localStorage.removeItem(KEY); }catch(e){}
     M.classList.remove('open'); M.hidden = true;
     document.body.style.overflow = '';
   };
   document.getElementById('promoCard').addEventListener('click', function(e){ e.stopPropagation(); });
   M.addEventListener('click', function(e){ if(e.target === M) closePromo(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && M.classList.contains('open')) closePromo(); });
-  var hiddenToday = false;
-  try{ hiddenToday = localStorage.getItem(KEY) === ymd; }catch(e){}
-  if(!hiddenToday){
+  window.escapePromoHTML = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  window.renderPromoModal = function(cfg){
+    if(!M || !cfg) return;
+    var hl = cfg.highlight || '12가지';
+    var titlePrefix = cfg.title_prefix != null && cfg.title_prefix !== '' ? cfg.title_prefix : String(cfg.title || '').replace(hl, '').trim();
+    document.getElementById('promoTitle').innerHTML = (titlePrefix ? window.escapePromoHTML(titlePrefix) + ' ' : '') + '<em>' + window.escapePromoHTML(hl) + '</em>';
+    document.getElementById('promoEyebrowText').textContent = cfg.eyebrow || 'COMING SOON · 레드마 AI 신규 서비스';
+    document.getElementById('promoSub').textContent = cfg.sub || '';
+    document.getElementById('promoNote').textContent = cfg.note || '';
+    var items = (cfg.items || []).filter(function(it){ return it.enabled !== false; });
+    document.getElementById('promoGrid').innerHTML = items.map(function(it){
+      var on = it.tag_type === 'on';
+      return '<div class="promo-item' + (on ? ' ready' : '') + '"><div class="promo-num">' + window.escapePromoHTML(it.num) + '</div><div><div class="promo-name">' + window.escapePromoHTML(it.name) + ' <span class="promo-tag ' + (on ? 'on' : 'soon') + '">' + window.escapePromoHTML(it.tag || '') + '</span></div><div class="promo-desc">' + window.escapePromoHTML(it.desc || '') + '</div></div></div>';
+    }).join('');
+  };
+  window.maybeShowPromo = function(cfg){
+    if(!M || !cfg) return;
+    if(cfg.enabled === false){ M.hidden = true; return; }
+    if(shown) return;
+    var hiddenToday = false;
+    try{ hiddenToday = localStorage.getItem(KEY) === ymdToday(); }catch(e){}
+    if(hiddenToday) return;
+    shown = true;
     setTimeout(function(){ M.hidden = false; M.classList.add('open'); document.body.style.overflow = 'hidden'; }, 900);
-  }
+  };
 })();
 </script>
 </body>
