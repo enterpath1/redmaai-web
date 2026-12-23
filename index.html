@@ -2581,8 +2581,8 @@ body::before{
       <div class="admin-top-right">
         <span class="badge b-data" title="저장한 내용이 DB(Supabase)를 거쳐 공개 사이트(redmaai.com)에 바로 반영됩니다." style="cursor:help">⚡ 실시간 반영</span>
         <span class="badge b-ok" id="adminWho">관리자</span>
+        <div class="admin-user" id="adminUser"><span class="avatar" id="adminAvatar">관</span><span id="adminUserName">관리자</span></div>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
-        <div class="admin-user"><span class="avatar">관</span><span>관리자</span></div>
       </div>
     </header>
 
@@ -5725,7 +5725,15 @@ function supaUpdateHeaderBtn(){
     b.setAttribute('aria-label', '로그인 또는 회원가입');
   }
   const who = document.getElementById('adminWho');
-  if(who && SUPA.profile) who.textContent = (SUPA.isAdmin ? '관리자 · ' : '') + (SUPA.profile.nickname || SUPA.profile.email || '');
+  const av = document.getElementById('adminAvatar');
+  const un = document.getElementById('adminUserName');
+  if(SUPA.profile){
+    const displayName = (SUPA.profile.nickname || SUPA.profile.email || '관리자').trim();
+    const roleLabel = SUPA.profile.role === 'admin' ? '관리자' : (SUPA.profile.role === 'staff' ? '직원' : '회원');
+    if(who) who.textContent = roleLabel;
+    if(av) av.textContent = displayName.charAt(0).toUpperCase();
+    if(un) un.textContent = displayName;
+  }
 }
 function openAuth(mode, msg){
   authMode = mode || (SUPA.session ? 'account' : 'login');
