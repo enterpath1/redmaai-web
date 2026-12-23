@@ -1464,6 +1464,176 @@ body::before{
 .promo-note{flex:1;font-size:12.5px;color:var(--dim)}
 @media (max-width:720px){.promo-eyebrow{padding-right:46px;font-size:12px;letter-spacing:.08em}.promo-title{padding-right:38px}.promo-grid{grid-template-columns:1fr}.promo-title{font-size:23px}.promo-head{padding:20px 18px 14px}.promo-foot{padding:12px 16px 16px}.promo-note{display:none}}
 </style>
+<style id="redma-race-modal-css">
+/* ===== 레드마 AI 경주 카드 클릭 + 상세·패스 선택·구매 모달 (시안) ===== */
+.race-card.clickable{cursor:pointer}
+.race-card.clickable:focus-visible{outline:2.5px solid var(--gold-2);outline-offset:3px}
+.race-card .rc-demo-flag{position:absolute;top:-1px;right:14px;padding:3px 9px;border-radius:0 0 8px 8px;background:linear-gradient(135deg,#5EEAD4,#2DD4BF);color:#04211D;font-size:13px;font-weight:900;letter-spacing:.02em;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.race-card:has(.rc-demo-flag) .rc-top{padding-top:15px}
+[data-theme="light"] .race-card .rc-demo-flag{background:linear-gradient(135deg,#99F6E4,#2DD4BF);color:#04211D;box-shadow:0 2px 0 rgba(15,23,42,.2)}
+@keyframes rmFlash{0%{box-shadow:0 0 0 0 rgba(45,212,191,.85), inset 0 1px 0 rgba(255,255,255,.18)}70%{box-shadow:0 0 0 9px rgba(45,212,191,0), inset 0 1px 0 rgba(255,255,255,.18)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}}
+.race-card.rm-flash{animation:rmFlash 1.3s ease-out}
+.rm-reset-top{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid rgba(245,185,66,.5);background:rgba(245,185,66,.10);color:var(--gold-2);font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .15s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 2px 0 rgba(0,0,0,.45)}
+.rm-reset-top:hover{background:rgba(245,185,66,.22)}
+.rm-reset-top.has-unlock{border-color:rgba(45,212,191,.65);color:#5EEAD4;background:rgba(45,212,191,.12)}
+[data-theme="light"] .rm-reset-top{color:#92400E;border-color:rgba(180,83,9,.4);background:#FEF3C7;box-shadow:0 2px 0 rgba(180,83,9,.3)}
+[data-theme="light"] .rm-reset-top.has-unlock{color:#0F766E;border-color:rgba(13,148,136,.5);background:#CCFBF1}
+
+.race-modal{position:fixed;inset:0;z-index:520;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,5,11,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.race-modal.open{display:flex}
+.rm-card{position:relative;width:min(94vw,680px);max-height:92vh;display:flex;flex-direction:column;border-radius:22px;border:1px solid rgba(245,185,66,.42);background:radial-gradient(120% 70% at 0% 0%, rgba(225,29,72,.20), transparent 55%),radial-gradient(100% 70% at 100% 0%, rgba(245,185,66,.14), transparent 55%),linear-gradient(180deg,#16203A 0%,#0B1120 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -3px 0 rgba(0,0,0,.45), 0 6px 0 #03060C, 0 30px 80px rgba(0,0,0,.72);overflow:hidden;animation:promoIn .28s ease-out}
+.rm-close{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.08);color:#E2E8F0;font-size:19px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 2px 0 rgba(0,0,0,.5);transition:background .15s ease,color .15s ease,border-color .15s ease}
+.rm-close:hover{background:rgba(225,29,72,.88);border-color:transparent;color:#fff}
+.rm-close:focus-visible{outline:2.5px solid var(--gold-2);outline-offset:2px}
+[data-theme="light"] .rm-close{background:#FFFFFF;color:#0F172A;border-color:rgba(15,23,42,.22);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.15)}
+[data-theme="light"] .rm-close:hover{background:#E11D48;border-color:#96102F;color:#fff}
+.rm-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.rm-head{padding:22px 68px 16px 24px;border-bottom:1px solid var(--line)}
+.rm-eyebrow{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:900;letter-spacing:.08em;color:var(--gold-2);line-height:1.35}
+.rm-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--red-b);box-shadow:0 0 0 4px rgba(225,29,72,.2);flex:0 0 8px}
+.rm-race{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.25;margin-top:8px;color:#fff;overflow-wrap:anywhere}
+.rm-race .sep{color:var(--red-b);margin:0 2px}
+.rm-title{font-size:16.5px;font-weight:800;color:var(--muted);margin-top:4px;line-height:1.4}
+.rm-conf-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;font-weight:800;color:var(--muted)}
+.rm-conf-label{white-space:nowrap}
+.rm-conf-bar{flex:1;height:8px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.rm-conf-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E11D48,#F5B942)}
+.rm-conf-val{color:#fff;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rm-t8{display:flex;align-items:center;gap:7px;margin-top:12px;padding:9px 12px;border-radius:11px;background:rgba(96,165,250,.10);border:1px solid rgba(96,165,250,.28);color:#DBEAFE;font-size:15px;font-weight:800;line-height:1.4}
+.rm-body{padding:16px 24px 6px}
+.rm-sec-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900;color:#F1F5F9}
+.rm-demo-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:12.5px;font-weight:900;letter-spacing:.02em;background:rgba(245,185,66,.16);color:var(--gold-2);border:1px solid rgba(245,185,66,.42);white-space:nowrap}
+.rm-options{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.rm-opt{position:relative;display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:14px;border:1.5px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));cursor:pointer;transition:border-color .15s ease, background .15s ease, box-shadow .15s ease}
+.rm-opt:hover{border-color:var(--line-2);background:rgba(255,255,255,.06)}
+.rm-opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rm-opt .rm-radio{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(148,163,184,.55);background:rgba(3,7,15,.5);display:grid;place-items:center;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.rm-opt.selected{border-color:rgba(245,185,66,.75);background:linear-gradient(180deg,rgba(245,185,66,.13),rgba(225,29,72,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 2px 0 rgba(110,72,0,.65)}
+.rm-opt.selected .rm-radio{border-color:var(--gold-2)}
+.rm-opt.selected .rm-radio::after{content:"";width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#FCD34D,#F5B942);box-shadow:0 0 0 2px rgba(245,185,66,.25)}
+.rm-opt:focus-within{outline:2.5px solid var(--gold-2);outline-offset:2px}
+.rm-opt-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rm-opt-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:18px;font-weight:900;color:#F8FAFC;line-height:1.3}
+.rm-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:99px;font-size:12px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.rm-badge.rec{background:linear-gradient(135deg,#FCD34D,#F5B942);color:#1B1303}
+.rm-badge.base{background:rgba(45,212,191,.16);color:#5EEAD4;border:1px solid rgba(45,212,191,.35)}
+.rm-opt-desc{font-size:13.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.rm-opt-price{flex:0 0 auto;text-align:right;font-size:19px;font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.rm-opt-price small{display:block;font-size:11.5px;font-weight:800;color:var(--dim);margin-top:2px;letter-spacing:0}
+.rm-note{margin-top:10px;font-size:13px;color:var(--dim);line-height:1.55;word-break:keep-all}
+.rm-note b{color:var(--muted)}
+.rm-foot{display:flex;align-items:center;gap:8px;padding:13px 24px 18px;border-top:1px solid var(--line);margin-top:12px;background:rgba(3,7,15,.25)}
+.rm-reset-link{margin-right:auto;border:none;background:none;padding:6px 4px;color:var(--dim);font-size:13.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.rm-reset-link:hover{color:var(--gold-2)}
+.rm-foot .btn{font-size:16px;padding:11px 18px;border-radius:11px}
+.rm-btn-main{flex:1;min-width:0}
+.rm-btn-ghost{background:rgba(255,255,255,.06);color:#E2E8F0;border:1px solid var(--line-2)}
+.rm-btn-ghost:hover{background:rgba(255,255,255,.1)}
+[data-theme="light"] .rm-btn-ghost{background:#F1F5F9;color:#0F172A;border-color:rgba(15,23,42,.16)}
+[data-theme="light"] .rm-btn-ghost:hover{background:#E2E8F0}
+/* 시안 결제 확인 단계 */
+.rm-summary{margin-top:12px;border-radius:14px;border:1px solid var(--line);background:rgba(3,7,15,.4);box-shadow:inset 0 2px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.rm-sum-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--muted);font-weight:700}
+.rm-sum-row:last-child{border-bottom:none}
+.rm-sum-row b{font-size:18px;font-weight:900;color:#fff;text-align:right}
+.rm-sum-note{font-size:12px;font-weight:800;color:var(--dim);margin-left:3px}
+.rm-warn{margin-top:12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(245,185,66,.45);background:rgba(245,185,66,.10);color:#FDE68A;font-size:14px;font-weight:800;line-height:1.5;display:flex;gap:8px}
+.rm-warn b{color:#FEF3C7}
+/* 구매 완료 단계 */
+.rm-done{padding:24px 24px 10px;text-align:center}
+.rm-done .rm-eyebrow{justify-content:center}
+.rm-done-ico{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#04211D;background:linear-gradient(135deg,#5EEAD4,#2DD4BF);border:2px solid #99F6E4;box-shadow:0 4px 0 #0F766E, 0 10px 24px rgba(45,212,191,.3)}
+.rm-done h3{font-size:25px;font-weight:900;margin:8px 0 8px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.rm-done p{font-size:15.5px;color:var(--muted);line-height:1.55;margin:0 auto;max-width:440px;word-break:keep-all}
+.rm-done p b{color:var(--strong)}
+.rm-done-note{margin-top:12px;font-size:13.5px;color:var(--dim);line-height:1.5}
+.rm-done-note b{color:var(--gold-2)}
+/* AI 추천 마번 공개 박스 */
+.rm-pick-reveal{margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(245,185,66,.58);background:linear-gradient(180deg,#2B2617 0%,#1C1E2A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 3px 0 rgba(110,72,0,.75);text-align:left}
+.rm-pick-label{font-size:14.5px;font-weight:900;letter-spacing:.04em;color:var(--gold-2);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rm-pick-nums{font-size:40px;font-weight:900;color:#fff;line-height:1.2;margin-top:4px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.rm-pick-nums .dot{color:var(--red-b);margin:0 6px;font-size:26px}
+.rm-pick-sub{font-size:14px;color:var(--muted);font-weight:700;margin-top:2px}
+.rm-flow{margin-top:12px;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(3,7,15,.35)}
+.rm-flow .rm-sec-title{font-size:16px;margin-bottom:4px}
+.rm-flow p{margin:0;font-size:15.5px;line-height:1.6;color:var(--strong);font-weight:600;word-break:keep-all}
+.rm-next{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid rgba(96,165,250,.32);background:rgba(96,165,250,.08);font-size:14.5px;color:var(--muted);font-weight:700;line-height:1.45}
+.rm-next b{color:#DBEAFE;font-size:16px}
+
+/* 라이트 모드 */
+[data-theme="light"] .rm-card{background:radial-gradient(120% 70% at 0% 0%, rgba(225,29,72,.07), transparent 55%),linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border-color:rgba(180,83,9,.42);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -3px 0 rgba(15,23,42,.08), 0 4px 0 rgba(15,23,42,.16), 0 24px 60px rgba(15,23,42,.25)}
+[data-theme="light"] .rm-race,[data-theme="light"] .rm-conf-val{color:#0F172A}
+[data-theme="light"] .rm-title,[data-theme="light"] .rm-conf-row{color:#334155}
+[data-theme="light"] .rm-t8{background:#EFF6FF;border-color:rgba(29,78,216,.3);color:#1E3A8A}
+[data-theme="light"] .rm-sec-title,[data-theme="light"] .rm-sum-row b{color:#0F172A}
+[data-theme="light"] .rm-opt{background:#FFFFFF;border-color:rgba(15,23,42,.14)}
+[data-theme="light"] .rm-opt:hover{background:#F8FAFC;border-color:rgba(15,23,42,.28)}
+[data-theme="light"] .rm-opt.selected{background:linear-gradient(180deg,#FFF8E6,#FCEFCB);border-color:rgba(180,83,9,.6);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(180,83,9,.35)}
+[data-theme="light"] .rm-opt .rm-radio{background:#FFFFFF;border-color:rgba(15,23,42,.35);box-shadow:inset 0 1px 2px rgba(15,23,42,.12)}
+[data-theme="light"] .rm-opt-head{color:#0F172A}
+[data-theme="light"] .rm-opt-desc{color:#475569}
+[data-theme="light"] .rm-opt-price{color:#92400E}
+[data-theme="light"] .rm-opt-price small,[data-theme="light"] .rm-note{color:#64748B}
+[data-theme="light"] .rm-note b{color:#334155}
+[data-theme="light"] .rm-foot{background:#F8FAFC}
+[data-theme="light"] .rm-demo-tag{color:#92400E;border-color:rgba(180,83,9,.4);background:#FEF3C7}
+[data-theme="light"] .rm-badge.base{color:#0F766E;border-color:rgba(13,148,136,.35);background:#CCFBF1}
+[data-theme="light"] .rm-conf-bar{background:rgba(15,23,42,.10);box-shadow:inset 0 1px 2px rgba(15,23,42,.15)}
+[data-theme="light"] .rm-summary{background:#F8FAFC;border-color:rgba(15,23,42,.14);box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
+[data-theme="light"] .rm-sum-row{border-bottom-color:rgba(15,23,42,.08);color:#334155}
+[data-theme="light"] .rm-sum-note{color:#64748B}
+[data-theme="light"] .rm-warn{background:#FFF8E6;border-color:rgba(180,83,9,.4);color:#6B4E00}
+[data-theme="light"] .rm-warn b{color:#78350F}
+[data-theme="light"] .rm-done h3{color:#0F172A}
+[data-theme="light"] .rm-done p{color:#334155}
+[data-theme="light"] .rm-done p b{color:#0F172A}
+[data-theme="light"] .rm-done-note{color:#64748B}
+[data-theme="light"] .rm-done-note b{color:#92400E}
+[data-theme="light"] .rm-pick-reveal{background:linear-gradient(180deg,#FFF8E6 0%,#FCEFCB 100%);border-color:rgba(180,83,9,.52);box-shadow:inset 0 1px 0 #FFFFFF, 0 3px 0 rgba(180,83,9,.4)}
+[data-theme="light"] .rm-pick-label{color:#92400E}
+[data-theme="light"] .rm-pick-nums{color:#0F172A}
+[data-theme="light"] .rm-pick-sub{color:#475569}
+[data-theme="light"] .rm-flow{background:#F8FAFC;border-color:rgba(15,23,42,.12)}
+[data-theme="light"] .rm-flow p{color:#334155}
+[data-theme="light"] .rm-next{background:#EFF6FF;border-color:rgba(29,78,216,.28);color:#334155}
+[data-theme="light"] .rm-next b{color:#1E3A8A}
+
+@media (max-width:540px){
+  .race-modal{padding:10px}
+  .rm-card{width:100%;max-height:94vh;border-radius:18px}
+  .rm-close{top:10px;right:10px;width:42px;height:42px;font-size:18px}
+  .rm-head{padding:18px 60px 13px 16px}
+  .rm-eyebrow{font-size:12px;letter-spacing:.05em}
+  .rm-race{font-size:21px}
+  .rm-title{font-size:15px}
+  .rm-conf-row{font-size:14px;gap:8px}
+  .rm-conf-val{font-size:16px}
+  .rm-t8{font-size:13.5px;padding:8px 10px}
+  .rm-body{padding:13px 16px 4px}
+  .rm-sec-title{font-size:16px}
+  .rm-opt{padding:11px 10px;gap:7px}
+  .rm-opt .rm-radio{flex-basis:20px;width:20px;height:20px}
+  .rm-opt-head{font-size:16.5px;gap:5px}
+  .rm-opt-desc{font-size:12.5px}
+  .rm-opt-price{font-size:17px}
+  .rm-opt-price small{font-size:11px}
+  .rm-note{font-size:12px}
+  .rm-foot{padding:11px 16px 15px;flex-wrap:wrap}
+  .rm-foot .btn{padding:12px 12px;font-size:15px}
+  .rm-reset-link{order:3;flex:1 1 100%;margin:0;text-align:center;padding-top:4px}
+  .rm-done{padding:20px 16px 8px}
+  .rm-done h3{font-size:22px}
+  .rm-done p{font-size:14.5px}
+  .rm-pick-reveal{padding:12px 13px}
+  .rm-pick-nums{font-size:34px}
+  .rm-flow p{font-size:14.5px}
+  .rm-next{font-size:13.5px;padding:11px 12px}
+  .rm-next b{font-size:15px}
+  .rm-sum-row{font-size:14.5px;padding:11px 12px}
+  .rm-sum-row b{font-size:17px}
+  .rm-warn{font-size:13px;padding:10px 11px}
+}
+</style>
 </head>
 <body>
 
@@ -1811,6 +1981,7 @@ body::before{
       <div class="demo-banner">
         <span>🧪</span>
         <span><b>로컬 미리보기 시안</b> — 모든 경주·마번·매니저·회원 정보는 <b>시안 예시 데이터</b>이며 실제 결제·베팅·실시간 연동이 없습니다.</span>
+        <button type="button" class="rm-reset-top" id="raceDemoResetBtn" onclick="resetRaceDemo()" title="이 브라우저에 저장된 경주 모달 시안 잠금 해제 상태를 초기화합니다">🧪 시안 초기화</button>
       </div>
 
       <div class="track-bar">
@@ -2563,6 +2734,14 @@ body::before{
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ===== 레드마 AI 경주 상세·패스 선택·구매 모달 (시안 — 실제 결제 없음) ===== -->
+<div class="race-modal" id="raceModal" role="dialog" aria-modal="true" aria-labelledby="rmHeading" hidden>
+  <div class="rm-card" id="rmCard">
+    <button type="button" class="rm-close" id="rmClose" onclick="closeRaceModal()" aria-label="모달 닫기 (Esc)">✕</button>
+    <div class="rm-scroll" id="rmScroll"></div>
+  </div>
+</div>
+
 <script>
 /* ============================================================
    레드마 AI 웹 미리보기 — 모든 데이터는 시안 예시 데이터입니다.
@@ -2731,8 +2910,13 @@ function raceCardHTML(track, race, opts){
   const stTxt = race.status === 'done' ? (opts.isOpen ? race.st : '확정') : race.st;
   const isOpen = !!opts.isOpen;
   const openLabel = opts.openLabel || '공개';
-  return '<article class="race-card' + (isOpen ? ' unlocked' : '') + '">' +
+  const clickable = !!opts.clickable;
+  const attrs = clickable
+    ? ' data-track="' + track + '" data-r="' + race.r + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + track + ' ' + race.r + '경주 ' + (isOpen ? '상세 보기' : '패스 선택 및 구매') + ' (시안)"'
+    : '';
+  return '<article class="race-card' + (isOpen ? ' unlocked' : '') + (opts.demoUnlocked ? ' demo-unlocked' : '') + (clickable ? ' clickable' : '') + '"' + attrs + '>' +
     (isOpen && opts.trial ? '<span class="rc-trial-flag">🎁 1일 무료 체험 · 딱 1경주</span>' : '') +
+    (opts.demoUnlocked ? '<span class="rc-demo-flag">🧪 시안 결제 완료</span>' : '') +
     '<div class="rc-top">' +
       '<div><div class="rc-track">' + track + ' RACE</div><div class="rc-round">' + track + ' ' + race.r + 'R</div></div>' +
       '<span class="rc-status ' + stCls + '">' + (race.status === 'live' ? '<i class="pulse"></i>' : '') + stTxt + '</span>' +
@@ -2748,11 +2932,15 @@ function renderPublicRaces(){
   const list = RACES[pubTrack] || [];
   const meta = TRACK_META[pubTrack];
   $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · ' + pubTrack + ' 경마장';
-  $('#raceSecSub').textContent = pubTrack + ' ' + meta.total + '경주 · 카드를 누르면 상세 출마표와 AI 분석을 볼 수 있습니다 (시안)';
+  $('#raceSecSub').textContent = pubTrack + ' ' + meta.total + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다 (시안)';
   $('#raceGrid').innerHTML = list.map(race => {
     const isTrial = pubTrack === '서울' && race.r === 1;
-    return raceCardHTML(pubTrack, race, {isOpen: isTrial, trial: isTrial, openLabel: '무료 체험 공개'});
+    const demo = isDemoUnlocked(pubTrack, race.r);
+    const isOpen = isTrial || demo;
+    const openLabel = isTrial ? '무료 체험 공개' : (demo ? '시안 결제 완료 · 공개' : '공개');
+    return raceCardHTML(pubTrack, race, {isOpen: isOpen, trial: isTrial, demoUnlocked: demo, openLabel: openLabel, clickable: true});
   }).join('');
+  updateRaceDemoResetBtn();
 }
 function setTrack(track){
   if(!RACES[track]) return;
@@ -2760,6 +2948,283 @@ function setTrack(track){
   $$('#trackChips .chip').forEach(c => c.classList.toggle('active', c.dataset.track === track));
   renderPublicRaces();
 }
+
+/* ---------- 경주 상세·패스 선택·구매 모달 (시안) ---------- */
+const RACE_DEMO_KEY = 'redma_race_modal_demo_v1';
+const RACE_PASSES = [
+  {id:'p5', name:'5경주 패스', price:'29,000원', priceNote:'기존 사이트 가격', desc:'월간 5경주 패스 · 5경주 기준', badges:['추천','기본 선택']},
+  {id:'day', name:'1일 전체 패스', price:'12,000원', priceNote:'(시안)', desc:'하루 동안 모든 경주 공개 · 시안 가격', badges:[]},
+  {id:'single', name:'단일 경주', price:'3,000원', priceNote:'(시안)', desc:'선택한 이 경주 1개만 공개 · 시안 가격', badges:[]}
+];
+let raceDemoUnlocked = {};
+function loadRaceDemoState(){
+  try{
+    const raw = localStorage.getItem(RACE_DEMO_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    raceDemoUnlocked = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+  }catch(e){ raceDemoUnlocked = {}; }
+}
+function saveRaceDemoState(){ try{ localStorage.setItem(RACE_DEMO_KEY, JSON.stringify(raceDemoUnlocked)); }catch(e){} }
+function raceDemoKey(track, r){ return track + ':' + r; }
+function isDemoUnlocked(track, r){ return !!raceDemoUnlocked[raceDemoKey(track, r)]; }
+function updateRaceDemoResetBtn(){
+  const btn = document.getElementById('raceDemoResetBtn');
+  if(!btn) return;
+  const n = Object.keys(raceDemoUnlocked).length;
+  btn.textContent = n > 0 ? '🧪 시안 초기화 (' + n + '경주 해제)' : '🧪 시안 초기화';
+  btn.classList.toggle('has-unlock', n > 0);
+}
+function resetRaceDemo(){
+  raceDemoUnlocked = {};
+  try{ localStorage.removeItem(RACE_DEMO_KEY); }catch(e){}
+  if(raceModalOpen) closeRaceModal();
+  renderPublicRaces();
+  demoToast('🧪 경주 모달 시안 상태를 초기화했습니다. 서울 1R 무료 체험만 공개됩니다.');
+}
+
+let raceModalOpen = false, raceModalStep = 'select', raceModalTrack = null, raceModalRace = null, raceModalPassId = 'p5';
+let raceModalLastFocus = null;
+
+function findRaceByNo(track, r){ return (RACES[track] || []).find(x => x.r === Number(r)) || null; }
+function isTrialRace(track, race){ return track === '서울' && race.r === 1; }
+function isRaceRevealed(track, race){ return isTrialRace(track, race) || isDemoUnlocked(track, race.r); }
+function raceHeadingHTML(track, race){
+  return '<span>' + track + ' ' + race.r + 'R</span><span class="sep">·</span><span>' + race.time + '</span><span class="sep">·</span><span>' + race.dist + '</span><span class="sep">·</span><span>' + race.grade + '</span>';
+}
+function raceConfRowHTML(race){
+  return '<div class="rm-conf-row"><span class="rm-conf-label">AI 신뢰도</span><span class="rm-conf-bar"><i style="width:' + race.conf + '%"></i></span><b class="rm-conf-val">' + race.conf + '%</b></div>';
+}
+function raceFlowSummary(race){
+  const a = race.ai[0], b = race.ai[1], c = race.ai[2];
+  const lines = [
+    '초반 ' + a + '번이 빠르게 선두권을 잡고, ' + b + '번·' + c + '번이 3~4코너에서 추격하는 전개가 예상됩니다.',
+    '초반 ' + a + '번과 ' + b + '번이 앞에서 주도권을 다투고, ' + c + '번이 직선에서 뒤집는 흐름이 예상됩니다.',
+    '중반까지 ' + a + '번이 앞서고, ' + b + '번이 추입, ' + c + '번이 마지막 가속하는 구도가 예상됩니다.'
+  ];
+  return lines[(race.r - 1) % lines.length] + ' (시안 예시 데이터)';
+}
+function raceModalPass(){ return RACE_PASSES.find(p => p.id === raceModalPassId) || RACE_PASSES[0]; }
+
+function raceModalSelectHTML(track, race){
+  const opts = RACE_PASSES.map(p => {
+    const sel = p.id === raceModalPassId;
+    const badges = p.badges.map(b => '<span class="rm-badge ' + (b === '추천' ? 'rec' : 'base') + '">' + b + '</span>').join('');
+    return '<label class="rm-opt' + (sel ? ' selected' : '') + '">' +
+      '<input type="radio" name="rmPass" value="' + p.id + '"' + (sel ? ' checked' : '') + '>' +
+      '<span class="rm-radio" aria-hidden="true"></span>' +
+      '<span class="rm-opt-main">' +
+        '<span class="rm-opt-head">' + p.name + badges + '</span>' +
+        '<span class="rm-opt-desc">' + p.desc + '</span>' +
+      '</span>' +
+      '<span class="rm-opt-price">' + p.price + '<small>' + p.priceNote + '</small></span>' +
+    '</label>';
+  }).join('');
+  return '<div class="rm-head">' +
+      '<div class="rm-eyebrow"><span class="dot"></span>RACE PICK · 경주 상세 · 시안</div>' +
+      '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
+      '<div class="rm-title">' + race.title + '</div>' +
+      raceConfRowHTML(race) +
+      '<div class="rm-t8">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
+    '</div>' +
+    '<div class="rm-body">' +
+      '<div class="rm-sec-title">패스 선택 <span class="rm-demo-tag">시안</span></div>' +
+      '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + opts + '</div>' +
+      '<div class="rm-note">※ 실제 결제가 이뤄지지 않는 시안입니다. 5경주 패스는 기존 사이트 표기(<b>월간 5경주 패스 29,000원</b> · <b>5경주 이용권 4,900원</b>)를 따랐고, 1일 전체 패스·단일 경주 가격은 (시안)입니다.</div>' +
+    '</div>' +
+    '<div class="rm-foot">' +
+      '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">시안 초기화</button>' +
+      '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
+      '<button type="button" class="btn btn-primary rm-btn-main" id="rmPayBtn" onclick="raceModalGoConfirm()">결제 시안 진행하기</button>' +
+    '</div>';
+}
+function raceModalConfirmHTML(track, race){
+  const p = raceModalPass();
+  const scope = p.id === 'single' ? '이 경주 1개' : (p.id === 'day' ? '오늘 1일 전체' : '5경주 기준');
+  return '<div class="rm-head">' +
+      '<div class="rm-eyebrow"><span class="dot"></span>PAYMENT PREVIEW · 시안 결제 확인</div>' +
+      '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
+      '<div class="rm-title">' + race.title + '</div>' +
+    '</div>' +
+    '<div class="rm-body">' +
+      '<div class="rm-summary">' +
+        '<div class="rm-sum-row"><span>선택 패스</span><b>' + p.name + '</b></div>' +
+        '<div class="rm-sum-row"><span>결제 금액</span><b>' + p.price + ' <span class="rm-sum-note">' + p.priceNote + '</span></b></div>' +
+        '<div class="rm-sum-row"><span>이용 범위</span><b>' + scope + '</b></div>' +
+      '</div>' +
+      '<div class="rm-warn"><span aria-hidden="true">⚠️</span><span>시안 결제 확인 단계입니다. <b>실제 결제는 이뤄지지 않으며</b> 돈이 빠져나가지 않습니다. 확인을 누르면 이 브라우저에서만 <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀립니다.</span></div>' +
+    '</div>' +
+    '<div class="rm-foot">' +
+      '<button type="button" class="btn rm-btn-ghost" onclick="raceModalBack()">← 이전</button>' +
+      '<button type="button" class="btn btn-gold rm-btn-main" id="rmConfirmBtn" onclick="raceModalConfirm()">시안 결제 확인</button>' +
+    '</div>';
+}
+function raceModalDoneHTML(track, race){
+  const p = raceModalPass();
+  const priceExtra = p.priceNote.indexOf('시안') >= 0 ? ' ' + p.priceNote : '';
+  return '<div class="rm-done">' +
+      '<div class="rm-done-ico" aria-hidden="true">✓</div>' +
+      '<div class="rm-eyebrow"><span class="dot"></span>PURCHASE COMPLETE · 시안</div>' +
+      '<h3 id="rmHeading">구매 완료 <span class="rm-demo-tag">시안</span></h3>' +
+      '<p>실제 결제는 이뤄지지 않았습니다. 이 브라우저에만 시안 상태가 저장되어 <b>' + track + ' ' + race.r + 'R</b> 잠금이 바로 풀렸습니다.</p>' +
+      '<div class="rm-pick-reveal">' +
+        '<div class="rm-pick-label"><span>🤖 AI 추천 마번</span><span class="rm-demo-tag">공개됨</span></div>' +
+        '<div class="rm-pick-nums">' + race.ai.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
+        '<div class="rm-pick-sub">AI 신뢰도 ' + race.conf + '% · ' + p.name + ' (' + p.price + priceExtra + ')</div>' +
+      '</div>' +
+      '<div class="rm-done-note">💾 새로고침해도 저장된 시안 상태로 잠금이 유지됩니다. 상단 <b>🧪 시안 초기화</b>로 되돌릴 수 있습니다.</div>' +
+    '</div>' +
+    '<div class="rm-foot">' +
+      '<button type="button" class="btn rm-btn-ghost" onclick="resetRaceDemo()">시안 초기화</button>' +
+      '<button type="button" class="btn btn-primary rm-btn-main" onclick="raceModalShowCard()">카드에서 확인하기</button>' +
+    '</div>';
+}
+function raceModalDetailHTML(track, race){
+  const trial = isTrialRace(track, race);
+  const eyebrow = trial ? 'FREE TRIAL · 1일 무료 체험 · 딱 1경주 · 시안' : 'RACE DETAIL · 시안 결제 완료 · 공개';
+  const next = findRaceByNo(track, race.r + 1);
+  const nextHtml = next
+    ? '<div class="rm-next"><span>다음 경주: <b>' + track + ' ' + next.r + 'R</b> · ' + next.time + ' · ' + next.dist + ' · ' + next.grade + '</span><button type="button" class="btn btn-gold btn-sm" onclick="raceModalNextRace()">다음 경주 보러 가기 →</button></div>'
+    : '<div class="rm-next"><span>오늘 <b>' + track + '</b> 경주가 모두 끝났습니다. 다른 지역 경마장을 확인해 보세요.</span><button type="button" class="btn btn-dark btn-sm" onclick="closeRaceModal()">닫기</button></div>';
+  return '<div class="rm-head">' +
+      '<div class="rm-eyebrow"><span class="dot"></span>' + eyebrow + '</div>' +
+      '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
+      '<div class="rm-title">' + race.title + '</div>' +
+      raceConfRowHTML(race) +
+      '<div class="rm-t8">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
+    '</div>' +
+    '<div class="rm-body">' +
+      '<div class="rm-pick-reveal">' +
+        '<div class="rm-pick-label"><span>🤖 AI 추천 마번</span><span class="rm-demo-tag">' + (trial ? '무료 체험 공개' : '시안 결제 완료 · 공개') + '</span></div>' +
+        '<div class="rm-pick-nums">' + race.ai.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
+        '<div class="rm-pick-sub">AI 신뢰도 ' + race.conf + '% · 1순위 ' + race.ai[0] + '번</div>' +
+      '</div>' +
+      '<div class="rm-flow"><div class="rm-sec-title">경주 전개 요약 <span class="rm-demo-tag">시안</span></div><p>' + raceFlowSummary(race) + '</p></div>' +
+      nextHtml +
+    '</div>' +
+    '<div class="rm-foot">' +
+      (trial ? '' : '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">시안 초기화</button>') +
+      '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
+    '</div>';
+}
+
+function renderRaceModal(){
+  const box = document.getElementById('rmScroll');
+  if(!box || !raceModalRace) return;
+  const track = raceModalTrack, race = raceModalRace;
+  let html = '';
+  if(raceModalStep === 'select') html = raceModalSelectHTML(track, race);
+  else if(raceModalStep === 'confirm') html = raceModalConfirmHTML(track, race);
+  else if(raceModalStep === 'done') html = raceModalDoneHTML(track, race);
+  else html = raceModalDetailHTML(track, race);
+  box.innerHTML = html;
+  box.scrollTop = 0;
+}
+function openRaceModal(track, race){
+  raceModalTrack = track;
+  raceModalRace = race;
+  raceModalPassId = 'p5';
+  raceModalStep = isRaceRevealed(track, race) ? 'detail' : 'select';
+  raceModalLastFocus = document.activeElement;
+  raceModalOpen = true;
+  renderRaceModal();
+  const modal = document.getElementById('raceModal');
+  if(!modal) return;
+  modal.hidden = false;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const closeBtn = document.getElementById('rmClose');
+  if(closeBtn){ try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); } }
+}
+function closeRaceModal(){
+  if(!raceModalOpen) return;
+  raceModalOpen = false;
+  const modal = document.getElementById('raceModal');
+  if(modal){ modal.classList.remove('open'); modal.hidden = true; }
+  document.body.style.overflow = '';
+  if(raceModalLastFocus && document.contains(raceModalLastFocus)){ try{ raceModalLastFocus.focus({preventScroll:true}); }catch(e){} }
+  raceModalLastFocus = null;
+}
+function raceModalGoConfirm(){ if(!raceModalOpen) return; raceModalStep = 'confirm'; renderRaceModal(); }
+function raceModalBack(){ if(!raceModalOpen) return; raceModalStep = 'select'; renderRaceModal(); }
+function raceModalConfirm(){
+  if(!raceModalOpen || !raceModalRace) return;
+  const p = raceModalPass();
+  raceDemoUnlocked[raceDemoKey(raceModalTrack, raceModalRace.r)] = {passId: p.id, passName: p.name, price: p.price, at: new Date().toISOString()};
+  saveRaceDemoState();
+  renderPublicRaces();
+  raceModalStep = 'done';
+  renderRaceModal();
+  demoToast('🧪 시안 구매 완료 — ' + raceModalTrack + ' ' + raceModalRace.r + 'R 잠금을 해제했습니다. (실제 결제 없음)');
+}
+function raceModalShowCard(){
+  const track = raceModalTrack, r = raceModalRace ? raceModalRace.r : 0;
+  closeRaceModal();
+  const card = document.querySelector('#raceGrid .race-card[data-track="' + track + '"][data-r="' + r + '"]');
+  if(!card) return;
+  card.scrollIntoView({behavior: 'smooth', block: 'center'});
+  card.classList.add('rm-flash');
+  setTimeout(() => card.classList.remove('rm-flash'), 1400);
+}
+function raceModalNextRace(){
+  if(!raceModalTrack || !raceModalRace) return;
+  const next = findRaceByNo(raceModalTrack, raceModalRace.r + 1);
+  if(!next){ closeRaceModal(); return; }
+  const prevFocus = raceModalLastFocus;
+  const track = raceModalTrack;
+  openRaceModal(track, next);
+  raceModalLastFocus = prevFocus;
+}
+function trapRaceModalFocus(e){
+  const modal = document.getElementById('raceModal');
+  if(!modal || !raceModalOpen) return;
+  const items = Array.from(modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'))
+    .filter(el => el.offsetParent !== null || el === document.activeElement);
+  if(!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+
+(function initRaceModalEvents(){
+  loadRaceDemoState();
+  const grid = document.getElementById('raceGrid');
+  if(grid){
+    const activateCard = card => {
+      if(!card) return;
+      const race = findRaceByNo(card.dataset.track, card.dataset.r);
+      if(race) openRaceModal(card.dataset.track, race);
+    };
+    grid.addEventListener('click', e => {
+      const card = e.target.closest('.race-card.clickable');
+      if(card) activateCard(card);
+    });
+    grid.addEventListener('keydown', e => {
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.race-card.clickable');
+      if(!card) return;
+      e.preventDefault();
+      activateCard(card);
+    });
+  }
+  const modal = document.getElementById('raceModal');
+  if(modal){
+    modal.addEventListener('click', e => { if(e.target === modal) closeRaceModal(); });
+    modal.addEventListener('change', e => {
+      if(e.target && e.target.name === 'rmPass'){
+        raceModalPassId = e.target.value;
+        modal.querySelectorAll('.rm-opt').forEach(l => {
+          const inp = l.querySelector('input[name="rmPass"]');
+          l.classList.toggle('selected', !!(inp && inp.checked));
+        });
+      }
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if(!raceModalOpen) return;
+    if(e.key === 'Escape'){ e.preventDefault(); closeRaceModal(); return; }
+    if(e.key === 'Tab') trapRaceModalFocus(e);
+  });
+})();
 
 /* ---------- quant managers ---------- */
 const QNAMES = ['알파터프','퀀트제왕','EV헌터','시그마레이스','데이터마왕','켈리공식','배당스나이퍼','백테스트랩','포아송픽','샤프레이싱',
