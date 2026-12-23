@@ -1941,6 +1941,40 @@ body::before{
     white-space: nowrap !important;
   }
 }
+
+/* ===== PC 1줄 상단 헤더 확대(시안): 화면 폭에 맞춰 1줄 유지하며 최대한 크게 ===== */
+@media (min-width: 1180px) {
+  .site-header .header-inner {
+    flex-wrap: nowrap !important;
+    max-width: min(1920px, 100%) !important;
+    padding: 12px 20px !important;
+    gap: 10px !important;
+  }
+  .site-header .brand-logo { width: 52px !important; height: 52px !important; border-radius: 14px !important; }
+  .site-header .brand-title { font-size: 24px !important; }
+  .site-header .brand-sub { font-size: 13.5px !important; }
+  .site-header .nav-btn { padding: 8px 10px !important; font-size: 16px !important; }
+  .site-header .date-chip { font-size: 13px !important; padding-right: 8px !important; }
+  .site-header .guide-btn,
+  .site-header .auth-btn,
+  .site-header .theme-toggle { padding: 8px 11px !important; font-size: 14px !important; }
+}
+@media (min-width: 1640px) {
+  .site-header .header-inner {
+    padding: 16px 28px !important;
+    gap: 18px !important;
+  }
+  .site-header .brand-logo { width: 64px !important; height: 64px !important; border-radius: 16px !important; }
+  .site-header .brand-title { font-size: 31px !important; }
+  .site-header .brand-sub { font-size: 18px !important; }
+  .site-header .site-nav { gap: 6px !important; }
+  .site-header .nav-btn { padding: 11px 16px !important; font-size: 21px !important; border-radius: 12px !important; }
+  .site-header .header-right { gap: 10px !important; }
+  .site-header .date-chip { font-size: 17px !important; padding-right: 12px !important; }
+  .site-header .guide-btn,
+  .site-header .auth-btn,
+  .site-header .theme-toggle { padding: 10px 16px !important; font-size: 18px !important; border-radius: 12px !important; }
+}
 </style>
 <!-- Supabase JS v2 (공개 CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
