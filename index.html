@@ -1776,8 +1776,23 @@ body::before{
   }
 }
 @media (min-width:1180px){
-  .sub-date-strip{display:flex;width:100%;justify-content:flex-end;align-items:center;max-width:var(--hdr-date-max);margin:0 auto;padding:var(--hdr-date-pad);line-height:1.1;pointer-events:none}
-  .sub-date-text{font-size:var(--hdr-date-fs);font-weight:700;color:var(--muted);letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .sub-date-strip{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;max-width:var(--hdr-date-max);margin:0 auto;padding:var(--hdr-date-pad);line-height:1.2}
+  .sub-notice-wrap{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;overflow:hidden}
+  .sub-notice-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--gold-2);background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.35);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  [data-theme="light"] .sub-notice-badge{color:#92400E;background:#FEF3C7;border-color:rgba(180,83,9,.32)}
+  .sub-notice-marquee{flex:1 1 auto;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+  .sub-notice-track{display:inline-flex;align-items:center;gap:38px;white-space:nowrap;will-change:transform;animation:redmaNoticeScroll 34s linear infinite;font-size:13px;font-weight:600;color:var(--text)}
+  .sub-notice-marquee:hover .sub-notice-track{animation-play-state:paused}
+  .sub-notice-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .sub-notice-tag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--muted)}
+  .sub-notice-tag.t-live{color:#FDA4AF;border-color:rgba(244,63,94,.4);background:rgba(244,63,94,.14)}
+  .sub-notice-tag.t-event{color:#FCD34D;border-color:rgba(245,185,66,.4);background:rgba(245,185,66,.12)}
+  [data-theme="light"] .sub-notice-tag{border-color:rgba(15,23,42,.18);color:#475569}
+  [data-theme="light"] .sub-notice-tag.t-live{color:#BE123C;border-color:rgba(225,29,72,.35);background:rgba(225,29,72,.08)}
+  [data-theme="light"] .sub-notice-tag.t-event{color:#92400E;border-color:rgba(180,83,9,.35);background:#FEF3C7}
+  @keyframes redmaNoticeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.sub-notice-track{animation:none}}
+  .sub-date-text{flex:0 0 auto;font-size:var(--hdr-date-fs);font-weight:700;color:var(--muted);letter-spacing:.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
   .sub-date-strip + main,.sub-date-strip + .container,.sub-date-strip + section,.site-main,main.container{padding-top:6px;margin-top:0}
 }
 /* --- PC 헤더 글자 크기 3단 (본문 컨테이너 폭 안에서 최대한 크게) --- */
@@ -2120,7 +2135,16 @@ body::before{
         </div>
       </div>
   </header>
-  <div class="sub-date-strip" id="subDateStrip" aria-label="오늘 날짜">
+  <div class="sub-date-strip" id="subDateStrip" aria-label="공지사항 및 오늘 날짜">
+    <div class="sub-notice-wrap" id="subNoticeWrap">
+      <span class="sub-notice-badge">📢 공지</span>
+      <div class="sub-notice-marquee" title="마우스를 올리면 잠시 멈춥니다">
+        <div class="sub-notice-track" id="subNoticeTrack">
+          <span class="sub-notice-item"><span class="sub-notice-tag t-event">이벤트</span>일경 픽 12개 구장 오픈 — 7일 무료 · 첫 구독 50% 할인</span>
+          <span class="sub-notice-item"><span class="sub-notice-tag">공지</span>모든 유료 구독은 전 경주가 아닌 5경주 기준입니다.</span>
+        </div>
+      </div>
+    </div>
     <span class="sub-date-text" id="subDateText">2026.12.23 (수)</span>
   </div>
 
@@ -4897,7 +4921,30 @@ function noticeTypeBadge(t){
   if(t === '이벤트') return '<span class="badge b-wait">이벤트</span>';
   return '<span class="badge b-gray">공지</span>';
 }
+function renderNoticeTicker(){
+  const track = document.getElementById('subNoticeTrack');
+  if(!track) return;
+  const raw = (typeof SUPA !== 'undefined' && SUPA.settings && Array.isArray(SUPA.settings.notices)) ? SUPA.settings.notices : [];
+  const active = raw.filter(n => n && n.on !== false && (n.text || n.title));
+  const fallback = [
+    { type: '이벤트', text: '일경 픽 12개 구장 오픈 — 7일 무료 · 첫 구독 50% 할인' },
+    { type: '공지', text: '모든 유료 구독은 전 경주가 아닌 5경주 기준 · 1일 무료 체험은 딱 1경주입니다.' }
+  ];
+  const items = active.length ? active : fallback;
+  const esc = v => String(v || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const oneSet = items.map(n => {
+    const t = String(n.type || '공지');
+    const cls = t === '속보' ? 't-live' : (t === '이벤트' ? 't-event' : '');
+    const txt = esc(n.text || n.title || '');
+    return '<span class="sub-notice-item"><span class="sub-notice-tag ' + cls + '">' + esc(t) + '</span>' + txt + '</span>';
+  }).join('');
+  // 끊김 없는 무한 스크롤을 위해 2세트 반복
+  track.innerHTML = oneSet + oneSet;
+  const dur = Math.max(24, Math.min(70, items.length * 14));
+  track.style.animationDuration = dur + 's';
+}
 function renderNotices(){
+  renderNoticeTicker();
   const body = $('#noticeBody'); if(!body) return;
   const list = (SUPA.settings && SUPA.settings.notices) || [];
   body.innerHTML = list.map((n, i) =>
