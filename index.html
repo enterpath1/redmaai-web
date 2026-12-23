@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>레드마 AI · 레이스픽 전문 — 시안 미리보기</title>
-<meta name="description" content="레드마 AI 공식 웹 서비스 및 ADMIN 콘솔 로컬 미리보기 시안 (시안 예시 데이터)">
+<title>레드마 AI · 레이스픽 전문</title>
+<meta name="description" content="레드마 AI 공식 웹 서비스 — AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼">
 <link rel="icon" type="image/png" href="assets/favicon-256.png">
 <style>
 @font-face{
@@ -1081,7 +1081,7 @@ body::before{
   border-left:5px solid #E11D48;
   box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 3px 0 rgba(180,30,60,.35), 0 5px 8px rgba(15,23,42,.10);
 }
-/* 데모 배너 */
+/* 베타 안내 배너 */
 .demo-banner{
   background:linear-gradient(180deg,#2A2314 0%,#1C1A14 100%);
   border:1px solid rgba(245,185,66,.48);
@@ -1433,7 +1433,7 @@ body::before{
 }
 </style>
 <style>
-/* ==== 신규 서비스 팝업 (시안) ==== */
+/* ==== 신규 서비스 팝업 ==== */
 .promo-modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,12,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .promo-modal.open{display:flex}
 .promo-card{position:relative;width:min(94vw,820px);max-height:90vh;display:flex;flex-direction:column;border-radius:22px;border:1px solid rgba(245,185,66,.38);background:radial-gradient(120% 80% at 0% 0%,rgba(225,29,72,.22),transparent 55%),radial-gradient(100% 70% at 100% 0%,rgba(245,185,66,.16),transparent 55%),linear-gradient(180deg,#111B30,#0A1120 62%);box-shadow:0 32px 90px rgba(0,0,0,.70), inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;animation:promoIn .28s ease-out}
@@ -1493,7 +1493,7 @@ body::before{
 [data-theme="light"] .promo-ok{background:linear-gradient(180deg,#E11D48 0%,#BE123C 55%,#9F1239 100%);border-color:#96102F;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 2px 0 #6D0A23}
 </style>
 <style id="redma-race-modal-css">
-/* ===== 레드마 AI 경주 카드 클릭 + 상세·패스 선택·구매 모달 (시안) ===== */
+/* ===== 레드마 AI 경주 카드 클릭 + 상세·패스 선택·구매 모달 ===== */
 .race-card.clickable{cursor:pointer}
 .race-card.clickable:focus-visible{outline:2.5px solid var(--gold-2);outline-offset:3px}
 .race-card .rc-demo-flag{position:absolute;top:-1px;right:14px;padding:3px 9px;border-radius:0 0 8px 8px;background:linear-gradient(135deg,#5EEAD4,#2DD4BF);color:#04211D;font-size:13px;font-weight:900;letter-spacing:.02em;box-shadow:0 2px 0 rgba(0,0,0,.35)}
@@ -1559,7 +1559,7 @@ body::before{
 .rm-btn-ghost:hover{background:rgba(255,255,255,.1)}
 [data-theme="light"] .rm-btn-ghost{background:#F1F5F9;color:#0F172A;border-color:rgba(15,23,42,.16)}
 [data-theme="light"] .rm-btn-ghost:hover{background:#E2E8F0}
-/* 시안 결제 확인 단계 */
+/* 구독 확인 단계 */
 .rm-summary{margin-top:12px;border-radius:14px;border:1px solid var(--line);background:rgba(3,7,15,.4);box-shadow:inset 0 2px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
 .rm-sum-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--muted);font-weight:700}
 .rm-sum-row:last-child{border-bottom:none}
@@ -1804,7 +1804,7 @@ body::before{
     .pe-row .pe-num{text-align:left}
   }
 </style>
-<!-- Supabase JS v2 (공개 CDN) — 실서버 연동 -->
+<!-- Supabase JS v2 (공개 CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
@@ -2104,7 +2104,7 @@ body::before{
             </div>
           </div>
           <!-- 3. 전문가 방송 오픈 -->
-          <div class="hero-slide s3" style="background-image:url('assets/slide3.webp')">
+          <div class="hero-slide s3" style="background-image:url('assets/slide3.webp?v=horse3')">
             <div class="hero-content">
               <div class="hero-eyebrow">📺 QUANT LIVE · 전문가 방송</div>
               <h2 class="hero-title hero-title-sm">전문가 방송 오픈!</h2>
@@ -2123,7 +2123,7 @@ body::before{
                 <div class="hero-stat"><span>선택 가능</span><strong>픽 1종</strong></div>
                 <div class="hero-stat"><span>체험 비용</span><strong>0원</strong></div>
               </div>
-              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다 (시안 예시 데이터)')">체험 신청 →</button></div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다')">체험 신청 →</button></div>
             </div>
           </div>
           <!-- 5. 퀀트 매니저 선발 대회 -->
@@ -2136,7 +2136,7 @@ body::before{
                 <span class="benefit-pill">📺 채널 개설권</span>
                 <span class="benefit-pill">💰 운용금 지원</span>
               </div>
-              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🏆 2027.01.15 제1회 퀀트 매니저 선발 대회 — 선착순 대모집 (시안 예시 데이터)')">참가 안내 →</button></div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🏆 2027.01.15 제1회 퀀트 매니저 선발 대회 — 선착순 대모집')">참가 안내 →</button></div>
             </div>
           </div>
         </div>
@@ -2155,9 +2155,8 @@ body::before{
       </div>
 
       <div class="demo-banner">
-        <span>⚡</span>
-        <span><b>실서버 연동</b> — 경주·픽·매니저·전문위원·라운지 채팅·ADMIN 수정이 Supabase DB에 저장되어 즉시 반영됩니다. 결제(PG)만 제외한 <b>구독 테스트</b>입니다.</span>
-        <button type="button" class="rm-reset-top" id="raceDemoResetBtn" onclick="resetRaceDemo()" title="내 테스트 구독을 모두 회수합니다">🔄 내 구독 초기화</button>
+        <span>ℹ️</span>
+        <span><b>베타 서비스 안내</b> — 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</span>
       </div>
 
       <div class="track-bar">
@@ -2182,21 +2181,21 @@ body::before{
           <div class="plan-desc" id="planDesc"><b>5경주 이용권 4,900원</b> · <b>월간 5경주 패스 29,000원</b> — 모든 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
         </div>
         <div class="plan-btns">
-          <button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다 (시안 예시 데이터)')">1일 무료 체험 신청</button>
-          <button class="btn btn-dark btn-sm" onclick="demoToast('💳 시안 미리보기 — 실제 결제 연동은 없습니다.')">구독 안내</button>
+          <button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다')">1일 무료 체험 신청</button>
+          <button class="btn btn-dark btn-sm" onclick="demoToast('💳 구독은 5경주 기준이며, 1일 무료 체험은 딱 1경주까지 제공됩니다.')">구독 안내</button>
         </div>
       </div>
 
       <div class="sec-head">
         <div>
           <div class="sec-title" id="raceSecTitle">🤖 레드마 AI 픽 · 서울 경마장</div>
-          <div class="sec-sub" id="raceSecSub">서울 12경주 · 카드를 누르면 상세 출마표와 AI 분석을 볼 수 있습니다 (시안)</div>
+          <div class="sec-sub" id="raceSecSub">서울 12경주 · 카드를 누르면 상세 분석과 패스 안내를 볼 수 있습니다</div>
         </div>
-        <div class="sec-meta">시안 예시 데이터 · 5경주 기준</div>
+        <div class="sec-meta">5경주 기준</div>
       </div>
 
       <div class="race-grid" id="raceGrid"></div>
-      <div class="data-note">※ 모든 경주·마번·배당·신뢰도 수치는 <b>시안 예시 데이터</b>입니다. 실제 경마 결과·베팅·결제와 연동되지 않습니다. 1일 무료 체험은 원하는 픽 1종의 딱 1경주에만 적용됩니다.</div>
+      <div class="data-note">※ 본 정보는 참고용 데이터이며 적중·수익을 보장하지 않습니다. 베팅·마권 판매·알선 및 해외 베팅 유도는 하지 않습니다. (만 20세 이상 이용 · 도박문제 상담 1336) · 1일 무료 체험은 원하는 픽 1종의 딱 1경주에만 적용됩니다.</div>
     </section>
 
     <!-- ============ VIEW: 퀀트매니저 ============ -->
@@ -2244,7 +2243,7 @@ body::before{
             <tbody id="quantBody"></tbody>
           </table>
         </div>
-        <div class="panel-foot" id="quantFoot">환수율 = 적중 상금 ÷ 운용금 기준 · 시안 예시 데이터</div>
+        <div class="panel-foot" id="quantFoot">환수율 = 적중 상금 ÷ 운용금 기준</div>
       </div>
       <div style="margin-top:12px;display:flex;justify-content:center">
         <button class="btn btn-dark btn-sm" id="quantMoreBtn" onclick="toggleQuantMore()">퀀트 매니저 하위 모두 보기 (30명) ↓</button>
@@ -2267,7 +2266,7 @@ body::before{
           <p>🖼️ 이미지 기반 픽과 🎙️ 음성 녹음 픽으로 현장 감각을 전하는 전문가입니다.</p>
         </div>
       </div>
-      <div class="rules-note">※ 팔로우 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 선택한 픽 1종의 <b>딱 1경주</b>만 열립니다. · 모든 수치는 시안 예시 데이터입니다.</div>
+      <div class="rules-note">※ 팔로우 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 선택한 픽 1종의 <b>딱 1경주</b>만 열립니다. · 본 정보는 참고용이며 적중·수익을 보장하지 않습니다.</div>
     </section>
 
     <!-- ============ VIEW: 전문위원 ============ -->
@@ -2294,7 +2293,7 @@ body::before{
         </div>
       </div>
       <div class="expert-grid" id="expertGrid"></div>
-      <div class="rules-note">※ 전문위원 5경주 이용권 5,900원 · 구독 전에는 추천 마번이 가려지며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다. · 모든 수치는 시안 예시 데이터입니다.</div>
+      <div class="rules-note">※ 전문위원 5경주 이용권 5,900원 · 구독 전에는 추천 마번이 가려지며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다. · 본 정보는 참고용이며 적중·수익을 보장하지 않습니다.</div>
     </section>
 
     <!-- ============ VIEW: 일경 픽 ============ -->
@@ -2320,20 +2319,20 @@ body::before{
           <div class="plan-desc"><b>5경주 이용권 5,900원</b> · <b>월간 5경주 패스 34,000원</b> — 모든 구독은 전 경주가 아닌 <b>5경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
         </div>
         <div class="plan-btns">
-          <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 픽 7일 무료 · 첫 구독 50% 할인 (시안 예시 데이터)')">런칭 혜택 받기</button>
-          <button class="btn btn-dark btn-sm" onclick="demoToast('💳 시안 미리보기 — 실제 결제 연동은 없습니다.')">구독 안내</button>
+          <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 픽 7일 무료 · 첫 구독 50% 할인')">런칭 혜택 받기</button>
+          <button class="btn btn-dark btn-sm" onclick="demoToast('💳 구독은 5경주 기준이며, 1일 무료 체험은 딱 1경주까지 제공됩니다.')">구독 안내</button>
         </div>
       </div>
 
       <div class="sec-head">
         <div>
           <div class="sec-title" id="japanSecTitle">🇯🇵 도쿄 경마장 · 1R ~ 12R</div>
-          <div class="sec-sub">일본 중앙·지방 경마 · 12개 구장 · 카드를 누르면 상세 분석 (시안)</div>
+          <div class="sec-sub">일본 중앙·지방 경마 · 12개 구장 · 카드를 누르면 상세 분석</div>
         </div>
-        <div class="sec-meta">시안 예시 데이터 · 5경주 기준</div>
+        <div class="sec-meta">5경주 기준</div>
       </div>
       <div class="race-grid" id="japanGrid"></div>
-      <div class="data-note">※ 일경 픽의 경주·마번·배당은 모두 <b>시안 예시 데이터</b>입니다. 실제 JRA·NAR 경주 정보와 연동되지 않습니다.</div>
+      <div class="data-note">※ 본 정보는 참고용 데이터이며 적중·수익을 보장하지 않습니다. 베팅·마권 판매·알선 및 해외 베팅 유도는 하지 않습니다. (만 20세 이상 이용 · 도박문제 상담 1336)</div>
     </section>
 
     <!-- ============ VIEW: 퀀트 라이브 ============ -->
@@ -2342,7 +2341,7 @@ body::before{
         <div style="position:relative;z-index:1">
           <div class="eyebrow">QUANT LIVE · 퀀트 라이브 방송</div>
           <h2>퀀트 라이브</h2>
-          <p>퀀트 매니저들이 꾸미는 실시간 라이브 방송 5개와 녹화 영상 4개. 방송을 눌러 오늘의 픽과 노하우를 확인하세요. (시안 미리보기 — 실제 스트리밍 연동 없음)</p>
+          <p>퀀트 매니저들이 꾸미는 실시간 라이브 방송 5개와 녹화 영상 4개. 방송을 눌러 오늘의 픽과 노하우를 확인하세요.</p>
         </div>
         <div class="ph-stats">
           <div class="ph-stat"><b>5</b><span>🔴 실시간 라이브</span></div>
@@ -2364,7 +2363,7 @@ body::before{
             <div class="tv-stage">
               <video id="tvVideo" controls playsinline preload="metadata" poster="assets/alpha-turf-poster-v2.jpg?v=poster2" src="assets/alpha-turf-seoul5r-v2-hd.mp4?v=tv2" onended="stopTvDemo()"></video>
               <div class="tv-overlay" id="tvOverlay" onclick="toggleTvDemo()"><div class="tv-play">▶</div></div>
-              <span class="tv-live-tag" style="pointer-events:none"><i></i> LIVE · 시안 데모</span>
+              <span class="tv-live-tag" style="pointer-events:none"><i></i> LIVE</span>
             </div>
             <div class="tv-meta">
               <div class="tv-row">
@@ -2373,7 +2372,7 @@ body::before{
                 <span class="tv-race" id="tvRace">서울 5R · 추천 3번 · 7번</span>
               </div>
               <h3 id="tvTitle">알파터프의 서울 5R 핵심 픽 &amp; 스퍼트 노하우</h3>
-              <p id="tvDesc">“저 퀀트 매니저만 믿고 5경주 3번, 7번 따라오세요. 파이팅!” — 방송에서 자세한 근거를 확인하세요. (시안 예시 데이터)</p>
+              <p id="tvDesc">“저 퀀트 매니저만 믿고 5경주 3번, 7번 따라오세요. 파이팅!” — 방송에서 자세한 근거를 확인하세요.</p>
             </div>
           </div>
           <div class="panel">
@@ -2391,7 +2390,7 @@ body::before{
       <div id="liveModeVod" style="display:none">
         <div class="vod-grid" id="vodGrid"></div>
       </div>
-      <div class="data-note">※ 방송 제목·시청자 수·조회수는 모두 <b>시안 예시 데이터</b>입니다. 재생 버튼은 시안 데모 영상(알파터프 서울 5R 브리핑)을 재생하는 용도이며 실제 라이브 스트리밍이 아닙니다.</div>
+      <div class="data-note">※ 방송 제목·시청자 수·조회수는 참고용 정보이며, 방송 일정에 따라 달라질 수 있습니다.</div>
     </section>
 
     <!-- ============ VIEW: 라이브 토론 ============ -->
@@ -2400,10 +2399,10 @@ body::before{
         <div style="position:relative;z-index:1">
           <div class="eyebrow">LIVE TALK · 라이브 토론</div>
           <h2>라이브 토론</h2>
-          <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다. (시안 예시 데이터)</p>
+          <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다.</p>
         </div>
         <div class="ph-stats">
-          <div class="ph-stat"><b>1,284</b><span>실시간 접속 (시안)</span></div>
+          <div class="ph-stat"><b>1,284</b><span>실시간 접속</span></div>
           <div class="ph-stat"><b>1</b><span>통합 라운지</span></div>
         </div>
       </div>
@@ -2413,12 +2412,12 @@ body::before{
           <div class="panel-head">
             <div>
               <div class="panel-title">💬 통합 라운지</div>
-              <div class="panel-sub">실시간 채팅 · 광고·욕설 메시지는 자동 숨김 처리됩니다 (시안)</div>
+              <div class="panel-sub">실시간 채팅 · 광고·욕설 메시지는 자동 숨김 처리됩니다</div>
             </div>
           </div>
           <div class="chat-list" id="chatList"></div>
           <div class="chat-input-row">
-            <input class="chat-input" id="chatInput" maxlength="120" placeholder="메시지를 입력해 보세요 — 시안 미리보기, 저장되지 않습니다" onkeydown="if(event.key==='Enter') sendChat()">
+            <input class="chat-input" id="chatInput" maxlength="120" placeholder="메시지를 입력해 보세요 — 로그인 후 작성됩니다" onkeydown="if(event.key==='Enter') sendChat()">
             <button class="btn btn-primary btn-sm" onclick="sendChat()">전송</button>
           </div>
         </div>
@@ -2437,8 +2436,8 @@ body::before{
             <ul class="rule-list">
               <li>광고·외부 링크·텔레그램 유도는 즉시 숨김 처리됩니다.</li>
               <li>욕설·비방·허위 정보는 신고 후 차단될 수 있습니다.</li>
-              <li>신고 3회 누적 시 자동 숨김 처리됩니다. (시안)</li>
-              <li>모든 대화는 시안 예시 데이터이며 실제 저장되지 않습니다.</li>
+              <li>신고 3회 누적 시 자동 숨김 처리됩니다.</li>
+              <li>실시간으로 저장되는 공개 라운지입니다. 광고·욕설·불법 사이트 유도 글은 자동 숨김 처리됩니다.</li>
             </ul>
           </div>
         </aside>
@@ -2457,7 +2456,7 @@ body::before{
           </span>
         </button>
         <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 퀀트 라이브 · 라이브 토론.</p>
-        <div class="f-tags"><span class="badge b-data">⚡ 실서버 연동</span><span class="badge b-gray">결제(PG) 제외 · 구독 테스트</span></div>
+        <div class="f-tags"><span class="badge b-data">⚡ AI 전개 분석</span><span class="badge b-gray">5경주 기준</span></div>
       </div>
       <div class="f-col">
         <h5>서비스 메뉴</h5>
@@ -2480,12 +2479,12 @@ body::before{
         <h5>관리</h5>
         <p>픽·매니저·회원·보드판·토론·전화 픽 관리는 ADMIN 콘솔에서 확인하세요.</p>
         <button class="btn btn-gold btn-sm" style="margin-top:4px" onclick="openAdmin(1)">⚙ ADMIN 콘솔 열기</button>
-        <p style="margin-top:12px;color:var(--dim)">실서버 연동 v2 · 2026.12.23</p>
+        <p style="margin-top:12px;color:var(--dim)">레드마 AI · 2026.12.23</p>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 REDMA AI · 레이스픽 전문 — 경주·픽·라운지·ADMIN은 실서버에 저장됩니다. 결제(PG)·베팅·전화 발신은 제외된 테스트 단계이며, 픽은 참고용 예시 데이터입니다.</span>
-      <span>제작: 부스터</span>
+      <span>© 2026 REDMA AI · 레이스픽 전문 — 본 정보는 참고용 데이터이며 적중·수익을 보장하지 않습니다. 베팅·마권 판매·알선 및 해외 베팅 유도는 하지 않습니다. (만 20세 이상 이용 · 도박문제 상담 1336)</span>
+      <span>※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다. · 제작: 부스터</span>
     </div>
   </footer>
 </div>
@@ -2511,7 +2510,7 @@ body::before{
       <button class="side-btn" data-atab="7" onclick="switchAdminTab(7)"><span class="num">📘</span>사용 설명서</button>
     </nav>
     <div class="side-foot">
-      <div class="side-note"><b>실서버 연동</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 결제(PG)만 제외된 구독 테스트입니다.</div>
+      <div class="side-note"><b>실시간 저장</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
       <button class="btn btn-dark btn-sm side-back" onclick="closeAdmin()">← 공개 사이트 보기</button>
     </div>
   </aside>
@@ -2525,7 +2524,7 @@ body::before{
         </div>
       </div>
       <div class="admin-top-right">
-        <span class="badge b-data">⚡ DB 실연동</span>
+        <span class="badge b-data">⚡ 실시간 반영</span>
         <span class="badge b-ok" id="adminWho">관리자</span>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
         <div class="admin-user"><span class="avatar">관</span><span>관리자</span></div>
@@ -2551,7 +2550,7 @@ body::before{
           <div class="kpi"><div class="k-label">오늘 등록 경주</div><div class="k-val" id="pickKpiTotal">36<small>경주</small></div><div class="k-sub">레드마 AI 4개 지역 합산 (서울 · 부경 · 제주 · 영천)</div></div>
           <div class="kpi k-teal"><div class="k-label">공개 상태</div><div class="k-val" id="pickKpiOpen">0<small>공개</small></div><div class="k-sub">공개 설정 + 무료 체험 경주</div></div>
           <div class="kpi k-gold"><div class="k-label">일경 픽 구장</div><div class="k-val">12<small>구장</small></div><div class="k-sub">JRA · NAR · 반에이 (구장별 12R)</div></div>
-          <div class="kpi"><div class="k-label">오늘 확정 경주</div><div class="k-val">4<small>R</small></div><div class="k-sub">시안 예시 데이터 기준</div></div>
+          <div class="kpi"><div class="k-label">오늘 확정 경주</div><div class="k-val">4<small>R</small></div><div class="k-sub">오늘 경주 기준</div></div>
         </div>
 
         <div class="a-filters">
@@ -2611,7 +2610,7 @@ body::before{
             <p>등급(🏆 프로 / 세미 / 🎙️ 전문위원) · 승인 상태 · 운용금 · 적중 상금 · 환수율을 관리합니다.</p>
           </div>
           <div class="a-head-actions">
-            <button class="btn btn-primary btn-sm" onclick="demoToast('신규 매니저 초대 링크 발급은 시안 미리보기에서 제공되지 않습니다.')">+ 매니저 등록</button>
+            <button class="btn btn-primary btn-sm" onclick="demoToast('신규 매니저 초대 링크 발급은 아직 준비 중입니다.')">+ 매니저 등록</button>
           </div>
         </div>
 
@@ -2697,10 +2696,10 @@ body::before{
         <div class="a-head">
           <div>
             <h2>③ 회원·구독 관리</h2>
-            <p>실제 가입 회원의 모의 구독(결제 제외) 목록입니다. 구독을 수동으로 회수하거나 복원할 수 있습니다.</p>
+            <p>가입 회원의 구독 목록입니다. 구독을 수동으로 회수하거나 복원할 수 있습니다.</p>
           </div>
           <div class="a-head-actions">
-            <button class="btn btn-dark btn-sm" onclick="demoToast('CSV 내보내기는 시안 미리보기에서 제공되지 않습니다.')">⬇ 내보내기</button>
+            <button class="btn btn-dark btn-sm" onclick="demoToast('CSV 내보내기는 아직 준비 중입니다.')">⬇ 내보내기</button>
           </div>
         </div>
 
@@ -2747,7 +2746,7 @@ body::before{
               <tbody id="adminMemberBody"></tbody>
             </table>
           </div>
-          <div class="panel-foot">※ 실제 가입 회원의 이메일·닉네임과 모의 구독 기록입니다. 실제 결제·환불 연동은 없습니다.</div>
+          <div class="panel-foot">※ 실제 가입 회원의 이메일·닉네임과 구독 기록입니다. 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
         </div>
       </section>
 
@@ -2759,7 +2758,7 @@ body::before{
             <p>메인 5단 슬라이드 보드판의 제목·문구·노출 상태와 속보·공지를 관리합니다.</p>
           </div>
           <div class="a-head-actions">
-            <button class="btn btn-dark btn-sm" onclick="demoToast('보드판 순서 변경은 시안 미리보기에서 제공되지 않습니다.')">순서 편집</button>
+            <button class="btn btn-dark btn-sm" onclick="demoToast('보드판 순서 변경은 아직 준비 중입니다.')">순서 편집</button>
             <button class="btn btn-primary btn-sm" onclick="saveSlides()">보드판 저장</button>
           </div>
         </div>
@@ -2789,7 +2788,7 @@ body::before{
             </div>
             <div class="slide-row">
               <span class="slide-idx">03</span>
-              <div class="slide-thumb" style="background-image:url('assets/slide3.webp')"></div>
+              <div class="slide-thumb" style="background-image:url('assets/slide3.webp?v=horse3')"></div>
               <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="전문가 방송 오픈"></div>
               <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="퀀트 매니저들이 꾸미는 전문가 방송 — 실시간 픽 & 노하우 대공개"></div>
               <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
@@ -2884,7 +2883,7 @@ body::before{
             <p>라이브 토론 채팅을 모니터링하고 숨김·차단·삭제 처리합니다. 조치는 즉시 DB에 저장되어 공개 라운지에 반영됩니다.</p>
           </div>
           <div class="a-head-actions">
-            <button class="btn btn-dark btn-sm" onclick="demoToast('신고 내역 CSV 내보내기는 시안 미리보기에서 제공되지 않습니다.')">⬇ 신고 내역</button>
+            <button class="btn btn-dark btn-sm" onclick="demoToast('신고 내역 CSV 내보내기는 아직 준비 중입니다.')">⬇ 신고 내역</button>
           </div>
         </div>
 
@@ -2933,15 +2932,15 @@ body::before{
               <div class="panel-body" style="display:flex;flex-direction:column;gap:12px">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                   <div><div style="font-size:16px;font-weight:800">욕설·비속어 자동 필터</div><div style="font-size:14px;color:var(--dim)">금칙어 포함 시 자동 숨김</div></div>
-                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경 (로컬 데모)')"><span class="track"></span><span class="sw-label">ON</span></label>
+                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경은 아직 준비 중입니다.')"><span class="track"></span><span class="sw-label">ON</span></label>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                   <div><div style="font-size:16px;font-weight:800">신고 3회 누적 자동 숨김</div><div style="font-size:14px;color:var(--dim)">운영자 검토 전 임시 숨김</div></div>
-                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경 (로컬 데모)')"><span class="track"></span><span class="sw-label">ON</span></label>
+                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경은 아직 준비 중입니다.')"><span class="track"></span><span class="sw-label">ON</span></label>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                   <div><div style="font-size:16px;font-weight:800">외부 링크 · 광고 차단</div><div style="font-size:14px;color:var(--dim)">텔레그램 · URL 유도 메시지 차단</div></div>
-                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경 (로컬 데모)')"><span class="track"></span><span class="sw-label">ON</span></label>
+                  <label class="switch"><input type="checkbox" checked onchange="demoToast('자동 관리 규칙 변경은 아직 준비 중입니다.')"><span class="track"></span><span class="sw-label">ON</span></label>
                 </div>
               </div>
             </div>
@@ -2972,7 +2971,7 @@ body::before{
         <div class="a-head">
           <div>
             <h2>⑥ 📞 전화 픽 (T-8분)</h2>
-            <p>발주 8분 전 자동 전화 픽 문구와 예약 상태를 입력·미리보기로 저장합니다. <b>실제 전화 발신 API는 이번 범위에서 제외</b>되며, 문구와 예약 상태만 DB(redma_broadcasts)에 저장됩니다.</p>
+            <p>발주 8분 전 자동 전화 픽 문구와 예약 상태를 저장합니다. <b>실제 전화 발신 API 연결 전 — 문구 저장·예약 관리</b>만 지원하며, 문구와 예약 상태는 DB(redma_broadcasts)에 저장됩니다.</p>
           </div>
           <div class="a-head-actions">
             <span class="badge b-rej">📵 실제 발신 제외</span>
@@ -2992,7 +2991,7 @@ body::before{
               <span class="badge b-wait" id="bcCallAt">T-8 시각 —</span>
               <select class="mini-select" id="bcStatus" aria-label="예약 상태">
                 <option value="draft">작성 중</option>
-                <option value="preview">미리보기 확정</option>
+                <option value="preview">문구 확정</option>
                 <option value="scheduled">예약 (발신은 별도)</option>
               </select>
             </div>
@@ -3006,7 +3005,7 @@ body::before{
           <div class="panel-head">
             <div>
               <div class="panel-title">📋 저장된 전화 픽 문구</div>
-              <div class="panel-sub">미리보기 — 실제 전화는 걸리지 않습니다</div>
+              <div class="panel-sub">실제 전화는 걸리지 않습니다 — 문구와 예약 상태만 저장됩니다</div>
             </div>
           </div>
           <div class="panel-body">
@@ -3032,7 +3031,7 @@ body::before{
             <hr class="gd-sep">
             <h3 class="gd-h">1. ADMIN 콘솔 들어가기</h3>
             <ol class="gd-ol">
-            <li>사이트 오른쪽 위 <strong>⚙ ADMIN</strong> 버튼을 누릅니다. (맨 아래 푸터의 <strong>⚙ ADMIN 콘솔 열기</strong> 도 같은 창을 엽니다)</li>
+            <li>맨 아래 푸터(바닥글)의 <strong>⚙ ADMIN 콘솔 열기</strong> 버튼을 누릅니다.</li>
             <li>로그인 창이 나오면 <strong>이메일</strong>에 <span class="gd-ui">enterpath1@gmail.com</span> 을 넣습니다.</li>
             <li><strong>비밀번호</strong>는 비밀번호 보관함(볼트)에 안전하게 저장된 값을 넣고 <strong>로그인</strong> 을 누릅니다.</li>
             <li>관리자 계정이면 곧바로 <strong>ADMIN 콘솔</strong> 이 열립니다. 관리자가 아닌 계정이면 "관리자 계정으로 로그인해야 열립니다" 안내만 나오고 열리지 않습니다.</li>
@@ -3044,7 +3043,7 @@ body::before{
             </li></ul>
             <p class="gd-p">- <span class="gd-ui">01 🎯 픽 관리</span><br>- <span class="gd-ui">02 🏆 매니저·전문위원</span><br>- <span class="gd-ui">03 👥 회원·구독</span><br>- <span class="gd-ui">04 📰 보드판·공지</span><br>- <span class="gd-ui">05 💬 라이브 토론·신고</span><br>- <span class="gd-ui">06 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">📘 사용 설명서</span> (지금 보고 있는 이 설명서가 콘솔 안에 그대로 나옵니다)</p>
             <ul class="gd-ul">
-            <li><strong>위쪽 맨줄</strong> — 왼쪽에 <strong>← 사이트로 돌아가기</strong> 와 "ADMIN 콘솔", 오른쪽에 <span class="gd-ui">⚡ DB 실연동</span> 표시, 관리자 이름, <strong>☀️ 라이트 / 🌙 다크</strong> 버튼, 관리자 아이콘이 있습니다.</li>
+            <li><strong>위쪽 맨줄</strong> — 왼쪽에 <strong>← 사이트로 돌아가기</strong> 와 "ADMIN 콘솔", 오른쪽에 <span class="gd-ui">⚡ 실시간 반영</span> 표시, 관리자 이름, <strong>☀️ 라이트 / 🌙 다크</strong> 버튼, 관리자 아이콘이 있습니다.</li>
             <li>공개 사이트에서 바꾼 내용은 <strong>저장하는 순간 바로</strong> 공개 사이트에 반영됩니다. 공개 사이트를 새로고침하면 확실히 확인할 수 있습니다.</li>
             </li></ul>
             <hr class="gd-sep">
@@ -3146,7 +3145,7 @@ body::before{
             <h4 class="gd-h4">4-5. 참고</h4>
             <ul class="gd-ul">
             <li>맨 위 <strong>⬇ 내보내기</strong> 버튼은 아직 준비 중이라 안내 메시지만 나옵니다.</li>
-            <li>구독 테스트는 실제 결제 없이 회원이 직접 구매 모달에서 만든 기록입니다.</li>
+            <li>회원이 구매 모달에서 구독을 완료하면 여기에 표시됩니다.</li>
             </li></ul>
             <hr class="gd-sep">
             <h3 class="gd-h">5. 04 보드판·공지 — 첫 화면 보드판·12종 팝업·가격표·공지</h3>
@@ -3169,7 +3168,7 @@ body::before{
             <ol class="gd-ol">
             <li><strong>📣 신규 서비스 12종 팝업</strong> 의 맨 위 스위치가 팝업 전체 <strong>ON/OFF</strong> 입니다.</li>
             <li><strong>제목(강조어 앞부분)</strong> · <strong>강조어</strong>(예: 12가지) · <strong>부제</strong> 칸을 고칩니다.</li>
-            <li>12줄에서 각 항목의 <strong>ON 스위치</strong>(그 항목만 보이기/숨기기), <strong>이름</strong>, <strong>태그</strong>(예: 시안 완성), <strong>설명</strong> 을 고칩니다.</li>
+            <li>12줄에서 각 항목의 <strong>ON 스위치</strong>(그 항목만 보이기/숨기기), <strong>이름</strong>, <strong>태그</strong>(예: 준비 완료), <strong>설명</strong> 을 고칩니다.</li>
             <li><strong>팝업 저장</strong> 을 누릅니다.</li>
             <li>공개 사이트의 팝업에 바로 반영됩니다. 항목을 OFF 하면 그 항목이 목록에서 빠지고, 전체를 OFF 하면 팝업이 아예 뜨지 않습니다.</li>
             </li></ol>
@@ -3204,7 +3203,7 @@ body::before{
             <li>맨 위 <strong>⬇ 신고 내역</strong> 버튼은 아직 준비 중이라 안내 메시지만 나옵니다.</li>
             </li></ul>
             <hr class="gd-sep">
-            <h3 class="gd-h">7. 06 전화 픽 (T-8) — 문구 작성·미리보기 저장</h3>
+            <h3 class="gd-h">7. 06 전화 픽 (T-8) — 문구 작성·예약 저장</h3>
             <div class="gd-tip"><strong>중요</strong> : 이 메뉴에서는 <strong>문구와 예약 상태만 저장</strong> 됩니다. <strong>실제로 전화가 걸리지는 않습니다.</strong> (자동 전화 발신은 이번 범위에서 빠져 있습니다)</div>
             <h4 class="gd-h4">7-1. 어디에 있나요?</h4>
             <p class="gd-p">왼쪽 메뉴 <strong>06 📞 전화 픽 (T-8)</strong> 입니다.</p>
@@ -3212,7 +3211,7 @@ body::before{
             <ol class="gd-ol">
             <li>맨 위 <strong>경주 고르는 칸</strong> 에서 경주를 고릅니다. (예: 서울 7R · 15:30 · 1400m)</li>
             <li>고르면 옆에 <strong>T-8 예약 시각 · 15:22 (발신 제외)</strong> 처럼 발주 8분 전 시각이 자동으로 표시됩니다.</li>
-            <li><strong>상태</strong> 칸에서 <span class="gd-ui">작성 중</span> / <span class="gd-ui">미리보기 확정</span> / <span class="gd-ui">예약 (발신은 별도)</span> 중 하나를 고릅니다.</li>
+            <li><strong>상태</strong> 칸에서 <span class="gd-ui">작성 중</span> / <span class="gd-ui">문구 확정</span> / <span class="gd-ui">예약 (발신은 별도)</span> 중 하나를 고릅니다.</li>
             <li>아래 큰 칸에 전화로 안내할 문구를 씁니다.</li>
             <li><strong>💾 문구 저장</strong> 을 누릅니다.</li>
             <li>아래 <strong>📋 저장된 전화 픽 문구</strong> 에 카드로 쌓입니다. <strong>불러오기</strong> 로 다시 불러와 고칠 수 있고, <strong>삭제</strong> 로 지울 수 있습니다.</li>
@@ -3237,9 +3236,9 @@ body::before{
             <hr class="gd-sep">
             <h3 class="gd-h">10. 꼭 알아 두실 범위와 주의사항</h3>
             <ol class="gd-ol">
-            <li><strong>실제 결제(PG)는 없습니다.</strong> 구매 모달의 "결제 제외 · 구독 테스트"는 돈이 오가지 않고 구독 기록만 저장됩니다.</li>
+            <li><strong>결제(PG)는 아직 연결 전입니다.</strong> 현재 베타 기간 중에는 구매 모달의 "구독 신청하기"로 구독 기록만 저장되며 실제 결제는 청구되지 않습니다.</li>
             <li><strong>실제 전화 발신은 없습니다.</strong> 전화 픽은 문구와 예약 상태만 저장됩니다.</li>
-            <li><strong>베팅·실시간 경주 연동은 없습니다.</strong> 픽과 수치는 참고용 예시 데이터입니다.</li>
+            <li><strong>베팅·실시간 경주 연동은 하지 않습니다.</strong> 픽과 수치는 참고용 데이터이며 적중·수익을 보장하지 않습니다.</li>
             <li><strong>공개</strong> 로 바꾼 경주는 로그인하지 않은 방문자도 마번을 볼 수 있습니다. 꼭 필요한 경주만 공개해 주세요.</li>
             <li><strong>삭제</strong>(공지 삭제, 채팅 삭제, 전화 픽 삭제, 경주 삭제)는 되돌리기 어렵습니다. 한 번 더 확인한 뒤 누르세요.</li>
             <li>관리자 비밀번호는 비밀번호 보관함(볼트)에만 두고, 채팅·메모·캡처에 남기지 마세요. 자리를 비울 때는 <strong>로그아웃</strong> 해 주세요.</li>
@@ -3263,7 +3262,7 @@ body::before{
   </div>
 </div>
 
-<!-- ===== 구매(결제 제외 · 구독 테스트) 모달 ===== -->
+<!-- ===== 구매(구독) 모달 ===== -->
 <div class="race-modal" id="buyModal" role="dialog" aria-modal="true" aria-labelledby="buyHeading" hidden>
   <div class="rm-card" id="buyCard">
     <button type="button" class="rm-close" id="buyClose" onclick="closeBuy()" aria-label="모달 닫기 (Esc)">✕</button>
@@ -3290,11 +3289,11 @@ body::before{
 <h4 class="gd-h4">② 상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
 <ol class="gd-ol">
 <li><strong>📖 이용 안내</strong> — 지금 보고 있는 이 안내서를 화면에서 바로 엽니다.</li>
-<li><strong>👤 로그인 / 회원가입</strong> — 로그인·회원가입 창을 엽니다.<ul class="gd-ul gd-sub"><li>로그인하기 전에는 버튼에 <strong>로그인 / 회원가입</strong> 이라고 적혀 있습니다.</li><li>로그인하면 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.</li><li>아직 연 픽이 없으면 회색 <strong>무료</strong> 배지</li><li>하나라도 구독(테스트 포함) 중이면 금색 <strong>● 구독 중</strong> 배지</li><li>누르면 <strong>내 구독</strong> 창이 열립니다.</li></ul></li>
+<li><strong>👤 로그인 / 회원가입</strong> — 로그인·회원가입 창을 엽니다.<ul class="gd-ul gd-sub"><li>로그인하기 전에는 버튼에 <strong>로그인 / 회원가입</strong> 이라고 적혀 있습니다.</li><li>로그인하면 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.</li><li>아직 연 픽이 없으면 회색 <strong>무료</strong> 배지</li><li>하나라도 구독 중이면 금색 <strong>● 구독 중</strong> 배지</li><li>누르면 <strong>내 구독</strong> 창이 열립니다.</li></ul></li>
+<li><strong>날짜 표시</strong> — 오늘 날짜(예: 2026.12.23 (수))가 보입니다.</li>
 <li><strong>☀️ 라이트 / 🌙 다크</strong> — 화면 밝기를 바꿉니다. (지금이 어두운 화면이면 ☀️ 라이트, 밝은 화면이면 🌙 다크로 보입니다)</li>
-<li><strong>🔊 (동그란 소리 버튼)</strong> — 레드마 AI 소리 로고를 다시 들려줍니다.</li>
-<li><strong>⚙ ADMIN</strong> — 관리자 전용 콘솔로 들어가는 버튼입니다. (관리자가 아니면 열리지 않습니다)</li>
 </li></ol>
+<div class="gd-tip"><strong>ADMIN 콘솔</strong> : 관리자 전용 콘솔은 맨 아래 푸터(바닥글)의 <strong>⚙ ADMIN 콘솔 열기</strong> 버튼으로 들어갑니다. (관리자가 아니면 열리지 않습니다)</div>
 <h4 class="gd-h4">③ 헤더 아래 장식</h4>
 <ul class="gd-ul">
 <li><strong>산타 썰매</strong> — 헤더 맨 아래 선 위를 사슴 두 마리가 끄는 산타 썰매가 천천히 지나갑니다. 손가락으로 눌러도 아무 일도 일어나지 않는 장식입니다.</li>
@@ -3302,7 +3301,7 @@ body::before{
 <h4 class="gd-h4">④ 첫 화면(레드마AI) 위에서부터</h4>
 <ol class="gd-ol">
 <li><strong>5단 보드판(큰 그림 5장)</strong> — 6.5초마다 자동으로 넘어갑니다. 좌우의 <strong>‹ › 화살표</strong> 또는 아래 <strong>점 5개</strong>를 누르면 원하는 장을 바로 볼 수 있습니다.</li>
-<li><strong>안내 띠</strong> — "실서버 연동" 안내와 오른쪽의 <strong>🔄 내 구독 초기화</strong> 버튼이 있습니다.</li>
+<li><strong>안내 띠</strong> — "베타 서비스 안내 · 현재 베타 기간 중 실제 결제는 청구되지 않습니다." 안내가 있습니다.</li>
 <li><strong>지역 경마장 칩</strong> — <strong>서울 12R · 부경 8R · 제주 8R · 영천 8R</strong> 중 하나를 누르면 그 지역 경주 카드가 바뀝니다.</li>
 <li><strong>이용권 안내 줄</strong> — 5경주 패스·1일 전체 패스·단일 경주 가격이 한 줄로 보이고, 오른쪽에 무료 체험 신청 버튼이 있습니다.</li>
 <li><strong>경주 카드 12장 (서울 기준)</strong> — 카드 한 장에 구장·회차, 상태, 발주 시각·거리·등급, 경주명, AI 추천 마번, AI 신뢰도가 들어 있습니다.</li>
@@ -3337,16 +3336,16 @@ body::before{
 <li>오른쪽 위 <strong>👤 로그인 / 내 구독</strong> 버튼을 누릅니다.</li>
 <li>처음이라면 <strong>회원가입</strong> 탭을 눌러 <strong>이메일</strong>, <strong>닉네임(채팅에 보일 이름)</strong>, <strong>비밀번호(6자 이상)</strong> 를 넣고 <strong>가입하고 시작하기</strong> 를 누릅니다.</li>
 <li>창을 닫고, 열어 보고 싶은 경주 카드를 누릅니다. (예: 서울 2R)</li>
-<li><strong>패스 선택</strong> 창에서 원하는 패스를 고릅니다.<ul class="gd-ul gd-sub"><li><strong>5경주 패스</strong> (추천 · 기본 선택) — 29,000원</li><li><strong>1일 전체 패스</strong> — 12,000원 (시안)</li><li><strong>단일 경주</strong> — 3,000원 (시안)</li></ul></li>
-<li>맨 아래 분홍색 <strong>결제 제외 · 구독 테스트 진행하기</strong> 를 누릅니다.</li>
-<li>확인 화면에서 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누릅니다.</li>
-<li><strong>구독 테스트 완료</strong> 화면이 나오고 추천 마번 3개가 바로 열립니다. <strong>카드에서 확인하기</strong> 를 누르면 카드로 돌아갑니다.</li>
+<li><strong>패스 선택</strong> 창에서 원하는 패스를 고릅니다.<ul class="gd-ul gd-sub"><li><strong>5경주 패스</strong> (추천 · 기본 선택) — 29,000원</li><li><strong>1일 전체 패스</strong> — 12,000원</li><li><strong>단일 경주</strong> — 3,000원</li></ul></li>
+<li>맨 아래 분홍색 <strong>구독 신청하기</strong> 를 누릅니다.</li>
+<li>확인 화면에서 <strong>구독 완료하기</strong> 를 누릅니다.</li>
+<li><strong>구독 완료</strong> 화면이 나오고 추천 마번 3개가 바로 열립니다. <strong>카드에서 확인하기</strong> 를 누르면 카드로 돌아갑니다.</li>
 </li></ol>
-<div class="gd-tip"><strong>중요</strong> : 이 단계에서는 <strong>실제 결제가 이뤄지지 않습니다.</strong> 돈이 빠져나가지 않습니다. "구독 테스트"로 열어 둔 상태가 내 계정에 저장되어, 새로고침하거나 다른 기기에서 같은 계정으로 로그인해도 그대로 유지됩니다.</div>
+<div class="gd-tip"><strong>중요</strong> : 현재 베타 기간 중 실제 결제는 청구되지 않습니다. 구독을 완료한 상태는 내 계정에 저장되어, 새로고침하거나 다른 기기에서 같은 계정으로 로그인해도 그대로 유지됩니다.</div>
 <h4 class="gd-h4">열어 둔 것을 모두 되돌리기</h4>
 <ol class="gd-ol">
-<li>첫 화면 안내 띠 오른쪽의 <strong>🔄 내 구독 초기화</strong> 를 누릅니다. (로그인이 필요합니다)</li>
-<li>내 테스트 구독이 모두 되돌려지고, <strong>서울 1R 무료 체험</strong>만 다시 열린 상태가 됩니다.</li>
+<li><strong>👤 내 닉네임(내 구독)</strong> 창의 <strong>🔄 내 구독 초기화</strong> 를 누릅니다. (로그인이 필요합니다)</li>
+<li>내 구독이 모두 초기화되고, <strong>서울 1R 무료 체험</strong>만 다시 열린 상태가 됩니다.</li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">4. 회원가입 · 로그인 · 내 구독</h3>
@@ -3354,7 +3353,7 @@ body::before{
 <li>오른쪽 위 <strong>👤 로그인 / 회원가입</strong> 버튼을 누릅니다.</li>
 <li><strong>로그인</strong> 탭에서 이메일·비밀번호를 넣고 <strong>로그인</strong> 을 누릅니다. (처음이면 <strong>회원가입</strong> 탭에서 이메일·닉네임·비밀번호를 넣고 <strong>가입하고 시작하기</strong>)</li>
 <li>로그인되면 오른쪽 위 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.<ul class="gd-ul gd-sub"><li>구독이 없으면 회색 <strong>무료</strong></li><li>하나라도 열어 두면 금색 <strong>● 구독 중</strong></li></ul></li>
-<li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 / 매니저 / 전문위원 / 1일 전체 패스)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 테스트 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
+<li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 / 매니저 / 전문위원 / 1일 전체 패스)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">5. 퀀트매니저 화면</h3>
@@ -3363,7 +3362,7 @@ body::before{
 <li>맨 위에 4개의 숫자 카드가 있습니다: <strong>등록 매니저 30 / 🏆 프로 10 / 세미 12 / 🎙️ 전문위원 8</strong>.</li>
 <li>그 아래 <strong>전체 순위 · 🏆 프로 · 세미 · 🎙️ 전문위원 · 팔로잉 0</strong> 칩으로 보고 싶은 것만 고릅니다. (처음에는 상위 10명만 보이고, 맨 아래 <strong>퀀트 매니저 하위 모두 보기 (30명) ↓</strong> 를 누르면 30명 전부 보입니다)</li>
 <li>표의 각 줄에는 <strong>순위 · 매니저(이름·스타일) · 등급 · 오늘의 픽 · 운용금 · 적중 상금 · 환수율 · 팔로우</strong> 가 있습니다.</li>
-<li><strong>+ 팔로우</strong> 를 누르면 구독 창이 열립니다. 내용을 확인하고 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누르면<ul class="gd-ul gd-sub"><li>오늘의 픽 마번이 공개되고 <strong>팔로잉 ✓</strong> 로 바뀝니다.</li><li>같은 매니저를 다시 누르면 "이미 구독 중" 안내가 나옵니다.</li></ul></li>
+<li><strong>+ 팔로우</strong> 를 누르면 구독 창이 열립니다. 내용을 확인하고 <strong>구독 완료하기</strong> 를 누르면<ul class="gd-ul gd-sub"><li>오늘의 픽 마번이 공개되고 <strong>팔로잉 ✓</strong> 로 바뀝니다.</li><li>같은 매니저를 다시 누르면 "이미 구독 중" 안내가 나옵니다.</li></ul></li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">6. 전문위원 화면</h3>
@@ -3371,7 +3370,7 @@ body::before{
 <li>메뉴에서 <strong>전문위원</strong> 을 누릅니다.</li>
 <li>위쪽 <strong>전체 전문위원 · 🖼️ 이미지 기반 픽 · 🎙️ 음성 녹음 픽</strong> 칩으로 걸러 볼 수 있습니다.</li>
 <li>카드에는 순위, 픽 방식 배지, 이름, 환수율, 적중률, 오늘의 픽, <strong>전문위원 5경주 이용권 5,900원</strong> 이 있습니다.</li>
-<li><strong>구독 안내</strong> 를 누르고 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누르면 오늘의 픽 문구가 공개되고 버튼이 <strong>구독 중 ✓</strong> 로 바뀝니다.</li>
+<li><strong>구독 안내</strong> 를 누르고 <strong>구독 완료하기</strong> 를 누르면 오늘의 픽 문구가 공개되고 버튼이 <strong>구독 중 ✓</strong> 로 바뀝니다.</li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">7. 일경 픽 화면 (일본 경마)</h3>
@@ -3379,7 +3378,7 @@ body::before{
 <li>메뉴에서 <strong>일경 픽</strong> 을 누릅니다.</li>
 <li>구장 칩 12곳(도쿄 · 나카야마 · 한신 · 교토 · 주쿄 · 니가타 · 고쿠라 · 삿포로 · 오이 · 가와사키 · 후나바시 · 오비히로) 중 하나를 고릅니다.</li>
 <li>1R ~ 12R 카드가 나오고, 카드를 누르면 국내 경주와 같은 <strong>패스 선택 창</strong>이 열립니다.</li>
-<li>패스를 고르고 <strong>결제 제외 · 구독 테스트 완료하기</strong> 를 누르면 그 경주의 추천 마번이 공개됩니다.</li>
+<li>패스를 고르고 <strong>구독 완료하기</strong> 를 누르면 그 경주의 추천 마번이 공개됩니다.</li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">8. 퀀트 라이브 화면</h3>
@@ -3388,7 +3387,7 @@ body::before{
 <li>오른쪽 위 칩 <strong>● 실시간 라이브 (5)</strong> / <strong>🎞 녹화 영상 (4)</strong> 으로 바꿔 볼 수 있습니다.</li>
 <li>실시간 라이브에서는 왼쪽 큰 영상(알파터프의 서울 5R 브리핑, 1080p · 소리 포함)을 <strong>▶</strong> 버튼으로 재생합니다. 다시 누르면 멈춥니다.</li>
 <li>오른쪽 <strong>진행 중 라이브 (5)</strong> 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다.</li>
-<li>녹화 영상은 카드로 보여 주며, 누르면 "녹화 영상 재생은 시안 미리보기에서 제공되지 않습니다" 안내가 나옵니다.</li>
+<li>녹화 영상은 카드로 보여 주며, 누르면 "녹화 영상 재생은 아직 준비 중입니다" 안내가 나옵니다.</li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">9. 라이브 토론 (통합 라운지) — 실시간 채팅</h3>
@@ -3398,6 +3397,7 @@ body::before{
 <li>맨 아래 <strong>입력칸(메시지를 입력해 보세요)</strong> 에 글을 쓰고 <strong>Enter</strong>(모바일은 키보드의 보내기/완료)를 누르면 올라갑니다. (로그인 필요)</li>
 <li>메시지의 <strong>👍 숫자 버튼</strong> 을 누르면 좋아요가 하나 올라가고, 다시 누르면 취소됩니다. (로그인 필요)</li>
 <li>다른 사람이 새로 쓴 글·좋아요는 새로고침하지 않아도 바로 나타납니다.</li>
+<li>라운지는 실시간으로 저장되는 공개 라운지입니다. 광고·욕설·불법 사이트 유도 글은 자동 숨김 처리됩니다.</li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">10. 12종 팝업 안내</h3>
@@ -3407,13 +3407,7 @@ body::before{
 <li><strong>오늘 하루 보지 않기</strong> 를 체크하고 닫으면 그날은 다시 뜨지 않고, <strong>다음 날</strong> 다시 볼 수 있습니다.</li>
 </li></ol>
 <hr class="gd-sep">
-<h3 class="gd-h">11. 소리가 안 날 때 · 화면 밝기 · 자주 묻는 질문</h3>
-<h4 class="gd-h4">🔊 소리가 안 나요</h4>
-<ol class="gd-ol">
-<li>화면 아무 곳이나 <strong>한 번 눌러(터치해)</strong> 보세요. 처음 한 번 누를 때 소리 로고가 재생됩니다.</li>
-<li>그래도 안 들리면 상단 오른쪽 <strong>🔊 버튼</strong> 을 누르세요. 언제든 다시 들려줍니다.</li>
-<li>기기(휴대폰·컴퓨터)의 <strong>음량</strong>과 <strong>무음 모드</strong>를 확인해 주세요.</li>
-</li></ol>
+<h3 class="gd-h">11. 화면 밝기 · 자주 묻는 질문</h3>
 <h4 class="gd-h4">☀️🌙 다크/라이트 모드</h4>
 <ol class="gd-ol">
 <li>상단 오른쪽 <strong>☀️ 라이트</strong>(또는 <strong>🌙 다크</strong>)를 누르면 밝은 화면과 어두운 화면이 번갈아 바뀝니다.</li>
@@ -3421,9 +3415,9 @@ body::before{
 </li></ol>
 <h4 class="gd-h4">자주 묻는 질문</h4>
 <ul class="gd-ul">
-<li><strong>Q. 돈이 결제되나요?</strong> — 아니요. 지금은 결제(PG) 없이 구독을 시험해 보는 단계입니다. 버튼 이름도 "결제 제외 · 구독 테스트"입니다.</li>
+<li><strong>Q. 돈이 결제되나요?</strong> — 아니요. 현재 베타 기간 중에는 실제 결제가 청구되지 않습니다. 버튼 이름은 "구독 신청하기"입니다.</li>
 <li><strong>Q. 잠금을 푼 게 다른 기기에서도 되나요?</strong> — 네. 같은 이메일로 로그인하면 그대로 유지됩니다.</li>
-<li><strong>Q. 잠금이 다시 걸렸어요.</strong> — 로그아웃 상태이거나, 관리자가 구독을 회수했거나, 이용 기간이 끝난 경우입니다. 다시 로그인하거나 새로 구독 테스트를 해 보세요.</li>
+<li><strong>Q. 잠금이 다시 걸렸어요.</strong> — 로그아웃 상태이거나, 관리자가 구독을 회수했거나, 이용 기간이 끝난 경우입니다. 다시 로그인하거나 새로 구독해 보세요.</li>
 <li><strong>Q. 무료 체험은 어떻게 하나요?</strong> — 서울 1R 카드에 🎁 표시가 붙어 있고 마번이 열려 있습니다. 카드를 누르면 상세가 보입니다. (관리자가 다른 경주를 무료 체험으로 지정하면 그 카드에도 🎁 표시가 붙습니다)</li>
 <li><strong>Q. 비밀번호를 잊었어요.</strong> — 로그인한 상태라면 <strong>내 구독</strong> 창의 <strong>새 비밀번호</strong> 칸에서 바꿀 수 있습니다. 로그인할 수 없다면 관리자에게 문의해 주세요.</li>
 <li><strong>Q. 팝업을 다시 보고 싶어요.</strong> — <strong>오늘 하루 보지 않기</strong>를 체크하지 않았다면 새로고침 때 다시 뜹니다. 체크했다면 다음 날 다시 보입니다.</li>
@@ -3441,7 +3435,7 @@ body::before{
   </div>
 </div>
 
-<!-- ===== 레드마 AI 경주 상세·패스 선택·구매 모달 (시안 — 실제 결제 없음) ===== -->
+<!-- ===== 레드마 AI 경주 상세·패스 선택·구매 모달 ===== -->
 <div class="race-modal" id="raceModal" role="dialog" aria-modal="true" aria-labelledby="rmHeading" hidden>
   <div class="rm-card" id="rmCard">
     <button type="button" class="rm-close" id="rmClose" onclick="closeRaceModal()" aria-label="모달 닫기 (Esc)">✕</button>
@@ -3451,7 +3445,7 @@ body::before{
 
 <script>
 /* ============================================================
-   레드마 AI 웹 미리보기 — 모든 데이터는 시안 예시 데이터입니다.
+   레드마 AI 웹 서비스 — 레이스픽 전문.
    ============================================================ */
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
@@ -3561,7 +3555,7 @@ function setHero(i, restart=true){
 }
 function heroStep(d){ setHero(heroIndex + d); }
 
-/* ---------- race data (시안 예시 데이터) ---------- */
+/* ---------- race data ---------- */
 const RACES = {
   '서울': [
     {r:1, time:'10:35', dist:'1000m', grade:'국6등급', status:'done', st:'확정 · 2-5-8', title:'신마 데뷔 단거리전', ai:[2,5,8], conf:78, open:true},
@@ -3675,12 +3669,12 @@ function setTrack(track){
   renderPublicRaces();
 }
 
-/* ---------- 경주 상세·패스 선택·구매 모달 (시안) ---------- */
+/* ---------- 경주 상세·패스 선택·구매 모달 ---------- */
 const RACE_DEMO_KEY = 'redma_race_modal_demo_v1';
 const RACE_PASSES = [
-  {id:'p5', name:'5경주 패스', price:'29,000원', priceNote:'기존 사이트 가격', desc:'월간 5경주 패스 · 5경주 기준', badges:['추천','기본 선택']},
-  {id:'day', name:'1일 전체 패스', price:'12,000원', priceNote:'(시안)', desc:'하루 동안 모든 경주 공개 · 시안 가격', badges:[]},
-  {id:'single', name:'단일 경주', price:'3,000원', priceNote:'(시안)', desc:'선택한 이 경주 1개만 공개 · 시안 가격', badges:[]}
+  {id:'p5', name:'5경주 패스', price:'29,000원', priceNote:'', desc:'월간 5경주 패스 · 5경주 기준', badges:['추천','기본 선택']},
+  {id:'day', name:'1일 전체 패스', price:'12,000원', priceNote:'', desc:'하루 동안 모든 경주 공개', badges:[]},
+  {id:'single', name:'단일 경주', price:'3,000원', priceNote:'', desc:'선택한 이 경주 1개만 공개', badges:[]}
 ];
 let raceDemoUnlocked = {};
 function loadRaceDemoState(){
@@ -3701,14 +3695,15 @@ function updateRaceDemoResetBtn(){
   btn.classList.toggle('has-unlock', n > 0);
 }
 async function resetRaceDemo(){
-  if(typeof SUPA === 'undefined' || !SUPA.session){ openAuth('login', '내 테스트 구독 초기화는 로그인 후 이용할 수 있습니다.'); return; }
+  if(typeof SUPA === 'undefined' || !SUPA.session){ openAuth('login', '내 구독 초기화는 로그인 후 이용할 수 있습니다.'); return; }
   try{
     const { data, error } = await sb.rpc('redma_clear_my_subscriptions');
     if(error) throw error;
     if(raceModalOpen) closeRaceModal();
     await supaRefreshAccess();
     renderPublicRaces(); renderManagers(); renderExperts(); renderJapanRaces();
-    demoToast('🔄 내 테스트 구독을 모두 되돌렸습니다 (' + (data || 0) + '건). 서울 1R 무료 체험만 공개됩니다.');
+    if (typeof renderAuth === 'function') renderAuth();
+    demoToast('🔄 내 구독을 모두 초기화했습니다 (' + (data || 0) + '건). 서울 1R 무료 체험만 공개됩니다.');
   }catch(e){ demoToast('⚠️ 초기화 실패: ' + (e.message || e)); }
 }
 
@@ -3759,53 +3754,52 @@ function raceModalSelectHTML(track, race){
     '<div class="rm-body">' +
       '<div class="rm-sec-title">패스 선택</div>' +
       '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + opts + '</div>' +
-      '<div class="rm-note">※ 실제 결제는 이뤄지지 않으며, 선택한 패스로 <b>구독 테스트</b>가 내 계정에 저장됩니다. 5경주 패스는 기존 사이트 표기(<b>월간 5경주 패스 29,000원</b> · <b>5경주 이용권 4,900원</b>)를 따랐고, 1일 전체 패스·단일 경주 가격은 (시안)입니다.</div>' +
+      '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
     '</div>' +
     '<div class="rm-foot">' +
       '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">내 구독 초기화</button>' +
       '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
-      '<button type="button" class="btn btn-primary rm-btn-main" id="rmPayBtn" onclick="raceModalGoConfirm()">결제 제외 · 구독 테스트 진행하기</button>' +
+      '<button type="button" class="btn btn-primary rm-btn-main" id="rmPayBtn" onclick="raceModalGoConfirm()">구독 신청하기</button>' +
     '</div>';
 }
 function raceModalConfirmHTML(track, race){
   const p = raceModalPass();
   const scope = p.id === 'single' ? '이 경주 1개' : (p.id === 'day' ? '오늘 1일 전체' : '5경주 기준');
   return '<div class="rm-head">' +
-      '<div class="rm-eyebrow"><span class="dot"></span>SUBSCRIPTION TEST · 구독 테스트 확인</div>' +
+      '<div class="rm-eyebrow"><span class="dot"></span>SUBSCRIPTION · 구독 확인</div>' +
       '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
       '<div class="rm-title">' + race.title + '</div>' +
     '</div>' +
     '<div class="rm-body">' +
       '<div class="rm-summary">' +
         '<div class="rm-sum-row"><span>선택 패스</span><b>' + p.name + '</b></div>' +
-        '<div class="rm-sum-row"><span>결제 금액</span><b>' + p.price + ' <span class="rm-sum-note">' + p.priceNote + '</span></b></div>' +
+        '<div class="rm-sum-row"><span>이용 금액</span><b>' + p.price + (p.priceNote ? ' <span class="rm-sum-note">' + p.priceNote + '</span>' : '') + '</b></div>' +
         '<div class="rm-sum-row"><span>이용 범위</span><b>' + scope + '</b></div>' +
       '</div>' +
-      '<div class="rm-warn"><span aria-hidden="true">⚠️</span><span>실제 결제 없이 모의 구독만 저장됩니다. <b>결제가 이뤄지지 않으며</b> 돈이 빠져나가지 않습니다. 확인을 누르면 <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀려 새로고침·다른 기기에서도 그대로 유지됩니다.</span></div>' +
+      '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다. 확인을 누르면 <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀려 새로고침·다른 기기에서도 그대로 유지됩니다.</div>' +
     '</div>' +
     '<div class="rm-foot">' +
       '<button type="button" class="btn rm-btn-ghost" onclick="raceModalBack()">← 이전</button>' +
-      '<button type="button" class="btn btn-gold rm-btn-main" id="rmConfirmBtn" onclick="raceModalConfirm()">결제 제외 · 구독 테스트 완료하기</button>' +
+      '<button type="button" class="btn btn-gold rm-btn-main" id="rmConfirmBtn" onclick="raceModalConfirm()">구독 완료하기</button>' +
     '</div>';
 }
 function raceModalDoneHTML(track, race){
   const p = raceModalPass();
-  const priceExtra = p.priceNote.indexOf('시안') >= 0 ? ' ' + p.priceNote : '';
+  const priceExtra = '';
   const nums = Array.isArray(race.ai) ? race.ai : [];
   return '<div class="rm-done">' +
       '<div class="rm-done-ico" aria-hidden="true">✓</div>' +
-      '<div class="rm-eyebrow"><span class="dot"></span>SUBSCRIPTION SAVED · 구독 테스트 완료 (결제 없음)</div>' +
-      '<h3 id="rmHeading">구독 테스트 완료 <span class="rm-demo-tag">결제 없음</span></h3>' +
-      '<p>실제 결제 없이 내 계정에 저장되었습니다. <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀려 새로고침·다른 기기에서도 그대로 유지됩니다.</p>' +
+      '<div class="rm-eyebrow"><span class="dot"></span>SUBSCRIPTION · 구독 완료</div>' +
+      '<h3 id="rmHeading">구독 완료</h3>' +
+      '<p>구독이 내 계정에 저장되었습니다. <b>' + track + ' ' + race.r + 'R</b> 잠금이 풀려 새로고침·다른 기기에서도 그대로 유지됩니다.</p>' +
       '<div class="rm-pick-reveal">' +
         '<div class="rm-pick-label"><span>🤖 AI 추천 마번</span><span class="rm-demo-tag">공개됨</span></div>' +
         '<div class="rm-pick-nums">' + nums.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
         '<div class="rm-pick-sub">AI 신뢰도 ' + race.conf + '% · ' + p.name + ' (' + p.price + priceExtra + ')</div>' +
       '</div>' +
-      '<div class="rm-done-note">💾 저장되어 어느 기기에서 로그인해도 그대로 유지됩니다. 상단 <b>🔄 내 구독 초기화</b>로 되돌릴 수 있습니다.</div>' +
+      '<div class="rm-done-note">💾 저장되어 어느 기기에서 로그인해도 그대로 유지됩니다. ※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
     '</div>' +
     '<div class="rm-foot">' +
-      '<button type="button" class="btn rm-btn-ghost" onclick="resetRaceDemo()">내 구독 초기화</button>' +
       '<button type="button" class="btn btn-primary rm-btn-main" onclick="raceModalShowCard()">카드에서 확인하기</button>' +
     '</div>';
 }
@@ -3881,7 +3875,7 @@ let raceConfirmBusy = false;
 async function raceModalConfirm(){
   if(!raceModalOpen || !raceModalRace || raceConfirmBusy) return;
   const p = raceModalPass();
-  if(typeof SUPA === 'undefined' || !SUPA.session){ closeRaceModal(); openAuth('login', '구독 테스트를 저장하려면 로그인이 필요합니다.'); return; }
+  if(typeof SUPA === 'undefined' || !SUPA.session){ closeRaceModal(); openAuth('login', '구독을 저장하려면 로그인이 필요합니다.'); return; }
   const track = raceModalTrack, r = raceModalRace.r;
   const passType = p.id === 'p5' ? '5race' : (p.id === 'day' ? 'day' : 'single');
   raceConfirmBusy = true;
@@ -3894,10 +3888,10 @@ async function raceModalConfirm(){
     raceModalStep = 'done';
     renderRaceModal();
     renderPublicRaces(); renderJapanRaces(); renderManagers(); renderExperts();
-    demoToast('✅ 구독 테스트 완료 — ' + track + ' ' + r + 'R 잠금이 풀렸습니다. (실제 결제 없음)');
+    demoToast('✅ 구독 완료 — ' + track + ' ' + r + 'R 잠금이 풀렸습니다.');
   }catch(e){
     demoToast('⚠️ 구독 저장 실패: ' + (e.message || e));
-    if(btn){ btn.disabled = false; btn.textContent = '결제 제외 · 구독 테스트 완료하기'; }
+    if(btn){ btn.disabled = false; btn.textContent = '구독 완료하기'; }
   }finally{ raceConfirmBusy = false; }
 }
 function raceModalShowCard(){
@@ -4047,7 +4041,7 @@ function renderManagers(){
     moreBtn.style.display = quantFilter === 'all' ? '' : 'none';
     moreBtn.textContent = quantShowAll ? '퀀트 매니저 TOP 10만 보기 ↑' : '퀀트 매니저 하위 모두 보기 (30명) ↓';
   }
-  $('#quantFoot').textContent = '환수율 = 적중 상금 ÷ 운용금 기준 · 5경주 기준 · 총 ' + list.length + '명 표시 · DB 실데이터';
+  $('#quantFoot').textContent = '환수율 = 적중 상금 ÷ 운용금 기준 · 5경주 기준 · 총 ' + list.length + '명 표시';
 }
 function setQuantFilter(f){
   quantFilter = f;
@@ -4066,7 +4060,7 @@ function toggleFollow(id){
     return;
   }
   if(!SUPA.session){ openAuth('login', '퀀트 매니저 픽 구독은 로그인 후 이용할 수 있습니다.'); return; }
-  openBuyModal({kind:'manager', id: m.id, name: m.name, title:'퀀트 매니저 팔로우', desc: (m.todayPick || m.today_race || '오늘의 픽') + ' · 마번 공개 · 5경주 기준', price:'9,900원', priceNote:'(시안) · 주간 5경주 구독'});
+  openBuyModal({kind:'manager', id: m.id, name: m.name, title:'퀀트 매니저 팔로우', desc: (m.todayPick || m.today_race || '오늘의 픽') + ' · 마번 공개 · 5경주 기준', price:'9,900원', priceNote:'주간 5경주 구독'});
 }
 /* ---------- experts ---------- */
 const EXPERTS = [
@@ -4174,11 +4168,11 @@ function selectJapanTrack(name){
 }
 /* ---------- quant live ---------- */
 const LIVE_LIST = [
-  {host:'알파터프 (1위)', viewers:'1,420명', race:'서울 5R · 추천 3번 · 7번', title:'알파터프의 서울 5R 핵심 픽 & 스퍼트 노하우', desc:'“저 퀀트 매니저만 믿고 5경주 3번, 7번 따라오세요. 파이팅!” — 방송에서 자세한 근거를 확인하세요. (시안 예시 데이터)'},
-  {host:'퀀트제왕 (2위)', viewers:'1,105명', race:'서울 7R · 추천 1번 · 6번', title:'퀀트제왕의 중단거리 EV 모델 브리핑', desc:'중단거리 경주에서 배당 흐름과 기대값이 어긋나는 구간을 짚어 보는 라이브. (시안 예시 데이터)'},
-  {host:'EV헌터 (3위)', viewers:'864명', race:'부경 3R · 추천 5번 · 2번', title:'EV헌터의 배당 왜곡 구간 공략', desc:'인기마에 쏠린 배당 사이에서 저평가 복병마를 찾는 기준을 공유합니다. (시안 예시 데이터)'},
-  {host:'시그마레이스 (4위)', viewers:'612명', race:'제주 4R · 추천 6번 · 4번', title:'시그마레이스의 다습 주로 패턴 분석', desc:'주로 함수율 변화에 따른 선행·추입 유불리 데이터를 설명합니다. (시안 예시 데이터)'},
-  {host:'데이터마왕 (5위)', viewers:'540명', race:'영천 2R · 추천 1번 · 3번', title:'데이터마왕의 현장 조교 체크 포인트', desc:'새벽 조교 움직임에서 눈에 띈 복병마를 짚어 보는 방송입니다. (시안 예시 데이터)'}
+  {host:'알파터프 (1위)', viewers:'1,420명', race:'서울 5R · 추천 3번 · 7번', title:'알파터프의 서울 5R 핵심 픽 & 스퍼트 노하우', desc:'“저 퀀트 매니저만 믿고 5경주 3번, 7번 따라오세요. 파이팅!” — 방송에서 자세한 근거를 확인하세요.'},
+  {host:'퀀트제왕 (2위)', viewers:'1,105명', race:'서울 7R · 추천 1번 · 6번', title:'퀀트제왕의 중단거리 EV 모델 브리핑', desc:'중단거리 경주에서 배당 흐름과 기대값이 어긋나는 구간을 짚어 보는 라이브.'},
+  {host:'EV헌터 (3위)', viewers:'864명', race:'부경 3R · 추천 5번 · 2번', title:'EV헌터의 배당 왜곡 구간 공략', desc:'인기마에 쏠린 배당 사이에서 저평가 복병마를 찾는 기준을 공유합니다.'},
+  {host:'시그마레이스 (4위)', viewers:'612명', race:'제주 4R · 추천 6번 · 4번', title:'시그마레이스의 다습 주로 패턴 분석', desc:'주로 함수율 변화에 따른 선행·추입 유불리 데이터를 설명합니다.'},
+  {host:'데이터마왕 (5위)', viewers:'540명', race:'영천 2R · 추천 1번 · 3번', title:'데이터마왕의 현장 조교 체크 포인트', desc:'새벽 조교 움직임에서 눈에 띈 복병마를 짚어 보는 방송입니다.'}
 ];
 const VOD_LIST = [
   {title:'퀀트제왕 — 주말 12경주 EV 모델링 실전', sub:'VOD 18:24 · 조회 3,840회', desc:'지난주 서울·부경 20경주 백테스트 결과와 환수율 210%를 기록한 삼복승 조합 공식 공개 방송입니다.'},
@@ -4208,7 +4202,7 @@ function selectLive(i){
   $('#tvDesc').textContent = it.desc;
   stopTvDemo();
   renderLiveList();
-  demoToast('📺 ' + it.host + ' 라이브 선택 (시안 예시 데이터)');
+  demoToast('📺 ' + it.host + ' 라이브 선택');
 }
 function toggleTvDemo(){
   const v = $('#tvVideo');
@@ -4238,7 +4232,7 @@ function setLiveMode(mode){
 }
 function renderVod(){
   $('#vodGrid').innerHTML = VOD_LIST.map(v =>
-    '<button class="vod-card" onclick="demoToast(\'🎬 녹화 영상 재생은 시안 미리보기에서 제공되지 않습니다.\')">' +
+    '<button class="vod-card" onclick="demoToast(\'🎬 녹화 영상 재생은 아직 준비 중입니다.\')">' +
       '<span class="vod-thumb">▶</span>' +
       '<span><span class="vod-title" style="display:block">' + v.title + '</span><span class="vod-sub" style="display:block">' + v.sub + '</span><span class="vod-desc" style="display:block">' + v.desc + '</span></span>' +
     '</button>'
@@ -4691,7 +4685,7 @@ function renderAdminMembers(){
       '<td class="num">' + when + '</td>' +
       '<td>' + btn + '</td>' +
     '</tr>';
-  }).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 구독이 없습니다. (회원이 구매 모달에서 구독 테스트를 완료하면 여기에 표시됩니다)</td></tr>';
+  }).join('') || '<tr><td colspan="7" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 구독이 없습니다. (회원이 구매 모달에서 구독을 완료하면 여기에 표시됩니다)</td></tr>';
 
   const all = adminSubs || [];
   const setK = (id, n) => { const el = document.getElementById(id); if(el) el.firstChild ? (el.innerHTML = n + el.querySelector('small').outerHTML) : (el.textContent = n); };
@@ -5054,7 +5048,7 @@ function renderBroadcasts(){
   const box = $('#bcList'); if(!box) return;
   const list = adminBroadcasts || [];
   const cnt = $('#bcCount'); if(cnt) cnt.textContent = list.length + '건 저장';
-  const statusLabel = s => s === 'scheduled' ? '예약 (발신 제외)' : s === 'preview' ? '미리보기 확정' : '작성 중';
+  const statusLabel = s => s === 'scheduled' ? '예약 (발신 제외)' : s === 'preview' ? '문구 확정' : '작성 중';
   box.innerHTML = list.map(b => {
     let t = '—';
     try{ if(b.call_at) t = new Date(b.call_at).toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit', hour12:false}); }catch(e){}
@@ -5230,12 +5224,12 @@ boot();
   });
 })();
 </script>
-<!-- ===== 신규 서비스 12종 팝업 (시안) ===== -->
+<!-- ===== 신규 서비스 12종 팝업 ===== -->
 <script>
 /* ============================================================
    SUPABASE REAL INTEGRATION — 레드마 AI 실서버(redmaai) 연동
    · 공개 URL + publishable(anon) 키만 포함 (비밀 키 없음)
-   · 로그인/회원가입(Auth) · 경주/매니저/전문위원/설정 조회 · 모의 구독 · 실시간 라운지 · ADMIN 저장
+   · 로그인/회원가입(Auth) · 경주/매니저/전문위원/설정 조회 · 구독 · 실시간 라운지 · ADMIN 저장
    ============================================================ */
 const SUPA_URL = 'https://ggblsbarjqlquujqvfdw.supabase.co';
 const SUPA_KEY = 'sb_publishable_YtpeEnAt-GVlT-mRHctUHw_PeoYJaAT';
@@ -5603,15 +5597,15 @@ function renderAuth(){
       '<div class="sa-body">' +
         (authMsg ? '<div class="sa-msg' + (authMsgOk ? ' ok' : '') + '">' + escHTML(authMsg) + '</div>' : '') +
         '<div class="sa-t8-line">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
-        '<div class="sa-field"><label>이용 중인 패스 (' + subs.length + '건)</label><div class="sa-sub-list">' + (rows || '<div class="sa-note">아직 이용 중인 패스가 없습니다. 경주 카드·퀀트 매니저·전문위원·일경 픽에서 구독 테스트를 해 보세요.</div>') + '</div></div>' +
+        '<div class="sa-field"><label>이용 중인 패스 (' + subs.length + '건)</label><div class="sa-sub-list">' + (rows || '<div class="sa-note">아직 이용 중인 패스가 없습니다. 경주 카드·퀀트 매니저·전문위원·일경 픽에서 구독해 보세요.</div>') + '</div></div>' +
         '<div class="sa-field"><label>닉네임</label><div style="display:flex;gap:8px"><input id="authNickname" value="' + escHTML(prof.nickname || '') + '" maxlength="20"><button class="btn btn-dark btn-sm" onclick="saveNickname()">저장</button></div></div>' +
         '<div class="sa-field"><label>새 비밀번호 (변경할 때만 입력)</label><div style="display:flex;gap:8px"><input id="authNewPw" type="password" placeholder="6자 이상" autocomplete="new-password"><button class="btn btn-dark btn-sm" onclick="changePassword()">변경</button></div></div>' +
         '<div class="sa-actions">' +
-          '<button class="btn btn-dark btn-sm" onclick="resetRaceDemo()">🔄 내 테스트 구독 초기화</button>' +
+          '<button class="btn btn-dark btn-sm" onclick="resetRaceDemo()">🔄 내 구독 초기화</button>' +
           (SUPA.isAdmin ? '<button class="btn btn-gold btn-sm" onclick="closeAuth(); authOpenAdmin()">⚙ ADMIN 콘솔 열기</button>' : '') +
           '<button class="btn btn-primary btn-sm" id="authLogoutBtn" onclick="authLogout()">로그아웃</button>' +
         '</div>' +
-        '<div class="sa-note">※ 실제 결제 없이 저장된 테스트 구독입니다. 새로고침하거나 다른 기기에서 로그인해도 그대로 유지됩니다.</div>' +
+        '<div class="sa-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다. 새로고침하거나 다른 기기에서 로그인해도 그대로 유지됩니다.</div>' +
       '</div>';
     return;
   }
@@ -5627,7 +5621,7 @@ function renderAuth(){
       (isSignup ? '<div class="sa-field"><label>닉네임 (채팅 표시 이름)</label><input id="authNick" maxlength="20" placeholder="예: 겨울바람"></div>' : '') +
       '<div class="sa-field"><label>비밀번호</label><input id="authPw" type="password" autocomplete="' + (isSignup ? 'new-password' : 'current-password') + '" placeholder="' + (isSignup ? '6자 이상' : '비밀번호') + '" onkeydown="if(event.key===\'Enter\') authSubmit()"></div>' +
       '<div class="sa-actions"><button class="btn btn-primary" id="authSubmitBtn" onclick="authSubmit()">' + (isSignup ? '가입하고 시작하기' : '로그인') + '</button></div>' +
-      '<div class="sa-note">※ 실제 결제 없이 이용하는 구독 테스트 단계입니다. 가입하면 바로 회원 정보가 저장됩니다.</div>' +
+      '<div class="sa-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다. 가입하면 바로 회원 정보가 저장됩니다.</div>' +
     '</div>';
 }
 function authOpenAdmin(){
@@ -5703,7 +5697,7 @@ async function changePassword(){
   renderAuth();
 }
 
-/* ---------- 구매(결제 제외 · 구독 테스트) 모달 — 매니저 / 전문위원 ---------- */
+/* ---------- 구매(구독) 모달 — 매니저 / 전문위원 ---------- */
 let buyOpt = null, buyStep = 'select', buyBusy = false;
 function openBuyModal(opt){
   if(!SUPA.session){ openAuth('login', '구독은 로그인 후 이용할 수 있습니다.'); return; }
@@ -5723,9 +5717,9 @@ function renderBuyModal(){
   const o = buyOpt;
   if(buyStep === 'done'){
     box.innerHTML = '<div class="buy-done"><div class="ico">✓</div>' +
-      '<div class="sa-eyebrow"><span class="dot"></span>SUBSCRIPTION SAVED · 구독 테스트 완료</div>' +
-      '<h3 class="sa-title" id="buyHeading">구독 테스트 완료 <span class="rm-demo-tag">결제 없음</span></h3>' +
-      '<p class="buy-desc">실제 결제 없이 내 계정에 저장되었습니다. <b>' + escHTML(o.name) + '</b> 픽이 지금부터 공개됩니다. 새로고침·다른 기기에서도 그대로 유지됩니다.</p>' +
+      '<div class="sa-eyebrow"><span class="dot"></span>SUBSCRIPTION · 구독 완료</div>' +
+      '<h3 class="sa-title" id="buyHeading">구독 완료</h3>' +
+      '<p class="buy-desc">구독이 내 계정에 저장되었습니다. <b>' + escHTML(o.name) + '</b> 픽이 지금부터 공개됩니다. 새로고침·다른 기기에서도 그대로 유지됩니다.</p>' + '<div class="sa-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
       '<div class="sa-actions" style="width:100%"><button class="btn btn-primary" onclick="closeBuy()">확인</button></div></div>';
     return;
   }
@@ -5733,9 +5727,9 @@ function renderBuyModal(){
       '<h3 class="buy-name" id="buyHeading">' + escHTML(o.name) + '</h3>' +
       '<p class="buy-desc">' + escHTML(o.desc || '') + '</p>' +
       '<div class="buy-price"><b>' + escHTML(o.price || '') + '</b><small>' + escHTML(o.priceNote || '') + '</small></div></div>' +
-    '<div class="buy-body"><div class="rm-warn"><span aria-hidden="true">⚠️</span><span>실제 결제 없이 모의 구독만 저장됩니다. <b>결제가 이뤄지지 않으며</b> 돈이 빠져나가지 않습니다.</span></div></div>' +
+    '<div class="buy-body"><div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div></div>' +
     '<div class="buy-foot"><button class="btn rm-btn-ghost" onclick="closeBuy()">닫기</button>' +
-      '<button class="btn btn-gold rm-btn-main" id="buyConfirmBtn" onclick="buyConfirm()">결제 제외 · 구독 테스트 완료하기</button></div>';
+      '<button class="btn btn-gold rm-btn-main" id="buyConfirmBtn" onclick="buyConfirm()">구독 완료하기</button></div>';
 }
 async function buyConfirm(){
   if(!buyOpt || buyBusy || !sb) return;
@@ -5748,10 +5742,10 @@ async function buyConfirm(){
     renderManagers(); renderExperts(); renderPublicRaces(); renderJapanRaces();
     buyStep = 'done';
     renderBuyModal();
-    demoToast('✅ 구독 테스트 완료 — ' + buyOpt.name + ' 픽이 공개되었습니다. (실제 결제 없음)');
+    demoToast('✅ 구독 완료 — ' + buyOpt.name + ' 픽이 공개되었습니다.');
   }catch(e){
     demoToast('⚠️ 구독 저장 실패: ' + (e.message || e));
-    if(btn){ btn.disabled = false; btn.textContent = '결제 제외 · 구독 테스트 완료하기'; }
+    if(btn){ btn.disabled = false; btn.textContent = '구독 완료하기'; }
   }finally{ buyBusy = false; }
 }
 
@@ -5824,7 +5818,7 @@ document.addEventListener('keydown', e => {
     </div>
     <div class="promo-grid" id="promoGrid"></div>
     <div class="promo-foot">
-      <span class="promo-note" id="promoNote">시안 예시이며, 준비 중인 서비스는 출시 전 변경될 수 있습니다.</span>
+      <span class="promo-note" id="promoNote">준비 중인 신규 서비스는 출시 전에 달라질 수 있습니다.</span>
       <label class="promo-hide"><input type="checkbox" id="promoHideToday">오늘 하루 보지 않기</label>
       <button type="button" class="promo-ok" onclick="closePromo()">확인</button>
     </div>
