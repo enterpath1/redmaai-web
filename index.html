@@ -3865,7 +3865,11 @@ let raceModalLastFocus = null;
 
 function findRaceByNo(track, r){ return (RACES[track] || []).find(x => x.r === Number(r)) || null; }
 function isTrialRace(track, race){ if(!race) return false; if(race.trial === true) return true; if(race.trial === false) return false; return track === '서울' && race.r === 1; }
-function isRaceRevealed(track, race){ return !!(race && Array.isArray(race.ai) && race.ai.length === 3); }
+function isRaceRevealed(track, race){
+  if(!race || !Array.isArray(race.ai) || race.ai.length !== 3) return false;
+  if(isTrialRace(track, race) || race.open === true) return true;
+  return !!(SUPA.allRacesUnlocked || (race.id && SUPA.unlockedRaces && SUPA.unlockedRaces.has(race.id)));
+}
 function raceHeadingHTML(track, race){
   return '<span>' + track + ' ' + race.r + 'R</span><span class="sep">·</span><span>' + race.time + '</span><span class="sep">·</span><span>' + race.dist + '</span><span class="sep">·</span><span>' + race.grade + '</span>';
 }
