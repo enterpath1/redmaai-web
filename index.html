@@ -1819,6 +1819,64 @@ body::before{
     .pe-row, .pe-row.pass-row, .pe-row.slide-row{grid-template-columns:1fr 1fr}
     .pe-row .pe-num{text-align:left}
   }
+
+/* ===== 모바일 상단 헤더 정돈: 다크/라이트 버튼을 로고 오른쪽(로그인/회원가입 위)으로 배치 ===== */
+@media (max-width: 760px) {
+  .site-header .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 8px;
+  }
+  .site-header .brand {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .site-header .header-right {
+    display: contents;
+  }
+  .site-header .theme-toggle {
+    order: 2;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .site-header .guide-btn {
+    order: 3;
+    flex: 1 1 0;
+    justify-content: center;
+    text-align: center;
+  }
+  .site-header .auth-btn {
+    order: 4;
+    flex: 1.4 1 0;
+    justify-content: center;
+    text-align: center;
+  }
+  .site-header .site-nav {
+    order: 5;
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+
+/* ===== PC 상단 헤더: 날짜·요일을 '이용 안내' 앞에 표시 (1024px+) ===== */
+@media (min-width: 1024px) {
+  .site-header .date-chip {
+    display: inline-flex !important;
+    align-items: center;
+    white-space: nowrap;
+    margin-right: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 10px 0 0;
+    border-right: 1px solid rgba(148,163,184,.28);
+  }
+}
+@media (max-width: 1023px) {
+  .site-header .date-chip { display: none !important; }
+}
 </style>
 <!-- Supabase JS v2 (공개 CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -1850,9 +1908,9 @@ body::before{
         <button class="nav-btn" data-view="talk" onclick="goView('talk')">라이브 토론</button>
       </nav>
       <div class="header-right">
+        <span class="date-chip">2026.12.23 (수)</span>
         <button type="button" class="admin-btn guide-btn" id="guideBtn" onclick="openGuide()" aria-label="레드마 AI 이용 안내 열기">📖 이용 안내</button>
         <button type="button" class="admin-btn auth-btn" id="authBtn" onclick="openAuth()">👤 로그인 / 회원가입</button>
-        <span class="date-chip">2026.12.23 (수)</span>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
         <!-- ⏸ 사운드 로고 일시 비활성화(2026-12-23) — 다시 켤 때 아래 버튼 주석 해제
         <button type="button" id="redmaSoundBtn" class="red-sound-btn" aria-label="레드마 AI 사운드 로고 듣기" title="사운드 로고 듣기"><span aria-hidden="true">🔊</span></button> -->
