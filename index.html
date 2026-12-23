@@ -1975,6 +1975,72 @@ body::before{
   .site-header .auth-btn,
   .site-header .theme-toggle { padding: 10px 16px !important; font-size: 18px !important; border-radius: 12px !important; }
 }
+
+
+/* ===== 날짜를 헤더 가로선 아래 오른쪽으로 분리 + 1줄 헤더 더 크게 확대 ===== */
+.sub-date-strip {
+  display: none;
+}
+@media (min-width: 1180px) {
+  .sub-date-strip {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    max-width: min(1920px, 100%) !important;
+    margin: 0 auto !important;
+    padding: 3px 18px 2px !important;
+    line-height: 1.1 !important;
+    pointer-events: none;
+  }
+  .sub-date-text {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    line-height: 1.1 !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .sub-date-strip + main,
+  .sub-date-strip + .container,
+  .sub-date-strip + section,
+  .site-main,
+  main.container {
+    padding-top: 6px !important;
+    margin-top: 0 !important;
+  }
+  .site-header .header-inner {
+    flex-wrap: nowrap !important;
+    max-width: min(1920px, 100%) !important;
+    padding: 10px 14px !important;
+    gap: 10px !important;
+  }
+  .site-header .brand { gap: 10px !important; }
+  .site-header .brand-logo { width: 58px !important; height: 58px !important; border-radius: 15px !important; }
+  .site-header .brand-title { font-size: 29px !important; }
+  .site-header .brand-sub { font-size: 15.5px !important; }
+  .site-header .site-nav { flex: 1 1 auto !important; gap: 4px !important; justify-content: space-evenly !important; }
+  .site-header .nav-btn { padding: 10px 12px !important; font-size: 19px !important; border-radius: 12px !important; }
+  .site-header .header-right { gap: 7px !important; }
+  .site-header .guide-btn,
+  .site-header .auth-btn,
+  .site-header .theme-toggle { padding: 9px 13px !important; font-size: 16px !important; border-radius: 12px !important; }
+}
+@media (min-width: 1720px) {
+  .sub-date-strip { padding: 4px 24px 3px !important; }
+  .sub-date-text { font-size: 16px; }
+  .site-header .header-inner { padding: 14px 20px !important; gap: 16px !important; }
+  .site-header .brand { gap: 12px !important; }
+  .site-header .brand-logo { width: 72px !important; height: 72px !important; border-radius: 18px !important; }
+  .site-header .brand-title { font-size: 38px !important; }
+  .site-header .brand-sub { font-size: 21px !important; }
+  .site-header .site-nav { gap: 6px !important; justify-content: space-evenly !important; }
+  .site-header .nav-btn { padding: 13px 20px !important; font-size: 26px !important; border-radius: 14px !important; }
+  .site-header .header-right { gap: 10px !important; }
+  .site-header .guide-btn,
+  .site-header .auth-btn,
+  .site-header .theme-toggle { padding: 12px 18px !important; font-size: 22px !important; border-radius: 13px !important; }
+}
 </style>
 <!-- Supabase JS v2 (공개 CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -2006,7 +2072,6 @@ body::before{
         <button class="nav-btn" data-view="talk" onclick="goView('talk')">라이브 토론</button>
       </nav>
       <div class="header-right">
-        <span class="date-chip">2026.12.23 (수)</span>
         <button type="button" class="admin-btn guide-btn" id="guideBtn" onclick="openGuide()" aria-label="레드마 AI 이용 안내 열기">📖 이용 안내</button>
         <button type="button" class="admin-btn auth-btn" id="authBtn" onclick="openAuth()">👤 로그인 / 회원가입</button>
         <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
@@ -2241,6 +2306,9 @@ body::before{
         </div>
       </div>
   </header>
+  <div class="sub-date-strip" id="subDateStrip" aria-label="오늘 날짜">
+    <span class="sub-date-text" id="subDateText">2026.12.23 (수)</span>
+  </div>
 
   <main class="site-main">
     <!-- ============ VIEW: 레드마AI (main) ============ -->
@@ -6044,6 +6112,16 @@ document.addEventListener('keydown', e => {
     shown = true;
     setTimeout(function(){ M.hidden = false; M.classList.add('open'); document.body.style.overflow = 'hidden'; }, 900);
   };
+})();
+</script>
+<script>
+(function(){
+  try{
+    var d=new Date(), wk=['일','월','화','수','목','금','토'];
+    var txt=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' ('+wk[d.getDay()]+')';
+    var el=document.getElementById('subDateText');
+    if(el) el.textContent=txt;
+  }catch(e){}
 })();
 </script>
 </body>
