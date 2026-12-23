@@ -1755,6 +1755,21 @@ body::before{
     .gd-h{font-size:20px}
     .gd-h4{font-size:18px}
   }
+    /* ===== 이용 안내 모달 단계별 이미지 (guide-fig) ===== */
+  .guide-fig{margin:14px 0 18px;padding:0;border-radius:14px;overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.14));background:#080C16;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .guide-fig img{display:block;width:100%;height:auto}
+  .guide-fig a.guide-fig-zoom{display:block;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+  .guide-fig a.guide-fig-zoom:focus-visible{outline:2.5px solid var(--gold-2,#ffe08a);outline-offset:-3px}
+  .guide-fig.tall{max-width:600px;margin-left:auto;margin-right:auto}
+  .guide-fig figcaption{padding:10px 14px 12px;font-size:15px;line-height:1.55;font-weight:700;color:var(--muted,#c7d0dd);background:rgba(255,255,255,.03);border-top:1px solid var(--line,rgba(255,255,255,.12));word-break:keep-all}
+  .guide-fig figcaption b{color:var(--gold-2,#ffe08a);font-weight:900;margin-right:1px}
+  [data-theme="light"] .guide-fig{border-color:#CBD5E1;background:#F1F5F9;box-shadow:0 2px 0 rgba(15,23,42,.12)}
+  [data-theme="light"] .guide-fig figcaption{color:#334155;background:#F8FAFC;border-top-color:#E2E8F0}
+  [data-theme="light"] .guide-fig figcaption b{color:#92400E}
+  @media (max-width:760px){
+    .guide-fig{margin:12px 0 16px;border-radius:12px}
+    .guide-fig figcaption{font-size:14px;padding:9px 12px 11px;line-height:1.5}
+  }
     /* ADMIN 픽 관리 표: 1280 데스크톱에서 저장 버튼까지 한 화면에 들어오게 압축 */
   #pickTable{font-size:14.5px}
   #pickTable th, #pickTable td{padding:8px 7px;font-size:14px}
@@ -3277,16 +3292,17 @@ body::before{
     <div class="rm-scroll guide-scroll" id="guideBody">
       <div class="gd-wrap">
 <h2 class="gd-title">레드마 AI 이용 안내 (사용자 매뉴얼)</h2>
-<p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다.</p>
+<p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다. 각 설명 아래에는 실제 화면 그림과 번호 표시(<strong>① ② ③</strong>)를 넣었으니, 그림에서 같은 번호를 찾아보세요. 그림을 누르면 원본 크기로 크게 볼 수도 있습니다.</p>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 퀀트 라이브 · 라이브 토론)</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">1. 화면 전체 모습 한눈에 보기</h3>
 <p class="gd-p">사이트에 들어오면 맨 위에 <strong>상단 헤더(머리글)</strong> 가 있고, 그 아래로 큰 보드판과 경주 카드들이 이어집니다.</p>
-<h4 class="gd-h4">① 상단 헤더 — 왼쪽부터</h4>
+<h4 class="gd-h4">상단 헤더 — 왼쪽부터</h4>
 <ol class="gd-ol">
 <li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. (맨 앞의 두 사슴·산타 썰매 그림도 같은 역할)</li>
 <li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>전문위원</strong> : 전문위원 9명 카드</li><li><strong>일경 픽</strong> : 일본 경마 12개 구장 픽</li><li><strong>퀀트 라이브</strong> : AI 앵커 방송(영상)과 녹화 영상</li><li><strong>라이브 토론</strong> : 통합 라운지 실시간 채팅</li></ul></li>
 </li></ol>
-<h4 class="gd-h4">② 상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
+<h4 class="gd-h4">상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
 <ol class="gd-ol">
 <li><strong>📖 이용 안내</strong> — 지금 보고 있는 이 안내서를 화면에서 바로 엽니다.</li>
 <li><strong>👤 로그인 / 회원가입</strong> — 로그인·회원가입 창을 엽니다.<ul class="gd-ul gd-sub"><li>로그인하기 전에는 버튼에 <strong>로그인 / 회원가입</strong> 이라고 적혀 있습니다.</li><li>로그인하면 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.</li><li>아직 연 픽이 없으면 회색 <strong>무료</strong> 배지</li><li>하나라도 구독 중이면 금색 <strong>● 구독 중</strong> 배지</li><li>누르면 <strong>내 구독</strong> 창이 열립니다.</li></ul></li>
@@ -3294,11 +3310,11 @@ body::before{
 <li><strong>☀️ 라이트 / 🌙 다크</strong> — 화면 밝기를 바꿉니다. (지금이 어두운 화면이면 ☀️ 라이트, 밝은 화면이면 🌙 다크로 보입니다)</li>
 </li></ol>
 <div class="gd-tip"><strong>ADMIN 콘솔</strong> : 관리자 전용 콘솔은 맨 아래 푸터(바닥글)의 <strong>⚙ ADMIN 콘솔 열기</strong> 버튼으로 들어갑니다. (관리자가 아니면 열리지 않습니다)</div>
-<h4 class="gd-h4">③ 헤더 아래 장식</h4>
+<h4 class="gd-h4">헤더 아래 장식</h4>
 <ul class="gd-ul">
 <li><strong>산타 썰매</strong> — 헤더 맨 아래 선 위를 사슴 두 마리가 끄는 산타 썰매가 천천히 지나갑니다. 손가락으로 눌러도 아무 일도 일어나지 않는 장식입니다.</li>
 </li></ul>
-<h4 class="gd-h4">④ 첫 화면(레드마AI) 위에서부터</h4>
+<h4 class="gd-h4">첫 화면(레드마AI) 위에서부터</h4>
 <ol class="gd-ol">
 <li><strong>5단 보드판(큰 그림 5장)</strong> — 6.5초마다 자동으로 넘어갑니다. 좌우의 <strong>‹ › 화살표</strong> 또는 아래 <strong>점 5개</strong>를 누르면 원하는 장을 바로 볼 수 있습니다.</li>
 <li><strong>안내 띠</strong> — "베타 서비스 안내 · 현재 베타 기간 중 실제 결제는 청구되지 않습니다." 안내가 있습니다.</li>
@@ -3306,7 +3322,7 @@ body::before{
 <li><strong>이용권 안내 줄</strong> — 5경주 패스·1일 전체 패스·단일 경주 가격이 한 줄로 보이고, 오른쪽에 무료 체험 신청 버튼이 있습니다.</li>
 <li><strong>경주 카드 12장 (서울 기준)</strong> — 카드 한 장에 구장·회차, 상태, 발주 시각·거리·등급, 경주명, AI 추천 마번, AI 신뢰도가 들어 있습니다.</li>
 </li></ol>
-<h4 class="gd-h4">⑤ 맨 아래 푸터(바닥글)</h4>
+<h4 class="gd-h4">맨 아래 푸터(바닥글)</h4>
 <ul class="gd-ul">
 <li>서비스 메뉴 6개 바로 가기, 이용 안내 요약, <strong>📖 이용 안내 자세히 보기</strong> 버튼, <strong>⚙ ADMIN 콘솔 열기</strong> 버튼이 있습니다.</li>
 </li></ul>
@@ -3330,6 +3346,7 @@ body::before{
 <ul class="gd-ul">
 <li>카드를 누르면 <strong>패스 선택 창</strong>이 열립니다. (아래 3번에서 이어서 설명)</li>
 </li></ul>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/03-race-cards.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/03-race-cards.webp" alt="경주 카드 보기 — ① 서울 1R 무료 체험 카드(추천 마번 공개) ② 서울 2R 잠긴 경주 카드" width="960" height="477" loading="lazy" decoding="async"></a><figcaption><b>①</b> 서울 1R — 🎁 1일 무료 체험 카드: 추천 마번 2 · 5 · 8이 처음부터 열려 있습니다 · <b>②</b> 서울 2R — 잠긴 경주 카드: 🔒 5경주 패스 구독 후 공개 (카드를 누르면 패스 선택 창이 열립니다)</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">3. 30초 따라 하기 — 잠긴 경주 하나 열어 보기</h3>
 <ol class="gd-ol">
@@ -3341,6 +3358,7 @@ body::before{
 <li>확인 화면에서 <strong>구독 완료하기</strong> 를 누릅니다.</li>
 <li><strong>구독 완료</strong> 화면이 나오고 추천 마번 3개가 바로 열립니다. <strong>카드에서 확인하기</strong> 를 누르면 카드로 돌아갑니다.</li>
 </li></ol>
+<figure class="guide-fig tall"><a class="guide-fig-zoom" href="assets/guide/04-pass-modal.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/04-pass-modal.webp" alt="패스 선택 및 구독 신청 모달 — ① 패스 선택 ② 구독 신청하기 버튼" width="960" height="883" loading="lazy" decoding="async"></a><figcaption><b>①</b> 원하는 패스 선택 — 기본 선택은 5경주 패스(추천) 29,000원 · 1일 전체 패스 12,000원 · 단일 경주 3,000원 · <b>②</b> 맨 아래 분홍색 구독 신청하기 를 누릅니다</figcaption></figure>
 <div class="gd-tip"><strong>중요</strong> : 현재 베타 기간 중 실제 결제는 청구되지 않습니다. 구독을 완료한 상태는 내 계정에 저장되어, 새로고침하거나 다른 기기에서 같은 계정으로 로그인해도 그대로 유지됩니다.</div>
 <h4 class="gd-h4">열어 둔 것을 모두 되돌리기</h4>
 <ol class="gd-ol">
@@ -3355,6 +3373,8 @@ body::before{
 <li>로그인되면 오른쪽 위 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.<ul class="gd-ul gd-sub"><li>구독이 없으면 회색 <strong>무료</strong></li><li>하나라도 열어 두면 금색 <strong>● 구독 중</strong></li></ul></li>
 <li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 / 매니저 / 전문위원 / 1일 전체 패스)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
 </li></ol>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/02-login-badge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/02-login-badge.webp" alt="로그인 상태와 구독 배지 — ① 로그인 전 ② 로그인 후 무료 배지 ③ 구독 후 금색 구독 중 배지" width="960" height="307" loading="lazy" decoding="async"></a><figcaption><b>①</b> 로그인 전 — 오른쪽 위 👤 로그인 / 회원가입 버튼 · <b>②</b> 로그인 후 구독 전 — 회색 무료 배지 · <b>③</b> 하나라도 구독하면 — 금색 ● 구독 중 배지 (버튼을 누르면 내 구독 창이 열립니다)</figcaption></figure>
+<figure class="guide-fig tall"><a class="guide-fig-zoom" href="assets/guide/05-my-subs.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/05-my-subs.webp" alt="내 구독 창 — ① 구독 중 배지 ② 출발 8분 전 자동 전화 픽 안내 ③ 이용 중인 패스와 만료일" width="960" height="727" loading="lazy" decoding="async"></a><figcaption><b>①</b> 내 구독 배지 ● 구독 중 · <b>②</b> 📞 출발 8분 전 자동 전화 픽 안내 (고정) — 모든 구독에 포함 · <b>③</b> 이용 중인 패스 (1건) — 종류와 만료일 (예: 경주 · 서울 2R 5경주 패스 · 2027.01.22 만료)</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">5. 퀀트매니저 화면</h3>
 <ol class="gd-ol">
@@ -3389,6 +3409,7 @@ body::before{
 <li>오른쪽 <strong>진행 중 라이브 (5)</strong> 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다.</li>
 <li>녹화 영상은 카드로 보여 주며, 누르면 "녹화 영상 재생은 아직 준비 중입니다" 안내가 나옵니다.</li>
 </li></ol>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/06-quant-live.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/06-quant-live.webp" alt="퀀트 라이브 화면 — ① 실시간 라이브·녹화 영상 칩 ② 큰 영상 재생 버튼 ③ 진행 중인 라이브 목록" width="960" height="689" loading="lazy" decoding="async"></a><figcaption><b>①</b> 오른쪽 위 칩에서 🔴 실시간 라이브 / 🎬 녹화 영상 전환 · <b>②</b> 큰 영상 가운데 ▶ 를 누르면 재생, 다시 누르면 멈춤 · <b>③</b> 오른쪽 진행 중인 라이브 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">9. 라이브 토론 (통합 라운지) — 실시간 채팅</h3>
 <ol class="gd-ol">
@@ -3399,6 +3420,7 @@ body::before{
 <li>다른 사람이 새로 쓴 글·좋아요는 새로고침하지 않아도 바로 나타납니다.</li>
 <li>라운지는 실시간으로 저장되는 공개 라운지입니다. 광고·욕설·불법 사이트 유도 글은 자동 숨김 처리됩니다.</li>
 </li></ol>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/07-lounge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/07-lounge.webp" alt="라이브 토론 통합 라운지 — ① 실시간 채팅 목록 ② 메시지 입력칸과 전송 버튼" width="960" height="532" loading="lazy" decoding="async"></a><figcaption><b>①</b> 통합 라운지 — 메시지·작성자·배지·👍 좋아요가 한 줄씩 · <b>②</b> 맨 아래 입력칸에 글을 쓰고 Enter(모바일은 전송 버튼) — 로그인 후 작성됩니다</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">10. 12종 팝업 안내</h3>
 <ol class="gd-ol">
