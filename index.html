@@ -2359,6 +2359,50 @@ body::before{
   .ab-gd-wrow{grid-template-columns:48px minmax(0,1fr)}
 }
 
+/* ===== ⓪ 왼쪽 메뉴 5개 한눈에 보기 & ⑥ 직원용 쉬운 용어 사전 ===== */
+.ab-m5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.ab-m5-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px 13px 13px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.ab-m5-card:nth-child(5){grid-column:1 / -1}
+[data-theme="light"] .ab-m5-card{background:#FFFFFF;border-color:rgba(15,23,42,.12)}
+.ab-m5-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
+.ab-m5-go{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:40px;padding:7px 12px;border-radius:10px;font-family:inherit;font-size:15.5px;font-weight:900;line-height:1.3;text-align:left;color:var(--text);background:linear-gradient(135deg,rgba(245,185,66,.18),rgba(225,29,72,.10));border:1px solid rgba(245,185,66,.5);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 rgba(3,6,12,.6);transition:background .15s ease,transform .12s ease}
+.ab-m5-go:hover{background:linear-gradient(135deg,rgba(245,185,66,.30),rgba(225,29,72,.16));transform:translateY(-1px)}
+.ab-m5-go:active{transform:translateY(1px)}
+.ab-m5-go:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+[data-theme="light"] .ab-m5-go{color:#7C2D12;background:linear-gradient(135deg,#FFF3D6,#FFE7EA);border-color:rgba(180,83,9,.45);box-shadow:inset 0 1px 0 #FFFFFF,0 2px 0 rgba(15,23,42,.12)}
+.ab-m5-arrow{font-size:14px;font-weight:900;line-height:1;color:var(--gold-2)}
+[data-theme="light"] .ab-m5-arrow{color:#B45309}
+.ab-m5-tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:13px;font-weight:900;line-height:1.4;white-space:nowrap;color:#5EEAD4;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.36)}
+[data-theme="light"] .ab-m5-tag{color:#0F766E;background:#CCFBF1;border-color:rgba(13,148,136,.3)}
+.ab-m5-qa{display:flex;flex-direction:column;gap:6px;margin:0;min-width:0}
+.ab-m5-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.ab-m5-row dt{align-self:flex-start;padding:1px 7px;border-radius:6px;font-size:13px;font-weight:900;line-height:1.5;white-space:nowrap}
+.ab-m5-row dt.m5-what{color:#FCD34D;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.42)}
+.ab-m5-row dt.m5-when{color:#5EEAD4;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.38)}
+.ab-m5-row dt.m5-key{color:#93C5FD;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.42)}
+[data-theme="light"] .ab-m5-row dt.m5-what{color:#92400E;background:#FEF3C7;border-color:rgba(180,83,9,.32)}
+[data-theme="light"] .ab-m5-row dt.m5-when{color:#0F766E;background:#CCFBF1;border-color:rgba(13,148,136,.3)}
+[data-theme="light"] .ab-m5-row dt.m5-key{color:#1D4ED8;background:#DBEAFE;border-color:rgba(29,78,216,.28)}
+.ab-m5-row dd{margin:0;min-width:0;font-size:14.5px;line-height:1.6;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.ab-m5-row dd b{color:var(--text);font-weight:900}
+.ab-gl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;min-width:0}
+.ab-gl-item{min-width:0;padding:9px 11px 10px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+[data-theme="light"] .ab-gl-item{background:#FFFFFF;border-color:rgba(15,23,42,.12)}
+.ab-gl-term{margin:0;font-size:15px;font-weight:900;line-height:1.4;color:var(--gold-2);letter-spacing:-.01em;overflow-wrap:anywhere}
+[data-theme="light"] .ab-gl-term{color:#92400E}
+.ab-gl-def{margin:3px 0 0;min-width:0;font-size:14px;line-height:1.6;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.ab-gl-def b{color:var(--text);font-weight:900}
+@media (max-width:980px){
+  .ab-m5-grid{grid-template-columns:1fr}
+  .ab-m5-card:nth-child(5){grid-column:auto}
+  .ab-gl-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .ab-m5-card{padding:11px 11px 12px}
+  .ab-m5-go{font-size:15px;padding:8px 11px;min-height:42px}
+  .ab-gl-item{padding:9px 10px 10px}
+}
+
 /* ===== 🤖 레드마 AI 분석 — 좌측 트리 서브메뉴 & 한 번에 한 섹션만 ===== */
 .aisec{display:none}
 .aisec.active{display:block}
@@ -3978,8 +4022,76 @@ body::before{
             <span class="ab-guide-toggle"><span class="ab-gt-open">가이드 접기 ▴</span><span class="ab-gt-closed">가이드 펼치기 ▾</span></span>
           </summary>
           <div class="ab-guide-body">
-            <p class="ab-gd-lead">📌 레드마 AI 분석은 <b>하루 딱 4경주</b>만 골라 경주 전에 확인하고, 경주가 끝나면 실제 결과로 다시 복기하는 관리자 전용 화면입니다. 왼쪽 <b>🤖 레드마 AI 분석</b> 아래 트리에서 보고 싶은 항목(<b>📖 사용 가이드 · 📊 백테스트 요약 · 🏇 경주 예측 번호 · ⏱️ 현장 T-10 체크 · ⚙️ 변수·설정 · 📋 일별 결과 브리핑</b>)을 하나만 누르면 그 항목만 화면에 보입니다. 아래 <b>① ~ ⑤</b> 순서대로 보시면 운영 흐름이 한눈에 들어옵니다.</p>
+            <p class="ab-gd-lead">📌 레드마 AI 분석은 <b>하루 딱 4경주</b>만 골라 경주 전에 확인하고, 경주가 끝나면 실제 결과로 다시 복기하는 관리자 전용 화면입니다. 왼쪽 <b>🤖 레드마 AI 분석</b> 아래 트리에서 보고 싶은 항목(<b>📖 사용 가이드 · 📊 백테스트 요약 · 🏇 경주 예측 번호 · ⏱️ 현장 T-10 체크 · ⚙️ 변수·설정 · 📋 일별 결과 브리핑</b>)을 하나만 누르면 그 항목만 화면에 보입니다. 맨 위 <b>⓪</b>에서 왼쪽 메뉴 5개를 먼저 훑어보고, 아래 <b>① ~ ⑤</b> 순서대로 보시면 운영 흐름이 한눈에 들어옵니다. 맨 아래 <b>⑥</b>에는 직원용 쉬운 용어 사전이 있습니다.</p>
             <div class="ab-gd-grid">
+
+              <section class="ab-gd-card ab-gd-wide ab-m5" id="abGdM5" aria-labelledby="abGdH0">
+                <h3 class="ab-gd-card-h" id="abGdH0"><span class="ab-gd-num">⓪</span>왼쪽 메뉴 5개 한눈에 보기</h3>
+                <p class="ab-gd-card-sub">왼쪽 트리의 5개 메뉴가 각각 무슨 일을 하는 곳인지 먼저 읽어 두세요 — 카드 제목을 누르면 그 화면으로 바로 이동합니다</p>
+                <div class="ab-m5-grid">
+
+                  <article class="ab-m5-card" data-m5card="bt">
+                    <div class="ab-m5-head">
+                      <button type="button" class="ab-m5-go" data-m5go="bt" onclick="switchAiSection('bt')">📊 백테스트 요약 <span class="ab-m5-arrow" aria-hidden="true">→</span></button>
+                      <span class="ab-m5-tag">모의 시험 성적표</span>
+                    </div>
+                    <dl class="ab-m5-qa">
+                      <div class="ab-m5-row"><dt class="m5-what">여기가 뭐 하는 곳?</dt><dd>지난 2년 경주에 AI를 미리 돌려 본 <b>"모의 시험 성적표"</b>예요.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-when">언제 누르나요?</dt><dd>전체 실력이 어떤지, 인기 1위말보다 나은지 한눈에 확인할 때.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-key">핵심 볼 것</dt><dd>적중률 · 3착 안에 들어온 비율 · 환수율(100%면 본전) · 핵심 4경주 성적.</dd></div>
+                    </dl>
+                  </article>
+
+                  <article class="ab-m5-card" data-m5card="picks">
+                    <div class="ab-m5-head">
+                      <button type="button" class="ab-m5-go" data-m5go="picks" onclick="switchAiSection('picks')">🏇 경주 예측 번호 <span class="ab-m5-arrow" aria-hidden="true">→</span></button>
+                      <span class="ab-m5-tag">AI 추천 번호표</span>
+                    </div>
+                    <dl class="ab-m5-qa">
+                      <div class="ab-m5-row"><dt class="m5-what">여기가 뭐 하는 곳?</dt><dd>내일/오늘 경주의 <b>AI 추천 1·2·3착 번호표</b>예요.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-when">언제 누르나요?</dt><dd>경주 전 그날의 <b>핵심 4경주</b>(<b>★1~★4</b>)와 발주·<b>T-10</b> 시각을 확인할 때.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-key">핵심 볼 것</dt><dd>노란 <b>오늘의 핵심 4경주만 보기</b> 버튼, 큰 숫자 <b>1착</b>, 옆에 <b>2착 · 3착</b>.</dd></div>
+                    </dl>
+                  </article>
+
+                  <article class="ab-m5-card" data-m5card="t10">
+                    <div class="ab-m5-head">
+                      <button type="button" class="ab-m5-go" data-m5go="t10" onclick="switchAiSection('t10')">⏱️ 현장 T-10 체크 <span class="ab-m5-arrow" aria-hidden="true">→</span></button>
+                      <span class="ab-m5-tag">현장 보고서</span>
+                    </div>
+                    <dl class="ab-m5-qa">
+                      <div class="ab-m5-row"><dt class="m5-what">여기가 뭐 하는 곳?</dt><dd>현장 직원이 <b>발주 10분 전까지</b> 눈으로 본 내용을 올리는 <b>현장 보고서</b>예요.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-when">언제 누르나요?</dt><dd>경주 <b>15~10분 전</b>, 예시장 컨디션 · 몸무게 변화 · 배당 이상 · 짧은 영상/캡처를 저장할 때.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-key">핵심 볼 것</dt><dd>컨디션(1~5점) · <b>±10kg</b> 변화 체크 · 배당 캡처/영상 첨부 후 <b>💾 저장</b> 버튼.</dd></div>
+                    </dl>
+                  </article>
+
+                  <article class="ab-m5-card" data-m5card="cfg">
+                    <div class="ab-m5-head">
+                      <button type="button" class="ab-m5-go" data-m5go="cfg" onclick="switchAiSection('cfg')">⚙️ 변수·설정 <span class="ab-m5-arrow" aria-hidden="true">→</span></button>
+                      <span class="ab-m5-tag">관리실</span>
+                    </div>
+                    <dl class="ab-m5-qa">
+                      <div class="ab-m5-row"><dt class="m5-what">여기가 뭐 하는 곳?</dt><dd>AI가 <b>어떤 정보를 중요하게 보는지</b> 확인하고, <b>외부 공개 여부(표출 ON/OFF)</b>를 켜고 끄는 관리실이에요.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-when">언제 누르나요?</dt><dd>모델 기준을 점검하거나, 테스트 기간이 끝나 공개 사이트에 내보낼 때.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-key">핵심 볼 것</dt><dd>상단 변수 막대그래프 · 맨 아래 <b>표출 스위치</b>(기본 <b>OFF</b>, 관리자만 보기). (일반 직원은 <b>보기만</b>, 변경은 관리자!)</dd></div>
+                    </dl>
+                  </article>
+
+                  <article class="ab-m5-card" data-m5card="rv">
+                    <div class="ab-m5-head">
+                      <button type="button" class="ab-m5-go" data-m5go="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑 <span class="ab-m5-arrow" aria-hidden="true">→</span></button>
+                      <span class="ab-m5-tag">오답노트</span>
+                    </div>
+                    <dl class="ab-m5-qa">
+                      <div class="ab-m5-row"><dt class="m5-what">여기가 뭐 하는 곳?</dt><dd>경주가 끝난 뒤 <b>맞았는지 틀렸는지 · 공식 배당까지</b> 자동으로 채점한 <b>오답노트</b>예요.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-when">언제 누르나요?</dt><dd>매일 <b>18:31</b> 이후 또는 지난 날짜 성적과 배당을 다시 볼 때.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-key">핵심 볼 것</dt><dd>날짜 버튼 · <b>단승/쌍승/복승/삼복승 픽 적중</b> + 확정 배당 · 누적 비교표.</dd></div>
+                    </dl>
+                  </article>
+
+                </div>
+              </section>
 
               <section class="ab-gd-card ab-gd-wide" aria-labelledby="abGdH1">
                 <h3 class="ab-gd-card-h" id="abGdH1"><span class="ab-gd-num">①</span>하루 딱 4경주 운영 타임라인</h3>
@@ -4085,6 +4197,25 @@ body::before{
                   <li><b>참고용 데이터</b> — 적중·환수를 보장하지 않으며 수익 보장이 아닙니다. 현장 체크에서 저장한 내용은 기록·참고용이고, 저장만으로 예측 번호가 자동으로 바뀌지는 않습니다.</li>
                   <li><b>확인된 것만 표시</b> — 확인되지 않은 숫자는 지어내지 않고 <b>—</b> · <b>미제공</b>으로 비워 둡니다.</li>
                 </ul>
+              </section>
+
+              <section class="ab-gd-card ab-gd-wide ab-gl" id="abGdGlossary" aria-labelledby="abGdH6">
+                <h3 class="ab-gd-card-h" id="abGdH6"><span class="ab-gd-num">⑥</span>직원용 쉬운 용어 사전</h3>
+                <p class="ab-gd-card-sub">화면에 보이는 어려운 말을 3초 만에 알아듣기 — 어려운 말을 또 다른 어려운 말로 설명하지 않았습니다</p>
+                <dl class="ab-gl-grid">
+                  <div class="ab-gl-item"><dt class="ab-gl-term">백테스트</dt><dd class="ab-gl-def">과거 경주로 미리 돌려 본 <b>"모의 시험"</b>. 실제 돈을 건 건 아님.</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">환수율</dt><dd class="ab-gl-def">1만 원 걸었을 때 평균 얼마 돌려받는지. <b>100%가 본전</b>, 94%는 평균 600원 손해, 120%는 2,000원 이득.</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">3착 커버 (삼복/복연)</dt><dd class="ab-gl-def">우리가 고른 3마리 안에 실제 <b>1·2·3등 말</b>이 얼마나 들어왔는지.</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">이력 커버리지</dt><dd class="ab-gl-def">그 경주에 나오는 말들 중 <b>과거 기록이 있는 말의 비율</b>. 50% 미만(초보/신마 잔치)은 제외.</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">core_score (추천 점수)</dt><dd class="ab-gl-def">핵심 4경주 고를 때 쓰는 점수(100점 만점). <b>★1</b>이 시간순이 아니라 <b>점수 1등</b>이라는 뜻.</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">T-10 / T-8</dt><dd class="ab-gl-def">경주 시작 <b>10분 전 / 8분 전</b>. (T-10까지 현장 체크 저장 → T-8에 전화로 번호 발송)</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">단승 · 복승 · 쌍승 · 삼복승</dt><dd class="ab-gl-def"><b>단승</b>=1등 맞추기 / <b>복승</b>=1·2등(순서 무관) / <b>쌍승</b>=1·2등(순서까지) / <b>삼복승</b>=1·2·3등 3마리 다 맞추기(순서 무관).</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">마체중 ±10kg</dt><dd class="ab-gl-def">평소보다 말 몸무게가 <b>10kg 이상 늘거나 줄면</b> 컨디션 변화 신호.</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">주로 바이어스</dt><dd class="ab-gl-def">그날 <b>앞 경주들 결과로 드러난 트랙 성향</b> (예: 안쪽/선행이 유독 잘 통하는 날).</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">변수 중요도</dt><dd class="ab-gl-def">AI가 순위를 정할 때 <b>어떤 단서를 많이 참고했는지</b> 막대그래프로 보여 주는 것.</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">BLEND_ALPHA / LGBM</dt><dd class="ab-gl-def">여러 분석 방식을 섞는 비율(<b>0.00</b>이면 현재 가장 안정적인 한 가지 방식만 사용 중이라는 뜻).</dd></div>
+                  <div class="ab-gl-item"><dt class="ab-gl-term">공제율</dt><dd class="ab-gl-def">마사회가 떼어 가는 수수료(약 <b>20~27%</b>). 그래서 무작정 사면 본전(100%) 맞추기가 어려움.</dd></div>
+                </dl>
               </section>
 
             </div>
