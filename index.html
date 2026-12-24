@@ -2134,6 +2134,48 @@ body::before{
 .ab-rv-badge.miss b{color:#FDA4AF}
 [data-theme="light"] .ab-rv-badge.miss{background:#FFE4E6;border-color:rgba(225,29,72,.3)}
 [data-theme="light"] .ab-rv-badge.miss b{color:#BE123C}
+/* 복기 배지(단승·쌍승·복승·삼복승 픽 적중) — 결과 배지 칩 */
+.b-dan{background:rgba(34,197,94,.16);color:#4ADE80;border:1px solid rgba(34,197,94,.42)}
+.b-ssang{background:rgba(245,185,66,.18);color:#F7C455;border:1px solid rgba(245,185,66,.5)}
+.b-bok{background:rgba(56,189,248,.15);color:#7DD3FC;border:1px solid rgba(56,189,248,.42)}
+.b-sam{background:rgba(192,132,252,.16);color:#D8B4FE;border:1px solid rgba(192,132,252,.45)}
+[data-theme="light"] .b-dan{background:#DCFCE7;color:#15803D;border-color:rgba(21,128,61,.35)}
+[data-theme="light"] .b-ssang{background:#FEF3C7;color:#92400E;border-color:rgba(180,83,9,.38)}
+[data-theme="light"] .b-bok{background:#E0F2FE;color:#0369A1;border-color:rgba(3,105,161,.35)}
+[data-theme="light"] .b-sam{background:#F3E8FF;color:#7E22CE;border-color:rgba(126,34,206,.32)}
+/* 복기 배지 집계 타일 색 */
+.ab-rv-badge.bd-dan,.ab-rv-kpi.bd-dan{border-color:rgba(34,197,94,.42);background:rgba(34,197,94,.09)}
+.ab-rv-badge.bd-dan b,.ab-rv-kpi.bd-dan b{color:#4ADE80}
+.ab-rv-badge.bd-ssang,.ab-rv-kpi.bd-ssang{border-color:rgba(245,185,66,.5);background:rgba(245,185,66,.09)}
+.ab-rv-badge.bd-ssang b,.ab-rv-kpi.bd-ssang b{color:#F7C455}
+.ab-rv-badge.bd-bok,.ab-rv-kpi.bd-bok{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.09)}
+.ab-rv-badge.bd-bok b,.ab-rv-kpi.bd-bok b{color:#7DD3FC}
+.ab-rv-badge.bd-sam,.ab-rv-kpi.bd-sam{border-color:rgba(192,132,252,.45);background:rgba(192,132,252,.09)}
+.ab-rv-badge.bd-sam b,.ab-rv-kpi.bd-sam b{color:#D8B4FE}
+[data-theme="light"] .ab-rv-badge.bd-dan,[data-theme="light"] .ab-rv-kpi.bd-dan{background:#F0FDF4;border-color:rgba(21,128,61,.35)}
+[data-theme="light"] .ab-rv-badge.bd-dan b,[data-theme="light"] .ab-rv-kpi.bd-dan b{color:#15803D}
+[data-theme="light"] .ab-rv-badge.bd-ssang,[data-theme="light"] .ab-rv-kpi.bd-ssang{background:#FFFBEB;border-color:rgba(180,83,9,.4)}
+[data-theme="light"] .ab-rv-badge.bd-ssang b,[data-theme="light"] .ab-rv-kpi.bd-ssang b{color:#92400E}
+[data-theme="light"] .ab-rv-badge.bd-bok,[data-theme="light"] .ab-rv-kpi.bd-bok{background:#F0F9FF;border-color:rgba(3,105,161,.35)}
+[data-theme="light"] .ab-rv-badge.bd-bok b,[data-theme="light"] .ab-rv-kpi.bd-bok b{color:#0369A1}
+[data-theme="light"] .ab-rv-badge.bd-sam,[data-theme="light"] .ab-rv-kpi.bd-sam{background:#FAF5FF;border-color:rgba(126,34,206,.32)}
+[data-theme="light"] .ab-rv-badge.bd-sam b,[data-theme="light"] .ab-rv-kpi.bd-sam b{color:#7E22CE}
+.ab-rv-badge.is-zero b{opacity:.55}
+.ab-rv-badges-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ab-rv-kpis-2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.ab-rv-cumbadges{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.45}
+.ab-rv-cumbadges .cb-lbl{font-size:13.5px;font-weight:900;color:var(--text);white-space:nowrap}
+.ab-rv-cumbadges .cb{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:800;white-space:nowrap}
+.ab-rv-cumbadges .cb b{font-weight:900;font-variant-numeric:tabular-nums}
+.ab-rv-cumbadges .cb.cb-dan{border-color:rgba(34,197,94,.42);background:rgba(34,197,94,.09);color:#4ADE80}
+.ab-rv-cumbadges .cb.cb-ssang{border-color:rgba(245,185,66,.5);background:rgba(245,185,66,.09);color:#F7C455}
+.ab-rv-cumbadges .cb.cb-bok{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.09);color:#7DD3FC}
+.ab-rv-cumbadges .cb.cb-sam{border-color:rgba(192,132,252,.45);background:rgba(192,132,252,.09);color:#D8B4FE}
+[data-theme="light"] .ab-rv-cumbadges .cb.cb-dan{background:#F0FDF4;border-color:rgba(21,128,61,.35);color:#15803D}
+[data-theme="light"] .ab-rv-cumbadges .cb.cb-ssang{background:#FFFBEB;border-color:rgba(180,83,9,.4);color:#92400E}
+[data-theme="light"] .ab-rv-cumbadges .cb.cb-bok{background:#F0F9FF;border-color:rgba(3,105,161,.35);color:#0369A1}
+[data-theme="light"] .ab-rv-cumbadges .cb.cb-sam{background:#FAF5FF;border-color:rgba(126,34,206,.32);color:#7E22CE}
+.ab-rv-cumbadges .cb-note{font-size:13px;font-weight:700;color:var(--dim);line-height:1.45}
 .ab-rv-allcmp{margin-bottom:10px;padding:8px 11px;border-radius:9px;font-size:14px;font-weight:800;color:var(--muted);background:rgba(148,163,184,.10);border:1px solid var(--line);line-height:1.5}
 [data-theme="light"] .ab-rv-allcmp{background:#F1F5F9;color:#334155}
 .ab-rv-rows{display:flex;flex-direction:column;gap:8px}
@@ -2187,7 +2229,7 @@ body::before{
   .ab-rv-lbl{display:inline}
   .ab-rv-badge-cell{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
   .ab-rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ab-rv-badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-rv-badges,.ab-rv-badges-2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ab-rv-fin{white-space:normal;overflow:visible}
 }
 @media (max-width:420px){
@@ -3998,7 +4040,7 @@ body::before{
               <div id="rvDay"></div>
             </div>
           </div>
-          <div class="panel-foot">※ 실제 결과가 확정된 경주만 적중·환수율을 표시합니다(3착커버 = AI 상위 3마 안에 우승마 포함). 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 결과 대기 중</b>으로 비워 둡니다. · 📅 매일 18:31 자동 복기 결과 연동 예정</div>
+          <div class="panel-foot">※ 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 착순 기록이 빠진 경주는 그 배지를 비워 둡니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 결과 대기 중</b>으로 비워 둡니다. · 📅 매일 18:31 자동 복기 결과 연동 예정</div>
         </div>
       </section>
     </div>
@@ -6361,6 +6403,109 @@ function rvBadgeHTML(label, val, sub, cls){
   return '<div class="ab-rv-badge' + (cls ? ' ' + cls : '') + '"><span>' + escHTML(label) + '</span><b>' + escHTML(val) + '</b><small>' + escHTML(sub || '') + '</small></div>';
 }
 
+/* ---------- 복기 배지: 단승·쌍승·복승·삼복승 픽 적중 ----------
+   - 단승 픽 적중: 1착 픽 = 실제 1착 (p1 === a1)
+   - 쌍승 픽 적중: 1착·2착 픽이 순서까지 실제 1·2착과 일치 (p1 === a1 && p2 === a2)
+   - 복승 픽 적중: 실제 1·2착 두 마번이 우리 3번호 안에 모두 포함 (순서 무관)
+   - 삼복승 픽 적중: 실제 1·2·3착 세 마번이 우리 3번호와 완전히 일치 (순서 무관)
+   판단할 수 없는 배지는 null 로 두고, 하나도 적중하지 않으면 '✕ 미적중' */
+var RV_BADGE_DEFS = [
+  { key: 'dan',   label: '단승 픽 적중',   short: '단승 픽',   cls: 'dan' },
+  { key: 'ssang', label: '쌍승 픽 적중',   short: '쌍승 픽',   cls: 'ssang' },
+  { key: 'bok',   label: '복승 픽 적중',   short: '복승 픽',   cls: 'bok' },
+  { key: 'sam',   label: '삼복승 픽 적중', short: '삼복승 픽', cls: 'sam' }
+];
+function rvBadgeFlags(r){
+  if(r && r.badges && typeof r.badges === 'object' && ('dan' in r.badges)) return r.badges;
+  var out = { dan: null, ssang: null, bok: null, sam: null };
+  if(!r) return out;
+  var pt = (r.pick_top3 || []).slice().sort(function(a, b){ return (a.ord || 0) - (b.ord || 0); });
+  var rt = (r.result_top3 || []).slice().sort(function(a, b){ return (a.ord || 0) - (b.ord || 0); });
+  var p = pt.map(function(x){ return Number(x.chul_no); });
+  var am = {};
+  rt.forEach(function(x){ if(x && x.chul_no !== null && x.chul_no !== undefined) am[Number(x.ord)] = Number(x.chul_no); });
+  if(am[1] !== undefined && p.length >= 1) out.dan = (p[0] === am[1]);
+  if(am[1] !== undefined && am[2] !== undefined && p.length >= 2){
+    out.ssang = (p[0] === am[1] && p[1] === am[2]);
+    out.bok = (p.indexOf(am[1]) >= 0 && p.indexOf(am[2]) >= 0);
+  }
+  if(am[1] !== undefined && am[2] !== undefined && am[3] !== undefined && p.length >= 3){
+    var a3 = [am[1], am[2], am[3]].slice().sort(function(x, y){ return x - y; }).join(',');
+    var q3 = p.slice(0, 3).slice().sort(function(x, y){ return x - y; }).join(',');
+    out.sam = (a3 === q3);
+  }
+  return out;
+}
+function rvBadgeCountsFromRows(rows){
+  rows = rows || [];
+  var out = { races: rows.length, races_with_top3: 0, dan: {hits: 0, decided: 0}, ssang: {hits: 0, decided: 0}, bok: {hits: 0, decided: 0}, sam: {hits: 0, decided: 0} };
+  rows.forEach(function(r){
+    var f = rvBadgeFlags(r);
+    RV_BADGE_DEFS.forEach(function(d){
+      var v = f ? f[d.key] : null;
+      if(v === true || v === false){ out[d.key].decided++; if(v) out[d.key].hits++; }
+    });
+    if(r.top3_complete === true || ((r.result_top3 || []).length >= 3)) out.races_with_top3++;
+  });
+  return out;
+}
+function rvDayBadgeCounts(day){
+  if(day && day.badge_counts) return day.badge_counts;
+  return rvBadgeCountsFromRows((day && day.core4) || []);
+}
+function rvBadgeTileHTML(def, stat, totalRaces){
+  var hits = stat && stat.hits != null ? stat.hits : 0;
+  var dec = stat && stat.decided != null ? stat.decided : 0;
+  var sub = '';
+  if(!dec) sub = '실제 1~3착 기록 없음';
+  else {
+    sub = rvPct(hits / dec * 100, 1);
+    if(totalRaces && dec < totalRaces) sub += ' · 실제 1~3착 ' + dec + '/' + totalRaces + '경주 기준';
+  }
+  return '<div class="ab-rv-badge bd-' + def.cls + (hits > 0 ? ' is-hit' : ' is-zero') + '" data-badge="' + def.key + '">' +
+    '<span>' + escHTML(def.label) + '</span><b>' + (dec ? escHTML(hits + '/' + dec) : '—') + '</b><small>' + escHTML(sub) + '</small></div>';
+}
+function rvRowBadgesHTML(r){
+  var f = rvBadgeFlags(r) || {};
+  var out = [], unknown = false;
+  RV_BADGE_DEFS.forEach(function(d){
+    var v = f[d.key];
+    if(v === true) out.push('<span class="badge b-' + d.cls + '" data-badge="' + d.key + '">' + escHTML(d.label) + '</span>');
+    else if(v === null || v === undefined) unknown = true;
+  });
+  if(out.length) return out.join('');
+  if(unknown) return '<span class="badge b-gray rv-miss-badge" data-badge="unknown">기록 없음</span>';
+  return '<span class="badge b-rej rv-miss-badge" data-badge="none">✕ 미적중</span>';
+}
+function rvBadgeInlineCounts(bc){
+  if(!bc) return '';
+  return RV_BADGE_DEFS.map(function(d){
+    var s = bc[d.key] || {};
+    return escHTML(d.short) + ' <b>' + (s.decided ? escHTML(s.hits + '/' + s.decided) : '—') + '</b>';
+  }).join(' · ');
+}
+function rvCumBadgeTilesHTML(bc){
+  return RV_BADGE_DEFS.map(function(d){
+    var s = (bc && bc[d.key]) || {hits: 0, decided: 0};
+    var val = s.decided ? (s.hits + '/' + s.decided) : '—';
+    var sub = s.decided ? rvPct(s.hits / s.decided * 100) : '기록 없음';
+    return '<div class="ab-rv-kpi bd-' + d.cls + '" data-badge="' + d.key + '"><span>' + escHTML(d.label) + '</span><b>' + escHTML(val) + '</b><small>' + escHTML(sub) + '</small></div>';
+  }).join('');
+}
+function rvCumCoverageNote(bc, races){
+  if(!bc || races == null) return '';
+  var n = bc.races_with_top3 != null ? bc.races_with_top3 : null;
+  if(n === null) return '';
+  if(n >= races) return '실제 1~3착 보유 ' + n + '/' + races + '경주 전부';
+  return '실제 1~3착 보유 ' + n + '/' + races + '경주 기준 · 착순 기록이 빠진 ' + (races - n) + '경주는 판단 가능한 배지만 집계';
+}
+function rvCumNoteHTML(bc, races){
+  var note = rvCumCoverageNote(bc, races);
+  return '<div class="ab-rv-cumbadges"><span class="cb-lbl">🏷️ 복기 배지</span><span class="cb-note">' +
+    escHTML('단승 픽 적중 = 1착 픽 = 실제 1착 · 쌍승 픽 적중 = 1·2착 순서 일치 · 복승 픽 적중 = 실제 1·2착이 우리 3번호 안 · 삼복승 픽 적중 = 실제 1·2·3착 = 우리 3번호') +
+    (note ? escHTML(' · ' + note) : '') + '</span></div>';
+}
+
 function rvSelect(date){ RV.sel = String(date); rvRenderDay(); }
 
 function rvSetData(data, source, label){
@@ -6374,34 +6519,36 @@ function rvRenderCum(){
   var d = RV.data; if(!d) return;
   var c = d.cumulative || {};
   var cc = c.core4 || {}, ca = c.all || {};
+  var ccb = cc.badges || null, cab = ca.badges || null;
   var box = rvEl('rvCum');
+  function cumCard(cls, tag, sub, m, bc){
+    return '<div class="ab-rv-cum-card' + (cls ? ' ' + cls : '') + '">' +
+      '<div class="ab-rv-cum-head"><span class="ab-rv-cum-tag">' + tag + '</span><span class="ab-rv-cum-sub">' + escHTML(sub) + '</span></div>' +
+      (bc
+        ? '<div class="ab-rv-kpis">' + rvCumBadgeTilesHTML(bc) + '</div>'
+        : '<div class="ab-rv-kpis" style="grid-template-columns:minmax(0,1fr)">' +
+            rvKpiHTML('적중률', rvPct(m.hit_rate_pct), (m.hits != null ? m.hits + ' / ' + m.races + '경주' : '')) +
+          '</div>') +
+      '<div class="ab-rv-kpis ab-rv-kpis-2">' +
+        rvKpiHTML('환수율', rvPct(m.roi_pct), (m.return != null ? '환수 ' + won(m.return) + '원' : '')) +
+        rvKpiHTML('손익', rvWon(m.net_profit), (m.stake != null ? '베팅 ' + won(m.stake) + '원' : ''), m.net_profit > 0 ? 'up' : (m.net_profit < 0 ? 'down' : '')) +
+      '</div>' +
+      (bc ? rvCumNoteHTML(bc, m.races) : '') +
+      '</div>';
+  }
   if(box){
     box.innerHTML =
-      '<div class="ab-rv-cum-card is-core">' +
-        '<div class="ab-rv-cum-head"><span class="ab-rv-cum-tag">🎯 테스트 누적 · 핵심 4경주</span><span class="ab-rv-cum-sub">' + escHTML((cc.races != null ? cc.races + '경주' : '—') + (c.core4_days != null ? ' · ' + c.core4_days + '경마일' : '')) + '</span></div>' +
-        '<div class="ab-rv-kpis">' +
-          rvKpiHTML('적중률', rvPct(cc.hit_rate_pct), (cc.hits != null ? cc.hits + ' / ' + cc.races + '경주' : '')) +
-          rvKpiHTML('3착커버', rvPct(cc.top3_cover_pct), (cc.top3_cover_hits != null ? cc.top3_cover_hits + ' / ' + cc.races + '경주' : '')) +
-          rvKpiHTML('환수율', rvPct(cc.roi_pct), (cc.return != null ? '환수 ' + won(cc.return) + '원' : '')) +
-          rvKpiHTML('손익', rvWon(cc.net_profit), (cc.stake != null ? '베팅 ' + won(cc.stake) + '원' : ''), cc.net_profit > 0 ? 'up' : (cc.net_profit < 0 ? 'down' : '')) +
-        '</div>' +
-      '</div>' +
-      '<div class="ab-rv-cum-card">' +
-        '<div class="ab-rv-cum-head"><span class="ab-rv-cum-tag">전체 경주</span><span class="ab-rv-cum-sub">' + escHTML((ca.races != null ? ca.races + '경주' : '—') + (c.days != null ? ' · ' + c.days + '경마일' : '')) + '</span></div>' +
-        '<div class="ab-rv-kpis">' +
-          rvKpiHTML('적중률', rvPct(ca.hit_rate_pct), (ca.hits != null ? ca.hits + ' / ' + ca.races + '경주' : '')) +
-          rvKpiHTML('3착커버', rvPct(ca.top3_cover_pct), (ca.top3_cover_hits != null ? ca.top3_cover_hits + ' / ' + ca.races + '경주' : '')) +
-          rvKpiHTML('환수율', rvPct(ca.roi_pct), (ca.return != null ? '환수 ' + won(ca.return) + '원' : '')) +
-          rvKpiHTML('손익', rvWon(ca.net_profit), (ca.stake != null ? '베팅 ' + won(ca.stake) + '원' : ''), ca.net_profit > 0 ? 'up' : (ca.net_profit < 0 ? 'down' : '')) +
-        '</div>' +
-      '</div>';
+      cumCard('is-core', '🎯 테스트 누적 · 핵심 4경주', (cc.races != null ? cc.races + '경주' : '—') + (c.core4_days != null ? ' · ' + c.core4_days + '경마일' : ''), cc, ccb) +
+      cumCard('', '전체 경주', (ca.races != null ? ca.races + '경주' : '—') + (c.days != null ? ' · ' + c.days + '경마일' : ''), ca, cab);
   }
   var de = rvEl('rvCumDelta');
   if(de){
     var dd = c.delta || {};
     var range = (c.date_range && c.date_range.length === 2) ? (c.date_range[0] + ' ~ ' + c.date_range[1]) : '';
-    de.innerHTML = '📊 <b>전체 경주 대비 핵심 4경주</b> — 적중률 ' + escHTML(rvSigned(dd.hit_rate_pp, '%p')) +
-      ' · 3착커버 ' + escHTML(rvSigned(dd.top3_cover_pp, '%p')) + ' · 환수율 ' + escHTML(rvSigned(dd.roi_pp, '%p')) +
+    var bp = dd.badge_pp || {};
+    var badgeTxt = RV_BADGE_DEFS.map(function(b){ return escHTML(b.short) + ' 적중률 ' + escHTML(rvSigned(bp[b.key], '%p')); }).join(' · ');
+    de.innerHTML = '📊 <b>전체 경주 대비 핵심 4경주</b> — ' + (badgeTxt ? badgeTxt + ' · ' : '') +
+      '환수율 ' + escHTML(rvSigned(dd.roi_pp, '%p')) +
       (range ? ' <span class="ab-rv-delta-sub">(테스트 ' + escHTML(range) + ' · 1경주 ' + escHTML(won(d.bet_unit || 10000)) + '원 고정 · 짧은 표본 참고 지표)</span>' : '');
   }
   var gb = rvEl('rvGenBadge');
@@ -6419,7 +6566,7 @@ function rvPendingHTML(day){
   h += '<div class="ab-rv-pending"><span class="ab-rv-pending-ico">⏳</span><div><b>경기 전 · ' + escHTML(day.review_at || '') + ' 자동 복기 예정</b>' +
     '<div class="ab-rv-pending-sub">아직 경주가 열리지 않았습니다. 실제 1~3착과 확정 배당(winOdds)은 경주가 끝난 뒤 18:31 자동 복기에서 채워집니다. 아래는 경주 전 사전 픽입니다.</div></div></div>';
   h += '<div class="ab-rv-rows">';
-  h += '<div class="ab-rv-row ab-rv-row-head"><div class="ab-rv-cell">경주</div><div class="ab-rv-cell">1착 · 2착 · 3착</div><div class="ab-rv-cell">실제 1~3착</div><div class="ab-rv-cell">확정 배당</div><div class="ab-rv-cell">적중 배지</div></div>';
+  h += '<div class="ab-rv-row ab-rv-row-head"><div class="ab-rv-cell">경주</div><div class="ab-rv-cell">1착 · 2착 · 3착</div><div class="ab-rv-cell">실제 1~3착</div><div class="ab-rv-cell">확정 배당</div><div class="ab-rv-cell">복기 배지</div></div>';
   (day.core4 || []).forEach(function(r){
     h += '<div class="ab-rv-row ab-rv-row-pending">';
     h += '<div class="ab-rv-cell ab-rv-race"><span class="ab-rv-lbl">경주</span>' +
@@ -6436,7 +6583,7 @@ function rvPendingHTML(day){
       '</div>';
     h += '<div class="ab-rv-cell ab-rv-result"><span class="ab-rv-lbl">실제 1~3착</span><div class="ab-rv-wait">⏳ 결과 대기 중</div><div class="ab-rv-combo">경주 후 실제 1~3착이 채워집니다</div></div>';
     h += '<div class="ab-rv-cell ab-rv-odds"><span class="ab-rv-lbl">확정 배당</span><div class="ab-rv-wait">⏳ 대기</div><div class="ab-rv-combo">확정 배당(winOdds) 대기</div></div>';
-    h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">적중 배지</span><span class="badge b-wait">⏳ 경기 전</span></div>';
+    h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">복기 배지</span><span class="badge b-wait">⏳ 경기 전</span></div>';
     h += '</div>';
   });
   h += '</div>';
@@ -6452,18 +6599,32 @@ function rvDoneHTML(day){
     '<div class="ab-rv-day-title"><span class="d">' + escHTML(day.date_iso) + ' (' + escHTML(day.weekday || '') + ')</span><span>전체 ' + escHTML(day.races_total) + '경주 (' + escHTML(day.meets_summary || '') + ') 중 핵심 4경주</span></div>' +
     '<span class="badge b-ok">✅ 결과 확정 · 복기 완료</span>' +
     '</div>';
-  h += '<div class="ab-rv-badges">' +
-    rvBadgeHTML('적중', (k.hits != null ? k.hits + '/' + k.races : '—'), rvPct(k.hit_rate_pct), k.hits > 0 ? 'hit' : 'miss') +
-    rvBadgeHTML('3착커버', (k.top3_cover_hits != null ? k.top3_cover_hits + '/' + k.races : '—'), rvPct(k.top3_cover_pct), k.top3_cover_hits === k.races ? 'hit' : '') +
+  // 일별 KPI 요약 바 — 복기 배지 4종 정확 집계(단승·쌍승·복승·삼복승 픽 적중) + 환수율·손익
+  var bc = rvDayBadgeCounts(day);
+  var dayRaces = (bc && bc.races != null) ? bc.races : ((day.core4 || []).length);
+  h += '<div class="ab-rv-badges ab-rv-badgebar">' +
+    RV_BADGE_DEFS.map(function(def){ return rvBadgeTileHTML(def, bc[def.key], dayRaces); }).join('') +
+    '</div>';
+  h += '<div class="ab-rv-badges ab-rv-badges-2">' +
     rvBadgeHTML('환수율', rvPct(k.roi_pct), (k.stake != null ? '베팅 ' + won(k.stake) + '원' : ''), k.roi_pct >= 100 ? 'hit' : '') +
     rvBadgeHTML('손익', rvWon(k.net_profit), (k.return != null ? '환수 ' + won(k.return) + '원' : ''), k.net_profit > 0 ? 'hit' : (k.net_profit < 0 ? 'miss' : '')) +
     '</div>';
-  h += '<div class="ab-rv-allcmp">전체 ' + escHTML(a.races) + '경주 비교 · 적중 ' + escHTML(a.hits) + '/' + escHTML(a.races) + ' (' + escHTML(rvPct(a.hit_rate_pct)) + ') · 3착커버 ' + escHTML(a.top3_cover_hits) + '/' + escHTML(a.races) + ' (' + escHTML(rvPct(a.top3_cover_pct)) + ') · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
+  var ab = day.all_badge_counts || null;
+  if(ab){
+    var abCov = (ab.races_with_top3 != null && ab.races_with_top3 < ab.races)
+      ? ' · 실제 1~3착 보유 ' + escHTML(ab.races_with_top3) + '/' + escHTML(ab.races) + '경주' : '';
+    h += '<div class="ab-rv-allcmp">전체 ' + escHTML(a.races) + '경주 비교 · ' + rvBadgeInlineCounts(ab) + abCov +
+      ' · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
+  } else {
+    h += '<div class="ab-rv-allcmp">전체 ' + escHTML(a.races) + '경주 비교 · 단승 픽 <b>' + escHTML(a.hits) + '/' + escHTML(a.races) + '</b> (' + escHTML(rvPct(a.hit_rate_pct)) + ') · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
+  }
   h += '<div class="ab-rv-rows">';
-  h += '<div class="ab-rv-row ab-rv-row-head"><div class="ab-rv-cell">경주</div><div class="ab-rv-cell">1착 · 2착 · 3착</div><div class="ab-rv-cell">실제 1~3착</div><div class="ab-rv-cell">확정 배당</div><div class="ab-rv-cell">적중 배지</div></div>';
+  h += '<div class="ab-rv-row ab-rv-row-head"><div class="ab-rv-cell">경주</div><div class="ab-rv-cell">1착 · 2착 · 3착</div><div class="ab-rv-cell">실제 1~3착</div><div class="ab-rv-cell">확정 배당</div><div class="ab-rv-cell">복기 배지</div></div>';
   (day.core4 || []).forEach(function(r){
-    var hit = r.hit === 1;
-    h += '<div class="ab-rv-row ' + (hit ? 'is-hit' : 'is-miss') + '">';
+    var fl = rvBadgeFlags(r) || {};
+    var anyHit = false;
+    RV_BADGE_DEFS.forEach(function(def){ if(fl[def.key] === true) anyHit = true; });
+    h += '<div class="ab-rv-row ' + (anyHit ? 'is-hit' : 'is-miss') + '">';
     h += '<div class="ab-rv-cell ab-rv-race"><span class="ab-rv-lbl">경주</span>' +
       '<div class="ab-rv-rc-top"><span class="ab-rv-rank">★' + escHTML(r.rank) + '</span><span class="ab-meet" data-meet="' + escHTML(r.meet) + '">' + escHTML(r.meet) + '</span><b>' + escHTML(r.rc_no) + '경주</b></div>' +
       '<div class="ab-rv-rc-sub">' + (r.rc_dist ? escHTML(r.rc_dist) + 'm · ' : '') + '출전 ' + escHTML(r.n_entries != null ? r.n_entries + '두' : '—') + ' · 이력 커버리지 ' + escHTML(rvPct(r.coverage_pct, 1)) + '</div>' +
@@ -6480,20 +6641,20 @@ function rvDoneHTML(day){
     h += '<div class="ab-rv-combo">3착 <b>' + (p3 ? escHTML(p3.chul_no) + '번' : '—') + '</b>' + (p3 && p3.name ? ' ' + escHTML(p3.name) : '') + '</div>';
     h += '</div>';
     h += '<div class="ab-rv-cell ab-rv-result"><span class="ab-rv-lbl">실제 1~3착</span>';
+    var pickNums = (r.top3 || []).map(function(x){ return Number(x); });
     (r.result_top3 || []).forEach(function(p){
-      var isPick = (p.chul_no === r.pick_no);
+      var isPick = (pickNums.indexOf(Number(p.chul_no)) >= 0);
       h += '<div class="ab-rv-fin' + (isPick ? ' is-pick' : '') + '"><span class="ab-rv-fin-ord">' + escHTML(p.ord) + '착</span><b>' + escHTML(p.chul_no) + '번</b> ' + escHTML(p.hr_name || '—') + (isPick ? ' <span class="ab-rv-fin-tag">픽</span>' : '') + '</div>';
     });
     if(!(r.result_top3 || []).length) h += '<div class="ab-rv-wait">기록 없음</div>';
-    if(r.top3 && r.top3.length) h += '<div class="ab-rv-combo">1~3착: ' + escHTML(r.top3.join(' · ')) + ' → ' + (r.top3_cover === 1 ? '우승마 포함 ✅' : '우승마 미포함 ✕') + '</div>';
+    if(r.top3 && r.top3.length) h += '<div class="ab-rv-combo">우리 1·2·3착 픽 <b>' + escHTML(r.top3.join(' · ')) + '</b></div>';
     h += '</div>';
     h += '<div class="ab-rv-cell ab-rv-odds"><span class="ab-rv-lbl">확정 배당</span>' +
       '<div class="ab-rv-odds-main">우승마 <b>' + escHTML(r.winner_odds) + '배</b></div>' +
       '<div class="ab-rv-combo">1착 <b>' + escHTML(r.pick_odds) + '배</b> · 손익 ' + escHTML(rvWon(r.profit)) + '</div>' +
       '</div>';
-    h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">적중 배지</span>' +
-      '<span class="badge ' + (hit ? 'b-ok' : 'b-rej') + '">' + (hit ? '✅ 적중' : '❌ 미적중') + '</span>' +
-      '<span class="badge ' + (r.top3_cover === 1 ? 'b-data' : 'b-gray') + ' ab-rv-cover-badge">' + (r.top3_cover === 1 ? '🎯 3착커버' : '3착 미커버') + '</span>' +
+    h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">복기 배지</span>' +
+      rvRowBadgesHTML(r) +
       '</div>';
     h += '</div>';
   });

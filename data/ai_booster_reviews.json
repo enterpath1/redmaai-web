@@ -1,14 +1,20 @@
 {
   "schema": "redma_ai_booster_reviews_v1",
   "app": "레드마 AI",
-  "generated_at": "2026-12-24 20:58",
+  "generated_at": "2026-12-24 21:39",
   "bet_unit": 10000,
   "review_time": "18:31",
+  "badge_rule": {
+    "dan": "단승 픽 적중 = 1착 픽 마번이 실제 1착",
+    "ssang": "쌍승 픽 적중 = 1착·2착 픽 마번이 순서까지 실제 1·2착과 일치",
+    "bok": "복승 픽 적중 = 실제 1·2착 두 마번이 우리 1·2·3착 픽 3번호 안에 모두 포함(순서 무관)",
+    "sam": "삼복승 픽 적중 = 실제 1·2·3착 세 마번이 우리 1·2·3착 픽 3번호와 완전히 일치(순서 무관)"
+  },
   "source": {
     "backtest_csv": "work_redma_analyzer/redma_backtest_v2.csv",
     "picks_csv": "work_redma_analyzer/redma_picks_20261225.csv",
     "results_cache": "work_redma_analyzer/cache/results/*.json (실제 1~3착 보강, 선택)",
-    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 20261225 은 아직 경주 전이라 결과를 채우지 않았습니다(자동 복기 예정 2026-12-25 18:31)."
+    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 20261225 은 아직 경주 전이라 결과를 채우지 않았습니다(자동 복기 예정 2026-12-25 18:31)."
   },
   "cumulative": {
     "days": 60,
@@ -26,7 +32,27 @@
       "stake": 2400000,
       "return": 2273000,
       "roi_pct": 94.71,
-      "net_profit": -127000
+      "net_profit": -127000,
+      "badges": {
+        "races": 240,
+        "races_with_top3": 239,
+        "dan": {
+          "hits": 107,
+          "decided": 240
+        },
+        "ssang": {
+          "hits": 37,
+          "decided": 239
+        },
+        "bok": {
+          "hits": 89,
+          "decided": 239
+        },
+        "sam": {
+          "hits": 22,
+          "decided": 239
+        }
+      }
     },
     "all": {
       "races": 990,
@@ -37,12 +63,37 @@
       "stake": 9900000,
       "return": 8587000,
       "roi_pct": 86.74,
-      "net_profit": -1313000
+      "net_profit": -1313000,
+      "badges": {
+        "races": 990,
+        "races_with_top3": 987,
+        "dan": {
+          "hits": 310,
+          "decided": 990
+        },
+        "ssang": {
+          "hits": 89,
+          "decided": 989
+        },
+        "bok": {
+          "hits": 280,
+          "decided": 989
+        },
+        "sam": {
+          "hits": 73,
+          "decided": 987
+        }
+      }
     },
     "delta": {
       "hit_rate_pp": 13.27,
-      "top3_cover_pp": 10.14,
-      "roi_pp": 7.97
+      "roi_pp": 7.97,
+      "badge_pp": {
+        "dan": 13.27,
+        "ssang": 6.48,
+        "bok": 8.93,
+        "sam": 1.81
+      }
     }
   },
   "days": [
@@ -192,8 +243,53 @@
       },
       "delta": {
         "hit_rate_pp": 45.59,
-        "top3_cover_pp": 35.29,
-        "roi_pp": 58.97
+        "roi_pp": 58.97,
+        "badge_pp": {
+          "dan": 45.59,
+          "ssang": 0.0,
+          "bok": 14.71,
+          "sam": 13.24
+        }
+      },
+      "badge_counts": {
+        "races": 4,
+        "races_with_top3": 4,
+        "dan": {
+          "hits": 3,
+          "decided": 4
+        },
+        "ssang": {
+          "hits": 0,
+          "decided": 4
+        },
+        "bok": {
+          "hits": 2,
+          "decided": 4
+        },
+        "sam": {
+          "hits": 1,
+          "decided": 4
+        }
+      },
+      "all_badge_counts": {
+        "races": 17,
+        "races_with_top3": 17,
+        "dan": {
+          "hits": 5,
+          "decided": 17
+        },
+        "ssang": {
+          "hits": 0,
+          "decided": 17
+        },
+        "bok": {
+          "hits": 6,
+          "decided": 17
+        },
+        "sam": {
+          "hits": 2,
+          "decided": 17
+        }
       },
       "core4": [
         {
@@ -264,6 +360,13 @@
             }
           ],
           "core_score": 100.0,
+          "top3_complete": true,
+          "badges": {
+            "dan": true,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -334,6 +437,13 @@
             }
           ],
           "core_score": 88.01,
+          "top3_complete": true,
+          "badges": {
+            "dan": true,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -404,6 +514,13 @@
             }
           ],
           "core_score": 80.3,
+          "top3_complete": true,
+          "badges": {
+            "dan": true,
+            "ssang": false,
+            "bok": true,
+            "sam": true
+          },
           "status": "done"
         },
         {
@@ -474,10 +591,17 @@
             }
           ],
           "core_score": 80.1,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         }
       ],
-      "takeaway": "전체 17경주 대비 핵심 4경주: 적중률 75.0% vs 29.41% (+45.59%p) · 3착커버 100.0% vs 64.71% (+35.29%p) · 환수율 132.5% vs 73.53% (+58.97%p)"
+      "takeaway": "전체 17경주 대비 핵심 4경주: 단승 픽 적중률 75% vs 29.41% (+45.59%p) · 복승 픽 적중률 50% vs 35.29% (+14.71%p) · 삼복승 픽 적중률 25% vs 11.76% (+13.24%p) · 환수율 132.5% vs 73.53% (+58.97%p)"
     },
     {
       "date": "20261219",
@@ -511,8 +635,53 @@
       },
       "delta": {
         "hit_rate_pp": -29.41,
-        "top3_cover_pp": -8.82,
-        "roi_pp": -88.24
+        "roi_pp": -88.24,
+        "badge_pp": {
+          "dan": -29.41,
+          "ssang": -5.88,
+          "bok": 13.24,
+          "sam": 0.0
+        }
+      },
+      "badge_counts": {
+        "races": 4,
+        "races_with_top3": 4,
+        "dan": {
+          "hits": 0,
+          "decided": 4
+        },
+        "ssang": {
+          "hits": 0,
+          "decided": 4
+        },
+        "bok": {
+          "hits": 1,
+          "decided": 4
+        },
+        "sam": {
+          "hits": 0,
+          "decided": 4
+        }
+      },
+      "all_badge_counts": {
+        "races": 17,
+        "races_with_top3": 17,
+        "dan": {
+          "hits": 5,
+          "decided": 17
+        },
+        "ssang": {
+          "hits": 1,
+          "decided": 17
+        },
+        "bok": {
+          "hits": 2,
+          "decided": 17
+        },
+        "sam": {
+          "hits": 0,
+          "decided": 17
+        }
       },
       "core4": [
         {
@@ -583,6 +752,13 @@
             }
           ],
           "core_score": 91.58,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -653,6 +829,13 @@
             }
           ],
           "core_score": 83.44,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -723,6 +906,13 @@
             }
           ],
           "core_score": 68.29,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -793,10 +983,17 @@
             }
           ],
           "core_score": 68.18,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         }
       ],
-      "takeaway": "전체 17경주 대비 핵심 4경주: 적중률 0.0% vs 29.41% (-29.41%p) · 3착커버 50.0% vs 58.82% (-8.82%p) · 환수율 0.0% vs 88.24% (-88.24%p)"
+      "takeaway": "전체 17경주 대비 핵심 4경주: 단승 픽 적중률 0% vs 29.41% (-29.41%p) · 복승 픽 적중률 25% vs 11.76% (+13.24%p) · 삼복승 픽 적중률 0% vs 0% (0.0%p) · 환수율 0% vs 88.24% (-88.24%p)"
     },
     {
       "date": "20261218",
@@ -830,8 +1027,53 @@
       },
       "delta": {
         "hit_rate_pp": 19.12,
-        "top3_cover_pp": 47.06,
-        "roi_pp": 43.97
+        "roi_pp": 43.97,
+        "badge_pp": {
+          "dan": 19.12,
+          "ssang": 19.12,
+          "bok": 20.59,
+          "sam": 0.0
+        }
+      },
+      "badge_counts": {
+        "races": 4,
+        "races_with_top3": 4,
+        "dan": {
+          "hits": 1,
+          "decided": 4
+        },
+        "ssang": {
+          "hits": 1,
+          "decided": 4
+        },
+        "bok": {
+          "hits": 2,
+          "decided": 4
+        },
+        "sam": {
+          "hits": 0,
+          "decided": 4
+        }
+      },
+      "all_badge_counts": {
+        "races": 17,
+        "races_with_top3": 16,
+        "dan": {
+          "hits": 1,
+          "decided": 17
+        },
+        "ssang": {
+          "hits": 1,
+          "decided": 17
+        },
+        "bok": {
+          "hits": 5,
+          "decided": 17
+        },
+        "sam": {
+          "hits": 0,
+          "decided": 16
+        }
       },
       "core4": [
         {
@@ -902,6 +1144,13 @@
             }
           ],
           "core_score": 76.74,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -972,6 +1221,13 @@
             }
           ],
           "core_score": 73.31,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1042,6 +1298,13 @@
             }
           ],
           "core_score": 70.89,
+          "top3_complete": true,
+          "badges": {
+            "dan": true,
+            "ssang": true,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1112,10 +1375,17 @@
             }
           ],
           "core_score": 65.46,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         }
       ],
-      "takeaway": "전체 17경주 대비 핵심 4경주: 적중률 25.0% vs 5.88% (+19.12%p) · 3착커버 100.0% vs 52.94% (+47.06%p) · 환수율 57.5% vs 13.53% (+43.97%p)"
+      "takeaway": "전체 17경주 대비 핵심 4경주: 단승 픽 적중률 25% vs 5.88% (+19.12%p) · 복승 픽 적중률 50% vs 29.41% (+20.59%p) · 삼복승 픽 적중률 0% vs 0% (0.0%p) · 환수율 57.5% vs 13.53% (+43.97%p)"
     },
     {
       "date": "20261213",
@@ -1149,8 +1419,53 @@
       },
       "delta": {
         "hit_rate_pp": 1.47,
-        "top3_cover_pp": -8.82,
-        "roi_pp": -11.62
+        "roi_pp": -11.62,
+        "badge_pp": {
+          "dan": 1.47,
+          "ssang": 13.24,
+          "bok": 8.82,
+          "sam": 0.0
+        }
+      },
+      "badge_counts": {
+        "races": 4,
+        "races_with_top3": 4,
+        "dan": {
+          "hits": 1,
+          "decided": 4
+        },
+        "ssang": {
+          "hits": 1,
+          "decided": 4
+        },
+        "bok": {
+          "hits": 2,
+          "decided": 4
+        },
+        "sam": {
+          "hits": 0,
+          "decided": 4
+        }
+      },
+      "all_badge_counts": {
+        "races": 17,
+        "races_with_top3": 17,
+        "dan": {
+          "hits": 4,
+          "decided": 17
+        },
+        "ssang": {
+          "hits": 2,
+          "decided": 17
+        },
+        "bok": {
+          "hits": 7,
+          "decided": 17
+        },
+        "sam": {
+          "hits": 0,
+          "decided": 17
+        }
       },
       "core4": [
         {
@@ -1221,6 +1536,13 @@
             }
           ],
           "core_score": 86.92,
+          "top3_complete": true,
+          "badges": {
+            "dan": true,
+            "ssang": true,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1291,6 +1613,13 @@
             }
           ],
           "core_score": 76.4,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1361,6 +1690,13 @@
             }
           ],
           "core_score": 73.78,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1431,10 +1767,17 @@
             }
           ],
           "core_score": 72.15,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         }
       ],
-      "takeaway": "전체 17경주 대비 핵심 4경주: 적중률 25.0% vs 23.53% (+1.47%p) · 3착커버 50.0% vs 58.82% (-8.82%p) · 환수율 62.5% vs 74.12% (-11.62%p)"
+      "takeaway": "전체 17경주 대비 핵심 4경주: 단승 픽 적중률 25% vs 23.53% (+1.47%p) · 복승 픽 적중률 50% vs 41.18% (+8.82%p) · 삼복승 픽 적중률 0% vs 0% (0.0%p) · 환수율 62.5% vs 74.12% (-11.62%p)"
     },
     {
       "date": "20261212",
@@ -1468,8 +1811,53 @@
       },
       "delta": {
         "hit_rate_pp": 8.82,
-        "top3_cover_pp": 23.53,
-        "roi_pp": 16.03
+        "roi_pp": 16.03,
+        "badge_pp": {
+          "dan": 8.82,
+          "ssang": 7.35,
+          "bok": 27.94,
+          "sam": -11.76
+        }
+      },
+      "badge_counts": {
+        "races": 4,
+        "races_with_top3": 4,
+        "dan": {
+          "hits": 2,
+          "decided": 4
+        },
+        "ssang": {
+          "hits": 1,
+          "decided": 4
+        },
+        "bok": {
+          "hits": 3,
+          "decided": 4
+        },
+        "sam": {
+          "hits": 0,
+          "decided": 4
+        }
+      },
+      "all_badge_counts": {
+        "races": 17,
+        "races_with_top3": 17,
+        "dan": {
+          "hits": 7,
+          "decided": 17
+        },
+        "ssang": {
+          "hits": 3,
+          "decided": 17
+        },
+        "bok": {
+          "hits": 8,
+          "decided": 17
+        },
+        "sam": {
+          "hits": 2,
+          "decided": 17
+        }
       },
       "core4": [
         {
@@ -1540,6 +1928,13 @@
             }
           ],
           "core_score": 89.62,
+          "top3_complete": true,
+          "badges": {
+            "dan": true,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1610,6 +2005,13 @@
             }
           ],
           "core_score": 80.75,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1680,6 +2082,13 @@
             }
           ],
           "core_score": 77.47,
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         },
         {
@@ -1750,10 +2159,17 @@
             }
           ],
           "core_score": 75.61,
+          "top3_complete": true,
+          "badges": {
+            "dan": true,
+            "ssang": true,
+            "bok": true,
+            "sam": false
+          },
           "status": "done"
         }
       ],
-      "takeaway": "전체 17경주 대비 핵심 4경주: 적중률 50.0% vs 41.18% (+8.82%p) · 3착커버 100.0% vs 76.47% (+23.53%p) · 환수율 122.5% vs 106.47% (+16.03%p)"
+      "takeaway": "전체 17경주 대비 핵심 4경주: 단승 픽 적중률 50% vs 41.18% (+8.82%p) · 복승 픽 적중률 75% vs 47.06% (+27.94%p) · 삼복승 픽 적중률 0% vs 11.76% (-11.76%p) · 환수율 122.5% vs 106.47% (+16.03%p)"
     }
   ]
 }
