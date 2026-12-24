@@ -2241,6 +2241,160 @@ body::before{
   .ab-rv-kpi b{font-size:18px}
   .ab-rv-badge b{font-size:20px}
 }
+/* ===== 📖 레드마 AI 분석 사용 가이드 (접기·펼치기 카드) ===== */
+.ab-guide{border-radius:16px;margin-bottom:14px;overflow:hidden;min-width:0;background:linear-gradient(180deg,#172136 0%,#111A2C 100%);border:1px solid rgba(245,185,66,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
+[data-theme="light"] .ab-guide{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border:1px solid rgba(180,83,9,.42);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.07), 0 3px 0 rgba(15,23,42,.14), 0 5px 8px rgba(15,23,42,.10)}
+.ab-guide-sum{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:13px 16px;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none;background:linear-gradient(135deg,rgba(225,29,72,.22),rgba(245,185,66,.12) 60%,rgba(245,185,66,.04));transition:background .15s ease}
+.ab-guide-sum::-webkit-details-marker{display:none}
+.ab-guide-sum:hover{background:linear-gradient(135deg,rgba(225,29,72,.30),rgba(245,185,66,.16) 60%,rgba(245,185,66,.06))}
+.ab-guide-sum:focus-visible{outline:2px solid var(--gold-2);outline-offset:-3px}
+[data-theme="light"] .ab-guide-sum{background:linear-gradient(135deg,rgba(225,29,72,.10),rgba(245,185,66,.18) 60%,#FFFFFF)}
+[data-theme="light"] .ab-guide-sum:hover{background:linear-gradient(135deg,rgba(225,29,72,.14),rgba(245,185,66,.24) 60%,#FFFFFF)}
+.ab-guide[open] .ab-guide-sum{border-bottom:1px solid rgba(245,185,66,.26)}
+[data-theme="light"] .ab-guide[open] .ab-guide-sum{border-bottom-color:rgba(180,83,9,.22)}
+.ab-guide-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;line-height:1;background:linear-gradient(180deg,#F7C455 0%,#D99A1F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(150,90,0,.45), 0 2px 0 rgba(126,83,8,.8)}
+.ab-guide-head{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ab-guide-title{font-size:19px;font-weight:900;letter-spacing:-.01em;color:var(--text);line-height:1.3}
+.ab-guide-sub{font-size:14px;font-weight:700;color:var(--muted);line-height:1.4}
+.ab-guide-toggle{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 13px;min-height:38px;border-radius:999px;font-size:14px;font-weight:900;white-space:nowrap;line-height:1.2;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.5);color:var(--gold-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+[data-theme="light"] .ab-guide-toggle{background:#FEF3C7;border-color:rgba(180,83,9,.4);color:#92400E;box-shadow:inset 0 1px 0 #FFFFFF}
+.ab-guide[open] .ab-gt-closed{display:none}
+.ab-guide:not([open]) .ab-gt-open{display:none}
+.ab-guide-body{padding:14px 16px 16px;min-width:0}
+.ab-gd-lead{margin:0 0 12px;padding:10px 13px;border-radius:12px;font-size:14.5px;line-height:1.65;font-weight:700;background:rgba(245,185,66,.09);border:1px solid rgba(245,185,66,.34);color:#FDE68A}
+[data-theme="light"] .ab-gd-lead{background:#FFF8E6;border-color:rgba(180,83,9,.32);color:#7C2D12}
+.ab-gd-lead b{font-weight:900;color:#FFF7D6}
+[data-theme="light"] .ab-gd-lead b{color:#7C2D12}
+.ab-gd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;min-width:0}
+.ab-gd-wide{grid-column:1 / -1}
+.ab-gd-card{border-radius:14px;padding:13px 15px 14px;min-width:0;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+[data-theme="light"] .ab-gd-card{background:#F8FAFC;border-color:rgba(15,23,42,.12)}
+.ab-gd-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 3px;font-size:17px;font-weight:900;color:var(--text);letter-spacing:-.01em;line-height:1.35}
+.ab-gd-num{flex:0 0 auto;font-size:21px;font-weight:900;line-height:1;color:var(--gold-2)}
+[data-theme="light"] .ab-gd-num{color:#B45309}
+.ab-gd-card-sub{margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--dim);line-height:1.5}
+.ab-gd-p{margin:0 0 8px;font-size:14.5px;line-height:1.65;color:var(--muted);font-weight:600}
+.ab-gd-p b{color:var(--text);font-weight:900}
+.ab-gd-code{display:inline-block;padding:1px 6px;border-radius:6px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;font-weight:800;line-height:1.45;color:var(--text);background:rgba(148,163,184,.16);border:1px solid var(--line-2);word-break:break-word}
+[data-theme="light"] .ab-gd-code{background:#EEF2F7;border-color:rgba(15,23,42,.16)}
+.ab-gd-tl{display:flex;flex-direction:column;gap:9px;min-width:0}
+.ab-gd-step{display:grid;grid-template-columns:106px minmax(0,1fr);gap:6px 12px;align-items:start;padding:10px 11px;border-radius:12px;min-width:0;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+[data-theme="light"] .ab-gd-step{background:#FFFFFF;border-color:rgba(15,23,42,.10)}
+.ab-gd-when{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:5px 8px;border-radius:9px;font-size:13.5px;font-weight:900;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ab-gd-when.w-pre{background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.5);color:#FCD34D}
+.ab-gd-when.w-t10{background:rgba(225,29,72,.16);border:1px solid rgba(225,29,72,.45);color:#FDA4AF}
+.ab-gd-when.w-t8{background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.42);color:#5EEAD4}
+.ab-gd-when.w-rev{background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.45);color:#93C5FD}
+[data-theme="light"] .ab-gd-when.w-pre{background:#FEF3C7;color:#92400E;border-color:rgba(180,83,9,.35)}
+[data-theme="light"] .ab-gd-when.w-t10{background:#FFE4E6;color:#BE123C;border-color:rgba(225,29,72,.3)}
+[data-theme="light"] .ab-gd-when.w-t8{background:#CCFBF1;color:#0F766E;border-color:rgba(13,148,136,.3)}
+[data-theme="light"] .ab-gd-when.w-rev{background:#DBEAFE;color:#1D4ED8;border-color:rgba(29,78,216,.28)}
+.ab-gd-step-body{min-width:0;font-size:14.5px;line-height:1.65;color:var(--muted);font-weight:600}
+.ab-gd-step-body b{color:var(--text);font-weight:900}
+.ab-gd-step-title{display:block;margin-bottom:1px;font-size:15.5px;font-weight:900;color:var(--text);line-height:1.4}
+.ab-gd-cond{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.ab-gd-cond-row{display:flex;align-items:flex-start;gap:8px;min-width:0;font-size:14.5px;line-height:1.55;color:var(--muted);font-weight:600}
+.ab-gd-cond-tag{flex:0 0 auto;margin-top:1px;padding:2px 8px;border-radius:7px;font-size:13px;font-weight:900;white-space:nowrap;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.4);color:#5EEAD4}
+[data-theme="light"] .ab-gd-cond-tag{background:#CCFBF1;border-color:rgba(13,148,136,.3);color:#0F766E}
+.ab-gd-cond-row b{color:var(--text);font-weight:900}
+.ab-gd-formula{margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(245,185,66,.07);border:1px solid rgba(245,185,66,.32)}
+[data-theme="light"] .ab-gd-formula{background:#FFF8E6;border-color:rgba(180,83,9,.28)}
+.ab-gd-formula-h{margin:0 0 7px;font-size:14.5px;font-weight:900;line-height:1.45;color:var(--gold-2)}
+[data-theme="light"] .ab-gd-formula-h{color:#92400E}
+.ab-gd-wrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line)}
+.ab-gd-formula-h + .ab-gd-wrow{border-top:none;padding-top:0}
+.ab-gd-wpct{display:inline-flex;align-items:center;justify-content:center;padding:3px 0;border-radius:8px;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;color:#1B1303;background:linear-gradient(180deg,#F7C455,#D99A1F);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 rgba(126,83,8,.65)}
+.ab-gd-wtxt{min-width:0;font-size:14px;line-height:1.5;color:var(--muted);font-weight:600}
+.ab-gd-wtxt b{display:block;font-size:14.5px;color:var(--text);font-weight:900}
+.ab-gd-note{margin:9px 0 0;padding:8px 11px;border-radius:10px;font-size:13.5px;line-height:1.6;font-weight:700;color:var(--dim);background:rgba(148,163,184,.08);border:1px dashed var(--line-2);overflow-wrap:anywhere}
+[data-theme="light"] .ab-gd-note{background:#FFFFFF;color:#475569;border-color:rgba(15,23,42,.16)}
+.ab-gd-note b{color:var(--muted);font-weight:900}
+[data-theme="light"] .ab-gd-note b{color:#0F172A}
+.ab-gd-sub-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 6px;font-size:14.5px;font-weight:900;color:var(--text);line-height:1.4}
+.ab-gd-card-sub + .ab-gd-sub-h{margin-top:4px}
+.ab-gd-blist{display:flex;flex-direction:column;min-width:0}
+.ab-gd-brow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px 9px;padding:6px 0;border-top:1px dashed var(--line);min-width:0}
+.ab-gd-brow:first-child{border-top:none;padding-top:0}
+.ab-gd-brow .badge{flex:0 0 auto}
+.ab-gd-bdesc{flex:1 1 180px;min-width:0;font-size:14px;line-height:1.55;color:var(--muted);font-weight:600}
+.ab-gd-bdesc b{color:var(--text);font-weight:900}
+.ab-gd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+.ab-gd-mini{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 9px;border-radius:8px;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+[data-theme="light"] .ab-gd-mini{background:#FFFFFF;border-color:rgba(15,23,42,.12)}
+.ab-gd-mini b{color:var(--gold-2);font-weight:900}
+.ab-gd-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;min-width:0}
+.ab-gd-list li{position:relative;min-width:0;padding-left:20px;font-size:14px;line-height:1.62;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.ab-gd-list li::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#E11D48,#F5B942)}
+.ab-gd-list li b{color:var(--text);font-weight:900}
+.ab-gd-sig{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ab-gd-sigrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:6px 10px;border-radius:9px;min-width:0;font-size:13.5px;line-height:1.55;font-weight:600;color:var(--muted)}
+.ab-gd-sigrow b{font-weight:900;white-space:nowrap}
+.ab-gd-sigrow span{flex:1 1 180px;min-width:0}
+.ab-gd-sigrow span b{color:var(--text)}
+.ab-gd-sigrow.drop{background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.35)}
+.ab-gd-sigrow.drop > b{color:#5EEAD4}
+.ab-gd-sigrow.rise{background:rgba(245,185,66,.10);border:1px solid rgba(245,185,66,.4)}
+.ab-gd-sigrow.rise > b{color:#FCD34D}
+[data-theme="light"] .ab-gd-sigrow.drop{background:#F0FDFA;border-color:rgba(13,148,136,.3)}
+[data-theme="light"] .ab-gd-sigrow.drop > b{color:#0F766E}
+[data-theme="light"] .ab-gd-sigrow.rise{background:#FFF8E6;border-color:rgba(180,83,9,.32)}
+[data-theme="light"] .ab-gd-sigrow.rise > b{color:#92400E}
+.ab-gd-foot{margin:12px 0 0;font-size:13.5px;line-height:1.55;font-weight:700;color:var(--dim);text-align:center}
+.ab-gd-foot b{color:var(--muted);font-weight:900}
+[data-theme="light"] .ab-gd-foot b{color:#334155}
+@media (max-width:980px){
+  .ab-gd-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .ab-guide-sum{padding:12px 13px;gap:8px 10px}
+  .ab-guide-ico{width:36px;height:36px;font-size:19px;border-radius:10px}
+  .ab-guide-title{font-size:17.5px}
+  .ab-guide-sub{font-size:13.5px}
+  .ab-guide-toggle{padding:7px 11px;font-size:13.5px;min-height:36px}
+  .ab-guide-body{padding:12px 11px 13px}
+  .ab-gd-card{padding:12px 12px 13px}
+  .ab-gd-card-h{font-size:16.5px}
+  .ab-gd-step{grid-template-columns:1fr;gap:6px}
+  .ab-gd-when{justify-self:start}
+  .ab-gd-wrow{grid-template-columns:48px minmax(0,1fr)}
+}
+
+/* ===== 🤖 레드마 AI 분석 — 좌측 트리 서브메뉴 & 한 번에 한 섹션만 ===== */
+.aisec{display:none}
+.aisec.active{display:block}
+.aisec#aisec-bt > .ab-sec-head:first-child,
+.aisec#aisec-picks > .ab-sec-head:first-child,
+.aisec#aisec-t10 > .ab-sec-head:first-child,
+.aisec#aisec-cfg > .ab-sec-head:first-child,
+.aisec#aisec-rv > .ab-sec-head:first-child{margin-top:8px}
+.ai-sub[hidden]{display:none!important}
+/* PC: 사이드바 안쪽 들여쓰기 트리 */
+.ai-sub-tree{display:flex;flex-direction:column;gap:3px;margin:1px 0 7px 13px;padding:3px 0 3px 11px;border-left:1.5px solid rgba(148,163,184,.36);min-width:0}
+.side-sub-btn{position:relative;display:flex;align-items:center;gap:6px;width:100%;min-height:34px;padding:7px 9px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.3;text-align:left;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.side-sub-btn:hover{color:#E2E8F0;background:rgba(255,255,255,.05)}
+.side-sub-btn.active{background:linear-gradient(135deg,rgba(245,185,66,.22),rgba(225,29,72,.12));color:#FFF7E6;border-color:rgba(245,185,66,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(3,6,12,.7)}
+.side-sub-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:1px}
+.ai-sub-tree .side-sub-btn::before{content:"";position:absolute;left:-12px;top:50%;width:9px;height:1.5px;margin-top:-.75px;background:rgba(148,163,184,.36)}
+.ai-sub-tree .side-sub-btn.active::before{background:rgba(245,185,66,.75)}
+[data-theme="light"] .ai-sub-tree{border-left-color:rgba(15,23,42,.18)}
+[data-theme="light"] .ai-sub-tree .side-sub-btn::before{background:rgba(15,23,42,.18)}
+[data-theme="light"] .side-sub-btn{color:#475569}
+[data-theme="light"] .side-sub-btn:hover{color:#0F172A;background:#F1F5F9}
+[data-theme="light"] .side-sub-btn.active{background:linear-gradient(135deg,#FFF3D6,#FFE7EA);color:#7C2D12;border-color:rgba(180,83,9,.5);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.12)}
+[data-theme="light"] .ai-sub-tree .side-sub-btn.active::before{background:rgba(180,83,9,.7)}
+/* 모바일 서브내비 칩: 기본 숨김, <=980px 에서만 표시 */
+.ai-sub-chips{display:none}
+@media (max-width:980px){
+  .ai-sub-tree{display:none}
+  .ai-sub-chips:not([hidden]){display:flex;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -2px;padding:0 2px 2px;width:100%;min-width:0}
+  .ai-sub-chips::-webkit-scrollbar{display:none}
+  .ai-sub-chips .side-sub-chip{flex:0 0 auto;width:auto;min-height:38px;padding:7px 12px;border-radius:999px;font-size:14.5px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line-2);white-space:nowrap}
+  .ai-sub-chips .side-sub-chip::before{display:none}
+  .ai-sub-chips .side-sub-chip.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;border-color:transparent;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(126,83,8,.7)}
+  [data-theme="light"] .ai-sub-chips .side-sub-chip{background:#FFFFFF;color:#475569;border-color:rgba(15,23,42,.16)}
+  [data-theme="light"] .ai-sub-chips .side-sub-chip.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;border-color:rgba(180,83,9,.4)}
+}
+
 </style>
 
 <script>
@@ -2956,10 +3110,26 @@ body::before{
       <button class="side-btn" data-atab="4" onclick="switchAdminTab(4)"><span class="num">04</span>📰 보드판·공지</button>
       <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">05</span>💬 라이브 토론·신고</button>
       <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">06</span>📞 전화 픽 (T-8)</button>
-      <button class="side-btn" data-atab="9" onclick="switchAdminTab(9)"><span class="num">🤖</span>레드마 AI 분석</button>
+      <button class="side-btn" data-atab="9" onclick="switchAdminTab(9)" aria-controls="aiSubNav" aria-expanded="false"><span class="num">🤖</span>레드마 AI 분석</button>
+      <div class="ai-sub ai-sub-tree" id="aiSubNav" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
+        <button type="button" class="side-sub-btn" data-aisec="guide" onclick="switchAiSection('guide')">📖 사용 가이드</button>
+        <button type="button" class="side-sub-btn" data-aisec="bt" onclick="switchAiSection('bt')">📊 백테스트 요약</button>
+        <button type="button" class="side-sub-btn active" data-aisec="picks" onclick="switchAiSection('picks')">🏇 경주 예측 번호</button>
+        <button type="button" class="side-sub-btn" data-aisec="t10" onclick="switchAiSection('t10')">⏱️ 현장 T-10 체크</button>
+        <button type="button" class="side-sub-btn" data-aisec="cfg" onclick="switchAiSection('cfg')">⚙️ 변수·설정</button>
+        <button type="button" class="side-sub-btn" data-aisec="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑</button>
+      </div>
       <button class="side-btn" data-atab="7" onclick="switchAdminTab(7)"><span class="num">📘</span>사용 설명서</button>
       <button class="side-btn" data-atab="8" onclick="switchAdminTab(8)"><span class="num">🔑</span>아이디 개설하기</button>
     </nav>
+    <div class="ai-sub ai-sub-chips" id="aiSubChips" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
+      <button type="button" class="side-sub-btn side-sub-chip" data-aisec="guide" onclick="switchAiSection('guide')">📖 사용 가이드</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-aisec="bt" onclick="switchAiSection('bt')">📊 백테스트 요약</button>
+      <button type="button" class="side-sub-btn side-sub-chip active" data-aisec="picks" onclick="switchAiSection('picks')">🏇 경주 예측 번호</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-aisec="t10" onclick="switchAiSection('t10')">⏱️ 현장 T-10 체크</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-aisec="cfg" onclick="switchAiSection('cfg')">⚙️ 변수·설정</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-aisec="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑</button>
+    </div>
     <div class="side-foot">
       <div class="side-note"><b>실시간 저장</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
       <button class="btn btn-dark btn-sm side-back" onclick="closeAdmin()">← 공개 사이트 보기</button>
@@ -3793,12 +3963,156 @@ body::before{
           <span class="ab-meta-item">🏷️ <b>모델</b> <span id="abVersion">—</span></span>
         </div>
 
+        <!-- ===== 📖 레드마 AI 분석 사용 가이드 (접기·펼치기 카드 · 좌측 트리 '📖 사용 가이드') ===== -->
+        <div class="aisec" data-aisec="guide" id="aisec-guide">
+        <details class="ab-guide" id="abGuide" open>
+          <summary class="ab-guide-sum" aria-label="📖 레드마 AI 분석 사용 가이드 — 운영 흐름 · 핵심 4경주 · 복기 배지 읽는 법">
+            <span class="ab-guide-ico" aria-hidden="true">📖</span>
+            <span class="ab-guide-head">
+              <span class="ab-guide-title">레드마 AI 분석 사용 가이드</span>
+              <span class="ab-guide-sub">운영 흐름 · 핵심 4경주 · 복기 배지 읽는 법</span>
+            </span>
+            <span class="ab-guide-toggle"><span class="ab-gt-open">가이드 접기 ▴</span><span class="ab-gt-closed">가이드 펼치기 ▾</span></span>
+          </summary>
+          <div class="ab-guide-body">
+            <p class="ab-gd-lead">📌 레드마 AI 분석은 <b>하루 딱 4경주</b>만 골라 경주 전에 확인하고, 경주가 끝나면 실제 결과로 다시 복기하는 관리자 전용 화면입니다. 왼쪽 <b>🤖 레드마 AI 분석</b> 아래 트리에서 보고 싶은 항목(<b>📖 사용 가이드 · 📊 백테스트 요약 · 🏇 경주 예측 번호 · ⏱️ 현장 T-10 체크 · ⚙️ 변수·설정 · 📋 일별 결과 브리핑</b>)을 하나만 누르면 그 항목만 화면에 보입니다. 아래 <b>① ~ ⑤</b> 순서대로 보시면 운영 흐름이 한눈에 들어옵니다.</p>
+            <div class="ab-gd-grid">
+
+              <section class="ab-gd-card ab-gd-wide" aria-labelledby="abGdH1">
+                <h3 class="ab-gd-card-h" id="abGdH1"><span class="ab-gd-num">①</span>하루 딱 4경주 운영 타임라인</h3>
+                <p class="ab-gd-card-sub">경주 전 선별 → T-10 현장 체크 → T-8 전화 픽 → 18:31 자동 복기</p>
+                <div class="ab-gd-tl">
+                  <div class="ab-gd-step">
+                    <span class="ab-gd-when w-pre">경주 전</span>
+                    <div class="ab-gd-step-body">
+                      <div class="ab-gd-step-title">핵심 4경주 자동 선별</div>
+                      그날 경주 중 자격을 갖춘 경주만 골라 <b>핵심 4경주</b>로 표시합니다. <b>★1 ~ ★4</b> 번호는 발주 시각 순서가 아니라 <b>AI 추천 신뢰도 점수(<code class="ab-gd-code">core_score</code>) 순서</b>입니다. 왼쪽 <b>🏇 경주 예측 번호</b> 화면에서 <b>🎯 오늘의 핵심 4경주만 보기</b>를 누르면 오늘 볼 4경주만 깔끔하게 남습니다.
+                    </div>
+                  </div>
+                  <div class="ab-gd-step">
+                    <span class="ab-gd-when w-t10">T-15 ~ T-10</span>
+                    <div class="ab-gd-step-body">
+                      <div class="ab-gd-step-title">3. 현장 T-10 빠른 체크 입력 → 💾 저장</div>
+                      현장 직원이 발주 10분 전까지 왼쪽 <b>⏱️ 현장 T-10 체크</b> 화면에서 ① 예시장 컨디션(1~5점) ② 당일 확정 마체중 급변(<b>±10kg</b>) ③ 실시간 배당 이상 징후 ④ 현장 주로 한 줄 메모 ⑤ 5~10초 예시장 영상 ⑥ T-10 배당판 사진(선택: T-20 비교 사진)을 넣고 <b>💾 저장</b>을 누릅니다.
+                    </div>
+                  </div>
+                  <div class="ab-gd-step">
+                    <span class="ab-gd-when w-t8">T-8</span>
+                    <div class="ab-gd-step-body">
+                      <div class="ab-gd-step-title">구독자 전화 픽 발송</div>
+                      발주 8분 전, 구독자에게 전화로 픽을 전합니다. 전화에서는 <b>1착 · 2착 · 3착</b> 번호 세 개만 간결하게 전달하고 긴 설명은 넣지 않습니다. 문구와 예약 시각은 <b>06 📞 전화 픽 (T-8)</b> 탭에서 저장합니다.
+                    </div>
+                  </div>
+                  <div class="ab-gd-step">
+                    <span class="ab-gd-when w-rev">18:31</span>
+                    <div class="ab-gd-step-body">
+                      <div class="ab-gd-step-title">공식 성적표로 자동 복기 → 6. 일별 결과 브리핑</div>
+                      매일 18:31, 경주가 끝나면 한국마사회 공식 성적표(<code class="ab-gd-code">race.kra.co.kr</code>)를 기준으로 실제 1~3착과 <b>확정 배당</b>까지 자동 복기합니다. 결과는 왼쪽 <b>📋 일별 결과 브리핑</b>에 날짜별로 쌓이고, <b>핵심 4경주 누적</b>과 <b>전체 경주</b>를 나란히 비교할 수 있습니다.
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="ab-gd-card" aria-labelledby="abGdH2">
+                <h3 class="ab-gd-card-h" id="abGdH2"><span class="ab-gd-num">②</span>핵심 4경주 선정 기준</h3>
+                <p class="ab-gd-card-sub">경주 전에 알 수 있는 값만으로 고릅니다 — 착순·배당 같은 결과는 쓰지 않습니다</p>
+                <div class="ab-gd-cond">
+                  <div class="ab-gd-cond-row"><span class="ab-gd-cond-tag">자격 ①</span><span>이력 커버리지 <b>50% 이상</b> — 출전마 중 과거 데이터가 있는 말의 비율</span></div>
+                  <div class="ab-gd-cond-row"><span class="ab-gd-cond-tag">자격 ②</span><span>1순위로 뽑힌 말이 <b>과거 이력 보유</b></span></div>
+                </div>
+                <p class="ab-gd-note" style="margin-top:0">신마가 많아 이력이 부족한 혼전 경주는 자격에서 제외합니다.</p>
+                <div class="ab-gd-formula">
+                  <p class="ab-gd-formula-h">🎯 core_score = 100 × ( 아래 세 가지 합 )</p>
+                  <div class="ab-gd-wrow"><span class="ab-gd-wpct">45%</span><div class="ab-gd-wtxt"><b>이력 커버리지</b>출전마 중 과거 이력이 있는 말의 비율이 높을수록</div></div>
+                  <div class="ab-gd-wrow"><span class="ab-gd-wpct">35%</span><div class="ab-gd-wtxt"><b>1·2위 승률 격차</b>1순위와 2순위의 승률 차이가 클수록 (최대 50%p)</div></div>
+                  <div class="ab-gd-wrow"><span class="ab-gd-wpct">20%</span><div class="ab-gd-wtxt"><b>1위 승률</b>1순위마의 승률이 높을수록 (최대 60%)</div></div>
+                </div>
+                <p class="ab-gd-note">자격 경주 중 <code class="ab-gd-code">core_score</code> <b>상위 4경주</b>가 그날의 핵심 4경주가 됩니다. <b>★1 ~ ★4</b>가 이 점수 순위입니다.</p>
+              </section>
+
+              <section class="ab-gd-card" aria-labelledby="abGdH3">
+                <h3 class="ab-gd-card-h" id="abGdH3"><span class="ab-gd-num">③</span>1착 · 2착 · 3착 표기와 복기 배지 읽는 법</h3>
+                <p class="ab-gd-card-sub">사전 표기는 어디서나 1착 · 2착 · 3착 — 베팅 승식은 이용자가 자유롭게 고릅니다</p>
+                <p class="ab-gd-p">왼쪽 <b>🏇 경주 예측 번호</b> 화면의 예측 번호는 인기 순(마번 순)이 아니라 <b>AI가 계산한 보정 승률이 높은 순서</b>로 <b>1착 · 2착 · 3착</b> 세 번호를 적습니다.</p>
+                <div class="ab-gd-sub-h">🏷️ 복기 배지 읽는 법 — 적중 배지 4종 + ✕ 미적중 · 경주 후 <b>📋 일별 결과 브리핑</b>에서 확인</div>
+                <div class="ab-gd-blist">
+                  <div class="ab-gd-brow"><span class="badge b-dan">단승 픽 적중</span><span class="ab-gd-bdesc">우리 <b>1착</b> 픽이 실제 1착과 같음</span></div>
+                  <div class="ab-gd-brow"><span class="badge b-ssang">쌍승 픽 적중</span><span class="ab-gd-bdesc">우리 <b>1착 · 2착</b> 픽이 실제 1·2착과 <b>순서까지</b> 같음</span></div>
+                  <div class="ab-gd-brow"><span class="badge b-bok">복승 픽 적중</span><span class="ab-gd-bdesc">실제 1·2착 두 마리가 모두 우리 <b>1착 · 2착 · 3착</b> 세 번호 안에 있음 (순서 무관)</span></div>
+                  <div class="ab-gd-brow"><span class="badge b-sam">삼복승 픽 적중</span><span class="ab-gd-bdesc">실제 1·2·3착 세 마리가 우리 세 번호와 모두 같음 (순서 무관)</span></div>
+                  <div class="ab-gd-brow"><span class="badge b-rej">✕ 미적중</span><span class="ab-gd-bdesc">위 네 가지 중 어느 것도 해당하지 않음</span></div>
+                </div>
+                <p class="ab-gd-note">한 경주에 여러 배지가 함께 붙을 수 있습니다. 배지 옆 숫자는 한국마사회 공식 경주성적표의 <b>확정 배당률</b>입니다 — 예: <span class="badge b-dan">단승 픽 적중 <b class="ab-rv-badge-odds">1.1배</b></span> · 공식 배당을 확인할 수 없으면 <b>미제공</b>, 착순 기록이 없는 경주는 <b>기록 없음</b>으로 표시합니다. 경주 전 날짜는 <b>⏳ 결과 대기 중</b>입니다.</p>
+              </section>
+
+              <section class="ab-gd-card" aria-labelledby="abGdH4">
+                <h3 class="ab-gd-card-h" id="abGdH4"><span class="ab-gd-num">④</span>현장 T-10 빠른 체크 &amp; 촬영 팁</h3>
+                <p class="ab-gd-card-sub">현장 직원이 휴대폰으로 발주 10분 전 신호를 남기는 곳입니다</p>
+                <div class="ab-gd-sub-h">📝 무엇을 남기나요</div>
+                <div class="ab-gd-chips">
+                  <span class="ab-gd-mini"><b>①</b> 예시장 컨디션 1~5점</span>
+                  <span class="ab-gd-mini"><b>②</b> 당일 확정 마체중 (±10kg 급변)</span>
+                  <span class="ab-gd-mini"><b>③</b> 실시간 배당 이상 징후</span>
+                  <span class="ab-gd-mini"><b>④</b> 현장 주로 한 줄 메모</span>
+                  <span class="ab-gd-mini"><b>⑤</b> 예시장 5~10초 영상</span>
+                  <span class="ab-gd-mini"><b>⑥</b> T-10 배당판 사진 (+ T-20 선택)</span>
+                </div>
+                <p class="ab-gd-note"><b>💾 저장</b>을 누르면 <b>Supabase 비공개 DB·Storage</b>에 안전하게 보관되어 <b>관리자만</b> 열람할 수 있습니다. 저장 전 입력 초안은 그 휴대폰 브라우저에만 임시로 남습니다.</p>
+                <div class="ab-gd-sub-h">📷 촬영 팁</div>
+                <ul class="ab-gd-list">
+                  <li>폰 화면 밝기는 <b>40~50%</b>로 낮춥니다 — 너무 밝으면 글자가 뭉개집니다.</li>
+                  <li>배당판·예시장을 <b>정면으로</b> 두고 흔들리지 않게 고정합니다. <b>빛 반사</b>가 생기면 살짝 각도를 틀어 피합니다.</li>
+                  <li>예시장 영상은 <b>5~10초</b>로 짧게, 말의 등번호와 걸음걸이가 함께 보이게 담습니다.</li>
+                  <li>배당판은 T-10에 찍고, 여유가 되면 T-20에도 한 장 찍어 나란히 비교합니다.</li>
+                </ul>
+                <div class="ab-gd-sub-h">📉 실시간 배당 이상 징후 체크 포인트</div>
+                <div class="ab-gd-sig">
+                  <div class="ab-gd-sigrow drop"><b>▼ 급락 주의</b><span>배당이 갑자기 떨어짐 → 현장 자금이 몰린다는 <b>긍정 신호</b>로 참고</span></div>
+                  <div class="ab-gd-sigrow rise"><b>▲ 급상승 주의</b><span>배당이 갑자기 올라감 → 기대가 식는다는 <b>주의 신호</b>로 참고</span></div>
+                </div>
+              </section>
+
+              <section class="ab-gd-card" aria-labelledby="abGdH5">
+                <h3 class="ab-gd-card-h" id="abGdH5"><span class="ab-gd-num">⑤</span>현재 한계 &amp; 운영 원칙</h3>
+                <p class="ab-gd-card-sub">어디까지나 참고용 데이터 — 수익을 보장하지 않습니다</p>
+                <ul class="ab-gd-list">
+                  <li><b>기본 표출 OFF</b> — 지금은 <b>어드민 내부 전용</b>이며 공개 사이트에는 나오지 않습니다. 테스트 <b>4~8주</b>를 검증한 뒤 공개 시점을 직접 결정합니다.</li>
+                  <li><b>v2 모델 기준</b> — <code class="ab-gd-code">BLEND_ALPHA = 0.00</code>으로 두어 다른 모델을 섞지 않고 <b>LightGBM 단일 모델</b>로만 계산합니다.</li>
+                  <li><b>환수율 주의</b> — 한국마사회 공제율(약 <b>20~27%</b>)이 있어 환수율은 100%를 넘기기 어렵고, 하루하루 변동이 큽니다. 하루 결과보다 <b>누적 흐름</b>으로 봅니다.</li>
+                  <li><b>참고용 데이터</b> — 적중·환수를 보장하지 않으며 수익 보장이 아닙니다. 현장 체크에서 저장한 내용은 기록·참고용이고, 저장만으로 예측 번호가 자동으로 바뀌지는 않습니다.</li>
+                  <li><b>확인된 것만 표시</b> — 확인되지 않은 숫자는 지어내지 않고 <b>—</b> · <b>미제공</b>으로 비워 둡니다.</li>
+                </ul>
+              </section>
+
+            </div>
+            <p class="ab-gd-foot">※ 오른쪽 위 <b>가이드 접기 / 펼치기</b>를 누르면 접힌 상태가 이 브라우저에 기억되어 다음에 들어올 때도 그대로 유지됩니다.</p>
+          </div>
+        </details>
+        <script>
+        /* 📖 레드마 AI 분석 사용 가이드 — 접힘/펼침 상태를 이 브라우저에 기억 (처음에는 펼침) */
+        (function(){
+          var g = document.getElementById('abGuide');
+          if(!g) return;
+          var KEY = 'redmaai_guide_open_v1';
+          try{
+            var saved = localStorage.getItem(KEY);
+            if(saved === '0') g.open = false;
+            else if(saved === '1') g.open = true;
+          }catch(e){}
+          g.addEventListener('toggle', function(){
+            try{ localStorage.setItem(KEY, g.open ? '1' : '0'); }catch(e){}
+          });
+        })();
+        </script>
+        </div>
+
         <div class="ab-empty" id="abEmpty" hidden>
           <b>분석 데이터 연동 대기</b>
           <p id="abEmptyMsg">아직 분석 결과 JSON이 연결되지 않았습니다. 아래 [분석 JSON 불러오기(미리보기)]로 분석 결과 파일(redma_summary.json / redma_summary_v2.json)을 골라 이 화면에서 미리 볼 수 있습니다. 확인되지 않은 숫자는 지어내지 않고 비워 둡니다.</p>
         </div>
 
         <div id="abContent" hidden>
+          <div class="aisec" data-aisec="bt" id="aisec-bt">
           <div class="ab-sec-head">
             <h3>1. 백테스트 요약</h3>
             <span class="ab-sec-sub" id="abBtPeriod">—</span>
@@ -3829,6 +4143,8 @@ body::before{
             <div class="panel-foot" id="abBtFoot">—</div>
           </div>
 
+          </div>
+          <div class="aisec active" data-aisec="picks" id="aisec-picks">
           <div class="ab-sec-head">
             <h3>2. 내일 경주 예측 번호</h3>
             <span class="ab-sec-sub">🎯 하루 4경주 집중 · 1착 · 2착 · 3착 마번 · 상위 5마 (승률% 순)</span>
@@ -3848,6 +4164,8 @@ body::before{
           <div class="ab-race-grid" id="abRaceGrid"></div>
           <div class="panel-foot" style="border-radius:12px;border:1px solid var(--line);margin-top:10px">※ 예측 번호는 발주 10분 전(T-10)에 최신 변수로 다시 계산해 표출합니다. 1착·2착·3착은 보정 승률 상위 마번 순서입니다.</div>
 
+          </div>
+          <div class="aisec" data-aisec="t10" id="aisec-t10">
           <div class="ab-sec-head">
             <h3>3. 현장 T-10 빠른 체크 (수동 보정 입력)</h3>
             <span class="ab-sec-sub">현장 직원이 휴대폰에서 발주 10분 전 사람만 볼 수 있는 신호를 입력합니다</span>
@@ -3954,6 +4272,8 @@ body::before{
             <div class="panel-foot">※ <b>💾 저장</b>을 누르면 관리자 Supabase 테이블 <b>redma_ai_booster_field_checks</b>에 저장되고, 영상·사진은 비공개 버킷 <b>ai-booster-media</b>에 업로드됩니다. 저장 중 입력 초안은 이 브라우저(localStorage 키 <b>redma_ai_booster_quickcheck_v1</b>)에도 함께 보관됩니다. 저장 후 서버 함수 <b>notify-ai-booster-check</b>가 enterpath1@gmail.com 알림 메일 발송을 시도합니다(메일 API 키가 없으면 DB 저장만 완료).</div>
           </div>
 
+          </div>
+          <div class="aisec" data-aisec="cfg" id="aisec-cfg">
           <div class="ab-sec-head">
             <h3>4. 변수 중요도 &amp; 설정 표시</h3>
             <span class="ab-sec-sub">상위 피처 중요도(gain %)와 현재 켜진 변수 상태</span>
@@ -3982,8 +4302,10 @@ body::before{
               </div>
             </div>
           </div>
+          </div>
         </div>
 
+        <div class="aisec" data-aisec="cfg" id="aisec-cfg2">
         <div class="ab-sec-head">
           <h3>5. 업로드 / 갱신 준비</h3>
           <span class="ab-sec-sub">자동 분석 JSON(data/ai_booster_latest.json) · 표출 스위치는 Supabase DB에 저장</span>
@@ -4011,7 +4333,9 @@ body::before{
           </div>
           <div class="panel-foot">※ 표출 ON/OFF 스위치는 Supabase <b>redma_site_settings</b>의 <b>ai_booster_publish</b> 값으로 저장됩니다(기본 OFF). 공개 사이트에 레드마 AI 분석을 내보내는 화면은 아직 없어, 이 스위치는 현재 공개 화면에 아무것도 표시하지 않습니다.</div>
         </div>
+        </div>
 
+        <div class="aisec" data-aisec="rv" id="aisec-rv">
         <!-- ===== ⑥ 일별 결과 브리핑 (자동 복기) — 로컬 미리보기 ===== -->
         <div class="ab-sec-head">
           <h3>6. 일별 결과 브리핑 (자동 복기)</h3>
@@ -4045,6 +4369,7 @@ body::before{
             </div>
           </div>
           <div class="panel-foot">※ 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 적중 배지 옆 배당은 한국마사회 공식 경주성적표(race.kra.co.kr)의 확정 배당률(단승·복승·쌍승·삼복승식)입니다. 착순 기록이 빠진 경주·확인되지 않은 배당은 비워 두고 <b>미제공</b>으로 표시합니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 결과 대기 중</b>으로 비워 둡니다. · 📅 매일 18:31 자동 복기 결과 연동 예정</div>
+        </div>
         </div>
       </section>
     </div>
@@ -4315,6 +4640,45 @@ function goView(v){
   if(v === 'talk') renderChat();
 }
 
+/* ---------- 🤖 레드마 AI 분석 좌측 트리 서브메뉴 (한 번에 한 섹션만) ---------- */
+var AI_SUBS = { guide:'📖 사용 가이드', bt:'📊 백테스트 요약', picks:'🏇 경주 예측 번호', t10:'⏱️ 현장 T-10 체크', cfg:'⚙️ 변수·설정', rv:'📋 일별 결과 브리핑' };
+var AI_SEC_DEFAULT = 'picks';
+var AI_SEC = AI_SEC_DEFAULT;
+function aiValidSec(k){ return !!(k && Object.prototype.hasOwnProperty.call(AI_SUBS, k)); }
+function aiHashSub(h){
+  var m = String(h || '').replace(/^#\/?/, '').match(/^admin-9-([a-z0-9]+)$/);
+  return (m && aiValidSec(m[1])) ? m[1] : null;
+}
+function aiAdminHash(){ return '#admin-9-' + (aiValidSec(AI_SEC) ? AI_SEC : AI_SEC_DEFAULT); }
+function switchAiSection(key, opts){
+  opts = opts || {};
+  key = aiValidSec(key) ? key : AI_SEC_DEFAULT;
+  AI_SEC = key;
+  var sec = document.getElementById('atab-9');
+  if(sec){
+    Array.prototype.forEach.call(sec.querySelectorAll('.aisec'), function(el){
+      el.classList.toggle('active', el.getAttribute('data-aisec') === key);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.side-sub-btn'), function(b){
+    var on = b.getAttribute('data-aisec') === key;
+    b.classList.toggle('active', on);
+    if(on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  if(!opts.noHash && $('#adminView') && !$('#adminView').hidden){
+    try{ history.replaceState(null, '', aiAdminHash()); }catch(e){}
+  }
+  if(!opts.noScroll) window.scrollTo(0, 0);
+  var chips = document.getElementById('aiSubChips');
+  if(chips && !chips.hidden && chips.offsetWidth > 0){
+    var onChip = chips.querySelector('.side-sub-btn.active');
+    if(onChip && typeof onChip.offsetLeft === 'number'){
+      try{ chips.scrollLeft = Math.max(0, onChip.offsetLeft - 48); }catch(e){}
+    }
+  }
+  return key;
+}
+
 function openAdmin(tab){
   tab = Math.min(9, Math.max(1, Number(tab) || 1));
   if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
@@ -4327,7 +4691,7 @@ function openAdmin(tab){
   $('#adminView').hidden = false;
   document.body.style.background = 'var(--bg)';
   switchAdminTab(tab, true);
-  try{ history.replaceState(null, '', '#admin' + (tab === 1 ? '' : '-' + tab)); }catch(e){}
+  try{ history.replaceState(null, '', tab === 9 ? aiAdminHash() : ('#admin' + (tab === 1 ? '' : '-' + tab))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(typeof supaAdminOnOpen === 'function') supaAdminOnOpen(tab);
 }
@@ -4341,7 +4705,20 @@ function switchAdminTab(n, skipAutoLoad){
   n = Math.min(9, Math.max(1, Number(n) || 1));
   $$('.atab').forEach(el => el.classList.toggle('active', el.id === 'atab-' + n));
   $$('#sideNav .side-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.atab) === n));
-  try{ history.replaceState(null, '', '#admin' + (n === 1 ? '' : '-' + n)); }catch(e){}
+  if(n === 9){
+    var _aiRaw = (location.hash || '').replace(/^#\/?/, '');
+    if(_aiRaw === 'admin-9') AI_SEC = AI_SEC_DEFAULT;
+    var _aiSub = aiHashSub(location.hash);
+    if(_aiSub) AI_SEC = _aiSub;
+    switchAiSection(AI_SEC, {noHash:true, noScroll:true});
+  }
+  var _aiTree = document.getElementById('aiSubNav');
+  var _aiChips = document.getElementById('aiSubChips');
+  if(_aiTree) _aiTree.hidden = (n !== 9);
+  if(_aiChips) _aiChips.hidden = (n !== 9);
+  var _aiBtn9 = document.querySelector('#sideNav .side-btn[data-atab="9"]');
+  if(_aiBtn9) _aiBtn9.setAttribute('aria-expanded', n === 9 ? 'true' : 'false');
+  try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
   if(n === 9 && typeof aiBoosterOnOpen === 'function') aiBoosterOnOpen();
