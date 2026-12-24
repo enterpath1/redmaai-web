@@ -2755,7 +2755,7 @@ body::before{
       <div class="f-col">
         <h5>관리</h5>
         <p>픽·매니저·회원·보드판·토론·전화 픽 관리는 ADMIN 콘솔에서 확인하세요.</p>
-        <button class="btn btn-gold btn-sm" style="margin-top:4px" onclick="openAdmin(1)">⚙ ADMIN 콘솔 열기</button>
+        <button type="button" class="btn btn-gold btn-sm" style="margin-top:4px" onclick="openAdmin(1)">⚙ ADMIN 콘솔 열기</button>
         <p style="margin-top:12px;color:var(--dim)">레드마 AI · 2026.12.23</p>
       </div>
     </div>
@@ -7717,6 +7717,9 @@ async function supaHandleSession(session){
     await supaLoadLounge();
     const { data: sd } = await sb.auth.getSession();
     await supaHandleSession(sd.session);
+    /* 세션 복원 후 해시 재확인: #admin / #admin-9 로 새로고침·북마크 진입해도 콘솔이 바로 열리게 (로그아웃이면 openAuth 로그인 모달) */
+    const _ah = (location.hash || '').replace(/^#\/?/, '');
+    if(_ah.startsWith('admin') && document.getElementById('adminView').hidden){ openAdmin(parseInt(_ah.split('-')[1] || '1', 10) || 1); }
     renderAdminAll();
     if(SUPA.isAdmin && !document.getElementById('adminView').hidden) supaAdminOnOpen(1);
     sb.auth.onAuthStateChange((event, session) => {
