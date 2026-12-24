@@ -6745,6 +6745,7 @@ function aibQcOnVideo(input){
 function aibQcOnVideoMeta(){
   var v = aibEl('abQcVideoPreview');
   if(!v) return;
+  if(!AIB.qcVideoUrl) return; // 서버 저장본(서명 URL) 영상은 aibDbApplyRemoteMedia 가 붙인 배지를 유지
   aibQcRenderVideoMeta(v.duration);
 }
 function aibQcClearVideo(showToast){
