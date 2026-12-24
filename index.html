@@ -1268,6 +1268,33 @@ body::before{
 [data-theme="light"] .promo-hide{color:#334155}
 [data-theme="light"] .promo-hide input{accent-color:#B45309}
 [data-theme="light"] .promo-ok{background:linear-gradient(180deg,#E11D48 0%,#BE123C 55%,#9F1239 100%);border-color:#96102F;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 2px 0 #6D0A23}
+/* ===== PC 2분할: 시작 팝업 반으로 잘라 좌·우 2팝업 (모바일은 기존 1팝업 그대로) ===== */
+.promo-split{display:block;width:min(94vw,820px);max-height:90vh}
+.promo-card-r{display:none}
+.promo-card.closed{display:none !important}
+@media (min-width:1024px){
+  .promo-split{display:flex;align-items:stretch;justify-content:center;gap:14px;width:min(94vw,876px)}
+  .promo-split .promo-card{display:flex;flex:1 1 0;width:auto;min-width:0;max-height:90vh}
+  .promo-split .promo-card-r{display:flex}
+  .promo-split .promo-card.is-empty{display:none !important}
+  .promo-split.single{width:min(94vw,820px)}
+  .promo-split.single .promo-card{flex:1 1 0}
+  .promo-split.solo .promo-card{flex:0 0 calc((100% - 14px) / 2)}
+  .promo-split .promo-head{padding:20px 22px 13px}
+  .promo-split .promo-eyebrow{padding-right:44px;font-size:12.5px;letter-spacing:.08em}
+  .promo-split .promo-title{padding-right:42px;font-size:25px;margin:8px 0 5px}
+  .promo-split .promo-sub{font-size:14px;line-height:1.5}
+  .promo-split .promo-grid{grid-template-columns:1fr;flex:1 1 auto;padding:14px 16px 4px;gap:9px;min-height:0}
+  .promo-split .promo-sub,.promo-split .promo-name,.promo-split .promo-desc{word-break:keep-all}
+  .promo-split .promo-item{padding:11px 12px;gap:11px}
+  .promo-split .promo-item-b{display:none}
+  .promo-split .promo-name{font-size:16px}
+  .promo-split .promo-desc{font-size:13px;line-height:1.45}
+  .promo-split .promo-foot{display:grid;grid-template-columns:1fr auto;grid-template-areas:"note note" "hide ok";align-items:center;row-gap:9px;column-gap:10px;padding:12px 18px 14px}
+  .promo-split .promo-note{grid-area:note;font-size:12.5px;line-height:1.35}
+  .promo-split .promo-hide{grid-area:hide}
+  .promo-split .promo-ok{grid-area:ok}
+}
 /* ===== 레드마 AI 경주 카드 클릭 + 상세·패스 선택·구매 모달 ===== */
 .race-card.clickable{cursor:pointer}
 .race-card.clickable:focus-visible{outline:2.5px solid var(--gold-2);outline-offset:3px}
@@ -6079,53 +6106,103 @@ document.addEventListener('keydown', e => {
 });
 </script>
 
-<!-- ===== 신규 서비스 12종 팝업 (redma_site_settings 'promo' 실연동) ===== -->
+<!-- ===== 신규 서비스 12종 팝업 (redma_site_settings 'promo' 실연동) — PC 좌·우 2분할 ===== -->
 <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle" hidden>
-  <div class="promo-card" id="promoCard">
-    <button type="button" class="promo-close" onclick="closePromo()" aria-label="닫기">✕</button>
-    <div class="promo-head">
-      <div class="promo-eyebrow"><span class="dot"></span><span id="promoEyebrowText">COMING SOON · 레드마 AI 신규 서비스</span></div>
-      <h2 class="promo-title" id="promoTitle">레드마 AI가 준비하는 <em>12가지</em></h2>
-      <p class="promo-sub" id="promoSub">레이스 픽을 넘어, 전화로 불러 주고 토론으로 모으고 함께 검증하는 새로운 서비스를 준비 중입니다.</p>
+  <div class="promo-split" id="promoSplit">
+    <!-- 좌측 팝업: 앞 절반(1~6) / 모바일에서는 이 카드 하나에 12종 전체 -->
+    <div class="promo-card promo-card-l" id="promoCard" role="document" aria-labelledby="promoTitle">
+      <button type="button" class="promo-close" onclick="closePromo('L')" aria-label="닫기">✕</button>
+      <div class="promo-head">
+        <div class="promo-eyebrow"><span class="dot"></span><span id="promoEyebrowText">COMING SOON · 레드마 AI 신규 서비스</span></div>
+        <h2 class="promo-title" id="promoTitle">레드마 AI가 준비하는 <em>12가지</em></h2>
+        <p class="promo-sub" id="promoSub">레이스 픽을 넘어, 전화로 불러 주고 토론으로 모으고 함께 검증하는 새로운 서비스를 준비 중입니다.</p>
+      </div>
+      <div class="promo-grid" id="promoGrid"></div>
+      <div class="promo-foot">
+        <span class="promo-note" id="promoNote">준비 중인 신규 서비스는 출시 전에 달라질 수 있습니다.</span>
+        <label class="promo-hide"><input type="checkbox" id="promoHideToday">오늘 하루 보지 않기</label>
+        <button type="button" class="promo-ok" onclick="closePromo('L')">확인</button>
+      </div>
     </div>
-    <div class="promo-grid" id="promoGrid"></div>
-    <div class="promo-foot">
-      <span class="promo-note" id="promoNote">준비 중인 신규 서비스는 출시 전에 달라질 수 있습니다.</span>
-      <label class="promo-hide"><input type="checkbox" id="promoHideToday">오늘 하루 보지 않기</label>
-      <button type="button" class="promo-ok" onclick="closePromo()">확인</button>
+    <!-- 우측 팝업: 뒤 절반(7~12) — PC(>=1024px)에서만 표시 -->
+    <div class="promo-card promo-card-r" id="promoCardR" role="document" aria-labelledby="promoTitleR">
+      <button type="button" class="promo-close" onclick="closePromo('R')" aria-label="닫기">✕</button>
+      <div class="promo-head">
+        <div class="promo-eyebrow"><span class="dot"></span><span id="promoEyebrowTextR">COMING SOON · 레드마 AI 신규 서비스</span></div>
+        <h2 class="promo-title" id="promoTitleR">레드마 AI가 준비하는 <em>12가지</em></h2>
+        <p class="promo-sub" id="promoSubR">레이스 픽을 넘어, 전화로 불러 주고 토론으로 모으고 함께 검증하는 새로운 서비스를 준비 중입니다.</p>
+      </div>
+      <div class="promo-grid" id="promoGridR"></div>
+      <div class="promo-foot">
+        <span class="promo-note" id="promoNoteR">준비 중인 신규 서비스는 출시 전에 달라질 수 있습니다.</span>
+        <label class="promo-hide"><input type="checkbox" id="promoHideTodayR">오늘 하루 보지 않기</label>
+        <button type="button" class="promo-ok" onclick="closePromo('R')">확인</button>
+      </div>
     </div>
   </div>
 </div>
 <script>
-/* 신규 서비스 12종 팝업 — redma_site_settings('promo') 기반 렌더/노출 */
+/* 신규 서비스 12종 팝업 — redma_site_settings('promo') 기반 렌더/노출
+   PC(>=1024px): 반으로 잘라 좌·우 2팝업(각각 독립 닫기) / 모바일: 기존 1팝업 그대로 */
 (function(){
   var M = document.getElementById('promoModal');
   if(!M) return;
+  var SPLIT = document.getElementById('promoSplit');
+  var CARD = { L: document.getElementById('promoCard'), R: document.getElementById('promoCardR') };
+  var GRID = { L: document.getElementById('promoGrid'), R: document.getElementById('promoGridR') };
   var KEY = 'redma_promo_hide_';
+  var DESK = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
   var shown = false;
   function ymdToday(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-  window.closePromo = function(){
-    try{ if(document.getElementById('promoHideToday').checked) localStorage.setItem(KEY, ymdToday()); else localStorage.removeItem(KEY); }catch(e){}
-    M.classList.remove('open'); M.hidden = true;
-    document.body.style.overflow = '';
+  function isClosed(side){ return !CARD[side] || CARD[side].classList.contains('closed'); }
+  /* side: 'L' | 'R' (PC에서 한쪽만 닫기) / 생략 시 열린 팝업 모두 닫기 (오버레이 클릭·Esc·모바일) */
+  window.closePromo = function(side){
+    if(side && !DESK.matches) side = null;
+    var sides = side ? [side] : ['L', 'R'];
+    var hidToday = false;
+    sides.forEach(function(s){
+      if(isClosed(s)) return;
+      var chk = document.getElementById(s === 'L' ? 'promoHideToday' : 'promoHideTodayR');
+      if(chk && chk.checked) hidToday = true;
+      CARD[s].classList.add('closed');
+    });
+    try{ if(hidToday) localStorage.setItem(KEY, ymdToday()); }catch(e){}
+    if(isClosed('L') && isClosed('R')){
+      M.classList.remove('open'); M.hidden = true;
+      document.body.style.overflow = '';
+      if(SPLIT) SPLIT.classList.remove('solo');
+    } else if(SPLIT){
+      SPLIT.classList.toggle('solo', isClosed('L') || isClosed('R'));
+    }
   };
-  document.getElementById('promoCard').addEventListener('click', function(e){ e.stopPropagation(); });
+  if(SPLIT) SPLIT.addEventListener('click', function(e){ e.stopPropagation(); });
   M.addEventListener('click', function(e){ if(e.target === M) closePromo(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && M.classList.contains('open')) closePromo(); });
+  if(DESK.addEventListener) DESK.addEventListener('change', function(){ if(M.classList.contains('open')) closePromo(); });
+  if(DESK.addListener) DESK.addListener(function(){ if(M.classList.contains('open')) closePromo(); });
   window.escapePromoHTML = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
   window.renderPromoModal = function(cfg){
     if(!M || !cfg) return;
     var hl = cfg.highlight || '12가지';
     var titlePrefix = cfg.title_prefix != null && cfg.title_prefix !== '' ? cfg.title_prefix : String(cfg.title || '').replace(hl, '').trim();
-    document.getElementById('promoTitle').innerHTML = (titlePrefix ? window.escapePromoHTML(titlePrefix) + ' ' : '') + '<em>' + window.escapePromoHTML(hl) + '</em>';
-    document.getElementById('promoEyebrowText').textContent = cfg.eyebrow || 'COMING SOON · 레드마 AI 신규 서비스';
-    document.getElementById('promoSub').textContent = cfg.sub || '';
-    document.getElementById('promoNote').textContent = cfg.note || '';
+    var titleHTML = (titlePrefix ? window.escapePromoHTML(titlePrefix) + ' ' : '') + '<em>' + window.escapePromoHTML(hl) + '</em>';
+    var eyebrow = cfg.eyebrow || 'COMING SOON · 레드마 AI 신규 서비스';
+    ['promoTitle', 'promoTitleR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.innerHTML = titleHTML; });
+    ['promoEyebrowText', 'promoEyebrowTextR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.textContent = eyebrow; });
+    ['promoSub', 'promoSubR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.textContent = cfg.sub || ''; });
+    ['promoNote', 'promoNoteR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.textContent = cfg.note || ''; });
     var items = (cfg.items || []).filter(function(it){ return it.enabled !== false; });
-    document.getElementById('promoGrid').innerHTML = items.map(function(it){
+    var cut = Math.ceil(items.length / 2);
+    function itemHTML(it, isSecondHalf){
       var on = it.tag_type === 'on';
-      return '<div class="promo-item' + (on ? ' ready' : '') + '"><div class="promo-num">' + window.escapePromoHTML(it.num) + '</div><div><div class="promo-name">' + window.escapePromoHTML(it.name) + ' <span class="promo-tag ' + (on ? 'on' : 'soon') + '">' + window.escapePromoHTML(it.tag || '') + '</span></div><div class="promo-desc">' + window.escapePromoHTML(it.desc || '') + '</div></div></div>';
-    }).join('');
+      return '<div class="promo-item' + (on ? ' ready' : '') + (isSecondHalf ? ' promo-item-b' : '') + '"><div class="promo-num">' + window.escapePromoHTML(it.num) + '</div><div><div class="promo-name">' + window.escapePromoHTML(it.name) + ' <span class="promo-tag ' + (on ? 'on' : 'soon') + '">' + window.escapePromoHTML(it.tag || '') + '</span></div><div class="promo-desc">' + window.escapePromoHTML(it.desc || '') + '</div></div></div>';
+    }
+    /* 왼쪽 그리드: 전체 항목을 넣되 뒤 절반엔 promo-item-b (PC에서만 숨김 → 모바일 1팝업은 12종 전체 그대로) */
+    if(GRID.L) GRID.L.innerHTML = items.map(function(it, i){ return itemHTML(it, i >= cut); }).join('');
+    if(GRID.R) GRID.R.innerHTML = items.slice(cut).map(function(it){ return itemHTML(it, false); }).join('');
+    var single = (items.length - cut) === 0;
+    if(CARD.R) CARD.R.classList.toggle('is-empty', single);
+    if(SPLIT) SPLIT.classList.toggle('single', single);
   };
   window.maybeShowPromo = function(cfg){
     if(!M || !cfg) return;
@@ -6135,7 +6212,11 @@ document.addEventListener('keydown', e => {
     try{ hiddenToday = localStorage.getItem(KEY) === ymdToday(); }catch(e){}
     if(hiddenToday) return;
     shown = true;
-    setTimeout(function(){ M.hidden = false; M.classList.add('open'); document.body.style.overflow = 'hidden'; }, 900);
+    setTimeout(function(){
+      ['L', 'R'].forEach(function(s){ if(CARD[s]) CARD[s].classList.remove('closed'); });
+      if(SPLIT) SPLIT.classList.remove('solo');
+      M.hidden = false; M.classList.add('open'); document.body.style.overflow = 'hidden';
+    }, 900);
   };
 })();
 </script>
