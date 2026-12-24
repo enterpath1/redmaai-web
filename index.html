@@ -2211,6 +2211,10 @@ body::before{
 .ab-rv-odds-main{font-size:15px;font-weight:800;color:var(--muted);white-space:nowrap}
 .ab-rv-odds-main b{font-size:19px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
 .ab-rv-badge-cell{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.ab-rv-badge-odds{margin-left:1px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0}
+.ab-rv-badge-odds.is-na{opacity:.72;font-weight:800}
+.ab-rv-odds-note{margin-top:9px;padding:8px 11px;border-radius:9px;font-size:13px;font-weight:700;color:var(--dim);background:rgba(148,163,184,.08);border:1px dashed var(--line);line-height:1.55}
+[data-theme="light"] .ab-rv-odds-note{background:#F8FAFC;color:#475569;border-color:rgba(15,23,42,.16)}
 .ab-rv-cover-badge{white-space:nowrap}
 .ab-rv-take{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:14.5px;font-weight:700;color:var(--muted);background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.3);line-height:1.55}
 [data-theme="light"] .ab-rv-take{background:#F0FDFA;border-color:rgba(13,148,136,.3);color:#134E4A}
@@ -4040,7 +4044,7 @@ body::before{
               <div id="rvDay"></div>
             </div>
           </div>
-          <div class="panel-foot">※ 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 착순 기록이 빠진 경주는 그 배지를 비워 둡니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 결과 대기 중</b>으로 비워 둡니다. · 📅 매일 18:31 자동 복기 결과 연동 예정</div>
+          <div class="panel-foot">※ 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 적중 배지 옆 배당은 한국마사회 공식 경주성적표(race.kra.co.kr)의 확정 배당률(단승·복승·쌍승·삼복승식)입니다. 착순 기록이 빠진 경주·확인되지 않은 배당은 비워 두고 <b>미제공</b>으로 표시합니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 결과 대기 중</b>으로 비워 둡니다. · 📅 매일 18:31 자동 복기 결과 연동 예정</div>
         </div>
       </section>
     </div>
@@ -6465,12 +6469,22 @@ function rvBadgeTileHTML(def, stat, totalRaces){
   return '<div class="ab-rv-badge bd-' + def.cls + (hits > 0 ? ' is-hit' : ' is-zero') + '" data-badge="' + def.key + '">' +
     '<span>' + escHTML(def.label) + '</span><b>' + (dec ? escHTML(hits + '/' + dec) : '—') + '</b><small>' + escHTML(sub) + '</small></div>';
 }
+var RV_BADGE_ODDS_KEY = { dan: 'win_odds', ssang: 'exa_odds', bok: 'qnl_odds', sam: 'tla_odds' };
+function rvOddsText(v){
+  if(v === null || v === undefined || v === '' || !isFinite(Number(v))) return '';
+  return Number(v).toFixed(1) + '배';
+}
 function rvRowBadgesHTML(r){
   var f = rvBadgeFlags(r) || {};
+  var od = (r && r.odds && typeof r.odds === 'object') ? r.odds : {};
   var out = [], unknown = false;
   RV_BADGE_DEFS.forEach(function(d){
     var v = f[d.key];
-    if(v === true) out.push('<span class="badge b-' + d.cls + '" data-badge="' + d.key + '">' + escHTML(d.label) + '</span>');
+    if(v === true){
+      var otxt = rvOddsText(od[RV_BADGE_ODDS_KEY[d.key]]);
+      out.push('<span class="badge b-' + d.cls + '" data-badge="' + d.key + '">' + escHTML(d.label) +
+        ' <b class="ab-rv-badge-odds' + (otxt ? '' : ' is-na') + '" data-odds="' + escHTML(otxt || '미제공') + '">' + escHTML(otxt || '미제공') + '</b></span>');
+    }
     else if(v === null || v === undefined) unknown = true;
   });
   if(out.length) return out.join('');
@@ -6659,6 +6673,7 @@ function rvDoneHTML(day){
     h += '</div>';
   });
   h += '</div>';
+  h += '<div class="ab-rv-odds-note">💡 적중 배지 옆 배당은 한국마사회 공식 경주성적표(race.kra.co.kr)의 <b>확정 배당률</b> — 단승식(우승마) · 복승식(1·2착) · 쌍승식(1→2착 순서) · 삼복승식(1·2·3착) — 을 그대로 옮긴 값입니다. 확인되지 않은 값은 지어내지 않고 <b>미제공</b>으로 표시합니다.</div>';
   if(day.takeaway) h += '<div class="ab-rv-take">🔎 <b>한 줄 요약</b> — ' + escHTML(day.takeaway) + '</div>';
   h += '</div>';
   return h;
