@@ -7140,7 +7140,7 @@ body::before{
 <li>맨 위에 4개의 숫자 카드가 있습니다: <strong>등록 매니저 30 / 🏆 프로 10 / 세미 12 / 🎙️ 전문위원 8</strong>.</li>
 <li>그 아래 <strong>전체 순위 · 🏆 프로 · 세미 · 🎙️ 전문위원 · 팔로잉 0</strong> 칩으로 보고 싶은 것만 고릅니다. (처음에는 상위 10명만 보이고, 맨 아래 <strong>퀀트 매니저 하위 모두 보기 (30명) ↓</strong> 를 누르면 30명 전부 보입니다)</li>
 <li>표의 각 줄에는 <strong>순위 · 매니저(이름·스타일) · 등급 · 오늘의 픽 · 운용금 · 적중 상금 · 환수율 · 팔로우</strong> 가 있습니다.</li>
-<li><strong>+ 팔로우</strong> 를 누르면 구독 창이 열립니다. 내용을 확인하고 <strong>구독 완료하기</strong> 를 누르면<ul class="gd-ul gd-sub"><li>오늘의 픽 마번이 공개되고 <strong>팔로잉 ✓</strong> 로 바뀝니다.</li><li>같은 매니저를 다시 누르면 "이미 구독 중" 안내가 나옵니다.</li></ul></li>
+<li><strong>+ 팔로우</strong> 를 누르면 경주 카드와 같은 <strong>패스 선택</strong> 창이 열립니다. <strong>4경주 패스</strong>(추천 · 기본 선택) 29,000원 또는 <strong>단일 경주</strong> 3,000원을 고르고 맨 아래 <strong>구독 신청하기</strong> → 확인 화면에서 <strong>구독 완료하기</strong> 를 누르면<ul class="gd-ul gd-sub"><li>오늘의 픽 마번이 공개되고 <strong>팔로잉 ✓</strong> 로 바뀝니다.</li><li>같은 매니저를 다시 누르면 "이미 구독 중" 안내가 나옵니다.</li></ul></li>
 </li></ol>
 <hr class="gd-sep">
 <h3 class="gd-h">6. 전문위원 화면</h3>
@@ -7936,6 +7936,7 @@ async function resetRaceDemo(){
 }
 
 let raceModalOpen = false, raceModalStep = 'select', raceModalTrack = null, raceModalRace = null, raceModalPassId = 'p5';
+let raceModalKind = 'race', raceModalManager = null;
 let raceModalLastFocus = null;
 
 function findRaceByNo(track, r){ return (RACES[track] || []).find(x => x.r === Number(r)) || null; }
@@ -7961,21 +7962,26 @@ function raceFlowSummary(race){
   return lines[(race.r - 1) % lines.length];
 }
 function raceModalPass(){ return RACE_PASSES.find(p => p.id === raceModalPassId) || RACE_PASSES[0]; }
-
-function raceModalSelectHTML(track, race){
-  const opts = RACE_PASSES.map(p => {
+/* 패스 선택 2옵션 마크업 — 레드마AI·일경 픽 경주 모달과 퀀트매니저 팔로우 모달이 같은 CSS·컴포넌트를 쓴다.
+   이름·가격·배지는 RACE_PASSES(=SUPA.settings.passes)에서 오고, '단일 경주' 설명만 대상에 맞게 바꾼다. */
+function passOptionsHTML(kind){
+  return RACE_PASSES.map(p => {
     const sel = p.id === raceModalPassId;
-    const badges = p.badges.map(b => '<span class="rm-badge ' + (b === '추천' ? 'rec' : 'base') + '">' + b + '</span>').join('');
+    const badges = (p.badges || []).map(b => '<span class="rm-badge ' + (b === '추천' ? 'rec' : 'base') + '">' + escHTML(b) + '</span>').join('');
+    const desc = (kind === 'manager' && p.id === 'single') ? '선택한 매니저 픽 1경주 공개' : p.desc;
     return '<label class="rm-opt' + (sel ? ' selected' : '') + '">' +
-      '<input type="radio" name="rmPass" value="' + p.id + '"' + (sel ? ' checked' : '') + '>' +
+      '<input type="radio" name="rmPass" value="' + escHTML(p.id) + '"' + (sel ? ' checked' : '') + '>' +
       '<span class="rm-radio" aria-hidden="true"></span>' +
       '<span class="rm-opt-main">' +
-        '<span class="rm-opt-head">' + p.name + badges + '</span>' +
-        '<span class="rm-opt-desc">' + p.desc + '</span>' +
+        '<span class="rm-opt-head">' + escHTML(p.name) + badges + '</span>' +
+        '<span class="rm-opt-desc">' + escHTML(desc || '') + '</span>' +
       '</span>' +
-      '<span class="rm-opt-price">' + p.price + '<small>' + p.priceNote + '</small></span>' +
+      '<span class="rm-opt-price">' + escHTML(p.price) + '<small>' + escHTML(p.priceNote || '') + '</small></span>' +
     '</label>';
   }).join('');
+}
+function raceModalSelectHTML(track, race){
+  const opts = passOptionsHTML('race');
   return '<div class="rm-head">' +
       '<div class="rm-eyebrow"><span class="dot"></span>RACE PICK · 경주 상세</div>' +
       '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
@@ -8035,6 +8041,62 @@ function raceModalDoneHTML(track, race){
       '<button type="button" class="btn btn-primary rm-btn-main" onclick="raceModalShowCard()">카드에서 확인하기</button>' +
     '</div>';
 }
+/* ---------- 퀀트매니저 + 팔로우 — 레드마AI·일경 픽과 같은 패스 선택 2옵션(4경주 패스 29,000원 · 단일 경주 3,000원) 모달 ---------- */
+function managerFollowHeadHTML(m, eyebrow){
+  return '<div class="rm-head">' +
+      '<div class="rm-eyebrow"><span class="dot"></span>' + eyebrow + '</div>' +
+      '<div class="rm-race" id="rmHeading">' + escHTML(m.name) + '</div>' +
+      '<div class="rm-title">' + escHTML(quantFollowPickLabel(m)) + '</div>' +
+      '<div class="rm-t8">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
+    '</div>';
+}
+function managerFollowSelectHTML(m){
+  return managerFollowHeadHTML(m, 'QUANT FOLLOW · 퀀트 매니저 팔로우') +
+    '<div class="rm-body">' +
+      '<div class="rm-sec-title">패스 선택</div>' +
+      '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + passOptionsHTML('manager') + '</div>' +
+      '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
+    '</div>' +
+    '<div class="rm-foot">' +
+      '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
+      '<button type="button" class="btn btn-primary rm-btn-main" id="rmPayBtn" onclick="raceModalGoConfirm()">구독 신청하기</button>' +
+    '</div>';
+}
+function managerFollowConfirmHTML(m){
+  const p = raceModalPass();
+  const scope = p.id === 'single' ? '선택한 매니저 픽 1경주' : '4경주 기준';
+  return managerFollowHeadHTML(m, 'SUBSCRIPTION · 구독 확인') +
+    '<div class="rm-body">' +
+      '<div class="rm-summary">' +
+        '<div class="rm-sum-row"><span>선택 패스</span><b>' + escHTML(p.name) + '</b></div>' +
+        '<div class="rm-sum-row"><span>이용 금액</span><b>' + escHTML(p.price) + (p.priceNote ? ' <span class="rm-sum-note">' + escHTML(p.priceNote) + '</span>' : '') + '</b></div>' +
+        '<div class="rm-sum-row"><span>이용 범위</span><b>' + scope + '</b></div>' +
+      '</div>' +
+      '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다. 확인을 누르면 <b>' + escHTML(m.name) + '</b> 픽 마번이 열려 새로고침·다른 기기에서도 그대로 유지됩니다.</div>' +
+    '</div>' +
+    '<div class="rm-foot">' +
+      '<button type="button" class="btn rm-btn-ghost" onclick="raceModalBack()">← 이전</button>' +
+      '<button type="button" class="btn btn-gold rm-btn-main" id="rmConfirmBtn" onclick="raceModalConfirm()">구독 완료하기</button>' +
+    '</div>';
+}
+function managerFollowDoneHTML(m){
+  const p = raceModalPass();
+  return '<div class="rm-done">' +
+      '<div class="rm-done-ico" aria-hidden="true">✓</div>' +
+      '<div class="rm-eyebrow"><span class="dot"></span>SUBSCRIPTION · 구독 완료</div>' +
+      '<h3 id="rmHeading">구독 완료</h3>' +
+      '<p>구독이 내 계정에 저장되었습니다. <b>' + escHTML(m.name) + '</b> 픽이 지금부터 공개됩니다. 새로고침·다른 기기에서도 그대로 유지됩니다.</p>' +
+      '<div class="rm-pick-reveal">' +
+        '<div class="rm-pick-label"><span>⭐ 퀀트 매니저 팔로우</span><span class="rm-demo-tag">구독 중</span></div>' +
+        '<div class="rm-pick-sub" style="font-size:16px;font-weight:900;color:#fff;margin-top:6px;word-break:keep-all">' + escHTML(quantFollowPickLabel(m)) + '</div>' +
+        '<div class="rm-pick-sub">' + escHTML(p.name) + ' · ' + escHTML(p.price) + '</div>' +
+      '</div>' +
+      '<div class="rm-done-note">💾 저장되어 어느 기기에서 로그인해도 그대로 유지됩니다. ※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
+    '</div>' +
+    '<div class="rm-foot">' +
+      '<button type="button" class="btn btn-primary rm-btn-main" onclick="raceModalShowManager()">순위에서 확인하기</button>' +
+    '</div>';
+}
 function raceModalDetailHTML(track, race){
   const trial = isTrialRace(track, race);
   const eyebrow = trial ? 'FREE TRIAL · 1일 무료 체험 · 딱 1경주' : 'RACE DETAIL · 구독 공개';
@@ -8080,18 +8142,27 @@ function raceModalClosedHTML(track, race){
 }
 function renderRaceModal(){
   const box = document.getElementById('rmScroll');
-  if(!box || !raceModalRace) return;
-  const track = raceModalTrack, race = raceModalRace;
+  if(!box) return;
   let html = '';
-  if(raceModalStep === 'select') html = raceModalSelectHTML(track, race);
-  else if(raceModalStep === 'confirm') html = raceModalConfirmHTML(track, race);
-  else if(raceModalStep === 'done') html = raceModalDoneHTML(track, race);
-  else if(raceModalStep === 'closed') html = raceModalClosedHTML(track, race);
-  else html = raceModalDetailHTML(track, race);
+  if(raceModalKind === 'manager'){
+    const m = raceModalManager; if(!m) return;
+    if(raceModalStep === 'confirm') html = managerFollowConfirmHTML(m);
+    else if(raceModalStep === 'done') html = managerFollowDoneHTML(m);
+    else html = managerFollowSelectHTML(m);
+  } else {
+    if(!raceModalRace) return;
+    const track = raceModalTrack, race = raceModalRace;
+    if(raceModalStep === 'select') html = raceModalSelectHTML(track, race);
+    else if(raceModalStep === 'confirm') html = raceModalConfirmHTML(track, race);
+    else if(raceModalStep === 'done') html = raceModalDoneHTML(track, race);
+    else if(raceModalStep === 'closed') html = raceModalClosedHTML(track, race);
+    else html = raceModalDetailHTML(track, race);
+  }
   box.innerHTML = html;
   box.scrollTop = 0;
 }
 function openRaceModal(track, race){
+  raceModalKind = 'race'; raceModalManager = null;
   raceModalTrack = track;
   raceModalRace = race;
   raceModalPassId = 'p5';
@@ -8108,6 +8179,28 @@ function openRaceModal(track, race){
   const closeBtn = document.getElementById('rmClose');
   if(closeBtn){ try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); } }
 }
+function openManagerFollowModal(m){
+  if(!m) return;
+  raceModalKind = 'manager'; raceModalManager = m;
+  raceModalTrack = null; raceModalRace = null;
+  raceModalPassId = 'p5'; raceModalStep = 'select';
+  raceModalLastFocus = document.activeElement;
+  raceModalOpen = true;
+  renderRaceModal();
+  const modal = document.getElementById('raceModal');
+  if(!modal) return;
+  modal.hidden = false;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const closeBtn = document.getElementById('rmClose');
+  if(closeBtn){ try{ closeBtn.focus({preventScroll:true}); }catch(e){ closeBtn.focus(); } }
+}
+function raceModalShowManager(){
+  const id = raceModalManager ? raceModalManager.id : '';
+  closeRaceModal();
+  const row = id ? document.querySelector('#quantBody tr[data-mgr-id="' + id + '"]') : null;
+  if(row) row.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
 function closeRaceModal(){
   if(!raceModalOpen) return;
   raceModalOpen = false;
@@ -8121,9 +8214,31 @@ function raceModalGoConfirm(){ if(!raceModalOpen) return; raceModalStep = 'confi
 function raceModalBack(){ if(!raceModalOpen) return; raceModalStep = 'select'; renderRaceModal(); }
 let raceConfirmBusy = false;
 async function raceModalConfirm(){
-  if(!raceModalOpen || !raceModalRace || raceConfirmBusy) return;
+  if(!raceModalOpen || raceConfirmBusy) return;
   const p = raceModalPass();
   if(typeof SUPA === 'undefined' || !SUPA.session){ closeRaceModal(); openAuth('login', '구독을 저장하려면 로그인이 필요합니다.'); return; }
+  if(raceModalKind === 'manager'){
+    const mgr = raceModalManager; if(!mgr) return;
+    const mPassType = p.id === 'p5' ? '5race' : 'single';
+    raceConfirmBusy = true;
+    const mBtn = document.getElementById('rmConfirmBtn');
+    if(mBtn){ mBtn.disabled = true; mBtn.textContent = '저장 중…'; }
+    try{
+      const { error } = await sb.rpc('redma_purchase', { p_target_type: 'manager', p_target_key: String(mgr.id), p_pass_type: mPassType, p_race_key: null });
+      if(error) throw error;
+      await supaRefreshAccess();
+      raceModalStep = 'done';
+      renderRaceModal();
+      renderManagers();
+      if(typeof renderAuth === 'function') renderAuth();
+      demoToast('✅ 구독 완료 — ' + mgr.name + ' 픽이 공개되었습니다.');
+    }catch(e){
+      demoToast('⚠️ 구독 저장 실패: ' + (e.message || e));
+      if(mBtn){ mBtn.disabled = false; mBtn.textContent = '구독 완료하기'; }
+    }finally{ raceConfirmBusy = false; }
+    return;
+  }
+  if(!raceModalRace) return;
   const track = raceModalTrack, r = raceModalRace.r;
   const passType = p.id === 'p5' ? '5race' : 'single';
   raceConfirmBusy = true;
@@ -8423,7 +8538,7 @@ function renderManagers(){
       const rCls = m.rank <= 3 ? ' r' + m.rank : '';
       const pickHTML = quantPickCell(m, isF);
       const roi = typeof m.roi === 'number' ? m.roi : Number(m.roi);
-      return '<tr>' +
+      return '<tr data-mgr-id="' + escHTML(m.id) + '">' +
         '<td><span class="rank-badge' + rCls + '">' + m.rank + '</span></td>' +
         '<td><div class="mgr-name">' + escHTML(m.name) + '</div><div class="mgr-style">' + escHTML(m.style || '') + '</div></td>' +
         '<td>' + gradeBadge(m.grade) + '</td>' +
@@ -8459,7 +8574,7 @@ function toggleFollow(id){
     return;
   }
   if(!SUPA.session){ openAuth('login', '퀀트 매니저 픽 구독은 로그인 후 이용할 수 있습니다.'); return; }
-  openBuyModal({kind:'manager', id: m.id, name: m.name, title:'퀀트 매니저 팔로우', desc: quantFollowPickLabel(m) + ' · 마번 공개 · 4경주 기준', price:'9,900원', priceNote:'주간 4경주 구독'});
+  openManagerFollowModal(m);
 }
 /* ---------- experts ---------- */
 const EXPERTS = [
