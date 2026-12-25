@@ -2395,6 +2395,121 @@ body::before{
   .ab-t5-chip > span{font-size:16px}
   .ab-t5-guide{font-size:15px}
 }
+/* ----- ⑩ T-10 → 재계산 → T-8 최종 픽 (5마리 현장 체크 · final_pick_at_t8) ----- */
+.ab-tp-panel{margin-bottom:12px}
+.ab-tp-body{padding:13px 14px 14px}
+.ab-tp-race{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;margin-bottom:10px;background:rgba(96,165,250,.10);border:1px solid rgba(96,165,250,.36);color:#DBEAFE;font-size:14.5px;font-weight:800;line-height:1.5}
+[data-theme="light"] .ab-tp-race{background:#EFF6FF;border-color:rgba(37,99,235,.28);color:#1E3A8A}
+.ab-tp-race b{font-weight:900}
+.ab-tp-race .ab-tp-flow{color:#FCD34D;white-space:nowrap;font-weight:900}
+[data-theme="light"] .ab-tp-race .ab-tp-flow{color:#92400E}
+.ab-tp-horses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ab-tp-card{border-radius:12px;padding:10px 11px 11px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-width:0;display:flex;flex-direction:column;gap:7px}
+[data-theme="light"] .ab-tp-card{background:#F8FAFC}
+.ab-tp-card.is-bad{border-color:rgba(225,29,72,.6);box-shadow:inset 0 0 0 1px rgba(225,29,72,.25)}
+.ab-tp-card.res .ab-tp-name{color:var(--muted)}
+.ab-tp-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.ab-tp-rank{display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:13px;font-weight:900;white-space:nowrap}
+.ab-tp-rank.pick{background:rgba(225,29,72,.18);border:1px solid rgba(225,29,72,.5);color:#FDA4AF}
+[data-theme="light"] .ab-tp-rank.pick{background:#FFE4E6;border-color:rgba(225,29,72,.35);color:#BE123C}
+.ab-tp-rank.res{background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.42);color:#BFDBFE}
+[data-theme="light"] .ab-tp-rank.res{background:#EFF6FF;border-color:rgba(37,99,235,.28);color:#1E40AF}
+.ab-tp-no{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;color:#FCD34D}
+[data-theme="light"] .ab-tp-no{color:#92400E}
+.ab-tp-name{font-size:16px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ab-tp-prob{margin-left:auto;font-size:13px;font-weight:800;color:var(--dim);white-space:nowrap}
+.ab-tp-r{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;min-width:0}
+.ab-tp-lb{flex:0 0 42px;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+.ab-tp-pad{display:inline-flex;gap:4px;flex:1 1 auto;min-width:0}
+.ab-tp-pbtn{flex:1 1 0;min-width:36px;min-height:40px;border-radius:9px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--text);font-size:16px;font-weight:900;cursor:pointer;padding:0;transition:all .12s ease}
+[data-theme="light"] .ab-tp-pbtn{background:#FFFFFF}
+.ab-tp-pbtn.active{background:linear-gradient(135deg,#E11D48,#BE123C);border-color:transparent;color:#fff}
+.ab-tp-io{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:0}
+.ab-tp-io .mini-input{width:64px;min-height:40px;padding:6px 7px;font-size:15.5px;font-weight:800;text-align:center}
+.ab-tp-delta{display:inline-flex;align-items:center;padding:3px 7px;border-radius:7px;font-size:13px;font-weight:900;white-space:nowrap;background:rgba(148,163,184,.12);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.ab-tp-delta.warn{background:rgba(225,29,72,.16);border-color:rgba(225,29,72,.45);color:#FDA4AF}
+[data-theme="light"] .ab-tp-delta.warn{background:#FFE4E6;color:#BE123C;border-color:rgba(225,29,72,.3)}
+.ab-tp-delta.ok{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.35);color:#5EEAD4}
+[data-theme="light"] .ab-tp-delta.ok{background:#CCFBF1;color:#0F766E;border-color:rgba(13,148,136,.3)}
+.ab-tp-seg{display:inline-flex;gap:4px;flex:1 1 auto;min-width:0}
+.ab-tp-segbtn{flex:1 1 0;min-height:40px;border-radius:9px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--text);font-size:14px;font-weight:800;cursor:pointer;padding:0 4px;white-space:nowrap}
+[data-theme="light"] .ab-tp-segbtn{background:#FFFFFF}
+.ab-tp-segbtn.active[data-odds="none"]{background:linear-gradient(135deg,#2DD4BF,#0F766E);border-color:transparent;color:#04201C}
+.ab-tp-segbtn.active[data-odds="drop"]{background:linear-gradient(135deg,#14B8A6,#0F766E);border-color:transparent;color:#fff}
+.ab-tp-segbtn.active[data-odds="spike"]{background:linear-gradient(135deg,#F5B942,#D99A1F);border-color:transparent;color:#1B1303}
+.ab-tp-memo{flex:1 1 auto;width:100%;min-width:0;min-height:40px;font-size:15.5px;padding:7px 9px}
+.ab-tp-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.ab-tp-track-f{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:0}
+.ab-tp-track-f .mini-input{flex:1 1 auto;min-width:0;min-height:42px;font-size:15.5px;padding:8px 10px}
+.ab-tp-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:11px}
+.ab-tp-actions{display:inline-flex;gap:8px;flex-wrap:wrap}
+.ab-t8-box{margin-top:12px;border-radius:14px;padding:12px 13px 13px;border:1px solid var(--line-2);background:linear-gradient(180deg,#172136 0%,#111A2C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92);min-width:0}
+[data-theme="light"] .ab-t8-box{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border-color:rgba(15,23,42,.18);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 3px 0 rgba(15,23,42,.15)}
+.ab-t8-box.is-missing{border-color:rgba(245,185,66,.55)}
+.ab-t8-box.is-strong{border-color:rgba(245,185,66,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 0 0 2px rgba(245,185,66,.28), 0 3px 0 rgba(3,6,12,.92)}
+[data-theme="light"] .ab-t8-box.is-strong{box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 0 0 2px rgba(245,185,66,.5), 0 3px 0 rgba(15,23,42,.15)}
+.ab-t8-head{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-bottom:9px}
+.ab-t8-title{font-size:16.5px;font-weight:900;color:var(--text)}
+.ab-t8-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:900;white-space:nowrap;border:1px solid transparent}
+.ab-t8-badge.miss{background:rgba(245,185,66,.18);border-color:rgba(245,185,66,.6);color:#FDE68A}
+[data-theme="light"] .ab-t8-badge.miss{background:#FEF3C7;border-color:rgba(180,83,9,.4);color:#92400E}
+.ab-t8-badge.keep{background:rgba(45,212,191,.16);border-color:rgba(45,212,191,.5);color:#5EEAD4}
+[data-theme="light"] .ab-t8-badge.keep{background:#CCFBF1;border-color:rgba(13,148,136,.35);color:#0F766E}
+.ab-t8-badge.swap{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 rgba(126,83,8,.7)}
+.ab-t8-badge.partial{background:rgba(245,185,66,.2);border-color:rgba(245,185,66,.6);color:#FDE68A}
+[data-theme="light"] .ab-t8-badge.partial{background:#FEF3C7;border-color:rgba(180,83,9,.4);color:#92400E}
+.ab-t8-stake{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:15.5px;font-weight:900;white-space:nowrap;background:rgba(148,163,184,.14);border:1px solid var(--line-2);color:var(--text)}
+.ab-t8-stake.strong{background:linear-gradient(135deg,#E11D48,#BE123C);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(225,29,72,.35)}
+.ab-t8-picks{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.ab-t8-pick{display:inline-flex;align-items:baseline;gap:5px;padding:7px 10px;border-radius:10px;font-size:16.5px;font-weight:900;white-space:nowrap;background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:var(--text);min-width:0}
+[data-theme="light"] .ab-t8-pick{background:#FFFFFF}
+.ab-t8-pick b{font-size:13.5px;font-weight:900;color:#FCD34D}
+[data-theme="light"] .ab-t8-pick b{color:#92400E}
+.ab-t8-pick em{font-style:normal;font-size:13px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(148,163,184,.16);color:var(--muted)}
+.ab-t8-pick em.field{background:rgba(45,212,191,.18);color:#5EEAD4}
+[data-theme="light"] .ab-t8-pick em.field{background:#CCFBF1;color:#0F766E}
+.ab-t8-note{margin-top:8px;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:800;line-height:1.5;background:rgba(245,185,66,.10);border:1px solid rgba(245,185,66,.36);color:#FDE68A}
+[data-theme="light"] .ab-t8-note{background:#FFF8E6;border-color:rgba(180,83,9,.35);color:#7C2D12}
+.ab-t8-reason{margin-top:8px;font-size:14px;font-weight:800;line-height:1.5;color:var(--muted)}
+.ab-t8-blocks,.ab-t8-changes{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.ab-t8-block,.ab-t8-change{padding:7px 9px;border-radius:9px;font-size:14px;font-weight:800;line-height:1.5}
+.ab-t8-block{background:rgba(225,29,72,.12);border:1px solid rgba(225,29,72,.4);color:#FDA4AF}
+[data-theme="light"] .ab-t8-block{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#9F1239}
+.ab-t8-block b{font-weight:900;margin-right:5px}
+.ab-t8-change{background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.35);color:#99F6E4}
+[data-theme="light"] .ab-t8-change{background:#F0FDFA;border-color:rgba(13,148,136,.3);color:#0F766E}
+.ab-t8-speech{margin-top:9px;padding:8px 10px;border-radius:9px;font-size:14.5px;font-weight:800;line-height:1.5;background:rgba(96,165,250,.10);border:1px solid rgba(96,165,250,.36);color:#DBEAFE}
+[data-theme="light"] .ab-t8-speech{background:#EFF6FF;border-color:rgba(37,99,235,.26);color:#1E3A8A}
+.ab-t8-source{font-size:13px;font-weight:700;color:var(--dim);margin-right:6px;white-space:nowrap}
+.ab-t8-score{margin-top:10px;padding:10px 11px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+[data-theme="light"] .ab-t8-score{background:#F8FAFC}
+.ab-t8-score-h{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;margin-bottom:8px}
+.ab-t8-score-h span{font-size:13.5px;font-weight:800;color:var(--muted)}
+.ab-t8-score-total{font-size:20px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
+.ab-t8-score-verdict{font-size:13.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-left:auto;white-space:nowrap}
+.ab-t8-score-verdict.strong{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303}
+.ab-t8-score-verdict.base{background:rgba(148,163,184,.16);color:var(--muted)}
+.ab-t8-parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.ab-t8-part{padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);min-width:0}
+[data-theme="light"] .ab-t8-part{background:#FFFFFF}
+.ab-t8-part span{display:block;font-size:13px;font-weight:800;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-t8-part b{display:block;font-size:16px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
+.ab-t8-part i{display:block;height:5px;border-radius:99px;background:rgba(148,163,184,.18);margin-top:5px;overflow:hidden}
+.ab-t8-part i em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F5B942,#E11D48)}
+.ab-t8-meta{margin-top:8px;font-size:13px;font-weight:700;color:var(--dim);line-height:1.45}
+@media (min-width:1500px){ .ab-tp-horses{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:980px){ .ab-t8-parts{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:640px){
+  .ab-tp-body{padding:11px 10px 12px}
+  .ab-tp-horses{grid-template-columns:1fr}
+  .ab-tp-track{grid-template-columns:1fr}
+  .ab-t8-parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-t8-stake{margin-left:0}
+  .ab-tp-lb{flex:0 0 40px}
+  .ab-tp-io .mini-input{width:58px}
+  .ab-tp-delta{font-size:13px}
+  .ab-t8-pick{font-size:16px}
+}
 /* ----- ⑥ 일별 결과 브리핑 (자동 복기) ----- */
 .ab-rv-body{padding:14px 16px 16px}
 #rvPanel .panel-title{flex-wrap:wrap;row-gap:4px}
@@ -6401,6 +6516,33 @@ body::before{
               <div class="ab-t5-guide" id="abT10Top5Guide">🎥 예시장에서 위 총 5마리(픽 1~3순위 + 예비 4~5순위)의 걸음걸이·땀·흥분도 + 배당판 1장만 올려 주세요</div>
             </div>
             <div class="panel-foot">※ 촬영 대상은 레드마 AI 분석 JSON의 경주별 <b>top5</b>(보정 승률 상위 5마리)입니다. top5가 없는 경주는 trio 3두만 표시하고 예비 4~5순위는 <b>자료 없음</b>으로 둡니다(추측하지 않음).</div>
+          </div>
+<!-- ⏱ T-10 → 1~2초 재계산 → T-8 최종 픽 (5마리 현장 체크 · final_pick_at_t8) -->
+          <div class="panel ab-tp-panel" id="abT10PipelinePanel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">⏱ T-10 → 재계산 → T-8 최종 픽</div>
+                <div class="panel-sub">5마리 현장 체크를 저장하면 <b>1~2초 안에 다시 계산</b>해 <b>T-8 전화</b>에 쓸 최종 픽을 확정합니다.</div>
+              </div>
+              <span class="badge b-pro" id="abTpRaceBadge">경주 선택 전</span>
+            </div>
+            <div class="panel-body ab-tp-body">
+              <div class="ab-tp-race" id="abTpRaceLine">—</div>
+              <div class="ab-tp-horses" id="abTpHorseCards"></div>
+              <div class="ab-tp-track">
+                <label class="ab-tp-track-f">현장 함수율(%)<input id="abTpTrackWater" class="mini-input" type="number" inputmode="decimal" min="0" max="50" step="0.5" placeholder="예: 7" oninput="aibPipeOnTrackInput()"></label>
+                <label class="ab-tp-track-f">현장 주로 한 줄<input id="abTpTrackNote" class="mini-input" type="text" maxlength="80" placeholder="예: 안쪽 양호 · 직선 맞바람 약함" oninput="aibPipeOnTrackInput()"></label>
+              </div>
+              <div class="ab-tp-foot">
+                <span class="ab-disabled-note" id="abTpStatus">현장 체크를 입력하고 저장하면 자동으로 다시 계산합니다.</span>
+                <span class="ab-tp-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="abTpSaveBtn" onclick="aibPipeSaveAndRecalc()">💾 저장 후 자동 재계산</button>
+                  <button type="button" class="btn btn-dark btn-sm" onclick="aibPipeReset()">↺ 입력 초기화</button>
+                </span>
+              </div>
+              <div class="ab-t8-box" id="abT8Summary" aria-live="polite"></div>
+            </div>
+            <div class="panel-foot">※ <b>💾 저장 후 자동 재계산</b>을 누르면 관리자 Supabase <b>redma_ai_booster_field_checks</b>에 5마리 <b>horse_checks</b>가 기록되고 Edge Function <b>recalc-final-pick</b>이 1~2초 안에 <b>final_pick_at_t8</b>(유지/교체 · 10,000원 / 🔥 20,000원 강승부 · 하드 차단 사유 · 100점 내역)를 저장합니다. 현장 자료가 없으면 추측 없이 <b>현장 자료 미제공</b> 배지와 함께 기본 픽 · 10,000원으로 발신합니다. 픽 교체는 픽 1~3순위 + 예비 4~5순위 <b>5마리 안에서 최대 2두</b>입니다.</div>
           </div>
           <div class="panel" id="abQcFormPanel">
             <div class="panel-head">
@@ -12142,7 +12284,7 @@ function aibQcPersist(){
       Object.keys(AIB.qc.items).forEach(function(k){
         var e = AIB.qc.items[k];
         if(!e){ delete AIB.qc.items[k]; return; }
-        var blank = !e.paddock && !e.horse_no && !e.prev_weight_kg && !e.today_weight_kg && !e.memo && (!e.odds || e.odds === 'none') && !e.saved_at;
+        var blank = !e.paddock && !e.horse_no && !e.prev_weight_kg && !e.today_weight_kg && !e.memo && (!e.odds || e.odds === 'none') && !e.saved_at && !e.horse_checks && (e.track_water_pct === null || e.track_water_pct === undefined || e.track_water_pct === '') && !e.track_note && !e.final_pick_at_t8;
         if(blank) delete AIB.qc.items[k];
       });
     }
@@ -12291,6 +12433,376 @@ function aibT10Top5Pick(key){
   var f = aibEl('abQcFormPanel');
   if(f && f.scrollIntoView){ try{ f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
 }
+/* ----- ⑩ T-10 → 1~2초 재계산 → T-8 최종 픽 (5마리 현장 체크 · recalc-final-pick) -----
+   · recalc-final-pick Edge Function 과 같은 규칙(rules.js): 하드 H1~H10 · 100점 · 최대 2두 교체.
+   · 저장 후 sb.functions.invoke('recalc-final-pick') → final_pick_at_t8 를 받아 요약 박스에 표시.
+   · 현장 자료가 없으면 추측 없이 기본 픽 + '현장 자료 미제공' + 10,000원. */
+var AIB_PIPE_FN = 'recalc-final-pick';
+AIB.pipe = { renderedKey: null, consCache: {}, busy: false };
+
+function aibPipeTop5(r){
+  var top = (r && r.top5 ? r.top5 : []).filter(function(h){ return h && h.chul_no !== null && h.chul_no !== undefined; }).slice(0, 5);
+  top.sort(function(a, b){ return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
+  return top;
+}
+function aibPipeBlankCheck(h, i){
+  return { slot: i + 1, chul_no: Number(h.chul_no), hr_name: h.hr_name || '', base_rank: Number(h.rank) || (i + 1), base_prob_pct: (h.prob_pct === null || h.prob_pct === undefined) ? null : Number(h.prob_pct), paddock_score: null, weight_prev_kg: null, weight_cur_kg: null, weight_delta_kg: null, odds_t10: null, odds_t20: null, odds_alert: 'none', note: '' };
+}
+function aibPipeRanksSig(top){
+  return top.map(function(h){ return Number(h.chul_no) + ':' + (Number(h.rank) || 0); }).join(',');
+}
+function aibPipeEntries(r, create){
+  var e = aibQcEntry(); if(!e) return null;
+  var top = aibPipeTop5(r);
+  if(!top.length) return null;
+  var cur = Array.isArray(e.horse_checks) ? e.horse_checks : null;
+  var curSig = cur ? cur.slice().sort(function(a, b){ return (Number(a.base_rank) || 0) - (Number(b.base_rank) || 0); }).map(function(c){ return Number(c.chul_no) + ':' + (Number(c.base_rank) || 0); }).join(',') : '';
+  if(curSig !== aibPipeRanksSig(top)){
+    if(create === false) return null;
+    e.horse_checks = top.map(aibPipeBlankCheck);
+  }
+  return e;
+}
+function aibPipeCheck(e, rank){
+  if(!e || !Array.isArray(e.horse_checks)) return null;
+  for(var i = 0; i < e.horse_checks.length; i++){ if(Number(e.horse_checks[i].base_rank) === Number(rank)) return e.horse_checks[i]; }
+  return null;
+}
+function aibPipeRound1(v){ return Math.round(v * 10) / 10; }
+function aibPipeSigned(v, d){
+  if(v === null || v === undefined || !isFinite(Number(v))) return '—';
+  var n = aibPipeRound1(Number(v));
+  var s = Math.abs(n).toFixed(d === undefined ? 1 : d);
+  return (n > 0 ? '+' : n < 0 ? '-' : '') + s;
+}
+function aibPipeDelta(c){
+  if(!c) return null;
+  if(c.weight_cur_kg === null || c.weight_cur_kg === undefined) return null;
+  if(c.weight_prev_kg === null || c.weight_prev_kg === undefined) return null;
+  return aibPipeRound1(Number(c.weight_cur_kg) - Number(c.weight_prev_kg));
+}
+function aibPipeOddsPct(c){
+  if(!c) return null;
+  var a = aibNum(c.odds_t10), b = aibNum(c.odds_t20);
+  if(a === null || b === null || a <= 0 || b <= 0) return null;
+  return aibPipeRound1((a - b) / b * 100);
+}
+function aibPipeT8(st){
+  if(!st) return null;
+  var m = String(st).match(/^(\d{1,2}):(\d{2})/);
+  if(!m) return null;
+  var total = Number(m[1]) * 60 + Number(m[2]) - 8;
+  if(total < 0) total += 24 * 60;
+  return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+}
+function aibPipeCardHTML(c){
+  var rk = Number(c.base_rank) || 1;
+  var isRes = rk >= 4;
+  var rankTxt = isRes ? ('예비 ' + rk + '순위') : (rk + '순위 픽');
+  var prob = (c.base_prob_pct === null || c.base_prob_pct === undefined) ? '' : ('<span class="ab-tp-prob" title="보정 승률">보정 ' + escHTML(aibTrim(c.base_prob_pct, 2)) + '%</span>');
+  var pad = '';
+  for(var s = 1; s <= 5; s++){ pad += '<button type="button" class="ab-tp-pbtn" data-score="' + s + '" onclick="aibPipeSetPaddock(' + rk + ',' + s + ')">' + s + '</button>'; }
+  var odds = '';
+  [['none', '없음'], ['drop', '급락'], ['spike', '급등']].forEach(function(o){ odds += '<button type="button" class="ab-tp-segbtn" data-odds="' + o[0] + '" onclick="aibPipeSetOdds(' + rk + ',\'' + o[0] + '\')">' + o[1] + '</button>'; });
+  return '<div class="ab-tp-card' + (isRes ? ' res' : '') + '" data-rank="' + rk + '">' +
+    '<div class="ab-tp-h">' +
+      '<span class="ab-tp-rank ' + (isRes ? 'res' : 'pick') + '">' + rankTxt + '</span>' +
+      '<b class="ab-tp-no">#' + escHTML(c.chul_no) + '</b>' +
+      '<span class="ab-tp-name">' + escHTML(c.hr_name || '') + '</span>' + prob +
+    '</div>' +
+    '<div class="ab-tp-r"><span class="ab-tp-lb">예시장</span><span class="ab-tp-pad" role="group" aria-label="' + rk + '순위 예시장 1~5점">' + pad + '</span></div>' +
+    '<div class="ab-tp-r"><span class="ab-tp-lb">마체중</span>' +
+      '<label class="ab-tp-io">직전<input id="abTpPrev' + rk + '" class="mini-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" oninput="aibPipeOnHorseInput(' + rk + ')"></label>' +
+      '<label class="ab-tp-io">당일<input id="abTpCur' + rk + '" class="mini-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" oninput="aibPipeOnHorseInput(' + rk + ')"></label>' +
+      '<span class="ab-tp-delta" id="abTpWDelta' + rk + '">—</span></div>' +
+    '<div class="ab-tp-r"><span class="ab-tp-lb">배당</span>' +
+      '<label class="ab-tp-io">T-20<input id="abTpT20_' + rk + '" class="mini-input" type="number" inputmode="decimal" step="0.1" min="0" placeholder="배당" oninput="aibPipeOnHorseInput(' + rk + ')"></label>' +
+      '<label class="ab-tp-io">T-10<input id="abTpT10_' + rk + '" class="mini-input" type="number" inputmode="decimal" step="0.1" min="0" placeholder="배당" oninput="aibPipeOnHorseInput(' + rk + ')"></label>' +
+      '<span class="ab-tp-delta" id="abTpODelta' + rk + '">—</span></div>' +
+    '<div class="ab-tp-r"><span class="ab-tp-lb">이상</span><span class="ab-tp-seg" id="abTpOdds' + rk + '" role="group" aria-label="' + rk + '순위 배당 이상">' + odds + '</span></div>' +
+    '<div class="ab-tp-r"><span class="ab-tp-lb">메모</span><input id="abTpNote' + rk + '" class="mini-input ab-tp-memo" type="text" maxlength="60" placeholder="예: 걸음 좋음 / 땀 많음" oninput="aibPipeOnHorseInput(' + rk + ')"></div>' +
+  '</div>';
+}
+function aibPipeSetVal(id, v){
+  var el = aibEl(id); if(!el) return;
+  if(document.activeElement === el) return;
+  el.value = (v === null || v === undefined) ? '' : v;
+}
+function aibPipePickChipHTML(label, p){
+  if(!p) return '<span class="ab-t8-pick"><b>' + label + '</b> 자료 없음</span>';
+  var org = p.origin === 'field' ? '<em class="field">현장 승격</em>' : '<em>기본</em>';
+  return '<span class="ab-t8-pick" data-origin="' + escHTML(p.origin || 'base') + '"><b>' + label + '</b> #' + escHTML(p.chul_no) + ' ' + escHTML(p.hr_name || '') + ' ' + org + '</span>';
+}
+function aibPipeSpk(p){ return p ? (p.chul_no + '번' + (p.hr_name ? ' ' + p.hr_name : '')) : '자료 없음'; }
+function aibPipeMissingView(r){
+  var top = aibPipeTop5(r);
+  function mk(i){ if(!top[i]) return null; return { chul_no: Number(top[i].chul_no), hr_name: top[i].hr_name || '', origin: 'base', base_rank: Number(top[i].rank) || (i + 1) }; }
+  return { field_status: 'missing', field_status_label: '현장 자료 미제공', stake: 10000, stake_label: '10,000원', strong_qualified: false, changed: false, change_count: 0, change_reason: [], hard_blocks: ['H1'], hard_block_details: [], score: null, score_parts: null, pick: { win: mk(0), second: mk(1), third: mk(2) }, stake_reason: '현장 자료 미제공 — 추측 없이 기본 픽 유지 · 10,000원', computed_at: null, calc_ms: null, t8_preamble: null };
+}
+function aibPipeSummaryHTML(r, e){
+  var fp = (e && e.final_pick_at_t8 && typeof e.final_pick_at_t8 === 'object' && e.final_pick_at_t8.pick) ? e.final_pick_at_t8 : null;
+  var view = fp || aibPipeMissingView(r);
+  var missing = !fp || view.field_status === 'missing';
+  var strong = Number(view.stake) === 20000;
+  var badgeCls = missing ? 'miss' : (view.field_status === 'partial' ? 'partial' : (view.changed ? 'swap' : 'keep'));
+  var badgeTxt = missing ? '현장 자료 미제공' : (view.field_status === 'partial' ? '현장 자료 일부 미입력' : (view.changed ? ('🔄 ' + view.change_count + '두 교체됨') : '유지'));
+  var pk = view.pick || {};
+  var boxCls = 'ab-t8-box' + (missing ? ' is-missing' : '') + (strong ? ' is-strong' : '');
+  var h = '<div class="' + boxCls + '" data-state="' + badgeCls + '" data-stake="' + (Number(view.stake) || 0) + '">' +
+    '<div class="ab-t8-head"><span class="ab-t8-title">📞 최종 T-8 발신 예정 픽</span>' +
+    '<span class="ab-t8-badge ' + badgeCls + '" data-state="' + badgeCls + '">' + badgeTxt + '</span>' +
+    '<span class="ab-t8-stake' + (strong ? ' strong' : '') + '">' + (strong ? '🔥 20,000원 강승부' : '10,000원') + '</span></div>' +
+    '<div class="ab-t8-picks" aria-label="T-8 최종 픽 1~3착">' + aibPipePickChipHTML('1착', pk.win) + aibPipePickChipHTML('2착', pk.second) + aibPipePickChipHTML('3착', pk.third) + '</div>';
+  if(missing){
+    h += '<div class="ab-t8-note">현장 T-10 체크가 아직 저장되지 않았습니다 — 추측 없이 위 <b>기본 픽</b> 그대로, <b>10,000원</b>으로 발신합니다. 5마리를 입력하고 <b>💾 저장 후 자동 재계산</b>을 누르면 T-8 최종 픽이 확정됩니다.</div>';
+  } else {
+    if(view.field_status === 'partial') h += '<div class="ab-t8-note">현장 자료가 일부만 입력돼 <b>교체 없이</b> 기본 픽을 유지합니다. 미입력 항목을 채워 다시 저장해 주세요.</div>';
+    var hasBlocks = Array.isArray(view.hard_block_details) && view.hard_block_details.length > 0;
+    if(hasBlocks){
+      h += '<ul class="ab-t8-blocks" aria-label="하드 차단 사유">' + view.hard_block_details.map(function(b){ return '<li class="ab-t8-block" data-code="' + escHTML(b.code) + '"><b>' + escHTML(b.code) + ' ' + escHTML(b.label) + '</b> — ' + escHTML(b.reason) + '</li>'; }).join('') + '</ul>';
+    } else {
+      h += '<div class="ab-t8-reason">' + escHTML(view.stake_reason || '') + '</div>';
+    }
+    if(view.changed && Array.isArray(view.change_reason) && view.change_reason.length){
+      h += '<ul class="ab-t8-changes" aria-label="픽 교체 사유">' + view.change_reason.map(function(t){ return '<li class="ab-t8-change">🔄 ' + escHTML(t) + '</li>'; }).join('') + '</ul>';
+    }
+  }
+  var speech = (view.changed ? '현장 반영으로 픽이 조정되었습니다. ' : '') + '1착 ' + aibPipeSpk(pk.win) + ', 2착 ' + aibPipeSpk(pk.second) + ', 3착 ' + aibPipeSpk(pk.third);
+  h += '<div class="ab-t8-speech"><span class="ab-t8-source">T-8 전화 발화</span> ' + escHTML(speech) + '</div>';
+  if(view.score_parts && !missing){
+    var parts = view.score_parts;
+    var maxes = { ai: 35, data: 15, consensus: 15, track: 15, field: 20 };
+    var names = { ai: 'AI 예측 신뢰', data: '데이터 신뢰', consensus: '예상지 컨센서스', track: '주로·환경 적합', field: '당일 현장' };
+    var keys = ['ai', 'data', 'consensus', 'track', 'field'];
+    var cells = keys.map(function(k){
+      var v = Number(parts[k]) || 0, mx = maxes[k];
+      return '<div class="ab-t8-part" data-part="' + k + '"><span>' + names[k] + '</span><b>' + v + ' / ' + mx + '</b><i><em style="width:' + Math.max(0, Math.min(100, Math.round(v / mx * 100))) + '%"></em></i></div>';
+    }).join('');
+    var verdict = view.strong_qualified ? '<span class="ab-t8-score-verdict strong">강승부 기준 75점 이상 ✓</span>' : '<span class="ab-t8-score-verdict base">' + ((view.hard_blocks && view.hard_blocks.length) ? '하드 차단 — 10,000원' : '75점 미만 — 10,000원') + '</span>';
+    h += '<div class="ab-t8-score"><div class="ab-t8-score-h"><span>100점 다중 점수</span><b class="ab-t8-score-total">' + (Number(view.score) || 0) + ' / 100</b>' + verdict + '</div><div class="ab-t8-parts">' + cells + '</div></div>';
+  }
+  if(fp && fp.computed_at){
+    h += '<div class="ab-t8-meta">⏱ 재계산 ' + escHTML(String(fp.calc_ms === null || fp.calc_ms === undefined ? '—' : fp.calc_ms)) + 'ms · ' + escHTML(aibFmtKST(fp.computed_at)) + ' · final_pick_at_t8 ' + (missing ? '기본 픽' : (fp.changed ? '교체 반영' : '유지')) + '</div>';
+  }
+  return h + '</div>';
+}
+function aibPipeRefresh(){
+  var r = aibQcSelectedRace(); if(!r) return;
+  var e = aibQcEntry(); if(!e) return;
+  var top = aibPipeTop5(r);
+  top.forEach(function(h){
+    var rk = Number(h.rank) || 1;
+    var c = aibPipeCheck(e, rk); if(!c) return;
+    var card = document.querySelector('#abTpHorseCards .ab-tp-card[data-rank="' + rk + '"]');
+    if(card){
+      Array.prototype.forEach.call(card.querySelectorAll('.ab-tp-pbtn'), function(b){ b.classList.toggle('active', Number(c.paddock_score) === Number(b.getAttribute('data-score'))); });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#abTpOdds' + rk + ' .ab-tp-segbtn'), function(b){ b.classList.toggle('active', (c.odds_alert || 'none') === b.getAttribute('data-odds')); });
+    aibPipeSetVal('abTpPrev' + rk, c.weight_prev_kg);
+    aibPipeSetVal('abTpCur' + rk, c.weight_cur_kg);
+    aibPipeSetVal('abTpT20_' + rk, c.odds_t20);
+    aibPipeSetVal('abTpT10_' + rk, c.odds_t10);
+    aibPipeSetVal('abTpNote' + rk, c.note || '');
+    var wd = aibEl('abTpWDelta' + rk), od = aibEl('abTpODelta' + rk);
+    var dv = aibPipeDelta(c);
+    if(wd){
+      if(dv === null){ wd.className = 'ab-tp-delta'; wd.textContent = '—'; }
+      else if(Math.abs(dv) >= 10){ wd.className = 'ab-tp-delta warn'; wd.textContent = '⚠ ±10kg 급변 ' + aibPipeSigned(dv) + 'kg'; }
+      else { wd.className = 'ab-tp-delta ok'; wd.textContent = aibPipeSigned(dv) + 'kg'; }
+    }
+    var op = aibPipeOddsPct(c);
+    if(od){
+      if(op === null){ od.className = 'ab-tp-delta'; od.textContent = (c.odds_alert && c.odds_alert !== 'none') ? (c.odds_alert === 'drop' ? '급락 강세' : '급등 약세') : '—'; }
+      else if(op >= 30){ od.className = 'ab-tp-delta warn'; od.textContent = '급등 ' + aibPipeSigned(op) + '%'; }
+      else if(op >= 10){ od.className = 'ab-tp-delta warn'; od.textContent = '약세 ' + aibPipeSigned(op) + '%'; }
+      else if(op <= -5){ od.className = 'ab-tp-delta ok'; od.textContent = '강세 ' + aibPipeSigned(op) + '%'; }
+      else { od.className = 'ab-tp-delta'; od.textContent = aibPipeSigned(op) + '%'; }
+    }
+    if(card) card.classList.toggle('is-bad', !!(c.paddock_score !== null && c.paddock_score <= 2) || (dv !== null && Math.abs(dv) >= 10) || (op !== null && op >= 30) || c.odds_alert === 'spike');
+  });
+  aibPipeSetVal('abTpTrackWater', e.track_water_pct);
+  aibPipeSetVal('abTpTrackNote', e.track_note || '');
+  var sm = aibEl('abT8Summary'); if(sm) sm.innerHTML = aibPipeSummaryHTML(r, e);
+  var fpNow = (e && e.final_pick_at_t8 && e.final_pick_at_t8.field_status && e.final_pick_at_t8.field_status !== 'missing') ? e.final_pick_at_t8 : null;
+  var bd = aibEl('abTpRaceBadge');
+  if(bd) bd.textContent = (r.meet || '') + ' ' + r.rc_no + '경주 · ' + (fpNow ? (fpNow.changed ? ('🔄 ' + fpNow.change_count + '두 교체됨') : (fpNow.field_status === 'partial' ? '현장 자료 일부 미입력' : '유지')) : '현장 자료 미제공');
+}
+function aibPipeRender(){
+  var box = aibEl('abTpHorseCards'); if(!box) return;
+  var r = aibQcSelectedRace();
+  if(!r){
+    box.innerHTML = '<div class="ab-t5-empty">경주를 선택하면 5마리 현장 체크 입력이 표시됩니다.</div>';
+    var ln0 = aibEl('abTpRaceLine'); if(ln0) ln0.textContent = '경주를 선택해 주세요.';
+    var sm0 = aibEl('abT8Summary'); if(sm0) sm0.innerHTML = '';
+    return;
+  }
+  var e = aibPipeEntries(r, true);
+  var top = aibPipeTop5(r);
+  var key = aibQcRaceKey(r) + '|' + aibPipeRanksSig(top);
+  var ln = aibEl('abTpRaceLine');
+  if(ln){
+    var t10 = aibT10(r.st_time);
+    var t8 = aibPipeT8(r.st_time);
+    ln.innerHTML = '<b>' + escHTML(r.meet || '') + ' ' + escHTML(r.rc_no) + '경주</b>' +
+      '<span>발주 ' + escHTML(r.st_time || '—') + '</span>' +
+      (t10 ? '<span class="ab-tp-flow">⏱ T-10 ' + escHTML(t10) + ' 저장</span>' : '') +
+      (t8 ? '<span class="ab-tp-flow">→ ⏱ T-8 ' + escHTML(t8) + ' 전화</span>' : '') +
+      '<span>현장 체크 대상 <b>총 ' + top.length + '마리</b>(픽 1~3순위 + 예비 4~5순위)</span>';
+  }
+  var fpNow = (e && e.final_pick_at_t8 && e.final_pick_at_t8.field_status && e.final_pick_at_t8.field_status !== 'missing') ? e.final_pick_at_t8 : null;
+  var bd = aibEl('abTpRaceBadge');
+  if(bd) bd.textContent = (r.meet || '') + ' ' + r.rc_no + '경주 · ' + (fpNow ? (fpNow.changed ? ('🔄 ' + fpNow.change_count + '두 교체됨') : '유지') : '현장 자료 미제공');
+  if(AIB.pipe.renderedKey !== key){
+    AIB.pipe.renderedKey = key;
+    box.innerHTML = top.map(function(h, i){
+      var rk = Number(h.rank) || (i + 1);
+      var c = aibPipeCheck(e, rk) || aibPipeBlankCheck(h, i);
+      return aibPipeCardHTML(c);
+    }).join('');
+  }
+  aibPipeRefresh();
+}
+function aibPipeOnHorseInput(rk){
+  var r = aibQcSelectedRace(); if(!r) return;
+  var e = aibPipeEntries(r, true); if(!e) return;
+  var c = aibPipeCheck(e, rk); if(!c) return;
+  c.weight_prev_kg = aibNum((aibEl('abTpPrev' + rk) || {}).value);
+  c.weight_cur_kg = aibNum((aibEl('abTpCur' + rk) || {}).value);
+  c.odds_t20 = aibNum((aibEl('abTpT20_' + rk) || {}).value);
+  c.odds_t10 = aibNum((aibEl('abTpT10_' + rk) || {}).value);
+  c.weight_delta_kg = aibPipeDelta(c);
+  c.note = String((aibEl('abTpNote' + rk) || {}).value || '').trim();
+  e.saved_at = aibNowLocalISO();
+  aibQcPersist();
+  aibPipeRefresh();
+}
+function aibPipeSetPaddock(rk, score){
+  var r = aibQcSelectedRace(); if(!r) return;
+  var e = aibPipeEntries(r, true); if(!e) return;
+  var c = aibPipeCheck(e, rk); if(!c) return;
+  c.paddock_score = (c.paddock_score === score) ? null : score;
+  e.saved_at = aibNowLocalISO();
+  aibQcPersist();
+  aibPipeRefresh();
+}
+function aibPipeSetOdds(rk, v){
+  var r = aibQcSelectedRace(); if(!r) return;
+  var e = aibPipeEntries(r, true); if(!e) return;
+  var c = aibPipeCheck(e, rk); if(!c) return;
+  c.odds_alert = v || 'none';
+  e.saved_at = aibNowLocalISO();
+  aibQcPersist();
+  aibPipeRefresh();
+}
+function aibPipeOnTrackInput(){
+  var r = aibQcSelectedRace(); if(!r) return;
+  var e = aibPipeEntries(r, true); if(!e) return;
+  e.track_water_pct = aibNum((aibEl('abTpTrackWater') || {}).value);
+  e.track_note = String((aibEl('abTpTrackNote') || {}).value || '').trim();
+  e.saved_at = aibNowLocalISO();
+  aibQcPersist();
+  aibPipeRefresh();
+}
+function aibPipeReset(){
+  var r = aibQcSelectedRace(); if(!r) return;
+  if(!window.confirm('이 경주의 5마리 현장 체크 입력과 재계산 결과 표시를 지울까요?\n(DB에 저장된 체크 행·final_pick_at_t8 은 지워지지 않습니다 — 새 값으로 저장하면 덮어씁니다.)')) return;
+  var e = aibQcEntry(); if(!e) return;
+  e.horse_checks = aibPipeTop5(r).map(aibPipeBlankCheck);
+  e.track_water_pct = null; e.track_note = ''; e.final_pick_at_t8 = null; e.final_pick_computed_at = null;
+  aibQcPersist();
+  AIB.pipe.renderedKey = null;
+  var st = aibEl('abTpStatus'); if(st) st.textContent = '↺ 입력을 초기화했습니다.';
+  aibPipeRender();
+}
+function aibPipeConsensusFor(r){
+  var rcDate = String((r && r.rc_date) || '');
+  var url = 'data/redma_consensus_' + rcDate + '.json';
+  if(!AIB.pipe.consCache[url]){
+    AIB.pipe.consCache[url] = fetch(url, { cache: 'no-store' }).then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }).catch(function(){ return null; });
+  }
+  return AIB.pipe.consCache[url].then(function(cons){
+    if(!cons || !Array.isArray(cons.races)) return null;
+    var mc = Number(r.meet_code), rn = Number(r.rc_no);
+    var race = null;
+    for(var i = 0; i < cons.races.length; i++){ if(Number(cons.races[i].meet_code) === mc && Number(cons.races[i].rc_no) === rn){ race = cons.races[i]; break; } }
+    if(!race) return null;
+    var src = race.horses || [];
+    var horses = aibPipeTop5(r).map(function(h){
+      var s = null;
+      for(var j = 0; j < src.length; j++){ if(Number(src[j].chul_no) === Number(h.chul_no)){ s = src[j]; break; } }
+      return { chul_no: Number(h.chul_no), agree_pct: s ? s.agree_pct : null, agree_n: s ? s.agree_n : null, agree_m: s ? s.agree_m : null, cons_rank: s ? s.cons_rank : null, ptin_weeks: s ? s.ptin_weeks : null, starts: s ? s.starts : null, canceled: !!(s && s.canceled), jk_change: s ? s.jk_change : null, spn: s ? s.spn : null };
+    });
+    return { collected: true, source: 'redma_consensus_' + rcDate + '.json', date: cons.date, meet_code: mc, rc_no: rn, horses: horses };
+  });
+}
+async function aibPipeSaveAndRecalc(){
+  aibQcLoad();
+  var r = aibQcSelectedRace();
+  if(!r){ demoToast('⚠️ 저장할 경주를 먼저 선택해 주세요.'); return; }
+  var e = aibPipeEntries(r, true);
+  if(!e) return;
+  if(!aibHasAdminSession()){
+    demoToast('🔐 관리자 로그인 후 Supabase DB에 저장할 수 있습니다. 지금 입력은 이 브라우저에 초안으로 보관됩니다.');
+    return;
+  }
+  var meta = aibQcMetaFor(r);
+  if(!meta){ demoToast('⚠️ 이 경주의 경마장 코드를 찾지 못해 저장할 수 없습니다.'); return; }
+  if(AIB.pipe.busy) return;
+  AIB.pipe.busy = true;
+  var btn = aibEl('abTpSaveBtn'); if(btn) btn.disabled = true;
+  var st = aibEl('abTpStatus'); if(st) st.textContent = '⏳ 저장 후 재계산 중…';
+  try{
+    var checks = (e.horse_checks || []).map(function(c){
+      var prev = aibNum(c.weight_prev_kg), cur = aibNum(c.weight_cur_kg);
+      return { slot: c.slot, chul_no: Number(c.chul_no), hr_name: c.hr_name || '', base_rank: Number(c.base_rank), base_prob_pct: (c.base_prob_pct === null || c.base_prob_pct === undefined) ? null : Number(c.base_prob_pct), paddock_score: (c.paddock_score === null || c.paddock_score === undefined) ? null : Number(c.paddock_score), weight_prev_kg: prev, weight_cur_kg: cur, weight_delta_kg: (prev !== null && cur !== null) ? aibPipeRound1(cur - prev) : null, odds_t10: aibNum(c.odds_t10), odds_t20: aibNum(c.odds_t20), odds_alert: (c.odds_alert === 'drop' || c.odds_alert === 'spike') ? c.odds_alert : 'none', note: String(c.note || '').trim().slice(0, 80) };
+    });
+    var s1 = checks.filter(function(c){ return c.base_rank === 1; })[0] || {};
+    var row = {
+      race_date: meta.race_date, meet: meta.meet, rc_no: meta.rc_no, race_label: meta.race_label,
+      horse_checks: checks,
+      track_water_pct: aibNum(e.track_water_pct),
+      track_note: e.track_note ? String(e.track_note).trim().slice(0, 80) : null,
+      checked_by: (typeof SUPA !== 'undefined' && SUPA.profile && (SUPA.profile.nickname || SUPA.profile.email)) || null,
+      paddock_score: (s1.paddock_score === null || s1.paddock_score === undefined) ? null : s1.paddock_score,
+      horse_no: (s1.chul_no !== undefined && s1.chul_no !== null) ? String(s1.chul_no) : null,
+      prev_weight_kg: (s1.weight_prev_kg === undefined) ? null : s1.weight_prev_kg,
+      cur_weight_kg: (s1.weight_cur_kg === undefined) ? null : s1.weight_cur_kg,
+      odds_alert: (s1.odds_alert === 'drop' || s1.odds_alert === 'spike') ? s1.odds_alert : 'none',
+      video_path: e.video_path || null, odds_photo_t10_path: e.odds_photo_t10_path || null, odds_photo_t20_path: e.odds_photo_t20_path || null,
+      memo: e.memo || null
+    };
+    var res = await sb.from(AIB_CHECKS_TABLE).upsert(row, { onConflict: 'race_date,meet,rc_no' }).select('*').single();
+    if(res && res.error) throw res.error;
+    var saved = (res && res.data) ? res.data : {};
+    e.db_id = saved.id || e.db_id || null;
+    e.db_updated_at = saved.updated_at || e.db_updated_at || null;
+    e.updated_by_name = saved.updated_by_name || e.updated_by_name || null;
+    e.saved_at = aibNowLocalISO();
+    aibQcPersist();
+
+    var consensus = null;
+    try{ consensus = await aibPipeConsensusFor(r); }catch(_ce){ consensus = null; }
+    var fnRes = await sb.functions.invoke(AIB_PIPE_FN, { body: { race_date: meta.race_date, meet: meta.meet, rc_no: meta.rc_no, consensus: consensus } });
+    if(fnRes && fnRes.error) throw fnRes.error;
+    var data = (fnRes && fnRes.data) ? fnRes.data : null;
+    if(!data || !data.final_pick_at_t8) throw new Error('재계산 응답이 비어 있습니다.');
+    var fp = data.final_pick_at_t8;
+    e.final_pick_at_t8 = fp;
+    e.final_pick_computed_at = fp.computed_at || aibNowLocalISO();
+    aibQcPersist();
+    aibPipeRefresh();
+    var tag = fp.field_status === 'missing' ? '현장 자료 미제공' : (fp.field_status === 'partial' ? '현장 자료 일부 미입력' : (fp.changed ? ('🔄 ' + fp.change_count + '두 교체됨') : '유지'));
+    if(st) st.textContent = '☁️ 저장 완료 · ⏱ 재계산 ' + (data.took_ms || fp.calc_ms || 0) + 'ms · ' + tag + ' · ' + (fp.stake === 20000 ? '🔥 20,000원 강승부' : '10,000원');
+    demoToast('⏱ 저장 후 재계산 완료 · ' + tag + ' · ' + (fp.stake === 20000 ? '🔥 20,000원 강승부' : '10,000원'));
+  }catch(err){
+    var msg = (err && err.message) ? err.message : String(err);
+    if(st) st.textContent = '⚠️ 저장·재계산 실패: ' + msg;
+    demoToast('⚠️ 저장·재계산 실패: ' + msg);
+  }finally{
+    AIB.pipe.busy = false;
+    if(btn) btn.disabled = false;
+  }
+}
 function aibQcEntry(){
   aibQcLoad();
   var sel = aibEl('abQcRace');
@@ -12315,6 +12827,7 @@ function aibQcFillForm(){
   aibQcRenderWeight();
   aibQcStatusText();
   if(typeof aibQcRenderSavedMedia === 'function') aibQcRenderSavedMedia();
+  if(typeof aibPipeRender === 'function') aibPipeRender();
 }
 function aibQcRenderWeight(){
   var badge = aibEl('abQcWeightBadge'); if(!badge) return;
@@ -12661,6 +13174,11 @@ async function aibDbLoadChecks(){
       item.odds_photo_t20_path = row.odds_photo_t20_path || null;
       item.db_updated_at = row.updated_at || null;
       item.updated_by_name = row.updated_by_name || null;
+      item.horse_checks = Array.isArray(row.horse_checks) ? row.horse_checks : null;
+      item.track_water_pct = (row.track_water_pct === null || row.track_water_pct === undefined) ? null : Number(row.track_water_pct);
+      item.track_note = row.track_note || null;
+      item.final_pick_at_t8 = (row.final_pick_at_t8 && typeof row.final_pick_at_t8 === 'object') ? row.final_pick_at_t8 : null;
+      item.final_pick_computed_at = row.final_pick_computed_at || null;
       AIB.qc.items[key] = item;
     });
     // 서버에서 이미 지워진 행의 표시 정리
@@ -12669,6 +13187,7 @@ async function aibDbLoadChecks(){
       if(it && it.db_id && !seen[k]){
         delete it.db_id; delete it.db_updated_at; delete it.updated_by_name; it.email_note = null;
         it.video_path = null; it.odds_photo_t10_path = null; it.odds_photo_t20_path = null;
+        it.horse_checks = null; it.track_water_pct = null; it.track_note = null; it.final_pick_at_t8 = null; it.final_pick_computed_at = null;
       }
     });
     AIB.qcPersist();
