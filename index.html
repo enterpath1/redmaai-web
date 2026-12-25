@@ -2817,6 +2817,76 @@ body::before{
 }
 
 
+/* ============ 수다 마방 · 🚩 메시지 신고 버튼 + 신고 사유 모달 + 어드민 신고함 ============ */
+.chat-likes{align-items:center}
+.chat-report-btn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 10px 0 8px;border-radius:999px;border:1px solid rgba(148,163,184,.32);background:rgba(148,163,184,.07);color:#94A3B8;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;flex:0 0 auto;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.chat-report-btn .crb-ico{font-size:12px;line-height:1}
+.chat-report-btn:hover{border-color:rgba(251,113,133,.62);background:rgba(244,63,94,.10);color:#FDA4AF}
+.chat-report-btn:focus-visible{outline:2px solid #FDA4AF;outline-offset:2px}
+.chat-reported-tag{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 9px 0 8px;border-radius:999px;border:1px dashed rgba(251,113,133,.44);background:rgba(244,63,94,.07);color:#FDA4AF;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.chat-reported-tag:focus-visible{outline:2px solid #FDA4AF;outline-offset:2px}
+[data-theme="light"] .chat-report-btn{border-color:rgba(15,23,42,.16);background:#FFFFFF;color:#64748B;box-shadow:0 1px 0 rgba(15,23,42,.05)}
+[data-theme="light"] .chat-report-btn:hover{border-color:rgba(225,29,72,.45);background:#FFF1F2;color:#BE123C}
+[data-theme="light"] .chat-reported-tag{border-color:rgba(225,29,72,.38);background:#FFF1F2;color:#BE123C}
+@media (max-width:540px){
+  .chat-report-btn,.chat-reported-tag{height:24px;padding:0 8px 0 7px;font-size:12px}
+}
+/* 신고 사유 모달 */
+#chatReportCard{width:min(94vw,560px)}
+.cr-head{padding:22px 64px 14px 24px;border-bottom:1px solid var(--line)}
+.cr-eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--gold-2);line-height:1.35}
+.cr-title{font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.3;margin-top:7px;color:#fff}
+.cr-sub{font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px;word-break:keep-all}
+.cr-body{padding:14px 24px 4px}
+.cr-target{display:flex;align-items:baseline;gap:7px;min-width:0;padding:8px 12px;border-left:3px solid #F5B942;background:rgba(245,185,66,.10);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.45;color:#CBD5E1}
+.cr-target b{flex:0 0 auto;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;color:#FCD34D}
+.cr-target span{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.cr-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-size:15px;font-weight:900;color:#F1F5F9}
+.cr-label small{font-size:12.5px;font-weight:700;color:var(--dim)}
+.cr-req{color:#FB7185;font-style:normal}
+.cr-reasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cr-reason{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 13px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:#E2E8F0;font-family:inherit;font-size:15px;font-weight:800;line-height:1.2;cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease;white-space:nowrap}
+.cr-reason:hover{border-color:var(--line-2);background:rgba(255,255,255,.08)}
+.cr-reason:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.cr-reason .cr-radio{flex:0 0 18px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(148,163,184,.55);display:grid;place-items:center;background:rgba(3,7,15,.5)}
+.cr-reason.selected{border-color:rgba(245,185,66,.78);background:linear-gradient(180deg,rgba(245,185,66,.16),rgba(225,29,72,.06));color:#FFF7E6;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(110,72,0,.6)}
+.cr-reason.selected .cr-radio{border-color:var(--gold-2)}
+.cr-reason.selected .cr-radio::after{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#FCD34D,#F5B942)}
+.cr-note{width:100%;min-height:78px;margin-top:7px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:rgba(3,7,15,.45);color:#F1F5F9;font-family:inherit;font-size:15px;line-height:1.5;resize:vertical;outline:none;box-sizing:border-box}
+.cr-note::placeholder{color:var(--dim)}
+.cr-note:focus{border-color:rgba(245,185,66,.7);box-shadow:0 0 0 3px rgba(245,185,66,.12)}
+.cr-note-meta{margin-top:4px;text-align:right;font-size:12px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
+.cr-info{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.06);color:var(--muted);font-size:13px;line-height:1.5;word-break:keep-all}
+.cr-foot{display:flex;align-items:center;gap:8px;padding:13px 24px 18px;border-top:1px solid var(--line);margin-top:12px;background:rgba(3,7,15,.25)}
+.cr-foot .btn{font-size:16px;padding:11px 18px;border-radius:11px}
+.cr-foot .cr-cancel{min-width:96px}
+.cr-submit{flex:1;min-width:0;background:linear-gradient(180deg,#FB7185 0%,#E11D48 50%,#BE123C 100%);border:1px solid #9F1239;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -3px 0 rgba(136,19,55,.55), 0 3px 0 #6B0F27, 0 5px 8px rgba(0,0,0,.35)}
+.cr-submit:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+[data-theme="light"] .cr-title{color:#0F172A}
+[data-theme="light"] .cr-target{background:#FFF7DB;border-left-color:#D99A1F;color:#475569}
+[data-theme="light"] .cr-target b{color:#78350F}
+[data-theme="light"] .cr-label{color:#0F172A}
+[data-theme="light"] .cr-reason{border-color:rgba(15,23,42,.16);background:#FFFFFF;color:#1E293B}
+[data-theme="light"] .cr-reason:hover{background:#F8FAFC}
+[data-theme="light"] .cr-reason .cr-radio{background:#F8FAFC;border-color:rgba(15,23,42,.3)}
+[data-theme="light"] .cr-reason.selected{border-color:#D99A1F;background:linear-gradient(180deg,#FFF3D6,#FFE7B0);color:#78350F}
+[data-theme="light"] .cr-note{border-color:rgba(15,23,42,.16);background:#FFFFFF;color:#0F172A}
+[data-theme="light"] .cr-info{border-color:rgba(15,23,42,.10);background:#F8FAFC;color:#64748B}
+[data-theme="light"] .cr-foot{background:#F8FAFC}
+/* 어드민 신고함 */
+.ar-reason{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;border:1px solid rgba(245,185,66,.45);background:rgba(245,185,66,.12);color:#FCD34D;font-size:13px;font-weight:900;white-space:nowrap}
+[data-theme="light"] .ar-reason{border-color:#D99A1F;background:#FFF3D6;color:#92400E}
+.ar-msg{font-size:13.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;max-width:420px}
+.ar-note{margin-top:3px;font-size:12.5px;color:var(--dim);overflow-wrap:anywhere}
+.ar-sub{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.ar-del{color:var(--dim);font-style:italic}
+.report-table td{white-space:normal;padding:9px 8px;font-size:14.5px;vertical-align:top}
+.report-table th{padding:9px 8px;font-size:13.5px}
+.report-table td:first-child{white-space:nowrap;font-size:13px}
+.report-table .ar-msg{max-width:none}
+.report-table .btn-mini{padding:4px 7px;font-size:13px;white-space:nowrap}
+.report-table td:last-child{white-space:nowrap}
+
 /* ============================================================
    📰 레드마 예상지 (#view-live) — 마사회 지점 예상지(신문) 스타일
    · 라이트 = 백상지(#FFFDF7) · 다크 = 고대비 다크 에디션
@@ -4994,6 +5064,38 @@ body::before{
           <div class="kpi"><div class="k-label">차단 회원</div><div class="k-val" id="chatKpi4">0<small>명</small></div><div class="k-sub">차단 처리된 작성자</div></div>
         </div>
 
+        <div class="panel" style="margin-top:14px" id="adminReportPanel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🚩 신고함 <span class="badge b-rej" id="adminReportCount">0 대기</span></div>
+              <div class="panel-sub">수다 마방에서 접수된 신고 내역 — 처리 완료 · 글 숨김까지 즉시 반영됩니다</div>
+            </div>
+            <div class="chip-row" id="adminReportFilter">
+              <button class="chip active" data-rf="all" onclick="setAdminReportFilter('all')">전체</button>
+              <button class="chip" data-rf="open" onclick="setAdminReportFilter('open')">대기</button>
+              <button class="chip" data-rf="done" onclick="setAdminReportFilter('done')">처리 완료</button>
+              <button class="chip" data-rf="hidden" onclick="setAdminReportFilter('hidden')">글 숨김</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table report-table" id="adminReportTable">
+              <thead>
+                <tr>
+                  <th style="width:86px">접수</th>
+                  <th style="width:96px">대상 작성자</th>
+                  <th style="width:156px">신고 사유</th>
+                  <th>신고된 글</th>
+                  <th style="width:74px">신고자</th>
+                  <th style="width:78px">상태</th>
+                  <th style="width:128px">조치</th>
+                </tr>
+              </thead>
+              <tbody id="adminReportBody"></tbody>
+            </table>
+          </div>
+          <div class="panel-foot">※ 신고 접수는 접수 순으로 표시되며, 처리 완료·글 숨김 상태는 redma_lounge_reports 테이블에 저장됩니다.</div>
+        </div>
+
         <div class="split-2">
           <div class="panel">
             <div class="panel-head">
@@ -6156,6 +6258,14 @@ body::before{
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== 수다 마방 신고 사유 모달 ===== -->
+<div class="race-modal report-modal" id="chatReportModal" role="dialog" aria-modal="true" aria-labelledby="crTitle" hidden>
+  <div class="rm-card" id="chatReportCard">
+    <button type="button" class="rm-close" id="chatReportClose" onclick="closeChatReport()" aria-label="신고 창 닫기 (Esc)">✕</button>
+    <div class="rm-scroll" id="chatReportBody"></div>
+  </div>
+</div>
 
 <!-- ===== 로그인 / 내 구독 모달 ===== -->
 <div class="race-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
@@ -7654,10 +7764,11 @@ function renderChat(){
       return xq ? xq.user === user : splitChatMention(xb).mention === user;
     }).length;
     const replyCount = (hasReply ? 1 : 0) + mentionReplies;
+    const reportUi = chatReportUiHtml(m, user);
     return '<div class="chat-msg' + (quote ? ' has-quote' : '') + '" data-mid="' + escHTML(id) + '">' +
       '<div class="chat-msg-top"><span class="chat-user">' + escHTML(user) + '</span><span class="badge ' + badgeClass(m.badge) + '">' + escHTML(m.badge || '회원') + '</span>' + (m.room ? '<span class="badge b-rej">' + escHTML(m.room) + '</span>' : '') + '<button type="button" class="chat-heart-btn' + (liked ? ' on' : '') + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="좋아요" title="' + (liked ? '좋아요 취소' : '좋아요') + '" onclick="likeChat(' + id + ', this, event)"><span class="chat-heart-ico" aria-hidden="true">' + (liked ? '❤️' : '♡') + '</span><span class="chat-heart-n">' + (Number(m.likes) || 0) + '</span></button><span class="chat-time">' + escHTML(chatTimeLabel(m)) + '</span></div>' +
       '<div class="chat-text' + (quote ? ' chat-text-quote' : '') + '">' + textHtml + '</div>' +
-      '<div class="chat-likes"><button type="button" class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ', this, event)">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + replyCount + '</span></div>' +
+      '<div class="chat-likes"><button type="button" class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ', this, event)">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + replyCount + '</span>' + reportUi + '</div>' +
       replyHtml +
     '</div>';
   }).join('');
@@ -7926,6 +8037,158 @@ async function submitChatMessage(body, replyTarget){
   }catch(e){ demoToast('⚠️ 메시지 저장 실패: ' + (e.message || e)); }
   finally{ chatSending = false; if(replyBtn) replyBtn.disabled = false; }
 }
+
+/* ---------- 수다 마방: 🚩 메시지 신고 버튼 + 신고 사유 모달 ----------
+   · redma_lounge_reports(message_id, reporter_id, target_nick, reason, note, status, created_at)에 INSERT.
+   · 이미 신고한 글은 SUPA.myReports + unique(message_id, reporter_id) 로 중복을 막는다.
+   · 본인 글에는 신고 버튼을 숨긴다. 비로그인 클릭은 로그인 안내. */
+var CHAT_REPORT_REASONS = ['욕설·비방', '광고·도배', '사기·불법 리딩', '허위정보', '기타'];
+var chatReportTarget = null;
+var chatReportReason = '';
+var chatReportBusy = false;
+var chatReportLastFocus = null;
+
+function chatIsOwnMsg(m){
+  return !!(SUPA.session && SUPA.session.user && m && m.author_id && String(m.author_id) === String(SUPA.session.user.id));
+}
+function chatReportMsgSnippet(m){
+  var raw = m ? (m.body != null ? m.body : (m.text || '')) : '';
+  var q = parseChatQuote(raw);
+  var s = q ? q.text : (splitChatMention(raw).text || raw);
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if(s.length > 96) s = s.slice(0, 95).replace(/\s+$/, '') + '…';
+  return s || '(내용 없음)';
+}
+function chatReportUiHtml(m, user){
+  if(chatIsOwnMsg(m)) return '';                       // 본인 글에는 신고 버튼 숨김
+  var id = m.id;
+  var reported = !!(SUPA.myReports && SUPA.myReports.has(Number(id)));
+  if(reported){
+    return '<button type="button" class="chat-reported-tag" title="이미 신고한 글입니다" aria-label="이미 신고한 글" onclick="openChatReport(' + id + ', event)"><span aria-hidden="true">🚩</span> 신고됨</button>';
+  }
+  return '<button type="button" class="chat-report-btn" title="이 글 신고하기" aria-label="' + escHTML(user || '회원') + ' 님의 글 신고" onclick="openChatReport(' + id + ', event)"><span class="crb-ico" aria-hidden="true">🚩</span> 신고</button>';
+}
+function openChatReport(id, ev){
+  if(ev && ev.stopPropagation) ev.stopPropagation();
+  var num = Number(id);
+  var row = findChatRow(num);
+  if(!row) return;
+  if(!SUPA.session){ openAuth('login', '신고는 로그인 후 할 수 있습니다.'); return; }
+  if(chatIsOwnMsg(row)){ demoToast('본인이 작성한 글은 신고할 수 없습니다.'); return; }
+  if(SUPA.myReports && SUPA.myReports.has(num)){ demoToast('이미 신고한 글입니다. 운영자 확인 후 처리됩니다.'); return; }
+  chatReportTarget = num;
+  chatReportReason = '';
+  chatReportLastFocus = document.activeElement;
+  renderChatReportModal();
+  var m = document.getElementById('chatReportModal');
+  if(m){ m.hidden = false; m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  var first = document.querySelector('#chatReportBody .cr-reason');
+  if(first){ try{ first.focus({preventScroll:true}); }catch(e){} }
+}
+function closeChatReport(){
+  var m = document.getElementById('chatReportModal');
+  if(!m) return;
+  m.classList.remove('open'); m.hidden = true;
+  chatReportTarget = null; chatReportReason = '';
+  if(!document.querySelector('.race-modal.open')) document.body.style.overflow = '';
+  if(chatReportLastFocus && document.contains(chatReportLastFocus)){ try{ chatReportLastFocus.focus({preventScroll:true}); }catch(e){} }
+  chatReportLastFocus = null;
+}
+function renderChatReportModal(){
+  var box = document.getElementById('chatReportBody'); if(!box) return;
+  var row = findChatRow(chatReportTarget);
+  if(!row){ box.innerHTML = ''; return; }
+  var user = chatMsgUser(row) || '회원';
+  var opts = CHAT_REPORT_REASONS.map(function(r){
+    return '<button type="button" class="cr-reason" role="radio" aria-checked="false" data-reason="' + escHTML(r) + '" onclick="selectChatReportReason(this, event)"><span class="cr-radio" aria-hidden="true"></span><span>' + escHTML(r) + '</span></button>';
+  }).join('');
+  box.innerHTML =
+    '<div class="cr-head"><div class="cr-eyebrow"><span aria-hidden="true">🚩</span> 신고 접수 · 수다 마방</div>' +
+      '<h2 class="cr-title" id="crTitle">이 글을 신고하시겠어요?</h2>' +
+      '<p class="cr-sub">운영자가 신고 내용을 확인한 뒤 숨김·차단 등을 처리합니다.</p></div>' +
+    '<div class="cr-body">' +
+      '<div class="cr-target"><b>@' + escHTML(user) + '</b><span>' + escHTML(chatReportMsgSnippet(row)) + '</span></div>' +
+      '<div class="cr-label"><span>신고 사유 <em class="cr-req">*</em></span><small>하나만 선택</small></div>' +
+      '<div class="cr-reasons" id="chatReportReasons" role="radiogroup" aria-label="신고 사유">' + opts + '</div>' +
+      '<div class="cr-label" style="margin-top:14px"><span>상세 내용</span><small>선택 · 최대 200자</small></div>' +
+      '<textarea class="cr-note" id="chatReportNote" maxlength="200" placeholder="어떤 점이 문제인지 적어 주세요 (예: 3번 마번을 반복해서 권유함)" oninput="updateChatReportNoteCount()"></textarea>' +
+      '<div class="cr-note-meta"><span id="chatReportNoteCount">0</span> / 200</div>' +
+      '<div class="cr-info">※ 허위 신고는 운영자 확인 후 반려될 수 있습니다. 신고자 정보는 운영자만 확인합니다.</div>' +
+    '</div>' +
+    '<div class="cr-foot">' +
+      '<button type="button" class="btn cr-cancel rm-btn-ghost" onclick="closeChatReport()">취소</button>' +
+      '<button type="button" class="btn cr-submit" id="chatReportSubmit" onclick="submitChatReport()" disabled>🚩 신고 접수</button>' +
+    '</div>';
+}
+function updateChatReportNoteCount(){
+  var n = document.getElementById('chatReportNote');
+  var c = document.getElementById('chatReportNoteCount');
+  if(c && n) c.textContent = String(n.value.length);
+}
+function selectChatReportReason(btn, ev){
+  if(ev && ev.stopPropagation) ev.stopPropagation();
+  if(!btn) return;
+  chatReportReason = btn.getAttribute('data-reason') || '';
+  $$('#chatReportReasons .cr-reason').forEach(function(b){
+    var on = b === btn;
+    b.classList.toggle('selected', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  var sub = document.getElementById('chatReportSubmit');
+  if(sub) sub.disabled = !chatReportReason;
+}
+async function submitChatReport(){
+  if(chatReportBusy) return;
+  if(!SUPA.session){ closeChatReport(); openAuth('login', '신고는 로그인 후 할 수 있습니다.'); return; }
+  var num = Number(chatReportTarget);
+  var row = findChatRow(num);
+  if(!row){ demoToast('신고할 글을 찾을 수 없습니다.'); return; }
+  if(!chatReportReason){ demoToast('신고 사유를 선택해 주세요.'); return; }
+  var noteEl = document.getElementById('chatReportNote');
+  var note = noteEl ? String(noteEl.value || '').trim() : '';
+  if(note.length > 200) note = note.slice(0, 200);
+  var uid = SUPA.session.user.id;
+  var payload = { message_id: num, reporter_id: uid, target_nick: chatMsgUser(row) || null, reason: chatReportReason, note: note || null, status: 'open' };
+  chatReportBusy = true;
+  var sub = document.getElementById('chatReportSubmit');
+  if(sub){ sub.disabled = true; sub.textContent = '접수 중…'; }
+  try{
+    var res = await sb.from('redma_lounge_reports').insert(payload).select().single();
+    if(res.error) throw res.error;
+    if(!SUPA.myReports) SUPA.myReports = new Set();
+    SUPA.myReports.add(num);
+    row.reports = (Number(row.reports) || 0) + 1;
+    var aRow = (adminChatRows || []).find(function(x){ return Number(x.id) === num; });
+    if(aRow) aRow.reports = (Number(aRow.reports) || 0) + 1;
+    var saved = res.data || payload;
+    adminReportRows = adminReportRows || [];
+    if(!adminReportRows.some(function(x){ return Number(x.id) === Number(saved.id); })) adminReportRows.unshift(saved);
+    closeChatReport();
+    renderChat();
+    renderAdminReports();
+    try{ if(typeof trackRedmaClick === 'function') trackRedmaClick('talk.report', 'hotspot'); }catch(e){}
+    demoToast('🚩 신고가 접수되었습니다. 운영자 확인 후 처리됩니다.');
+  }catch(e){
+    if(e && (e.code === '23505' || /duplicate key|unique/i.test(String(e.message || '')))){
+      if(!SUPA.myReports) SUPA.myReports = new Set();
+      SUPA.myReports.add(num);
+      closeChatReport(); renderChat();
+      demoToast('이미 신고한 글입니다. 운영자 확인 후 처리됩니다.');
+    } else {
+      if(sub){ sub.disabled = !chatReportReason; sub.textContent = '🚩 신고 접수'; }
+      demoToast('⚠️ 신고 접수 실패: ' + ((e && e.message) || e));
+    }
+  } finally { chatReportBusy = false; }
+}
+(function bindChatReportModal(){
+  var m = document.getElementById('chatReportModal');
+  if(m) m.addEventListener('click', function(e){ if(e.target === m) closeChatReport(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    var rm = document.getElementById('chatReportModal');
+    if(rm && rm.classList.contains('open')){ e.preventDefault(); closeChatReport(); }
+  });
+})();
 
 /* ============================================================
    ADMIN CONSOLE
@@ -8708,6 +8971,85 @@ async function deleteChat(id){
   await supaAdminLoadChat();
   renderAdminChat();
   demoToast('🗑️ 메시지를 삭제했습니다.');
+}
+
+/* ---------- ⑤-2 신고함 (redma_lounge_reports) ---------- */
+let adminReportFilter = 'all';
+let adminReportRows = [];
+function reportStatusBadge(st){
+  if(st === 'done') return '<span class="badge b-ok">처리 완료</span>';
+  if(st === 'hidden') return '<span class="badge b-rej">글 숨김</span>';
+  if(st === 'rejected') return '<span class="badge b-gray">반려</span>';
+  return '<span class="badge b-wait">대기</span>';
+}
+function reportTimeLabel(r){
+  try{
+    const d = new Date(r.created_at || Date.now());
+    const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+    return mm + '.' + dd + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }catch(e){ return '-'; }
+}
+function reportReporterLabel(r){
+  const p = (adminProfiles || []).find(x => String(x.user_id) === String(r.reporter_id));
+  if(p) return p.nickname || p.email || String(r.reporter_id || '').slice(0, 8);
+  return String(r.reporter_id || '').slice(0, 8) || '-';
+}
+function renderAdminReports(){
+  const body = $('#adminReportBody'); if(!body) return;
+  const all = (adminReportRows || []).slice().sort((a, b) => (Date.parse(b.created_at || 0) || 0) - (Date.parse(a.created_at || 0) || 0) || (Number(b.id) || 0) - (Number(a.id) || 0));
+  const openN = all.filter(r => (r.status || 'open') === 'open').length;
+  const cnt = document.getElementById('adminReportCount'); if(cnt) cnt.textContent = openN + ' 대기';
+  let list = all;
+  if(['open','done','hidden','rejected'].indexOf(adminReportFilter) !== -1) list = list.filter(r => (r.status || 'open') === adminReportFilter);
+  body.innerHTML = list.map(r => {
+    const st = r.status || 'open';
+    const msg = (adminChatRows || []).find(m => Number(m.id) === Number(r.message_id));
+    const msgHtml = msg
+      ? '<div class="ar-msg">' + escHTML(chatReportMsgSnippet(msg)) + '</div>'
+      : '<div class="ar-msg ar-del">삭제되었거나 숨겨진 메시지 (#' + escHTML(String(r.message_id)) + ')</div>';
+    const noteHtml = r.note ? '<div class="ar-note">메모: ' + escHTML(r.note) + '</div>' : '';
+    let acts = '';
+    if(st === 'open'){
+      acts = '<button class="btn-mini" onclick="adminResolveReport(' + Number(r.id) + ', \'done\')">처리 완료</button> ' +
+             '<button class="btn-mini" onclick="adminResolveReport(' + Number(r.id) + ', \'hidden\')">글 숨김</button>';
+    } else {
+      acts = '<button class="btn-mini" onclick="adminResolveReport(' + Number(r.id) + ', \'open\')">되돌리기</button>';
+    }
+    return '<tr id="reportrow-' + Number(r.id) + '"' + (st === 'open' ? ' class="row-flag"' : '') + '>' +
+      '<td class="num">' + escHTML(reportTimeLabel(r)) + '</td>' +
+      '<td><b>' + escHTML(r.target_nick || (msg ? msg.author_name : '') || '-') + '</b><div class="ar-sub">#' + escHTML(String(r.message_id)) + '</div></td>' +
+      '<td><span class="ar-reason">' + escHTML(r.reason || '기타') + '</span>' + noteHtml + '</td>' +
+      '<td>' + msgHtml + '</td>' +
+      '<td>' + escHTML(reportReporterLabel(r)) + '</td>' +
+      '<td>' + reportStatusBadge(st) + '</td>' +
+      '<td>' + acts + '</td>' +
+    '</tr>';
+  }).join('') || '<tr><td colspan="7" style="padding:22px;text-align:center;color:var(--dim)">조건에 맞는 신고 내역이 없습니다.</td></tr>';
+}
+function setAdminReportFilter(f){
+  adminReportFilter = f;
+  $$('#adminReportFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.rf === f));
+  renderAdminReports();
+}
+async function adminResolveReport(id, next){
+  const r = (adminReportRows || []).find(x => Number(x.id) === Number(id));
+  if(!r) return;
+  try{
+    const { error } = await sb.from('redma_lounge_reports').update({ status: next }).eq('id', id);
+    if(error) throw error;
+    if(next === 'hidden'){
+      const { error: e2 } = await sb.from('redma_lounge_messages').update({ state: 'hidden' }).eq('id', r.message_id);
+      if(e2) throw e2;
+      SUPA.loungeRows = (SUPA.loungeRows || []).filter(m => Number(m.id) !== Number(r.message_id));
+      renderChat();
+    }
+    await supaAdminLoadChat();
+    await supaAdminLoadReports();
+    renderAdminChat();
+    renderAdminReports();
+    const txt = next === 'done' ? '처리 완료' : next === 'hidden' ? '글 숨김' : next === 'rejected' ? '반려' : '대기로 되돌림';
+    demoToast('🚩 신고 #' + Number(id) + ' → ' + txt + ' 처리했습니다.');
+  }catch(e){ demoToast('⚠️ 신고 처리 실패: ' + ((e && e.message) || e)); }
 }
 
 /* ---------- ⑥ T-8 전화 픽 (문구·예약 상태만 저장) ---------- */
@@ -11081,7 +11423,7 @@ async function aibPublishOnChange(el){
 async function renderAdminAll(){
   renderAdminPicks(); renderAdminManagers(); renderAdminExperts(); renderAdminMembers();
   renderSlideList(); renderNotices(); renderPromoAdmin(); renderPassAdmin();
-  renderAdminChat(); renderBroadcastForm(); renderBroadcasts();
+  renderAdminChat(); renderAdminReports(); renderBroadcastForm(); renderBroadcasts();
   renderAdminAccounts();
 }
 
@@ -11145,6 +11487,7 @@ SUPA.loungeRows = SUPA.loungeRows || [];
 SUPA.managerPicks = SUPA.managerPicks || {};
 SUPA.expertPicks = SUPA.expertPicks || {};
 SUPA.myLikes = (SUPA.myLikes instanceof Set) ? SUPA.myLikes : new Set();
+SUPA.myReports = (SUPA.myReports instanceof Set) ? SUPA.myReports : new Set();
 SUPA.unlockedManagers = (SUPA.unlockedManagers instanceof Set) ? SUPA.unlockedManagers : new Set();
 SUPA.unlockedExperts = (SUPA.unlockedExperts instanceof Set) ? SUPA.unlockedExperts : new Set();
 SUPA.unlockedRaces = (SUPA.unlockedRaces instanceof Set) ? SUPA.unlockedRaces : new Set();
@@ -11285,6 +11628,15 @@ async function supaLoadMyLikes(){
   const { data } = await sb.rpc('redma_my_likes');
   SUPA.myLikes = new Set((data || []).map(Number));
 }
+async function supaLoadMyReports(){
+  SUPA.myReports = new Set();
+  if(!sb || !SUPA.session) return;
+  try{
+    const { data, error } = await sb.from('redma_lounge_reports').select('message_id').eq('reporter_id', SUPA.session.user.id);
+    if(error) throw error;
+    SUPA.myReports = new Set((data || []).map(x => Number(x.message_id)));
+  }catch(e){ /* 테이블 미적용·일시 오류: 중복 표시 없이 빈 상태 유지 */ }
+}
 
 /* ---------- 접근 권한 / 잠긴 픽 ---------- */
 async function supaRefreshAccess(){
@@ -11293,7 +11645,7 @@ async function supaRefreshAccess(){
     SUPA.isAdmin = false; SUPA.profile = null; SUPA.subscriptions = [];
     SUPA.allRacesUnlocked = false;
     SUPA.unlockedRaces = new Set(); SUPA.unlockedManagers = new Set(); SUPA.unlockedExperts = new Set();
-    SUPA.managerPicks = {}; SUPA.expertPicks = {}; SUPA.myLikes = new Set();
+    SUPA.managerPicks = {}; SUPA.expertPicks = {}; SUPA.myLikes = new Set(); SUPA.myReports = new Set();
     try{
       const pubRes = await sb.rpc('redma_get_race_picks');
       supaApplyPicksToRaces(supaPickMapFromRows(pubRes.data));
@@ -11314,6 +11666,7 @@ async function supaRefreshAccess(){
     SUPA.expertPicks = {}; (epRes.data || []).forEach(x => { SUPA.expertPicks[String(x.expert_id)] = x.pick_text; });
     supaApplyPicksToRaces(supaPickMapFromRows(pickRes.data));
     await supaLoadMyLikes();
+    await supaLoadMyReports();
     const { data: prof } = await sb.from('redma_profiles').select('*').eq('user_id', SUPA.session.user.id).maybeSingle();
     SUPA.profile = prof || { user_id: SUPA.session.user.id, email: SUPA.session.user.email, nickname: ((SUPA.session.user.email || '').split('@')[0]), role: 'user' };
     SUPA.isAdmin = SUPA.isAdmin || SUPA.profile.role === 'admin';
@@ -11337,6 +11690,14 @@ async function supaAdminLoadChat(){
   const { data } = await sb.from('redma_lounge_messages').select('*').order('posted_at', { ascending: false }).order('id', { ascending: false });
   if(data) adminChatRows = data.map(supaMapLounge);
 }
+async function supaAdminLoadReports(){
+  if(!sb || !SUPA.isAdmin) return;
+  try{
+    const { data, error } = await sb.from('redma_lounge_reports').select('*').order('created_at', { ascending: false }).order('id', { ascending: false });
+    if(error) throw error;
+    adminReportRows = data || [];
+  }catch(e){ console.warn('reports load', e); adminReportRows = adminReportRows || []; }
+}
 async function supaAdminLoadBroadcasts(){
   if(!sb || !SUPA.isAdmin) return;
   const { data } = await sb.from('redma_broadcasts').select('*').order('created_at', { ascending: false });
@@ -11346,6 +11707,7 @@ async function supaAdminLoadAll(){
   if(!sb || !SUPA.isAdmin) return;
   await supaAdminLoadMembers();
   await supaAdminLoadChat();
+  await supaAdminLoadReports();
   await supaAdminLoadBroadcasts();
   await supaRefreshAccess();
 }
@@ -11382,6 +11744,21 @@ function supaOnLoungeChange(payload){
     await_then: (async () => { await supaAdminLoadChat(); if(!document.getElementById('adminView').hidden) renderAdminChat(); })();
   }
 }
+function supaOnReportChange(payload){
+  const ev = payload.eventType;
+  if(ev === 'INSERT' || ev === 'UPDATE'){
+    const row = payload.new;
+    if(row && row.id != null){
+      adminReportRows = adminReportRows || [];
+      const idx = adminReportRows.findIndex(x => Number(x.id) === Number(row.id));
+      if(idx >= 0) adminReportRows[idx] = row; else adminReportRows.unshift(row);
+    }
+  } else if(ev === 'DELETE'){
+    const old = payload.old || {};
+    adminReportRows = (adminReportRows || []).filter(x => Number(x.id) !== Number(old.id));
+  }
+  if(typeof SUPA.isAdmin !== 'undefined' && SUPA.isAdmin && document.getElementById('adminView') && !document.getElementById('adminView').hidden) renderAdminReports();
+}
 function supaSettingsChanged(key){
   if(key === 'promo'){ supaApplyPromo(); if(typeof renderPromoAdmin === 'function') renderPromoAdmin(); }
   if(key === 'slides'){ applyHeroSlides(); if(typeof renderSlideList === 'function') renderSlideList(); }
@@ -11393,6 +11770,9 @@ function supaBindRealtime(){
   try{
     sb.channel('redma-lounge')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_lounge_messages' }, payload => supaOnLoungeChange(payload))
+      .subscribe();
+    sb.channel('redma-lounge-reports')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_lounge_reports' }, payload => supaOnReportChange(payload))
       .subscribe();
     sb.channel('redma-settings')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_site_settings' }, payload => {
