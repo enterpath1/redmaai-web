@@ -1,7 +1,7 @@
 {
   "schema": "redma_ai_booster_reviews_v1",
   "app": "레드마 AI",
-  "generated_at": "2026-12-25 15:54",
+  "generated_at": "2026-12-25 16:03",
   "bet_unit": 10000,
   "review_time": "18:31",
   "badge_rule": {
@@ -15,7 +15,7 @@
     "picks_csv": "work_redma_analyzer/redma_picks_20261225.csv",
     "results_cache": "work_redma_analyzer/cache/results/*.json (실제 1~3착 보강, 선택)",
     "confirmed_odds": "odds_cache/confirmed_odds.json — 한국마사회 공식 경주성적 상세(race.kra.co.kr) '배당률' 표의 확정 배당률(단승식·복승식·쌍승식·삼복승식)",
-    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2026-12-25 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 11/17경주 · 핵심 4경주 2/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2026-12-25 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 12/17경주 · 핵심 4경주 2/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
   },
   "cumulative": {
     "days": 60,
@@ -118,15 +118,15 @@
         "net_profit": 19000
       },
       "all": {
-        "races": 11,
+        "races": 12,
         "hits": 5,
-        "hit_rate_pct": 45.45,
+        "hit_rate_pct": 41.67,
         "top3_cover_hits": 6,
-        "top3_cover_pct": 54.55,
-        "stake": 110000,
+        "top3_cover_pct": 50.0,
+        "stake": 120000,
         "return": 120000,
-        "roi_pct": 109.09,
-        "net_profit": 10000
+        "roi_pct": 100.0,
+        "net_profit": 0
       },
       "core4": [
         {
@@ -354,15 +354,15 @@
           "status": "done"
         }
       ],
-      "takeaway": "실시간 반영 중 — 확정 11/17경주 · 핵심 4경주 2/4 완료: 단승 픽 2/2 · 쌍승 픽 1/2 · 복승 픽 1/2 · 삼복승 픽 0/2 · 환수율 195%",
+      "takeaway": "실시간 반영 중 — 확정 12/17경주 · 핵심 4경주 2/4 완료: 단승 픽 2/2 · 쌍승 픽 1/2 · 복승 픽 1/2 · 삼복승 픽 0/2 · 환수율 195%",
       "delta": {
-        "hit_rate_pp": 54.55,
-        "roi_pp": 85.91,
+        "hit_rate_pp": 58.33,
+        "roi_pp": 95.0,
         "badge_pp": {
-          "dan": 54.55,
-          "ssang": 40.91,
-          "bok": 31.82,
-          "sam": -9.09
+          "dan": 58.33,
+          "ssang": 41.67,
+          "bok": 33.33,
+          "sam": -8.33
         }
       },
       "badge_counts": {
@@ -387,28 +387,28 @@
       },
       "all_badge_counts": {
         "races": 17,
-        "races_with_top3": 11,
+        "races_with_top3": 12,
         "dan": {
           "hits": 5,
-          "decided": 11
+          "decided": 12
         },
         "ssang": {
           "hits": 1,
-          "decided": 11
+          "decided": 12
         },
         "bok": {
           "hits": 2,
-          "decided": 11
+          "decided": 12
         },
         "sam": {
           "hits": 1,
-          "decided": 11
+          "decided": 12
         }
       },
-      "live_updated_at": "2026-12-25 15:54 KST",
-      "races_completed": 11,
+      "live_updated_at": "2026-12-25 16:04 KST",
+      "races_completed": 12,
       "core4_completed": 2,
-      "note_tail": "2026-12-25 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 11/17경주 · 핵심 4경주 2/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+      "note_tail": "2026-12-25 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 12/17경주 · 핵심 4경주 2/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
     },
     {
       "date": "20261220",
