@@ -2234,6 +2234,58 @@ body::before{
   .ab-qc-video{max-width:100%}
   .ab-qc-img-grid{grid-template-columns:1fr}
 }
+/* ----- ⏱ 현장 T-10 체크 상단 · 🎥 예시장 촬영 대상 (총 5마리 = 픽 1~3순위 + 예비 4~5순위) ----- */
+.ab-t5-panel{margin-bottom:12px}
+.ab-t5-body{padding:13px 14px 14px}
+.ab-t5-dates{flex:0 0 auto}
+.ab-t5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ab-t5-card{display:block;width:100%;text-align:left;border-radius:14px;padding:11px 12px 12px;background:linear-gradient(180deg,#172136 0%,#111A2C 100%);border:1px solid rgba(148,163,184,.30);color:var(--text);cursor:pointer;min-width:0;font-family:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.32);transition:border-color .15s ease}
+.ab-t5-card:hover{border-color:rgba(245,185,66,.7)}
+.ab-t5-card:focus-visible{outline:3px solid rgba(96,165,250,.7);outline-offset:2px}
+.ab-t5-card.active{border-color:rgba(245,185,66,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 0 0 2px rgba(245,185,66,.35), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
+[data-theme="light"] .ab-t5-card{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border-color:rgba(15,23,42,.18);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 3px 0 rgba(15,23,42,.15), 0 5px 8px rgba(15,23,42,.08)}
+[data-theme="light"] .ab-t5-card:hover{border-color:rgba(180,83,9,.6)}
+[data-theme="light"] .ab-t5-card.active{border-color:rgba(180,83,9,.75);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 0 0 2px rgba(245,185,66,.5), 0 3px 0 rgba(15,23,42,.15), 0 5px 8px rgba(15,23,42,.10)}
+.ab-t5-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ab-t5-top .ab-meet,.ab-t5-top .ab-rc-time,.ab-t5-top .ab-rc-t10{font-size:14px}
+.ab-t5-top .ab-rc-no{font-size:19px}
+.ab-t5-sel{display:none;margin-left:auto;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:13.5px;font-weight:900;color:#1B1303;background:linear-gradient(135deg,#F7C455,#D99A1F);white-space:nowrap}
+.ab-t5-card.active .ab-t5-sel{display:inline-flex}
+.ab-t5-strip{display:block;border-radius:11px;padding:9px 10px 10px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
+[data-theme="light"] .ab-t5-strip{background:#F8FAFC;border-color:rgba(15,23,42,.10)}
+.ab-t5-strip-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:16px;font-weight:900;color:var(--text);line-height:1.35;margin-bottom:8px}
+.ab-t5-strip-t{font-weight:900}
+.ab-t5-total{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:14.5px;font-weight:900;background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 rgba(126,83,8,.7)}
+.ab-t5-total.partial{background:rgba(148,163,184,.16);color:var(--muted);border:1px solid var(--line-2);box-shadow:none}
+.ab-t5-groups{display:flex;flex-direction:column;gap:7px}
+.ab-t5-group{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-width:0}
+.ab-t5-glabel{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;font-size:13.5px;font-weight:900;white-space:nowrap}
+.ab-t5-glabel.pick{background:rgba(225,29,72,.18);border:1px solid rgba(225,29,72,.5);color:#FDA4AF}
+[data-theme="light"] .ab-t5-glabel.pick{background:#FFE4E6;border-color:rgba(225,29,72,.35);color:#BE123C}
+.ab-t5-glabel.res{background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.42);color:#BFDBFE}
+[data-theme="light"] .ab-t5-glabel.res{background:#EFF6FF;border-color:rgba(37,99,235,.28);color:#1E40AF}
+.ab-t5-chips{display:inline-flex;gap:6px;flex-wrap:wrap;min-width:0}
+.ab-t5-chip{display:inline-flex;align-items:baseline;gap:5px;padding:6px 10px 6px 8px;border-radius:10px;line-height:1.2;white-space:nowrap;font-weight:900;min-width:0}
+.ab-t5-chip b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ab-t5-chip > span{font-size:17px;font-weight:900}
+.ab-t5-chip .pre{font-size:13.5px;font-weight:900;opacity:.95}
+.ab-t5-chip.pick{background:linear-gradient(135deg,#FCE08A 0%,#F5B942 55%,#D99A1F 100%);color:#1B1303;border:1px solid rgba(245,185,66,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 2px 0 rgba(126,83,8,.8)}
+.ab-t5-chip.res{background:rgba(96,165,250,.13);color:#DBEAFE;border:1px solid rgba(96,165,250,.45)}
+[data-theme="light"] .ab-t5-chip.res{background:#EFF6FF;color:#1E3A8A;border-color:rgba(37,99,235,.3)}
+.ab-t5-chip.none{background:rgba(148,163,184,.10);color:var(--dim);border:1px dashed var(--line-2);box-shadow:none}
+.ab-t5-chip.none b{font-size:16px;font-weight:800}
+.ab-t5-chip.none > span{font-size:15px;font-weight:800}
+.ab-t5-noname{font-size:15px!important;font-weight:700!important;opacity:.8}
+.ab-t5-guide{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.36);color:#99F6E4;font-size:15.5px;font-weight:800;line-height:1.5}
+[data-theme="light"] .ab-t5-guide{background:#F0FDFA;border-color:rgba(13,148,136,.32);color:#0F766E}
+.ab-t5-empty{padding:14px;border-radius:10px;border:1px dashed var(--line-2);color:var(--dim);font-size:14.5px;font-weight:700}
+@media (max-width:980px){ .ab-t5-grid{grid-template-columns:1fr} }
+@media (max-width:640px){
+  .ab-t5-body{padding:11px 10px 12px}
+  .ab-t5-chip b{font-size:20px}
+  .ab-t5-chip > span{font-size:16px}
+  .ab-t5-guide{font-size:15px}
+}
 /* ----- ⑥ 일별 결과 브리핑 (자동 복기) ----- */
 .ab-rv-body{padding:14px 16px 16px}
 #rvPanel .panel-title{flex-wrap:wrap;row-gap:4px}
@@ -6014,12 +6066,13 @@ body::before{
                   <span class="ab-gd-mini"><b>⑤</b> 예시장 5~10초 영상</span>
                   <span class="ab-gd-mini"><b>⑥</b> T-10 배당판 사진 (+ T-20 선택)</span>
                 </div>
+                <p class="ab-gd-note">🎥 <b>예시장 촬영 대상</b>은 경주마다 <b>총 5마리(픽 1~3순위 + 예비 4~5순위)</b>입니다 — T-10 화면 맨 위 촬영 대상 띠에서 마번·마명을 확인합니다.</p>
                 <p class="ab-gd-note"><b>💾 저장</b>을 누르면 <b>Supabase 비공개 DB·Storage</b>에 안전하게 보관되어 <b>관리자만</b> 열람할 수 있습니다. 저장 전 입력 초안은 그 휴대폰 브라우저에만 임시로 남습니다.</p>
                 <div class="ab-gd-sub-h">📷 촬영 팁</div>
                 <ul class="ab-gd-list">
                   <li>폰 화면 밝기는 <b>40~50%</b>로 낮춥니다 — 너무 밝으면 글자가 뭉개집니다.</li>
                   <li>배당판·예시장을 <b>정면으로</b> 두고 흔들리지 않게 고정합니다. <b>빛 반사</b>가 생기면 살짝 각도를 틀어 피합니다.</li>
-                  <li>예시장 영상은 <b>5~10초</b>로 짧게, 말의 등번호와 걸음걸이가 함께 보이게 담습니다.</li>
+                  <li>예시장 영상은 <b>5~10초</b>로 짧게, 촬영 대상 <b>총 5마리</b>(픽 1~3순위 + 예비 4~5순위)의 등번호와 걸음걸이가 함께 보이게 담습니다.</li>
                   <li>배당판은 T-10에 찍고, 여유가 되면 T-20에도 한 장 찍어 나란히 비교합니다.</li>
                 </ul>
                 <div class="ab-gd-sub-h">📉 실시간 배당 이상 징후 체크 포인트</div>
@@ -6149,7 +6202,22 @@ body::before{
             <h3>3. 현장 T-10 빠른 체크 (수동 보정 입력)</h3>
             <span class="ab-sec-sub">현장 직원이 휴대폰에서 발주 10분 전 사람만 볼 수 있는 신호를 입력합니다</span>
           </div>
-          <div class="panel">
+          <!-- 🎥 예시장 촬영 대상 (총 5마리) — 핵심 4경주마다 픽 1~3순위 + 예비 4~5순위를 한눈에 (로컬 미리보기 신규) -->
+          <div class="panel ab-t5-panel" id="abT10Top5Panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">🎥 예시장 촬영 대상 (총 5마리)</div>
+                <div class="panel-sub">핵심 4경주마다 <b>픽 1~3순위 + 예비 4~5순위</b> — 카드를 누르면 아래 체크 입력 경주가 바뀝니다.</div>
+              </div>
+              <div class="svc-tabs ab-t5-dates" id="abT10DateTabs" role="tablist" aria-label="촬영 대상 날짜 선택"></div>
+            </div>
+            <div class="panel-body ab-t5-body">
+              <div class="ab-t5-grid" id="abT10Top5Grid"></div>
+              <div class="ab-t5-guide" id="abT10Top5Guide">🎥 예시장에서 위 총 5마리(픽 1~3순위 + 예비 4~5순위)의 걸음걸이·땀·흥분도 + 배당판 1장만 올려 주세요</div>
+            </div>
+            <div class="panel-foot">※ 촬영 대상은 레드마 AI 분석 JSON의 경주별 <b>top5</b>(보정 승률 상위 5마리)입니다. top5가 없는 경주는 trio 3두만 표시하고 예비 4~5순위는 <b>자료 없음</b>으로 둡니다(추측하지 않음).</div>
+          </div>
+          <div class="panel" id="abQcFormPanel">
             <div class="panel-head">
               <div>
                 <div class="panel-title">📱 현장 T-10 빠른 체크 (수동 보정 입력)</div>
@@ -6158,7 +6226,7 @@ body::before{
               <span class="badge b-pro" id="abQcSrcBadge">☁️ Supabase DB · 비공개 Storage 저장</span>
             </div>
             <div class="panel-body">
-              <div class="ab-qc-core-note">🎯 <b>하루 4경주만</b> — 현장 직원은 오늘의 핵심 4경주에 대해서만 <b>T-10 배당판 사진</b> + <b>10초 예시장 영상</b> + <b>3버튼 체크</b>를 올리면 됩니다.</div>
+              <div class="ab-qc-core-note">🎯 <b>하루 4경주만</b> — 현장 직원은 오늘의 핵심 4경주에 대해서만 <b>T-10 배당판 사진</b> + <b>10초 예시장 영상</b> + <b>3버튼 체크</b>를 올리면 됩니다. 예시장 촬영 대상은 경주마다 <b>총 5마리(픽 1~3순위 + 예비 4~5순위)</b>입니다.</div>
               <div class="ab-qc-race">
                 <label for="abQcRace">경주 선택</label>
                 <select id="abQcRace" class="mini-select" onchange="aibQcOnRaceChange()"></select>
@@ -11577,6 +11645,117 @@ function aibQcSync(){
     sel.value = (prev && keys.indexOf(prev) >= 0) ? prev : keys[0];
   }
   aibQcFillForm();
+  aibT10Top5Render();
+}
+/* ----- ⏱ 현장 T-10 체크 상단 · 🎥 예시장 촬영 대상 (총 5마리 = 픽 1~3순위 + 예비 4~5순위) -----
+   · 데이터: 화면에 불러온 레드마 AI 분석 JSON(redma_ai_booster_docs.latest)의 live_predictions[].top5
+   · top5가 없는 경주는 trio 3두만 표시하고 예비 4·5순위는 '자료 없음'으로 비운다(추측 금지). */
+function aibT10Top5Races(){
+  var d = AIB.data; if(!d) return [];
+  var day = (d.live_predictions || []).filter(function(r){ return String(r.rc_date) === String(AIB.date); });
+  var core = day.filter(function(r){ return r.core4_selected === true; });
+  if(!core.length && AIB.coreKeys && AIB.coreKeys.length){
+    core = day.filter(function(r){ return AIB.coreKeys.indexOf(aibCoreRaceKey(r)) >= 0; });
+  }
+  return core.slice().sort(function(a, b){
+    var ka = aibCrossTimeKey(a), kb = aibCrossTimeKey(b);
+    if(ka !== kb) return ka < kb ? -1 : 1;
+    return (Number(a.rc_no) || 0) - (Number(b.rc_no) || 0);
+  });
+}
+function aibT10Top5Parts(r){
+  var top = (r.top5 || []).filter(function(h){ return h && h.chul_no !== null && h.chul_no !== undefined; });
+  var picks = [], res = [];
+  for(var i = 0; i < 3; i++){
+    if(top[i]) picks.push({ no: top[i].chul_no, name: top[i].hr_name || '', prob: top[i].prob_pct });
+    else if(r.trio && r.trio[i] !== undefined && r.trio[i] !== null) picks.push({ no: r.trio[i], name: '', prob: null });
+    else picks.push(null);
+  }
+  for(var j = 3; j < 5; j++){
+    res.push(top[j] ? { no: top[j].chul_no, name: top[j].hr_name || '', prob: top[j].prob_pct } : null);
+  }
+  var known = picks.filter(Boolean).length + res.filter(Boolean).length;
+  return { picks: picks, res: res, known: known };
+}
+function aibT10Top5CardHTML(r){
+  var t10 = aibT10(r.st_time);
+  var key = aibQcRaceKey(r);
+  var parts = aibT10Top5Parts(r);
+  var pickChips = parts.picks.map(function(h, i){
+    if(!h) return '<span class="ab-t5-chip none"><b>' + (i + 1) + '순위</b><span>자료 없음</span></span>';
+    var nm = (h.name && String(h.name).trim()) ? '<span>' + escHTML(h.name) + '</span>' : '<span class="ab-t5-noname">마명 자료 없음</span>';
+    var tip = (h.prob !== null && h.prob !== undefined) ? (' title="보정 승률 ' + escHTML(aibPct(h.prob)) + '"') : '';
+    return '<span class="ab-t5-chip pick"' + tip + '><b>#' + escHTML(h.no) + '</b>' + nm + '</span>';
+  }).join('');
+  var resChips = parts.res.map(function(h, i){
+    var rk = i + 4;
+    if(!h) return '<span class="ab-t5-chip none"><b>예비 ' + rk + '순위</b><span>자료 없음</span></span>';
+    var nm = (h.name && String(h.name).trim()) ? '<span>' + escHTML(h.name) + '</span>' : '<span class="ab-t5-noname">마명 자료 없음</span>';
+    var tip = (h.prob !== null && h.prob !== undefined) ? (' title="보정 승률 ' + escHTML(aibPct(h.prob)) + '"') : '';
+    return '<span class="ab-t5-chip res"' + tip + '><span class="pre">예비</span><b>#' + escHTML(h.no) + '</b>' + nm + '</span>';
+  }).join('');
+  var full = parts.known === 5;
+  var totalTxt = full ? '총 5마리' : ('확인된 ' + parts.known + '마리');
+  var rankTxt = (r.core4_rank !== null && r.core4_rank !== undefined) ? (' ' + escHTML(r.core4_rank) + '순위') : '';
+  return '<button type="button" class="ab-t5-card" data-t5key="' + escHTML(key) + '" aria-pressed="false" onclick="aibT10Top5Pick(\'' + escHTML(key) + '\')">' +
+      '<span class="ab-t5-top">' +
+        '<span class="ab-core-badge">🎯 핵심 4경주' + rankTxt + '</span>' +
+        '<span class="ab-meet" data-meet="' + escHTML(r.meet || '') + '">' + escHTML(r.meet || '—') + '</span>' +
+        '<b class="ab-rc-no">' + escHTML(r.rc_no) + '경주</b>' +
+        '<span class="ab-rc-time">🕦 발주 ' + (r.st_time ? escHTML(r.st_time) : '—') + '</span>' +
+        (t10 ? '<span class="ab-rc-t10">⏱ T-10 ' + escHTML(t10) + '</span>' : '') +
+        '<span class="ab-t5-sel">✔ 입력 중</span>' +
+      '</span>' +
+      '<span class="ab-t5-strip" aria-label="예시장 촬영 대상 (총 5마리)">' +
+        '<span class="ab-t5-strip-h"><span class="ab-t5-strip-t">🎥 예시장 촬영 대상</span><span class="ab-t5-total' + (full ? '' : ' partial') + '">' + totalTxt + '</span></span>' +
+        '<span class="ab-t5-groups">' +
+          '<span class="ab-t5-group"><span class="ab-t5-glabel pick">픽 1~3순위</span><span class="ab-t5-chips">' + pickChips + '</span></span>' +
+          '<span class="ab-t5-group"><span class="ab-t5-glabel res">예비 4~5순위</span><span class="ab-t5-chips">' + resChips + '</span></span>' +
+        '</span>' +
+      '</span>' +
+    '</button>';
+}
+function aibT10Top5Active(){
+  var sel = aibEl('abQcRace');
+  var key = sel ? sel.value : '';
+  Array.prototype.forEach.call(document.querySelectorAll('#abT10Top5Grid .ab-t5-card'), function(c){
+    var on = !!key && c.getAttribute('data-t5key') === key;
+    c.classList.toggle('active', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function aibT10Top5Render(){
+  var grid = aibEl('abT10Top5Grid'); if(!grid) return;
+  var dates = aibDates();
+  var dt = aibEl('abT10DateTabs');
+  if(dt){
+    dt.innerHTML = dates.map(function(k){
+      var on = String(k) === String(AIB.date);
+      return '<button type="button" class="svc-tab' + (on ? ' active' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" onclick="aibT10Top5SetDate(\'' + escHTML(k) + '\')">' + escHTML(aibDateLabel(k)) + '</button>';
+    }).join('');
+    dt.hidden = !dates.length;
+  }
+  var races = aibT10Top5Races();
+  if(!races.length){
+    grid.innerHTML = '<div class="ab-t5-empty">' + (AIB.data ? (escHTML(aibDateLabel(AIB.date)) + '에는 표시할 핵심 4경주가 없습니다.') : '레드마 AI 분석 데이터를 불러오면 핵심 4경주 촬영 대상이 표시됩니다.') + '</div>';
+  } else {
+    grid.innerHTML = races.map(aibT10Top5CardHTML).join('');
+  }
+  aibT10Top5Active();
+}
+function aibT10Top5SetDate(k){
+  if(!k) return;
+  aibSetDate(String(k));
+}
+function aibT10Top5Pick(key){
+  var sel = aibEl('abQcRace'); if(!sel) return;
+  if(sel.value !== key){
+    sel.value = key;
+    aibQcOnRaceChange();
+  }
+  aibT10Top5Active();
+  var f = aibEl('abQcFormPanel');
+  if(f && f.scrollIntoView){ try{ f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
 }
 function aibQcEntry(){
   aibQcLoad();
@@ -11656,6 +11835,7 @@ function aibQcOnRaceChange(){
   aibQcClearVideo(false);
   aibQcClearImages();
   aibQcFillForm();
+  if(typeof aibT10Top5Active === 'function') aibT10Top5Active();
 }
 function aibQcSetPaddock(n){
   var e = aibQcEntry(); if(!e) return;
