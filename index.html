@@ -3431,6 +3431,19 @@ body::before{
 @media (max-width:760px){.rk-pending-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.rk-mgr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-tab{font-size:15px;padding:10px 13px}.rk-banner{font-size:14.5px;padding:11px 13px}.rk-mgr{flex-wrap:wrap}.rk-mgr-st{margin-left:0}}
 
+
+
+/* ===== 🏇 픽 관리 — 교차경주 필터 ===== */
+.pick-cross-note{margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid rgba(225,29,72,.42);border-left:5px solid #E11D48;background:linear-gradient(180deg,#1C2439 0%,#131B2D 100%);color:#E2E8F0;font-size:15px;line-height:1.55;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 rgba(0,0,0,.40), 0 2px 0 rgba(3,6,12,.92)}
+.pick-cross-note[hidden]{display:none}
+.pick-cross-note .pcn-t{margin:0}
+.pick-cross-note .pcn-k{display:inline-block;margin-right:8px;padding:1px 8px 2px;border-radius:4px;background:linear-gradient(180deg,#F4516C 0%,#E11D48 46%,#BE123C 100%);color:#fff;font-size:13px;font-weight:900;vertical-align:2px;letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(120,10,36,.60)}
+.pick-cross-note .pcn-src{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--dim)}
+[data-theme="light"] .pick-cross-note{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border-color:rgba(225,29,72,.40);border-left-color:#E11D48;color:#1E293B;box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 2px 0 rgba(180,30,60,.30)}
+[data-theme="light"] .pick-cross-note .pcn-src{color:#64748B}
+.cross-tag{display:inline-block;margin-left:6px;padding:1px 6px;border:1.5px solid rgba(225,29,72,.65);border-radius:4px;color:#FDA4AF;font-size:13px;font-weight:900;font-style:normal;line-height:1.35;vertical-align:1px;white-space:nowrap}
+[data-theme="light"] .cross-tag{color:#BE123C;border-color:rgba(225,29,72,.55)}
+
 </style>
 
 <script>
@@ -4235,6 +4248,7 @@ function rkTab(key){
               <button class="svc-tab" data-svc="japan" onclick="setPickService('japan')">🇯🇵 일경 픽</button>
             </div>
             <div class="chip-row" id="adminRegionChips">
+              <button class="chip" data-region="교차" onclick="setPickRegion('교차')" title="한국마사회 지점에서 판매·중계하는 교차경주만 보기">교차경주</button>
               <button class="chip active" data-region="서울" onclick="setPickRegion('서울')">서울 12R</button>
               <button class="chip" data-region="부경" onclick="setPickRegion('부경')">부경 8R</button>
               <button class="chip" data-region="제주" onclick="setPickRegion('제주')">제주 8R</button>
@@ -4245,6 +4259,11 @@ function rkTab(key){
           <div class="a-filters-right">
             <span class="badge b-gray" id="pickCountBadge">서울 12경주</span>
           </div>
+        </div>
+
+        <div class="pick-cross-note" id="pickCrossNote" hidden>
+          <p class="pcn-t"><span class="pcn-k">마사회 교차경주</span><span id="pickCrossNoteText"></span></p>
+          <span class="pcn-src">근거 · 한국마사회 판매경마공원별(중계경주포함) 조회 (race.kra.co.kr) · 2026년 경마시행계획 ‘4개 경마장 전(全) 경주 중계발매’</span>
         </div>
 
         <div class="panel">
@@ -7346,6 +7365,64 @@ let pickService = 'redma';
 let pickRegion = '서울';
 let pickJapanTrack = '도쿄';
 
+/* ---------- 🏇 교차경주(마사회 중계발매) 필터 ----------
+   공식 근거: 한국마사회 금주의경마 > 판매경마공원별(중계경주포함)
+     https://race.kra.co.kr/thisweekrace/ThisWeekDetailInfoList.do?Act=01&Sub=3&meet=2  (2026-12-25 12:54 KST 조회)
+   · 2026-12-25(금): 부경 1~10R · 제주 1~7R, 17경주 전 경주가 서울·부경·영천·제주 4개 공원 모두 '판매함' → 교차(중계)경주
+   · 2026년 경마시행계획: 4개 경마장 전(全) 경주 중계발매 시행 (오늘 서울·영천 경주 편성 없음)
+   · 공식 조회분이 없는 날짜는 픽 데이터에 교차 표시(cross · is_cross · cross_race)가 있는 경주만 교차경주로 본다. 임의 목록 없음. */
+const CROSS_TRACK = '교차';
+const CROSS_RACES_BY_DATE = {
+  '2026-12-25': ['부경:1','부경:2','부경:3','부경:4','부경:5','부경:6','부경:7','부경:8','부경:9','부경:10',
+                 '제주:1','제주:2','제주:3','제주:4','제주:5','제주:6','제주:7']
+};
+function pickTodayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function pickTodayLabel(){
+  const wk = ['일','월','화','수','목','금','토'];
+  const d = new Date();
+  return pickTodayKey() + '(' + wk[d.getDay()] + ')';
+}
+function pickCrossDayList(){ return CROSS_RACES_BY_DATE[pickTodayKey()] || null; }
+function isCrossPickRace(track, race){
+  if(!race) return false;
+  if(race.cross === true || race.cross === 1 || race.is_cross === true || race.cross_race === true || race.is_cross_race === true) return true;   // 픽 데이터의 교차 표시
+  const list = pickCrossDayList();
+  return !!list && list.indexOf(track + ':' + race.r) !== -1;
+}
+function crossPickRaces(){
+  const out = [];
+  KR_TRACKS.forEach(t => (RACES[t] || []).forEach(race => { if(isCrossPickRace(t, race)) out.push(race); }));
+  return out;
+}
+function pickRaceTrack(race){
+  if(pickService === 'japan') return pickJapanTrack;
+  if(pickRegion !== CROSS_TRACK) return pickRegion;
+  for(let i = 0; i < KR_TRACKS.length; i++){
+    if((RACES[KR_TRACKS[i]] || []).indexOf(race) !== -1) return KR_TRACKS[i];
+  }
+  return (race && race.track) || pickRegion;
+}
+function pickCrossRange(list){
+  const by = {};
+  list.forEach(k => { const p = String(k).split(':'); (by[p[0]] = by[p[0]] || []).push(Number(p[1])); });
+  return KR_TRACKS.filter(t => by[t]).map(t => {
+    const ns = by[t].slice().sort((a, b) => a - b);
+    const seq = ns.every((n, i) => n === ns[0] + i);
+    const span = ns.length === 1 ? (ns[0] + 'R') : (seq ? (ns[0] + '~' + ns[ns.length - 1] + 'R') : (ns.join('·') + 'R'));
+    return t + ' ' + span + ' ' + ns.length + '경주';
+  }).join(' · ');
+}
+function pickCrossNoteText(shown){
+  const list = pickCrossDayList();
+  if(!list || !list.length){
+    return '오늘(' + pickTodayLabel() + ')은 한국마사회 교차경주 공식 조회분이 없어, 픽 데이터에 교차 표시가 있는 경주만 표시합니다.';
+  }
+  return pickTodayLabel() + ' 한국마사회 판매경마공원별(중계경주포함) 조회 기준 — 오늘은 ' + pickCrossRange(list) + ' = ' + list.length + '경주 전 경주가 서울·부경·영천·제주 4개 공원 ‘판매함’인 교차(중계)경주입니다. 등록된 픽 중 교차경주 ' + shown + '경주만 표시합니다.';
+}
+
 function pickStatusBadge(status){
   if(status === 'done') return '<span class="badge b-ok">확정</span>';
   if(status === 'live') return '<span class="badge b-live">● 진행 중</span>';
@@ -7353,19 +7430,31 @@ function pickStatusBadge(status){
 }
 function currentPickRaces(){
   if(pickService === 'japan') return RACES[pickJapanTrack] || [];
+  if(pickRegion === CROSS_TRACK) return crossPickRaces();
   return RACES[pickRegion] || [];
 }
 function renderAdminPicks(){
   const isJapan = pickService === 'japan';
+  const isCross = !isJapan && pickRegion === CROSS_TRACK;
   const rc = $('#adminRegionChips'); if(rc) rc.style.display = isJapan ? 'none' : '';
   const js = $('#adminJapanTrack'); if(js) js.style.display = isJapan ? '' : 'none';
   if(js && !js.options.length){ js.innerHTML = JAPAN_TRACKS.map(t => '<option value="' + t.name + '">' + t.label + '</option>').join(''); }
   if(js) js.value = pickJapanTrack;
 
-  const trackName = isJapan ? pickJapanTrack : pickRegion;
+  const trackName = isJapan ? pickJapanTrack : (isCross ? '교차경주' : pickRegion);
   const races = currentPickRaces();
   const panelTitle = $('#pickPanelTitle'); if(panelTitle) panelTitle.textContent = (isJapan ? '🇯🇵 일경 픽 · ' : '🤖 레드마 AI 픽 · ') + trackName;
   const badge = $('#pickCountBadge'); if(badge) badge.textContent = trackName + ' ' + races.length + '경주';
+
+  // 🏇 교차경주 필터 안내 (교차경주 칩을 눌렀을 때만 표시)
+  const crossNote = $('#pickCrossNote');
+  if(crossNote){
+    crossNote.hidden = !isCross;
+    if(isCross){
+      const cTxt = $('#pickCrossNoteText');
+      if(cTxt) cTxt.textContent = pickCrossNoteText(races.length);
+    }
+  }
 
   // KPI (국내 4개 구장)
   const krRaces = KR_TRACKS.reduce((acc, t) => acc.concat(RACES[t] || []), []);
@@ -7376,12 +7465,13 @@ function renderAdminPicks(){
   if(!tbody) return;
   tbody.innerHTML = races.map((race, idx) => {
     const ai = Array.isArray(race.ai) ? race.ai : ['', '', ''];
+    const rowTrack = isJapan ? pickJapanTrack : pickRaceTrack(race);
     const inputs = [0,1,2].map(k =>
-      '<input class="mini-input num" type="number" min="1" max="16" value="' + (ai[k] != null ? ai[k] : '') + '" data-idx="' + idx + '" data-k="' + k + '" onchange="onPickNum(this)" aria-label="' + trackName + ' ' + race.r + 'R 추천 마번">'
+      '<input class="mini-input num" type="number" min="1" max="16" value="' + (ai[k] != null ? ai[k] : '') + '" data-idx="' + idx + '" data-k="' + k + '" onchange="onPickNum(this)" aria-label="' + rowTrack + ' ' + race.r + 'R 추천 마번">'
     ).join('<span class="dash">·</span>');
     return '<tr id="pickrow-' + idx + '" class="' + (race.open ? '' : 'row-dim') + '">' +
       '<td><span class="row-idx">' + String(race.r).padStart(2,'0') + '</span></td>' +
-      '<td class="round-cell"><b>' + trackName + ' ' + race.r + 'R</b></td>' +
+      '<td class="round-cell"><b>' + rowTrack + ' ' + race.r + 'R</b>' + (isCross ? '<i class="cross-tag" title="마사회 교차(중계)경주">교차</i>' : '') + '</td>' +
       '<td class="num">' + escHTML(race.time || '') + '</td>' +
       '<td>' + escHTML(race.dist || '') + ' <span style="color:var(--dim)">·</span> ' + escHTML(race.grade || '') + '</td>' +
       '<td style="min-width:170px"><input class="mini-input" id="pick-title-' + idx + '" value="' + escHTML(race.title || '') + '" onchange="onPickTitle(this, ' + idx + ')" style="width:100%" aria-label="경주명"></td>' +
@@ -7391,7 +7481,7 @@ function renderAdminPicks(){
         '<label class="switch sw-trial" style="margin-top:5px"><input type="checkbox" ' + (race.trial ? 'checked' : '') + ' onchange="onPickTrial(this, ' + idx + ')"><span class="track"></span><span class="sw-label">' + (race.trial ? '🎁 무료' : '무료') + '</span></label></td>' +
       '<td><button class="btn-mini' + (race.open ? ' primary' : '') + '" onclick="savePickRow(' + idx + ')">저장</button></td>' +
     '</tr>';
-  }).join('') || '<tr><td colspan="9" style="padding:30px;text-align:center;color:var(--dim)">경주가 없습니다. [+ 경주 추가]로 등록하세요.</td></tr>';
+  }).join('') || '<tr><td colspan="9" style="padding:30px;text-align:center;color:var(--dim)">' + (isCross ? '등록된 교차경주 픽이 없습니다.' : '경주가 없습니다. [+ 경주 추가]로 등록하세요.') + '</td></tr>';
   tbody.dataset.openCount = races.filter(r => r.open).length;
   tbody.dataset.total = races.length;
 }
@@ -7418,21 +7508,21 @@ function onPickToggle(el, idx){
   if(row) row.classList.toggle('row-dim', !el.checked);
   const btn = row ? row.querySelector('button.btn-mini') : null;
   if(btn) btn.className = 'btn-mini' + (el.checked ? ' primary' : '');
-  demoToast((pickService === 'japan' ? pickJapanTrack : pickRegion) + ' ' + races[idx].r + 'R 공개 상태 → ' + (el.checked ? '공개' : '잠금') + ' (저장을 누르면 DB 반영)');
+  demoToast(pickRaceTrack(races[idx]) + ' ' + races[idx].r + 'R 공개 상태 → ' + (el.checked ? '공개' : '잠금') + ' (저장을 누르면 DB 반영)');
 }
 function onPickTrial(el, idx){
   const races = currentPickRaces();
   if(races[idx]) races[idx].trial = el.checked;
   const label = el.parentElement.querySelector('.sw-label');
   if(label) label.textContent = el.checked ? '🎁 무료' : '무료';
-  demoToast((pickService === 'japan' ? pickJapanTrack : pickRegion) + ' ' + races[idx].r + 'R 무료 체험 ' + (el.checked ? '지정' : '해제') + ' (저장을 누르면 DB 반영)');
+  demoToast(pickRaceTrack(races[idx]) + ' ' + races[idx].r + 'R 무료 체험 ' + (el.checked ? '지정' : '해제') + ' (저장을 누르면 DB 반영)');
 }
 async function savePickRow(idx){
   if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
   const races = currentPickRaces();
   const race = races[idx];
   if(!race) return;
-  const track = pickService === 'japan' ? pickJapanTrack : pickRegion;
+  const track = pickService === 'japan' ? pickJapanTrack : (pickRegion === CROSS_TRACK ? pickRaceTrack(race) : pickRegion);
   const ai = Array.isArray(race.ai) ? race.ai.map(Number) : [];
   if(ai.length !== 3 || ai.some(n => !Number.isFinite(n) || n < 1 || n > 16)){
     demoToast('⚠️ 추천 마번 3개를 1~16 사이 숫자로 입력해 주세요.');
@@ -7460,6 +7550,7 @@ async function savePickRow(idx){
 }
 async function allPickToggle(open){
   if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
+  if(pickService !== 'japan' && pickRegion === CROSS_TRACK){ demoToast('교차경주 보기는 여러 경마장을 모아 보는 필터입니다. 전체 공개·잠금은 경마장(서울·부경·제주·영천)을 선택한 뒤 눌러 주세요.'); return; }
   const track = pickService === 'japan' ? pickJapanTrack : pickRegion;
   try{
     const { error } = await sb.from('redma_races').update({ is_open: open, updated_at: new Date().toISOString() }).eq('track', track);
@@ -7472,6 +7563,7 @@ async function allPickToggle(open){
 }
 async function addAdminRace(){
   if(!SUPA.isAdmin){ demoToast('관리자만 추가할 수 있습니다.'); return; }
+  if(pickService !== 'japan' && pickRegion === CROSS_TRACK){ demoToast('교차경주 보기에서는 경주를 추가할 수 없습니다. 경주를 추가할 경마장을 먼저 선택해 주세요.'); return; }
   const isJapan = pickService === 'japan';
   const track = isJapan ? pickJapanTrack : pickRegion;
   const country = isJapan ? 'JP' : 'KR';
