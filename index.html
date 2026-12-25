@@ -133,6 +133,7 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
   display:flex;align-items:center;padding:0 var(--hero-slide-px);
 }
 .hero-slide.s5{background-position:72% center}
+.hero-slide.s3{background-position:right center}
 .hero-content{position:relative;z-index:2;max-width:640px;color:#fff}
 .hero-eyebrow{font-size:14.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-2);text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .hero-title{font-size:var(--hero-title-fs);font-weight:900;letter-spacing:-.03em;line-height:1.12;margin:10px 0 0;text-shadow:0 2px 0 rgba(0,0,0,.72), 0 1px 0 rgba(0,0,0,.65)}
@@ -1588,6 +1589,29 @@ body::before{
   [data-theme="light"] .gd-h{color:#92400E}
   [data-theme="light"] .gd-ui{background:rgba(180,83,9,.12);border-color:rgba(180,83,9,.35);color:#92400E}
   [data-theme="light"] .gd-tip{background:#FFF8E6;border-color:rgba(180,83,9,.35);color:#6B4E00}
+  /* ===== 이용 안내 아코디언 (2026-12-25) — 노란 제목만 세로 목차, 기본 전부 접힘 ===== */
+  .gd-acc{border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;margin:6px 0;background:rgba(255,255,255,.025);overflow:hidden}
+  .gd-acc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:9px 16px;border:0;background:transparent;color:var(--gold-2,#ffe08a);font-size:20px;font-weight:900;line-height:1.3;text-align:left;cursor:pointer;letter-spacing:-.01em;font-family:inherit;word-break:keep-all}
+  .gd-acc-head:hover{background:rgba(245,197,66,.08)}
+  .gd-acc-head:focus-visible{outline:2.5px solid var(--gold-2,#ffe08a);outline-offset:-3px}
+  .gd-acc-title{flex:1;min-width:0}
+  .gd-acc-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:4px 11px;border-radius:999px;border:1px solid rgba(245,197,66,.55);background:rgba(245,197,66,.12);color:var(--gold-2,#ffe08a);font-size:14px;font-weight:900;white-space:nowrap}
+  .gd-acc.open{border-color:rgba(245,197,66,.55);background:rgba(245,197,66,.04)}
+  .gd-acc.open .gd-acc-btn{background:rgba(245,197,66,.22)}
+  .gd-acc-body{padding:2px 18px 18px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+  .gd-acc-body[hidden]{display:none}
+  .gd-acc-body > :first-child{margin-top:12px}
+  [data-theme="light"] .gd-acc{border-color:#CBD5E1;background:#FFFFFF}
+  [data-theme="light"] .gd-acc-head{color:#92400E}
+  [data-theme="light"] .gd-acc-head:hover{background:#FFF8E6}
+  [data-theme="light"] .gd-acc-btn{border-color:rgba(180,83,9,.45);background:#FFF8E6;color:#92400E}
+  [data-theme="light"] .gd-acc.open{border-color:#B45309;background:#FFFDF6}
+  [data-theme="light"] .gd-acc-body{border-top-color:#E2E8F0}
+  @media (max-width:760px){
+    .gd-acc-head{padding:12px 14px;font-size:18px;gap:8px}
+    .gd-acc-btn{padding:4px 10px;font-size:13.5px}
+    .gd-acc-body{padding:2px 14px 14px}
+  }
   @media (max-width:760px){
     .guide-modal .gd-wrap{padding:22px 18px 24px}
     .gd-wrap{font-size:16.5px}
@@ -4951,13 +4975,18 @@ body::before{
               <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="goView('japan')">일경 AI 보기 →</button></div>
             </div>
           </div>
-          <!-- 3. 전문가 방송 오픈 -->
-          <div class="hero-slide s3" style="background-image:url('assets/slide3.webp?v=horse3')">
+          <!-- 3. 레드마 라운지 오픈 (2026-12-25 — 전문가 방송 오픈 교체) -->
+          <div class="hero-slide s3" style="background-image:url('assets/slides/redma-lounge.webp')">
             <div class="hero-content">
-              <div class="hero-eyebrow">📺 QUANT LIVE · 전문가 방송</div>
-              <h2 class="hero-title hero-title-sm">전문가 방송 오픈!</h2>
-              <p class="hero-sub">퀀트 매니저들이 꾸미는 실시간 방송 — 오늘의 픽과 노하우를 라이브로 만나보세요.</p>
-              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="goView('live')">방송 보러가기 →</button></div>
+              <div class="hero-eyebrow">💬 LIVE COMMUNITY · 오픈</div>
+              <h2 class="hero-title hero-title-sm">레드마 라운지 오픈<span class="accent">!</span></h2>
+              <p class="hero-sub">혼자 고민하지 말고, 지금 바로 톡톡! 실시간 수다 &amp; 현장 반응</p>
+              <div class="hero-stats">
+                <div class="hero-stat"><span>실시간 수다</span><strong>직전 반응</strong></div>
+                <div class="hero-stat"><span>하트·인기글</span><strong>한눈에 쏙</strong></div>
+                <div class="hero-stat"><span>답글·클린</span><strong>자동 숨김</strong></div>
+              </div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="goView('talk')">레드마 라운지 가기 →</button></div>
             </div>
           </div>
           <!-- 4. 1일 무료 체험 신청 -->
@@ -5146,7 +5175,7 @@ body::before{
         </div>
       </div>
       <div class="expert-grid" id="expertGrid"></div>
-      <div class="rules-note">※ 전문위원 4경주 이용권 5,900원 · 구독 전에는 추천 마번이 가려지며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다. · 본 정보는 참고용이며 적중·수익을 보장하지 않습니다.</div>
+      <div class="rules-note">※ 전문위원 픽 구독은 4경주 패스 29,000원 · 단일 경주 3,000원 · 구독 전에는 추천 마번이 가려지며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다. · 본 정보는 참고용이며 적중·수익을 보장하지 않습니다.</div>
     </section>
 
     <!-- ============ VIEW: 일경 AI ============ -->
@@ -5346,16 +5375,16 @@ body::before{
             <span class="brand-sub">레이스픽 전문</span>
           </span>
         </button>
-        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 AI · 레드마 예상지 · 레드마 라운지.</p>
+        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지.</p>
         <div class="f-tags"><span class="badge b-data">⚡ AI 전개 분석</span><span class="badge b-gray">4경주 기준</span></div>
       </div>
       <div class="f-col">
         <h5>서비스 메뉴</h5>
         <button class="f-link" onclick="goView('redma')">레드마AI</button>
-        <button class="f-link" onclick="goView('quant')">퀀트매니저</button>
-        <button class="f-link" onclick="goView('expert')">전문위원</button>
         <button class="f-link" onclick="goView('japan')">일경 AI</button>
-        <button class="f-link" onclick="goView('live')">레드마 예상지</button>
+        <button class="f-link" onclick="goView('quant')">퀀트매니저</button>
+        <button class="f-link" onclick="goView('live')">예상지</button>
+        <button class="f-link" onclick="goView('ranking')">분석 랭킹</button>
         <button class="f-link" onclick="goView('talk')">레드마 라운지</button>
       </div>
       <div class="f-col">
@@ -5704,9 +5733,9 @@ body::before{
             </div>
             <div class="slide-row">
               <span class="slide-idx">03</span>
-              <div class="slide-thumb" style="background-image:url('assets/slide3.webp?v=horse3')"></div>
-              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="전문가 방송 오픈"></div>
-              <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="퀀트 매니저들이 꾸미는 전문가 방송 — 실시간 픽 & 노하우 대공개"></div>
+              <div class="slide-thumb" style="background-image:url('assets/slides/redma-lounge.webp')"></div>
+              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="레드마 라운지 오픈"></div>
+              <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="혼자 고민하지 말고, 지금 바로 톡톡! 실시간 수다 & 현장 반응"></div>
               <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
             </div>
             <div class="slide-row">
@@ -6776,7 +6805,7 @@ body::before{
             <div class="panel-head">
               <div>
                 <div class="panel-title">🧠 레드마 AI v3 공식 변수 (총 26개) 상태 보드</div>
-                <div class="panel-sub">v3 공식 26개를 v2 반영·수집 상태 그대로 표시합니다 — 켜진 변수 47개 목록에 없는 항목도 빠짐없이 26개 전체 표시, 확인되지 않은 항목은 불을 켜지 않습니다 (근거: V3_FEATURE_AUDIT v2 열)</div>
+                <div class="panel-sub">v3 공식 26개를 v2 반영·수집 상태 그대로 표시합니다 — 켜진 변수 47개 목록에 없는 항목도 빠짐없이 26개 전체 표시, 확인되지 않은 항목은 불을 켜지 않습니다 (근거: V3_FEATURE_AUDIT v2 열) · T-10 → 재계산 → T-8 파이프라인 배포 완료 (현장 입력 대기)</div>
               </div>
               <div class="ab-v3-badges" id="abV3Badges"></div>
             </div>
@@ -7146,27 +7175,24 @@ body::before{
       <div class="gd-wrap">
 <h2 class="gd-title">레드마 AI 이용 안내 (사용자 매뉴얼)</h2>
 <p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다. 각 설명 아래에는 실제 화면 그림과 번호 표시(<strong>① ② ③</strong>)를 넣었으니, 그림에서 같은 번호를 찾아보세요. 그림을 누르면 원본 크기로 크게 볼 수도 있습니다.</p>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지)</figcaption></figure>
-<hr class="gd-sep">
-<h3 class="gd-h">1. 화면 전체 모습 한눈에 보기</h3>
+<div class="gd-tip">📂 <strong>노란색 제목</strong>을 누르면 그 항목만 펼쳐지고, 다시 누르면 접힙니다. (처음에는 모두 접혀 있어 제목 목차만 보입니다)</div>
+<div class="gd-acc" data-gd-acc="1">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody1"><span class="gd-acc-title">1. 화면 전체 모습 한눈에 보기</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody1" hidden>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 메뉴 6개 ③ 로그인·닉네임 ④ ☰ 메뉴" width="960" height="99" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 메뉴 6개 (레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지) · <b>③</b> 👤 로그인 / 닉네임 · <b>④</b> ☰ 메뉴 (마이페이지 · 이용 안내 · 라이트/다크)</figcaption></figure>
 <p class="gd-p">사이트에 들어오면 맨 위에 <strong>상단 헤더(머리글)</strong> 가 있고, 그 아래로 큰 보드판과 경주 카드들이 이어집니다.</p>
 <h4 class="gd-h4">상단 헤더 — 왼쪽부터</h4>
 <ol class="gd-ol">
-<li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. (맨 앞의 두 사슴·산타 썰매 그림도 같은 역할)</li>
+<li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. </li>
 <li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>일경 AI</strong> : 일본 경마 12개 구장 추천 마번</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>예상지</strong> : 마사회 교차경주 신문형 무료 예상지</li><li><strong>분석 랭킹</strong> : 전문위원 순 · 정보 사이트 순 · 퀀트 매니저 순 랭킹 대조</li><li><strong>레드마 라운지</strong> : 통합 라운지 실시간 채팅</li></ul></li>
 </li></ol>
 <h4 class="gd-h4">상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
 <ol class="gd-ol">
-<li><strong>📖 이용 안내</strong> — 지금 보고 있는 이 안내서를 화면에서 바로 엽니다.</li>
-<li><strong>👤 로그인 / 회원가입</strong> — 로그인·회원가입 창을 엽니다.<ul class="gd-ul gd-sub"><li>로그인하기 전에는 버튼에 <strong>로그인 / 회원가입</strong> 이라고 적혀 있습니다.</li><li>로그인하면 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.</li><li>아직 연 픽이 없으면 회색 <strong>무료</strong> 배지</li><li>하나라도 구독 중이면 금색 <strong>● 구독 중</strong> 배지</li><li>누르면 <strong>내 구독</strong> 창이 열립니다.</li></ul></li>
-<li><strong>날짜 표시</strong> — 오늘 날짜(예: 2026.12.23 (수))가 보입니다.</li>
-<li><strong>☀️ 라이트 / 🌙 다크</strong> — 화면 밝기를 바꿉니다. (지금이 어두운 화면이면 ☀️ 라이트, 밝은 화면이면 🌙 다크로 보입니다)</li>
-</li></ol>
+<li><strong>👤 로그인 / 회원가입</strong> — 로그인 창을 엽니다.<ul class="gd-ul gd-sub"><li>로그인하기 전에는 버튼에 <strong>로그인 / 회원가입</strong> 이라고 적혀 있습니다.</li><li>로그인하면 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.</li><li>아직 연 픽이 없으면 회색 <strong>무료</strong> 배지</li><li>하나라도 구독 중이면 금색 <strong>● 구독 중</strong> 배지</li><li>누르면 <strong>내 구독</strong> 창이 열립니다.</li><li>테스트 기간에는 관리자가 개설한 아이디로만 로그인할 수 있습니다.</li></ul></li>
+<li><strong>날짜 표시</strong> — 오늘 날짜(예: 2026.12.25 (금))가 보입니다.</li>
+<li><strong>☰ 메뉴</strong> — 작은 메뉴 버튼입니다. 누르면 <strong>👤 마이페이지</strong>(로그인한 경우) · <strong>📖 이용 안내</strong> · <strong>☀️ 라이트 / 🌙 다크</strong> 가 차례로 나옵니다.</li>
+</ol>
 <div class="gd-tip"><strong>ADMIN 콘솔</strong> : 관리자 전용 콘솔은 맨 아래 푸터(바닥글)의 <strong>⚙ ADMIN 콘솔 열기</strong> 버튼으로 들어갑니다. (관리자가 아니면 열리지 않습니다)</div>
-<h4 class="gd-h4">헤더 아래 장식</h4>
-<ul class="gd-ul">
-<li><strong>산타 썰매</strong> — 헤더 맨 아래 선 위를 사슴 두 마리가 끄는 산타 썰매가 천천히 지나갑니다. 손가락으로 눌러도 아무 일도 일어나지 않는 장식입니다.</li>
-</li></ul>
 <h4 class="gd-h4">첫 화면(레드마AI) 위에서부터</h4>
 <ol class="gd-ol">
 <li><strong>5단 보드판(큰 그림 5장)</strong> — 6.5초마다 자동으로 넘어갑니다. 좌우의 <strong>‹ › 화살표</strong> 또는 아래 <strong>점 5개</strong>를 누르면 원하는 장을 바로 볼 수 있습니다.</li>
@@ -7177,10 +7203,13 @@ body::before{
 </li></ol>
 <h4 class="gd-h4">맨 아래 푸터(바닥글)</h4>
 <ul class="gd-ul">
-<li>서비스 메뉴 6개 바로 가기, 이용 안내 요약, <strong>📖 이용 안내 자세히 보기</strong> 버튼, <strong>⚙ ADMIN 콘솔 열기</strong> 버튼이 있습니다.</li>
+<li>서비스 메뉴 6개(레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지) 바로 가기, 이용 안내 요약, <strong>📖 이용 안내 자세히 보기</strong> 버튼, <strong>⚙ ADMIN 콘솔 열기</strong> 버튼이 있습니다.</li>
 </li></ul>
-<hr class="gd-sep">
-<h3 class="gd-h">2. 경주 카드 읽는 법 (레드마AI 화면)</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="2">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody2"><span class="gd-acc-title">2. 경주 카드 읽는 법 (레드마AI 화면)</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody2" hidden>
 <p class="gd-p">카드마다 이렇게 생겼습니다.</p>
 <ul class="gd-ul">
 <li><strong>왼쪽 위</strong> : 구장 이름과 회차 (예: 서울 2R)</li>
@@ -7190,21 +7219,24 @@ body::before{
 <li><strong>🤖 AI 추천 마번</strong> : 무료 체험이거나 이미 열어 둔 경주는 숫자 3개(예: 6 · 1 · 4)가 보이고, 나머지는 <strong>🔒 4경주 패스 구독 후 공개</strong> 로 가려져 있습니다.</li>
 <li><strong>AI 신뢰도</strong> : 막대와 퍼센트 (예: 81%)</li>
 </li></ul>
-<h4 class="gd-h4">무료 체험 경주 (서울 1R)</h4>
+<h4 class="gd-h4">무료 체험 경주 (관리자가 지정한 경주)</h4>
 <ul class="gd-ul">
-<li>맨 앞 카드 왼쪽 위에 <strong>🎁 1일 무료 체험 · 딱 1경주</strong> 표시가 붙어 있고, 추천 마번이 처음부터 열려 있습니다.</li>
+<li>관리자가 <strong>🎁 1일 무료 체험</strong>으로 지정한 경주(주로 맨 앞 서울 1R)는 카드 왼쪽 위에 <strong>🎁 1일 무료 체험 · 딱 1경주</strong> 표시가 붙어 있고, 추천 마번이 처음부터 열려 있습니다. (무료 체험 경주가 없는 날에는 모든 경주가 🔒 잠금 상태입니다)</li>
 <li>카드를 누르면 <strong>경주 상세 창</strong>이 열립니다: 추천 마번, AI 신뢰도, 경주 전개 요약, <strong>다음 경주: 서울 2R … [다음 경주 보러 가기 →]</strong> 버튼.</li>
 </li></ul>
-<h4 class="gd-h4">잠긴 경주 (서울 2R 이후)</h4>
+<h4 class="gd-h4">잠긴 경주 (무료 체험·구독 경주가 아닌 경주)</h4>
 <ul class="gd-ul">
 <li>카드를 누르면 <strong>패스 선택 창</strong>이 열립니다. (아래 3번에서 이어서 설명)</li>
 </li></ul>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/03-race-cards.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/03-race-cards.webp" alt="경주 카드 보기 — ① 서울 1R 무료 체험 카드(추천 마번 공개) ② 서울 2R 잠긴 경주 카드" width="960" height="477" loading="lazy" decoding="async"></a><figcaption><b>①</b> 서울 1R — 🎁 1일 무료 체험 카드: 추천 마번 2 · 5 · 8이 처음부터 열려 있습니다 · <b>②</b> 서울 2R — 잠긴 경주 카드: 🔒 4경주 패스 구독 후 공개 (카드를 누르면 패스 선택 창이 열립니다)</figcaption></figure>
-<hr class="gd-sep">
-<h3 class="gd-h">3. 30초 따라 하기 — 잠긴 경주 하나 열어 보기</h3>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/03-race-cards.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/03-race-cards.webp" alt="경주 카드 보기 — ① 서울 1R 잠긴 경주 카드 ② 서울 2R 잠긴 경주 카드" width="960" height="285" loading="lazy" decoding="async"></a><figcaption><b>①</b> 서울 1R — 잠긴 경주 카드: 🔒 4경주 패스 구독 후 공개 · <b>②</b> 서울 2R — 잠긴 경주 카드: 🔒 4경주 패스 구독 후 공개 (카드를 누르면 패스 선택 창이 열립니다)</figcaption></figure>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="3">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody3"><span class="gd-acc-title">3. 30초 따라 하기 — 잠긴 경주 하나 열어 보기</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody3" hidden>
 <ol class="gd-ol">
-<li>오른쪽 위 <strong>👤 로그인 / 내 구독</strong> 버튼을 누릅니다.</li>
-<li>처음이라면 <strong>회원가입</strong> 탭을 눌러 <strong>이메일</strong>, <strong>닉네임(채팅에 보일 이름)</strong>, <strong>비밀번호(6자 이상)</strong> 를 넣고 <strong>가입하고 시작하기</strong> 를 누릅니다.</li>
+<li>오른쪽 위 <strong>👤 로그인 / 회원가입</strong> 버튼을 누릅니다.</li>
+<li>로그인 창에서 <strong>아이디</strong>와 <strong>비밀번호</strong>를 넣고 <strong>로그인</strong> 을 누릅니다. (테스트 기간에는 관리자가 개설한 아이디만 로그인할 수 있고 자유 회원가입은 잠겨 있습니다)</li>
 <li>창을 닫고, 열어 보고 싶은 경주 카드를 누릅니다. (예: 서울 2R)</li>
 <li><strong>패스 선택</strong> 창에서 원하는 패스를 고릅니다.<ul class="gd-ul gd-sub"><li><strong>4경주 패스</strong> (추천 · 기본 선택) — 29,000원</li><li><strong>단일 경주</strong> — 3,000원</li></ul></li>
 <li>맨 아래 분홍색 <strong>구독 신청하기</strong> 를 누릅니다.</li>
@@ -7218,18 +7250,25 @@ body::before{
 <li><strong>👤 내 닉네임(내 구독)</strong> 창의 <strong>🔄 내 구독 초기화</strong> 를 누릅니다. (로그인이 필요합니다)</li>
 <li>내 구독이 모두 초기화되고, <strong>서울 1R 무료 체험</strong>만 다시 열린 상태가 됩니다.</li>
 </li></ol>
-<hr class="gd-sep">
-<h3 class="gd-h">4. 회원가입 · 로그인 · 내 구독</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="4">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody4"><span class="gd-acc-title">4. 로그인 · 내 구독 · 마이페이지</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody4" hidden>
 <ol class="gd-ol">
 <li>오른쪽 위 <strong>👤 로그인 / 회원가입</strong> 버튼을 누릅니다.</li>
-<li><strong>로그인</strong> 탭에서 이메일·비밀번호를 넣고 <strong>로그인</strong> 을 누릅니다. (처음이면 <strong>회원가입</strong> 탭에서 이메일·닉네임·비밀번호를 넣고 <strong>가입하고 시작하기</strong>)</li>
+<li><strong>로그인</strong> 탭에서 <strong>아이디</strong>와 <strong>비밀번호</strong>를 넣고 <strong>로그인</strong> 을 누릅니다. (테스트 기간에는 관리자가 개설한 아이디만 로그인할 수 있고, <strong>🔒 회원가입</strong> 탭은 잠겨 있습니다)</li>
 <li>로그인되면 오른쪽 위 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.<ul class="gd-ul gd-sub"><li>구독이 없으면 회색 <strong>무료</strong></li><li>하나라도 열어 두면 금색 <strong>● 구독 중</strong></li></ul></li>
-<li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 AI / 매니저 / 전문위원)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
-</li></ol>
+<li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 AI / 매니저)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
+<li>로그인 상태라면 상단 오른쪽 <strong>☰ 메뉴 → 👤 마이페이지</strong> 에서 <strong>닉네임 · 전화번호 · 새 비밀번호 · 로그아웃</strong>을 바꿀 수 있습니다.</li>
+</ol>
 <figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/02-login-badge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/02-login-badge.webp" alt="로그인 상태와 구독 배지 — ① 로그인 전 ② 로그인 후 무료 배지 ③ 구독 후 금색 구독 중 배지" width="960" height="307" loading="lazy" decoding="async"></a><figcaption><b>①</b> 로그인 전 — 오른쪽 위 👤 로그인 / 회원가입 버튼 · <b>②</b> 로그인 후 구독 전 — 회색 무료 배지 · <b>③</b> 하나라도 구독하면 — 금색 ● 구독 중 배지 (버튼을 누르면 내 구독 창이 열립니다)</figcaption></figure>
 <figure class="guide-fig tall"><a class="guide-fig-zoom" href="assets/guide/05-my-subs.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/05-my-subs.webp" alt="내 구독 창 — ① 구독 중 배지 ② 출발 8분 전 자동 전화 픽 안내 ③ 이용 중인 패스와 만료일" width="960" height="727" loading="lazy" decoding="async"></a><figcaption><b>①</b> 내 구독 배지 ● 구독 중 · <b>②</b> 📞 출발 8분 전 자동 전화 픽 안내 (고정) — 모든 구독에 포함 · <b>③</b> 이용 중인 패스 (1건) — 종류와 만료일 (예: 경주 · 서울 2R 4경주 패스 · 2027.01.22 만료)</figcaption></figure>
-<hr class="gd-sep">
-<h3 class="gd-h">5. 퀀트매니저 화면</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="5">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody5"><span class="gd-acc-title">5. 퀀트매니저 화면</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody5" hidden>
 <ol class="gd-ol">
 <li>위쪽 가운데 메뉴에서 <strong>퀀트매니저</strong> 를 누릅니다.</li>
 <li>맨 위에 4개의 숫자 카드가 있습니다: <strong>등록 매니저 30 / 🏆 프로 10 / 세미 12 / 🎙️ 전문위원 8</strong>.</li>
@@ -7237,34 +7276,35 @@ body::before{
 <li>표의 각 줄에는 <strong>순위 · 매니저(이름·스타일) · 등급 · 오늘의 픽 · 운용금 · 적중 상금 · 환수율 · 팔로우</strong> 가 있습니다.</li>
 <li><strong>+ 팔로우</strong> 를 누르면 경주 카드와 같은 <strong>패스 선택</strong> 창이 열립니다. <strong>4경주 패스</strong>(추천 · 기본 선택) 29,000원 또는 <strong>단일 경주</strong> 3,000원을 고르고 맨 아래 <strong>구독 신청하기</strong> → 확인 화면에서 <strong>구독 완료하기</strong> 를 누르면<ul class="gd-ul gd-sub"><li>오늘의 픽 마번이 공개되고 <strong>팔로잉 ✓</strong> 로 바뀝니다.</li><li>같은 매니저를 다시 누르면 "이미 구독 중" 안내가 나옵니다.</li></ul></li>
 </li></ol>
-<hr class="gd-sep">
-<h3 class="gd-h">6. 전문위원 화면</h3>
-<ol class="gd-ol">
-<li>메뉴에서 <strong>전문위원</strong> 을 누릅니다.</li>
-<li>위쪽 <strong>전체 전문위원 · 🖼️ 이미지 기반 픽 · 🎙️ 음성 녹음 픽</strong> 칩으로 걸러 볼 수 있습니다.</li>
-<li>카드에는 순위, 픽 방식 배지, 이름, 환수율, 적중률, 오늘의 픽, <strong>전문위원 4경주 이용권 5,900원</strong> 이 있습니다.</li>
-<li><strong>구독 안내</strong> 를 누르고 <strong>구독 완료하기</strong> 를 누르면 오늘의 픽 문구가 공개되고 버튼이 <strong>구독 중 ✓</strong> 로 바뀝니다.</li>
-</li></ol>
-<hr class="gd-sep">
-<h3 class="gd-h">7. 일경 AI 화면 (일본 경마)</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="6">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody6"><span class="gd-acc-title">6. 일경 AI 화면 (일본 경마)</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody6" hidden>
 <ol class="gd-ol">
 <li>메뉴에서 <strong>일경 AI</strong>를 누릅니다.</li>
 <li>구장 칩 12곳(도쿄 · 나카야마 · 한신 · 교토 · 주쿄 · 니가타 · 고쿠라 · 삿포로 · 오이 · 가와사키 · 후나바시 · 오비히로) 중 하나를 고릅니다.</li>
 <li>1R ~ 12R 카드가 나오고, 카드를 누르면 국내 경주와 같은 <strong>패스 선택 창</strong>이 열립니다.</li>
 <li>패스를 고르고 <strong>구독 완료하기</strong> 를 누르면 그 경주의 추천 마번이 공개됩니다.</li>
 </li></ol>
-<hr class="gd-sep">
-<h3 class="gd-h">8. 레드마 예상지 화면</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="7">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody7"><span class="gd-acc-title">7. 예상지 화면 (레드마 예상지)</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody7" hidden>
 <ol class="gd-ol">
-<li>메뉴에서 <strong>레드마 예상지</strong> 를 누릅니다.</li>
+<li>메뉴에서 <strong>예상지</strong> 를 누릅니다.</li>
 <li>오른쪽 위 칩 <strong>● 실시간 라이브 (5)</strong> / <strong>🎞 녹화 영상 (4)</strong> 으로 바꿔 볼 수 있습니다.</li>
 <li>실시간 라이브에서는 왼쪽 큰 영상(알파터프의 서울 5R 브리핑, 1080p · 소리 포함)을 <strong>▶</strong> 버튼으로 재생합니다. 다시 누르면 멈춥니다.</li>
 <li>오른쪽 <strong>진행 중 라이브 (5)</strong> 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다.</li>
 <li>녹화 영상은 카드로 보여 주며, 누르면 "녹화 영상 재생은 아직 준비 중입니다" 안내가 나옵니다.</li>
 </li></ol>
 <figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/06-quant-live.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/06-quant-live.webp" alt="레드마 예상지 화면 — ① 실시간 라이브·녹화 영상 칩 ② 큰 영상 재생 버튼 ③ 진행 중인 라이브 목록" width="960" height="689" loading="lazy" decoding="async"></a><figcaption><b>①</b> 오른쪽 위 칩에서 🔴 실시간 라이브 / 🎬 녹화 영상 전환 · <b>②</b> 큰 영상 가운데 ▶ 를 누르면 재생, 다시 누르면 멈춤 · <b>③</b> 오른쪽 진행 중인 라이브 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다</figcaption></figure>
-<hr class="gd-sep">
-<h3 class="gd-h">9. 레드마 라운지 (통합 라운지) — 실시간 채팅</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="8">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody8"><span class="gd-acc-title">8. 레드마 라운지 (통합 라운지) — 실시간 채팅</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody8" hidden>
 <ol class="gd-ol">
 <li>메뉴에서 <strong>레드마 라운지</strong>를 누릅니다.</li>
 <li>서울·부경·제주·영천의 메시지가 <strong>한 방</strong>에 시간순으로 모여 있습니다. 메시지마다 작성자, 배지(회원/고수/새싹), 구장 배지, 시간이 표시됩니다.</li>
@@ -7274,18 +7314,24 @@ body::before{
 <li>라운지는 실시간으로 저장되는 공개 라운지입니다. 광고·욕설·불법 사이트 유도 글은 자동 숨김 처리됩니다.</li>
 </li></ol>
 <figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/07-lounge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/07-lounge.webp" alt="레드마 라운지 통합 라운지 — ① 실시간 채팅 목록 ② 메시지 입력칸과 전송 버튼" width="960" height="532" loading="lazy" decoding="async"></a><figcaption><b>①</b> 통합 라운지 — 메시지·작성자·배지·👍 좋아요가 한 줄씩 · <b>②</b> 맨 아래 입력칸에 글을 쓰고 Enter(모바일은 전송 버튼) — 로그인 후 작성됩니다</figcaption></figure>
-<hr class="gd-sep">
-<h3 class="gd-h">10. 시작 팝업 안내</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="9">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody9"><span class="gd-acc-title">9. 시작 팝업 안내</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody9" hidden>
 <ol class="gd-ol">
 <li>사이트에 처음 들어오거나 새로고침하면 잠시 뒤 두 장의 팝업이 뜹니다 — 왼쪽(PC) <strong>레드마 AI가 준비하는 11가지</strong>(통합 신규 서비스) 통합 카드와 <strong>인사·의견 안내</strong> 카드입니다. 모바일에서는 위·아래로 이어서 보입니다.</li>
 <li>닫는 방법: 오른쪽 위 <strong>✕</strong> / 맨 아래 <strong>확인</strong> / 팝업 바깥 어두운 곳을 누르기 / 키보드 <strong>Esc</strong>. PC에서 한쪽만 닫으면 남은 팝업이 가운데로 이동합니다.</li>
 <li><strong>오늘 하루 보지 않기</strong> 를 체크하고 닫으면 그날은 다시 뜨지 않고, <strong>다음 날</strong> 다시 볼 수 있습니다.</li>
 </li></ol>
-<hr class="gd-sep">
-<h3 class="gd-h">11. 화면 밝기 · 자주 묻는 질문</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="10">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody10"><span class="gd-acc-title">10. 화면 밝기 · 자주 묻는 질문</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody10" hidden>
 <h4 class="gd-h4">☀️🌙 다크/라이트 모드</h4>
 <ol class="gd-ol">
-<li>상단 오른쪽 <strong>☀️ 라이트</strong>(또는 <strong>🌙 다크</strong>)를 누르면 밝은 화면과 어두운 화면이 번갈아 바뀝니다.</li>
+<li>상단 오른쪽 <strong>☰ 메뉴</strong>를 열고 <strong>☀️ 라이트</strong>(또는 <strong>🌙 다크</strong>)를 누르면 밝은 화면과 어두운 화면이 번갈아 바뀝니다.</li>
 <li>고른 모드는 이 기기에 기억됩니다.</li>
 </li></ol>
 <h4 class="gd-h4">자주 묻는 질문</h4>
@@ -7293,18 +7339,24 @@ body::before{
 <li><strong>Q. 돈이 결제되나요?</strong> — 아니요. 현재 베타 기간 중에는 실제 결제가 청구되지 않습니다. 버튼 이름은 "구독 신청하기"입니다.</li>
 <li><strong>Q. 잠금을 푼 게 다른 기기에서도 되나요?</strong> — 네. 같은 이메일로 로그인하면 그대로 유지됩니다.</li>
 <li><strong>Q. 잠금이 다시 걸렸어요.</strong> — 로그아웃 상태이거나, 관리자가 구독을 회수했거나, 이용 기간이 끝난 경우입니다. 다시 로그인하거나 새로 구독해 보세요.</li>
-<li><strong>Q. 무료 체험은 어떻게 하나요?</strong> — 서울 1R 카드에 🎁 표시가 붙어 있고 마번이 열려 있습니다. 카드를 누르면 상세가 보입니다. (관리자가 다른 경주를 무료 체험으로 지정하면 그 카드에도 🎁 표시가 붙습니다)</li>
-<li><strong>Q. 비밀번호를 잊었어요.</strong> — 로그인한 상태라면 <strong>내 구독</strong> 창의 <strong>새 비밀번호</strong> 칸에서 바꿀 수 있습니다. 로그인할 수 없다면 관리자에게 문의해 주세요.</li>
+<li><strong>Q. 무료 체험은 어떻게 하나요?</strong> — 관리자가 무료 체험으로 지정한 경주(주로 맨 앞 서울 1R)에 🎁 표시가 붙어 있고 마번이 열려 있습니다. 카드를 누르면 상세가 보입니다. (무료 체험 경주가 없는 날에는 모든 경주가 🎁 없이 🔒 잠금 상태입니다)</li>
+<li><strong>Q. 비밀번호를 잊었어요.</strong> — 로그인한 상태라면 <strong>[☰] → 👤 마이페이지</strong>의 <strong>새 비밀번호</strong> 칸에서 바꿀 수 있습니다. 로그인할 수 없다면 관리자에게 문의해 주세요.</li>
 <li><strong>Q. 팝업을 다시 보고 싶어요.</strong> — <strong>오늘 하루 보지 않기</strong>를 체크하지 않았다면 새로고침 때 다시 뜹니다. 체크했다면 다음 날 다시 보입니다.</li>
 </li></ul>
-<hr class="gd-sep">
-<h3 class="gd-h">12. PC와 휴대폰 화면 차이 팁</h3>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="11">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody11"><span class="gd-acc-title">11. PC와 휴대폰 화면 차이 팁</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody11" hidden>
 <ul class="gd-ul">
 <li><strong>PC(넓은 화면)</strong> : 메뉴 6개가 한 줄에 나오고, 경주 카드는 한 줄에 4장 정도 보입니다.</li>
 <li><strong>휴대폰(좁은 화면)</strong> : 메뉴가 두 번째 줄로 내려가고 <strong>좌우로 밀어서</strong> 옮길 수 있습니다. 경주 카드는 화면에 맞춰 1~2장씩 크게 보입니다.</li>
 <li>표(퀀트 매니저 등)가 화면보다 넓으면 <strong>표를 좌우로 밀어</strong> 나머지 칸을 볼 수 있습니다.</li>
 <li>50·60대도 편하게 보시도록 전체 글자를 크게 두었습니다. 밝게 보려면 <strong>☀️ 라이트</strong> 모드를 추천합니다.</li>
 </li></ul>
+</div>
+</div>
+
       </div>
     </div>
   </div>
@@ -8699,7 +8751,7 @@ function renderExperts(){
       : '<div class="ec-pick">오늘의 픽 · ' + escHTML(hint) + '<span class="blk">🔒 구독 전 마번 가림 · 4경주 기준</span></div>';
     const btn = unlocked
       ? '<button class="btn-mini gold" onclick="demoToast(\'' + e.name + ' 전문위원 구독 중입니다\')">구독 중 ✓</button>'
-      : '<button class="btn-mini primary" onclick="openBuyModal({kind:\'expert\', id:\'' + e.id + '\', name:\'' + e.name + '\', title:\'전문위원 구독\', desc:\'오늘의 픽 · 4경주 기준\', price:\'5,900원\', priceNote:\'(전문위원 4경주 이용권)\'})">구독 안내</button>';
+      : '<button class="btn-mini primary" onclick="openBuyModal({kind:\'expert\', id:\'' + e.id + '\', name:\'' + e.name + '\', title:\'전문위원 구독\', desc:\'오늘의 픽 · 4경주 기준\', price:\'29,000원\', priceNote:\'(전문위원 4경주 패스)\'})">구독 안내</button>';
     return '<article class="expert-card">' +
       '<div class="ec-top"><span class="rank-badge' + rCls + '">' + e.rank + '</span>' + mediaBadge + '</div>' +
       '<div><div class="ec-name">' + escHTML(e.name) + '</div><div class="ec-role">🎙️ 전문위원 · ' + (e.media === 'image' ? '이미지 기반 픽' : '음성 녹음 픽') + '</div></div>' +
@@ -8708,7 +8760,7 @@ function renderExperts(){
         '<div class="ec-stat"><span>적중률</span><b>' + escHTML(e.hit) + '</b></div>' +
       '</div>' +
       pickBody +
-      '<div class="ec-foot"><span>전문위원 4경주 이용권 5,900원</span>' + btn + '</div>' +
+      '<div class="ec-foot"><span>전문위원 4경주 패스 29,000원</span>' + btn + '</div>' +
     '</article>';
   }).join('');
 }
@@ -10707,7 +10759,7 @@ const AIB = { data:null, source:'auto', fileLabel:'', loading:false, tried:false
 var AIB_V3_GROUPS = [
   { key:'on',   icon:'🟢', label:'실제 적용 중 (ON)', sub:'v2 모델 47개 변수에 실제 반영 — v2 그대로 10개 · 부분 반영 8개(세분화 항목은 v3 학습 대기)' },
   { key:'blue', icon:'🔵', label:'API 확보 · v3 학습 대기', sub:'기존 마사회 API로 지금 수집 가능하지만 v2 모델 피처에는 아직 없음' },
-  { key:'wait', icon:'🟡', label:'추가 API · 현장 T-10 대기', sub:'추가 API 신청 또는 당일 현장(T-10) 입력 후 v3 투입' },
+  { key:'wait', icon:'🟡', label:'추가 API · 현장 T-10 (파이프라인 배포 완료)', sub:'추가 API 신청 필요 · 현장 T-10 2종(배당 흐름·예시장 말 상태)은 T-10 → 재계산 → T-8 파이프라인 배포 완료(Edge Function recalc-final-pick v1 ACTIVE) · 현장 입력 대기 · v3 모델 투입 전' },
   { key:'out',  icon:'⛔', label:'수집 불가 (제외)', sub:'어떤 API에도 없음 — 추측·가짜 값 없이 v3에서 제외' }
 ];
 var AIB_V3_VARS = [
@@ -10735,8 +10787,8 @@ var AIB_V3_VARS = [
   { n:22, name:'장구 변화',                       st:'on',   kind:'full', v2:['equip_changed'], note:'v2: 장구 변경 여부 반영 / 항목별 신규·해제 세분은 v3 대기' },
   { n:23, name:'직전 경주 불리/기록 편차',         st:'on',   kind:'part', v2:['speed_rel_avg','speed_rel_last','speed_rel_best','gap_to_winner_pct_avg','g3f_rel_avg','last_ord_pct','avg_ord_pct_lookback'], note:'v2: 속도·착순 지표 반영 / 4코너·외곽·착차·기록 편차는 v3 대기' },
   { n:24, name:'부마/혈통 적성 (거리·함수율)',    st:'wait',             v2:[], note:'마사회 혈통 API 추가 신청 필요 (현재는 생산지만)' },
-  { n:25, name:'현재 배당 흐름 (T-10)',           st:'wait',             v2:[], note:'공식 API 없음 · 어드민 T-10 배당판 사진·수치 입력' },
-  { n:26, name:'예시장 말 상태 (T-10)',           st:'wait',             v2:[], note:'공식 API 없음 · 어드민 T-10 예시장 1~5점 체크에 이미 존재' }
+  { n:25, name:'현재 배당 흐름 (T-10)',           st:'wait',             v2:[], note:'공식 API 없음 · 어드민 T-10 배당판 사진·수치 입력 → T-10 → 재계산 → T-8 파이프라인 배포 완료 · 현장 입력 대기 (v3 모델 미투입)' },
+  { n:26, name:'예시장 말 상태 (T-10)',           st:'wait',             v2:[], note:'공식 API 없음 · 어드민 T-10 예시장 1~5점 체크 → T-10 → 재계산 → T-8 파이프라인 배포 완료 · 현장 입력 대기 (v3 모델 미투입)' }
 ];
 var AIB_V3_CIRCLE = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳','㉑','㉒','㉓','㉔','㉕','㉖'];
 var AIB_V3_CHIP_MAP = (function(){
@@ -14307,11 +14359,30 @@ async function supaHandleSession(session){
   }catch(e){ console.warn('supa init error', e); }
 })();
 /* ---------- 이용 안내 모달 (사용자 매뉴얼) ---------- */
+/* 이용 안내 아코디언 (2026-12-25) — 기본 전부 접힘, 누른 항목만 펼침 */
+function toggleGuideAcc(btn){
+  var acc = btn && btn.closest ? btn.closest('.gd-acc') : null;
+  if(!acc) return;
+  var body = acc.querySelector('.gd-acc-body');
+  var lbl = btn.querySelector('.gd-acc-btn');
+  var willOpen = !acc.classList.contains('open');
+  acc.classList.toggle('open', willOpen);
+  btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  if(body) body.hidden = !willOpen;
+  if(lbl) lbl.textContent = willOpen ? '접기 ▴' : '열기 ▾';
+}
 function openGuide(){
   const m = document.getElementById('guideModal'); if(!m) return;
   try{ if(typeof trackRedmaClick === 'function') trackRedmaClick('guide.open', 'guide'); }catch(e){}
   m.hidden = false; m.classList.add('open'); document.body.style.overflow = 'hidden';
   const body = document.getElementById('guideBody'); if(body) body.scrollTop = 0;
+  /* 열 때마다 기본 전부 접힘 상태로 초기화 */
+  document.querySelectorAll('#guideModal .gd-acc').forEach(function(acc){
+    acc.classList.remove('open');
+    var b = acc.querySelector('.gd-acc-body'); if(b) b.hidden = true;
+    var h = acc.querySelector('.gd-acc-head'); if(h) h.setAttribute('aria-expanded', 'false');
+    var l = acc.querySelector('.gd-acc-btn'); if(l) l.textContent = '열기 ▾';
+  });
   const c = document.getElementById('guideClose'); if(c){ try{ c.focus({preventScroll:true}); }catch(e){} }
 }
 function closeGuide(){
