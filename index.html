@@ -3509,6 +3509,20 @@ body::before{
   .ab-pd-sum{gap:4px 6px}
 }
 
+/* ===== 🔒 로그인 게이트 (비로그인 회원 전용 콘텐츠 차단) ===== */
+#view-gate{width:100%}
+.gate-card{max-width:640px;margin:40px auto;padding:44px 36px 38px;border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 44px rgba(3,6,12,.45);text-align:center}
+.gate-lock{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--red-soft);border:1px solid rgba(225,29,72,.35)}
+.gate-eyebrow{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--red-b);margin-bottom:10px}
+.gate-title{margin:0 0 14px;font-size:28px;line-height:1.38;font-weight:900;color:var(--text);letter-spacing:-.01em;word-break:keep-all}
+.gate-desc{margin:0 auto 26px;max-width:500px;font-size:16.5px;line-height:1.65;color:var(--muted);font-weight:600;word-break:keep-all}
+.gate-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gate-actions .btn{min-width:190px;padding:14px 20px;font-size:17px}
+.gate-note{margin:22px 0 0;font-size:13.5px;color:var(--dim);line-height:1.6}
+[data-theme="light"] .gate-card{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);box-shadow:inset 0 1px 0 #FFFFFF, 0 18px 44px rgba(15,23,42,.10)}
+[data-theme="light"] .gate-lock{background:#FFE4E6;border-color:rgba(225,29,72,.28)}
+@media (max-width:600px){.gate-card{margin:18px auto;padding:32px 20px 28px;border-radius:18px}.gate-title{font-size:21.5px}.gate-desc{font-size:15.5px}.gate-actions{flex-direction:column}.gate-actions .btn{width:100%;min-width:0}}
+
 </style>
 
 <script>
@@ -3791,8 +3805,23 @@ body::before{
   </div>
 
   <main class="site-main">
+    <!-- ============ VIEW: 🔒 로그인 게이트 (비로그인 회원 전용 차단) ============ -->
+    <section class="view active" id="view-gate" aria-labelledby="gateTitle">
+      <div class="gate-card" role="region" aria-label="회원 전용 안내">
+        <div class="gate-lock" aria-hidden="true">🔒</div>
+        <div class="gate-eyebrow">MEMBERS ONLY · 회원 전용</div>
+        <h2 class="gate-title" id="gateTitle">🔒 회원 전용 콘텐츠 — 로그인 후 이용하실 수 있습니다</h2>
+        <p class="gate-desc">레드마 AI의 예상지 · 분석 랭킹 · 일경 픽 · 퀀트매니저 · 수다 마방은 로그인한 회원만 이용하실 수 있습니다.</p>
+        <div class="gate-actions">
+          <button type="button" class="btn btn-primary" id="gateLoginBtn" onclick="gateLogin()">로그인 / 회원가입</button>
+          <button type="button" class="btn btn-dark" id="gateGuideBtn" onclick="openGuide()">이용 안내 보기</button>
+        </div>
+        <p class="gate-note">아이디가 없으면 관리자에게 개설을 요청하세요. · 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</p>
+      </div>
+    </section>
+
     <!-- ============ VIEW: 레드마AI (main) ============ -->
-    <section class="view active" id="view-redma">
+    <section class="view" id="view-redma">
       <div class="hero" id="hero">
         <div class="hero-track" id="heroTrack">
           <!-- 1. RA 로고 -->
@@ -5686,7 +5715,7 @@ function rkTab(key){
             <div class="panel-head">
               <div>
                 <div class="panel-title">① 전환율 퍼널</div>
-                <div class="panel-sub">방문 → 예상지/분석 랭킹 클릭 → 로그인/회원가입 클릭 → 유료 픽 문의/구독 클릭</div>
+                <div class="panel-sub">방문 → 로그인/회원가입 → 예상지·분석 랭킹 → 유료 픽 문의/구독</div>
               </div>
               <span class="badge b-gray rd-mode-tag" data-kind="data">실시간 집계</span>
             </div>
@@ -6071,8 +6100,34 @@ function initTheme(){
   try{ t = localStorage.getItem('redmaai-theme') === 'dark' ? 'dark' : 'light'; }catch(e){}
   applyTheme(t);
 }
+/* ---------- 🔒 로그인 게이트 — 비로그인 상태에서는 어떤 메뉴 본문도 열지 않는다 ---------- */
+function siteIsLocked(){ return !(typeof SUPA !== 'undefined' && SUPA && SUPA.session); }
+function gateLockedView(v){
+  if(!VIEWS.includes(v)) v = 'redma';
+  window.authPendingView = v;          // 로그인 성공 직후 열어 줄 원래 탭
+  currentView = v;
+  $$('#siteView .view').forEach(el => el.classList.toggle('active', el.id === 'view-gate'));
+  $$('#siteNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  try{ history.replaceState(null, '', v === 'redma' ? location.pathname + location.search : '#' + v); }catch(e){}
+  window.scrollTo({top:0, behavior:'instant'});
+}
+function gateApplyAuth(){
+  if(siteIsLocked()){
+    gateLockedView(window.authPendingView || currentView || 'redma');
+    return;
+  }
+  var mv = window.authPendingView || currentView || 'redma';
+  window.authPendingView = null;
+  goView(mv);
+}
+function gateLogin(){
+  if(typeof openAuth === 'function') openAuth('login', '🔒 회원 전용 콘텐츠입니다. 로그인 후 이용하실 수 있습니다.');
+}
+if(typeof window.authPendingView === 'undefined') window.authPendingView = null;
 function goView(v){
   if(!VIEWS.includes(v)) v = 'redma';
+  if(siteIsLocked()){ gateLockedView(v); return; }
+  window.authPendingView = null;
   currentView = v;
   $$('#siteView .view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
   $$('#siteNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
@@ -10800,12 +10855,17 @@ async function authSubmit(){
     authMsgOk = false;
   }finally{
     authBusy = false;
+    const _gatePendingView = window.authPendingView;
     const { data: sd } = await sb.auth.getSession();
     await supaHandleSession(sd.session);
     if(authMsgOk && SUPA.session && authPendingAdminTab != null && SUPA.isAdmin){
       const t = authPendingAdminTab; authPendingAdminTab = null;
       closeAuth();
       openAdmin(t);
+      return;
+    }
+    if(authMsgOk && SUPA.session && _gatePendingView){
+      closeAuth();   // 🔒 게이트에서 로그인 성공 — 원래 보려던 탭이 바로 열리도록 모달을 닫는다
       return;
     }
     renderAuth();
@@ -10903,6 +10963,7 @@ async function supaHandleSession(session){
     await supaAdminLoadAll();
     renderAdminAll();
   }
+  if(typeof gateApplyAuth === 'function') gateApplyAuth();
   renderAuth();
 }
 
@@ -11348,7 +11409,7 @@ document.addEventListener('keydown', e => {
 
 <script>
 /* ============ 📡 고객 레이더 (실시간 집계 + 예시 데이터 스위치) ============ */
-var RADAR_EXAMPLE_DATA = {"menus":["paper","talk","rank","jp","quant","redma"],"periods":{"today":{"pc":{"clicks":[880,560,610,420,340,370],"prev":[760,600,540,400,330,280],"funnel":[1010,650,210,51],"paperTabs":[450,140,190,100],"talkAct":[260,190,110],"guideReach":[384,252,142,86,40],"newVisitors":520,"hourly":[8,6,3,3,6,19,50,95,142,200,253,275,292,298,281,273,250,231,189,131,83,50,28,14],"returnVisitors":490},"mobile":{"clicks":[1260,1020,820,560,420,540],"prev":[1100,1090,740,520,400,330],"funnel":[1470,890,220,45],"paperTabs":[640,190,280,150],"talkAct":[430,350,240],"guideReach":[588,352,182,96,35],"newVisitors":890,"hourly":[23,12,7,4,12,31,62,112,174,263,348,394,417,421,402,386,355,324,286,224,158,108,62,35],"returnVisitors":580}},"d7":{"pc":{"clicks":[6120,4320,3980,2740,2310,2150],"prev":[5480,4180,3560,2550,2180,1490],"funnel":[6240,3860,1120,254],"paperTabs":[3120,980,1300,720],"talkAct":[1980,1460,880],"guideReach":[2360,1520,880,520,228],"newVisitors":2995,"hourly":[85,53,30,23,56,160,368,622,905,1282,1621,1791,1904,1923,1828,1772,1659,1565,1357,1018,716,471,264,147],"returnVisitors":3245},"mobile":{"clicks":[8940,7820,5940,4160,3210,3870],"prev":[8060,8140,5480,3900,3040,2460],"funnel":[9480,5720,1040,208],"paperTabs":[4520,1420,1900,1100],"talkAct":[3350,2700,1770],"guideReach":[3720,2140,1120,640,232],"newVisitors":5783,"hourly":[244,129,72,43,115,258,488,803,1205,1808,2410,2755,2898,2898,2783,2697,2525,2382,2210,1865,1406,976,603,367],"returnVisitors":3697}},"d30":{"pc":{"clicks":[24800,18300,15900,11000,9800,8100],"prev":[22700,18500,14800,10500,9400,6100],"funnel":[24800,14900,4350,940],"paperTabs":[12300,3900,5200,3400],"talkAct":[8100,6100,4100],"guideReach":[9300,5900,3300,1900,810],"newVisitors":11408,"hourly":[564,338,201,145,363,846,1692,2578,3626,4995,6284,6929,7332,7412,7090,6848,6446,6123,5479,4351,3303,2417,1531,1007],"returnVisitors":13392},"mobile":{"clicks":[36800,33400,24600,16800,13600,14200],"prev":[33200,34400,22900,15900,12900,9500],"funnel":[39600,23100,3800,690],"paperTabs":[18300,5900,7800,4800],"talkAct":[14300,11500,7600],"guideReach":[14900,8400,4300,2300,830],"newVisitors":23900,"hourly":[1604,898,513,321,706,1347,2309,3464,5004,7185,9366,10649,11291,11291,10777,10392,9751,9238,8853,7826,6287,4747,3272,2309],"returnVisitors":15700}}}};
+var RADAR_EXAMPLE_DATA = {"menus":["paper","talk","rank","jp","quant","redma"],"periods":{"today":{"pc":{"clicks":[880,560,610,420,340,370],"prev":[760,600,540,400,330,280],"funnel":[1010,210,650,51],"paperTabs":[450,140,190,100],"talkAct":[260,190,110],"guideReach":[384,252,142,86,40],"newVisitors":520,"hourly":[8,6,3,3,6,19,50,95,142,200,253,275,292,298,281,273,250,231,189,131,83,50,28,14],"returnVisitors":490},"mobile":{"clicks":[1260,1020,820,560,420,540],"prev":[1100,1090,740,520,400,330],"funnel":[1470,220,890,45],"paperTabs":[640,190,280,150],"talkAct":[430,350,240],"guideReach":[588,352,182,96,35],"newVisitors":890,"hourly":[23,12,7,4,12,31,62,112,174,263,348,394,417,421,402,386,355,324,286,224,158,108,62,35],"returnVisitors":580}},"d7":{"pc":{"clicks":[6120,4320,3980,2740,2310,2150],"prev":[5480,4180,3560,2550,2180,1490],"funnel":[6240,1120,3860,254],"paperTabs":[3120,980,1300,720],"talkAct":[1980,1460,880],"guideReach":[2360,1520,880,520,228],"newVisitors":2995,"hourly":[85,53,30,23,56,160,368,622,905,1282,1621,1791,1904,1923,1828,1772,1659,1565,1357,1018,716,471,264,147],"returnVisitors":3245},"mobile":{"clicks":[8940,7820,5940,4160,3210,3870],"prev":[8060,8140,5480,3900,3040,2460],"funnel":[9480,1040,5720,208],"paperTabs":[4520,1420,1900,1100],"talkAct":[3350,2700,1770],"guideReach":[3720,2140,1120,640,232],"newVisitors":5783,"hourly":[244,129,72,43,115,258,488,803,1205,1808,2410,2755,2898,2898,2783,2697,2525,2382,2210,1865,1406,976,603,367],"returnVisitors":3697}},"d30":{"pc":{"clicks":[24800,18300,15900,11000,9800,8100],"prev":[22700,18500,14800,10500,9400,6100],"funnel":[24800,4350,14900,940],"paperTabs":[12300,3900,5200,3400],"talkAct":[8100,6100,4100],"guideReach":[9300,5900,3300,1900,810],"newVisitors":11408,"hourly":[564,338,201,145,363,846,1692,2578,3626,4995,6284,6929,7332,7412,7090,6848,6446,6123,5479,4351,3303,2417,1531,1007],"returnVisitors":13392},"mobile":{"clicks":[36800,33400,24600,16800,13600,14200],"prev":[33200,34400,22900,15900,12900,9500],"funnel":[39600,3800,23100,690],"paperTabs":[18300,5900,7800,4800],"talkAct":[14300,11500,7600],"guideReach":[14900,8400,4300,2300,830],"newVisitors":23900,"hourly":[1604,898,513,321,706,1347,2309,3464,5004,7185,9366,10649,11291,11291,10777,10392,9751,9238,8853,7826,6287,4747,3272,2309],"returnVisitors":15700}}}};
 var RADAR_DATA = null;
 var RADAR_MODE = 'live';   // 'live' = redma_click_events 실시간 집계 | 'example' = 내장 예시 데이터(실측 아님)
 var RADAR_LIVE = {state:'idle', total:0, data:null, loadedAt:null, error:null};
@@ -11367,8 +11428,8 @@ var RADAR_PREV_WORD = {today:'전일', d7:'지난주', d30:'지난달'};
 var RADAR_DEVICE_LABEL = {all:'전체', pc:'PC', mobile:'모바일'};
 var RADAR_FUNNEL_STEPS = [
   {name:'방문', icon:'👥'},
-  {name:'예상지/분석 랭킹 클릭', icon:'📰'},
   {name:'로그인/회원가입 클릭', icon:'🔑'},
+  {name:'예상지·분석 랭킹 클릭', icon:'📰'},
   {name:'유료 픽 문의/구독 클릭', icon:'💳'}
 ];
 var RADAR_GUIDE_STEPS = ['이용 안내 열기','1일 무료 체험 안내','유료 패스(5경주) 안내','자주 묻는 질문','로그인·회원가입 버튼 클릭'];
@@ -11633,6 +11694,14 @@ function radarHint(m, period, device){
       text: (RADAR_MODE === 'example' ? '예시 데이터에도 클릭이 없습니다.' : '아직 누적된 클릭이 없습니다 — 실데이터 수집을 시작했습니다. 손님들이 사이트를 누르면 여기에 개선 힌트가 자동으로 표시됩니다.'),
       evidenceHtml:'근거 · 누적 클릭 0건', nextHtml:''};
   }
+  /* 소표본(방문자 30명 미만) — 과장 경고 대신 초기 데이터 수집 중 안내 */
+  var _rdVisits = Number(m.funnel[0]) || 0;
+  if(_rdVisits < 30){
+    return {title:title, rule:'초기 데이터 수집 중',
+      text:'📊 초기 데이터 수집 중 (현재 ' + radarNum(_rdVisits) + '명 / 최소 30명 기준) — 방문자가 30명 이상 모이면 개선 힌트가 자동으로 표시됩니다.',
+      evidenceHtml:'근거 · 방문 ' + radarNum(_rdVisits) + '명 (최소 30명 기준 미달) · 누적 클릭 ' + radarNum(m.total) + '건',
+      nextHtml:''};
+  }
   var stats = RADAR_MENUS.map(function(menu, i){
     return {menu:menu, i:i, cur:m.clicks[i], prev:m.prev[i],
       pct: m.prev[i] ? (m.clicks[i] - m.prev[i]) / m.prev[i] * 100 : 0,
@@ -11673,7 +11742,7 @@ function radarHint(m, period, device){
   var fromName = RADAR_FUNNEL_STEPS[wf.i - 1].name, toName = RADAR_FUNNEL_STEPS[wf.i].name;
   var top3 = stats.slice().sort(function(a, b){ return b.cur - a.cur; })[0];
   return {title:title, rule:'전환 퍼널 이탈 점검',
-    text:'🚪 "' + fromName + '"에서 "' + toName + '" 단계로 넘어가지 않는 비율이 ' + wf.drop.toFixed(1) + '%입니다 — 해당 화면의 버튼 위치와 문구를 먼저 손보세요.',
+    text:'💡 "' + fromName + '"에서 "' + toName + '" 단계로 넘어가지 않는 비율이 ' + wf.drop.toFixed(1) + '%입니다 — 해당 화면의 버튼 위치와 문구를 먼저 손보세요.',
     evidenceHtml:'근거 · 방문 ' + radarNum(m.funnel[0]) + '명 → ' + fromName + ' ' + radarNum(m.funnel[wf.i - 1]) + '명 → ' + toName + ' ' + radarNum(m.funnel[wf.i]) + '명 · 1위 메뉴 ' + top3.menu.name + ' ' + radarNum(top3.cur) + '클릭',
     nextHtml:nextHtml};
 }
@@ -11910,8 +11979,8 @@ function radarBuildLiveData(dailyRows, hourlyRows, vtRows, spanRows, todayStr){
       });
       var vs = Object.keys(seen);
       P.funnel[0] = vs.length;
-      P.funnel[1] = Object.keys(s2).length;
-      P.funnel[2] = Object.keys(s3).length;
+      P.funnel[1] = Object.keys(s3).length;   // 로그인/회원가입 클릭 (로그인 이후 흐름)
+      P.funnel[2] = Object.keys(s2).length;   // 예상지·분석 랭킹 클릭
       P.funnel[3] = Object.keys(s4).length;
       for(var g = 0; g < 5; g++) P.guideReach[g] = Object.keys(guide[g]).length;
       var nw = 0, rt = 0;
