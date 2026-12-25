@@ -8139,6 +8139,12 @@ function quantManagerRaces(m){
   });
   return out.slice(0, 4);
 }
+/* + 팔로우 구매 모달 설명 — 목록 테이블(quantPickCell)과 같은 규칙: 오늘 실제 4경주 픽이 있으면 그 경주명, 없으면 '⏳ 4경주 등록 대기' */
+function quantFollowPickLabel(m){
+  var races = quantManagerRaces(m);
+  if(races.length) return races.map(function(x){ return x.label; }).join(' · ');
+  return '⏳ ' + (typeof pubDayWord === 'function' ? pubDayWord() : '오늘') + ' 4경주 등록 대기';
+}
 function quantRacePhase(rc, now){
   if(rc.status === 'done') return { phase: 'done', diff: 0 };
   var ts = (typeof rcKstRaceTs === 'function' && rc.time) ? rcKstRaceTs(rc.time) : null;
@@ -8272,7 +8278,7 @@ function toggleFollow(id){
     return;
   }
   if(!SUPA.session){ openAuth('login', '퀀트 매니저 픽 구독은 로그인 후 이용할 수 있습니다.'); return; }
-  openBuyModal({kind:'manager', id: m.id, name: m.name, title:'퀀트 매니저 팔로우', desc: (m.todayPick || m.today_race || '오늘의 픽') + ' · 마번 공개 · 4경주 기준', price:'9,900원', priceNote:'주간 4경주 구독'});
+  openBuyModal({kind:'manager', id: m.id, name: m.name, title:'퀀트 매니저 팔로우', desc: quantFollowPickLabel(m) + ' · 마번 공개 · 4경주 기준', price:'9,900원', priceNote:'주간 4경주 구독'});
 }
 /* ---------- experts ---------- */
 const EXPERTS = [
