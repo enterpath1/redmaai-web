@@ -2582,11 +2582,51 @@ body::before{
   [data-theme="light"] .ai-sub-chips .side-sub-chip.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;border-color:rgba(180,83,9,.4)}
 }
 
+/* ============ 수다 마방 · 답글(reply) ============ */
+.chat-msg{cursor:pointer;border-radius:10px;transition:background .15s ease, box-shadow .15s ease}
+.chat-msg:hover{background:rgba(148,163,184,.07)}
+.chat-msg.selected-reply{background:rgba(245,185,66,.12);box-shadow:inset 4px 0 0 #F5B942}
+.chat-msg.selected-reply .chat-user{color:#FCD34D}
+.chat-selected-tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:900;line-height:1.35;color:#1B1303;background:linear-gradient(180deg,#FFDE8A 0%,#F5B942 55%,#D99A1F 100%);border:1px solid #A4690A;border-radius:99px;padding:1px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 0 rgba(0,0,0,.35);white-space:nowrap}
+.chat-mention{display:inline-flex;align-items:center;gap:3px;font-size:14px;font-weight:900;line-height:1.35;color:#1B1303;background:linear-gradient(180deg,#FFDE8A 0%,#F5B942 55%,#D99A1F 100%);border:1px solid #A4690A;border-radius:99px;padding:1px 9px 2px;margin-right:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 0 rgba(0,0,0,.35);white-space:nowrap;vertical-align:baseline}
+.chat-reply-bar{padding:10px 14px 0;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.chat-reply-bar[hidden]{display:none}
+.chat-reply-bar:not([hidden]) + .chat-input-row{border-top:none;padding-top:8px}
+.chat-reply-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;padding:5px 8px 5px 12px;border-radius:999px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.55);color:#FCD34D;font-size:14.5px;font-weight:800;line-height:1.3;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
+.chat-reply-chip-label{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.chat-reply-chip-label b{color:#FFE08A;font-weight:900;overflow-wrap:anywhere}
+.chat-reply-cancel{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid rgba(245,185,66,.5);background:rgba(0,0,0,.28);color:#FCD34D;font-size:13px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.chat-reply-cancel:hover{background:rgba(245,185,66,.22)}
+.chat-reply-cancel:focus-visible{outline:2px solid #FCD34D;outline-offset:2px}
+.btn-reply{background:linear-gradient(180deg,#3B82F6 0%,#2563EB 42%,#1D4ED8 100%);border:1px solid #1E40AF;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -3px 0 rgba(30,64,175,.60), 0 3px 0 #172554, 0 5px 8px rgba(0,0,0,.40);flex-shrink:0}
+.btn-reply:hover{filter:brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.46), inset 0 -3px 0 rgba(30,64,175,.60), 0 3px 0 #172554, 0 5px 8px rgba(0,0,0,.45)}
+.btn-reply:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 2px 3px rgba(15,23,42,.55), 0 1px 0 #172554}
+.btn-reply.attached{box-shadow:inset 0 1px 0 rgba(255,255,255,.46), inset 0 -3px 0 rgba(30,64,175,.60), 0 3px 0 #172554, 0 0 0 3px rgba(245,185,66,.60)}
+.btn-reply:disabled{opacity:.6;cursor:default}
+#chatList.reply-guide{outline:2px dashed rgba(245,185,66,.85);outline-offset:-3px;border-radius:12px;animation:replyGuidePulse .8s ease-in-out 2}
+@keyframes replyGuidePulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(245,185,66,0)}50%{box-shadow:inset 0 0 0 4px rgba(245,185,66,.28)}}
+[data-theme="light"] .chat-msg:hover{background:rgba(15,23,42,.05)}
+[data-theme="light"] .chat-msg.selected-reply{background:#FFF7DB;box-shadow:inset 4px 0 0 #D99A1F}
+[data-theme="light"] .chat-msg.selected-reply .chat-user{color:#92400E}
+[data-theme="light"] .chat-reply-bar{background:#F8FAFC}
+[data-theme="light"] .chat-reply-chip{background:#FFF7DB;border-color:#D99A1F;color:#92400E;box-shadow:inset 0 1px 0 #FFFFFF,0 2px 0 rgba(15,23,42,.16)}
+[data-theme="light"] .chat-reply-chip-label b{color:#78350F}
+[data-theme="light"] .chat-reply-cancel{background:#FFFFFF;border-color:#D99A1F;color:#92400E}
+[data-theme="light"] .chat-reply-cancel:hover{background:#FEF3C7}
+@media (max-width:540px){
+  .chat-input-row{gap:6px;padding:10px 10px 12px}
+  .chat-reply-bar{padding:9px 10px 0}
+  .chat-input{padding:9px 10px;font-size:15px}
+  .chat-input-row .btn-sm{padding:8px 10px;font-size:14.5px}
+  .chat-reply-chip{font-size:14px;padding:5px 7px 5px 11px}
+  .chat-reply-chip-label{gap:4px}
+}
+
 </style>
 
 <script>
-  /* 다크/라이트 테마: 깜빡임 방지를 위해 본문 렌더 전에 저장값을 적용 */
-  (function(){try{if(localStorage.getItem('redmaai-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+  /* 다크/라이트 테마: 기본은 라이트, 깜빡임 방지를 위해 본문 렌더 전에 저장값을 적용 */
+  (function(){try{if(localStorage.getItem('redmaai-theme')!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
 </script>
 <!-- Supabase JS v2 (공개 CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -2611,8 +2651,8 @@ body::before{
         <button class="nav-btn" data-view="quant" onclick="goView('quant')">퀀트매니저</button>
         <button class="nav-btn" data-view="expert" onclick="goView('expert')">전문위원</button>
         <button class="nav-btn" data-view="japan" onclick="goView('japan')">일경 픽</button>
-        <button class="nav-btn" data-view="live" onclick="goView('live')">퀀트 라이브</button>
-        <button class="nav-btn" data-view="talk" onclick="goView('talk')">라이브 토론</button>
+        <button class="nav-btn" data-view="live" onclick="goView('live')">레드마 예상지</button>
+        <button class="nav-btn" data-view="talk" onclick="goView('talk')">수다 마방</button>
       </nav>
       <div class="header-right">
         <button type="button" class="admin-btn guide-btn" id="guideBtn" onclick="openGuide()" aria-label="레드마 AI 이용 안내 열기">📖 이용 안내</button>
@@ -3125,12 +3165,12 @@ body::before{
       <div class="data-note">※ 본 정보는 참고용 데이터이며 적중·수익을 보장하지 않습니다. 베팅·마권 판매·알선 및 해외 베팅 유도는 하지 않습니다. (만 20세 이상 이용 · 도박문제 상담 1336)</div>
     </section>
 
-    <!-- ============ VIEW: 퀀트 라이브 ============ -->
+    <!-- ============ VIEW: 레드마 예상지 ============ -->
     <section class="view" id="view-live">
       <div class="page-hero">
         <div style="position:relative;z-index:1">
-          <div class="eyebrow">QUANT LIVE · 퀀트 라이브 방송</div>
-          <h2>퀀트 라이브</h2>
+          <div class="eyebrow">QUANT LIVE · 레드마 예상지 방송</div>
+          <h2>레드마 예상지</h2>
           <p>퀀트 매니저들이 꾸미는 실시간 라이브 방송 5개와 녹화 영상 4개. 방송을 눌러 오늘의 픽과 노하우를 확인하세요.</p>
         </div>
         <div class="ph-stats">
@@ -3183,12 +3223,12 @@ body::before{
       <div class="data-note">※ 방송 제목·시청자 수·조회수는 참고용 정보이며, 방송 일정에 따라 달라질 수 있습니다.</div>
     </section>
 
-    <!-- ============ VIEW: 라이브 토론 ============ -->
+    <!-- ============ VIEW: 수다 마방 ============ -->
     <section class="view" id="view-talk">
       <div class="page-hero">
         <div style="position:relative;z-index:1">
-          <div class="eyebrow">LIVE TALK · 라이브 토론</div>
-          <h2>라이브 토론</h2>
+          <div class="eyebrow">LIVE TALK · 수다 마방</div>
+          <h2>수다 마방</h2>
           <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다.</p>
         </div>
         <div class="ph-stats">
@@ -3206,9 +3246,16 @@ body::before{
             </div>
           </div>
           <div class="chat-list" id="chatList"></div>
+          <div class="chat-reply-bar" id="chatReplyBar" hidden>
+            <span class="chat-reply-chip" id="chatReplyChip">
+              <span class="chat-reply-chip-label">↩ <b id="chatReplyName">@</b> 에게 답글</span>
+              <button type="button" class="chat-reply-cancel" id="chatReplyCancel" onclick="cancelChatReplyTarget()" aria-label="답글 대상 취소" title="답글 대상 취소">✕</button>
+            </span>
+          </div>
           <div class="chat-input-row">
             <input class="chat-input" id="chatInput" maxlength="120" placeholder="메시지를 입력해 보세요 — 로그인 후 작성됩니다" onkeydown="if(event.key==='Enter') sendChat()">
-            <button class="btn btn-primary btn-sm" onclick="sendChat()">전송</button>
+            <button type="button" class="btn btn-primary btn-sm" id="chatSendBtn" onclick="sendChat()">전송</button>
+            <button type="button" class="btn btn-reply btn-sm" id="chatReplyBtn" onclick="sendReplyChat()" title="선택한 글에 답글 달기">답글</button>
           </div>
         </div>
         <aside class="talk-aside">
@@ -3245,7 +3292,7 @@ body::before{
             <span class="brand-sub">레이스픽 전문</span>
           </span>
         </button>
-        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 퀀트 라이브 · 라이브 토론.</p>
+        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 레드마 예상지 · 수다 마방.</p>
         <div class="f-tags"><span class="badge b-data">⚡ AI 전개 분석</span><span class="badge b-gray">5경주 기준</span></div>
       </div>
       <div class="f-col">
@@ -3254,8 +3301,8 @@ body::before{
         <button class="f-link" onclick="goView('quant')">퀀트매니저</button>
         <button class="f-link" onclick="goView('expert')">전문위원</button>
         <button class="f-link" onclick="goView('japan')">일경 픽</button>
-        <button class="f-link" onclick="goView('live')">퀀트 라이브</button>
-        <button class="f-link" onclick="goView('talk')">라이브 토론</button>
+        <button class="f-link" onclick="goView('live')">레드마 예상지</button>
+        <button class="f-link" onclick="goView('talk')">수다 마방</button>
       </div>
       <div class="f-col">
         <h5>이용 안내</h5>
@@ -3295,7 +3342,7 @@ body::before{
       <button class="side-btn" data-atab="2" onclick="switchAdminTab(2)"><span class="num">02</span>🏆 매니저·전문위원</button>
       <button class="side-btn" data-atab="3" onclick="switchAdminTab(3)"><span class="num">03</span>👥 회원·구독</button>
       <button class="side-btn" data-atab="4" onclick="switchAdminTab(4)"><span class="num">04</span>📰 보드판·공지</button>
-      <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">05</span>💬 라이브 토론·신고</button>
+      <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">05</span>💬 수다 마방·신고</button>
       <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">06</span>📞 전화 픽 (T-8)</button>
       <button class="side-btn" data-atab="9" onclick="adminAiBtnClick()" aria-controls="aiSubNav" aria-expanded="false"><span class="num">🤖</span>레드마 AI 분석<span class="ai-tree-chev" id="aiTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="aiSubNav" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
@@ -3687,12 +3734,12 @@ body::before{
         </div>
       </section>
 
-      <!-- ===== ⑤ 라이브 토론·신고 관리 ===== -->
+      <!-- ===== ⑤ 수다 마방·신고 관리 ===== -->
       <section class="atab" id="atab-5">
         <div class="a-head">
           <div>
-            <h2>⑤ 라이브 토론·신고 관리</h2>
-            <p>라이브 토론 채팅을 모니터링하고 숨김·차단·삭제 처리합니다. 조치는 즉시 DB에 저장되어 공개 라운지에 반영됩니다.</p>
+            <h2>⑤ 수다 마방·신고 관리</h2>
+            <p>수다 마방 채팅을 모니터링하고 숨김·차단·삭제 처리합니다. 조치는 즉시 DB에 저장되어 공개 라운지에 반영됩니다.</p>
           </div>
           <div class="a-head-actions">
             <button class="btn btn-dark btn-sm" onclick="demoToast('신고 내역 CSV 내보내기는 아직 준비 중입니다.')">⬇ 신고 내역</button>
@@ -3853,7 +3900,7 @@ body::before{
             <ul class="gd-ul">
             <li><strong>왼쪽 사이드바(관리 메뉴)</strong> — 8개:</li>
             </li></ul>
-            <p class="gd-p">- <span class="gd-ui">01 🎯 픽 관리</span><br>- <span class="gd-ui">02 🏆 매니저·전문위원</span><br>- <span class="gd-ui">03 👥 회원·구독</span><br>- <span class="gd-ui">04 📰 보드판·공지</span><br>- <span class="gd-ui">05 💬 라이브 토론·신고</span><br>- <span class="gd-ui">06 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">📘 사용 설명서</span> (지금 보고 있는 이 설명서가 콘솔 안에 그대로 나옵니다)<br>- <span class="gd-ui">🔑 아이디 개설하기</span> (테스트 기간에 로그인할 아이디를 관리자가 직접 개설 · 정지 · 삭제합니다)</p>
+            <p class="gd-p">- <span class="gd-ui">01 🎯 픽 관리</span><br>- <span class="gd-ui">02 🏆 매니저·전문위원</span><br>- <span class="gd-ui">03 👥 회원·구독</span><br>- <span class="gd-ui">04 📰 보드판·공지</span><br>- <span class="gd-ui">05 💬 수다 마방·신고</span><br>- <span class="gd-ui">06 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">📘 사용 설명서</span> (지금 보고 있는 이 설명서가 콘솔 안에 그대로 나옵니다)<br>- <span class="gd-ui">🔑 아이디 개설하기</span> (테스트 기간에 로그인할 아이디를 관리자가 직접 개설 · 정지 · 삭제합니다)</p>
             <ul class="gd-ul">
             <li><strong>위쪽 맨줄</strong> — 왼쪽에 <strong>← 사이트로 돌아가기</strong> 와 "ADMIN 콘솔", 오른쪽에 <span class="gd-ui">⚡ 실시간 반영</span> 표시, 관리자 이름, <strong>☀️ 라이트 / 🌙 다크</strong> 버튼, 관리자 아이콘이 있습니다.</li>
             <li>공개 사이트에서 바꾼 내용은 <strong>저장하는 순간 바로</strong> 공개 사이트에 반영됩니다. 공개 사이트를 새로고침하면 확실히 확인할 수 있습니다.</li>
@@ -3991,13 +4038,13 @@ body::before{
             <li>공개 사이트 첫 화면 <strong>이용권 안내 줄</strong> 과 경주 카드를 눌렀을 때 나오는 <strong>패스 선택 창</strong> 의 가격이 바뀝니다.</li>
             </li></ol>
             <hr class="gd-sep">
-            <h3 class="gd-h">6. 05 라이브 토론·신고 — 채팅 숨김·차단·삭제</h3>
+            <h3 class="gd-h">6. 05 수다 마방·신고 — 채팅 숨김·차단·삭제</h3>
             <h4 class="gd-h4">6-1. 어디에 있나요?</h4>
-            <p class="gd-p">왼쪽 메뉴 <strong>05 💬 라이브 토론·신고</strong> 입니다. 맨 위 숫자 카드: <strong>라운지 전체 메시지 · 공개 메시지 · 신고 접수 · 차단 회원</strong>.</p>
+            <p class="gd-p">왼쪽 메뉴 <strong>05 💬 수다 마방·신고</strong> 입니다. 맨 위 숫자 카드: <strong>라운지 전체 메시지 · 공개 메시지 · 신고 접수 · 차단 회원</strong>.</p>
             <h4 class="gd-h4">6-2. 메시지 숨기기 / 되살리기</h4>
             <ol class="gd-ol">
             <li><strong>전체 · 신고 있음 · 숨김됨</strong> 칩으로 목록을 고릅니다.</li>
-            <li>그 줄 <strong>조치</strong> 칸의 <strong>숨김</strong> 을 누르면 공개 사이트 <strong>라이브 토론</strong> 에서 그 메시지가 바로 사라집니다.</li>
+            <li>그 줄 <strong>조치</strong> 칸의 <strong>숨김</strong> 을 누르면 공개 사이트 <strong>수다 마방</strong> 에서 그 메시지가 바로 사라집니다.</li>
             <li>다시 보이게 하려면 <strong>해제</strong> 를 누릅니다. (상태가 <span class="gd-ui">숨김됨</span> 으로 바뀝니다)</li>
             </li></ol>
             <h4 class="gd-h4">6-3. 작성자 차단 / 차단 해제</h4>
@@ -4041,7 +4088,7 @@ body::before{
             <li>☐ <strong>전문위원 픽</strong> 을 바꿨다면 → 구독한 계정으로 <strong>전문위원</strong> 화면 확인</li>
             <li>☐ <strong>구독 회수</strong> 를 했다면 → 그 회원 화면에서 해당 픽이 다시 잠겼는지 확인</li>
             <li>☐ <strong>시작 팝업·패스 가격표·보드판</strong> 을 바꿨다면 → 공개 사이트를 새로고침(팝업은 새 창)해서 확인</li>
-            <li>☐ <strong>채팅 숨김·차단·삭제</strong> 를 했다면 → 공개 사이트 <strong>라이브 토론</strong> 에서 확인</li>
+            <li>☐ <strong>채팅 숨김·차단·삭제</strong> 를 했다면 → 공개 사이트 <strong>수다 마방</strong> 에서 확인</li>
             <li>☐ <strong>전화 픽 문구</strong> 를 저장했다면 → 아래 저장 목록에 카드가 생겼는지 확인</li>
             <li>☐ 작업이 끝나면 오른쪽 위 내 닉네임 → <strong>로그아웃</strong></li>
             </li></ol>
@@ -4681,14 +4728,14 @@ body::before{
       <div class="gd-wrap">
 <h2 class="gd-title">레드마 AI 이용 안내 (사용자 매뉴얼)</h2>
 <p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다. 각 설명 아래에는 실제 화면 그림과 번호 표시(<strong>① ② ③</strong>)를 넣었으니, 그림에서 같은 번호를 찾아보세요. 그림을 누르면 원본 크기로 크게 볼 수도 있습니다.</p>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 퀀트 라이브 · 라이브 토론)</figcaption></figure>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 레드마 예상지 · 수다 마방)</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">1. 화면 전체 모습 한눈에 보기</h3>
 <p class="gd-p">사이트에 들어오면 맨 위에 <strong>상단 헤더(머리글)</strong> 가 있고, 그 아래로 큰 보드판과 경주 카드들이 이어집니다.</p>
 <h4 class="gd-h4">상단 헤더 — 왼쪽부터</h4>
 <ol class="gd-ol">
 <li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. (맨 앞의 두 사슴·산타 썰매 그림도 같은 역할)</li>
-<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>전문위원</strong> : 전문위원 9명 카드</li><li><strong>일경 픽</strong> : 일본 경마 12개 구장 픽</li><li><strong>퀀트 라이브</strong> : AI 앵커 방송(영상)과 녹화 영상</li><li><strong>라이브 토론</strong> : 통합 라운지 실시간 채팅</li></ul></li>
+<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>전문위원</strong> : 전문위원 9명 카드</li><li><strong>일경 픽</strong> : 일본 경마 12개 구장 픽</li><li><strong>레드마 예상지</strong> : AI 앵커 방송(영상)과 녹화 영상</li><li><strong>수다 마방</strong> : 통합 라운지 실시간 채팅</li></ul></li>
 </li></ol>
 <h4 class="gd-h4">상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
 <ol class="gd-ol">
@@ -4789,26 +4836,26 @@ body::before{
 <li>패스를 고르고 <strong>구독 완료하기</strong> 를 누르면 그 경주의 추천 마번이 공개됩니다.</li>
 </li></ol>
 <hr class="gd-sep">
-<h3 class="gd-h">8. 퀀트 라이브 화면</h3>
+<h3 class="gd-h">8. 레드마 예상지 화면</h3>
 <ol class="gd-ol">
-<li>메뉴에서 <strong>퀀트 라이브</strong> 를 누릅니다.</li>
+<li>메뉴에서 <strong>레드마 예상지</strong> 를 누릅니다.</li>
 <li>오른쪽 위 칩 <strong>● 실시간 라이브 (5)</strong> / <strong>🎞 녹화 영상 (4)</strong> 으로 바꿔 볼 수 있습니다.</li>
 <li>실시간 라이브에서는 왼쪽 큰 영상(알파터프의 서울 5R 브리핑, 1080p · 소리 포함)을 <strong>▶</strong> 버튼으로 재생합니다. 다시 누르면 멈춥니다.</li>
 <li>오른쪽 <strong>진행 중 라이브 (5)</strong> 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다.</li>
 <li>녹화 영상은 카드로 보여 주며, 누르면 "녹화 영상 재생은 아직 준비 중입니다" 안내가 나옵니다.</li>
 </li></ol>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/06-quant-live.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/06-quant-live.webp" alt="퀀트 라이브 화면 — ① 실시간 라이브·녹화 영상 칩 ② 큰 영상 재생 버튼 ③ 진행 중인 라이브 목록" width="960" height="689" loading="lazy" decoding="async"></a><figcaption><b>①</b> 오른쪽 위 칩에서 🔴 실시간 라이브 / 🎬 녹화 영상 전환 · <b>②</b> 큰 영상 가운데 ▶ 를 누르면 재생, 다시 누르면 멈춤 · <b>③</b> 오른쪽 진행 중인 라이브 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다</figcaption></figure>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/06-quant-live.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/06-quant-live.webp" alt="레드마 예상지 화면 — ① 실시간 라이브·녹화 영상 칩 ② 큰 영상 재생 버튼 ③ 진행 중인 라이브 목록" width="960" height="689" loading="lazy" decoding="async"></a><figcaption><b>①</b> 오른쪽 위 칩에서 🔴 실시간 라이브 / 🎬 녹화 영상 전환 · <b>②</b> 큰 영상 가운데 ▶ 를 누르면 재생, 다시 누르면 멈춤 · <b>③</b> 오른쪽 진행 중인 라이브 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다</figcaption></figure>
 <hr class="gd-sep">
-<h3 class="gd-h">9. 라이브 토론 (통합 라운지) — 실시간 채팅</h3>
+<h3 class="gd-h">9. 수다 마방 (통합 라운지) — 실시간 채팅</h3>
 <ol class="gd-ol">
-<li>메뉴에서 <strong>라이브 토론</strong> 을 누릅니다.</li>
+<li>메뉴에서 <strong>수다 마방</strong> 을 누릅니다.</li>
 <li>서울·부경·제주·영천의 메시지가 <strong>한 방</strong>에 시간순으로 모여 있습니다. 메시지마다 작성자, 배지(회원/고수/새싹), 구장 배지, 시간이 표시됩니다.</li>
 <li>맨 아래 <strong>입력칸(메시지를 입력해 보세요)</strong> 에 글을 쓰고 <strong>Enter</strong>(모바일은 키보드의 보내기/완료)를 누르면 올라갑니다. (로그인 필요)</li>
 <li>메시지의 <strong>👍 숫자 버튼</strong> 을 누르면 좋아요가 하나 올라가고, 다시 누르면 취소됩니다. (로그인 필요)</li>
 <li>다른 사람이 새로 쓴 글·좋아요는 새로고침하지 않아도 바로 나타납니다.</li>
 <li>라운지는 실시간으로 저장되는 공개 라운지입니다. 광고·욕설·불법 사이트 유도 글은 자동 숨김 처리됩니다.</li>
 </li></ol>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/07-lounge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/07-lounge.webp" alt="라이브 토론 통합 라운지 — ① 실시간 채팅 목록 ② 메시지 입력칸과 전송 버튼" width="960" height="532" loading="lazy" decoding="async"></a><figcaption><b>①</b> 통합 라운지 — 메시지·작성자·배지·👍 좋아요가 한 줄씩 · <b>②</b> 맨 아래 입력칸에 글을 쓰고 Enter(모바일은 전송 버튼) — 로그인 후 작성됩니다</figcaption></figure>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/07-lounge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/07-lounge.webp" alt="수다 마방 통합 라운지 — ① 실시간 채팅 목록 ② 메시지 입력칸과 전송 버튼" width="960" height="532" loading="lazy" decoding="async"></a><figcaption><b>①</b> 통합 라운지 — 메시지·작성자·배지·👍 좋아요가 한 줄씩 · <b>②</b> 맨 아래 입력칸에 글을 쓰고 Enter(모바일은 전송 버튼) — 로그인 후 작성됩니다</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">10. 시작 팝업 안내</h3>
 <ol class="gd-ol">
@@ -4904,8 +4951,8 @@ function toggleTheme(){
   applyTheme(next);
 }
 function initTheme(){
-  let t = 'dark';
-  try{ t = localStorage.getItem('redmaai-theme') === 'light' ? 'light' : 'dark'; }catch(e){}
+  let t = 'light';
+  try{ t = localStorage.getItem('redmaai-theme') === 'dark' ? 'dark' : 'light'; }catch(e){}
   applyTheme(t);
 }
 function goView(v){
@@ -5763,12 +5810,124 @@ function chatTimeLabel(m){
     return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   }catch(e){ return ''; }
 }
+/* ---------- 수다 마방: 답글(멘션) 기능 ---------- */
+var chatReplyTarget = null;
+var chatReplyGuideTimer = null;
+var chatMentionRe = /^@([^\s@]+)(?:\s+([\s\S]*))?$/;
+
+function chatMsgUser(m){ return m ? String(m.author_name || m.user || '').trim() : ''; }
+function findChatRow(id){ return (SUPA.loungeRows || []).find(m => String(m.id) === String(id)) || null; }
+function splitChatMention(body){
+  const s = String(body == null ? '' : body);
+  const mm = s.match(chatMentionRe);
+  if(!mm) return { mention:'', text:s };
+  return { mention: mm[1], text: (mm[2] || '').trim() };
+}
+function chatMentionHtml(mention, text){
+  const t = escHTML(text || '');
+  if(!mention) return t;
+  return '<span class="chat-mention">↩ @' + escHTML(mention) + '</span>' + (t ? ' ' + t : '');
+}
+function renderChatReplyUi(){
+  const bar = $('#chatReplyBar');
+  const nameEl = $('#chatReplyName');
+  const on = !!(chatReplyTarget && chatReplyTarget.user);
+  if(bar) bar.hidden = !on;
+  if(nameEl) nameEl.textContent = on ? ('@' + chatReplyTarget.user) : '@';
+  const replyBtn = $('#chatReplyBtn');
+  if(replyBtn) replyBtn.classList.toggle('attached', on);
+  $$('#chatList .chat-msg[data-mid]').forEach(el => {
+    const sel = on && String(el.dataset.mid) === String(chatReplyTarget.id);
+    el.classList.toggle('selected-reply', sel);
+    if(sel) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+    const old = el.querySelector('.chat-selected-tag');
+    if(old) old.remove();
+    if(sel){
+      const top = el.querySelector('.chat-msg-top');
+      if(top){
+        const tag = document.createElement('span');
+        tag.className = 'chat-selected-tag';
+        tag.textContent = '↩ 답글 대상';
+        const timeEl = top.querySelector('.chat-time');
+        if(timeEl) top.insertBefore(tag, timeEl); else top.appendChild(tag);
+      }
+    }
+  });
+}
+function applyReplyMentionToInput(user){
+  const input = $('#chatInput');
+  if(!input) return;
+  const rest = String(input.value || '').replace(/^@\S+\s*/, '');   // 기존 앞부분 @멘션만 교체
+  input.value = '@' + user + ' ' + rest;
+  try{ input.focus({ preventScroll:true }); }catch(e){ try{ input.focus(); }catch(_e){} }
+  const pos = input.value.length;
+  try{ input.setSelectionRange(pos, pos); }catch(e){}
+}
+function clearChatReplyGuide(){
+  const list = $('#chatList');
+  if(list) list.classList.remove('reply-guide');
+  clearTimeout(chatReplyGuideTimer);
+}
+function flashChatReplyGuide(){
+  const list = $('#chatList');
+  if(!list) return;
+  clearTimeout(chatReplyGuideTimer);
+  list.classList.remove('reply-guide');
+  void list.offsetWidth;
+  list.classList.add('reply-guide');
+  chatReplyGuideTimer = setTimeout(() => list.classList.remove('reply-guide'), 2400);
+}
+function selectChatReplyTarget(id){
+  const row = findChatRow(id);
+  if(!row) return;
+  const user = chatMsgUser(row);
+  if(!user) return;
+  chatReplyTarget = { id: row.id, user: user };
+  applyReplyMentionToInput(user);
+  clearChatReplyGuide();
+  renderChatReplyUi();
+}
+function cancelChatReplyTarget(){
+  const cur = chatReplyTarget;
+  chatReplyTarget = null;
+  const input = $('#chatInput');
+  if(input && cur && cur.user){
+    const prefix = '@' + cur.user;
+    const v = String(input.value || '');
+    if(v === prefix) input.value = '';
+    else if(v.indexOf(prefix + ' ') === 0) input.value = v.slice(prefix.length).replace(/^\s+/, '');
+  }
+  renderChatReplyUi();
+  if(input){ try{ input.focus({ preventScroll:true }); }catch(e){} }
+}
+(function bindChatReplyClick(){
+  const list = $('#chatList');
+  if(!list || list.dataset.replyBound) return;
+  list.dataset.replyBound = '1';
+  list.addEventListener('click', function(e){
+    const t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('button, a, input, textarea, select, .chat-reply')) return;   // 좋아요 등 내부 버튼 클릭은 답글 선택 아님
+    const msg = t.closest('.chat-msg[data-mid]');
+    if(!msg) return;
+    selectChatReplyTarget(msg.getAttribute('data-mid'));
+  });
+})();
+function chatOwnNickname(){
+  return (SUPA.profile && SUPA.profile.nickname) || (SUPA.session && SUPA.session.user && SUPA.session.user.email ? SUPA.session.user.email.split('@')[0] : '회원');
+}
+async function insertLoungeMessage(payload){
+  const { data, error } = await sb.from('redma_lounge_messages').insert(payload).select().single();
+  if(error) throw error;
+  return data;
+}
 function renderChat(){
   const list = talkAll();
   const box = $('#chatList');
   if(!box) return;
   if(!list.length){
     box.innerHTML = '<div class="chat-msg" style="text-align:center;color:var(--dim)">아직 메시지가 없습니다. 첫 메시지를 남겨 보세요.</div>';
+    renderChatReplyUi();
     return;
   }
   box.innerHTML = list.map(m => {
@@ -5781,13 +5940,18 @@ function renderChat(){
     const replyHtml = hasReply ? '<div class="chat-reply"><b>' + escHTML(replyUser) + '</b> · ' + escHTML(replyTime) + '<br>' + escHTML(replyBody) + '</div>' : '';
     const body = m.body != null ? m.body : (m.text || '');
     const user = m.author_name || m.user || '';
-    return '<div class="chat-msg" data-mid="' + id + '">' +
+    const mention = splitChatMention(body);
+    const textHtml = mention.mention ? chatMentionHtml(mention.mention, mention.text) : escHTML(body);
+    const mentionReplies = list.filter(x => String(x.id) !== String(id) && splitChatMention(x.body != null ? x.body : x.text).mention === user).length;
+    const replyCount = (hasReply ? 1 : 0) + mentionReplies;
+    return '<div class="chat-msg" data-mid="' + escHTML(id) + '">' +
       '<div class="chat-msg-top"><span class="chat-user">' + escHTML(user) + '</span><span class="badge ' + badgeClass(m.badge) + '">' + escHTML(m.badge || '회원') + '</span>' + (m.room ? '<span class="badge b-rej">' + escHTML(m.room) + '</span>' : '') + '<span class="chat-time">' + escHTML(chatTimeLabel(m)) + '</span></div>' +
-      '<div class="chat-text">' + escHTML(body) + '</div>' +
-      '<div class="chat-likes"><button class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ')">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + (hasReply ? 1 : 0) + '</span></div>' +
+      '<div class="chat-text">' + textHtml + '</div>' +
+      '<div class="chat-likes"><button type="button" class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ')">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + replyCount + '</span></div>' +
       replyHtml +
     '</div>';
   }).join('');
+  renderChatReplyUi();
 }
 async function likeChat(id){
   if(!SUPA.session){ openAuth('login', '좋아요는 로그인 후 누를 수 있습니다.'); return; }
@@ -5805,21 +5969,50 @@ async function sendChat(){
   const input = $('#chatInput');
   if(!input) return;
   const v = input.value.trim();
-  if(!v){ demoToast('메시지를 입력해 주세요.'); return; }
-  if(!SUPA.session){ openAuth('login', '라이브 토론 채팅은 로그인 후 작성할 수 있습니다.'); return; }
+  const parts = splitChatMention(v);
+  if(!v || !parts.text.trim()){ demoToast(parts.mention ? '메시지 내용을 입력해 주세요.' : '메시지를 입력해 주세요.'); return; }
+  await submitChatMessage(v, null);
+}
+async function sendReplyChat(){
+  const input = $('#chatInput');
+  if(!input) return;
+  if(!chatReplyTarget || !chatReplyTarget.user){
+    demoToast('답글할 글을 먼저 클릭해 주세요.');
+    flashChatReplyGuide();
+    try{ input.focus({ preventScroll:true }); }catch(e){}
+    return;
+  }
+  const target = chatReplyTarget;
+  const parts = splitChatMention(input.value.trim());
+  const content = parts.text.trim();
+  if(!content){
+    demoToast('답글 내용을 입력해 주세요.');
+    try{ input.focus({ preventScroll:true }); }catch(e){}
+    return;
+  }
+  await submitChatMessage('@' + target.user + ' ' + content, target);   // 앞부분에 @대상아이디 를 붙여 전송
+}
+async function submitChatMessage(body, replyTarget){
+  if(!SUPA.session){ openAuth('login', '수다 마방 채팅은 로그인 후 작성할 수 있습니다.'); return; }
   if(chatSending) return;
   chatSending = true;
+  const input = $('#chatInput');
+  const replyBtn = $('#chatReplyBtn');
+  if(replyBtn) replyBtn.disabled = true;
   try{
-    const nick = (SUPA.profile && SUPA.profile.nickname) || (SUPA.session.user && SUPA.session.user.email ? SUPA.session.user.email.split('@')[0] : '회원');
-    const { data, error } = await sb.from('redma_lounge_messages').insert({ room: '', author_id: SUPA.session.user.id, author_name: nick, badge: '회원', body: v }).select().single();
-    if(error) throw error;
-    if(data && !(SUPA.loungeRows || []).some(m => Number(m.id) === Number(data.id))){ SUPA.loungeRows.push(data); }
-    input.value = '';
+    const nick = chatOwnNickname();
+    const data = await insertLoungeMessage({ room: '', author_id: SUPA.session.user.id, author_name: nick, badge: '회원', body: body });
+    if(data){
+      const mapped = (typeof supaMapLounge === 'function') ? supaMapLounge(data) : data;
+      if(!(SUPA.loungeRows || []).some(m => Number(m.id) === Number(mapped.id))) SUPA.loungeRows.push(mapped);
+    }
+    if(input) input.value = '';
+    chatReplyTarget = null;
     renderChat();
     const list = $('#chatList'); if(list) list.scrollTop = list.scrollHeight;
-    demoToast('💬 메시지가 저장되어 라운지에 바로 표시됩니다.');
+    demoToast(replyTarget ? ('↩ @' + replyTarget.user + ' 님에게 답글을 보냈습니다.') : '💬 메시지가 저장되어 라운지에 바로 표시됩니다.');
   }catch(e){ demoToast('⚠️ 메시지 저장 실패: ' + (e.message || e)); }
-  finally{ chatSending = false; }
+  finally{ chatSending = false; if(replyBtn) replyBtn.disabled = false; }
 }
 /* ============================================================
    ADMIN CONSOLE
