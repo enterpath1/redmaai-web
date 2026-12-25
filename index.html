@@ -4473,7 +4473,6 @@ body::before{
             <h3>2. 내일 경주 예측 번호</h3>
             <span class="ab-sec-sub">🎯 하루 4경주 집중 · 1착 · 2착 · 3착 마번 · 상위 5마 (승률% 순)</span>
           </div>
-          <section class="ab-hl" id="abHeadline" aria-labelledby="abHeadlineTitle" hidden></section>
           <div class="ab-core-tabs" id="abCoreTabs" role="group" aria-label="오늘의 핵심 4경주만 보기 / 전체 경주 보기">
             <button type="button" class="ab-core-tab" data-core="1" onclick="aibSetCoreOnly(true)">🎯 오늘의 핵심 4경주만 보기</button>
             <button type="button" class="ab-core-tab" data-core="0" onclick="aibSetCoreOnly(false)">전체 경주 보기</button>
@@ -4488,6 +4487,7 @@ body::before{
           </div>
           <div class="ab-race-grid" id="abRaceGrid"></div>
           <section class="ab-cr" id="abCoreReasons" aria-labelledby="abCoreReasonsTitle" hidden></section>
+          <section class="ab-hl" id="abHeadline" aria-labelledby="abHeadlineTitle" hidden></section>
           <div class="panel-foot" style="border-radius:12px;border:1px solid var(--line);margin-top:10px">※ 예측 번호는 발주 10분 전(T-10)에 최신 변수로 다시 계산해 표출합니다. 1착·2착·3착은 보정 승률 상위 마번 순서입니다.</div>
 
           </div>
@@ -7002,6 +7002,10 @@ function aibTomorrowKey(){
   var t = new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate() + 1);
   return String(t.getFullYear()) + String(t.getMonth() + 1).padStart(2,'0') + String(t.getDate()).padStart(2,'0');
 }
+function aibTodayKeyKST(){
+  var t = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  return String(t.getUTCFullYear()) + String(t.getUTCMonth() + 1).padStart(2,'0') + String(t.getUTCDate()).padStart(2,'0');
+}
 function aibT10(st){
   if(!st) return null;
   var m = String(st).match(/^(\d{1,2}):(\d{2})/);
@@ -7192,8 +7196,10 @@ function aibSetData(data, source, label){
   AIB.data = data; AIB.source = source || 'auto'; AIB.fileLabel = label || '';
   AIB.error = null;
   var dates = aibDates();
+  var today = aibTodayKeyKST();
   var tmr = aibTomorrowKey();
-  if(dates.indexOf(tmr) >= 0) AIB.date = tmr;
+  if(dates.indexOf(today) >= 0) AIB.date = today;
+  else if(dates.indexOf(tmr) >= 0) AIB.date = tmr;
   else if(dates.indexOf('20261225') >= 0) AIB.date = '20261225';
   else AIB.date = dates.length ? dates[0] : null;
   AIB.meet = 'all';
