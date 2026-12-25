@@ -6178,7 +6178,7 @@ body::before{
         <div class="aisec" data-aisec="cfg" id="aisec-cfg2">
         <div class="ab-sec-head">
           <h3>5. 업로드 / 갱신 준비</h3>
-          <span class="ab-sec-sub">자동 분석 JSON(data/ai_booster_latest.json) · 표출 스위치는 Supabase DB에 저장</span>
+          <span class="ab-sec-sub">자동 분석 JSON(Supabase DB · 관리자 전용) · 표출 스위치는 Supabase DB에 저장</span>
         </div>
         <div class="panel">
           <div class="panel-head">
@@ -6186,7 +6186,7 @@ body::before{
               <div class="panel-title">📤 분석 JSON 불러오기 (미리보기)</div>
               <div class="panel-sub">분석 결과 JSON(redma_summary.json / redma_summary_v2.json)을 골라 이 화면에 바로 미리 볼 수 있습니다.</div>
             </div>
-            <span class="badge b-gray" id="abFileBadge">자동: data/ai_booster_latest.json</span>
+            <span class="badge b-gray" id="abFileBadge">자동: Supabase DB</span>
           </div>
           <div class="panel-body ab-upload-row">
             <input type="file" id="abFileInput" accept=".json,application/json" onchange="aiBoosterOnFile(this)" hidden>
@@ -6492,14 +6492,14 @@ body::before{
       <div class="gd-wrap">
 <h2 class="gd-title">레드마 AI 이용 안내 (사용자 매뉴얼)</h2>
 <p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다. 각 설명 아래에는 실제 화면 그림과 번호 표시(<strong>① ② ③</strong>)를 넣었으니, 그림에서 같은 번호를 찾아보세요. 그림을 누르면 원본 크기로 크게 볼 수도 있습니다.</p>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 레드마 예상지 · 수다 마방)</figcaption></figure>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 일경 픽 · 퀀트매니저 · 예상지 · 분석 랭킹 · 수다 마방)</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">1. 화면 전체 모습 한눈에 보기</h3>
 <p class="gd-p">사이트에 들어오면 맨 위에 <strong>상단 헤더(머리글)</strong> 가 있고, 그 아래로 큰 보드판과 경주 카드들이 이어집니다.</p>
 <h4 class="gd-h4">상단 헤더 — 왼쪽부터</h4>
 <ol class="gd-ol">
 <li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. (맨 앞의 두 사슴·산타 썰매 그림도 같은 역할)</li>
-<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>전문위원</strong> : 전문위원 9명 카드</li><li><strong>일경 픽</strong> : 일본 경마 12개 구장 픽</li><li><strong>레드마 예상지</strong> : AI 앵커 방송(영상)과 녹화 영상</li><li><strong>수다 마방</strong> : 통합 라운지 실시간 채팅</li></ul></li>
+<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>일경 픽</strong> : 일본 경마 12개 구장 픽</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>예상지</strong> : 마사회 교차경주 신문형 무료 예상지</li><li><strong>분석 랭킹</strong> : 전문위원 순 · 정보 사이트 순 · 퀀트 매니저 순 랭킹 대조</li><li><strong>수다 마방</strong> : 통합 라운지 실시간 채팅</li></ul></li>
 </li></ol>
 <h4 class="gd-h4">상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
 <ol class="gd-ol">
@@ -9742,7 +9742,9 @@ async function deleteAcc(id){
 }
 
 /* ---------- ⑨ 레드마 AI 분석 (T-10 모드 · 로컬 미리보기) ---------- */
-const AIB_URL = 'data/ai_booster_latest.json';
+/* 보안(#2): 공개 data/ai_booster_latest.json 폐기 → Supabase DB(관리자 전용 RLS)에서만 읽는다 */
+const AIB_DOC_TABLE = 'redma_ai_booster_docs';
+const AIB_DOC_KEY = 'latest';
 const AIB_WEEKDAY = ['일','월','화','수','목','금','토'];
 const AIB_FEATURE_KO = {
   age:'마령(나이)', speed_rel_last:'직전 상대속도', jockey_place_rate:'기수 3착률', speed_rel_avg:'평균 상대속도',
@@ -10015,12 +10017,18 @@ function aibSetData(data, source, label){
 function aibLoadAuto(){
   AIB.loading = true; AIB.tried = true; AIB.error = null;
   aibRender();
-  return fetch(AIB_URL, { cache: 'no-store' }).then(function(res){
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
-  }).then(function(raw){
+  /* 보안(#2): 공개 파일(data/ai_booster_latest.json) 대신 관리자 전용 Supabase DB에서만 읽는다. */
+  if(!(typeof sb !== 'undefined' && sb) || !aibHasAdminSession()){
+    AIB.loading = false; AIB.data = null;
+    AIB.error = '관리자 로그인 후 Supabase DB에서 불러올 수 있습니다.';
+    aibRender();
+    return Promise.resolve(false);
+  }
+  return sb.from(AIB_DOC_TABLE).select('payload').eq('doc_key', AIB_DOC_KEY).maybeSingle().then(function(res){
+    if(res && res.error) throw res.error;
+    if(!res || !res.data || !res.data.payload) throw new Error('DB에 분석 JSON이 없습니다.');
     AIB.loading = false;
-    aibSetData(aibNormalize(raw), 'auto', 'data/ai_booster_latest.json');
+    aibSetData(aibNormalize(res.data.payload), 'auto', 'Supabase DB (관리자 전용)');
     if(typeof SUPA !== 'undefined' && SUPA.isAdmin){
       if(typeof aibDbLoadChecks === 'function') aibDbLoadChecks();
       if(typeof aibPublishLoad === 'function') aibPublishLoad();
@@ -11186,7 +11194,7 @@ function aibRenderStatus(){
   }
   var fb = aibEl('abFileBadge');
   if(fb){
-    fb.textContent = (AIB.source === 'file' && AIB.fileLabel) ? ('선택한 파일: ' + AIB.fileLabel) : '자동: data/ai_booster_latest.json';
+    fb.textContent = (AIB.source === 'file' && AIB.fileLabel) ? ('선택한 파일: ' + AIB.fileLabel) : '자동: Supabase DB (관리자 전용)';
   }
 }
 
@@ -11202,7 +11210,7 @@ function aibRender(){
       var em = aibEl('abEmptyMsg');
       if(em){
         if(AIB.loading) em.textContent = '분석 JSON을 불러오는 중입니다…';
-        else if(AIB.error) em.textContent = '자동 파일(data/ai_booster_latest.json)을 불러오지 못했습니다 (' + AIB.error + '). 아래 [분석 JSON 불러오기(미리보기)]로 분석 결과 파일(redma_summary.json / redma_summary_v2.json)을 골라 주세요. 확인되지 않은 숫자는 지어내지 않고 비워 둡니다.';
+        else if(AIB.error) em.textContent = '자동 분석 데이터(Supabase DB)를 불러오지 못했습니다 (' + AIB.error + '). 아래 [분석 JSON 불러오기(미리보기)]로 분석 결과 파일(redma_summary.json / redma_summary_v2.json)을 골라 주세요. 확인되지 않은 숫자는 지어내지 않고 비워 둡니다.';
         else em.textContent = '아직 분석 결과 JSON이 연결되지 않았습니다. 아래 [분석 JSON 불러오기(미리보기)]로 분석 결과 파일을 골라 이 화면에서 미리 볼 수 있습니다. 확인되지 않은 숫자는 지어내지 않고 비워 둡니다.';
       }
     }
