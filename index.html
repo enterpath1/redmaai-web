@@ -2195,6 +2195,14 @@ body::before{
 .ab-core-tab{border:none;background:transparent;color:var(--muted);padding:9px 14px;border-radius:8px;font-size:15.5px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:42px;transition:all .15s ease}
 .ab-core-tab:hover{color:var(--text)}
 .ab-core-tab.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(150,90,0,.45), 0 2px 0 rgba(126,83,8,.8)}
+/* 🎯 픽 4경주 설명 · 📰 오늘의 경주 헤드라인 — 상단 버튼 2개(버튼 같은 줄 오른쪽) + 펼침 패널 */
+.ab-core-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px}
+.ab-core-bar > .ab-core-tabs{margin-bottom:0}
+.ab-core-tab .ab-core-caret{display:inline-block;margin-left:5px;font-size:12px;line-height:1;opacity:.8;transition:transform .15s ease}
+.ab-core-tab[aria-expanded="true"] .ab-core-caret{transform:rotate(180deg)}
+.ab-core-tab.ab-core-toggle:disabled{opacity:.4;cursor:not-allowed}
+.ab-core-tab.ab-core-toggle:disabled:hover{color:var(--muted)}
+.ab-core-panel{margin:12px 0 14px}
 .ab-race-card.ab-core-card{border-color:rgba(245,185,66,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 0 0 1px rgba(245,185,66,.32), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
 [data-theme="light"] .ab-race-card.ab-core-card{border-color:rgba(180,83,9,.6);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 0 0 1px rgba(245,185,66,.5), 0 3px 0 rgba(15,23,42,.15), 0 5px 8px rgba(15,23,42,.10)}
 .ab-core-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:13.5px;font-weight:900;background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(126,83,8,.75)}
@@ -5918,10 +5926,18 @@ body::before{
             <h3>2. 경주 예측 번호</h3>
             <span class="ab-sec-sub">🎯 하루 4경주 집중 · 1착 · 2착 · 3착 마번 · 상위 5마 (승률% 순)</span>
           </div>
-          <div class="ab-core-tabs" id="abCoreTabs" role="group" aria-label="오늘의 핵심 4경주만 보기 / 교차경주 보기">
-            <button type="button" class="ab-core-tab" data-core="1" onclick="aibSetCoreOnly(true)">🎯 오늘의 핵심 4경주만 보기</button>
-            <button type="button" class="ab-core-tab" data-core="0" onclick="aibSetCoreOnly(false)">교차경주 보기</button>
+          <div class="ab-core-bar" id="abCoreBar">
+            <div class="ab-core-tabs" id="abCoreTabs" role="group" aria-label="오늘의 핵심 4경주만 보기 / 교차경주 보기">
+              <button type="button" class="ab-core-tab" data-core="1" onclick="aibSetCoreOnly(true)">🎯 오늘의 핵심 4경주만 보기</button>
+              <button type="button" class="ab-core-tab" data-core="0" onclick="aibSetCoreOnly(false)">교차경주 보기</button>
+            </div>
+            <div class="ab-core-tabs ab-core-panels" id="abCorePanels" role="group" aria-label="픽 4경주 설명 / 오늘의 경주 헤드라인 펼치기">
+              <button type="button" class="ab-core-tab ab-core-toggle" id="abCoreReasonsBtn" data-panel="reasons" aria-controls="abCoreReasons" aria-expanded="false" onclick="aibToggleCorePanel('reasons')">🎯 픽 4경주 설명<span class="ab-core-caret" aria-hidden="true">▾</span></button>
+              <button type="button" class="ab-core-tab ab-core-toggle" id="abHeadlineBtn" data-panel="headline" aria-controls="abHeadline" aria-expanded="false" onclick="aibToggleCorePanel('headline')">📰 오늘의 경주 헤드라인<span class="ab-core-caret" aria-hidden="true">▾</span></button>
+            </div>
           </div>
+          <section class="ab-cr ab-core-panel" id="abCoreReasons" aria-labelledby="abCoreReasonsTitle" hidden></section>
+          <section class="ab-hl ab-core-panel" id="abHeadline" aria-labelledby="abHeadlineTitle" hidden></section>
           <div class="ab-core-metric" id="abCoreMetric" hidden></div>
           <div class="a-filters">
             <div class="a-filters-left">
@@ -5931,8 +5947,6 @@ body::before{
             <div class="a-filters-right"><span class="badge b-gray" id="abRaceCount">—</span></div>
           </div>
           <div class="ab-race-grid" id="abRaceGrid"></div>
-          <section class="ab-cr" id="abCoreReasons" aria-labelledby="abCoreReasonsTitle" hidden></section>
-          <section class="ab-hl" id="abHeadline" aria-labelledby="abHeadlineTitle" hidden></section>
           <div class="panel-foot" style="border-radius:12px;border:1px solid var(--line);margin-top:10px">※ 예측 번호는 발주 10분 전(T-10)에 최신 변수로 다시 계산해 표출합니다. 1착·2착·3착은 보정 승률 상위 마번 순서입니다.</div>
 
           </div>
@@ -9424,7 +9438,7 @@ const AIB_FEATURE_KO = {
   track_cond_code:'주로 상태', equip_changed:'장구 교체', win_rate:'통산 승률', weather_code:'날씨 코드',
   field_size:'출전두수', recent_win_rate:'최근 승률', is_rain:'강우 여부'
 };
-const AIB = { data:null, source:'auto', fileLabel:'', loading:false, tried:false, error:null, date:null, meet:'all', coreOnly:true, coreKeys:[] };
+const AIB = { data:null, source:'auto', fileLabel:'', loading:false, tried:false, error:null, date:null, meet:'all', coreOnly:true, panel:null, coreKeys:[] };
 
 function aibEl(id){ return document.getElementById(id); }
 function aibSetText(id, text){ var el = aibEl(id); if(el) el.textContent = text; }
@@ -9673,6 +9687,7 @@ function aibSetData(data, source, label){
   else AIB.date = dates.length ? dates[0] : null;
   AIB.meet = 'all';
   AIB.coreOnly = true;
+  AIB.panel = null;
   AIB.coreKeys = [];
   aibRender();
 }
@@ -10558,6 +10573,48 @@ function aibCoreRaces(dayRaces){
 }
 function aibSetCoreOnly(v){ AIB.coreOnly = !!v; aibRenderRaces(); }
 
+/* 🎯 픽 4경주 설명 · 📰 오늘의 경주 헤드라인 — 상단 버튼으로 버튼 아래(경주 카드 위)에 펼치기/접기. 한 번에 하나만 열림, 기본 둘 다 접힘. */
+function aibCorePanelHas(name){
+  var d = AIB.data || {};
+  if(name === 'headline') return !!((d.daily_headlines && d.daily_headlines[String(AIB.date)]) || null);
+  var rd = (d.core4_reasons && d.core4_reasons[String(AIB.date)]) || null;
+  return !!(rd && (rd.races || []).length);
+}
+function aibSyncCorePanels(){
+  if(AIB.panel && !aibCorePanelHas(AIB.panel)) AIB.panel = null;
+  [['reasons', 'abCoreReasonsBtn', '픽 4경주 설명'], ['headline', 'abHeadlineBtn', '오늘의 경주 헤드라인']].forEach(function(m){
+    var btn = aibEl(m[1]);
+    if(!btn) return;
+    var has = aibCorePanelHas(m[0]);
+    var open = has && AIB.panel === m[0];
+    btn.disabled = !has;
+    btn.classList.toggle('active', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.title = has ? (open ? '접기' : '버튼 아래에 펼쳐 보기') : (aibDateLabel(AIB.date) + '에는 ' + m[2] + ' 자료가 없습니다');
+  });
+}
+function aibToggleCorePanel(name){
+  if(name !== 'reasons' && name !== 'headline') return;
+  if(!aibCorePanelHas(name)) return;
+  AIB.panel = (AIB.panel === name) ? null : name;
+  aibRenderHeadline();
+  aibRenderCoreReasons();
+  aibSyncCorePanels();
+  if(AIB.panel){
+    var sec = aibEl(name === 'headline' ? 'abHeadline' : 'abCoreReasons');
+    if(sec){
+      var r = sec.getBoundingClientRect();
+      if(r.top > window.innerHeight - 120 || r.top < 0){
+        // 펼쳐진 패널이 화면 밖이면 버튼 줄이 화면 맨 위로 오게만 내려 준다(버튼·패널 머리까지 한 화면에 보이게)
+        var bar = aibEl('abCoreBar');
+        var bt = (bar && r.top > window.innerHeight - 120) ? bar.getBoundingClientRect().top : r.top;
+        var y = Math.max(0, window.scrollY + bt - 12);
+        try{ window.scrollTo({ top: y, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, y); }
+      }
+    }
+  }
+}
+
 
 /* ---------- 📰 오늘의 경주 헤드라인 · 🔍 왜 이 4경주를 골랐나요? (daily_headlines · core4_reasons) ---------- */
 function aibEmph(s){
@@ -10633,7 +10690,7 @@ function aibRenderHeadline(){
   if(gf.weather) fbits.push(gf.weather);
   if(fbits.length) h.push('<div class="ab-hl-foot">근거 — ' + escHTML(fbits.join(' · ')) + '. 모든 수치는 위 자료에서 계산한 값입니다.</div>');
   box.innerHTML = h.join('');
-  box.hidden = false;
+  box.hidden = (AIB.panel !== 'headline');
 }
 function aibRenderCoreReasons(){
   var box = aibEl('abCoreReasons'); if(!box) return;
@@ -10682,7 +10739,7 @@ function aibRenderCoreReasons(){
   if(day.note) h.push('<div class="ab-cr-note">※ ' + escHTML(day.note) + '</div>');
   if(day.excluded_note) h.push('<div class="ab-cr-excl">ℹ️ ' + escHTML(day.excluded_note) + '</div>');
   box.innerHTML = h.join('');
-  box.hidden = false;
+  box.hidden = (AIB.panel !== 'reasons');
 }
 
 function aibRenderRaces(){
@@ -10733,7 +10790,7 @@ function aibRenderRaces(){
   var ct = aibEl('abCoreTabs');
   if(ct){
     if(d.core4 && d.core4.rule) ct.title = d.core4.rule;
-    Array.prototype.forEach.call(ct.querySelectorAll('.ab-core-tab'), function(b){
+    Array.prototype.forEach.call(ct.querySelectorAll('.ab-core-tab[data-core]'), function(b){
       var on = ((b.dataset.core === '1') === !!AIB.coreOnly);
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -10777,6 +10834,7 @@ function aibRenderRaces(){
   aibQcSync();
   aibRenderHeadline();
   aibRenderCoreReasons();
+  aibSyncCorePanels();
 }
 
 function aibRenderStatus(){
