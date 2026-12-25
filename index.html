@@ -3864,7 +3864,7 @@ body::before{
 #raceGrid,#japanGrid{grid-template-columns:minmax(0,1fr);gap:10px}
 #raceGrid .race-card,#japanGrid .race-card{
   display:grid;
-  grid-template-columns:200px minmax(0,1.1fr) minmax(236px,1.05fr) minmax(190px,.55fr);
+  grid-template-columns:200px minmax(0,1.1fr) minmax(236px,1fr) minmax(242px,.6fr);
   grid-template-rows:auto auto;
   align-items:center;column-gap:18px;row-gap:1px;
   padding:11px 16px 11px 21px;border-radius:14px;overflow:hidden;
@@ -3888,6 +3888,19 @@ body::before{
 #raceGrid .race-card .rc-lock,#japanGrid .race-card .rc-lock{font-size:13.5px;line-height:1.3}
 #raceGrid .race-card .rc-status,#japanGrid .race-card .rc-status{grid-column:4;grid-row:1;align-self:end;justify-self:end;font-size:13px;padding:2px 9px}
 #raceGrid .race-card .rc-conf,#japanGrid .race-card .rc-conf{grid-column:4;grid-row:2;align-self:start;gap:7px;font-size:13px;line-height:1.35}
+/* ⏱ 출주시간(상태 배지) + 실시간 남은시간 배지 묶음 — 두 뷰 공통 */
+#raceGrid .race-card .rc-when,#japanGrid .race-card .rc-when{grid-column:4;grid-row:1;align-self:end;justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+#raceGrid .race-card .rc-cd,#japanGrid .race-card .rc-cd{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;border:1px solid rgba(251,113,133,.45);background:rgba(251,113,133,.12);color:#FB7185;font-size:13px;font-weight:900;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-theme="light"] #raceGrid .race-card .rc-cd,[data-theme="light"] #japanGrid .race-card .rc-cd{background:#FEF2F2;border-color:rgba(220,38,38,.40);color:#DC2626}
+#raceGrid .race-card .rc-cd::before,#japanGrid .race-card .rc-cd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto;opacity:.9}
+#raceGrid .race-card .rc-cd.rc-cd-soon,#japanGrid .race-card .rc-cd.rc-cd-soon{background:linear-gradient(135deg,#EF4444,#DC2626);border-color:#B91C1C;color:#FFFFFF;font-weight:900;box-shadow:0 2px 8px rgba(220,38,38,.38)}
+#raceGrid .race-card .rc-cd.rc-cd-soon::before,#japanGrid .race-card .rc-cd.rc-cd-soon::before{background:#FFFFFF;animation:rcCdPulse 1.6s ease-in-out infinite}
+@keyframes rcCdPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){#raceGrid .race-card .rc-cd.rc-cd-soon::before,#japanGrid .race-card .rc-cd.rc-cd-soon::before{animation:none}}
+#raceGrid .race-card .rc-cd.rc-cd-wait,#japanGrid .race-card .rc-cd.rc-cd-wait{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.30);color:#CBD5E1;font-weight:800}
+[data-theme="light"] #raceGrid .race-card .rc-cd.rc-cd-wait,[data-theme="light"] #japanGrid .race-card .rc-cd.rc-cd-wait{background:#F1F5F9;border-color:rgba(15,23,42,.16);color:#64748B}
+/* 모바일에서는 시간 줄(.rc-info) 안에 인라인으로 — PC·태블릿에서는 숨김 */
+#raceGrid .race-card .rc-info .rc-cd,#japanGrid .race-card .rc-info .rc-cd{display:none}
 /* 무료 체험·구독 공개 깃발은 윗모서리 그대로, 겹치지 않게 윗 여백만 확보 */
 #raceGrid .race-card:has(.rc-trial-flag),
 #raceGrid .race-card:has(.rc-demo-flag),
@@ -3909,6 +3922,8 @@ body::before{
   #raceGrid .race-card .rc-lock,#japanGrid .race-card .rc-lock{font-size:12.5px}
   #raceGrid .race-card .rc-status,#japanGrid .race-card .rc-status{font-size:12.5px;padding:2px 8px}
   #raceGrid .race-card .rc-conf,#japanGrid .race-card .rc-conf{font-size:12.5px;gap:6px}
+  #raceGrid .race-card .rc-when,#japanGrid .race-card .rc-when{flex-direction:column;align-items:flex-end;gap:3px}
+  #raceGrid .race-card .rc-cd,#japanGrid .race-card .rc-cd{font-size:12px;padding:1px 7px}
 }
 
 @media (max-width:760px){
@@ -3923,7 +3938,10 @@ body::before{
   #raceGrid .race-card .rc-track,#japanGrid .race-card .rc-track{font-size:11.5px}
   #raceGrid .race-card .rc-round,#japanGrid .race-card .rc-round{font-size:18px}
   #raceGrid .race-card .rc-status,#japanGrid .race-card .rc-status{grid-column:2;grid-row:1;align-self:center;font-size:12.5px;padding:2px 8px}
+  #raceGrid .race-card .rc-when,#japanGrid .race-card .rc-when{grid-column:2;grid-row:1;align-self:center}
+  #raceGrid .race-card .rc-when .rc-cd,#japanGrid .race-card .rc-when .rc-cd{display:none}
   #raceGrid .race-card .rc-info,#japanGrid .race-card .rc-info{grid-column:1 / span 2;grid-row:2;align-self:center;font-size:13.5px}
+  #raceGrid .race-card .rc-info .rc-cd,#japanGrid .race-card .rc-info .rc-cd{display:inline-flex;margin-left:auto;padding:0 7px;font-size:12px;line-height:1.35}
   #raceGrid .race-card .rc-title,#japanGrid .race-card .rc-title{grid-column:1 / span 2;grid-row:3;align-self:center;font-size:14.5px;white-space:normal;overflow:visible}
   #raceGrid .race-card .rc-pick,#japanGrid .race-card .rc-pick{grid-column:1 / span 2;grid-row:4;padding:6px 10px 5px}
   #raceGrid .race-card .rc-pick-label,#japanGrid .race-card .rc-pick-label{font-size:12px}
@@ -6959,6 +6977,64 @@ function pubFindRace(track, r){
 }
 function pubRaceConfText(race){ return (race && race.conf != null) ? (race.conf + '%') : '—'; }
 
+/* ---------- ⏱ 경주 행 '남은시간' 실시간 카운트다운 (레드마 AI 픽 · 일경 픽 공통) ----------
+   - data-race-ts = 오늘(KST) 출주 시각 epoch ms
+   - 발주 10분 이상 전 : 연한 레드 배지   (예: 38:30 남음 / 1시간 20분 남음)
+   - 발주 10분 이내   : 진한 레드 그라디언트 배지 (예: 09:42 남음)
+   - 발주 시각이 지났지만 확정 전 : 회색 배지 '발주 완료 · 결과 대기'
+   - 1초마다 setInterval 로 텍스트·클래스만 갱신 (DOM 재렌더 없음) */
+var RC_CD_TIMER = null;
+var RC_CD_SOON_MS = 10 * 60 * 1000;
+function rcCdPad2(n){ return String(n).padStart(2, '0'); }
+function rcKstRaceTs(time){
+  var m = String(time || '').match(/^(\d{1,2}):(\d{2})/);
+  if(!m) return null;
+  var k = pubKstTodayKey().split('-');
+  var y = Number(k[0]), mo = Number(k[1]), da = Number(k[2]);
+  if(!y || !mo || !da) return null;
+  /* 한국 경마·일본 경마 모두 UTC+9 고정 — 브라우저 시간대와 무관하게 계산 */
+  return Date.UTC(y, mo - 1, da, Number(m[1]), Number(m[2])) - 9 * 60 * 60 * 1000;
+}
+function rcCdState(diffMs){
+  if(diffMs > 0){
+    var sec = Math.floor(diffMs / 1000);
+    if(sec >= 3600){
+      var h = Math.floor(sec / 3600), hm = Math.floor((sec % 3600) / 60);
+      return { state: 'far', cls: 'rc-cd rc-cd-far', text: h + '시간 ' + hm + '분 남음' };
+    }
+    var mm = Math.floor(sec / 60), ss = sec % 60;
+    var text = rcCdPad2(mm) + ':' + rcCdPad2(ss) + ' 남음';
+    if(diffMs < RC_CD_SOON_MS) return { state: 'soon', cls: 'rc-cd rc-cd-soon', text: text };
+    return { state: 'far', cls: 'rc-cd rc-cd-far', text: text };
+  }
+  return { state: 'wait', cls: 'rc-cd rc-cd-wait', text: '발주 완료 · 결과 대기' };
+}
+function rcCdPaint(el, now){
+  var ts = Number(el.getAttribute('data-race-ts'));
+  if(!isFinite(ts)) return;
+  var st = rcCdState(ts - now);
+  if(el.textContent !== st.text) el.textContent = st.text;
+  if(el.className !== st.cls) el.className = st.cls;
+  if(el.getAttribute('data-cd-state') !== st.state) el.setAttribute('data-cd-state', st.state);
+}
+function rcCountdownTick(){
+  var now = Date.now();
+  var els = document.querySelectorAll('.rc-cd[data-race-ts]');
+  for(var i = 0; i < els.length; i++) rcCdPaint(els[i], now);
+  return els.length;
+}
+function rcCountdownStart(){
+  if(RC_CD_TIMER) return;
+  RC_CD_TIMER = setInterval(rcCountdownTick, 1000);
+}
+function rcCdHTML(race){
+  if(!race) return '';
+  var ts = rcKstRaceTs(race.time);
+  if(ts === null) return '';
+  var st = rcCdState(ts - Date.now());
+  return '<span class="' + st.cls + '" data-race-ts="' + ts + '" data-cd-state="' + st.state + '" title="출주 ' + escHTML(race.time) + ' (KST)까지 남은 시간 · 1초마다 갱신">' + escHTML(st.text) + '</span>';
+}
+
 function pickMarkup(nums, conf, isOpen, openLabel){
   if(isOpen && nums && nums.length === 3){
     return '<div class="rc-pick open">' +
@@ -6990,9 +7066,12 @@ function raceCardHTML(track, race, opts){
     (opts.demoUnlocked ? '<span class="rc-demo-flag">✅ 구독 공개</span>' : '') +
     '<div class="rc-top">' +
       '<div><div class="rc-track">' + track + ' RACE</div><div class="rc-round">' + track + ' ' + race.r + 'R</div></div>' +
-      '<span class="rc-status ' + stCls + '">' + (race.status === 'live' ? '<i class="pulse"></i>' : '') + stTxt + '</span>' +
+      '<div class="rc-when">' +
+        '<span class="rc-status ' + stCls + '">' + (race.status === 'live' ? '<i class="pulse"></i>' : '') + stTxt + '</span>' +
+        rcCdHTML(race) +
+      '</div>' +
     '</div>' +
-    '<div class="rc-info"><b>' + race.time + '</b><span class="sep">·</span><span>' + race.dist + '</span><span class="sep">·</span><span>' + race.grade + '</span></div>' +
+    '<div class="rc-info"><b>' + race.time + '</b><span class="sep">·</span><span>' + race.dist + '</span><span class="sep">·</span><span>' + race.grade + '</span>' + rcCdHTML(race) + '</div>' +
     '<div class="rc-title">' + race.title + '</div>' +
     pickMarkup(race.ai, race.conf, isOpen, openLabel) +
     '<div class="rc-conf"><span>AI 신뢰도</span><span class="bar"><i style="width:' + (race.conf || 0) + '%"></i></span><b>' + pubRaceConfText(race) + '</b></div>' +
@@ -11644,6 +11723,7 @@ function boot(){
   renderExperts();
   renderJapanTracks();
   renderJapanRaces();
+  rcCountdownStart();
   renderLiveList();
   renderVod();
   renderChat();
