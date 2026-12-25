@@ -3082,6 +3082,246 @@ body::before{
   .pb-no{font-size:32px}
   .psh small{display:block}
 }
+/* ============ 📡 고객 레이더 (실시간 집계 · redma_click_events) ============ */
+.rd-preview-badge{background:linear-gradient(135deg,#FDE68A,#F5B942);color:#3B2503;border:1px solid rgba(245,185,66,.75);font-weight:900;font-size:14.5px;white-space:normal;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 rgba(120,70,0,.45);max-width:100%}
+[data-theme="light"] .rd-preview-badge{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#7C2D12;border-color:rgba(180,83,9,.55)}
+.rd-preview-bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:11px 15px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,rgba(245,185,66,.20),rgba(225,29,72,.10));border:1px solid rgba(245,185,66,.55);color:#FDE68A;font-size:15px;font-weight:800;line-height:1.5}
+[data-theme="light"] .rd-preview-bar{background:#FFF8E6;border-color:rgba(180,83,9,.42);color:#7C2D12}
+.rd-preview-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#F5B942;color:#1B1303;font-size:14px;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+[data-theme="light"] .rd-preview-pill{background:#B45309;color:#FFF7E6}
+.rd-preview-bar code{padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.28);border:1px solid rgba(245,185,66,.35);font-size:13.5px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#FFF7E6}
+[data-theme="light"] .rd-preview-bar code{background:#FFFBEB;border-color:rgba(180,83,9,.3);color:#7C2D12}
+.rd-preview-sub{flex-basis:100%;font-size:13.5px;font-weight:700;color:var(--muted)}
+[data-theme="light"] .rd-preview-sub{color:#7C5800}
+
+.rd-filters{margin-bottom:12px}
+.rd-f-label{font-size:14px;font-weight:800;color:var(--dim);margin-right:2px;white-space:nowrap}
+.rd-seg .svc-tab{font-size:14.5px;padding:7px 12px}
+
+.rd-kpi-grid{margin-bottom:14px}
+.rd-kpi .k-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rd-kpi-scope{margin-left:auto;font-size:13px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,.14);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+[data-theme="light"] .rd-kpi-scope{background:#F1F5F9;color:#475569}
+.rd-kpi .k-val{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.rd-kpi .k-val .rd-kpi-emoji{font-size:22px;line-height:1}
+.rd-delta{display:inline-flex;align-items:center;gap:3px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;padding:1px 7px;border-radius:999px;font-size:13.5px;border:1px solid transparent;line-height:1.35}
+.rd-delta.up{color:#5EEAD4;background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.32)}
+.rd-delta.down{color:#FDA4AF;background:rgba(225,29,72,.14);border-color:rgba(225,29,72,.32)}
+.rd-delta.flat{color:var(--muted);background:rgba(148,163,184,.12);border-color:var(--line)}
+[data-theme="light"] .rd-delta.up{color:#0F766E;background:#CCFBF1;border-color:rgba(13,148,136,.32)}
+[data-theme="light"] .rd-delta.down{color:#BE123C;background:#FFE4E6;border-color:rgba(225,29,72,.3)}
+
+.rd-panel{margin-bottom:14px}
+.rd-head-tag{font-size:13px;font-weight:800;color:var(--gold-2);border:1px solid rgba(245,185,66,.4);background:rgba(245,185,66,.10);padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+[data-theme="light"] .rd-head-tag{color:#92400E;background:#FEF3C7;border-color:rgba(180,83,9,.35)}
+
+/* 메인: 레이더 + 랭킹 */
+.rd-main-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:center}
+.rd-radar-wrap{min-width:0;display:flex;flex-direction:column;align-items:center}
+.rd-radar{width:100%;max-width:470px;height:auto;display:block;overflow:visible}
+.rd-radar .rd-ring{fill:none;stroke:rgba(148,163,184,.30);stroke-width:1}
+[data-theme="light"] .rd-radar .rd-ring{stroke:rgba(15,23,42,.18)}
+.rd-radar .rd-spoke{stroke:rgba(148,163,184,.26);stroke-width:1}
+[data-theme="light"] .rd-radar .rd-spoke{stroke:rgba(15,23,42,.14)}
+.rd-radar .rd-area{fill:url(#rdAreaGrad);stroke:#FF3D64;stroke-width:2.5;stroke-linejoin:round}
+[data-theme="light"] .rd-radar .rd-area{stroke:#BE123C}
+.rd-radar .rd-dot{fill:#FFD1DC;stroke:#E11D48;stroke-width:2}
+[data-theme="light"] .rd-radar .rd-dot{fill:#FFFFFF;stroke:#BE123C}
+.rd-radar .rd-axis-name{font-size:15px;font-weight:900;fill:var(--text)}
+.rd-radar .rd-axis-val{font-size:13.5px;font-weight:800;fill:var(--gold-2)}
+.rd-radar-legend{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--dim);font-weight:700;margin-top:2px}
+.rd-radar-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:linear-gradient(135deg,#FF3D64,#F5B942)}
+
+.rd-rank-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rd-rank-item{padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-width:0}
+[data-theme="light"] .rd-rank-item{background:#F8FAFC;border-color:rgba(15,23,42,.10)}
+.rd-rank-item.is-top{background:linear-gradient(135deg,rgba(245,185,66,.16),rgba(225,29,72,.08));border-color:rgba(245,185,66,.5)}
+[data-theme="light"] .rd-rank-item.is-top{background:#FFF8E6;border-color:rgba(180,83,9,.4)}
+.rd-rank-top{display:flex;align-items:center;gap:7px;min-width:0}
+.rd-rank-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;font-size:13.5px;font-weight:900;background:rgba(148,163,184,.16);color:var(--muted);border:1px solid var(--line);flex:0 0 auto;font-variant-numeric:tabular-nums}
+.rd-rank-item.is-top .rd-rank-no{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;border-color:transparent}
+.rd-rank-name{font-size:15.5px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rd-rank-delta{margin-left:auto;flex:0 0 auto}
+.rd-rank-bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-top:6px}
+.rd-rank-track{display:block;height:12px;border-radius:6px;background:rgba(148,163,184,.14);border:1px solid var(--line);overflow:hidden}
+[data-theme="light"] .rd-rank-track{background:#E2E8F0}
+.rd-rank-fill{display:block;height:100%;border-radius:5px;min-width:3px;transition:width .25s ease}
+.rd-rank-val{font-size:15.5px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;min-width:56px;text-align:right;white-space:nowrap}
+.rd-rank-share{font-size:13.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;min-width:46px;text-align:right;white-space:nowrap}
+
+/* 2열 배치 */
+.rd-two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:14px}
+.rd-two-col .rd-panel{margin-bottom:0;display:flex;flex-direction:column}
+.rd-two-col .rd-panel .panel-body{flex:1}
+
+/* ① 전환율 퍼널 */
+.rd-funnel{display:flex;flex-direction:column;gap:10px}
+.rd-fstep{min-width:0}
+.rd-fstep-head{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:800;color:var(--text);flex-wrap:wrap}
+.rd-fstep-no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(225,29,72,.16);border:1px solid rgba(225,29,72,.4);color:#FFD1DC;font-size:13px;font-weight:900;flex:0 0 auto}
+[data-theme="light"] .rd-fstep-no{background:#FFE4E6;color:#BE123C;border-color:rgba(225,29,72,.3)}
+.rd-fstep-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-fstep-count{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-fstep-overall{font-size:13px;font-weight:800;color:var(--gold-2);min-width:48px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-fstep-track{display:block;height:17px;border-radius:7px;background:rgba(148,163,184,.13);border:1px solid var(--line);overflow:hidden;margin-top:5px}
+[data-theme="light"] .rd-fstep-track{background:#E2E8F0}
+.rd-fstep-fill{display:block;height:100%;border-radius:6px;min-width:4px;transition:width .25s ease}
+.rd-fstep-1 .rd-fstep-fill{background:linear-gradient(90deg,#60A5FA,#3B82F6)}
+.rd-fstep-2 .rd-fstep-fill{background:linear-gradient(90deg,#E11D48,#FF6B81)}
+.rd-fstep-3 .rd-fstep-fill{background:linear-gradient(90deg,#D99A1F,#F7C455)}
+.rd-fstep-4 .rd-fstep-fill{background:linear-gradient(90deg,#0F766E,#2DD4BF)}
+.rd-fstep-meta{font-size:13px;color:var(--dim);font-weight:700;margin-top:4px}
+.rd-funnel-foot{margin-top:11px;padding:9px 11px;border-radius:10px;background:rgba(245,185,66,.08);border:1px solid rgba(245,185,66,.28);font-size:13.5px;font-weight:700;color:#FDE68A;line-height:1.5}
+[data-theme="light"] .rd-funnel-foot{background:#FFF8E6;border-color:rgba(180,83,9,.35);color:#7C2D12}
+
+/* ② 시간대 & 기기 */
+.rd-hour-head{display:flex;justify-content:space-between;gap:6px 10px;font-size:14px;font-weight:800;color:var(--text);flex-wrap:wrap;align-items:baseline}
+.rd-hour-head span{font-size:13.5px;color:var(--dim);font-weight:700}
+.rd-hour-chart{display:flex;align-items:flex-end;gap:2px;height:108px;margin-top:8px;padding:4px 3px 0;border-bottom:1px solid var(--line-2)}
+.rd-hour-col{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end}
+.rd-hour-bar{width:100%;border-radius:4px 4px 0 0;min-height:2px;background:#E11D48;transition:height .25s ease}
+.rd-hour-col.is-peak .rd-hour-bar{outline:1.5px solid rgba(245,185,66,.8);outline-offset:1px}
+.rd-hour-axis{display:flex;gap:2px;padding:3px 3px 0;font-size:13px;color:var(--dim);font-weight:700;font-variant-numeric:tabular-nums}
+.rd-hour-axis span{flex:1 1 0;text-align:center;min-width:0;white-space:nowrap}
+.rd-hour-note{font-size:13px;color:var(--dim);font-weight:700;margin-top:5px;line-height:1.5}
+.rd-device-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;margin-top:13px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.rd-donut-wrap{position:relative;width:112px;height:112px}
+.rd-donut{width:112px;height:112px;display:block}
+.rd-donut .rd-donut-track{fill:none;stroke:rgba(148,163,184,.16);stroke-width:14}
+[data-theme="light"] .rd-donut .rd-donut-track{stroke:#E2E8F0}
+.rd-donut .rd-donut-pc{fill:none;stroke:#60A5FA;stroke-width:14;transition:stroke-dasharray .25s ease,opacity .25s ease}
+.rd-donut .rd-donut-mo{fill:none;stroke:#F5B942;stroke-width:14;transition:stroke-dasharray .25s ease,opacity .25s ease}
+.rd-donut .is-dim{opacity:.18}
+.rd-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.rd-donut-center b{font-size:19px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.rd-donut-center span{font-size:13px;font-weight:800;color:var(--muted);margin-top:1px}
+.rd-device-legend{display:flex;flex-direction:column;gap:7px;min-width:0}
+.rd-dev-item{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;min-width:0;flex-wrap:wrap}
+[data-theme="light"] .rd-dev-item{background:#F8FAFC}
+.rd-dev-item.is-sel{border-color:rgba(245,185,66,.55);background:rgba(245,185,66,.10)}
+[data-theme="light"] .rd-dev-item.is-sel{background:#FFF8E6;border-color:rgba(180,83,9,.4)}
+.rd-dev-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.rd-dev-item b{font-size:14.5px;font-weight:900}
+.rd-dev-item .rd-dev-num{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-dev-item small{font-size:13px;color:var(--dim);font-weight:700;white-space:nowrap}
+
+/* ③ 세부 핫스팟 */
+.rd-hot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rd-hot-card{border-radius:12px;padding:11px 12px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-width:0}
+[data-theme="light"] .rd-hot-card{background:#F8FAFC}
+.rd-hot-h{display:flex;align-items:baseline;gap:7px;font-size:15px;font-weight:900;color:var(--text);margin-bottom:9px;flex-wrap:wrap}
+.rd-hot-total{font-size:13px;font-weight:700;color:var(--dim);margin-left:auto;white-space:nowrap}
+.rd-hot-bars{display:flex;flex-direction:column;gap:8px}
+.rd-hot-row{display:grid;grid-template-columns:minmax(84px,.9fr) minmax(0,1.6fr) auto auto;gap:8px;align-items:center;font-size:14px}
+.rd-hot-name{font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-hot-track{display:block;height:11px;border-radius:6px;background:rgba(148,163,184,.14);border:1px solid var(--line);overflow:hidden}
+[data-theme="light"] .rd-hot-track{background:#E2E8F0}
+.rd-hot-fill{display:block;height:100%;border-radius:5px;min-width:3px;background:linear-gradient(90deg,#E11D48,#F5B942);transition:width .25s ease}
+.rd-hot-val{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text);min-width:46px;text-align:right}
+.rd-hot-share{font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right;white-space:nowrap}
+.rd-guide-wrap{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.rd-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px}
+.rd-guide-table{width:100%;border-collapse:collapse;font-size:14px;min-width:540px}
+.rd-guide-table th{padding:8px 10px;font-size:13px;text-align:left;white-space:nowrap;background:rgba(255,255,255,.025);border-bottom:1px solid var(--line);color:var(--muted);font-weight:800;letter-spacing:.02em}
+[data-theme="light"] .rd-guide-table th{background:#F1F5F9}
+.rd-guide-table td{padding:8px 10px;border-bottom:1px solid rgba(148,163,184,.10);font-size:14px;vertical-align:middle;white-space:nowrap}
+.rd-guide-table tr:last-child td{border-bottom:none}
+[data-theme="light"] .rd-guide-table td{border-bottom-color:rgba(15,23,42,.08)}
+.rd-guide-table td.rd-g-step{font-weight:800;color:var(--text);white-space:normal;line-height:1.4}
+.rd-guide-table td.rd-g-num{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.rd-guide-table td.rd-g-drop{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
+.rd-mini-track{display:block;height:10px;width:120px;border-radius:5px;background:rgba(148,163,184,.14);overflow:hidden;border:1px solid var(--line)}
+[data-theme="light"] .rd-mini-track{background:#E2E8F0}
+.rd-mini-fill{display:block;height:100%;background:linear-gradient(90deg,#60A5FA,#2DD4BF);border-radius:4px;min-width:2px}
+.rd-guide-table tr.is-worst td{background:rgba(225,29,72,.08)}
+[data-theme="light"] .rd-guide-table tr.is-worst td{background:#FFF1F4}
+.rd-guide-table tr.is-worst td.rd-g-drop{color:#FDA4AF;font-weight:900}
+[data-theme="light"] .rd-guide-table tr.is-worst td.rd-g-drop{color:#BE123C}
+.rd-g-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:13px;font-weight:900;background:rgba(225,29,72,.18);border:1px solid rgba(225,29,72,.4);color:#FDA4AF;margin-left:5px;white-space:nowrap}
+[data-theme="light"] .rd-g-badge{background:#FFE4E6;color:#BE123C;border-color:rgba(225,29,72,.3)}
+.rd-guide-worst{margin-top:9px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.55}
+.rd-table-hint{display:none;margin-top:6px;font-size:13px;font-weight:700;color:var(--dim)}
+
+/* ④ 신규 vs 재방문 */
+.rd-ret-stack{display:flex;height:30px;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);margin-bottom:10px}
+.rd-ret-seg{display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:900;white-space:nowrap;min-width:0;transition:width .25s ease;overflow:hidden}
+.rd-ret-new{background:linear-gradient(135deg,#60A5FA,#3B82F6);color:#fff}
+.rd-ret-old{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303}
+.rd-ret-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rd-ret-stat{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-width:0}
+[data-theme="light"] .rd-ret-stat{background:#F8FAFC;border-color:rgba(15,23,42,.10)}
+.rd-ret-stat .rd-rs-k{font-size:13.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:5px}
+.rd-ret-stat .rd-rs-v{font-size:25px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:2px}
+.rd-ret-stat .rd-rs-s{font-size:13px;color:var(--dim);font-weight:700;margin-top:1px}
+.rd-local-box{margin-top:11px;padding:10px 12px;border-radius:11px;border:1px dashed var(--line-2);background:rgba(96,165,250,.06);font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.6}
+[data-theme="light"] .rd-local-box{background:#EFF6FF;border-color:rgba(29,78,216,.28);color:#334155}
+.rd-local-box b{color:var(--text);font-weight:900}
+.rd-vid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+[data-theme="light"] .rd-vid{background:#FFFFFF}
+
+/* ⑤ 개선 힌트 */
+.rd-hint-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rd-hint-rule{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:900;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.45);color:#FCD34D;white-space:nowrap}
+[data-theme="light"] .rd-hint-rule{background:#FEF3C7;color:#92400E;border-color:rgba(180,83,9,.38)}
+.rd-hint-text{margin:0;padding:14px 15px;border-radius:13px;background:linear-gradient(135deg,rgba(225,29,72,.16),rgba(245,185,66,.10));border:1px solid rgba(245,185,66,.45);font-size:18px;font-weight:900;line-height:1.55;color:#FFF7E6;letter-spacing:-.01em}
+[data-theme="light"] .rd-hint-text{background:linear-gradient(135deg,#FFF3D6,#FFE7EA);border-color:rgba(180,83,9,.42);color:#3B1A08}
+.rd-hint-evidence{font-size:13.5px;font-weight:700;color:var(--dim);line-height:1.55}
+.rd-hint-evidence b{color:var(--muted)}
+.rd-hint-next{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.5}
+.rd-hint-next span{display:flex;gap:6px;align-items:flex-start}
+.rd-hint-next i{font-style:normal;flex:0 0 auto}
+
+@media (max-width:1100px){
+  .rd-main-grid{grid-template-columns:minmax(0,1fr)}
+  .rd-radar{max-width:420px}
+}
+@media (max-width:980px){
+  .rd-two-col{grid-template-columns:minmax(0,1fr)}
+  .rd-hot-grid{grid-template-columns:minmax(0,1fr)}
+  .rd-main-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:540px){
+  .rd-kpi .k-val{font-size:24px}
+  .rd-table-hint{display:block}
+  .rd-device-row{grid-template-columns:96px minmax(0,1fr)}
+  .rd-donut-wrap,.rd-donut{width:96px;height:96px}
+  .rd-ret-stack{height:26px}
+  .rd-ret-seg{font-size:13px}
+  .rd-hint-text{font-size:16.5px}
+  .rd-rank-val{min-width:46px;font-size:14.5px}
+  .rd-rank-share{min-width:40px}
+  .rd-hot-row{grid-template-columns:minmax(70px,.9fr) minmax(0,1.2fr) auto auto;gap:6px;font-size:13.5px}
+  .rd-fstep-overall{min-width:42px}
+  .rd-kpi-scope{font-size:13px}
+}
+/* ---------- 실시간 집계 모드 배지·안내 바 ---------- */
+.rd-live-badge{background:linear-gradient(135deg,#34D399,#059669);color:#022C22;border:1px solid rgba(16,185,129,.7);font-weight:900;font-size:14.5px;white-space:normal;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 rgba(4,80,60,.5);max-width:100%}
+[data-theme="light"] .rd-live-badge{background:linear-gradient(135deg,#A7F3D0,#34D399);color:#064E3B;border-color:rgba(5,150,105,.55)}
+.rd-live-badge.is-warn{background:linear-gradient(135deg,#FCA5A5,#DC2626);color:#3B0A0A;border-color:rgba(220,38,38,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(120,10,10,.45)}
+[data-theme="light"] .rd-live-badge.is-warn{background:linear-gradient(135deg,#FEE2E2,#FCA5A5);color:#7F1D1D;border-color:rgba(185,28,28,.45)}
+.rd-mode-bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:11px 15px;border-radius:12px;margin-bottom:14px;font-size:15px;font-weight:800;line-height:1.5}
+.rd-mode-bar.is-live{background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(5,150,105,.10));border:1px solid rgba(16,185,129,.55);color:#A7F3D0}
+[data-theme="light"] .rd-mode-bar.is-live{background:#ECFDF5;border-color:rgba(5,150,105,.42);color:#065F46}
+.rd-mode-bar.is-live.is-empty{background:linear-gradient(135deg,rgba(96,165,250,.20),rgba(16,185,129,.10));border-color:rgba(96,165,250,.55);color:#BFDBFE}
+[data-theme="light"] .rd-mode-bar.is-live.is-empty{background:#EFF6FF;border-color:rgba(37,99,235,.35);color:#1E3A8A}
+.rd-mode-bar.is-warn{background:linear-gradient(135deg,rgba(248,113,113,.22),rgba(220,38,38,.10));border:1px solid rgba(248,113,113,.55);color:#FECACA}
+[data-theme="light"] .rd-mode-bar.is-warn{background:#FEF2F2;border-color:rgba(185,28,28,.35);color:#7F1D1D}
+.rd-mode-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#10B981;color:#022C22;font-size:14px;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+.rd-mode-pill.is-warn{background:#DC2626;color:#FFF5F5}
+[data-theme="light"] .rd-mode-pill{background:#059669;color:#ECFDF5}
+[data-theme="light"] .rd-mode-pill.is-warn{background:#B91C1C;color:#FEF2F2}
+.rd-mode-btn{appearance:none;display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(0,0,0,.22);color:inherit;font-weight:800;font-size:14px;line-height:1.35;cursor:pointer;white-space:nowrap}
+.rd-mode-btn:hover{background:rgba(0,0,0,.34)}
+.rd-mode-btn:focus-visible{outline:2px solid #34D399;outline-offset:2px}
+[data-theme="light"] .rd-mode-btn{border-color:rgba(15,23,42,.22);background:#FFFFFF;color:#0F172A}
+[data-theme="light"] .rd-mode-btn:hover{background:#F1F5F9}
+.rd-mode-bar .rd-preview-sub{flex-basis:100%;font-size:13.5px;font-weight:700;color:var(--muted)}
+[data-theme="light"] .rd-mode-bar .rd-preview-sub{color:#475569}
+@media (max-width:640px){
+  .rd-mode-btn{font-size:13.5px;padding:4px 9px}
+  .rd-mode-bar{font-size:14px;padding:10px 12px}
+}
+
 </style>
 
 <script>
@@ -3781,6 +4021,7 @@ body::before{
         <button type="button" class="side-sub-btn" data-aisec="cfg" onclick="switchAiSection('cfg')">⚙️ 변수·설정</button>
         <button type="button" class="side-sub-btn" data-aisec="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑</button>
       </div>
+      <button class="side-btn" data-atab="10" onclick="switchAdminTab(10)"><span class="num">📡</span>고객 레이더</button>
       <button class="side-btn" data-atab="7" onclick="switchAdminTab(7)"><span class="num">📘</span>사용 설명서</button>
       <button class="side-btn" data-atab="8" onclick="switchAdminTab(8)"><span class="num">🔑</span>아이디 개설하기</button>
     </nav>
@@ -5126,6 +5367,218 @@ body::before{
         </div>
         </div>
       </section>
+
+      <!-- ===== ⑩ 고객 레이더 (실시간 집계 · redma_click_events) ===== -->
+      <section class="atab" id="atab-10" aria-labelledby="rdTitle">
+        <div class="a-head">
+          <div>
+            <h2 id="rdTitle">📡 고객 레이더</h2>
+            <p>홈페이지에서 유저가 가장 많이 클릭하는 메뉴·버튼·시간대를 한눈에 보고, 앞으로 어디를 먼저 키울지 정하는 데이터 화면입니다.</p>
+          </div>
+          <div class="a-head-actions">
+            <span class="badge rd-live-badge" id="rdModeBadge">⏳ 실시간 집계 불러오는 중…</span>
+          </div>
+        </div>
+
+        <div class="rd-mode-bar is-live" role="note" id="rdModeBar"><span class="rd-mode-pill">⏳ 불러오는 중</span><span>실시간 클릭 집계를 불러오고 있습니다…</span></div>
+
+        <div class="a-filters rd-filters">
+          <div class="a-filters-left">
+            <span class="rd-f-label">기간</span>
+            <div class="svc-tabs rd-seg" id="rdPeriodTabs" role="tablist" aria-label="집계 기간 선택">
+              <button type="button" class="svc-tab active" data-period="today" role="tab" aria-selected="true" onclick="radarSetPeriod('today')">오늘</button>
+              <button type="button" class="svc-tab" data-period="d7" role="tab" aria-selected="false" onclick="radarSetPeriod('d7')">최근 7일</button>
+              <button type="button" class="svc-tab" data-period="d30" role="tab" aria-selected="false" onclick="radarSetPeriod('d30')">최근 30일</button>
+            </div>
+          </div>
+          <div class="a-filters-right">
+            <span class="rd-f-label">기기</span>
+            <div class="svc-tabs rd-seg" id="rdDeviceTabs" role="tablist" aria-label="기기 필터 선택">
+              <button type="button" class="svc-tab active" data-device="all" role="tab" aria-selected="true" onclick="radarSetDevice('all')">전체</button>
+              <button type="button" class="svc-tab" data-device="pc" role="tab" aria-selected="false" onclick="radarSetDevice('pc')">PC</button>
+              <button type="button" class="svc-tab" data-device="mobile" role="tab" aria-selected="false" onclick="radarSetDevice('mobile')">모바일</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid rd-kpi-grid">
+          <div class="kpi k-red rd-kpi">
+            <div class="k-label">🖱️ 총 클릭 수 <span class="rd-kpi-scope" id="rdScopeTag">오늘 · 전체</span></div>
+            <div class="k-val" id="rdKpiClicks">–</div>
+            <div class="k-sub" id="rdKpiClicksSub">–</div>
+          </div>
+          <div class="kpi k-gold rd-kpi">
+            <div class="k-label">🥇 1위 인기 메뉴</div>
+            <div class="k-val" id="rdKpiTop">–</div>
+            <div class="k-sub" id="rdKpiTopSub">–</div>
+          </div>
+          <div class="kpi k-teal rd-kpi">
+            <div class="k-label">💳 유료·회원 전환율</div>
+            <div class="k-val" id="rdKpiConv">–</div>
+            <div class="k-sub" id="rdKpiConvSub">–</div>
+          </div>
+          <div class="kpi rd-kpi">
+            <div class="k-label">🔁 재방문(단골) 비중</div>
+            <div class="k-val" id="rdKpiReturn">–</div>
+            <div class="k-sub" id="rdKpiReturnSub">–</div>
+          </div>
+        </div>
+
+        <!-- 메인 차트 1: 메뉴별 클릭 순위 (레이더 + 막대 랭킹) -->
+        <div class="panel rd-panel" id="rdMainPanel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">📡 메뉴별 클릭 순위 <span class="rd-head-tag">레이더 + 막대 랭킹</span></div>
+              <div class="panel-sub">상단 메뉴 6개가 홈페이지에서 얼마나 클릭됐는지 — 클릭 수 · 비중 · <span id="rdDeltaLabel">전일 대비</span> 증감</div>
+            </div>
+            <span class="badge b-gray rd-mode-tag" data-kind="data">실시간 집계</span>
+          </div>
+          <div class="panel-body">
+            <div class="rd-main-grid">
+              <div class="rd-radar-wrap">
+                <svg id="rdRadarSvg" class="rd-radar" viewBox="0 0 440 344" role="img" aria-labelledby="rdRadarTitle rdRadarDesc"></svg>
+                <div class="rd-radar-legend" id="rdRadarLegend"><span><i></i>클릭 비중 (1위 메뉴 = 100% 기준)</span><span>· 오각형 안쪽으로 갈수록 적음</span></div>
+              </div>
+              <div class="rd-rank-list" id="rdRankList"></div>
+            </div>
+          </div>
+          <div class="panel-foot">※ 레이더 축은 6개 메뉴의 클릭 수를 1위 메뉴=100%로 놓고 비중을 표시한 모양입니다. 막대·숫자는 <b><span class="rd-src-word">실시간 집계</span></b>이며, <b>redma_click_events</b>(익명 클릭)를 집계한 값입니다.</div>
+        </div>
+
+        <!-- ① 전환율 퍼널 + ② 시간대 & 기기 비중 -->
+        <div class="rd-two-col">
+          <div class="panel rd-panel" id="rdFunnelPanel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">① 전환율 퍼널</div>
+                <div class="panel-sub">방문 → 예상지/분석 랭킹 클릭 → 로그인/회원가입 클릭 → 유료 픽 문의/구독 클릭</div>
+              </div>
+              <span class="badge b-gray rd-mode-tag" data-kind="data">실시간 집계</span>
+            </div>
+            <div class="panel-body">
+              <div class="rd-funnel" id="rdFunnel"></div>
+              <div class="rd-funnel-foot" id="rdFunnelFoot"></div>
+            </div>
+            <div class="panel-foot">※ 방문 = 익명 방문자 수, 나머지 = 해당 버튼·메뉴를 누른 방문자 수(같은 사람이 여러 번 눌러도 1명) 기준 <b><span class="rd-src-word">실시간 집계</span></b>입니다.</div>
+          </div>
+
+          <div class="panel rd-panel" id="rdTimePanel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">② 시간대 & 기기 비중</div>
+                <div class="panel-sub">경마 발주 전 <b>10:00~18:00</b> 집중 시간대와 PC·모바일 비중</div>
+              </div>
+              <span class="badge b-gray rd-mode-tag" data-kind="data">실시간 집계</span>
+            </div>
+            <div class="panel-body">
+              <div class="rd-hour-head">
+                <b>⏰ 시간대별 클릭</b>
+                <span id="rdHourPeak">–</span>
+              </div>
+              <div class="rd-hour-chart" id="rdHourChart" role="img" aria-label="시간대별 클릭 막대 (노란 테두리 = 10시~18시)"></div>
+              <div class="rd-hour-axis" id="rdHourAxis"></div>
+              <div class="rd-hour-note" id="rdHourNote">–</div>
+              <div class="rd-device-row">
+                <div class="rd-donut-wrap">
+                  <svg id="rdDeviceDonut" class="rd-donut" viewBox="0 0 120 120" role="img" aria-label="PC와 모바일 비중 도넛 차트"></svg>
+                  <div class="rd-donut-center" id="rdDonutCenter"></div>
+                </div>
+                <div class="rd-device-legend" id="rdDeviceLegend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ 세부 핫스팟 -->
+        <div class="panel rd-panel" id="rdHotspotPanel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">③ 세부 핫스팟</div>
+              <div class="panel-sub">예상지 내부 탭 · 수다 마방 활동 · 이용 안내 이탈 포인트</div>
+            </div>
+            <span class="badge b-gray rd-mode-tag" data-kind="data">실시간 집계</span>
+          </div>
+          <div class="panel-body">
+            <div class="rd-hot-grid">
+              <div class="rd-hot-card">
+                <div class="rd-hot-h">📰 예상지 내부 탭 <span class="rd-hot-total" id="rdPaperTotal">–</span></div>
+                <div class="rd-hot-bars" id="rdPaperTabs"></div>
+              </div>
+              <div class="rd-hot-card">
+                <div class="rd-hot-h">💬 수다 마방 활동 <span class="rd-hot-total" id="rdTalkTotal">–</span></div>
+                <div class="rd-hot-bars" id="rdTalkAct"></div>
+              </div>
+            </div>
+            <div class="rd-guide-wrap">
+              <div class="rd-hot-h">📘 이용 안내 이탈 포인트 <span class="rd-hot-total" id="rdGuideTotal">–</span></div>
+              <div class="rd-table-wrap">
+                <table class="rd-guide-table" id="rdGuideTable">
+                  <thead>
+                    <tr><th>단계</th><th>도달 인원</th><th>직전 단계 유지율</th><th>이탈률</th><th>흐름</th></tr>
+                  </thead>
+                  <tbody id="rdGuideBody"></tbody>
+                </table>
+              </div>
+              <div class="rd-table-hint">↔ 표를 좌우로 밀어서 이탈률·흐름까지 볼 수 있습니다</div>
+              <div class="rd-guide-worst" id="rdGuideWorst">–</div>
+            </div>
+          </div>
+          <div class="panel-foot">※ '마사회 교차경주' 탭은 2026-12-25 신설 탭으로, 어떤 탭이 실제로 많이 눌리는지 확인해 다음 개편에 반영합니다. 이용 안내 이탈 포인트는 안내 모달을 연 사람 대비 각 단계에 도달한 사람 수 기준 <b><span class="rd-src-word">실시간 집계</span></b>입니다.</div>
+        </div>
+
+        <!-- ④ 신규 vs 재방문 + ⑤ 오늘의 개선 힌트 -->
+        <div class="rd-two-col">
+          <div class="panel rd-panel" id="rdReturnPanel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">④ 신규 vs 재방문(단골) 비중</div>
+                <div class="panel-sub">개인정보 수집 없이 <b>localStorage 익명 방문자 ID</b> 기준으로 신규·재방문을 나눕니다</div>
+              </div>
+              <span class="badge b-gray rd-mode-tag" data-kind="data">실시간 집계</span>
+            </div>
+            <div class="panel-body">
+              <div class="rd-ret-stack" id="rdRetStack" role="img" aria-label="신규와 재방문 비중 누적 막대">
+                <div class="rd-ret-seg rd-ret-new" id="rdRetNew"><span id="rdRetNewLabel">–</span></div>
+                <div class="rd-ret-seg rd-ret-old" id="rdRetOld"><span id="rdRetOldLabel">–</span></div>
+              </div>
+              <div class="rd-ret-stats">
+                <div class="rd-ret-stat">
+                  <div class="rd-rs-k">🆕 신규 방문자</div>
+                  <div class="rd-rs-v" id="rdRetNewV">–</div>
+                  <div class="rd-rs-s" id="rdRetNewS">–</div>
+                </div>
+                <div class="rd-ret-stat">
+                  <div class="rd-rs-k">🔁 재방문(단골)</div>
+                  <div class="rd-rs-v" id="rdRetOldV">–</div>
+                  <div class="rd-rs-s" id="rdRetOldS">–</div>
+                </div>
+              </div>
+              <div class="rd-local-box" id="rdLocalVisitor">이 브라우저 익명 방문자 ID 확인 중…</div>
+            </div>
+            <div class="panel-foot">※ 개인정보(이름·전화번호·IP·쿠키 추적) 없이 브라우저 <b>localStorage</b>에 무작위 익명 ID만 저장합니다. 신규/재방문은 redma_click_events.visitor_id의 첫 방문일 기준으로 자동 계산합니다.</div>
+          </div>
+
+          <div class="panel rd-panel" id="rdHintPanel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title" id="rdHintTitle">⑤ 오늘의 개선 힌트</div>
+                <div class="panel-sub">수치를 바탕으로 <b>어느 버튼·메뉴를 먼저 손봐야 할지</b> 자동 규칙으로 한 줄 제안합니다</div>
+              </div>
+              <span class="badge b-gray rd-mode-tag" data-kind="hint">자동 규칙 · 실측</span>
+            </div>
+            <div class="panel-body">
+              <div class="rd-hint-top">
+                <span class="rd-hint-rule" id="rdHintRule">–</span>
+                <span class="badge b-gray" id="rdHintScope">오늘 · 전체 기준</span>
+              </div>
+              <p class="rd-hint-text" id="rdHintText">–</p>
+              <div class="rd-hint-evidence" id="rdHintEvidence">–</div>
+              <div class="rd-hint-next" id="rdHintNext"></div>
+            </div>
+            <div class="panel-foot">※ 규칙: 하락 메뉴(-5% 이하) 우선 점검 → 급성장 메뉴(+25% 이상) 집중 육성 → 전환 퍼널·이용 안내 이탈 순으로 자동 선택합니다. 같은 규칙이 <span class="rd-src-word">실시간 집계</span> 수치로 자동 갱신됩니다.</div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -5454,7 +5907,7 @@ function adminAiBtnClick(){
 }
 
 function openAdmin(tab){
-  tab = Math.min(9, Math.max(1, Number(tab) || 1));
+  tab = Math.min(10, Math.max(1, Number(tab) || 1));
   if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
     window.authPendingAdminTab = tab;
     if(typeof openAuth === 'function') openAuth('login', '🔐 ADMIN 콘솔은 관리자 계정(redma_profiles.role = admin)으로 로그인해야 열립니다.');
@@ -5476,7 +5929,7 @@ function closeAdmin(){
   goView(currentView);
 }
 function switchAdminTab(n, skipAutoLoad){
-  n = Math.min(9, Math.max(1, Number(n) || 1));
+  n = Math.min(10, Math.max(1, Number(n) || 1));
   $$('.atab').forEach(el => el.classList.toggle('active', el.id === 'atab-' + n));
   $$('#sideNav .side-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.atab) === n));
   if(n === 9){
@@ -5493,6 +5946,7 @@ function switchAdminTab(n, skipAutoLoad){
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
   if(n === 9 && typeof aiBoosterOnOpen === 'function') aiBoosterOnOpen();
+  if(n === 10 && typeof radarOnOpen === 'function') radarOnOpen();
 }
 
 /* ---------- hero carousel ---------- */
@@ -6579,6 +7033,7 @@ async function likeChat(id, btn, ev){
   var wasLiked = !!(SUPA.myLikes && SUPA.myLikes.has(num));
   var origLikes = Number(row.likes) || 0;
   var nextLiked = !wasLiked;
+  if(nextLiked){ try{ if(typeof trackRedmaClick === 'function') trackRedmaClick('talk.like', 'hotspot'); }catch(e){} }
   if(nextLiked) SUPA.myLikes.add(num); else SUPA.myLikes.delete(num);   // 낙관적 반영
   row.likes = Math.max(0, origLikes + (nextLiked ? 1 : -1));
   applyChatLikeUi(num, { burst: nextLiked, origin: btn || null, flashMsg: nextLiked });
@@ -6720,6 +7175,7 @@ async function submitChatMessage(body, replyTarget){
     if(data){
       const mapped = (typeof supaMapLounge === 'function') ? supaMapLounge(data) : data;
       if(!(SUPA.loungeRows || []).some(m => Number(m.id) === Number(mapped.id))) SUPA.loungeRows.push(mapped);
+      try{ if(typeof trackRedmaClick === 'function') trackRedmaClick(replyTarget ? 'talk.reply' : 'talk.msg', 'hotspot'); }catch(e){}
     }
     if(input) input.value = '';
     chatReplyTarget = null;
@@ -9782,6 +10238,7 @@ function openAuth(mode, msg){
   authMode = mode || (SUPA.session ? 'account' : 'login');
   authMsg = msg || '';
   authMsgOk = false;
+  try{ if(typeof trackRedmaClick === 'function' && !SUPA.session) trackRedmaClick(authMode === 'signup' ? 'auth.signup' : 'auth.login', 'funnel'); }catch(e){}
   const modal = document.getElementById('authModal');
   if(!modal) return;
   modal.hidden = false; modal.classList.add('open'); document.body.style.overflow = 'hidden';
@@ -9883,6 +10340,7 @@ function setAuthMode(m){
     renderAuth();
     return;
   }
+  if(m === 'signup'){ try{ if(typeof trackRedmaClick === 'function') trackRedmaClick('auth.signup', 'funnel'); }catch(e){} }
   authMode = m; authMsg = ''; authMsgOk = false; renderAuth();
 }
 let authBusy = false;
@@ -10053,6 +10511,7 @@ async function supaHandleSession(session){
 /* ---------- 이용 안내 모달 (사용자 매뉴얼) ---------- */
 function openGuide(){
   const m = document.getElementById('guideModal'); if(!m) return;
+  try{ if(typeof trackRedmaClick === 'function') trackRedmaClick('guide.open', 'guide'); }catch(e){}
   m.hidden = false; m.classList.add('open'); document.body.style.overflow = 'hidden';
   const body = document.getElementById('guideBody'); if(body) body.scrollTop = 0;
   const c = document.getElementById('guideClose'); if(c){ try{ c.focus({preventScroll:true}); }catch(e){} }
@@ -10261,6 +10720,7 @@ document.addEventListener('keydown', e => {
 
   window.paperMeet = function(meet){
     if(meet !== 'all' && meet !== 'cross' && meet !== '부경' && meet !== '제주') meet = 'all';
+    try{ if(typeof trackRedmaClick === 'function') trackRedmaClick(meet === 'all' ? 'tab.paper.all' : (meet === 'cross' ? 'tab.paper.cross' : (meet === '부경' ? 'tab.paper.bk' : 'tab.paper.jeju')), 'hotspot'); }catch(e){}
     state.meet = meet; state.active = null;
     var sheet = document.getElementById('paperSheet');
     if(sheet) sheet.setAttribute('data-paper-meet', meet);
@@ -10312,6 +10772,870 @@ document.addEventListener('keydown', e => {
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paperInit);
   else paperInit();
 })();
+</script>
+
+<script>
+/* =====================================================================
+ * 레드마 AI · 📡 고객 레이더 — 프론트 경량 훅 `trackRedmaClick()`
+ * =====================================================================
+ *  - 홈페이지에서 '익명 클릭 수'만 가볍게 수집 (개인정보 없음)
+ *      저장 항목: 무작위 익명 ID(rdr-XXXXXXXX) · 클릭 대상 · 기기(PC/모바일) · 시각 · 화면 해시태그
+ *      저장 안 함: 이름·전화번호·이메일·IP·위치·쿠키 추적
+ *  - 실패해도 홈페이지 이용에 영향 없음 (모두 try/catch, fire-and-forget)
+ *  - 2.5초 디바운스로 묶음 INSERT → 요청 수 최소화
+ *  - 대상: public.redma_click_events (anon/로그인 모두 INSERT만, SELECT는 관리자만)
+ * ===================================================================== */
+(function () {
+  var VID_KEY = 'redma_radar_vid_v1';
+  var ALLOW = /^(menu|tab|talk|auth|pay|guide|funnel|view)\.[a-z0-9_.]+$/;
+  var queue = [];
+  var timer = null;
+
+  function getVisitorId() {
+    try {
+      var id = localStorage.getItem(VID_KEY);
+      if (!id) {
+        id = 'rdr-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+        localStorage.setItem(VID_KEY, id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+
+  function getDevice() {
+    try { return window.matchMedia('(max-width: 820px)').matches ? 'mobile' : 'pc'; }
+    catch (e) { return 'pc'; }
+  }
+
+  function getPathTag() {
+    try { return ((location.hash || '#redma').replace(/^#\/?/, '') || 'redma').slice(0, 64); }
+    catch (e) { return 'redma'; }
+  }
+
+  function flush() {
+    timer = null;
+    if (!queue.length) return;
+    if (typeof sb === 'undefined' || !sb || typeof sb.from !== 'function') { queue = []; return; }
+    var rows = queue.splice(0, 20);         // 최대 20건 묶음 전송
+    try {
+      sb.from('redma_click_events').insert(rows).then(function () {}, function () {});
+    } catch (e) { /* 수집 실패는 조용히 무시 */ }
+    if (queue.length) { try { timer = setTimeout(flush, 400); } catch (e) {} }
+  }
+
+  /**
+   * trackRedmaClick(target, eventType)
+   *   target    : 'menu.paper' 등 (allowlist)
+   *   eventType : 'click'(기본) | 'hotspot' | 'funnel' | 'guide'
+   */
+  window.trackRedmaClick = function (target, eventType) {
+    try {
+      if (!target || !ALLOW.test(target)) return;
+      var vid = getVisitorId();
+      if (!vid) return;
+      queue.push({
+        visitor_id: vid,
+        event_type: eventType || 'click',
+        target: target,
+        device: getDevice(),
+        path: getPathTag()
+      });
+      if (queue.length >= 20) { clearTimeout(timer); flush(); return; }
+      clearTimeout(timer);
+      timer = setTimeout(flush, 2500);
+    } catch (e) { /* no-op */ }
+  };
+
+  // 화면 이탈 직전에 남은 큐 전송 시도 (실패해도 무시)
+  window.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden' && queue.length) { clearTimeout(timer); flush(); }
+  });
+
+  // 첫 진입을 '방문'으로 1회 기록 (새로고침해도 1회)
+  try {
+    if (!sessionStorage.getItem('redma_radar_visit_logged')) {
+      sessionStorage.setItem('redma_radar_visit_logged', '1');
+      window.trackRedmaClick('funnel.visit', 'funnel');
+    }
+  } catch (e) {}
+
+  /* ---------- 위임 클릭 수집: 상단 메뉴 6개 · 구독/무료체험 버튼 ---------- */
+  var VIEW_MENU = { redma: 'menu.redma', quant: 'menu.quant', japan: 'menu.jp', live: 'menu.paper', talk: 'menu.talk', ranking: 'menu.rank' };
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (!t.closest('#siteView')) return;                       // 공개 화면만 집계 (ADMIN 콘솔 제외)
+      var nav = t.closest('#siteNav .nav-btn');
+      if (nav) {
+        var v = nav.getAttribute('data-view') || '';
+        if (VIEW_MENU[v]) window.trackRedmaClick(VIEW_MENU[v], 'click');
+        else if (v === 'expert') window.trackRedmaClick('view.expert', 'click');
+        return;
+      }
+      var btn = t.closest('button, a, [role="button"]');
+      if (!btn) return;
+      var oc = btn.getAttribute('onclick') || '';
+      if (btn.id === 'rmPayBtn' || btn.id === 'rmConfirmBtn' || btn.id === 'buyConfirmBtn' || oc.indexOf('openBuyModal(') >= 0) {
+        window.trackRedmaClick('pay.subscribe', 'funnel');
+        return;
+      }
+      var txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt.length <= 24 && /무료\s*체험\s*신청|체험\s*신청|구독\s*안내/.test(txt)) {
+        window.trackRedmaClick('pay.inquiry', 'funnel');
+      }
+    } catch (err) {}
+  }, true);
+
+  /* ---------- 이용 안내 모달 단계별 도달 (스크롤로 제목이 보일 때 1회) ---------- */
+  (function bindGuideSteps() {
+    function bind() {
+      try {
+        var root = document.getElementById('guideBody');
+        if (!root || root.getAttribute('data-rd-guide-bound') === '1') return;
+        root.setAttribute('data-rd-guide-bound', '1');
+        if (!('IntersectionObserver' in window)) return;
+        var fired = {};
+        var steps = [
+          { id: 'guide.trial', re: /무료\s*체험/ },
+          { id: 'guide.pass', re: /패스/ },
+          { id: 'guide.login', re: /로그인\s*·\s*내\s*구독|회원가입\s*·\s*로그인/ },
+          { id: 'guide.faq', re: /자주\s*묻는\s*질문/ }
+        ];
+        var nodes = root.querySelectorAll('.gd-h, .gd-h4');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var txt = en.target.textContent || '';
+            steps.forEach(function (st) {
+              if (!fired[st.id] && st.re.test(txt)) {
+                fired[st.id] = 1;
+                try { window.trackRedmaClick(st.id, 'guide'); } catch (e2) {}
+              }
+            });
+          });
+        }, { root: root, threshold: 0.01 });
+        Array.prototype.forEach.call(nodes, function (n) { io.observe(n); });
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  })();
+})();
+</script>
+
+<script>
+/* ============ 📡 고객 레이더 (실시간 집계 + 예시 데이터 스위치) ============ */
+var RADAR_EXAMPLE_DATA = {"menus":["paper","talk","rank","jp","quant","redma"],"periods":{"today":{"pc":{"clicks":[880,560,610,420,340,370],"prev":[760,600,540,400,330,280],"funnel":[1010,650,210,51],"paperTabs":[450,140,190,100],"talkAct":[260,190,110],"guideReach":[384,252,142,86,40],"newVisitors":520,"hourly":[8,6,3,3,6,19,50,95,142,200,253,275,292,298,281,273,250,231,189,131,83,50,28,14],"returnVisitors":490},"mobile":{"clicks":[1260,1020,820,560,420,540],"prev":[1100,1090,740,520,400,330],"funnel":[1470,890,220,45],"paperTabs":[640,190,280,150],"talkAct":[430,350,240],"guideReach":[588,352,182,96,35],"newVisitors":890,"hourly":[23,12,7,4,12,31,62,112,174,263,348,394,417,421,402,386,355,324,286,224,158,108,62,35],"returnVisitors":580}},"d7":{"pc":{"clicks":[6120,4320,3980,2740,2310,2150],"prev":[5480,4180,3560,2550,2180,1490],"funnel":[6240,3860,1120,254],"paperTabs":[3120,980,1300,720],"talkAct":[1980,1460,880],"guideReach":[2360,1520,880,520,228],"newVisitors":2995,"hourly":[85,53,30,23,56,160,368,622,905,1282,1621,1791,1904,1923,1828,1772,1659,1565,1357,1018,716,471,264,147],"returnVisitors":3245},"mobile":{"clicks":[8940,7820,5940,4160,3210,3870],"prev":[8060,8140,5480,3900,3040,2460],"funnel":[9480,5720,1040,208],"paperTabs":[4520,1420,1900,1100],"talkAct":[3350,2700,1770],"guideReach":[3720,2140,1120,640,232],"newVisitors":5783,"hourly":[244,129,72,43,115,258,488,803,1205,1808,2410,2755,2898,2898,2783,2697,2525,2382,2210,1865,1406,976,603,367],"returnVisitors":3697}},"d30":{"pc":{"clicks":[24800,18300,15900,11000,9800,8100],"prev":[22700,18500,14800,10500,9400,6100],"funnel":[24800,14900,4350,940],"paperTabs":[12300,3900,5200,3400],"talkAct":[8100,6100,4100],"guideReach":[9300,5900,3300,1900,810],"newVisitors":11408,"hourly":[564,338,201,145,363,846,1692,2578,3626,4995,6284,6929,7332,7412,7090,6848,6446,6123,5479,4351,3303,2417,1531,1007],"returnVisitors":13392},"mobile":{"clicks":[36800,33400,24600,16800,13600,14200],"prev":[33200,34400,22900,15900,12900,9500],"funnel":[39600,23100,3800,690],"paperTabs":[18300,5900,7800,4800],"talkAct":[14300,11500,7600],"guideReach":[14900,8400,4300,2300,830],"newVisitors":23900,"hourly":[1604,898,513,321,706,1347,2309,3464,5004,7185,9366,10649,11291,11291,10777,10392,9751,9238,8853,7826,6287,4747,3272,2309],"returnVisitors":15700}}}};
+var RADAR_DATA = null;
+var RADAR_MODE = 'live';   // 'live' = redma_click_events 실시간 집계 | 'example' = 내장 예시 데이터(실측 아님)
+var RADAR_LIVE = {state:'idle', total:0, data:null, loadedAt:null, error:null};
+var RADAR_SRC_WORD = '실시간 집계';
+var RADAR_MENUS = [
+  {key:'paper', name:'예상지', icon:'📰', color:'#FF3D64'},
+  {key:'talk', name:'수다 마방', icon:'💬', color:'#F5B942'},
+  {key:'rank', name:'분석 랭킹', icon:'📊', color:'#60A5FA'},
+  {key:'jp', name:'일경 픽', icon:'🇯🇵', color:'#2DD4BF'},
+  {key:'quant', name:'퀀트매니저', icon:'🏆', color:'#A78BFA'},
+  {key:'redma', name:'레드마AI', icon:'🤖', color:'#FB7185'}
+];
+var RADAR_PERIOD_LABEL = {today:'오늘', d7:'최근 7일', d30:'최근 30일'};
+var RADAR_DELTA_LABEL = {today:'전일 대비', d7:'전주 대비', d30:'전월 대비'};
+var RADAR_PREV_WORD = {today:'전일', d7:'지난주', d30:'지난달'};
+var RADAR_DEVICE_LABEL = {all:'전체', pc:'PC', mobile:'모바일'};
+var RADAR_FUNNEL_STEPS = [
+  {name:'방문', icon:'👥'},
+  {name:'예상지/분석 랭킹 클릭', icon:'📰'},
+  {name:'로그인/회원가입 클릭', icon:'🔑'},
+  {name:'유료 픽 문의/구독 클릭', icon:'💳'}
+];
+var RADAR_GUIDE_STEPS = ['이용 안내 열기','1일 무료 체험 안내','유료 패스(5경주) 안내','자주 묻는 질문','로그인·회원가입 버튼 클릭'];
+var RADAR_STATE = {period:'today', device:'all'};
+var RADAR_LOCAL = null;
+var RADAR_TOUCHED = false;
+
+function radarNum(n){ return (Math.round(Number(n) || 0)).toLocaleString('ko-KR'); }
+function radarSigned(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }
+function radarDeltaInfo(cur, prev){
+  if(!prev) return {pct:0, cls:'flat', arrow:'–'};
+  var pct = (cur - prev) / prev * 100;
+  var cls = pct > 0.05 ? 'up' : (pct < -0.05 ? 'down' : 'flat');
+  return {pct:pct, cls:cls, arrow: cls === 'up' ? '▲' : (cls === 'down' ? '▼' : '–')};
+}
+function radarDeltaBadge(cur, prev){
+  var d = radarDeltaInfo(cur, prev);
+  return '<span class="rd-delta ' + d.cls + '">' + d.arrow + ' ' + Math.abs(d.pct).toFixed(1) + '%</span>';
+}
+function radarSetHtml(id, html){ var el = document.getElementById(id); if(el) el.innerHTML = html; }
+function radarSetText(id, txt){ var el = document.getElementById(id); if(el) el.textContent = txt; }
+
+/* 기간·기기 필터에 맞춰 PC + 모바일을 합산 */
+function radarMerge(period, device){
+  var P = (RADAR_DATA && RADAR_DATA.periods && RADAR_DATA.periods[period]) || {};
+  var devs = device === 'all' ? ['pc','mobile'] : [device];
+  var out = {clicks:[0,0,0,0,0,0], prev:[0,0,0,0,0,0], funnel:[0,0,0,0], paperTabs:[0,0,0,0], talkAct:[0,0,0], guideReach:[0,0,0,0,0], newVisitors:0, returnVisitors:0, hourly:[], visitsByDevice:{}};
+  for(var h = 0; h < 24; h++) out.hourly.push(0);
+  devs.forEach(function(dv){
+    var d = P[dv];
+    if(!d) return;
+    for(var i = 0; i < 6; i++){ out.clicks[i] += d.clicks[i]; out.prev[i] += d.prev[i]; }
+    for(var j = 0; j < 4; j++){ out.funnel[j] += d.funnel[j]; out.paperTabs[j] += d.paperTabs[j]; }
+    for(var k = 0; k < 3; k++) out.talkAct[k] += d.talkAct[k];
+    for(var g = 0; g < 5; g++) out.guideReach[g] += d.guideReach[g];
+    for(var hh = 0; hh < 24; hh++) out.hourly[hh] += d.hourly[hh];
+    out.newVisitors += d.newVisitors;
+    out.returnVisitors += d.returnVisitors;
+    out.visitsByDevice[dv] = d.funnel[0];
+  });
+  out.total = out.clicks.reduce(function(a,b){ return a + b; }, 0);
+  out.prevTotal = out.prev.reduce(function(a,b){ return a + b; }, 0);
+  return out;
+}
+
+/* 메뉴별 클릭 비중 레이더 (SVG) */
+function radarRadarMarkup(m){
+  var cx = 220, cy = 172, R = 98, n = 6;
+  var maxC = Math.max.apply(null, m.clicks) || 1;
+  var s = '';
+  s += '<title id="rdRadarTitle">메뉴별 클릭 비중 레이더 (' + RADAR_SRC_WORD + ')</title>';
+  s += '<desc id="rdRadarDesc">' + RADAR_SRC_WORD + ' 기준 상단 메뉴 6개의 클릭 비중을 1위 메뉴=100% 기준으로 표시한 레이더 차트입니다.</desc>';
+  s += '<defs><radialGradient id="rdAreaGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF3D64" stop-opacity="0.46"/><stop offset="100%" stop-color="#FF3D64" stop-opacity="0.12"/></radialGradient></defs>';
+  [0.25, 0.5, 0.75, 1].forEach(function(rr){
+    var pts = [];
+    for(var i = 0; i < n; i++){
+      var a = -Math.PI / 2 + i * Math.PI / 3;
+      pts.push((cx + Math.cos(a) * R * rr).toFixed(1) + ',' + (cy + Math.sin(a) * R * rr).toFixed(1));
+    }
+    s += '<polygon class="rd-ring" points="' + pts.join(' ') + '"/>';
+  });
+  for(var i2 = 0; i2 < n; i2++){
+    var a2 = -Math.PI / 2 + i2 * Math.PI / 3;
+    s += '<line class="rd-spoke" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a2) * R).toFixed(1) + '" y2="' + (cy + Math.sin(a2) * R).toFixed(1) + '"/>';
+  }
+  var dpts = [];
+  for(var i3 = 0; i3 < n; i3++){
+    var a3 = -Math.PI / 2 + i3 * Math.PI / 3;
+    var rr3 = R * (m.clicks[i3] / maxC);
+    dpts.push((cx + Math.cos(a3) * rr3).toFixed(1) + ',' + (cy + Math.sin(a3) * rr3).toFixed(1));
+  }
+  s += '<polygon class="rd-area" points="' + dpts.join(' ') + '"/>';
+  for(var i4 = 0; i4 < n; i4++){
+    var a4 = -Math.PI / 2 + i4 * Math.PI / 3;
+    var rr4 = R * (m.clicks[i4] / maxC);
+    s += '<circle class="rd-dot" cx="' + (cx + Math.cos(a4) * rr4).toFixed(1) + '" cy="' + (cy + Math.sin(a4) * rr4).toFixed(1) + '" r="4.5"/>';
+  }
+  for(var i5 = 0; i5 < n; i5++){
+    var menu = RADAR_MENUS[i5];
+    var a5 = -Math.PI / 2 + i5 * Math.PI / 3;
+    var lx = cx + Math.cos(a5) * (R + 18);
+    var ly = cy + Math.sin(a5) * (R + 18);
+    var cosv = Math.cos(a5), sinv = Math.sin(a5);
+    var anchor = Math.abs(cosv) < 0.15 ? 'middle' : (cosv > 0 ? 'start' : 'end');
+    var nameY = ly + (sinv < -0.6 ? -4 : (sinv > 0.6 ? 4 : 2));
+    var valY = nameY + 17;
+    s += '<text class="rd-axis-name" x="' + lx.toFixed(1) + '" y="' + nameY.toFixed(1) + '" text-anchor="' + anchor + '">' + menu.icon + ' ' + menu.name + '</text>';
+    s += '<text class="rd-axis-val" x="' + lx.toFixed(1) + '" y="' + valY.toFixed(1) + '" text-anchor="' + anchor + '">' + radarNum(m.clicks[i5]) + ' · ' + radarShare(m.clicks[i5], m.total).toFixed(1) + '%</text>';
+  }
+  return s;
+}
+
+/* 막대 랭킹 리스트 */
+function radarRankMarkup(m){
+  var maxC = Math.max.apply(null, m.clicks) || 1;
+  var order = RADAR_MENUS.map(function(_, i){ return i; }).sort(function(a, b){ return m.clicks[b] - m.clicks[a]; });
+  return order.map(function(i, pos){
+    var menu = RADAR_MENUS[i];
+    var c = m.clicks[i], share = m.total ? (c / m.total * 100) : 0;
+    var d = radarDeltaInfo(c, m.prev[i]);
+    var w = Math.max(3, c / maxC * 100);
+    return '<div class="rd-rank-item' + (pos === 0 ? ' is-top' : '') + '" data-menu="' + menu.key + '" data-clicks="' + c + '">'
+      + '<div class="rd-rank-top"><span class="rd-rank-no">' + (pos + 1) + '</span><span class="rd-rank-name">' + menu.icon + ' ' + menu.name + '</span>'
+      + '<span class="rd-rank-delta"><span class="rd-delta ' + d.cls + '">' + d.arrow + ' ' + Math.abs(d.pct).toFixed(1) + '%</span></span></div>'
+      + '<div class="rd-rank-bar-row"><span class="rd-rank-track"><span class="rd-rank-fill" style="width:' + w.toFixed(1) + '%;background:' + menu.color + '"></span></span>'
+      + '<span class="rd-rank-val">' + radarNum(c) + '</span><span class="rd-rank-share">' + share.toFixed(1) + '%</span></div>'
+      + '</div>';
+  }).join('');
+}
+
+/* ① 전환율 퍼널 */
+function radarFunnelMarkup(m){
+  var v = m.funnel[0] || 1;
+  var html = '';
+  for(var i = 0; i < 4; i++){
+    var c = m.funnel[i];
+    var overall = c / v * 100;
+    var stepConv = i === 0 ? 100 : (m.funnel[i - 1] ? c / m.funnel[i - 1] * 100 : 0);
+    var w = Math.max(3, overall);
+    html += '<div class="rd-fstep rd-fstep-' + (i + 1) + '">'
+      + '<div class="rd-fstep-head"><span class="rd-fstep-no">' + (i + 1) + '</span><span class="rd-fstep-name">' + RADAR_FUNNEL_STEPS[i].icon + ' ' + RADAR_FUNNEL_STEPS[i].name + '</span>'
+      + '<span class="rd-fstep-count">' + radarNum(c) + '명</span><span class="rd-fstep-overall">' + overall.toFixed(1) + '%</span></div>'
+      + '<span class="rd-fstep-track"><span class="rd-fstep-fill" style="width:' + w.toFixed(1) + '%"></span></span>'
+      + '<div class="rd-fstep-meta">' + (i === 0 ? '전체 방문 시작점 (100%)' : '직전 단계 전환율 ' + stepConv.toFixed(1) + '% · 방문 대비 ' + overall.toFixed(1) + '%') + '</div>'
+      + '</div>';
+  }
+  return html;
+}
+function radarWorstFunnel(m){
+  var worst = {i:1, drop:0};
+  for(var i = 1; i < 4; i++){
+    if(!m.funnel[i - 1]) continue;
+    var d = (1 - m.funnel[i] / m.funnel[i - 1]) * 100;
+    if(d > worst.drop) worst = {i:i, drop:d};
+  }
+  return worst;
+}
+
+/* ② 시간대 히트 바 */
+function radarHourMarkup(m){
+  var maxH = Math.max.apply(null, m.hourly) || 1;
+  var peak = 0, peakV = -1, bandSum = 0;
+  for(var h = 0; h < 24; h++){
+    if(m.hourly[h] > peakV){ peakV = m.hourly[h]; peak = h; }
+    if(h >= 10 && h <= 17) bandSum += m.hourly[h];
+  }
+  var html = '', axis = '';
+  for(var h2 = 0; h2 < 24; h2++){
+    var v = m.hourly[h2];
+    var ratio = v / maxH;
+    var hgt = Math.max(2, ratio * 100);
+    var alpha = (0.24 + 0.76 * ratio).toFixed(2);
+    var band = (h2 >= 10 && h2 <= 17);
+    html += '<div class="rd-hour-col' + (band ? ' is-peak' : '') + '" data-hour="' + h2 + '" title="' + h2 + '시 · ' + radarNum(v) + '클릭 (' + (m.total ? (v / m.total * 100).toFixed(1) : '0') + '%)">'
+      + '<span class="rd-hour-bar" style="height:' + hgt.toFixed(1) + '%;background:rgba(225,29,72,' + alpha + ')"></span></div>';
+    axis += '<span>' + ((h2 % 3 === 0 || h2 === 23) ? h2 : '') + '</span>';
+  }
+  return {html:html, axis:axis, peak:peak, peakV:peakV, bandPct: m.total ? bandSum / m.total * 100 : 0};
+}
+
+/* ② 기기 도넛 */
+function radarDeviceBars(period){
+  var P = (RADAR_DATA.periods[period]) || {};
+  var pc = P.pc ? P.pc.clicks.reduce(function(a,b){ return a + b; }, 0) : 0;
+  var mo = P.mobile ? P.mobile.clicks.reduce(function(a,b){ return a + b; }, 0) : 0;
+  return {pc:pc, mobile:mo, total: pc + mo || 1,
+    pcVisits: P.pc ? P.pc.funnel[0] : 0, mobileVisits: P.mobile ? P.mobile.funnel[0] : 0};
+}
+function radarDeviceMarkup(period, device){
+  var b = radarDeviceBars(period);
+  var pcShare = b.pc / b.total * 100, moShare = 100 - pcShare;
+  var C = 2 * Math.PI * 42;
+  var pcLen = C * pcShare / 100, moLen = C * moShare / 100;
+  var svg = '<circle class="rd-donut-track" cx="60" cy="60" r="42"/>'
+    + '<circle class="rd-donut-pc' + (device === 'mobile' ? ' is-dim' : '') + '" cx="60" cy="60" r="42" stroke-dasharray="' + pcLen.toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 60 60)"/>'
+    + '<circle class="rd-donut-mo' + (device === 'pc' ? ' is-dim' : '') + '" cx="60" cy="60" r="42" stroke-dasharray="' + moLen.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-pcLen).toFixed(1) + '" transform="rotate(-90 60 60)"/>';
+  var center;
+  if(device === 'pc') center = '<b>' + pcShare.toFixed(1) + '%</b><span>PC 선택</span>';
+  else if(device === 'mobile') center = '<b>' + moShare.toFixed(1) + '%</b><span>모바일 선택</span>';
+  else center = '<b>' + moShare.toFixed(1) + '%</b><span>모바일</span>';
+  var legend = ''
+    + '<div class="rd-dev-item' + (device === 'pc' ? ' is-sel' : '') + '" data-dev="pc"><span class="rd-dev-dot" style="background:#60A5FA"></span><b>💻 PC</b><span class="rd-dev-num">' + radarNum(b.pc) + ' · ' + pcShare.toFixed(1) + '%</span><small>방문 ' + radarNum(b.pcVisits) + '명</small></div>'
+    + '<div class="rd-dev-item' + (device === 'mobile' ? ' is-sel' : '') + '" data-dev="mobile"><span class="rd-dev-dot" style="background:#F5B942"></span><b>📱 모바일</b><span class="rd-dev-num">' + radarNum(b.mobile) + ' · ' + moShare.toFixed(1) + '%</span><small>방문 ' + radarNum(b.mobileVisits) + '명</small></div>'
+    + '<div class="rd-hour-note">' + (device === 'all'
+        ? '기기 필터 <b>전체</b> — PC와 모바일을 합산한 기준입니다.'
+        : '기기 필터 <b>' + RADAR_DEVICE_LABEL[device] + ' 선택됨</b> — 레이더·KPI·퍼널·시간대가 ' + RADAR_DEVICE_LABEL[device] + ' 기준으로 바뀝니다.') + '</div>';
+  return {svg:svg, center:center, legend:legend};
+}
+
+/* ③ 세부 핫스팟 */
+function radarHotBars(values, names){
+  var total = values.reduce(function(a,b){ return a + b; }, 0) || 1;
+  var max = Math.max.apply(null, values) || 1;
+  return values.map(function(v, i){
+    return '<div class="rd-hot-row" data-idx="' + i + '" data-val="' + v + '"><span class="rd-hot-name">' + names[i] + '</span>'
+      + '<span class="rd-hot-track"><span class="rd-hot-fill" style="width:' + Math.max(3, v / max * 100).toFixed(1) + '%"></span></span>'
+      + '<span class="rd-hot-val">' + radarNum(v) + '</span><span class="rd-hot-share">' + (v / total * 100).toFixed(1) + '%</span></div>';
+  }).join('');
+}
+function radarGuideStats(m){
+  var g = m.guideReach, base = g[0] || 1;
+  var worstIdx = 1, worstDrop = -1;
+  for(var i = 1; i < g.length; i++){
+    if(!g[i - 1]) continue;
+    var dr = (1 - g[i] / g[i - 1]) * 100;
+    if(dr > worstDrop){ worstDrop = dr; worstIdx = i; }
+  }
+  var rows = g.map(function(v, i2){
+    var keep = i2 === 0 ? 100 : (g[i2 - 1] ? v / g[i2 - 1] * 100 : 0);
+    var drop = i2 === 0 ? 0 : 100 - keep;
+    var w = Math.max(2, v / base * 100);
+    var worst = i2 === worstIdx;
+    return '<tr' + (worst ? ' class="is-worst"' : '') + ' data-step="' + i2 + '">'
+      + '<td class="rd-g-step">' + (i2 + 1) + '. ' + RADAR_GUIDE_STEPS[i2] + (worst ? '<span class="rd-g-badge">최대 이탈</span>' : '') + '</td>'
+      + '<td class="rd-g-num">' + radarNum(v) + '명</td>'
+      + '<td class="rd-g-num">' + (i2 === 0 ? '—' : keep.toFixed(1) + '%') + '</td>'
+      + '<td class="rd-g-drop">' + (i2 === 0 ? '—' : '-' + drop.toFixed(1) + '%') + '</td>'
+      + '<td><span class="rd-mini-track"><span class="rd-mini-fill" style="width:' + w.toFixed(1) + '%"></span></span></td></tr>';
+  }).join('');
+  return {rows:rows, worstIdx:worstIdx, worstDrop:worstDrop, base:base};
+}
+
+/* ④ localStorage 익명 방문자 ID (개인정보 없음) */
+function radarTouchVisitor(){
+  var res = {id:null, visits:0, returning:false, supported:true};
+  try{
+    var KEY_ID = 'redma_radar_vid_v1', KEY_V = 'redma_radar_visit_v1';
+    var id = localStorage.getItem(KEY_ID);
+    if(!id){
+      id = 'rdr-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+      localStorage.setItem(KEY_ID, id);
+      localStorage.setItem(KEY_V, '1');
+      res.visits = 1; res.returning = false;
+    } else {
+      var v = parseInt(localStorage.getItem(KEY_V) || '0', 10) || 0;
+      v += 1;
+      localStorage.setItem(KEY_V, String(v));
+      res.visits = v; res.returning = v > 1;
+    }
+    res.id = id;
+  }catch(e){ res.supported = false; }
+  RADAR_LOCAL = res;
+  return res;
+}
+function radarLocalBoxHtml(){
+  var L = RADAR_LOCAL;
+  if(!L || !L.supported) return 'localStorage를 사용할 수 없어 이 브라우저의 익명 방문자 ID를 만들지 못했습니다.';
+  if(L.returning){
+    return '이 브라우저 익명 ID <span class="rd-vid">' + L.id + '</span> · <b>재방문 ' + L.visits + '회째 (단골)</b> — 같은 브라우저로 다시 열면 재방문으로 셉니다.';
+  }
+  return '이 브라우저 익명 ID <span class="rd-vid">' + L.id + '</span> · <b>신규 방문 1회째</b> — 새로고침·재방문하면 재방문(단골)으로 바뀝니다.';
+}
+
+/* ⑤ 오늘의 개선 힌트 — 자동 규칙 */
+function radarHint(m, period, device){
+  var dl = RADAR_DELTA_LABEL[period];
+  var pw = RADAR_PREV_WORD[period];
+  var title = period === 'today' ? '오늘의 개선 힌트' : (period === 'd7' ? '이번 주 개선 힌트' : '이번 달 개선 힌트');
+  if(!m.total){
+    return {title:title, rule:'집계 대기',
+      text: (RADAR_MODE === 'example' ? '예시 데이터에도 클릭이 없습니다.' : '아직 누적된 클릭이 없습니다 — 실데이터 수집을 시작했습니다. 손님들이 사이트를 누르면 여기에 개선 힌트가 자동으로 표시됩니다.'),
+      evidenceHtml:'근거 · 누적 클릭 0건', nextHtml:''};
+  }
+  var stats = RADAR_MENUS.map(function(menu, i){
+    return {menu:menu, i:i, cur:m.clicks[i], prev:m.prev[i],
+      pct: m.prev[i] ? (m.clicks[i] - m.prev[i]) / m.prev[i] * 100 : 0,
+      share: m.total ? m.clicks[i] / m.total * 100 : 0};
+  });
+  var wf = radarWorstFunnel(m);
+  var gs = radarGuideStats(m);
+  var nextHtml = '<span><i>👀</i>함께 볼 것 · 퍼널 가장 큰 이탈: <b>' + RADAR_FUNNEL_STEPS[wf.i - 1].name + ' → ' + RADAR_FUNNEL_STEPS[wf.i].name + '</b> (-' + wf.drop.toFixed(1) + '%)</span>'
+    + '<span><i>👀</i>함께 볼 것 · 이용 안내 <b>' + RADAR_GUIDE_STEPS[gs.worstIdx] + '</b> 단계 이탈 (-' + gs.worstDrop.toFixed(1) + '%)</span>';
+
+  /* 규칙 1 — 하락 메뉴(-5% 이하) 우선 점검 */
+  var falling = stats.filter(function(s){ return s.pct <= -5; }).sort(function(a, b){ return a.pct - b.pct; })[0];
+  if(falling){
+    var fm = falling.menu, fText, fEv;
+    if(fm.key === 'talk'){
+      var replyShare = m.clicks[1] ? m.talkAct[0] / m.clicks[1] * 100 : 0;
+      fText = fm.icon + ' 수다 마방 클릭이 ' + dl + ' ' + radarSigned(falling.pct) + ' 줄었습니다 — 가장 많이 누르는 답글 버튼(' + replyShare.toFixed(1) + '%)을 목록 위에 더 눈에 띄게 배치해 보세요.';
+      fEv = '근거 · 수다 마방 ' + radarNum(falling.cur) + '클릭 (' + pw + ' ' + radarNum(falling.prev) + ' → ' + radarSigned(falling.pct) + ') · 답글 ' + radarNum(m.talkAct[0]) + ' / 좋아요 ' + radarNum(m.talkAct[1]) + ' / 메시지 ' + radarNum(m.talkAct[2]);
+    } else {
+      fText = fm.icon + ' ' + fm.name + ' 클릭이 ' + dl + ' ' + radarSigned(falling.pct) + ' 줄었습니다 — ' + fm.name + ' 첫 화면 진입 버튼과 안내를 먼저 손보세요.';
+      fEv = '근거 · ' + fm.name + ' ' + radarNum(falling.cur) + '클릭 (' + pw + ' ' + radarNum(falling.prev) + ' → ' + radarSigned(falling.pct) + ')';
+    }
+    return {title:title, rule:'하락 메뉴 우선 점검', text:fText, evidenceHtml:fEv, nextHtml:nextHtml};
+  }
+
+  /* 규칙 2 — 급성장 메뉴(+25% 이상, 비중 8% 이상) 집중 육성 */
+  var rising = stats.filter(function(s){ return s.pct >= 25 && s.share >= 8; }).sort(function(a, b){ return b.pct - a.pct; })[0];
+  if(rising){
+    var topMenu = stats.slice().sort(function(a, b){ return b.cur - a.cur; })[0];
+    var rEv = '근거 · ' + rising.menu.name + ' ' + radarNum(rising.cur) + '클릭 (' + pw + ' ' + radarNum(rising.prev) + ' → ' + radarSigned(rising.pct) + ', 비중 ' + rising.share.toFixed(1) + '%)'
+      + ' · 1위 ' + topMenu.menu.name + ' ' + radarNum(topMenu.cur) + ' (' + radarSigned(topMenu.pct) + ')';
+    return {title:title, rule:'급성장 메뉴 집중 육성',
+      text: rising.menu.icon + ' ' + rising.menu.name + ' 클릭이 ' + dl + ' ' + radarSigned(rising.pct) + '로 가장 크게 늘었습니다 — 첫 화면 노출과 안내를 키워 이 흐름을 이어가세요.',
+      evidenceHtml:rEv, nextHtml:nextHtml};
+  }
+
+  /* 규칙 3 — 전환 퍼널 가장 큰 이탈 */
+  var fromName = RADAR_FUNNEL_STEPS[wf.i - 1].name, toName = RADAR_FUNNEL_STEPS[wf.i].name;
+  var top3 = stats.slice().sort(function(a, b){ return b.cur - a.cur; })[0];
+  return {title:title, rule:'전환 퍼널 이탈 점검',
+    text:'🚪 "' + fromName + '"에서 "' + toName + '" 단계로 넘어가지 않는 비율이 ' + wf.drop.toFixed(1) + '%입니다 — 해당 화면의 버튼 위치와 문구를 먼저 손보세요.',
+    evidenceHtml:'근거 · 방문 ' + radarNum(m.funnel[0]) + '명 → ' + fromName + ' ' + radarNum(m.funnel[wf.i - 1]) + '명 → ' + toName + ' ' + radarNum(m.funnel[wf.i]) + '명 · 1위 메뉴 ' + top3.menu.name + ' ' + radarNum(top3.cur) + '클릭',
+    nextHtml:nextHtml};
+}
+
+function radarOnOpen(){
+  if(!RADAR_TOUCHED){ RADAR_TOUCHED = true; radarTouchVisitor(); }
+  RADAR_MODE = 'live';
+  radarRender();
+  radarLoadLive();
+}
+function radarSetPeriod(p){
+  if(!RADAR_PERIOD_LABEL[p]) return;
+  RADAR_STATE.period = p;
+  Array.prototype.forEach.call(document.querySelectorAll('#rdPeriodTabs .svc-tab'), function(b){
+    var on = b.getAttribute('data-period') === p;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  radarRender();
+}
+function radarSetDevice(d){
+  if(!RADAR_DEVICE_LABEL[d]) return;
+  RADAR_STATE.device = d;
+  Array.prototype.forEach.call(document.querySelectorAll('#rdDeviceTabs .svc-tab'), function(b){
+    var on = b.getAttribute('data-device') === d;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  radarRender();
+}
+
+function radarRender(){
+  RADAR_DATA = radarActiveData();
+  RADAR_SRC_WORD = (RADAR_MODE === 'example') ? '예시 데이터' : '실시간 집계';
+  radarRenderModeBar();
+  if(!RADAR_DATA || !document.getElementById('rdKpiClicks')) return;
+  var period = RADAR_STATE.period, device = RADAR_STATE.device;
+  var m = radarMerge(period, device);
+  var pl = RADAR_PERIOD_LABEL[period], dvLabel = RADAR_DEVICE_LABEL[device];
+  var dLabel = RADAR_DELTA_LABEL[period];
+  var P = RADAR_DATA.periods[period] || {};
+
+  radarSetText('rdScopeTag', pl + ' · ' + dvLabel);
+  radarSetText('rdDeltaLabel', dLabel);
+
+  /* KPI 4칸 */
+  var pcClicks = P.pc ? P.pc.clicks.reduce(function(a,b){ return a + b; }, 0) : 0;
+  var moClicks = P.mobile ? P.mobile.clicks.reduce(function(a,b){ return a + b; }, 0) : 0;
+  var splitTxt = device === 'all' ? ('PC ' + radarNum(pcClicks) + ' · 모바일 ' + radarNum(moClicks)) : (dvLabel + '만 집계');
+  radarSetHtml('rdKpiClicks', radarNum(m.total));
+  radarSetHtml('rdKpiClicksSub', radarDeltaBadge(m.total, m.prevTotal) + ' ' + dLabel + ' · ' + splitTxt);
+
+  var order = RADAR_MENUS.map(function(_, i){ return i; }).sort(function(a, b){ return m.clicks[b] - m.clicks[a]; });
+  var top = RADAR_MENUS[order[0]];
+  var topCur = m.clicks[order[0]], topPrev = m.prev[order[0]];
+  if(m.total){
+    radarSetHtml('rdKpiTop', '<span class="rd-kpi-emoji">' + top.icon + '</span> ' + top.name);
+    radarSetHtml('rdKpiTopSub', radarNum(topCur) + '클릭 · 비중 ' + radarShare(topCur, m.total).toFixed(1) + '% · ' + dLabel + ' ' + radarSigned(topPrev ? (topCur - topPrev) / topPrev * 100 : 0));
+  } else {
+    radarSetHtml('rdKpiTop', '–');
+    radarSetHtml('rdKpiTopSub', '아직 클릭이 없습니다');
+  }
+
+  var conv = m.funnel[0] ? m.funnel[3] / m.funnel[0] * 100 : 0;
+  var convPlus = m.funnel[0] ? (m.funnel[2] + m.funnel[3]) / m.funnel[0] * 100 : 0;
+  radarSetHtml('rdKpiConv', conv.toFixed(1) + '%');
+  radarSetHtml('rdKpiConvSub', '방문 ' + radarNum(m.funnel[0]) + '명 중 유료·회원 클릭 ' + radarNum(m.funnel[3]) + '명 · 로그인 포함 ' + convPlus.toFixed(1) + '%');
+
+  var retPct = m.funnel[0] ? m.returnVisitors / m.funnel[0] * 100 : 0;
+  radarSetHtml('rdKpiReturn', retPct.toFixed(1) + '%');
+  radarSetHtml('rdKpiReturnSub', '재방문 ' + radarNum(m.returnVisitors) + '명 · 신규 ' + radarNum(m.newVisitors) + '명 (방문자 ' + radarNum(m.funnel[0]) + '명 기준)');
+
+  /* 메인 차트 — 레이더 + 랭킹 */
+  var svg = document.getElementById('rdRadarSvg');
+  if(svg) svg.innerHTML = radarRadarMarkup(m);
+  radarSetHtml('rdRankList', radarRankMarkup(m));
+
+  /* ① 퍼널 */
+  radarSetHtml('rdFunnel', radarFunnelMarkup(m));
+  var wf = radarWorstFunnel(m);
+  radarSetHtml('rdFunnelFoot', '가장 큰 이탈 구간: <b>' + RADAR_FUNNEL_STEPS[wf.i - 1].name + ' → ' + RADAR_FUNNEL_STEPS[wf.i].name + '</b> — 직전 단계 ' + radarNum(m.funnel[wf.i - 1]) + '명 중 ' + radarNum(m.funnel[wf.i]) + '명만 넘어가 <b>-' + wf.drop.toFixed(1) + '%</b> 이탈 · 방문→유료 전환 <b>' + conv.toFixed(1) + '%</b> (' + pl + ' · ' + dvLabel + ' ' + RADAR_SRC_WORD + ')');
+
+  /* ② 시간대 + 기기 */
+  var hour = radarHourMarkup(m);
+  radarSetHtml('rdHourChart', hour.html);
+  radarSetHtml('rdHourAxis', hour.axis);
+  radarSetHtml('rdHourPeak', '피크 ' + hour.peak + '시 · ' + radarNum(hour.peakV) + '클릭 (' + (m.total ? (hour.peakV / m.total * 100).toFixed(1) : '0') + '%)');
+  radarSetHtml('rdHourNote', '경마 발주 전 <b>10:00~18:00</b> 클릭 비중 <b>' + hour.bandPct.toFixed(1) + '%</b> — 노란 테두리 막대가 발주 전 시간대입니다.');
+  var dev = radarDeviceMarkup(period, device);
+  radarSetHtml('rdDeviceDonut', dev.svg);
+  radarSetHtml('rdDonutCenter', dev.center);
+  radarSetHtml('rdDeviceLegend', dev.legend);
+
+  /* ③ 세부 핫스팟 */
+  radarSetText('rdPaperTotal', '예상지 ' + radarNum(m.clicks[0]) + '클릭 기준');
+  radarSetHtml('rdPaperTabs', radarHotBars(m.paperTabs, ['전체','마사회 교차경주','부경','제주']));
+  radarSetText('rdTalkTotal', '수다 마방 ' + radarNum(m.clicks[1]) + '클릭 기준');
+  radarSetHtml('rdTalkAct', radarHotBars(m.talkAct, ['답글','좋아요','메시지']));
+  radarSetText('rdGuideTotal', '이용 안내 연 사람 ' + radarNum(m.guideReach[0]) + '명 기준');
+  var gs = radarGuideStats(m);
+  radarSetHtml('rdGuideBody', gs.rows);
+  radarSetHtml('rdGuideWorst', '⚠ 가장 큰 이탈: <b>' + RADAR_GUIDE_STEPS[gs.worstIdx - 1] + ' → ' + RADAR_GUIDE_STEPS[gs.worstIdx] + '</b> — ' + radarNum(m.guideReach[gs.worstIdx - 1]) + '명 중 ' + radarNum(m.guideReach[gs.worstIdx]) + '명만 넘어가 <b>-' + gs.worstDrop.toFixed(1) + '%</b> 이탈 (' + pl + ' · ' + dvLabel + ' ' + RADAR_SRC_WORD + ')');
+
+  /* ④ 신규 vs 재방문 */
+  var newPct = m.funnel[0] ? m.newVisitors / m.funnel[0] * 100 : 0;
+  var oldPct = 100 - newPct;
+  var elNew = document.getElementById('rdRetNew'), elOld = document.getElementById('rdRetOld');
+  if(elNew) elNew.style.width = newPct.toFixed(1) + '%';
+  if(elOld) elOld.style.width = oldPct.toFixed(1) + '%';
+  radarSetText('rdRetNewLabel', '신규 ' + newPct.toFixed(1) + '%');
+  radarSetText('rdRetOldLabel', '재방문 ' + oldPct.toFixed(1) + '%');
+  radarSetText('rdRetNewV', radarNum(m.newVisitors) + '명');
+  radarSetText('rdRetNewS', '방문자 중 ' + newPct.toFixed(1) + '%');
+  radarSetText('rdRetOldV', radarNum(m.returnVisitors) + '명');
+  radarSetText('rdRetOldS', '방문자 중 ' + oldPct.toFixed(1) + '%');
+  radarSetHtml('rdLocalVisitor', radarLocalBoxHtml());
+
+  /* ⑤ 개선 힌트 */
+  var h = radarHint(m, period, device);
+  radarSetText('rdHintTitle', '⑤ ' + h.title);
+  radarSetText('rdHintRule', '⚙️ 규칙 · ' + h.rule);
+  radarSetText('rdHintScope', pl + ' · ' + dvLabel + ' 기준');
+  radarSetText('rdHintText', h.text);
+  radarSetHtml('rdHintEvidence', h.evidenceHtml);
+  radarSetHtml('rdHintNext', h.nextHtml);
+}
+
+/* ============================================================================
+ *  실시간 집계 연결 (public.redma_click_events → security_invoker 집계 뷰 4종)
+ *   · 관리자(authenticated admin)만 SELECT 가능 (RLS redma_is_admin())
+ *   · 실패·0건일 때도 가짜 숫자를 실측처럼 보여 주지 않는다.
+ * ============================================================================ */
+var RADAR_MENU_TARGETS = ['menu.paper','menu.talk','menu.rank','menu.jp','menu.quant','menu.redma'];
+var RADAR_PAPER_TARGETS = ['tab.paper.all','tab.paper.cross','tab.paper.bk','tab.paper.jeju'];
+var RADAR_TALK_TARGETS = ['talk.reply','talk.like','talk.msg'];
+var RADAR_GUIDE_TARGETS = ['guide.open','guide.trial','guide.pass','guide.faq','guide.login'];
+var RADAR_FUNNEL_STEP2_TARGETS = ['menu.paper','menu.rank','tab.paper.all','tab.paper.cross','tab.paper.bk','tab.paper.jeju'];
+var RADAR_FUNNEL_STEP3_TARGETS = ['auth.login','auth.signup'];
+var RADAR_FUNNEL_STEP4_TARGETS = ['pay.inquiry','pay.subscribe'];
+var RADAR_ZERO = null;
+
+function radarShare(v, total){ return total ? (Number(v) || 0) / total * 100 : 0; }
+function radarEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function radarKstDateStr(offsetDays){
+  var d = new Date(Date.now() + 9 * 3600 * 1000 + (offsetDays || 0) * 86400000);
+  return d.toISOString().slice(0, 10);
+}
+function radarAddDays(dateStr, delta){
+  var p = String(dateStr).split('-');
+  var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + delta));
+  return d.toISOString().slice(0, 10);
+}
+function radarKstIsoStart(dateStr){ return new Date(dateStr + 'T00:00:00+09:00').toISOString(); }
+function radarTimeLabel(d){
+  if(!d) return '–';
+  try{
+    var t = new Date(d.getTime() + 9 * 3600 * 1000).toISOString();
+    return t.slice(11, 19);
+  }catch(e){ return '–'; }
+}
+function radarZeroDev(){
+  var o = {clicks:[0,0,0,0,0,0], prev:[0,0,0,0,0,0], funnel:[0,0,0,0], paperTabs:[0,0,0,0], talkAct:[0,0,0], guideReach:[0,0,0,0,0], newVisitors:0, returnVisitors:0, hourly:[]};
+  for(var h = 0; h < 24; h++) o.hourly.push(0);
+  return o;
+}
+function radarZeroData(){
+  if(!RADAR_ZERO){
+    RADAR_ZERO = {periods:{}};
+    ['today','d7','d30'].forEach(function(k){ RADAR_ZERO.periods[k] = {pc: radarZeroDev(), mobile: radarZeroDev()}; });
+  }
+  return RADAR_ZERO;
+}
+function radarActiveData(){
+  if(RADAR_MODE === 'example') return RADAR_EXAMPLE_DATA;
+  if(RADAR_LIVE.data) return RADAR_LIVE.data;
+  return radarZeroData();
+}
+
+/* 집계 뷰 → 기존 radarRender() 가 읽는 RADAR_DATA 구조(periods × device)로 변환 */
+function radarBuildLiveData(dailyRows, hourlyRows, vtRows, spanRows, todayStr){
+  var defs = [
+    {key:'today', cs:0,  ce:0,  ps:-1,  pe:-1},
+    {key:'d7',    cs:-6, ce:0,  ps:-13, pe:-7},
+    {key:'d30',   cs:-29,ce:0,  ps:-59, pe:-30}
+  ];
+  var out = {periods:{}};
+  var firstDate = {};
+  (spanRows || []).forEach(function(r){
+    if(r && r.visitor_id && r.first_date) firstDate[r.visitor_id] = String(r.first_date).slice(0, 10);
+  });
+  defs.forEach(function(df){
+    var curStart = radarAddDays(todayStr, df.cs), curEnd = radarAddDays(todayStr, df.ce);
+    var prevStart = radarAddDays(todayStr, df.ps), prevEnd = radarAddDays(todayStr, df.pe);
+    var curStartMs = Date.parse(radarKstIsoStart(curStart));
+    var periods = {pc: radarZeroDev(), mobile: radarZeroDev()};
+
+    (dailyRows || []).forEach(function(r){
+      var d = String(r.session_date || '').slice(0, 10);
+      var dev = r.device === 'mobile' ? 'mobile' : 'pc';
+      var tgt = r.target, clicks = Number(r.clicks) || 0;
+      if(!clicks) return;
+      var mi = RADAR_MENU_TARGETS.indexOf(tgt);
+      if(d >= curStart && d <= curEnd){
+        if(mi >= 0) periods[dev].clicks[mi] += clicks;
+        var pi = RADAR_PAPER_TARGETS.indexOf(tgt); if(pi >= 0) periods[dev].paperTabs[pi] += clicks;
+        var ti = RADAR_TALK_TARGETS.indexOf(tgt); if(ti >= 0) periods[dev].talkAct[ti] += clicks;
+      }
+      if(d >= prevStart && d <= prevEnd && mi >= 0) periods[dev].prev[mi] += clicks;
+    });
+
+    (hourlyRows || []).forEach(function(r){
+      var d = String(r.session_date || '').slice(0, 10);
+      if(d < curStart || d > curEnd) return;
+      var dev = r.device === 'mobile' ? 'mobile' : 'pc';
+      var h = Number(r.hour_kst);
+      if(h >= 0 && h < 24) periods[dev].hourly[h] += Number(r.clicks) || 0;
+    });
+
+    ['pc','mobile'].forEach(function(dev){
+      var P = periods[dev];
+      var seen = {}, s2 = {}, s3 = {}, s4 = {}, guide = [{},{},{},{},{}];
+      (vtRows || []).forEach(function(r){
+        if(r.device !== dev) return;
+        var last = Date.parse(r.last_at || '');
+        if(!(last >= curStartMs)) return;
+        var v = r.visitor_id;
+        if(!v) return;
+        seen[v] = 1;
+        if(RADAR_FUNNEL_STEP2_TARGETS.indexOf(r.target) >= 0) s2[v] = 1;
+        if(RADAR_FUNNEL_STEP3_TARGETS.indexOf(r.target) >= 0) s3[v] = 1;
+        if(RADAR_FUNNEL_STEP4_TARGETS.indexOf(r.target) >= 0) s4[v] = 1;
+        var gi = RADAR_GUIDE_TARGETS.indexOf(r.target);
+        if(gi >= 0) guide[gi][v] = 1;
+      });
+      var vs = Object.keys(seen);
+      P.funnel[0] = vs.length;
+      P.funnel[1] = Object.keys(s2).length;
+      P.funnel[2] = Object.keys(s3).length;
+      P.funnel[3] = Object.keys(s4).length;
+      for(var g = 0; g < 5; g++) P.guideReach[g] = Object.keys(guide[g]).length;
+      var nw = 0, rt = 0;
+      vs.forEach(function(v){
+        var f = firstDate[v];
+        if(f && String(f).slice(0, 10) >= curStart) nw++; else rt++;
+      });
+      P.newVisitors = nw; P.returnVisitors = rt;
+    });
+    out.periods[df.key] = periods;
+  });
+  return out;
+}
+
+/* PostgREST 1000행 제한을 넘겨 페이지 단위로 전부 읽는다 */
+function radarSbAll(build){
+  return new Promise(function(resolve, reject){
+    var out = [], page = 1000, idx = 0;
+    function next(){
+      var qb = build();
+      Promise.resolve(qb.range(idx * page, idx * page + page - 1)).then(function(res){
+        if(res && res.error){ reject(res.error); return; }
+        var rows = (res && res.data) || [];
+        out = out.concat(rows);
+        if(rows.length < page || idx >= 40){ resolve(out); return; }
+        idx++; next();
+      }, reject);
+    }
+    next();
+  });
+}
+
+function radarFetchLive(){
+  var todayStr = radarKstDateStr(0);
+  var s60 = radarAddDays(todayStr, -59);
+  var s30 = radarAddDays(todayStr, -29);
+  var startIso = radarKstIsoStart(s60);
+  return sb.from('redma_click_events').select('id', {count:'exact', head:true}).then(function(cnt){
+    if(cnt.error) throw cnt.error;
+    var total = Number(cnt.count) || 0;
+    return Promise.all([
+      radarSbAll(function(){ return sb.from('redma_click_daily_target').select('session_date,target,device,clicks').gte('session_date', s60).order('session_date', {ascending:true}); }),
+      radarSbAll(function(){ return sb.from('redma_click_hourly').select('session_date,hour_kst,device,clicks').gte('session_date', s30); }),
+      radarSbAll(function(){ return sb.from('redma_click_visitor_target').select('visitor_id,target,device,first_at,last_at').gte('last_at', startIso); }),
+      radarSbAll(function(){ return sb.from('redma_click_visitor_span').select('visitor_id,first_date,last_date').gte('last_date', s60); })
+    ]).then(function(arr){
+      return {total: total, data: radarBuildLiveData(arr[0], arr[1], arr[2], arr[3], todayStr)};
+    });
+  });
+}
+
+function radarLoadLive(){
+  if(typeof sb === 'undefined' || !sb || typeof sb.from !== 'function'){
+    RADAR_LIVE.state = 'error'; RADAR_LIVE.error = 'Supabase 연결 없음';
+    radarRender();
+    return;
+  }
+  if(RADAR_LIVE.state === 'loading') return;
+  RADAR_LIVE.state = 'loading'; RADAR_LIVE.error = null;
+  if(RADAR_MODE === 'live') radarRender();
+  radarFetchLive().then(function(res){
+    RADAR_LIVE.total = res.total;
+    RADAR_LIVE.data = res.data;
+    RADAR_LIVE.loadedAt = new Date();
+    RADAR_LIVE.state = res.total > 0 ? 'ready' : 'empty';
+    radarRender();
+  }, function(err){
+    RADAR_LIVE.state = 'error';
+    RADAR_LIVE.error = (err && err.message) ? err.message : String(err || 'error');
+    radarRender();
+  });
+}
+function radarReloadLive(){
+  if(RADAR_LIVE.state === 'loading') return;
+  RADAR_LIVE.state = 'idle';
+  RADAR_MODE = 'live';
+  radarLoadLive();
+}
+function radarUseExample(){ RADAR_MODE = 'example'; radarRender(); }
+function radarUseLive(){ RADAR_MODE = 'live'; RADAR_LIVE.state = 'idle'; radarRender(); radarLoadLive(); }
+
+function radarModeBtn(label, onclick){
+  return '<button type="button" class="rd-mode-btn" onclick="' + onclick + '">' + label + '</button>';
+}
+function radarRenderModeBar(){
+  var live = RADAR_MODE !== 'example';
+  Array.prototype.forEach.call(document.querySelectorAll('#atab-10 .rd-mode-tag'), function(el){
+    var kind = el.getAttribute('data-kind') || 'data';
+    el.textContent = live ? (kind === 'hint' ? '자동 규칙 · 실측' : '실시간 집계') : (kind === 'hint' ? '자동 규칙 · 예시' : '예시 데이터 (실측 아님)');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#atab-10 .rd-src-word'), function(el){
+    el.textContent = live ? '실시간 집계' : '예시 데이터';
+  });
+  var badge = document.getElementById('rdModeBadge');
+  var bar = document.getElementById('rdModeBar');
+  if(!badge || !bar) return;
+  if(!live){
+    badge.className = 'badge rd-preview-badge';
+    badge.textContent = '🧪 예시 데이터 (실측 아님)';
+    badge.title = '내장 예시 데이터입니다. 실제 방문·클릭 집계가 아닙니다.';
+    bar.className = 'rd-preview-bar';
+    bar.innerHTML = '<span class="rd-preview-pill">🧪 예시 데이터</span>'
+      + '<span>지금 보이는 숫자·차트는 모두 <b>예시 데이터</b>이며 실제 방문·클릭 집계가 아닙니다.</span>'
+      + radarModeBtn('🟢 실시간 집계로 돌아가기', 'radarUseLive()')
+      + '<span class="rd-preview-sub">예시 기준 시각 2026-12-25 · 내장 예시 데이터 (실측 아님)</span>';
+    return;
+  }
+  if(RADAR_LIVE.state === 'error'){
+    badge.className = 'badge rd-live-badge is-warn';
+    badge.textContent = '⚠️ 실시간 집계 연결 실패';
+    badge.title = String(RADAR_LIVE.error || '');
+    bar.className = 'rd-mode-bar is-warn';
+    bar.innerHTML = '<span class="rd-mode-pill is-warn">⚠️ 연결 실패</span>'
+      + '<span>실시간 집계를 불러오지 못했습니다' + (RADAR_LIVE.error ? ' (' + radarEsc(RADAR_LIVE.error) + ')' : '') + '. 잠시 후 다시 시도해 주세요.</span>'
+      + radarModeBtn('🔄 다시 시도', 'radarReloadLive()')
+      + radarModeBtn('🧪 예시 데이터 보기 (실측 아님)', 'radarUseExample()');
+    return;
+  }
+  if(RADAR_LIVE.state === 'loading'){
+    badge.className = 'badge rd-live-badge';
+    badge.textContent = '⏳ 실시간 집계 불러오는 중…';
+    bar.className = 'rd-mode-bar is-live';
+    bar.innerHTML = '<span class="rd-mode-pill">⏳ 불러오는 중</span><span>실시간 클릭 집계를 불러오고 있습니다…</span>';
+    return;
+  }
+  if(RADAR_LIVE.state === 'empty'){
+    badge.className = 'badge rd-live-badge';
+    badge.textContent = '🟢 실시간 집계 연결됨 (누적 0건)';
+    badge.title = 'public.redma_click_events 테이블이 열렸고, 아직 누적된 클릭이 없습니다.';
+    bar.className = 'rd-mode-bar is-live is-empty';
+    bar.innerHTML = '<span class="rd-mode-pill">🟢 실시간 집계 연결됨</span>'
+      + '<span><b>실데이터 수집 시작 · 클릭 누적 중</b> — 아직 누적된 클릭이 없습니다. 손님들이 사이트를 누르기 시작하면 이 화면에 실제 집계가 채워집니다.</span>'
+      + radarModeBtn('🔄 새로고침', 'radarReloadLive()')
+      + radarModeBtn('🧪 예시 데이터 보기 (실측 아님)', 'radarUseExample()')
+      + '<span class="rd-preview-sub">집계 기준: 오늘(KST) · 익명 방문자 ID 기준 · 개인정보 수집 없음</span>';
+    return;
+  }
+  badge.className = 'badge rd-live-badge';
+  badge.textContent = '🟢 실시간 집계 연결됨 (누적 ' + radarNum(RADAR_LIVE.total) + '건)';
+  badge.title = 'public.redma_click_events에 쌓인 익명 클릭 수를 실시간으로 집계합니다.';
+  bar.className = 'rd-mode-bar is-live';
+  bar.innerHTML = '<span class="rd-mode-pill">🟢 실시간 집계 연결됨</span>'
+    + '<span>누적 <b>' + radarNum(RADAR_LIVE.total) + '건</b>의 익명 클릭을 집계 중입니다. 마지막 갱신 <b>' + radarTimeLabel(RADAR_LIVE.loadedAt) + '</b> KST</span>'
+    + radarModeBtn('🔄 새로고침', 'radarReloadLive()')
+    + radarModeBtn('🧪 예시 데이터 보기 (실측 아님)', 'radarUseExample()')
+    + '<span class="rd-preview-sub">집계 기준: 오늘(KST) · 익명 방문자 ID · 개인정보 수집 없음</span>';
+}
 </script>
 </body>
 </html>
