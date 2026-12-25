@@ -3758,6 +3758,99 @@ body::before{
 </script>
 <!-- Supabase JS v2 (공개 CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style id="rkAccStyle">
+/* ===== 분석 랭킹 아코디언 미리보기 (2026-12-25) =====
+   rebuild_ranking.py가 재생성하는 기존 랭킹 CSS 블록과 #view-ranking 섹션 바깥에
+   <style id="rkAccStyle"> 로 별도 삽입되어 5분 자동 동기화 뒤에도 그대로 남는다.
+   기존 rk-* 마크업 클래스만으로 동작하도록 JS(rkAccScript)가 보강한다. */
+
+/* 컬럼 헤더 높이 통일 (세 컬럼의 목록 시작 높이를 같게) */
+#view-ranking .rk-col-head{height:70px;padding:12px 14px}
+#view-ranking .rk-col-tt p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 상단 초록 안내 바: 기본 접힘 (grid 0fr → 1fr) */
+#view-ranking .rk-acc-topwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+#view-ranking .rk-acc-topwrap.is-open{grid-template-rows:1fr}
+#view-ranking .rk-acc-topwrap-in{overflow:hidden;min-height:0}
+#view-ranking .rk-acc-notice-col{display:flex;flex-direction:column;gap:6px}
+#view-ranking .rk-acc-notice-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;height:30px;padding:0 10px;border-radius:9px;border:1px solid rgba(148,163,184,.32);background:rgba(3,7,15,.45);color:var(--muted);font-size:13px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
+[data-theme="light"] #view-ranking .rk-acc-notice-btn{background:#F8FAFC;border-color:rgba(15,23,42,.18);color:#475569}
+#view-ranking .rk-acc-notice-btn:hover{border-color:rgba(245,185,66,.5);color:var(--text)}
+[data-theme="light"] #view-ranking .rk-acc-notice-btn:hover{color:#0F172A}
+#view-ranking .rk-acc-notice-btn[aria-expanded="true"]{border-color:rgba(245,185,66,.52);background:rgba(245,185,66,.10);color:var(--gold-2)}
+#view-ranking .rk-acc-notice-ico{font-size:13px;line-height:1}
+#view-ranking .rk-acc-notice-arrow{display:inline-block;font-size:11px;line-height:1;transition:transform .2s ease}
+#view-ranking .rk-acc-notice-btn[aria-expanded="true"] .rk-acc-notice-arrow{transform:rotate(180deg)}
+
+/* 툴바 (안내 문구 + 전체 펴기/전체 접기) */
+#view-ranking .rk-acc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#view-ranking .rk-acc-hint{font-size:12.5px;font-weight:700;color:var(--dim)}
+#view-ranking .rk-acc-allbtn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:9px;border:1px solid var(--line-2);background:rgba(148,163,184,.10);color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+#view-ranking .rk-acc-allbtn:hover{border-color:rgba(245,185,66,.5);color:var(--text)}
+[data-theme="light"] #view-ranking .rk-acc-allbtn{background:#F1F5F9;border-color:rgba(15,23,42,.16);color:#475569}
+
+/* 컬럼 헤더 아래 1줄 요약 칩 (예: ⏳ 실시간 적중 집계 대기 …) */
+#view-ranking .rk-acc-tip{margin:8px 12px 0}
+#view-ranking .rk-acc-tip-btn{display:flex;align-items:center;gap:7px;width:100%;height:30px;padding:0 10px;border-radius:9px;border:1px solid rgba(245,185,66,.30);background:rgba(245,185,66,.07);color:var(--gold-2);font-size:12.5px;font-weight:800;line-height:1.2;text-align:left;cursor:pointer}
+[data-theme="light"] #view-ranking .rk-acc-tip-btn{background:#FFF8E6;border-color:rgba(180,83,9,.30);color:#92400E}
+#view-ranking .rk-acc-tip-btn:hover{border-color:rgba(245,185,66,.52)}
+#view-ranking .rk-acc-tip-ico{flex:0 0 auto;font-size:13px;line-height:1}
+#view-ranking .rk-acc-tip-txt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-ranking .rk-acc-tip-more{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--muted)}
+#view-ranking .rk-acc-tip-more i{font-style:normal;display:inline-block;transition:transform .2s ease}
+#view-ranking .rk-acc-tip.is-open .rk-acc-tip-more i{transform:rotate(90deg)}
+#view-ranking .rk-acc-tip-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+#view-ranking .rk-acc-tip.is-open .rk-acc-tip-body{grid-template-rows:1fr}
+#view-ranking .rk-acc-tip-in{overflow:hidden;min-height:0}
+#view-ranking .rk-acc-tip-para{padding:8px 2px 2px;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--muted)}
+#view-ranking .rk-acc-tip-para b{font-weight:900;color:var(--gold-2)}
+[data-theme="light"] #view-ranking .rk-acc-tip-para b{color:#92400E}
+
+/* 카드 아코디언: 접힘 = 한 줄 요약(높이 56px 고정), 클릭 시 펼침 */
+#view-ranking .rk-acc{display:block;padding:0;min-height:56px;overflow:hidden}
+#view-ranking .rk-list-fill>.rk-acc{flex:0 0 auto}
+#view-ranking .rk-acc>.rk-acc-head{display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:0 12px;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:13px}
+#view-ranking .rk-acc>.rk-acc-head:hover{background:rgba(255,255,255,.035)}
+[data-theme="light"] #view-ranking .rk-acc>.rk-acc-head:hover{background:#F8FAFC}
+#view-ranking .rk-acc>.rk-acc-head:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
+#view-ranking .rk-acc.is-open{border-color:rgba(245,185,66,.42)}
+[data-theme="light"] #view-ranking .rk-acc.is-open{border-color:rgba(180,83,9,.36)}
+
+/* 접힌 카드의 순위·메달 배지 콤팩트 (기존 rk-medal/rk-rank-num/rk-rank-none 그대로 축소) */
+#view-ranking .rk-acc>.rk-acc-head>.rk-rank-none,
+#view-ranking .rk-acc>.rk-acc-head>.rk-rank-num{width:26px;height:26px;flex:0 0 26px;margin-top:0;font-size:13px}
+#view-ranking .rk-acc>.rk-acc-head>.rk-medal{width:30px;height:32px}
+#view-ranking .rk-acc>.rk-acc-head>.rk-medal::before{width:19px;height:13px}
+#view-ranking .rk-acc>.rk-acc-head>.rk-medal>.rk-medal-disc{width:26px;height:26px;font-size:14px;border-width:1.5px}
+
+/* 한 줄 요약: 이름 + 핵심 지표 1줄 + 화살표 */
+#view-ranking .rk-acc .rk-acc-title{flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:900;line-height:1.25;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-ranking .rk-acc .rk-acc-metric{flex:0 0 auto;font-size:13.5px;font-weight:800;line-height:1.25;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#view-ranking .rk-acc .rk-acc-metric b{font-weight:900;color:var(--gold-2)}
+#view-ranking .rk-acc .rk-acc-metric i{font-style:normal;font-weight:800;color:var(--dim)}
+#view-ranking .rk-acc .rk-acc-mwait{font-weight:900;color:var(--gold-2)}
+#view-ranking .rk-acc .rk-acc-arrow{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:15px;font-weight:900;line-height:1;color:var(--dim);transition:transform .2s ease,color .2s ease}
+#view-ranking .rk-acc.is-open .rk-acc-arrow{transform:rotate(90deg);color:var(--gold-2)}
+
+/* 펼침 본문 (기존 rk-row-body·rk-row-stats·rk-v2g·rk-src-note 등 100% 그대로) */
+#view-ranking .rk-acc .rk-acc-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+#view-ranking .rk-acc.is-open .rk-acc-detail{grid-template-rows:1fr}
+#view-ranking .rk-acc .rk-acc-detail-in{overflow:hidden;min-height:0}
+#view-ranking .rk-acc .rk-acc-detail-in>.rk-row-body{margin:0 12px 12px;padding:10px 0 0;border-top:1px solid var(--line);gap:6px}
+#view-ranking .rk-acc .rk-acc-detail-in>.rk-row-body>.rk-row-top{min-height:22px}
+#view-ranking .rk-acc .rk-acc-detail-in>.rk-row-body>.rk-row-top .rk-src-name{display:none}
+#view-ranking .rk-acc .rk-acc-roster-body{margin:0 12px 12px;padding-top:10px;border-top:1px solid var(--line)}
+#view-ranking .rk-acc .rk-acc-roster-body>.rk-mgr-mini{padding:0}
+
+@media (max-width:600px){
+  #view-ranking .rk-col-head{height:70px;padding:11px 12px}
+  #view-ranking .rk-acc>.rk-acc-head{gap:8px;padding:0 10px}
+  #view-ranking .rk-acc .rk-acc-title{font-size:15px}
+  #view-ranking .rk-acc .rk-acc-metric{font-size:12.5px}
+  #view-ranking .rk-acc-hint{display:none}
+  #view-ranking .rk-acc-toolbar{justify-content:flex-end}
+}
+</style><!-- /rkAccStyle -->
 </head>
 <body>
 
@@ -12823,5 +12916,233 @@ function radarRenderModeBar(){
     + '<span class="rd-preview-sub">집계 기준: 오늘(KST) · 익명 방문자 ID · 개인정보 수집 없음</span>';
 }
 </script>
+<script id="rkAccScript">
+/* 분석 랭킹 아코디언(접기/펴기) — 2026-12-25 미리보기
+   기존 rk-* 마크업(클래스)만 그대로 두고 JS가 아코디언으로 보강한다.
+   rebuild_ranking.py가 CSS 블록과 #view-ranking 섹션을 다시 써도 이 스크립트는
+   <script id="rkAccScript"> 로 남아 있어, 페이지를 열 때마다 같은 클래스를 다시 변환한다. */
+(function(){
+  'use strict';
+  var UID = 0;
+  var allBtn = null;
+
+  function txt(el){ return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function mk(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+  /* 접힌 카드의 한 줄 핵심 지표: 예) "단승 41.7% · 12R" / "집계 대기" */
+  function buildMetric(body){
+    if (!body) return '';
+    var first = body.querySelector('.rk-m');
+    var firstV = first ? first.querySelector('.rk-m-v') : null;
+    if (first && firstV && firstV.querySelector('i') && !firstV.classList.contains('rk-m-wait')) {
+      var k = txt(first.querySelector('.rk-m-k')).replace(/\s*적중률$/, '').replace(/\s*적중$/, '').trim() || '단승';
+      var pct = txt(firstV.querySelector('i'));
+      var r = '';
+      var mm = txt(body.querySelector('.rk-row-meta')).match(/(\d+)\s*경주/);
+      if (mm) r = mm[1];
+      if (!r) { var mv = txt(firstV).match(/\/\s*(\d+)/); if (mv) r = mv[1]; }
+      return '<b>' + esc(k) + ' ' + esc(pct) + '</b>' + (r ? '<i> · ' + esc(r) + 'R</i>' : '');
+    }
+    if (body.querySelector('.rk-m-wait') || body.querySelector('.rk-wait-line')) return '<span class="rk-acc-mwait">집계 대기</span>';
+    return '';
+  }
+
+  function syncAll(){
+    if (!allBtn) return;
+    var rows = document.querySelectorAll('#view-ranking .rk-acc');
+    var openCount = 0;
+    Array.prototype.forEach.call(rows, function(r){ if (r.classList.contains('is-open')) openCount++; });
+    var allOpen = rows.length > 0 && openCount === rows.length;
+    allBtn.textContent = allOpen ? '전체 접기' : '전체 펴기';
+    allBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+  }
+
+  function toggleRow(li, open){
+    li.classList.toggle('is-open', open);
+    var head = li.querySelector(':scope > .rk-acc-head');
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    syncAll();
+  }
+
+  function bindRowToggle(li){
+    li.addEventListener('click', function(e){
+      if (e.target && e.target.closest && e.target.closest('.rk-acc-detail a, .rk-acc-detail button')) return;
+      var sel = '';
+      try { sel = window.getSelection ? String(window.getSelection()) : ''; } catch(err) {}
+      if (sel) return;
+      toggleRow(li, !li.classList.contains('is-open'));
+    });
+  }
+
+  function enhanceRow(li){
+    if (li.dataset.rkAccRow === '1') return;
+    li.dataset.rkAccRow = '1';
+    li.classList.add('rk-acc');
+    var body = li.querySelector(':scope > .rk-row-body');
+    var rank = li.querySelector(':scope > .rk-medal, :scope > .rk-rank-num, :scope > .rk-rank-none');
+    var name = body ? txt(body.querySelector('.rk-src-name')) : '';
+    var metricHtml = buildMetric(body);
+    var dId = 'rkAccDetail' + (++UID);
+
+    var head = mk('button', 'rk-acc-head');
+    head.type = 'button';
+    head.setAttribute('aria-expanded', 'false');
+    head.setAttribute('aria-controls', dId);
+    if (rank) head.appendChild(rank);
+    var title = mk('span', 'rk-acc-title'); title.textContent = name; title.title = name;
+    var metric = mk('span', 'rk-acc-metric'); metric.innerHTML = metricHtml;
+    var arrow = mk('span', 'rk-acc-arrow'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '▸';
+    head.appendChild(title); head.appendChild(metric); head.appendChild(arrow);
+
+    var detail = mk('div', 'rk-acc-detail'); detail.id = dId;
+    var din = mk('div', 'rk-acc-detail-in');
+    if (body) din.appendChild(body);
+    detail.appendChild(din);
+
+    li.appendChild(head);
+    li.appendChild(detail);
+    bindRowToggle(li);
+  }
+
+  /* 컬럼 헤더 아래 1줄 요약 칩: 기존 안내 배너/각주 문구를 접어 넣는다 (문구 100% 보존) */
+  function buildTip(col, kind){
+    var banner = col.querySelector('.rk-col-banner');
+    var note = col.querySelector('.rk-col-note');
+    var tipText = '', bodyHtml = '', tipId = 'rkTip-' + kind;
+    if (banner) {
+      var b = banner.querySelector('b');
+      tipText = b ? txt(b) : txt(banner);
+      var parts = banner.innerHTML.split(/<br\s*\/?>/i);
+      var rest = parts.length > 1 ? parts.slice(1).join('<br>') : '';
+      bodyHtml = '<div class="rk-acc-tip-para">' + rest + (note ? '<br>' + note.innerHTML : '') + '</div>';
+    } else if (note) {
+      tipText = kind === 'info'
+        ? '📋 순위 기준 · 단승 → 복승 → 3착 안 → 단승 환수율 순'
+        : '📋 검증(백테스트) · 오늘 실전 대조 기록만 순위 반영';
+      bodyHtml = '<div class="rk-acc-tip-para">' + note.innerHTML + '</div>';
+    } else {
+      return null;
+    }
+    if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+    if (note && note.parentNode) note.parentNode.removeChild(note);
+
+    var tip = mk('div', 'rk-acc-tip');
+    var tbtn = mk('button', 'rk-acc-tip-btn');
+    tbtn.type = 'button';
+    tbtn.setAttribute('aria-expanded', 'false');
+    tbtn.setAttribute('aria-controls', tipId);
+    tbtn.title = tipText;
+    tbtn.innerHTML = '<span class="rk-acc-tip-ico" aria-hidden="true">ⓘ</span>'
+      + '<span class="rk-acc-tip-txt">' + esc(tipText) + '</span>'
+      + '<span class="rk-acc-tip-more">자세히 <i aria-hidden="true">▸</i></span>';
+    var tbody = mk('div', 'rk-acc-tip-body'); tbody.id = tipId;
+    var tin = mk('div', 'rk-acc-tip-in'); tin.innerHTML = bodyHtml;
+    tbody.appendChild(tin);
+    tip.appendChild(tbtn); tip.appendChild(tbody);
+    tbtn.addEventListener('click', function(){
+      var open = tip.classList.toggle('is-open');
+      tbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    return tip;
+  }
+
+  function enhance(){
+    var view = document.getElementById('view-ranking');
+    var cols = document.getElementById('rkCols');
+    if (!view || !cols || cols.dataset.rkAcc === '1') return;
+    cols.dataset.rkAcc = '1';
+    view.classList.add('rk-acc-view');
+
+    /* 1) 상단 초록 안내 바(rkTopBanner) → 기본 접힘 + 히어로 오른쪽 '안내' 토글 버튼 */
+    var topBanner = document.getElementById('rkTopBanner');
+    var hero = view.querySelector('.page-hero');
+    if (topBanner && topBanner.parentNode) {
+      var wrap = mk('div', 'rk-acc-topwrap'); wrap.id = 'rkTopBannerWrap';
+      var wIn = mk('div', 'rk-acc-topwrap-in');
+      topBanner.parentNode.insertBefore(wrap, topBanner);
+      wIn.appendChild(topBanner); wrap.appendChild(wIn);
+      var nBtn = mk('button', 'rk-acc-notice-btn'); nBtn.type = 'button'; nBtn.id = 'rkTopNoticeBtn';
+      nBtn.setAttribute('aria-expanded', 'false');
+      nBtn.setAttribute('aria-controls', 'rkTopBannerWrap');
+      nBtn.title = '오늘 공식 결과 확정 경주 안내를 펼칩니다';
+      nBtn.innerHTML = '<span class="rk-acc-notice-ico" aria-hidden="true">ⓘ</span><span>안내</span><span class="rk-acc-notice-arrow" aria-hidden="true">▾</span>';
+      nBtn.addEventListener('click', function(){
+        var open = wrap.classList.toggle('is-open');
+        nBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      var stats = hero ? hero.querySelector('.ph-stats') : null;
+      if (stats) {
+        var statEls = stats.querySelectorAll(':scope > .ph-stat');
+        var lastStat = statEls.length ? statEls[statEls.length - 1] : null;
+        if (lastStat) {
+          var nCol = mk('div', 'rk-acc-notice-col');
+          stats.insertBefore(nCol, lastStat);
+          nCol.appendChild(lastStat);
+          nCol.appendChild(nBtn);
+        } else { stats.appendChild(nBtn); }
+      } else if (hero) { hero.appendChild(nBtn); }
+    }
+
+    /* 2) 세 컬럼: 요약 칩 + 카드 아코디언 + (퀀트) 등록 매니저 명단 카드 */
+    var colEls = cols.querySelectorAll(':scope > .rk-col');
+    Array.prototype.forEach.call(colEls, function(col){
+      var cid = col.id || '';
+      var kind = cid.indexOf('expert') >= 0 ? 'expert' : (cid.indexOf('info') >= 0 ? 'info' : 'quant');
+      Array.prototype.forEach.call(col.querySelectorAll('.rk-col-tt p'), function(p){ if (!p.title) p.title = txt(p); });
+
+      var list = col.querySelector('.rk-list');
+      var subhead = col.querySelector('.rk-subhead');
+      var mgr = col.querySelector('.rk-mgr-mini');
+
+      if (kind === 'quant' && list && mgr) {
+        var cnt = subhead ? txt(subhead.querySelector('.rk-count')) : '집계 대기';
+        var n = mgr.querySelectorAll('.rk-mgr-item').length;
+        var rli = mk('li', 'rk-row rk-row-wait rk-acc rk-acc-roster');
+        rli.dataset.rkAccRow = '1';
+        var rId = 'rkAccDetail' + (++UID);
+        var rHead = mk('button', 'rk-acc-head'); rHead.type = 'button'; rHead.setAttribute('aria-expanded', 'false'); rHead.setAttribute('aria-controls', rId);
+        var rRank = mk('span', 'rk-rank-none'); rRank.setAttribute('aria-hidden', 'true'); rRank.textContent = '—';
+        var rTitle = mk('span', 'rk-acc-title'); rTitle.textContent = '👥 등록 퀀트 매니저 명단'; rTitle.title = rTitle.textContent;
+        var rMetric = mk('span', 'rk-acc-metric'); rMetric.innerHTML = '<span class="rk-acc-mwait">' + esc(cnt) + '</span><i> · ' + esc(n) + '명</i>';
+        var rArrow = mk('span', 'rk-acc-arrow'); rArrow.setAttribute('aria-hidden', 'true'); rArrow.textContent = '▸';
+        rHead.appendChild(rRank); rHead.appendChild(rTitle); rHead.appendChild(rMetric); rHead.appendChild(rArrow);
+        var rDetail = mk('div', 'rk-acc-detail'); rDetail.id = rId;
+        var rDin = mk('div', 'rk-acc-detail-in');
+        var rBody = mk('div', 'rk-acc-roster-body');
+        rBody.appendChild(mgr);
+        rDin.appendChild(rBody); rDetail.appendChild(rDin);
+        rli.appendChild(rHead); rli.appendChild(rDetail);
+        bindRowToggle(rli);
+        if (subhead && subhead.parentNode) subhead.parentNode.removeChild(subhead);
+        list.appendChild(rli);
+      }
+
+      var tip = buildTip(col, kind);
+      if (tip && list) col.insertBefore(tip, list);
+
+      Array.prototype.forEach.call(col.querySelectorAll('.rk-list > .rk-row'), function(li){ enhanceRow(li); });
+    });
+
+    /* 3) 전체 펴기 / 전체 접기 도구막대 */
+    var bar = mk('div', 'rk-acc-toolbar'); bar.id = 'rkAccToolbar';
+    var hint = mk('span', 'rk-acc-hint'); hint.textContent = '카드를 클릭하면 상세가 펼쳐집니다';
+    allBtn = mk('button', 'rk-acc-allbtn'); allBtn.type = 'button'; allBtn.id = 'rkAccToggleAll'; allBtn.textContent = '전체 펴기';
+    allBtn.addEventListener('click', function(){
+      var rows = document.querySelectorAll('#view-ranking .rk-acc');
+      var allOpen = rows.length > 0 && Array.prototype.every.call(rows, function(r){ return r.classList.contains('is-open'); });
+      Array.prototype.forEach.call(rows, function(r){ toggleRow(r, !allOpen); });
+      syncAll();
+    });
+    bar.appendChild(hint); bar.appendChild(allBtn);
+    cols.parentNode.insertBefore(bar, cols);
+    syncAll();
+  }
+
+  window.rkAccEnhance = enhance;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
+  else enhance();
+})();
+</script><!-- /rkAccScript -->
 </body>
 </html>
