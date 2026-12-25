@@ -1708,6 +1708,7 @@ body::before{
   --hdr-date-max:1320px;
   --hdr-date-pad:3px 24px 2px;
   --hdr-date-fs:13.5px;
+  --hdr-menu-size:40px;
   /* ADMIN 콘솔 테마 토글(사이트 헤더 밖)은 기존 크기 유지 */
   --tt-pad:8px 13px;
   --tt-fs:16px;
@@ -1834,16 +1835,16 @@ body::before{
     --hdr-brand-minw:0;
     --hdr-nav-order:5;
   }
-  .site-header .header-right{display:contents}
-  .site-header .theme-toggle{order:2;margin-left:auto;flex-shrink:0}
-  .site-header .guide-btn{order:3;flex:1 1 0;justify-content:center;text-align:center}
-  .site-header .auth-btn{order:4;flex:1.4 1 0;justify-content:center;text-align:center}
+  /* 헤더 우측 메뉴 압축(2026-12-25): [닉네임/로그인] + [☰] 한 줄, 메뉴는 아래 줄 */
+  .site-header .header-right{display:flex;order:2;margin-left:auto;width:auto;flex-wrap:nowrap;gap:6px;flex-shrink:0}
+  .site-header .auth-btn{flex:0 1 auto;min-width:0}
 }
 @media (max-width:640px){
   :root{--hdr-right-gap:6px;--hdr-right-order:2;--hdr-right-wrap:wrap;--hdr-right-justify:flex-end;--hdr-right-width:100%;--hdr-right-ml:0}
 }
 @media (max-width:540px){
   :root{
+    --hdr-menu-size:38px;
     --hdr-logo:46px;
     --hdr-logo-radius:12px;
     --hdr-title-fs:23px;
@@ -1926,6 +1927,31 @@ body::before{
     --hdr-date-fs:15.5px;
   }
 }
+/* ===== 헤더 우측 [☰] 메뉴 박스 (2026-12-25) — 이용 안내 · 라이트/다크를 한 버튼 드롭다운으로 압축 ===== */
+.hdr-menu-wrap{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.hdr-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--hdr-menu-size);height:var(--hdr-menu-size);min-width:var(--hdr-menu-size);padding:0 !important;border-radius:var(--hdr-btn-radius) !important;cursor:pointer;border:1px solid rgba(148,163,184,.45);background:linear-gradient(180deg,#2A3650 0%,#1B253A 100%);color:#EAF0FA;font-family:inherit;font-size:20px;font-weight:800;line-height:1;transition:all .15s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 2px 0 rgba(3,6,12,.92), 0 3px 5px rgba(0,0,0,.35)}
+.hdr-menu-btn:hover{background:linear-gradient(180deg,#33425F 0%,#222E46 100%)}
+.hdr-menu-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.hdr-menu-btn[aria-expanded="true"]{border-color:var(--gold-2);color:var(--gold-2)}
+[data-theme="light"] .hdr-menu-btn{background:linear-gradient(180deg,#FFFFFF 0%,#E8EEF6 100%);border-color:rgba(15,23,42,.28);color:#0F172A;box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.10), 0 2px 0 rgba(15,23,42,.22), 0 3px 5px rgba(15,23,42,.08)}
+[data-theme="light"] .hdr-menu-btn:hover{background:linear-gradient(180deg,#FFFFFF 0%,#EEF2F7 100%)}
+.hdr-menu-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:200;min-width:208px;padding:6px;display:flex;flex-direction:column;gap:2px;border-radius:13px;background:linear-gradient(180deg,#1A2438 0%,#111A2C 100%);border:1px solid rgba(245,185,66,.5);box-shadow:0 10px 26px rgba(0,0,0,.55), 0 2px 0 rgba(2,4,9,.9), inset 0 1px 0 rgba(255,255,255,.08)}
+.hdr-menu-pop[hidden]{display:none}
+[data-theme="light"] .hdr-menu-pop{background:#FFFFFF;border-color:rgba(180,83,9,.38);box-shadow:0 10px 26px rgba(15,23,42,.18), 0 2px 0 rgba(15,23,42,.10), inset 0 1px 0 #FFFFFF}
+.hdr-menu-pop .hdr-menu-item{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#EAF0FA;font-family:inherit;font-weight:800;font-size:15.5px;line-height:1.25;letter-spacing:.01em;text-align:left;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background .12s ease,border-color .12s ease}
+.hdr-menu-pop .hdr-menu-item:hover{background:rgba(245,185,66,.14);border-color:rgba(245,185,66,.38)}
+.hdr-menu-pop .hdr-menu-item:focus-visible{outline:2px solid var(--gold-2);outline-offset:-1px}
+.hdr-menu-pop .hm-ico{font-size:17px;line-height:1;width:20px;text-align:center;flex-shrink:0}
+.hdr-menu-pop .hdr-menu-sep{height:1px;margin:3px 6px;background:rgba(148,163,184,.25)}
+[data-theme="light"] .hdr-menu-pop .hdr-menu-item{color:#0F172A}
+[data-theme="light"] .hdr-menu-pop .hdr-menu-item:hover{background:#FEF3C7;border-color:rgba(180,83,9,.30)}
+[data-theme="light"] .hdr-menu-pop .hdr-menu-sep{background:rgba(15,23,42,.12)}
+/* 드롭다운 안 테마 항목: .theme-toggle 공통 라벨 갱신(applyTheme)을 그대로 쓰고, 모양만 메뉴 항목으로 덮는다 */
+.site-header .hdr-menu-pop .theme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#EAF0FA;font-size:15.5px;box-shadow:none}
+.site-header .hdr-menu-pop .theme-toggle:hover{background:rgba(245,185,66,.14);border-color:rgba(245,185,66,.38)}
+[data-theme="light"] .site-header .hdr-menu-pop .theme-toggle{background:transparent;border-color:transparent;color:#0F172A;box-shadow:none}
+[data-theme="light"] .site-header .hdr-menu-pop .theme-toggle:hover{background:#FEF3C7;border-color:rgba(180,83,9,.30)}
+.hdr-menu-pop .theme-toggle .tt-ico{font-size:17px;line-height:1;width:20px;text-align:center;flex-shrink:0}
 /* ===== ADMIN ⑧ 아이디 개설하기 (테스트 기간 전체 잠금 · 관리자 발급 계정) ===== */
 .acc-lock-banner{display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,rgba(225,29,72,.18),rgba(245,185,66,.10));border:1px solid rgba(245,185,66,.45);color:#FDE68A;font-size:15px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
 [data-theme="light"] .acc-lock-banner{background:#FFF8E6;border-color:rgba(180,83,9,.4);color:#7C2D12}
@@ -4602,9 +4628,16 @@ body::before{
         <button class="nav-btn" data-view="talk" onclick="goView('talk')">레드마 라운지</button>
       </nav>
       <div class="header-right">
-        <button type="button" class="admin-btn guide-btn" id="guideBtn" onclick="openGuide()" aria-label="레드마 AI 이용 안내 열기">📖 이용 안내</button>
         <button type="button" class="admin-btn auth-btn" id="authBtn" onclick="openAuth()">👤 로그인 / 회원가입</button>
-        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico">☀️</span><span class="tt-label">라이트</span></button>
+        <!-- 🧭 헤더 우측 메뉴 압축(2026-12-25): 독립 [📖 이용 안내]·[☀️/🌙] 버튼 → 작은 [☰] 드롭다운 박스 -->
+        <div class="hdr-menu-wrap">
+          <button type="button" class="hdr-menu-btn" id="hdrMenuBtn" onclick="toggleHdrMenu(event)" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="hdrMenuPop" title="메뉴"><span aria-hidden="true">☰</span></button>
+          <div class="hdr-menu-pop" id="hdrMenuPop" role="menu" aria-label="사이트 메뉴" hidden>
+            <button type="button" class="hdr-menu-item" id="hdrGuideItem" role="menuitem" onclick="hdrMenuGuide()"><span class="hm-ico" aria-hidden="true">📖</span><span>이용 안내</span></button>
+            <div class="hdr-menu-sep" role="separator"></div>
+            <button type="button" class="hdr-menu-item theme-toggle" id="hdrThemeItem" role="menuitem" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico hm-ico" aria-hidden="true">☀️</span><span class="tt-label">라이트</span><span class="tt-more">&nbsp;모드</span></button>
+          </div>
+        </div>
         <!-- 상단 ADMIN 버튼 제거(2026-12-23 요청) — 하단 푸터의 '⚙ ADMIN 콘솔 열기' 사용 -->
       </div>
     </div>
@@ -14215,8 +14248,31 @@ function closeGuide(){
   m.classList.remove('open'); m.hidden = true;
   if(!document.querySelector('.race-modal.open')) document.body.style.overflow = '';
 }
+/* ---------- 헤더 우측 [☰] 메뉴 박스 (2026-12-25) — 이용 안내 · 라이트/다크 드롭다운 ---------- */
+function hdrMenuIsOpen(){ const p = document.getElementById('hdrMenuPop'); return !!(p && !p.hidden); }
+function closeHdrMenu(){
+  const p = document.getElementById('hdrMenuPop'), b = document.getElementById('hdrMenuBtn');
+  if(p){ p.hidden = true; p.classList.remove('open'); }
+  if(b) b.setAttribute('aria-expanded', 'false');
+}
+function toggleHdrMenu(e){
+  if(e) e.stopPropagation();
+  if(hdrMenuIsOpen()){ closeHdrMenu(); return; }
+  const p = document.getElementById('hdrMenuPop'), b = document.getElementById('hdrMenuBtn');
+  if(!p) return;
+  p.hidden = false; p.classList.add('open');
+  if(b) b.setAttribute('aria-expanded', 'true');
+}
+function hdrMenuGuide(){ closeHdrMenu(); openGuide(); }
+document.addEventListener('click', e => {
+  if(!hdrMenuIsOpen()) return;
+  const w = document.querySelector('.hdr-menu-wrap');
+  if(w && e.target && w.contains(e.target)) return;
+  closeHdrMenu();
+});
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
+  if(hdrMenuIsOpen()) closeHdrMenu();
   const gm = document.getElementById('guideModal'); if(gm && gm.classList.contains('open')) closeGuide();
   const am = document.getElementById('authModal'); if(am && am.classList.contains('open')) closeAuth();
   const bm = document.getElementById('buyModal'); if(bm && bm.classList.contains('open')) closeBuy();
