@@ -2250,6 +2250,8 @@ body::before{
 .ab-rv-date.active{background:linear-gradient(135deg,#E11D48,#BE123C);color:#fff;box-shadow:0 4px 12px rgba(225,29,72,.3)}
 .ab-rv-date.is-pending{box-shadow:inset 0 0 0 1px rgba(245,185,66,.55)}
 .ab-rv-date.is-pending.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:0 4px 12px rgba(245,185,66,.3)}
+.ab-rv-date.is-live{box-shadow:inset 0 0 0 1px rgba(45,212,191,.55)}
+.ab-rv-date.is-live.active{background:linear-gradient(135deg,#14B8A6,#0D9488);color:#fff;box-shadow:0 4px 12px rgba(20,184,166,.3)}
 .ab-rv-day{border-radius:14px;padding:13px 15px 14px;min-width:0;background:linear-gradient(180deg,#172136 0%,#111A2C 100%);border:1px solid rgba(148,163,184,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
 [data-theme="light"] .ab-rv-day{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border:1px solid rgba(15,23,42,.20);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 3px 0 rgba(15,23,42,.15), 0 5px 8px rgba(15,23,42,.10)}
 .ab-rv-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
@@ -2260,6 +2262,13 @@ body::before{
 .ab-rv-pending-ico{font-size:20px;line-height:1.2}
 .ab-rv-pending-sub{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.5}
 [data-theme="light"] .ab-rv-pending-sub{color:#7C5800}
+.ab-rv-live{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:12px;margin-bottom:11px;background:linear-gradient(135deg,rgba(45,212,191,.16),rgba(56,189,248,.08));border:1px solid rgba(45,212,191,.5);color:#99F6E4;font-size:15px;font-weight:800;line-height:1.5}
+[data-theme="light"] .ab-rv-live{background:#ECFEFF;border-color:rgba(13,148,136,.4);color:#115E59}
+.ab-rv-live-ico{font-size:20px;line-height:1.2}
+.ab-rv-live-sub{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.5}
+[data-theme="light"] .ab-rv-live-sub{color:#0F766E}
+.ab-rv-live-badge{background:rgba(45,212,191,.16);color:#5EEAD4;border:1px solid rgba(45,212,191,.45)}
+[data-theme="light"] .ab-rv-live-badge{background:#CCFBF1;color:#0F766E;border-color:rgba(13,148,136,.32)}
 .ab-rv-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:9px}
 .ab-rv-badge{padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.045);min-width:0}
 [data-theme="light"] .ab-rv-badge{background:#F8FAFC}
@@ -5598,7 +5607,7 @@ function rkTab(key){
         <!-- ===== ⑥ 일별 결과 브리핑 (자동 복기) — 로컬 미리보기 ===== -->
         <div class="ab-sec-head">
           <h3>6. 일별 결과 브리핑 (자동 복기)</h3>
-          <span class="ab-sec-sub">매일 18:31 자동 복기 — 경주가 끝난 뒤 실제 1~3착·확정 배당으로 그날의 핵심 4경주를 다시 확인합니다</span>
+          <span class="ab-sec-sub">경주 종료 직후 실시간 반영 · 매일 18:31 최종 복기 — 실제 1~3착·확정 배당으로 그날의 핵심 4경주를 확인합니다</span>
         </div>
         <div class="panel" id="rvPanel">
           <div class="panel-head">
@@ -5627,7 +5636,7 @@ function rkTab(key){
               <div id="rvDay"></div>
             </div>
           </div>
-          <div class="panel-foot">※ 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 적중 배지 옆 배당은 한국마사회 공식 경주성적표(race.kra.co.kr)의 확정 배당률(단승·복승·쌍승·삼복승식)입니다. 착순 기록이 빠진 경주·확인되지 않은 배당은 비워 두고 <b>미제공</b>으로 표시합니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 결과 대기 중</b>으로 비워 둡니다. · 📅 매일 18:31 자동 복기 결과 연동 예정</div>
+          <div class="panel-foot">※ 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 적중 배지 옆 배당은 한국마사회 공식 경주성적표(race.kra.co.kr)의 확정 배당률(단승·복승·쌍승·삼복승식)입니다. 착순 기록이 빠진 경주·확인되지 않은 배당은 비워 두고 <b>미제공</b>으로 표시합니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 경기 전</b>으로, 아직 끝나지 않은 경주는 <b>⏳ 진행 대기</b>로 비워 둡니다. 경주가 끝나 확정 성적이 나오는 즉시 실시간으로 반영합니다. · 매일 18:31 최종 복기</div>
         </div>
         </div>
       </section>
@@ -8814,7 +8823,7 @@ function rvSigned(v, unit){
 function rvChipLabel(day){
   var iso = String(day.date_iso || '');
   var mm = Number(iso.slice(5, 7)), da = Number(iso.slice(8, 10));
-  return mm + '/' + da + '(' + (day.weekday || '') + ')' + (day.status === 'pending' ? ' · 예정' : '');
+  return mm + '/' + da + '(' + (day.weekday || '') + ')' + (day.status === 'pending' ? ' · 예정' : (day.status === 'live' ? ' · 실시간' : ''));
 }
 function rvKpiHTML(label, val, sub, cls){
   return '<div class="ab-rv-kpi' + (cls ? ' ' + cls : '') + '"><span>' + escHTML(label) + '</span><b>' + escHTML(val) + '</b><small>' + escHTML(sub || '') + '</small></div>';
@@ -8987,6 +8996,31 @@ function rvRenderCum(){
   if(fb) fb.textContent = (RV.source === 'file' && RV.fileLabel) ? ('선택한 파일: ' + RV.fileLabel) : '자동: data/ai_booster_reviews.json';
 }
 
+function rvPendingRowHTML(r, isLive){
+  var waitTxt = isLive ? '⏳ 진행 대기' : '⏳ 결과 대기 중';
+  var waitOdds = isLive ? '⏳ 진행 대기' : '⏳ 대기';
+  var subRes = isLive ? '경주 종료 후 자동 반영' : '경주 후 실제 1~3착이 채워집니다';
+  var subOdds = isLive ? '경주 종료 후 확정 배당 반영' : '확정 배당(winOdds) 대기';
+  var h = '<div class="ab-rv-row ab-rv-row-pending">';
+  h += '<div class="ab-rv-cell ab-rv-race"><span class="ab-rv-lbl">경주</span>' +
+    '<div class="ab-rv-rc-top"><span class="ab-rv-rank">★' + escHTML(r.rank) + '</span><span class="ab-meet" data-meet="' + escHTML(r.meet) + '">' + escHTML(r.meet) + '</span><b>' + escHTML(r.rc_no) + '경주</b></div>' +
+    '<div class="ab-rv-rc-sub">🕦 발주 ' + escHTML(r.st_time || '—') + (r.rc_dist ? ' · ' + escHTML(r.rc_dist) + 'm' : '') + ' · core_score ' + escHTML(r.core_score != null ? r.core_score : '—') + '</div>' +
+    '<div class="ab-rv-rc-sub">출전 ' + escHTML(r.n_entries != null ? r.n_entries + '두' : '—') + ' · 이력 ' + escHTML(r.n_with_history != null ? r.n_with_history + '두' : '—') + ' (' + escHTML(rvPct(r.coverage_pct, 1)) + ')</div>' +
+    '</div>';
+  h += '<div class="ab-rv-cell ab-rv-pick"><span class="ab-rv-lbl">1~3착</span>' +
+    '<div class="ab-rv-pick-lbl">1착</div>' +
+    '<div class="ab-rv-pick-main"><b>' + escHTML(r.pick_no) + '</b><em>번</em><span class="ab-rv-pick-name">' + escHTML(r.pick_name) + '</span></div>' +
+    '<div class="ab-rv-combo">승률 ' + escHTML(rvPct(r.pick_prob_pct)) + '</div>' +
+    '<div class="ab-rv-combo">2착 <b>' + escHTML(r.second_no != null ? r.second_no + '번' : '—') + '</b> ' + escHTML(r.second_name || '') + (r.second_prob_pct != null ? ' <span class="ab-rv-prob">' + escHTML(rvPct(r.second_prob_pct)) + '</span>' : '') + '</div>' +
+    '<div class="ab-rv-combo">3착 <b>' + escHTML(r.third_no != null ? r.third_no + '번' : '—') + '</b> ' + escHTML(r.third_name || '') + (r.third_prob_pct != null ? ' <span class="ab-rv-prob">' + escHTML(rvPct(r.third_prob_pct)) + '</span>' : '') + '</div>' +
+    '</div>';
+  h += '<div class="ab-rv-cell ab-rv-result"><span class="ab-rv-lbl">실제 1~3착</span><div class="ab-rv-wait">' + escHTML(waitTxt) + '</div><div class="ab-rv-combo">' + escHTML(subRes) + '</div></div>';
+  h += '<div class="ab-rv-cell ab-rv-odds"><span class="ab-rv-lbl">확정 배당</span><div class="ab-rv-wait">' + escHTML(waitOdds) + '</div><div class="ab-rv-combo">' + escHTML(subOdds) + '</div></div>';
+  h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">복기 배지</span><span class="badge b-wait">' + (isLive ? '⏳ 진행 대기' : '⏳ 경기 전') + '</span></div>';
+  h += '</div>';
+  return h;
+}
+
 function rvPendingHTML(day){
   var h = '<div class="ab-rv-day is-pending">';
   h += '<div class="ab-rv-day-head">' +
@@ -8994,28 +9028,10 @@ function rvPendingHTML(day){
     '<span class="badge b-wait">⏳ 경기 전</span>' +
     '</div>';
   h += '<div class="ab-rv-pending"><span class="ab-rv-pending-ico">⏳</span><div><b>경기 전 · ' + escHTML(day.review_at || '') + ' 자동 복기 예정</b>' +
-    '<div class="ab-rv-pending-sub">아직 경주가 열리지 않았습니다. 실제 1~3착과 확정 배당(winOdds)은 경주가 끝난 뒤 18:31 자동 복기에서 채워집니다. 아래는 경주 전 사전 픽입니다.</div></div></div>';
+    '<div class="ab-rv-pending-sub">아직 핵심 4경주 결과가 확정되지 않았습니다. 경주가 끝나 확정 결과가 나오는 즉시 실시간으로 반영되며, 18:31 최종 복기에서 전체가 정리됩니다. 아래는 경주 전 사전 픽입니다.</div></div></div>';
   h += '<div class="ab-rv-rows">';
   h += '<div class="ab-rv-row ab-rv-row-head"><div class="ab-rv-cell">경주</div><div class="ab-rv-cell">1착 · 2착 · 3착</div><div class="ab-rv-cell">실제 1~3착</div><div class="ab-rv-cell">확정 배당</div><div class="ab-rv-cell">복기 배지</div></div>';
-  (day.core4 || []).forEach(function(r){
-    h += '<div class="ab-rv-row ab-rv-row-pending">';
-    h += '<div class="ab-rv-cell ab-rv-race"><span class="ab-rv-lbl">경주</span>' +
-      '<div class="ab-rv-rc-top"><span class="ab-rv-rank">★' + escHTML(r.rank) + '</span><span class="ab-meet" data-meet="' + escHTML(r.meet) + '">' + escHTML(r.meet) + '</span><b>' + escHTML(r.rc_no) + '경주</b></div>' +
-      '<div class="ab-rv-rc-sub">🕦 발주 ' + escHTML(r.st_time || '—') + (r.rc_dist ? ' · ' + escHTML(r.rc_dist) + 'm' : '') + ' · core_score ' + escHTML(r.core_score != null ? r.core_score : '—') + '</div>' +
-      '<div class="ab-rv-rc-sub">출전 ' + escHTML(r.n_entries != null ? r.n_entries + '두' : '—') + ' · 이력 ' + escHTML(r.n_with_history != null ? r.n_with_history + '두' : '—') + ' (' + escHTML(rvPct(r.coverage_pct, 1)) + ')</div>' +
-      '</div>';
-    h += '<div class="ab-rv-cell ab-rv-pick"><span class="ab-rv-lbl">1~3착</span>' +
-      '<div class="ab-rv-pick-lbl">1착</div>' +
-      '<div class="ab-rv-pick-main"><b>' + escHTML(r.pick_no) + '</b><em>번</em><span class="ab-rv-pick-name">' + escHTML(r.pick_name) + '</span></div>' +
-      '<div class="ab-rv-combo">승률 ' + escHTML(rvPct(r.pick_prob_pct)) + '</div>' +
-      '<div class="ab-rv-combo">2착 <b>' + escHTML(r.second_no != null ? r.second_no + '번' : '—') + '</b> ' + escHTML(r.second_name || '') + (r.second_prob_pct != null ? ' <span class="ab-rv-prob">' + escHTML(rvPct(r.second_prob_pct)) + '</span>' : '') + '</div>' +
-      '<div class="ab-rv-combo">3착 <b>' + escHTML(r.third_no != null ? r.third_no + '번' : '—') + '</b> ' + escHTML(r.third_name || '') + (r.third_prob_pct != null ? ' <span class="ab-rv-prob">' + escHTML(rvPct(r.third_prob_pct)) + '</span>' : '') + '</div>' +
-      '</div>';
-    h += '<div class="ab-rv-cell ab-rv-result"><span class="ab-rv-lbl">실제 1~3착</span><div class="ab-rv-wait">⏳ 결과 대기 중</div><div class="ab-rv-combo">경주 후 실제 1~3착이 채워집니다</div></div>';
-    h += '<div class="ab-rv-cell ab-rv-odds"><span class="ab-rv-lbl">확정 배당</span><div class="ab-rv-wait">⏳ 대기</div><div class="ab-rv-combo">확정 배당(winOdds) 대기</div></div>';
-    h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">복기 배지</span><span class="badge b-wait">⏳ 경기 전</span></div>';
-    h += '</div>';
-  });
+  (day.core4 || []).forEach(function(r){ h += rvPendingRowHTML(r, false); });
   h += '</div>';
   h += '<div class="ab-rv-take ab-rv-take-wait">🎯 핵심 4경주는 경주 전에 알 수 있는 값(이력 커버리지 50% 이상 · AI 승률 마진 · 1착 승률)으로만 고른 것입니다. 결과는 지어내지 않고 경주 후에만 채웁니다.</div>';
   h += '</div>';
@@ -9024,33 +9040,48 @@ function rvPendingHTML(day){
 
 function rvDoneHTML(day){
   var k = day.kpi || {}, a = day.all || {};
-  var h = '<div class="ab-rv-day">';
+  var isLive = (day.status === 'live');
+  var c4rows = day.core4 || [];
+  var c4done = 0;
+  for(var ci = 0; ci < c4rows.length; ci++){ if(c4rows[ci].status !== 'pending' && c4rows[ci].result_top3 && c4rows[ci].result_top3.length) c4done++; }
+  var c4all = c4rows.length;
+  var h = '<div class="ab-rv-day' + (isLive ? ' is-live' : '') + '">';
   h += '<div class="ab-rv-day-head">' +
     '<div class="ab-rv-day-title"><span class="d">' + escHTML(day.date_iso) + ' (' + escHTML(day.weekday || '') + ')</span><span>전체 ' + escHTML(day.races_total) + '경주 (' + escHTML(day.meets_summary || '') + ') 중 핵심 4경주</span></div>' +
-    '<span class="badge b-ok">✅ 결과 확정 · 복기 완료</span>' +
+    (isLive
+      ? '<span class="badge ab-rv-live-badge">🟢 실시간 반영 · ' + escHTML(c4done) + '/' + escHTML(c4all) + '경주 완료</span>'
+      : '<span class="badge b-ok">✅ 결과 확정 · 복기 완료</span>') +
     '</div>';
+  if(isLive){
+    h += '<div class="ab-rv-live"><span class="ab-rv-live-ico">🟢</span><div><b>실시간 반영 중 · ' + escHTML(day.live_updated_at || day.review_at || '') + ' 기준</b>' +
+      '<div class="ab-rv-live-sub">경주가 끝나 확정된 결과부터 마사회 공식 성적·확정 배당으로 즉시 채웁니다. 미완료 경주는 <b>진행 대기</b>이며, 남은 경주가 끝나는 대로 자동 갱신됩니다. · 전체 ' + escHTML(day.races_completed != null ? day.races_completed : '—') + '/' + escHTML(day.races_total || '—') + '경주 확정</div></div></div>';
+  }
   // 일별 KPI 요약 바 — 복기 배지 4종 정확 집계(단승·쌍승·복승·삼복승 픽 적중) + 환수율·손익
   var bc = rvDayBadgeCounts(day);
   var dayRaces = (bc && bc.races != null) ? bc.races : ((day.core4 || []).length);
   h += '<div class="ab-rv-badges ab-rv-badgebar">' +
     RV_BADGE_DEFS.map(function(def){ return rvBadgeTileHTML(def, bc[def.key], dayRaces); }).join('') +
     '</div>';
+  var ksub = (k.stake != null ? '베팅 ' + won(k.stake) + '원' : '');
+  if(isLive && k.races != null) ksub += ' · 완료 ' + k.races + '/' + c4all + '경주';
   h += '<div class="ab-rv-badges ab-rv-badges-2">' +
-    rvBadgeHTML('환수율', rvPct(k.roi_pct), (k.stake != null ? '베팅 ' + won(k.stake) + '원' : ''), k.roi_pct >= 100 ? 'hit' : '') +
+    rvBadgeHTML('환수율', rvPct(k.roi_pct), ksub, k.roi_pct >= 100 ? 'hit' : '') +
     rvBadgeHTML('손익', rvWon(k.net_profit), (k.return != null ? '환수 ' + won(k.return) + '원' : ''), k.net_profit > 0 ? 'hit' : (k.net_profit < 0 ? 'miss' : '')) +
     '</div>';
   var ab = day.all_badge_counts || null;
+  var allPrefix = isLive ? ('전체 ' + escHTML(a.races) + '/' + escHTML(day.races_total || '—') + '경주(확정 기준) 비교') : ('전체 ' + escHTML(a.races) + '경주 비교');
   if(ab){
     var abCov = (ab.races_with_top3 != null && ab.races_with_top3 < ab.races)
       ? ' · 실제 1~3착 보유 ' + escHTML(ab.races_with_top3) + '/' + escHTML(ab.races) + '경주' : '';
-    h += '<div class="ab-rv-allcmp">전체 ' + escHTML(a.races) + '경주 비교 · ' + rvBadgeInlineCounts(ab) + abCov +
+    h += '<div class="ab-rv-allcmp">' + allPrefix + ' · ' + rvBadgeInlineCounts(ab) + abCov +
       ' · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
   } else {
-    h += '<div class="ab-rv-allcmp">전체 ' + escHTML(a.races) + '경주 비교 · 단승 픽 <b>' + escHTML(a.hits) + '/' + escHTML(a.races) + '</b> (' + escHTML(rvPct(a.hit_rate_pct)) + ') · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
+    h += '<div class="ab-rv-allcmp">' + allPrefix + ' · 단승 픽 <b>' + escHTML(a.hits) + '/' + escHTML(a.races) + '</b> (' + escHTML(rvPct(a.hit_rate_pct)) + ') · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
   }
   h += '<div class="ab-rv-rows">';
   h += '<div class="ab-rv-row ab-rv-row-head"><div class="ab-rv-cell">경주</div><div class="ab-rv-cell">1착 · 2착 · 3착</div><div class="ab-rv-cell">실제 1~3착</div><div class="ab-rv-cell">확정 배당</div><div class="ab-rv-cell">복기 배지</div></div>';
   (day.core4 || []).forEach(function(r){
+    if(isLive && ((r.status === 'pending') || !(r.result_top3 && r.result_top3.length))){ h += rvPendingRowHTML(r, true); return; }
     var fl = rvBadgeFlags(r) || {};
     var anyHit = false;
     RV_BADGE_DEFS.forEach(function(def){ if(fl[def.key] === true) anyHit = true; });
@@ -9063,7 +9094,7 @@ function rvDoneHTML(day){
     h += '<div class="ab-rv-cell ab-rv-pick"><span class="ab-rv-lbl">1~3착</span>' +
       '<div class="ab-rv-pick-lbl">1착</div>' +
       '<div class="ab-rv-pick-main"><b>' + escHTML(r.pick_no) + '</b><em>번</em><span class="ab-rv-pick-name">' + escHTML(r.pick_name) + '</span></div>' +
-      '<div class="ab-rv-combo">승률 ' + escHTML(rvPct(r.pick_prob_pct)) + ' · 실제 ' + escHTML(r.ord) + '착' + (r.place_hit === 1 ? ' (3착 이내)' : '') + '</div>';
+      '<div class="ab-rv-combo">승률 ' + escHTML(rvPct(r.pick_prob_pct)) + (r.ord != null ? ' · 실제 ' + escHTML(r.ord) + '착' + (r.place_hit === 1 ? ' (3착 이내)' : '') : ' · 착순 기록 없음') + '</div>';
     var pt = r.pick_top3 || [];
     var p2 = null, p3 = null;
     for(var pi = 0; pi < pt.length; pi++){ if(pt[pi].ord === 2) p2 = pt[pi]; if(pt[pi].ord === 3) p3 = pt[pi]; }
@@ -9081,7 +9112,7 @@ function rvDoneHTML(day){
     h += '</div>';
     h += '<div class="ab-rv-cell ab-rv-odds"><span class="ab-rv-lbl">확정 배당</span>' +
       '<div class="ab-rv-odds-main">우승마 <b>' + escHTML(r.winner_odds) + '배</b></div>' +
-      '<div class="ab-rv-combo">1착 <b>' + escHTML(r.pick_odds) + '배</b> · 손익 ' + escHTML(rvWon(r.profit)) + '</div>' +
+      '<div class="ab-rv-combo">1착 <b>' + (r.pick_odds != null && isFinite(Number(r.pick_odds)) ? escHTML(r.pick_odds) + '배' : '—') + '</b> · 손익 ' + escHTML(rvWon(r.profit)) + '</div>' +
       '</div>';
     h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">복기 배지</span>' +
       rvRowBadgesHTML(r) +
@@ -9105,7 +9136,7 @@ function rvRenderDay(){
   if(dt){
     dt.innerHTML = days.map(function(day){
       var on = String(day.date) === String(RV.sel);
-      return '<button type="button" class="ab-rv-date' + (day.status === 'pending' ? ' is-pending' : '') + (on ? ' active' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" onclick="rvSelect(\'' + escHTML(day.date) + '\')">' + escHTML(rvChipLabel(day)) + '</button>';
+      return '<button type="button" class="ab-rv-date' + (day.status === 'pending' ? ' is-pending' : (day.status === 'live' ? ' is-live' : '')) + (on ? ' active' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" onclick="rvSelect(\'' + escHTML(day.date) + '\')">' + escHTML(rvChipLabel(day)) + '</button>';
     }).join('');
   }
   var box = rvEl('rvDay'); if(!box) return;
