@@ -4975,7 +4975,7 @@ body::before{
       <div class="plan-strip">
         <div>
           <div class="plan-title">💳 레드마 AI 픽 · 4경주 기준 이용권</div>
-          <div class="plan-desc" id="planDesc"><b>4경주 이용권 4,900원</b> · <b>월간 4경주 패스 29,000원</b> — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
+          <div class="plan-desc" id="planDesc"><b>4경주 패스 29,000원</b> · <b>단일 경주 3,000원</b> — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
         </div>
         <div class="plan-btns">
           <button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다')">1일 무료 체험 신청</button>
@@ -5113,7 +5113,7 @@ body::before{
       <div class="plan-strip">
         <div>
           <div class="plan-title">💳 일경 AI · 4경주 기준 이용권</div>
-          <div class="plan-desc"><b>4경주 이용권 5,900원</b> · <b>월간 4경주 패스 34,000원</b> — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
+          <div class="plan-desc" id="planDescJp"><b>4경주 패스 29,000원</b> · <b>단일 경주 3,000원</b> — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
         </div>
         <div class="plan-btns">
           <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 AI 7일 무료 · 첫 구독 50% 할인')">런칭 혜택 받기</button>
@@ -13658,12 +13658,15 @@ function supaApplyPasses(){
     }
   }
   const desc = document.getElementById('planDesc');
-  if(desc && RACE_PASSES.length){
+  const descJp = document.getElementById('planDescJp');
+  if((desc || descJp) && RACE_PASSES.length){
     const p5 = RACE_PASSES.find(p => p.id === 'p5'), single = RACE_PASSES.find(p => p.id === 'single');
     const parts = [];
     if(p5) parts.push('<b>' + escHTML(p5.name) + ' ' + escHTML(p5.price) + '</b>');
     if(single) parts.push('<b>' + escHTML(single.name) + ' ' + escHTML(single.price) + '</b>');
-    desc.innerHTML = parts.join(' · ') + ' — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.';
+    const html = parts.join(' · ') + ' — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.';
+    if(desc) desc.innerHTML = html;
+    if(descJp) descJp.innerHTML = html;
   }
 }
 function supaApplyPromo(){
