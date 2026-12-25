@@ -2537,7 +2537,7 @@ body::before{
   .ab-rv-badge b{font-size:20px}
 }
 /* ----- ⑥-A 2026-12-12 이후 실전 누적 요약 (시작금 1,000,000원 → 현재 잔액) ----- */
-.ab-rv-cum,#rvCumDelta{display:none!important} /* 백테스트 240경주·990경주 카드·노란 diff 바 — 데이터는 그대로 보존하고 화면에서만 숨김 */
+.ab-rv-cum,#rvCumDelta,.ab-bt-old{display:none!important} /* 백테스트 240경주·990경주 카드·노란 diff 바·옛 백테스트 요약 블록 — 데이터는 그대로 보존하고 화면에서만 숨김 */
 .ab-rv-sum{border-radius:14px;padding:14px 16px 15px;margin-bottom:14px;min-width:0;background:linear-gradient(180deg,#1A2540 0%,#101827 100%);border:1px solid rgba(245,185,66,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 0 0 1px rgba(245,185,66,.20), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
 [data-theme="light"] .ab-rv-sum{background:linear-gradient(180deg,#FFFDF5 0%,#FFF7E0 100%);border:1px solid rgba(180,83,9,.55);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.06), 0 0 0 1px rgba(245,185,66,.35), 0 3px 0 rgba(15,23,42,.14), 0 5px 8px rgba(15,23,42,.10)}
 .ab-rv-sum-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
@@ -5927,12 +5927,12 @@ body::before{
                   <article class="ab-m5-card" data-m5card="bt">
                     <div class="ab-m5-head">
                       <button type="button" class="ab-m5-go" data-m5go="bt" onclick="switchAiSection('bt')">📊 백테스트 요약 <span class="ab-m5-arrow" aria-hidden="true">→</span></button>
-                      <span class="ab-m5-tag">모의 시험 성적표</span>
+                      <span class="ab-m5-tag">실전 누적 성적표</span>
                     </div>
                     <dl class="ab-m5-qa">
-                      <div class="ab-m5-row"><dt class="m5-what">여기가 뭐 하는 곳?</dt><dd>지난 2년 경주에 AI를 미리 돌려 본 <b>"모의 시험 성적표"</b>예요.</dd></div>
-                      <div class="ab-m5-row"><dt class="m5-when">언제 누르나요?</dt><dd>전체 실력이 어떤지, 인기 1위말보다 나은지 한눈에 확인할 때.</dd></div>
-                      <div class="ab-m5-row"><dt class="m5-key">핵심 볼 것</dt><dd>적중률 · 3착 안에 들어온 비율 · 환수율(100%면 본전) · 핵심 4경주 성적.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-what">여기가 뭐 하는 곳?</dt><dd><b>2026-12-12</b>부터 실제 경주 결과로 쌓인 <b>"실전 누적 성적표"</b>예요.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-when">언제 누르나요?</dt><dd>실전 누적 성적과 <b>현재 잔액</b>을 한눈에 확인할 때.</dd></div>
+                      <div class="ab-m5-row"><dt class="m5-key">핵심 볼 것</dt><dd>시작금 <b>1,000,000원</b> → 현재 잔액 · 환수율(100%면 본전) · 복기 배지 4종 · 일별 요약.</dd></div>
                     </dl>
                   </article>
 
@@ -6143,8 +6143,13 @@ body::before{
           <div class="aisec" data-aisec="bt" id="aisec-bt">
           <div class="ab-sec-head">
             <h3>1. 백테스트 요약</h3>
-            <span class="ab-sec-sub" id="abBtPeriod">—</span>
+            <span class="ab-sec-sub" id="abBtLivePeriod">2026-12-12 이후 실전 누적 — 시작금 1,000,000원 기준</span>
           </div>
+          <!-- 2026-12-12 이후 실전 누적 요약 + 일별 요약 표 (동적 계산: rvTotalCalc + RV_INITIAL_BANKROLL)
+               옛 v2 백테스트(240경주·990경주) 숫자는 직원용 화면에서 숨기고 원본 데이터·코드는 그대로 보존한다 -->
+          <div id="abBtLive"></div>
+          <!-- (숨김 보존) 이전 v2 백테스트 요약 — AIB.data(Supabase DB)가 연결되면 아래에 채워지지만 화면에는 표시하지 않음 -->
+          <div class="ab-bt-old" hidden aria-hidden="true">
           <div class="kpi-grid">
             <div class="kpi"><div class="k-label">적중률 (1착)</div><div class="k-val" id="abKpiWin">—</div><div class="k-sub" id="abKpiWinSub">—</div></div>
             <div class="kpi k-teal"><div class="k-label">3착률 (1착)</div><div class="k-val" id="abKpiPlace">—</div><div class="k-sub" id="abKpiPlaceSub">—</div></div>
@@ -6169,6 +6174,7 @@ body::before{
             </div>
             <div class="ab-mobile-hint">← 표를 좌우로 밀면 환수율·순손익까지 보입니다</div>
             <div class="panel-foot" id="abBtFoot">—</div>
+          </div>
           </div>
 
           </div>
@@ -10558,6 +10564,77 @@ function rvTotalHTML(){
   return h;
 }
 
+/* ---------- 1. 백테스트 요약 — 2026-12-12 이후 실전 누적 전용 화면 ----------
+   직원용 화면에는 2026-12-12 이후 완료된 핵심 4경주 실전 누적만 표시한다(rvTotalCalc + RV_INITIAL_BANKROLL 재사용 · 동적 계산).
+   이전 v2 백테스트(2026-08-08~12-20 · 240경주·990경주) 숫자·모델 비교 표·winOdds 각주는 화면에서 숨기고,
+   원본 데이터(data/ai_booster_reviews.json · Supabase DB notes)와 기존 AIB 코드는 그대로 보존한다. */
+var BT_LIVE_OLD_NOTE = '이전 v2 백테스트(2026-08-08~12-20) 원본은 서버에 보존돼 있으며, 직원용 화면에는 12/12 실전 누적만 표시합니다.';
+function abBtLatestIso(t){
+  /* 기간 끝 = 2026-12-12 이후 '확정(done)' 경주가 있는 최신 경마일 (예정일은 제외) */
+  if(t && t.rows && t.rows.length) return String(t.rows[0].iso || t.rows[0].date || '');
+  if(t && t.to) return String(t.to);
+  return rvTotalFromISO();
+}
+function abBtLivePeriodText(t){
+  var head = '2026-12-12 이후 실전 누적';
+  if(t && t.races) head = t.from + ' ~ ' + abBtLatestIso(t) + ' · 실전 누적 ' + t.races + '경주 · ' + t.days + '경마일';
+  return head + ' — 시작금 ' + rvPlainWon(RV_INITIAL_BANKROLL) + ' 기준';
+}
+function abBtLiveHTML(){
+  var d = RV.data || {};
+  var t = rvTotalCalc();
+  var bk = rvBankrollCalc(t);
+  var betUnit = Number(d.bet_unit) || 10000;
+  var h = '<div class="ab-rv-sum ab-bt-sum" id="abBtSum">';
+  h += '<div class="ab-rv-sum-head"><div class="ab-rv-sum-title"><span class="d">🏦 실전 누적 요약</span>' +
+    '<span>(' + escHTML(t.from) + ' ~ ' + escHTML(abBtLatestIso(t)) + ')</span></div>' +
+    '<span class="badge ab-rv-tot-badge" data-bt="period">실전 누적 ' + escHTML(t.races) + '경주 · ' + escHTML(t.days) + '경마일</span></div>';
+  h += '<div class="ab-rv-sum-rule">💵 시작금 <b>' + escHTML(rvPlainWon(bk.initial)) + '</b> · 1경주 ' + escHTML(rvPlainWon(betUnit)) + ' 고정 베팅 · 2026-12-12 이후 완료된 핵심 4경주만 누적</div>';
+  if(!t.races){
+    h += '<div class="ab-rv-take ab-rv-take-wait">📌 2026-12-12 이후 완료된 핵심 4경주가 아직 없습니다. 경주가 끝나 확정 결과가 쌓이면 시작금 ' + escHTML(rvPlainWon(bk.initial)) + ' 기준으로 현재 잔액이 자동으로 계산됩니다.</div>';
+    h += '<div class="ab-rv-sum-note" data-bt="old-note">' + escHTML(BT_LIVE_OLD_NOTE) + '</div></div>';
+    return h;
+  }
+  var pfCls = bk.profit > 0 ? 'pf-hit' : (bk.profit < 0 ? 'pf-miss' : '');
+  h += '<div class="ab-rv-sum-kpis">' +
+    rvInitialTileHTML(bk) +
+    rvBankrollTileHTML(bk) +
+    '<div class="ab-rv-sum-kpi ' + pfCls + '" data-kpi="profit"><span>📈 누적 손익</span><b data-val="profit">' + escHTML(rvWon(bk.profit)) + '</b>' +
+      '<small>시작금 대비 <span class="v">' + escHTML((bk.pct > 0 ? '+' : '') + rvPct(bk.pct)) + '</span> · 환수 ' + escHTML(rvPlainWon(bk.ret)) + '</small></div>' +
+    '<div class="ab-rv-sum-kpi" data-kpi="roi"><span>🎯 환수율</span><b data-val="roi">' + escHTML(rvPct(t.roi)) + '</b>' +
+      '<small>베팅 ' + escHTML(rvPlainWon(bk.stake)) + ' · 환수 ' + escHTML(rvPlainWon(bk.ret)) + '</small></div>' +
+    '</div>';
+  h += '<div class="ab-rv-sum-badges">' +
+    RV_BADGE_DEFS.map(function(def){ return rvBadgeTileHTML(def, t.badges[def.key], t.races); }).join('') + '</div>';
+  h += '<div class="ab-rv-sum-note">🧮 현재 잔액 = 시작금 ' + escHTML(rvPlainWon(bk.initial)) + ' + 누적 손익 ' + escHTML(rvWon(bk.profit)) +
+    ' = <b>' + escHTML(rvPlainWon(bk.balance)) + '</b> (' + escHTML(rvBankrollPctText(bk.pct)) + ') · 2026-12-12 이후 실전 복기 ' + escHTML(t.days) + '경마일 ' + escHTML(t.races) +
+    '경주 기준, 새 경주가 들어오면 자동으로 다시 계산됩니다.</div>';
+  h += '</div>';
+  h += '<div class="panel ab-bt-daily" id="abBtDaily"><div class="panel-head"><div>' +
+    '<div class="panel-title">📅 일별 요약 <span class="badge b-data">' + escHTML(t.from) + ' ~ ' + escHTML(abBtLatestIso(t)) + '</span></div>' +
+    '<div class="panel-sub">2026-12-12 이후 확정된 경마일의 핵심 4경주 성적 — 날짜별 환수율·손익과 복기 배지 4종을 한눈에</div></div>' +
+    '<span class="badge ab-rv-tot-badge">' + escHTML(t.days) + '경마일 · ' + escHTML(t.races) + '경주</span></div>' +
+    '<div class="ab-rv-tot-tblwrap"><table class="ab-rv-tot-tbl ab-bt-daily-tbl" id="abBtDailyTbl">' +
+    '<thead><tr><th>날짜</th><th>완료 경주</th><th>단승</th><th>쌍승</th><th>복승</th><th>삼복승</th><th>환수율</th><th>손익</th></tr></thead><tbody>';
+  t.rows.forEach(function(row){ h += '<tr class="' + (row.status === 'live' ? 'is-live' : '') + '">' + rvTotalRowHTML(row, null) + '</tr>'; });
+  h += '</tbody><tfoot><tr class="is-total">' + rvTotalRowHTML(null, t) + '</tr></tfoot></table></div>';
+  h += '<div class="ab-rv-tot-note" data-bt="old-note">' + escHTML(BT_LIVE_OLD_NOTE) + '</div></div>';
+  return h;
+}
+function abBtLiveRender(){
+  var box = rvEl('abBtLive'); if(!box) return;
+  var per = rvEl('abBtLivePeriod');
+  if(!RV.data){
+    if(per) per.textContent = abBtLivePeriodText(null);
+    box.innerHTML = '<div class="ab-rv-sum ab-bt-sum"><div class="ab-rv-sum-head"><div class="ab-rv-sum-title"><span class="d">🏦 실전 누적 요약</span><span>(2026-12-12 ~)</span></div></div>' +
+      '<div class="ab-rv-take ab-rv-take-wait">📌 ' + (RV.error ? ('실전 누적 데이터를 불러오지 못했습니다 (' + escHTML(RV.error) + ').') : '실전 누적 데이터를 불러오는 중입니다…') + '</div>' +
+      '<div class="ab-rv-sum-note" data-bt="old-note">' + escHTML(BT_LIVE_OLD_NOTE) + '</div></div>';
+    return;
+  }
+  if(per) per.textContent = abBtLivePeriodText(rvTotalCalc());
+  box.innerHTML = abBtLiveHTML();
+}
+
 function rvSetData(data, source, label){
   RV.data = data; RV.source = source || 'auto'; RV.fileLabel = label || ''; RV.error = null;
   var days = data.days || [];
@@ -10763,6 +10840,7 @@ function rvRenderDay(){
 function rvRender(){
   var d = RV.data;
   var empty = rvEl('rvEmpty'), content = rvEl('rvContent');
+  if(typeof abBtLiveRender === 'function') abBtLiveRender(); /* 1. 백테스트 요약 = 12/12 실전 누적 전용 화면 */
   if(!d){
     if(content) content.hidden = true;
     if(empty){
@@ -11521,13 +11599,8 @@ function aibRender(){
       }).join('');
     }
   }
-  var footNote = '';
-  var notes = d.notes || [];
-  for(var n = 0; n < notes.length; n++){ if(String(notes[n]).indexOf('winOdds') >= 0){ footNote = notes[n]; break; } }
-  if(!footNote && notes.length) footNote = notes[0];
-  var footTxt = footNote || '테스트 구간은 최신 20% 경주일이며 짧은 표본이라 수익성 결론이 아닌 파이프라인 검증용입니다.';
-  footTxt = String(footTxt).replace(/단승식 배당/g, '우승(1착) 배당').replace(/단승식/g, '우승');
-  aibSetText('abBtFoot', '※ ' + footTxt);
+  /* 2026-12-25 태승님 지시(#60173): winOdds 안내 각주(footNote)는 직원용 화면에서 제거 — 원본 d.notes 데이터는 그대로 보존하고 출력하지 않는다 */
+  aibSetText('abBtFoot', '');
 
   /* 3. 변수 중요도 & 설정 */
   var feats = (d.feature_importance || []).slice(0, 12);
