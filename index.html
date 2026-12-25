@@ -1952,6 +1952,26 @@ body::before{
 [data-theme="light"] .site-header .hdr-menu-pop .theme-toggle{background:transparent;border-color:transparent;color:#0F172A;box-shadow:none}
 [data-theme="light"] .site-header .hdr-menu-pop .theme-toggle:hover{background:#FEF3C7;border-color:rgba(180,83,9,.30)}
 .hdr-menu-pop .theme-toggle .tt-ico{font-size:17px;line-height:1;width:20px;text-align:center;flex-shrink:0}
+/* ===== 👤 마이페이지 메뉴·모달 (2026-12-25) ===== */
+.hdr-menu-pop .hdr-menu-item[hidden],.hdr-menu-pop .hdr-menu-sep[hidden]{display:none}
+.myp-card{width:min(94vw,560px)}
+.myp-sec{display:flex;flex-direction:column;gap:8px;padding:14px 15px;border-radius:13px;border:1px solid var(--line,rgba(255,255,255,.12));background:rgba(255,255,255,.035)}
+.myp-sec-h{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:900;color:var(--strong,#fff);letter-spacing:-.01em}
+.myp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;padding:3px 0}
+.myp-row .k{color:var(--dim,#a9b0bd);font-weight:700;white-space:nowrap}
+.myp-row .v{color:var(--strong,#fff);font-weight:800;text-align:right;word-break:break-all}
+.myp-inline{display:flex;gap:8px;align-items:stretch}
+.myp-inline input{flex:1;min-width:0;width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.16));background:var(--input-bg,rgba(255,255,255,.05));color:var(--strong,#fff);font-size:15px;font-weight:600;box-sizing:border-box;font-family:inherit}
+.myp-inline input:focus{outline:2px solid var(--gold,#f5c542);outline-offset:1px}
+.myp-inline .btn{flex:0 0 auto;min-width:66px;justify-content:center;padding:10px 14px}
+.myp-msg{margin:0}
+.myp-msg[hidden]{display:none}
+.myp-sec .sa-field{gap:5px}
+.myp-sec .sa-actions .btn{flex:1;justify-content:center}
+[data-theme="light"] .myp-sec{background:#FFFFFF;border-color:#DCE3EC}
+[data-theme="light"] .myp-inline input,[data-theme="light"] .myp-sec .sa-field input{background:#FFFFFF;border-color:rgba(15,23,42,.22);color:#0F172A}
+[data-theme="light"] .myp-sec .sa-field input::placeholder,[data-theme="light"] .myp-inline input::placeholder{color:#64748B}
+@media (max-width:420px){ .myp-sec{padding:12px 12px} .myp-row{font-size:14px} }
 /* ===== ADMIN ⑧ 아이디 개설하기 (테스트 기간 전체 잠금 · 관리자 발급 계정) ===== */
 .acc-lock-banner{display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,rgba(225,29,72,.18),rgba(245,185,66,.10));border:1px solid rgba(245,185,66,.45);color:#FDE68A;font-size:15px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
 [data-theme="light"] .acc-lock-banner{background:#FFF8E6;border-color:rgba(180,83,9,.4);color:#7C2D12}
@@ -4633,6 +4653,9 @@ body::before{
         <div class="hdr-menu-wrap">
           <button type="button" class="hdr-menu-btn" id="hdrMenuBtn" onclick="toggleHdrMenu(event)" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="hdrMenuPop" title="메뉴"><span aria-hidden="true">☰</span></button>
           <div class="hdr-menu-pop" id="hdrMenuPop" role="menu" aria-label="사이트 메뉴" hidden>
+            <!-- 👤 마이페이지(2026-12-25): 로그인 상태일 때만 맨 위에 표시 (supaUpdateHeaderBtn 에서 hidden 토글) -->
+            <button type="button" class="hdr-menu-item" id="hdrMyPageItem" role="menuitem" onclick="hdrMenuMyPage()" hidden><span class="hm-ico" aria-hidden="true">👤</span><span>마이페이지</span></button>
+            <div class="hdr-menu-sep" id="hdrMyPageSep" role="separator" hidden></div>
             <button type="button" class="hdr-menu-item" id="hdrGuideItem" role="menuitem" onclick="hdrMenuGuide()"><span class="hm-ico" aria-hidden="true">📖</span><span>이용 안내</span></button>
             <div class="hdr-menu-sep" role="separator"></div>
             <button type="button" class="hdr-menu-item theme-toggle" id="hdrThemeItem" role="menuitem" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico hm-ico" aria-hidden="true">☀️</span><span class="tt-label">라이트</span><span class="tt-more">&nbsp;모드</span></button>
@@ -7065,6 +7088,45 @@ body::before{
   <div class="rm-card" id="authCard">
     <button type="button" class="rm-close" id="authClose" onclick="closeAuth()" aria-label="모달 닫기 (Esc)">✕</button>
     <div class="rm-scroll" id="authBody"></div>
+  </div>
+</div>
+
+<!-- ===== 👤 마이페이지 모달 (2026-12-25) — [☰] 메뉴 맨 위 '마이페이지'(로그인 시)에서 열림 ===== -->
+<div class="race-modal" id="myPageModal" role="dialog" aria-modal="true" aria-labelledby="myPageTitle" hidden>
+  <div class="rm-card myp-card" id="myPageCard">
+    <button type="button" class="rm-close" id="myPageClose" onclick="closeMyPage()" aria-label="마이페이지 닫기 (Esc)">✕</button>
+    <div class="rm-scroll" id="myPageBody">
+      <div class="sa-head">
+        <div class="sa-eyebrow"><span class="dot"></span>MY PAGE · 마이페이지</div>
+        <h3 class="sa-title" id="myPageTitle">마이페이지</h3>
+        <p class="sa-sub">내 정보 · 전화번호 · 비밀번호를 관리합니다.</p>
+      </div>
+      <div class="sa-body">
+        <div class="myp-sec" id="mypSummary"></div>
+        <div class="myp-sec">
+          <div class="myp-sec-h">👤 닉네임</div>
+          <div class="myp-inline"><input id="mypNickname" maxlength="20" autocomplete="nickname" aria-label="닉네임" placeholder="닉네임"><button type="button" class="btn btn-dark btn-sm" id="mypNickBtn" onclick="mypSaveNickname()">저장</button></div>
+          <div class="sa-msg myp-msg" id="mypNickMsg" hidden></div>
+        </div>
+        <div class="myp-sec">
+          <div class="myp-sec-h">📞 전화번호</div>
+          <div class="myp-inline"><input id="mypPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" aria-label="전화번호" oninput="mypFormatPhone(this)"><button type="button" class="btn btn-dark btn-sm" id="mypPhoneBtn" onclick="mypSavePhone()">저장</button></div>
+          <div class="sa-note">숫자만 입력해도 010-0000-0000 형식으로 자동으로 하이픈이 들어갑니다. 비워 두고 저장하면 등록된 번호가 삭제됩니다.</div>
+          <div class="sa-msg myp-msg" id="mypPhoneMsg" hidden></div>
+        </div>
+        <div class="myp-sec">
+          <div class="myp-sec-h">🔒 비밀번호 변경</div>
+          <div class="sa-field"><label for="mypNewPw">새 비밀번호</label><input id="mypNewPw" type="password" placeholder="6자 이상" autocomplete="new-password"></div>
+          <div class="sa-field"><label for="mypNewPw2">새 비밀번호 확인</label><input id="mypNewPw2" type="password" placeholder="새 비밀번호 한 번 더" autocomplete="new-password" onkeydown="if(event.key==='Enter') mypChangePassword()"></div>
+          <div class="sa-actions"><button type="button" class="btn btn-primary btn-sm" id="mypPwBtn" onclick="mypChangePassword()">비밀번호 변경</button></div>
+          <div class="sa-msg myp-msg" id="mypPwMsg" hidden></div>
+        </div>
+        <div class="sa-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="mypLogoutBtn" onclick="mypLogout()">로그아웃</button>
+        </div>
+        <div class="sa-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -13945,6 +14007,11 @@ function supaUpdateHeaderBtn(){
     b.classList.remove('is-on');
     b.setAttribute('aria-label', '로그인 또는 회원가입');
   }
+  // 👤 마이페이지 메뉴 항목: 로그인 상태일 때만 [☰] 맨 위에 표시 (2026-12-25)
+  const mpItem = document.getElementById('hdrMyPageItem'), mpSep = document.getElementById('hdrMyPageSep');
+  const mpOn = !!(SUPA.session && SUPA.profile);
+  if(mpItem) mpItem.hidden = !mpOn;
+  if(mpSep) mpSep.hidden = !mpOn;
   const who = document.getElementById('adminWho');
   const av = document.getElementById('adminAvatar');
   const un = document.getElementById('adminUserName');
@@ -14200,6 +14267,7 @@ async function buyConfirm(){
 /* ---------- 세션 처리 ---------- */
 async function supaHandleSession(session){
   SUPA.session = session || null;
+  if(!SUPA.session) closeMyPage();
   await supaRefreshAccess();
   renderPublicRaces(); renderManagers(); renderExperts(); renderJapanRaces();
   renderChat();
@@ -14264,6 +14332,148 @@ function toggleHdrMenu(e){
   if(b) b.setAttribute('aria-expanded', 'true');
 }
 function hdrMenuGuide(){ closeHdrMenu(); openGuide(); }
+/* ---------- 👤 마이페이지 모달 (2026-12-25) — [☰] 맨 위 '마이페이지'(로그인 시)에서 열림 ---------- */
+let mypNickBusy = false, mypPhoneBusy = false, mypPwBusy = false;
+function hdrMenuMyPage(){ closeHdrMenu(); openMyPage(); }
+function mypRoleLabel(r){ return r === 'admin' ? '관리자' : (r === 'staff' ? '직원' : '회원'); }
+function mypSubKinds(s){
+  if(s.target_type === 'manager'){
+    const m = QUANT_MANAGERS.find(x => x.id === s.target_key);
+    return '매니저 · ' + (m ? m.name : s.target_key);
+  }
+  if(s.target_type === 'expert'){
+    const e = EXPERTS.find(x => String(x.id) === String(s.target_key));
+    return '전문위원 · ' + (e ? e.name : s.target_key);
+  }
+  const keyLabel = k => {
+    const parts = String(k).split(':');
+    if(parts.length === 2 && parts[1] !== '') return parts[0] + ' ' + parts[1] + 'R';
+    if(k === 'p5') return '4경주 패스';
+    return String(k);
+  };
+  const keys = s.race_keys || [];
+  const kr = keys.filter(k => KR_TRACKS.includes(k.split(':')[0]));
+  const jp = keys.filter(k => JAPAN_TRACKS.some(t => t.name === k.split(':')[0]));
+  if(!keys.length) return '경주 · ' + keyLabel(s.target_key);
+  const parts = [];
+  if(kr.length) parts.push('경주 · ' + kr.map(keyLabel).join(', '));
+  if(jp.length) parts.push('일경 AI · ' + jp.map(keyLabel).join(', '));
+  return parts.join(' / ');
+}
+function mypRenderSummary(){
+  const box = document.getElementById('mypSummary'); if(!box) return;
+  const prof = SUPA.profile || {};
+  const email = prof.email || (SUPA.session && SUPA.session.user && SUPA.session.user.email) || '';
+  const subs = SUPA.subscriptions || [];
+  const hasSub = subs.length > 0;
+  const rows = subs.map(s => {
+    const exp = s.expires_at ? String(s.expires_at).slice(0, 10).replace(/-/g, '.') : '-';
+    return '<div class="sa-sub-row"><span>' + escHTML(mypSubKinds(s)) + ' <small style="color:var(--dim)">' + escHTML(s.pass_name || '') + '</small></span><small>' + escHTML(exp) + ' 만료</small></div>';
+  }).join('');
+  box.innerHTML =
+    '<div class="myp-sec-h">🪪 내 정보</div>' +
+    '<div class="myp-row"><span class="k">아이디(이메일)</span><span class="v" id="mypEmail">' + escHTML(email) + '</span></div>' +
+    '<div class="myp-row"><span class="k">닉네임</span><span class="v" id="mypNickView">' + escHTML(prof.nickname || '미설정') + '</span></div>' +
+    '<div class="myp-row"><span class="k">권한</span><span class="v">' + escHTML(mypRoleLabel(prof.role)) + '</span></div>' +
+    '<div class="myp-row"><span class="k">구독 상태</span><span class="v"><span class="sub-badge ' + (hasSub ? 'on' : 'off') + '">' + (hasSub ? '● 구독 중' : '무료') + '</span></span></div>' +
+    '<div class="myp-row"><span class="k">이용 중인 패스</span><span class="v">' + subs.length + '건</span></div>' +
+    '<div class="myp-row"><span class="k">전화번호</span><span class="v" id="mypPhoneView">' + escHTML(prof.phone || '미등록') + '</span></div>' +
+    (rows ? '<div class="sa-sub-list">' + rows + '</div>' : '<div class="sa-note">아직 이용 중인 패스가 없습니다.</div>');
+}
+function mypClearMsgs(){
+  ['mypNickMsg', 'mypPhoneMsg', 'mypPwMsg'].forEach(id => {
+    const el = document.getElementById(id); if(!el) return;
+    el.textContent = ''; el.hidden = true; el.className = 'sa-msg myp-msg';
+  });
+}
+function mypMsg(id, text, ok){
+  const el = document.getElementById(id); if(!el) return;
+  el.textContent = text || '';
+  el.className = 'sa-msg myp-msg' + (ok ? ' ok' : '');
+  el.hidden = !text;
+}
+function openMyPage(){
+  if(!SUPA.session){ closeHdrMenu(); openAuth('login', '마이페이지는 로그인 후 이용할 수 있습니다.'); return; }
+  const m = document.getElementById('myPageModal'); if(!m) return;
+  mypClearMsgs();
+  mypRenderSummary();
+  const prof = SUPA.profile || {};
+  const ni = document.getElementById('mypNickname'); if(ni) ni.value = prof.nickname || '';
+  const pi = document.getElementById('mypPhone'); if(pi) pi.value = prof.phone || '';
+  const a = document.getElementById('mypNewPw'); if(a) a.value = '';
+  const b = document.getElementById('mypNewPw2'); if(b) b.value = '';
+  m.hidden = false; m.classList.add('open'); document.body.style.overflow = 'hidden';
+  const c = document.getElementById('myPageClose'); if(c){ try{ c.focus({preventScroll:true}); }catch(e){} }
+}
+function closeMyPage(){
+  const m = document.getElementById('myPageModal'); if(!m) return;
+  m.classList.remove('open'); m.hidden = true;
+  if(!document.querySelector('.race-modal.open')) document.body.style.overflow = '';
+}
+function mypFormatPhone(el){
+  if(!el) return;
+  const d = String(el.value || '').replace(/\D/g, '').slice(0, 11);
+  if(d.length <= 3) el.value = d;
+  else if(d.length <= 7) el.value = d.slice(0, 3) + '-' + d.slice(3);
+  else el.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+}
+async function mypSaveNickname(){
+  if(!SUPA.session || !sb || mypNickBusy) return;
+  const el = document.getElementById('mypNickname'); if(!el) return;
+  const v = String(el.value || '').trim();
+  if(!v){ mypMsg('mypNickMsg', '닉네임을 입력해 주세요.', false); el.focus(); return; }
+  mypNickBusy = true; const btn = document.getElementById('mypNickBtn'); if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  try{
+    const { data, error } = await sb.from('redma_profiles').update({ nickname: v }).eq('user_id', SUPA.session.user.id).select('nickname');
+    if(error) throw error;
+    if(!data || !data.length) throw new Error('저장할 수 없습니다. 다시 로그인해 주세요.');
+    SUPA.profile = Object.assign({}, SUPA.profile, { nickname: v });
+    supaUpdateHeaderBtn(); mypRenderSummary();
+    mypMsg('mypNickMsg', '닉네임을 저장했습니다.', true);
+  }catch(e){ mypMsg('mypNickMsg', '닉네임 저장 실패: ' + (e && e.message ? e.message : e), false); }
+  finally{ mypNickBusy = false; if(btn){ btn.disabled = false; btn.textContent = '저장'; } }
+}
+async function mypSavePhone(){
+  if(!SUPA.session || !sb || mypPhoneBusy) return;
+  const el = document.getElementById('mypPhone'); if(!el) return;
+  const digits = String(el.value || '').replace(/\D/g, '');
+  let val = null;
+  if(digits){
+    if(!/^010\d{8}$/.test(digits)){ mypMsg('mypPhoneMsg', '전화번호는 010으로 시작하는 11자리(010-0000-0000)로 입력해 주세요.', false); el.focus(); return; }
+    val = digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7);
+    el.value = val;
+  }
+  mypPhoneBusy = true; const btn = document.getElementById('mypPhoneBtn'); if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+  try{
+    const { data, error } = await sb.from('redma_profiles').update({ phone: val }).eq('user_id', SUPA.session.user.id).select('phone');
+    if(error) throw error;
+    if(!data || !data.length) throw new Error('저장할 수 없습니다. 다시 로그인해 주세요.');
+    SUPA.profile = Object.assign({}, SUPA.profile, { phone: val });
+    mypRenderSummary();
+    mypMsg('mypPhoneMsg', val ? '전화번호를 저장했습니다.' : '전화번호를 삭제했습니다.', true);
+  }catch(e){ mypMsg('mypPhoneMsg', '전화번호 저장 실패: ' + (e && e.message ? e.message : e), false); }
+  finally{ mypPhoneBusy = false; if(btn){ btn.disabled = false; btn.textContent = '저장'; } }
+}
+async function mypChangePassword(){
+  if(!SUPA.session || !sb || mypPwBusy) return;
+  const a = document.getElementById('mypNewPw'), b = document.getElementById('mypNewPw2');
+  const v = a ? a.value : '', v2 = b ? b.value : '';
+  if(v.length < 6){ mypMsg('mypPwMsg', '새 비밀번호는 6자 이상이어야 합니다.', false); if(a) a.focus(); return; }
+  if(v !== v2){ mypMsg('mypPwMsg', '새 비밀번호와 확인이 일치하지 않습니다.', false); if(b) b.focus(); return; }
+  mypPwBusy = true; const btn = document.getElementById('mypPwBtn'); if(btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
+  try{
+    const { error } = await sb.auth.updateUser({ password: v });
+    if(error) throw error;
+    if(a) a.value = ''; if(b) b.value = '';
+    mypMsg('mypPwMsg', '비밀번호를 변경했습니다.', true);
+  }catch(e){ mypMsg('mypPwMsg', '비밀번호 변경 실패: ' + (e && e.message ? e.message : e), false); }
+  finally{ mypPwBusy = false; if(btn){ btn.disabled = false; btn.textContent = '비밀번호 변경'; } }
+}
+async function mypLogout(){
+  closeMyPage();
+  await authLogout();
+  demoToast('로그아웃되었습니다.');
+}
 document.addEventListener('click', e => {
   if(!hdrMenuIsOpen()) return;
   const w = document.querySelector('.hdr-menu-wrap');
@@ -14276,8 +14486,9 @@ document.addEventListener('keydown', e => {
   const gm = document.getElementById('guideModal'); if(gm && gm.classList.contains('open')) closeGuide();
   const am = document.getElementById('authModal'); if(am && am.classList.contains('open')) closeAuth();
   const bm = document.getElementById('buyModal'); if(bm && bm.classList.contains('open')) closeBuy();
+  const mm = document.getElementById('myPageModal'); if(mm && mm.classList.contains('open')) closeMyPage();
 });
-[['authModal', closeAuth], ['buyModal', closeBuy], ['guideModal', closeGuide]].forEach(pair => {
+[['authModal', closeAuth], ['buyModal', closeBuy], ['guideModal', closeGuide], ['myPageModal', closeMyPage]].forEach(pair => {
   const m = document.getElementById(pair[0]);
   if(m) m.addEventListener('click', e => { if(e.target === m) pair[1](); });
 });
