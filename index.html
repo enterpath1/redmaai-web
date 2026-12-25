@@ -2589,15 +2589,28 @@ body::before{
 .chat-msg.selected-reply .chat-user{color:#FCD34D}
 .chat-selected-tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:900;line-height:1.35;color:#1B1303;background:linear-gradient(180deg,#FFDE8A 0%,#F5B942 55%,#D99A1F 100%);border:1px solid #A4690A;border-radius:99px;padding:1px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 0 rgba(0,0,0,.35);white-space:nowrap}
 .chat-mention{display:inline-flex;align-items:center;gap:3px;font-size:14px;font-weight:900;line-height:1.35;color:#1B1303;background:linear-gradient(180deg,#FFDE8A 0%,#F5B942 55%,#D99A1F 100%);border:1px solid #A4690A;border-radius:99px;padding:1px 9px 2px;margin-right:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 0 rgba(0,0,0,.35);white-space:nowrap;vertical-align:baseline}
-.chat-reply-bar{padding:10px 14px 0;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.chat-reply-bar{padding:6px 14px 0;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
 .chat-reply-bar[hidden]{display:none}
-.chat-reply-bar:not([hidden]) + .chat-input-row{border-top:none;padding-top:8px}
-.chat-reply-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;padding:5px 8px 5px 12px;border-radius:999px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.55);color:#FCD34D;font-size:14.5px;font-weight:800;line-height:1.3;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
-.chat-reply-chip-label{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.chat-reply-bar:not([hidden]) + .chat-input-row{border-top:none;padding:6px 14px 10px}
+.chat-reply-chip{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;min-width:0;padding:4px 7px 4px 12px;border-radius:12px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.55);color:#FCD34D;font-size:14.5px;font-weight:800;line-height:1.3;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
+.chat-reply-chip-label{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;overflow:hidden}
+.chat-reply-to{flex:0 0 auto;white-space:nowrap}
 .chat-reply-chip-label b{color:#FFE08A;font-weight:900;overflow-wrap:anywhere}
+.chat-reply-colon{flex:0 0 auto;color:rgba(252,211,77,.75);font-weight:800}
+.chat-reply-preview{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:#E2E8F0}
 .chat-reply-cancel{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid rgba(245,185,66,.5);background:rgba(0,0,0,.28);color:#FCD34D;font-size:13px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .chat-reply-cancel:hover{background:rgba(245,185,66,.22)}
 .chat-reply-cancel:focus-visible{outline:2px solid #FCD34D;outline-offset:2px}
+/* 답글 = 인용 카드(원문) + ↳ 화살표 + 답변 본문 */
+.chat-text.chat-text-quote{margin-top:2px}
+.chat-quote{margin-top:4px;max-width:100%}
+.chat-quote-src{display:flex;align-items:baseline;gap:7px;min-width:0;padding:6px 11px 7px 11px;border-left:3px solid #F5B942;background:rgba(245,185,66,.10);border-radius:0 9px 9px 0;font-size:14.5px;line-height:1.45;color:#CBD5E1}
+.chat-quote-who{flex:0 0 auto;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;color:#FCD34D}
+.chat-quote-who::after{content:"·";margin-left:6px;color:rgba(252,211,77,.7);font-weight:800}
+.chat-quote-txt{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.chat-quote-answer{display:flex;align-items:flex-start;gap:7px;min-width:0;padding:6px 2px 0 5px}
+.chat-quote-arrow{flex:0 0 auto;font-size:18px;font-weight:900;line-height:1.35;color:#FCD34D;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.chat-quote-body{flex:1 1 auto;min-width:0;font-size:16px;line-height:1.5;color:#E2E8F0;overflow-wrap:anywhere;white-space:pre-wrap}
 .btn-reply{background:linear-gradient(180deg,#3B82F6 0%,#2563EB 42%,#1D4ED8 100%);border:1px solid #1E40AF;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -3px 0 rgba(30,64,175,.60), 0 3px 0 #172554, 0 5px 8px rgba(0,0,0,.40);flex-shrink:0}
 .btn-reply:hover{filter:brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.46), inset 0 -3px 0 rgba(30,64,175,.60), 0 3px 0 #172554, 0 5px 8px rgba(0,0,0,.45)}
 .btn-reply:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 2px 3px rgba(15,23,42,.55), 0 1px 0 #172554}
@@ -2613,13 +2626,23 @@ body::before{
 [data-theme="light"] .chat-reply-chip-label b{color:#78350F}
 [data-theme="light"] .chat-reply-cancel{background:#FFFFFF;border-color:#D99A1F;color:#92400E}
 [data-theme="light"] .chat-reply-cancel:hover{background:#FEF3C7}
+[data-theme="light"] .chat-reply-colon{color:#B45309}
+[data-theme="light"] .chat-reply-preview{color:#475569}
+[data-theme="light"] .chat-quote-src{background:#FFF7DB;border-left-color:#D99A1F;color:#475569}
+[data-theme="light"] .chat-quote-who{color:#78350F}
+[data-theme="light"] .chat-quote-who::after{color:#B45309}
+[data-theme="light"] .chat-quote-arrow{color:#B45309;text-shadow:none}
+[data-theme="light"] .chat-quote-body{color:#0F172A}
 @media (max-width:540px){
   .chat-input-row{gap:6px;padding:10px 10px 12px}
-  .chat-reply-bar{padding:9px 10px 0}
+  .chat-reply-bar{padding:6px 10px 0}
+  .chat-reply-bar:not([hidden]) + .chat-input-row{padding:6px 10px 10px}
   .chat-input{padding:9px 10px;font-size:15px}
   .chat-input-row .btn-sm{padding:8px 10px;font-size:14.5px}
-  .chat-reply-chip{font-size:14px;padding:5px 7px 5px 11px}
-  .chat-reply-chip-label{gap:4px}
+  .chat-reply-chip{font-size:14px;padding:4px 7px 4px 11px}
+  .chat-reply-chip-label{gap:5px}
+  .chat-quote-src{font-size:14px;padding:6px 9px 7px 9px}
+  .chat-quote-body{font-size:15.5px}
 }
 
 
@@ -3559,10 +3582,14 @@ body::before{
           </div>
           <div class="chat-list" id="chatList"></div>
           <div class="chat-reply-bar" id="chatReplyBar" hidden>
-            <span class="chat-reply-chip" id="chatReplyChip">
-              <span class="chat-reply-chip-label">↩ <b id="chatReplyName">@</b> 에게 답글</span>
+            <div class="chat-reply-chip" id="chatReplyChip">
+              <span class="chat-reply-chip-label">
+                <span class="chat-reply-to">↩ <b id="chatReplyName">@</b>에게 답글</span>
+                <span class="chat-reply-colon" aria-hidden="true">:</span>
+                <span class="chat-reply-preview" id="chatReplyPreview"></span>
+              </span>
               <button type="button" class="chat-reply-cancel" id="chatReplyCancel" onclick="cancelChatReplyTarget()" aria-label="답글 대상 취소" title="답글 대상 취소">✕</button>
-            </span>
+            </div>
           </div>
           <div class="chat-input-row">
             <input class="chat-input" id="chatInput" maxlength="120" placeholder="메시지를 입력해 보세요 — 로그인 후 작성됩니다" onkeydown="if(event.key==='Enter') sendChat()">
@@ -6126,10 +6153,18 @@ function chatTimeLabel(m){
     return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   }catch(e){ return ''; }
 }
-/* ---------- 수다 마방: 답글(멘션) 기능 ---------- */
+/* ---------- 수다 마방: 답글(인용 + ↳ 화살표) 기능 ---------- */
 var chatReplyTarget = null;
 var chatReplyGuideTimer = null;
 var chatMentionRe = /^@([^\s@]+)(?:\s+([\s\S]*))?$/;
+/* 저장 포맷(본문 텍스트, DB 스키마 변경 없음):
+   > @작성자: 원문 요약(1~2줄 말줄임)
+   ↳ 답변 내용
+   — 사람이 읽어도 자연스럽고, 300자 제한 안에 들어간다. */
+var chatQuoteRe = /^> @([^\n:]{1,40}):[ \t]?([^\n]*)\n↳[ \t]?([\s\S]+)$/;
+var CHAT_QUOTE_MAX = 300;
+var CHAT_QUOTE_SNIPPET = 80;
+var CHAT_QUOTE_NAME = 20;
 
 function chatMsgUser(m){ return m ? String(m.author_name || m.user || '').trim() : ''; }
 function findChatRow(id){ return (SUPA.loungeRows || []).find(m => String(m.id) === String(id)) || null; }
@@ -6139,17 +6174,57 @@ function splitChatMention(body){
   if(!mm) return { mention:'', text:s };
   return { mention: mm[1], text: (mm[2] || '').trim() };
 }
+function parseChatQuote(body){
+  const s = String(body == null ? '' : body).replace(/\r\n?/g, '\n');
+  const mm = s.match(chatQuoteRe);
+  if(!mm) return null;
+  return { user: mm[1].trim(), quote: mm[2].trim(), text: mm[3].trim() };
+}
+function chatQuoteSnippet(text, max){
+  let s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  const lim = max || CHAT_QUOTE_SNIPPET;
+  if(s.length > lim) s = s.slice(0, Math.max(1, lim - 1)).replace(/\s+$/, '') + '…';
+  return s;
+}
+function chatQuoteName(user){
+  let s = String(user == null ? '' : user).replace(/[\r\n:]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if(s.length > CHAT_QUOTE_NAME) s = s.slice(0, CHAT_QUOTE_NAME - 1) + '…';
+  return s || '회원';
+}
+function buildChatQuoteBody(user, origText, content){
+  const who = chatQuoteName(user);
+  const text = String(content == null ? '' : content).replace(/\r\n?/g, '\n').trim();
+  let snip = chatQuoteSnippet(origText, CHAT_QUOTE_SNIPPET);
+  const fixedLen = ('> @' + who + ': \n↳ ').length;
+  const avail = CHAT_QUOTE_MAX - fixedLen;
+  if(snip.length + text.length > avail){
+    const keep = Math.max(12, avail - Math.min(text.length, 160));
+    snip = chatQuoteSnippet(snip, Math.min(snip.length, keep));
+  }
+  let body = text;
+  const roomForText = avail - snip.length;
+  if(body.length > roomForText) body = body.slice(0, Math.max(1, roomForText));
+  return '> @' + who + ': ' + snip + '\n↳ ' + body;
+}
 function chatMentionHtml(mention, text){
   const t = escHTML(text || '');
   if(!mention) return t;
   return '<span class="chat-mention">↩ @' + escHTML(mention) + '</span>' + (t ? ' ' + t : '');
 }
+function chatQuoteHtml(quote){
+  return '<div class="chat-quote">' +
+    '<div class="chat-quote-src"><span class="chat-quote-who">@' + escHTML(quote.user) + '</span><span class="chat-quote-txt">' + escHTML(quote.quote) + '</span></div>' +
+    '<div class="chat-quote-answer"><span class="chat-quote-arrow" aria-hidden="true">↳</span><span class="chat-quote-body">' + escHTML(quote.text) + '</span></div>' +
+  '</div>';
+}
 function renderChatReplyUi(){
   const bar = $('#chatReplyBar');
   const nameEl = $('#chatReplyName');
+  const prevEl = $('#chatReplyPreview');
   const on = !!(chatReplyTarget && chatReplyTarget.user);
   if(bar) bar.hidden = !on;
   if(nameEl) nameEl.textContent = on ? ('@' + chatReplyTarget.user) : '@';
+  if(prevEl) prevEl.textContent = on ? chatQuoteSnippet(chatReplyTarget.text, 60) : '';
   const replyBtn = $('#chatReplyBtn');
   if(replyBtn) replyBtn.classList.toggle('attached', on);
   $$('#chatList .chat-msg[data-mid]').forEach(el => {
@@ -6198,7 +6273,9 @@ function selectChatReplyTarget(id){
   if(!row) return;
   const user = chatMsgUser(row);
   if(!user) return;
-  chatReplyTarget = { id: row.id, user: user };
+  const raw = row.body != null ? row.body : (row.text || '');
+  const q = parseChatQuote(raw);
+  chatReplyTarget = { id: row.id, user: user, text: q ? q.text : raw };
   applyReplyMentionToInput(user);
   clearChatReplyGuide();
   renderChatReplyUi();
@@ -6256,13 +6333,19 @@ function renderChat(){
     const replyHtml = hasReply ? '<div class="chat-reply"><b>' + escHTML(replyUser) + '</b> · ' + escHTML(replyTime) + '<br>' + escHTML(replyBody) + '</div>' : '';
     const body = m.body != null ? m.body : (m.text || '');
     const user = m.author_name || m.user || '';
-    const mention = splitChatMention(body);
-    const textHtml = mention.mention ? chatMentionHtml(mention.mention, mention.text) : escHTML(body);
-    const mentionReplies = list.filter(x => String(x.id) !== String(id) && splitChatMention(x.body != null ? x.body : x.text).mention === user).length;
+    const quote = parseChatQuote(body);
+    const mention = quote ? { mention:'', text:'' } : splitChatMention(body);
+    const textHtml = quote ? chatQuoteHtml(quote) : (mention.mention ? chatMentionHtml(mention.mention, mention.text) : escHTML(body));
+    const mentionReplies = list.filter(x => {
+      if(String(x.id) === String(id)) return false;
+      const xb = x.body != null ? x.body : x.text;
+      const xq = parseChatQuote(xb);
+      return xq ? xq.user === user : splitChatMention(xb).mention === user;
+    }).length;
     const replyCount = (hasReply ? 1 : 0) + mentionReplies;
-    return '<div class="chat-msg" data-mid="' + escHTML(id) + '">' +
+    return '<div class="chat-msg' + (quote ? ' has-quote' : '') + '" data-mid="' + escHTML(id) + '">' +
       '<div class="chat-msg-top"><span class="chat-user">' + escHTML(user) + '</span><span class="badge ' + badgeClass(m.badge) + '">' + escHTML(m.badge || '회원') + '</span>' + (m.room ? '<span class="badge b-rej">' + escHTML(m.room) + '</span>' : '') + '<span class="chat-time">' + escHTML(chatTimeLabel(m)) + '</span></div>' +
-      '<div class="chat-text">' + textHtml + '</div>' +
+      '<div class="chat-text' + (quote ? ' chat-text-quote' : '') + '">' + textHtml + '</div>' +
       '<div class="chat-likes"><button type="button" class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ')">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + replyCount + '</span></div>' +
       replyHtml +
     '</div>';
@@ -6284,6 +6367,7 @@ let chatSending = false;
 async function sendChat(){
   const input = $('#chatInput');
   if(!input) return;
+  if(chatReplyTarget && chatReplyTarget.user){ await sendReplyChat(); return; }   // 인용 바가 떠 있으면 전송·Enter 모두 답글(인용+↳)로
   const v = input.value.trim();
   const parts = splitChatMention(v);
   if(!v || !parts.text.trim()){ demoToast(parts.mention ? '메시지 내용을 입력해 주세요.' : '메시지를 입력해 주세요.'); return; }
@@ -6306,7 +6390,8 @@ async function sendReplyChat(){
     try{ input.focus({ preventScroll:true }); }catch(e){}
     return;
   }
-  await submitChatMessage('@' + target.user + ' ' + content, target);   // 앞부분에 @대상아이디 를 붙여 전송
+  const body = buildChatQuoteBody(target.user, target.text, content);   // > @작성자: 원문요약\n↳ 답변
+  await submitChatMessage(body, target);
 }
 async function submitChatMessage(body, replyTarget){
   if(!SUPA.session){ openAuth('login', '수다 마방 채팅은 로그인 후 작성할 수 있습니다.'); return; }
@@ -6330,6 +6415,7 @@ async function submitChatMessage(body, replyTarget){
   }catch(e){ demoToast('⚠️ 메시지 저장 실패: ' + (e.message || e)); }
   finally{ chatSending = false; if(replyBtn) replyBtn.disabled = false; }
 }
+
 /* ============================================================
    ADMIN CONSOLE
    ============================================================ */
