@@ -2252,6 +2252,75 @@ body::before{
 .ab-rv-date.is-pending.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:0 4px 12px rgba(245,185,66,.3)}
 .ab-rv-date.is-live{box-shadow:inset 0 0 0 1px rgba(45,212,191,.55)}
 .ab-rv-date.is-live.active{background:linear-gradient(135deg,#14B8A6,#0D9488);color:#fff;box-shadow:0 4px 12px rgba(20,184,166,.3)}
+/* 📊 토탈 승율 탭 — 날짜 선택 칩 바로 오른쪽 · 2026-12-12 이후 실전 누적 */
+.ab-rv-date.rv-chip-total{margin-left:4px;color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(245,185,66,.6)}
+[data-theme="light"] .ab-rv-date.rv-chip-total{color:#92400E;box-shadow:inset 0 0 0 1px rgba(180,83,9,.5)}
+.ab-rv-date.rv-chip-total:hover{color:var(--gold-2)}
+.ab-rv-date.rv-chip-total.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:0 4px 12px rgba(245,185,66,.35)}
+.ab-rv-tot-badge{background:rgba(245,185,66,.14);color:#F7C455;border:1px solid rgba(245,185,66,.5)}
+[data-theme="light"] .ab-rv-tot-badge{background:#FEF3C7;color:#92400E;border-color:rgba(180,83,9,.4)}
+.ab-rv-tot-tblwrap{margin-top:11px;border-radius:12px;border:1px solid var(--line);overflow-x:auto;background:rgba(255,255,255,.03)}
+[data-theme="light"] .ab-rv-tot-tblwrap{background:#FFFFFF;border-color:rgba(15,23,42,.14)}
+.ab-rv-tot-tbl{width:100%;min-width:660px;border-collapse:collapse;font-size:14.5px;font-weight:700;color:var(--muted)}
+.ab-rv-tot-tbl th{padding:9px 10px;font-size:13px;font-weight:900;color:var(--dim);text-align:center;white-space:nowrap;background:rgba(148,163,184,.09);border-bottom:1px solid var(--line);letter-spacing:.01em}
+[data-theme="light"] .ab-rv-tot-tbl th{background:#F1F5F9}
+.ab-rv-tot-tbl th:first-child,.ab-rv-tot-tbl td:first-child{text-align:left}
+.ab-rv-tot-tbl th:last-child,.ab-rv-tot-tbl td:last-child{text-align:right}
+.ab-rv-tot-tbl td{padding:9px 10px;text-align:center;white-space:nowrap;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}
+.ab-rv-tot-tbl tbody tr:last-child td{border-bottom:none}
+.ab-rv-tot-tbl td b{font-weight:900;color:var(--text)}
+.ab-rv-tot-tbl td small{display:block;font-size:12.5px;font-weight:700;color:var(--dim);line-height:1.3;margin-top:1px}
+.ab-rv-tot-tbl td.dt b{font-size:15.5px;letter-spacing:-.01em}
+.ab-rv-tot-tbl td.dt small{color:#5EEAD4;font-weight:800}
+[data-theme="light"] .ab-rv-tot-tbl td.dt small{color:#0F766E}
+.ab-rv-tot-tbl td.bd-dan b{color:#4ADE80}
+.ab-rv-tot-tbl td.bd-ssang b{color:#F7C455}
+.ab-rv-tot-tbl td.bd-bok b{color:#7DD3FC}
+.ab-rv-tot-tbl td.bd-sam b{color:#D8B4FE}
+[data-theme="light"] .ab-rv-tot-tbl td.bd-dan b{color:#15803D}
+[data-theme="light"] .ab-rv-tot-tbl td.bd-ssang b{color:#92400E}
+[data-theme="light"] .ab-rv-tot-tbl td.bd-bok b{color:#0369A1}
+[data-theme="light"] .ab-rv-tot-tbl td.bd-sam b{color:#7E22CE}
+.ab-rv-tot-tbl td.is-zero b{opacity:.55}
+.ab-rv-tot-tbl td.pr-up b{color:#5EEAD4}
+.ab-rv-tot-tbl td.pr-down b{color:#FDA4AF}
+[data-theme="light"] .ab-rv-tot-tbl td.pr-up b{color:#0F766E}
+[data-theme="light"] .ab-rv-tot-tbl td.pr-down b{color:#BE123C}
+.ab-rv-tot-tbl tr.is-total td{background:rgba(245,185,66,.11);border-top:2px solid rgba(245,185,66,.55);padding-top:11px;padding-bottom:11px}
+[data-theme="light"] .ab-rv-tot-tbl tr.is-total td{background:#FFF8E6;border-top-color:rgba(180,83,9,.45)}
+.ab-rv-tot-tbl tr.is-total td b{font-size:16.5px}
+.ab-rv-tot-tbl tr.is-total td.dt b{font-size:16px;color:var(--gold-2)}
+[data-theme="light"] .ab-rv-tot-tbl tr.is-total td.dt b{color:#92400E}
+.ab-rv-tot-note{margin-top:10px;padding:8px 11px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--dim);background:rgba(148,163,184,.08);border:1px dashed var(--line);line-height:1.55}
+[data-theme="light"] .ab-rv-tot-note{background:#F8FAFC;color:#475569;border-color:rgba(15,23,42,.16)}
+@media (max-width:640px){
+  .ab-rv-tot-tblwrap{overflow:visible;border:none;background:transparent;border-radius:0;margin-top:8px}
+  [data-theme="light"] .ab-rv-tot-tblwrap{background:transparent}
+  .ab-rv-tot-tbl{min-width:0;display:block}
+  .ab-rv-tot-tbl thead{display:none}
+  .ab-rv-tot-tbl tbody,.ab-rv-tot-tbl tfoot{display:block}
+  .ab-rv-tot-tbl tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;padding:10px 11px;margin-bottom:8px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+  [data-theme="light"] .ab-rv-tot-tbl tr{background:#FFFFFF;border-color:rgba(15,23,42,.12)}
+  .ab-rv-tot-tbl td{display:block;border:none;padding:0;text-align:left;white-space:normal}
+  .ab-rv-tot-tbl td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:800;color:var(--dim);line-height:1.3;margin-bottom:1px}
+  .ab-rv-tot-tbl th:first-child,.ab-rv-tot-tbl td:first-child,.ab-rv-tot-tbl th:last-child,.ab-rv-tot-tbl td:last-child{text-align:left}
+  .ab-rv-tot-tbl td:nth-child(1){grid-column:1/4}
+  .ab-rv-tot-tbl td:nth-child(1)::before{display:none}
+  .ab-rv-tot-tbl td:nth-child(2){grid-column:4/5;text-align:right}
+  .ab-rv-tot-tbl td:nth-child(2)::before{text-align:right}
+  .ab-rv-tot-tbl td:nth-child(3),.ab-rv-tot-tbl td:nth-child(4),.ab-rv-tot-tbl td:nth-child(5),.ab-rv-tot-tbl td:nth-child(6){padding-top:5px}
+  .ab-rv-tot-tbl td:nth-child(7){grid-column:1/3;border-top:1px dashed var(--line);margin-top:5px;padding-top:6px}
+  .ab-rv-tot-tbl td:nth-child(8){grid-column:3/5;border-top:1px dashed var(--line);margin-top:5px;padding-top:6px;text-align:right}
+  .ab-rv-tot-tbl td:nth-child(8)::before{text-align:right}
+  .ab-rv-tot-tbl td.dt small{display:inline;margin-left:3px}
+  .ab-rv-tot-tbl td:nth-child(3) small,.ab-rv-tot-tbl td:nth-child(4) small,.ab-rv-tot-tbl td:nth-child(5) small,.ab-rv-tot-tbl td:nth-child(6) small{display:block;margin-left:0}
+  .ab-rv-tot-tbl tr.is-total{margin-top:10px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.55)}
+  [data-theme="light"] .ab-rv-tot-tbl tr.is-total{background:#FFF8E6;border-color:rgba(180,83,9,.45)}
+  .ab-rv-tot-tbl tr.is-total td{background:transparent;border-top:none;padding-top:0;padding-bottom:0}
+  [data-theme="light"] .ab-rv-tot-tbl tr.is-total td{background:transparent;border-top:none}
+  .ab-rv-tot-tbl tr.is-total td:nth-child(7),.ab-rv-tot-tbl tr.is-total td:nth-child(8){border-top:1px dashed rgba(245,185,66,.4);padding-top:6px}
+  .ab-rv-tot-tbl tr.is-total td b{font-size:15.5px}
+}
 .ab-rv-day{border-radius:14px;padding:13px 15px 14px;min-width:0;background:linear-gradient(180deg,#172136 0%,#111A2C 100%);border:1px solid rgba(148,163,184,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
 [data-theme="light"] .ab-rv-day{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border:1px solid rgba(15,23,42,.20);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 3px 0 rgba(15,23,42,.15), 0 5px 8px rgba(15,23,42,.10)}
 .ab-rv-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
@@ -8963,7 +9032,7 @@ function aiBoosterReloadAuto(){ aibLoadAuto(); }
 
 /* ---------- ⑥ 일별 결과 브리핑 (자동 복기 · 로컬 미리보기) ---------- */
 var RV_URL = 'data/ai_booster_reviews.json';
-var RV = { data: null, source: 'auto', fileLabel: '', loading: false, tried: false, error: null, sel: null };
+var RV = { data: null, source: 'auto', fileLabel: '', loading: false, tried: false, error: null, sel: null, total: false };
 
 function rvEl(id){ return document.getElementById(id); }
 function rvWon(n){
@@ -9110,12 +9179,120 @@ function rvCumNoteHTML(bc, races){
     (note ? escHTML(' · ' + note) : '') + '</span></div>';
 }
 
-function rvSelect(date){ RV.sel = String(date); rvRenderDay(); }
+function rvSelect(date){ RV.sel = String(date); RV.total = false; rvRenderDay(); }
+function rvSelectTotal(){ RV.total = true; rvRenderDay(); }
+
+/* ---------- 📊 토탈 승율 — 2026-12-12 이후 실전 누적(동적 합산) ----------
+   RV.data.days 안에서 date >= RV_TOTAL_FROM 인 날짜의 '완료(status === "done")' 핵심 4경주만 그때그때 합산한다.
+   숫자를 하드코딩하지 않으므로 새 경주·새 날짜(제주 5R·부경 7R·부경 9R·다음 경마일)가 들어오면 자동 반영된다. */
+var RV_TOTAL_FROM = '20261212';
+function rvTotalFromISO(){
+  return RV_TOTAL_FROM.slice(0, 4) + '-' + RV_TOTAL_FROM.slice(4, 6) + '-' + RV_TOTAL_FROM.slice(6, 8);
+}
+function rvTotalDoneRaces(day){
+  var out = [], rows = (day && day.core4) || [];
+  for(var i = 0; i < rows.length; i++){
+    var r = rows[i];
+    if(r && r.status === 'done' && r.result_top3 && r.result_top3.length) out.push(r);
+  }
+  return out;
+}
+function rvTotalCalc(){
+  var d = RV.data || {};
+  var days = d.days || [];
+  var betUnit = Number(d.bet_unit) || 10000;
+  var res = {
+    from: rvTotalFromISO(), to: '', days: 0, races: 0,
+    badges: { dan: {hits: 0, decided: 0}, ssang: {hits: 0, decided: 0}, bok: {hits: 0, decided: 0}, sam: {hits: 0, decided: 0} },
+    stake: 0, ret: 0, roi: null, profit: 0, rows: []
+  };
+  for(var i = 0; i < days.length; i++){
+    var day = days[i];
+    if(!day || String(day.date) < RV_TOTAL_FROM) continue;
+    var ds = String(day.date);
+    var iso = day.date_iso || (ds.slice(0, 4) + '-' + ds.slice(4, 6) + '-' + ds.slice(6, 8));
+    if(!res.to || iso > res.to) res.to = iso;
+    var done = rvTotalDoneRaces(day);
+    if(!done.length) continue;
+    var row = { date: ds, iso: iso, weekday: day.weekday || '', status: day.status || '', races: 0,
+      badges: { dan: {hits: 0, decided: 0}, ssang: {hits: 0, decided: 0}, bok: {hits: 0, decided: 0}, sam: {hits: 0, decided: 0} },
+      stake: 0, ret: 0, profit: 0, roi: null };
+    for(var j = 0; j < done.length; j++){
+      var r = done[j];
+      var f = rvBadgeFlags(r) || {};
+      RV_BADGE_DEFS.forEach(function(def){
+        var v = f[def.key];
+        if(v === true || v === false){ row.badges[def.key].decided++; if(v) row.badges[def.key].hits++; }
+      });
+      var st = (r.stake !== null && r.stake !== undefined && isFinite(Number(r.stake))) ? Number(r.stake) : betUnit;
+      var rt = (r.return !== null && r.return !== undefined && isFinite(Number(r.return))) ? Number(r.return) : 0;
+      var pf = (r.profit !== null && r.profit !== undefined && isFinite(Number(r.profit))) ? Number(r.profit) : (rt - st);
+      row.races++; row.stake += st; row.ret += rt; row.profit += pf;
+    }
+    row.roi = row.stake > 0 ? (row.ret / row.stake * 100) : null;
+    res.days++; res.races += row.races; res.stake += row.stake; res.ret += row.ret; res.profit += row.profit;
+    RV_BADGE_DEFS.forEach(function(def){
+      res.badges[def.key].hits += row.badges[def.key].hits;
+      res.badges[def.key].decided += row.badges[def.key].decided;
+    });
+    res.rows.push(row);
+  }
+  res.rows.sort(function(a, b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  res.roi = res.stake > 0 ? (res.ret / res.stake * 100) : null;
+  return res;
+}
+function rvTotalBadgeCell(def, stat){
+  var hits = stat ? stat.hits : 0, dec = stat ? stat.decided : 0;
+  var pct = dec ? rvPct(hits / dec * 100, 1) : '기록 없음';
+  return '<td class="bd-' + def.cls + (hits > 0 ? '' : ' is-zero') + '" data-label="' + escHTML(def.short) + '"><b>' + (dec ? escHTML(hits + '/' + dec) : '—') + '</b><small>' + escHTML(pct) + '</small></td>';
+}
+function rvTotalRowHTML(row, totals){
+  var h = '';
+  if(totals){
+    h += '<td class="dt" data-label="날짜"><b>합계 (토탈)</b><small>' + escHTML(totals.days + '경마일') + '</small></td>';
+    h += '<td class="rc" data-label="완료 경주"><b>' + escHTML(totals.races) + '</b>경주</td>';
+    RV_BADGE_DEFS.forEach(function(def){ h += rvTotalBadgeCell(def, totals.badges[def.key]); });
+    h += '<td class="roi" data-label="환수율"><b>' + escHTML(rvPct(totals.roi)) + '</b></td>';
+    h += '<td class="profit ' + (totals.profit > 0 ? 'pr-up' : (totals.profit < 0 ? 'pr-down' : '')) + '" data-label="손익"><b>' + escHTML(rvWon(totals.profit)) + '</b></td>';
+    return h;
+  }
+  var mm = Number(String(row.iso).slice(5, 7)), da = Number(String(row.iso).slice(8, 10));
+  var liveTxt = row.status === 'live' ? '· 실시간' : (row.status === 'pending' ? '· 예정' : '');
+  h += '<td class="dt" data-label="날짜"><b>' + escHTML(mm + '/' + da + '(' + row.weekday + ')') + '</b>' + (liveTxt ? '<small>' + escHTML(liveTxt) + '</small>' : '') + '</td>';
+  h += '<td class="rc" data-label="완료 경주"><b>' + escHTML(row.races) + '</b>경주</td>';
+  RV_BADGE_DEFS.forEach(function(def){ h += rvTotalBadgeCell(def, row.badges[def.key]); });
+  h += '<td class="roi" data-label="환수율"><b>' + escHTML(rvPct(row.roi)) + '</b></td>';
+  h += '<td class="profit ' + (row.profit > 0 ? 'pr-up' : (row.profit < 0 ? 'pr-down' : '')) + '" data-label="손익"><b>' + escHTML(rvWon(row.profit)) + '</b></td>';
+  return h;
+}
+function rvTotalHTML(){
+  var t = rvTotalCalc();
+  var h = '<div class="ab-rv-day ab-rv-tot" id="rvTotal">';
+  h += '<div class="ab-rv-day-head"><div class="ab-rv-day-title"><span class="d">📊 토탈 승율</span><span>(' + escHTML(t.from) + ' ~ ' + escHTML(t.to || t.from) + ')</span></div>' +
+    '<span class="badge ab-rv-tot-badge">실전 누적 ' + escHTML(t.races) + '경주 · ' + escHTML(t.days) + '경마일</span></div>';
+  if(!t.races){
+    h += '<div class="ab-rv-take ab-rv-take-wait">📌 2026-12-12 이후 완료된 핵심 4경주가 아직 없습니다. 경주가 끝나 확정 결과가 쌓이면 자동으로 합산됩니다.</div></div>';
+    return h;
+  }
+  h += '<div class="ab-rv-badges ab-rv-badgebar">' +
+    RV_BADGE_DEFS.map(function(def){ return rvBadgeTileHTML(def, t.badges[def.key], t.races); }).join('') + '</div>';
+  h += '<div class="ab-rv-badges ab-rv-badges-2">' +
+    rvBadgeHTML('환수율', rvPct(t.roi), '베팅 ' + won(t.stake) + '원', t.roi >= 100 ? 'hit' : '') +
+    rvBadgeHTML('손익', rvWon(t.profit), '환수 ' + won(t.ret) + '원', t.profit > 0 ? 'hit' : (t.profit < 0 ? 'miss' : '')) +
+    '</div>';
+  h += '<div class="ab-rv-tot-tblwrap"><table class="ab-rv-tot-tbl">' +
+    '<thead><tr><th>날짜</th><th>완료 경주</th><th>단승</th><th>쌍승</th><th>복승</th><th>삼복승</th><th>환수율</th><th>손익</th></tr></thead><tbody>';
+  t.rows.forEach(function(row){ h += '<tr class="' + (row.status === 'live' ? 'is-live' : '') + '">' + rvTotalRowHTML(row, null) + '</tr>'; });
+  h += '</tbody><tfoot><tr class="is-total">' + rvTotalRowHTML(null, t) + '</tr></tfoot></table></div>';
+  h += '<div class="ab-rv-tot-note">' + escHTML('2026-12-12(토)부터 쌓인 핵심 4경주 실전/복기 데이터만 합산한 토탈 승률입니다. (이전 백테스트 240경주 미포함 · 분석 개선 시 이후 기록도 자동 누적)') + '</div>';
+  h += '</div>';
+  return h;
+}
 
 function rvSetData(data, source, label){
   RV.data = data; RV.source = source || 'auto'; RV.fileLabel = label || ''; RV.error = null;
   var days = data.days || [];
-  RV.sel = days.length ? days[0].date : null;
+  RV.sel = days.length ? days[0].date : null; RV.total = false;
   rvRender();
   if(typeof aibRefreshResults === 'function') aibRefreshResults();
 }
@@ -9297,15 +9474,17 @@ function rvRenderDay(){
   var days = d.days || [];
   var exists = false;
   for(var i = 0; i < days.length; i++){ if(String(days[i].date) === String(RV.sel)){ exists = true; break; } }
-  if(!exists) RV.sel = days.length ? days[0].date : null;
+  if(!exists && !RV.total) RV.sel = days.length ? days[0].date : null;
   var dt = rvEl('rvDates');
   if(dt){
     dt.innerHTML = days.map(function(day){
-      var on = String(day.date) === String(RV.sel);
+      var on = !RV.total && String(day.date) === String(RV.sel);
       return '<button type="button" class="ab-rv-date' + (day.status === 'pending' ? ' is-pending' : (day.status === 'live' ? ' is-live' : '')) + (on ? ' active' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" onclick="rvSelect(\'' + escHTML(day.date) + '\')">' + escHTML(rvChipLabel(day)) + '</button>';
-    }).join('');
+    }).join('') +
+      '<button type="button" class="ab-rv-date rv-chip rv-chip-total' + (RV.total ? ' active' : '') + '" role="tab" aria-selected="' + (RV.total ? 'true' : 'false') + '" data-total="1" onclick="rvSelectTotal()">📊 토탈 승율</button>';
   }
   var box = rvEl('rvDay'); if(!box) return;
+  if(RV.total){ box.innerHTML = rvTotalHTML(); return; }
   var day = null;
   for(var j = 0; j < days.length; j++){ if(String(days[j].date) === String(RV.sel)){ day = days[j]; break; } }
   if(!day){ box.innerHTML = ''; return; }
