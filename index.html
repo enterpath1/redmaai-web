@@ -3311,7 +3311,10 @@ body::before{
 /* ---------- 1면 리드 ---------- */
 .plead{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:11px 14px;border:1px solid var(--pp-soft2);background:var(--pp-bg2);border-radius:2px}
 .plead-tag{flex:0 0 auto;padding:3px 8px;background:var(--pp-red-solid);color:#FFF9EC;font-weight:900;font-size:13.5px;letter-spacing:.06em;border-radius:2px;white-space:nowrap;margin-top:3px}
-.plead-txt{margin:0;font-size:18.5px;line-height:1.58;font-weight:700;color:var(--pp-ink)}
+.plead-news{margin:0;padding:0;list-style:none;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.plead-news li{display:flex;align-items:baseline;gap:9px;font-size:18px;line-height:1.52;font-weight:700;color:var(--pp-ink)}
+.pnews-k{flex:0 0 auto;min-width:68px;font-size:13.5px;font-weight:900;letter-spacing:.04em;color:var(--pp-red);white-space:nowrap}
+.pnews-v{min-width:0}
 
 /* ---------- 1면 요약 ---------- */
 .psum{margin-top:14px;border-top:2px solid var(--pp-rule);border-bottom:2px solid var(--pp-rule);padding:12px 0 14px}
@@ -3547,7 +3550,8 @@ body::before{
   .mpm-title{font-size:clamp(33px,11.4vw,54px);letter-spacing:.07em;margin:7px 0 5px}
   .mpm-bottom{font-size:12.5px;padding:6px 0 7px;gap:3px 7px}
   .plead{flex-direction:column;gap:5px;padding:9px 11px;margin-top:12px}
-  .plead-txt{font-size:16px;line-height:1.55}
+  .plead-news li{font-size:15.5px;line-height:1.5;gap:6px;align-items:flex-start}
+  .pnews-k{min-width:0;margin-top:2px}
   .psum{padding:10px 0 12px}
   .pstat b{font-size:29px}
   .pstat span{font-size:12.5px}
@@ -5099,7 +5103,7 @@ body::before{
     <section class="view" id="view-live" aria-labelledby="paperTitle">
       <div class="paper" id="paperSheet" data-paper-meet="cross">
 <header class="mpm"><div class="mpm-top"><span class="mpm-issue">제1호</span><span class="mpm-date">2026년 12월 26일 (토)</span><span class="mpm-ed">서울 / 제주 전 경주</span></div><h2 class="mpm-title" id="paperTitle"><span class="mpm-a">레드마</span><span class="mpm-b">예상지</span></h2><div class="mpm-bottom"><span>한국마사회 출전표 실데이터</span><span class="mpm-dot">·</span><span>공개 예상·인기도 컨센서스 집계</span><span class="mpm-dot">·</span><span>서울 11경주 · 제주 6경주 · 모두 17경주 180두</span></div></header>
-<div class="plead"><span class="plead-tag">오늘의 톱뉴스</span><p class="plead-txt">오늘 서울 11경주(모두 120두), 제주 6경주(모두 60두) — 총 17경주 180두. 기온 -12.1~1.7℃, 일부 경주에 비 최대 0.2mm가 예보됐습니다. 최대 풍속 10.8m/s의 강한 바람이 예보됐습니다. 말취소 없음. 공개 예상·인기도 컨센서스 최다 합의 주목마: 서울 5R 4번 볼스터(합의 100%·15/15곳) · 서울 10R 2번 싱싱내쉬(합의 100%·15/15곳) · 서울 2R 10번 샤인로드(합의 100%·15/15곳) · 서울 6R 9번 파워풀슬루(합의 100%·15/15곳).</p></div>
+<div class="plead"><span class="plead-tag">오늘의 톱뉴스</span><ol class="plead-news" id="paperTopNews"><li><span class="pnews-k">오늘 일정</span><span class="pnews-v">12/26(토) 총 17경주 · 서울 11R(10:35~17:55) · 제주 6R(12:05~16:30)</span></li><li><span class="pnews-k">핵심 변수</span><span class="pnews-v">제주 강풍 10.5~10.8m/s 주의(2~5R) · 서울 영하 12℃ · 취소 0두</span></li><li><span class="pnews-k">오늘 주목</span><span class="pnews-v">서울 5R 4번 볼스터(마이아) · 신마 경주(서울 1R) 주의</span></li></ol></div>
 <div class="psum"><div class="psum-stats"><div class="pstat"><b>17</b><span>오늘 경주</span></div><div class="pstat"><b>180</b><span>출주 두수</span></div><div class="pstat"><b>0</b><span>말취소 표기</span></div><div class="pstat"><b>17</b><span>컨센서스 집계 경주</span></div></div><div class="psum-cols"><section class="pscol pscol-wx"><h3 class="psh">오늘의 경마장 날씨 <small>발주 시각 예보 · Open-Meteo</small></h3><div class="wx-grid"><div class="wx"><div class="wx-h"><b>서울</b><span>11경주 · 10~11두 · 10:35~17:55</span></div><dl class="wx-dl"><div><dt>기온</dt><dd>-12.1~-7.7℃</dd></div><div><dt>습도</dt><dd>48~58%</dd></div><div><dt>강수</dt><dd>0mm</dd></div><div><dt>풍속</dt><dd>3.3~5.1m/s</dd></div></dl></div><div class="wx"><div class="wx-h"><b>제주</b><span>6경주 · 10두씩 · 12:05~16:30</span></div><dl class="wx-dl"><div><dt>기온</dt><dd>0.9~1.7℃</dd></div><div><dt>습도</dt><dd>70~75%</dd></div><div><dt>강수</dt><dd>0.2mm</dd></div><div><dt>풍속</dt><dd>9.6~10.8m/s</dd></div></dl></div></div><p class="psnote"><b>💨 강풍 주의</b> — 풍속 10m/s 이상: 제주 3R 10.8m/s · 제주 4R 10.8m/s · 제주 5R 10.6m/s · 제주 2R 10.5m/s</p></section><section class="pscol pscol-star"><h3 class="psh">오늘의 주목마 <small>컨센서스 최다 합의 상위 4두</small></h3><ol class="star-list"><li><span class="sl-no">1</span><div class="sl-b"><div class="sl-h"><b>서울 5R 4번 볼스터</b><i>마이아</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 6전 1승 · 최근 1·2·3·4·10</div></div></li><li><span class="sl-no">2</span><div class="sl-b"><div class="sl-h"><b>서울 10R 2번 싱싱내쉬</b><i>조재로</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 3전 2승 · 최근 3·1·1</div></div></li><li><span class="sl-no">3</span><div class="sl-b"><div class="sl-h"><b>서울 2R 10번 샤인로드</b><i>김효정</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 1전 0승 · 최근 2</div></div></li><li><span class="sl-no">4</span><div class="sl-b"><div class="sl-h"><b>서울 6R 9번 파워풀슬루</b><i>마이아</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 11전 1승 · 최근 3·2·3·9·6</div></div></li></ol></section><section class="pscol pscol-who"><h3 class="psh">다승 기수 · 조교사 <small>2026 시즌 1/1~12/25 성적</small></h3><ul class="who-list"><li><span class="wl-k">기수 다승 1위</span><b>서승운</b><span class="wl-v">146승 <i>(740전)</i></span></li><li><span class="wl-k">조교사 다승 1위</span><b>이태용</b><span class="wl-v">113승</span></li><li><span class="wl-k">오늘 최다 기승</span><b>서승운</b><span class="wl-v">8경주</span></li><li><span class="wl-k">오늘 최다 출전</span><b>조교사 전승규</b><span class="wl-v">8두</span></li><li><span class="wl-k">오늘 최고 레이팅</span><b>군자삼락</b><span class="wl-v">117 <i>제주 6R 4번</i></span></li></ul></section></div></div>
 <div class="plegend"><div class="pl-marks"><span class="plm plm1"><b>◎</b>축 <small>1순위</small></span><span class="plm plm2"><b>○</b>유력 <small>2순위</small></span><span class="plm plm3"><b>▲</b>복병 <small>3순위</small></span><span class="plm plm4"><b>△</b>주의 <small>4순위</small></span></div><p class="pl-note">표시는 공개 예상·인기도 컨센서스 집계 순위 · 합의 %는 집계 목록에서 상위 5두에 오른 비율(겹침 N/M곳) · 5순위는 ‘5위’로 표기</p></div><p class="paper-promo">이 예상지는 공개 예상·인기도 컨센서스 통계입니다. 레드마 AI 독자 예측은 유료 픽 / 전화 픽에서 제공됩니다.</p>
 <nav class="paper-nav" id="paperNav" aria-label="경마장·경주 빠른 이동"><div class="pn-bar"><div class="pn-tabs" role="tablist" aria-label="경마장·교차경주 선택"><button type="button" class="pn-tab pn-tab-cross active" role="tab" aria-selected="true" data-meet="cross" onclick="paperMeet('cross')" title="마사회 지점에서 판매·중계하는 교차경주 — 오늘(2026-12-26) 17경주 전 경주">마사회 교차경주 <small>17경주</small></button><button type="button" class="pn-tab" role="tab" aria-selected="false" data-meet="서울" onclick="paperMeet('서울')">서울 <small>11경주</small></button><button type="button" class="pn-tab" role="tab" aria-selected="false" data-meet="제주" onclick="paperMeet('제주')">제주 <small>6경주</small></button><button type="button" class="pn-tab" role="tab" aria-selected="false" data-meet="all" onclick="paperMeet('all')">전체 <small>17경주</small></button></div><div class="pn-filter" id="paperFilter" role="group" aria-label="경주 표시 범위"><button type="button" class="pn-fbtn active" id="paperRemainBtn" aria-pressed="true" onclick="paperRemaining(true)" title="지금 시각 기준 발주가 아직 남은 경주만 표시합니다">⏳ 남은 경주만 (<b id="paperRemainN">17</b>)</button><button type="button" class="pn-fbtn" id="paperAllBtn" aria-pressed="false" onclick="paperRemaining(false)" title="오늘 편성된 전체 경주를 표시합니다">전체 경주 (<b id="paperAllN">17</b>)</button></div></div><div class="pn-pos" id="paperPosBar"><button type="button" class="pn-parr" id="paperPrevTop" aria-label="이전 경주" title="이전 경주 (←)">◀</button><span class="pn-pos-t" id="paperPos" aria-live="polite">1 / 17 · 서울 1R · 10:35</span><button type="button" class="pn-parr" id="paperNextTop" aria-label="다음 경주" title="다음 경주 (→)">▶</button></div><div class="pn-chips" id="paperQuick" aria-label="경주 바로 가기"></div></nav>
@@ -14212,8 +14216,8 @@ document.addEventListener('keydown', e => {
   /* 슬라이드 DOM 참조 */
   var els = { head: null, slider: null, viewport: null, track: null, cover: null };
 
-  /* 원래 화면(전체 경주 + 1면 톱뉴스/요약)을 되돌리기 위한 원본 보관 */
-  var origLeadHTML = null, origStatsHTML = null, origStarHeadHTML = null, origStarItems = null;
+  /* 원래 화면(전체 경주 + 1면 요약)을 되돌리기 위한 원본 보관 — 1면 톱뉴스(3줄 뉴스형)는 하루 고정이라 건드리지 않는다 */
+  var origStatsHTML = null, origStarHeadHTML = null, origStarItems = null;
 
   function $(id){ return document.getElementById(id); }
   function slice(list){ return Array.prototype.slice.call(list); }
@@ -14339,55 +14343,27 @@ document.addEventListener('keydown', e => {
 
   /* ---------- 1면 톱뉴스 · 요약 정돈 ---------- */
   function captureOriginals(){
-    if(origLeadHTML !== null) return;
-    var lead = document.querySelector('#paperSheet .plead-txt');
+    if(origStatsHTML !== null) return;
     var stats = document.querySelector('#paperSheet .psum-stats');
     var sh = document.querySelector('#paperSheet .pscol-star .psh');
     var sl = document.querySelector('#paperSheet .star-list');
-    origLeadHTML = lead ? lead.innerHTML : '';
     origStatsHTML = stats ? stats.innerHTML : '';
     origStarHeadHTML = sh ? sh.innerHTML : '';
     origStarItems = sl ? Array.prototype.map.call(sl.children, function(li){ return li.outerHTML; }) : [];
   }
-  function raceTop(el){
-    var pk = el.querySelector('.picks4 .pk1') || el.querySelector('.picks4 .pk');
-    if(!pk) return null;
-    var h = pk.querySelector('.pk-h'), p = pk.querySelector('.pk-p');
-    var horse = h ? String(h.textContent || '').replace(/\s+/g, ' ').trim() : '';
-    if(!horse) return null;
-    var pct = p ? String(p.textContent || '').replace(/\s+/g, ' ').trim() : '';
-    var tm = String((p && p.getAttribute('title')) || '').match(/(\d+)\s*곳\s*중\s*(\d+)\s*곳/);
-    return { horse: horse, pct: pct, agree: tm ? (Number(tm[2]) + '/' + Number(tm[1]) + '곳') : '' };
-  }
   function updateFrontPage(){
     captureOriginals();
-    var lead = document.querySelector('#paperSheet .plead-txt');
     var stats = document.querySelector('#paperSheet .psum-stats');
     var sh = document.querySelector('#paperSheet .pscol-star .psh');
     var sl = document.querySelector('#paperSheet .star-list');
     if(!state.remainingOnly){
-      if(lead) lead.innerHTML = origLeadHTML;
       if(stats) stats.innerHTML = origStatsHTML;
       if(sh) sh.innerHTML = origStarHeadHTML;
       if(sl) sl.innerHTML = origStarItems.join('');
       return;
     }
-    var now = kstNow();
     var rem = remainingAll().sort(function(a, b){ return timeKey(a) < timeKey(b) ? -1 : (timeKey(a) > timeKey(b) ? 1 : 0); });
-    /* 1면 톱뉴스 — 남은 경주만 짧게 */
-    if(lead){
-      if(!rem.length){
-        lead.textContent = '지금(' + now.hm + ') 기준 오늘 예정된 경주가 모두 종료되었습니다. 지난 경주 예상지는 위 ‘전체 경주’ 버튼으로 확인하세요.';
-      } else {
-        var listTxt = rem.map(function(el){ return raceLabel(el) + '(' + timeKey(el) + ')'; }).join(' · ');
-        var tops = rem.map(function(el){
-          var t = raceTop(el);
-          return t ? (raceLabel(el) + ' ' + t.horse + ' (' + t.pct + (t.agree ? '·' + t.agree : '') + ')') : null;
-        }).filter(Boolean);
-        lead.textContent = '지금(' + now.hm + ') 기준 남은 ' + rem.length + '경주 — ' + listTxt + '.'
-          + (tops.length ? ' 남은 경주 컨센서스 1순위: ' + tops.join(' · ') + '.' : '');
-      }
-    }
+    /* 1면 톱뉴스(오늘의 톱뉴스 3줄 뉴스형)는 하루 고정 — 남은 경주 필터와 상관없이 덮어쓰지 않는다 */
     /* 1면 요약 숫자 — 남은 경주 기준 */
     if(stats){
       var entries = 0, cancels = 0, cons = 0;
