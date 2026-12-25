@@ -2645,6 +2645,89 @@ body::before{
   .chat-quote-body{font-size:15.5px}
 }
 
+/* ============ 수다 마방 · 하트 좋아요(시간 앞 ♡) + 펑 하트 + 🔥 인기글 랭킹 ============ */
+.chat-heart-btn{position:relative;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 8px;margin-left:auto;border-radius:999px;border:1px solid rgba(148,163,184,.34);background:rgba(148,163,184,.08);color:#94A3B8;font-size:13px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;flex:0 0 auto;transform-origin:center;transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+.chat-msg-top .chat-time{margin-left:0}
+.chat-heart-btn:hover{border-color:rgba(251,113,133,.62);color:#FDA4AF;background:rgba(244,63,94,.10)}
+.chat-heart-btn:focus-visible{outline:2px solid #FDA4AF;outline-offset:2px}
+.chat-heart-ico{display:inline-block;font-size:14.5px;line-height:1;transition:transform .16s ease}
+.chat-heart-n{min-width:8px;text-align:center}
+.chat-heart-btn.on{border-color:rgba(244,63,94,.72);background:linear-gradient(180deg,rgba(244,63,94,.26),rgba(225,29,72,.16));color:#FDA4AF;box-shadow:0 0 0 3px rgba(244,63,94,.10),inset 0 1px 0 rgba(255,255,255,.12)}
+.chat-heart-btn.on .chat-heart-ico{filter:drop-shadow(0 1px 3px rgba(225,29,72,.55))}
+.chat-heart-btn.burst{animation:chatHeartBtnPop .46s cubic-bezier(.3,1.7,.45,1)}
+.chat-heart-btn.burst .chat-heart-ico{animation:chatHeartIcoPop .46s cubic-bezier(.3,1.7,.45,1)}
+@keyframes chatHeartBtnPop{0%{transform:scale(1)}32%{transform:scale(1.22)}62%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes chatHeartIcoPop{0%{transform:scale(.7) rotate(-12deg)}45%{transform:scale(1.5) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.chat-heart-plus{position:absolute;left:50%;top:-3px;transform:translate(-50%,0);font-size:12.5px;font-weight:900;line-height:1;color:#FB7185;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.3);animation:chatHeartPlusUp .62s ease-out forwards}
+@keyframes chatHeartPlusUp{0%{opacity:0;transform:translate(-50%,4px) scale(.7)}25%{opacity:1;transform:translate(-50%,-9px) scale(1.08)}100%{opacity:0;transform:translate(-50%,-27px) scale(.95)}}
+.chat-heart-fx{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+.chat-heart-p{position:fixed;left:0;top:0;font-size:var(--sz,14px);line-height:1;color:#FB7185;transform:translate(-50%,-50%);will-change:transform,opacity;text-shadow:0 1px 3px rgba(225,29,72,.35);animation:chatHeartPop var(--dur,650ms) cubic-bezier(.17,.84,.32,1) forwards}
+.chat-heart-p.v2{color:#F43F5E}
+.chat-heart-p.v3{color:#F472B6}
+@keyframes chatHeartPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(0deg)}14%{opacity:1;transform:translate(calc(-50% + var(--dx) * .28),calc(-50% + var(--dy) * .28)) scale(1.18) rotate(calc(var(--rot) * .25))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 16px)) scale(.7) rotate(var(--rot))}}
+.talk-head-main{flex:1 1 auto;min-width:0;width:100%}
+.talk-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.talk-head .panel-title{white-space:nowrap;min-width:0}
+.chat-rank-wrap{position:relative;flex:0 0 auto}
+.chat-rank-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 10px;border-radius:999px;border:1px solid rgba(245,185,66,.46);background:linear-gradient(180deg,rgba(245,185,66,.18),rgba(245,185,66,.09));color:#FCD34D;font-family:inherit;font-size:14px;font-weight:900;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 rgba(0,0,0,.25);transition:filter .15s ease,border-color .15s ease,box-shadow .15s ease}
+.chat-rank-btn:hover{filter:brightness(1.08);border-color:rgba(245,185,66,.72)}
+.chat-rank-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.chat-rank-btn[aria-expanded="true"]{border-color:rgba(245,185,66,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 3px rgba(245,185,66,.16)}
+.crb-fire{font-size:14.5px;line-height:1}
+.crb-caret{font-size:11px;line-height:1;opacity:.85;transition:transform .18s ease}
+.chat-rank-btn[aria-expanded="true"] .crb-caret{transform:rotate(180deg)}
+.chat-rank-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(330px,calc(100vw - 44px));padding:8px;border-radius:14px;background:#0E1524;border:1px solid rgba(245,185,66,.42);box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.35);animation:chatRankIn .16s ease-out}
+.chat-rank-pop[hidden]{display:none}
+@keyframes chatRankIn{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
+.chat-rank-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 6px 7px;font-size:12.5px;font-weight:900;letter-spacing:.04em;color:#FCD34D}
+.chat-rank-hd small{font-size:11.5px;font-weight:700;letter-spacing:0;color:#93A4BA}
+.chat-rank-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 7px;border:none;border-radius:10px;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer;transition:background .14s ease}
+.chat-rank-item:hover{background:rgba(245,185,66,.10)}
+.chat-rank-item:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
+.chat-rank-item + .chat-rank-item{border-top:1px solid rgba(148,163,184,.10)}
+.cri-medal{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;color:#1B1303;background:linear-gradient(180deg,#FFE08A,#D99A1F);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.cri-medal.m2{background:linear-gradient(180deg,#E5E7EB,#9CA3AF);color:#1F2937}
+.cri-medal.m3{background:linear-gradient(180deg,#FDBA74,#C2703A);color:#2A1505}
+.cri-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cri-top{display:flex;align-items:baseline;gap:6px;min-width:0}
+.cri-user{font-size:13px;font-weight:900;color:#E2E8F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.cri-time{font-size:11.5px;color:#93A4BA;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.cri-text{font-size:13px;line-height:1.4;color:#BCC9DB;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cri-like{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:900;color:#FDA4AF;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chat-rank-empty{padding:14px 8px 12px;text-align:center;font-size:13.5px;color:#93A4BA;line-height:1.5}
+.chat-msg.chat-rank-hl{animation:chatRankHl 1.9s ease-out}
+@keyframes chatRankHl{0%{background:rgba(245,185,66,.30);box-shadow:inset 0 0 0 2px rgba(245,185,66,.78)}55%{background:rgba(244,63,94,.15);box-shadow:inset 0 0 0 2px rgba(245,185,66,.45)}100%{background:transparent;box-shadow:inset 0 0 0 2px rgba(245,185,66,0)}}
+[data-theme="light"] .chat-heart-btn{border-color:rgba(15,23,42,.17);background:#FFFFFF;color:#64748B;box-shadow:0 1px 0 rgba(15,23,42,.06)}
+[data-theme="light"] .chat-heart-btn:hover{border-color:rgba(225,29,72,.48);color:#BE123C;background:#FFF1F2}
+[data-theme="light"] .chat-heart-btn.on{border-color:rgba(225,29,72,.55);background:linear-gradient(180deg,#FFE4E6,#FFF1F2);color:#BE123C;box-shadow:0 1px 0 rgba(15,23,42,.08),0 0 0 3px rgba(225,29,72,.08)}
+[data-theme="light"] .chat-heart-plus{color:#E11D48;text-shadow:none}
+[data-theme="light"] .chat-heart-p{color:#E11D48;text-shadow:none}
+[data-theme="light"] .chat-heart-p.v2{color:#DB2777}
+[data-theme="light"] .chat-heart-p.v3{color:#F43F5E}
+[data-theme="light"] .chat-rank-btn{border-color:rgba(180,83,9,.38);background:linear-gradient(180deg,#FFF3D6,#FFE7B0);color:#92400E;box-shadow:0 1px 0 rgba(15,23,42,.10)}
+[data-theme="light"] .chat-rank-btn[aria-expanded="true"]{border-color:rgba(180,83,9,.62);box-shadow:0 1px 0 rgba(15,23,42,.10),0 0 0 3px rgba(245,185,66,.22)}
+[data-theme="light"] .chat-rank-pop{background:#FFFFFF;border-color:rgba(180,83,9,.30);box-shadow:0 16px 40px rgba(15,23,42,.20)}
+[data-theme="light"] .chat-rank-hd{color:#92400E}
+[data-theme="light"] .chat-rank-hd small{color:#64748B}
+[data-theme="light"] .chat-rank-item:hover{background:#FFF7DB}
+[data-theme="light"] .chat-rank-item + .chat-rank-item{border-top-color:rgba(15,23,42,.08)}
+[data-theme="light"] .cri-user{color:#0F172A}
+[data-theme="light"] .cri-time{color:#64748B}
+[data-theme="light"] .cri-text{color:#475569}
+[data-theme="light"] .cri-like{color:#BE123C}
+[data-theme="light"] .chat-rank-empty{color:#64748B}
+@media (max-width:540px){
+  .chat-rank-btn{height:30px;padding:0 9px 0 8px;font-size:13px;gap:4px}
+  .crb-fire{font-size:13.5px}
+  .chat-heart-btn{height:24px;padding:0 8px 0 6px;font-size:12.5px;gap:3px}
+  .chat-heart-ico{font-size:13.5px}
+  .chat-time{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .chat-heart-btn.burst,.chat-heart-btn.burst .chat-heart-ico,.chat-heart-plus,.chat-rank-pop,.chat-msg.chat-rank-hl{animation:none}
+  .chat-heart-fx{display:none}
+}
+
 
 /* ============================================================
    📰 레드마 예상지 (#view-live) — 마사회 지점 예상지(신문) 스타일
@@ -3574,9 +3657,15 @@ body::before{
 
       <div class="talk-layout">
         <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">💬 통합 라운지</div>
+          <div class="panel-head talk-head">
+            <div class="talk-head-main">
+              <div class="talk-head-row">
+                <div class="panel-title">💬 통합 라운지</div>
+                <div class="chat-rank-wrap" id="chatRankWrap">
+                  <button type="button" class="chat-rank-btn" id="chatRankBtn" aria-expanded="false" aria-controls="chatRankPop" aria-haspopup="true" onclick="toggleChatRank(event)"><span class="crb-fire" aria-hidden="true">🔥</span><span class="crb-label">인기글 랭킹</span><span class="crb-caret" aria-hidden="true">▾</span></button>
+                  <div class="chat-rank-pop" id="chatRankPop" role="dialog" aria-label="인기글 랭킹" hidden></div>
+                </div>
+              </div>
               <div class="panel-sub">실시간 채팅 · 광고·욕설 메시지는 자동 숨김 처리됩니다</div>
             </div>
           </div>
@@ -6347,6 +6436,7 @@ function renderChat(){
   if(!list.length){
     box.innerHTML = '<div class="chat-msg" style="text-align:center;color:var(--dim)">아직 메시지가 없습니다. 첫 메시지를 남겨 보세요.</div>';
     renderChatReplyUi();
+    renderChatRank();
     return;
   }
   box.innerHTML = list.map(m => {
@@ -6370,13 +6460,14 @@ function renderChat(){
     }).length;
     const replyCount = (hasReply ? 1 : 0) + mentionReplies;
     return '<div class="chat-msg' + (quote ? ' has-quote' : '') + '" data-mid="' + escHTML(id) + '">' +
-      '<div class="chat-msg-top"><span class="chat-user">' + escHTML(user) + '</span><span class="badge ' + badgeClass(m.badge) + '">' + escHTML(m.badge || '회원') + '</span>' + (m.room ? '<span class="badge b-rej">' + escHTML(m.room) + '</span>' : '') + '<span class="chat-time">' + escHTML(chatTimeLabel(m)) + '</span></div>' +
+      '<div class="chat-msg-top"><span class="chat-user">' + escHTML(user) + '</span><span class="badge ' + badgeClass(m.badge) + '">' + escHTML(m.badge || '회원') + '</span>' + (m.room ? '<span class="badge b-rej">' + escHTML(m.room) + '</span>' : '') + '<button type="button" class="chat-heart-btn' + (liked ? ' on' : '') + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="좋아요" title="' + (liked ? '좋아요 취소' : '좋아요') + '" onclick="likeChat(' + id + ', this, event)"><span class="chat-heart-ico" aria-hidden="true">' + (liked ? '❤️' : '♡') + '</span><span class="chat-heart-n">' + (Number(m.likes) || 0) + '</span></button><span class="chat-time">' + escHTML(chatTimeLabel(m)) + '</span></div>' +
       '<div class="chat-text' + (quote ? ' chat-text-quote' : '') + '">' + textHtml + '</div>' +
-      '<div class="chat-likes"><button type="button" class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ')">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + replyCount + '</span></div>' +
+      '<div class="chat-likes"><button type="button" class="chat-like-btn' + (liked ? ' liked' : '') + '" onclick="likeChat(' + id + ', this, event)">' + (liked ? '✅' : '👍') + ' ' + (Number(m.likes) || 0) + '</button><span>답글 ' + replyCount + '</span></div>' +
       replyHtml +
     '</div>';
   }).join('');
   renderChatReplyUi();
+  renderChatRank();
   if(wasStick){
     chatStickBottom = true;
     box.scrollTop = box.scrollHeight;
@@ -6385,17 +6476,207 @@ function renderChat(){
     chatStickBottom = false;
   }
 }
-async function likeChat(id){
-  if(!SUPA.session){ openAuth('login', '좋아요는 로그인 후 누를 수 있습니다.'); return; }
-  try{
-    const { data, error } = await sb.rpc('redma_toggle_like', { p_message_id: Number(id) });
-    if(error) throw error;
-    const row = (SUPA.loungeRows || []).find(m => Number(m.id) === Number(id));
-    if(row && data){ row.likes = data.likes; if(data.liked) SUPA.myLikes.add(Number(id)); else SUPA.myLikes.delete(Number(id)); }
-    renderChat();
-    if(typeof SUPA.isAdmin !== 'undefined' && SUPA.isAdmin && typeof renderAdminChat === 'function') renderAdminChat();
-  }catch(e){ demoToast('⚠️ 좋아요 실패: ' + (e.message || e)); }
+/* ---------- 수다 마방: ♡ 하트 좋아요 + 펑 터지는 하트 액션 ----------
+   · 시간 앞 ♡ 버튼과 하단 👍 버튼은 같은 좋아요 상태(SUPA.myLikes + row.likes)를 공유한다.
+   · 클릭 즉시 낙관적으로 UI를 바꾸고(하트 채움 + 숫자 +1 + 통통 바운스 + 미니 하트 펑),
+     기존 redma_toggle_like RPC 결과로 맞춘다. 실패하면 원래대로 되돌린다.
+   · 실서버 스키마/컬럼 변경 없음. */
+var chatLikeBusy = {};
+function chatHeartFxLayer(){
+  var layer = document.getElementById('chatHeartFx');
+  if(!layer){
+    layer = document.createElement('div');
+    layer.id = 'chatHeartFx';
+    layer.className = 'chat-heart-fx';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+  }
+  return layer;
 }
+function chatHeartBurst(x, y){
+  try{
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    var layer = chatHeartFxLayer();
+    var icons = ['♥', '❤', '♥', '💕', '♥', '❤', '♥'];
+    var classes = ['', 'v2', '', 'v3', '', 'v2', ''];
+    var n = 7;
+    for(var i = 0; i < n; i++){
+      var p = document.createElement('span');
+      p.className = 'chat-heart-p' + (classes[i] ? ' ' + classes[i] : '');
+      p.textContent = icons[i % icons.length];
+      var ang = (-Math.PI / 2) + (i - (n - 1) / 2) * ((Math.PI * 1.2) / (n - 1)) + (Math.random() * 0.26 - 0.13);
+      var dist = 40 + Math.random() * 26;
+      var dx = Math.cos(ang) * dist;
+      var dy = Math.sin(ang) * dist;
+      var rot = Math.random() * 56 - 28;
+      p.style.left = x.toFixed(1) + 'px';
+      p.style.top = y.toFixed(1) + 'px';
+      p.style.setProperty('--dx', dx.toFixed(1) + 'px');
+      p.style.setProperty('--dy', dy.toFixed(1) + 'px');
+      p.style.setProperty('--rot', rot.toFixed(0) + 'deg');
+      p.style.setProperty('--sz', (11 + Math.round(Math.random() * 7)) + 'px');
+      p.style.setProperty('--dur', (560 + Math.round(Math.random() * 140)) + 'ms');
+      p.style.animationDelay = Math.round(Math.random() * 40) + 'ms';
+      layer.appendChild(p);
+      (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 860); })(p);
+    }
+    return n;
+  }catch(e){ return 0; }
+}
+function chatLikeEls(id){
+  var msgs = document.querySelectorAll('#chatList .chat-msg[data-mid]');
+  for(var i = 0; i < msgs.length; i++){
+    if(String(msgs[i].getAttribute('data-mid')) === String(id)){
+      return { msg: msgs[i], heart: msgs[i].querySelector('.chat-heart-btn'), like: msgs[i].querySelector('.chat-like-btn') };
+    }
+  }
+  return { msg: null, heart: null, like: null };
+}
+function applyChatLikeUi(id, opts){
+  opts = opts || {};
+  var row = (SUPA.loungeRows || []).find(m => Number(m.id) === Number(id)) || null;
+  var liked = !!(SUPA.myLikes && SUPA.myLikes.has(Number(id)));
+  var n = row ? (Number(row.likes) || 0) : 0;
+  var els = chatLikeEls(id);
+  if(els.heart){
+    els.heart.classList.toggle('on', liked);
+    els.heart.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    els.heart.setAttribute('title', liked ? '좋아요 취소' : '좋아요');
+    var ico = els.heart.querySelector('.chat-heart-ico'); if(ico) ico.textContent = liked ? '❤️' : '♡';
+    var cnt = els.heart.querySelector('.chat-heart-n'); if(cnt) cnt.textContent = String(n);
+    if(opts.burst && liked){
+      els.heart.classList.remove('burst'); void els.heart.offsetWidth; els.heart.classList.add('burst');
+      var oldPlus = els.heart.querySelectorAll('.chat-heart-plus');
+      for(var i = 0; i < oldPlus.length; i++) oldPlus[i].remove();
+      var plus = document.createElement('span');
+      plus.className = 'chat-heart-plus'; plus.textContent = '+1'; plus.setAttribute('aria-hidden', 'true');
+      els.heart.appendChild(plus);
+      setTimeout(function(){ if(plus.parentNode) plus.parentNode.removeChild(plus); }, 720);
+      var origin = (opts.origin && opts.origin.getBoundingClientRect) ? opts.origin : els.heart;
+      var r = origin.getBoundingClientRect();
+      chatHeartBurst(r.left + r.width / 2, r.top + r.height / 2);
+    } else if(!liked){
+      els.heart.classList.remove('burst');
+    }
+  }
+  if(els.like){
+    els.like.classList.toggle('liked', liked);
+    els.like.textContent = (liked ? '✅' : '👍') + ' ' + n;
+  }
+  if(opts.flashMsg && els.msg){
+    els.msg.classList.remove('chat-rank-hl'); void els.msg.offsetWidth; els.msg.classList.add('chat-rank-hl');
+    (function(el){ setTimeout(function(){ if(el) el.classList.remove('chat-rank-hl'); }, 2000); })(els.msg);
+  }
+}
+async function likeChat(id, btn, ev){
+  if(ev && ev.stopPropagation) ev.stopPropagation();
+  if(!SUPA.session){ openAuth('login', '좋아요는 로그인 후 누를 수 있습니다.'); return; }
+  var num = Number(id);
+  var row = (SUPA.loungeRows || []).find(m => Number(m.id) === num);
+  if(!row) return;
+  if(chatLikeBusy[num]) return;
+  chatLikeBusy[num] = true;
+  var wasLiked = !!(SUPA.myLikes && SUPA.myLikes.has(num));
+  var origLikes = Number(row.likes) || 0;
+  var nextLiked = !wasLiked;
+  if(nextLiked) SUPA.myLikes.add(num); else SUPA.myLikes.delete(num);   // 낙관적 반영
+  row.likes = Math.max(0, origLikes + (nextLiked ? 1 : -1));
+  applyChatLikeUi(num, { burst: nextLiked, origin: btn || null, flashMsg: nextLiked });
+  renderChatRank();
+  try{
+    const { data, error } = await sb.rpc('redma_toggle_like', { p_message_id: num });
+    if(error) throw error;
+    if(data){
+      row.likes = Number(data.likes) || 0;
+      if(data.liked) SUPA.myLikes.add(num); else SUPA.myLikes.delete(num);
+    }
+    applyChatLikeUi(num, { burst: false });
+    renderChatRank();
+    if(typeof SUPA.isAdmin !== 'undefined' && SUPA.isAdmin && typeof renderAdminChat === 'function') renderAdminChat();
+  }catch(e){
+    if(wasLiked) SUPA.myLikes.add(num); else SUPA.myLikes.delete(num);
+    row.likes = origLikes;
+    applyChatLikeUi(num, { burst: false });
+    renderChatRank();
+    demoToast('⚠️ 좋아요 실패: ' + (e.message || e));
+  }finally{ chatLikeBusy[num] = false; }
+}
+/* ---------- 수다 마방: 🔥 인기글 랭킹 (좋아요 많은 순 TOP 3) ---------- */
+function chatRankTop(n){
+  var rows = talkAll().filter(function(m){ return (Number(m.likes) || 0) > 0; });
+  rows.sort(function(a, b){
+    var d = (Number(b.likes) || 0) - (Number(a.likes) || 0);
+    if(d) return d;
+    return (b.sortKey || 0) - (a.sortKey || 0) || (Number(b.id) || 0) - (Number(a.id) || 0);
+  });
+  return rows.slice(0, n || 3);
+}
+function chatRankSnippet(m){
+  var body = m.body != null ? m.body : (m.text || '');
+  var q = parseChatQuote(body);
+  var s = q ? q.text : (splitChatMention(body).text || body);
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if(s.length > 34) s = s.slice(0, 33).replace(/\s+$/, '') + '…';
+  return s || '(내용 없음)';
+}
+function renderChatRank(){
+  var pop = document.getElementById('chatRankPop');
+  if(!pop) return;
+  var top = chatRankTop(3);
+  var head = '<div class="chat-rank-hd"><span>🔥 인기글 TOP 3</span><small>하트 좋아요 순</small></div>';
+  if(!top.length){
+    pop.innerHTML = head + '<div class="chat-rank-empty">아직 인기글이 없습니다.<br>글의 ♡ 하트를 눌러 첫 인기글을 만들어 보세요.</div>';
+    return;
+  }
+  pop.innerHTML = head + top.map(function(m, i){
+    var liked = !!(SUPA.myLikes && SUPA.myLikes.has(Number(m.id)));
+    return '<button type="button" class="chat-rank-item" data-rank-id="' + escHTML(m.id) + '" onclick="jumpChatRank(' + m.id + ')">' +
+      '<span class="cri-medal m' + (i + 1) + '">' + (i + 1) + '</span>' +
+      '<span class="cri-body"><span class="cri-top"><b class="cri-user">' + escHTML(chatMsgUser(m) || '회원') + '</b><span class="cri-time">' + escHTML(chatTimeLabel(m)) + '</span></span><span class="cri-text">' + escHTML(chatRankSnippet(m)) + '</span></span>' +
+      '<span class="cri-like">' + (liked ? '❤️' : '♡') + ' <b>' + (Number(m.likes) || 0) + '</b></span>' +
+    '</button>';
+  }).join('');
+}
+function toggleChatRank(ev){
+  if(ev && ev.stopPropagation) ev.stopPropagation();
+  var pop = document.getElementById('chatRankPop');
+  var btn = document.getElementById('chatRankBtn');
+  if(!pop || !btn) return;
+  var open = pop.hasAttribute('hidden');
+  if(open){ renderChatRank(); pop.removeAttribute('hidden'); } else { pop.setAttribute('hidden', ''); }
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeChatRank(){
+  var pop = document.getElementById('chatRankPop');
+  var btn = document.getElementById('chatRankBtn');
+  if(pop && !pop.hasAttribute('hidden')){ pop.setAttribute('hidden', ''); if(btn) btn.setAttribute('aria-expanded', 'false'); }
+}
+function jumpChatRank(id){
+  closeChatRank();
+  var list = document.getElementById('chatList');
+  if(!list) return;
+  var msg = list.querySelector('.chat-msg[data-mid="' + String(id).replace(/"/g, '') + '"]');
+  if(!msg) return;
+  var lr = list.getBoundingClientRect(), mr = msg.getBoundingClientRect();
+  var target = Math.max(0, list.scrollTop + (mr.top - lr.top) - 10);
+  chatStickBottom = false;
+  try{ list.scrollTo({ top: target, behavior: 'smooth' }); }catch(e){ list.scrollTop = target; }
+  if(lr.top < 70 || lr.bottom > window.innerHeight){
+    var y = Math.max(0, window.pageYOffset + lr.top - 96);
+    try{ window.scrollTo({ top: y, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, y); }
+  }
+  applyChatLikeUi(id, { flashMsg: true });
+}
+(function bindChatRankUi(){
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('#chatRankWrap')) return;
+    if(t.closest('.chat-heart-btn, .chat-like-btn')) return;   // 하트 클릭은 랭킹을 닫지 않고 실시간 반영
+    closeChatRank();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeChatRank(); });
+})();
 let chatSending = false;
 async function sendChat(){
   const input = $('#chatInput');
