@@ -1210,42 +1210,51 @@ body::before{
 .site-footer{background:#050810}
 [data-theme="light"] .site-footer{background:#FFFFFF}
 .chat-reply{border-left:2px solid #E11D48}
-/* ==== 신규 서비스 팝업 ==== */
-.promo-modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,12,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* ==== 시작 팝업 v2: 왼쪽 통합 11종(2열) + 오른쪽 인사·의견 안내 ==== */
+.promo-modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,12,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto}
 .promo-modal.open{display:flex}
 .promo-card{position:relative;width:min(94vw,820px);max-height:90vh;display:flex;flex-direction:column;border-radius:22px;border:1px solid rgba(245,185,66,.38);background:radial-gradient(120% 80% at 0% 0%,rgba(225,29,72,.22),transparent 55%),radial-gradient(100% 70% at 100% 0%,rgba(245,185,66,.16),transparent 55%),linear-gradient(180deg,#111B30,#0A1120 62%);box-shadow:0 32px 90px rgba(0,0,0,.70), inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;animation:promoIn .28s ease-out}
 @keyframes promoIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .promo-close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.07);color:#E2E8F0;font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .promo-close:hover{background:rgba(255,255,255,.14)}
-.promo-head{padding:24px 26px 16px;border-bottom:1px solid var(--line)}
-.promo-eyebrow{font-size:13.5px;font-weight:900;letter-spacing:.12em;color:var(--gold-2);display:flex;align-items:center;gap:8px}
-.promo-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--red-b);box-shadow:0 0 0 5px rgba(225,29,72,.20)}
-.promo-title{font-size:29px;font-weight:900;letter-spacing:-.01em;margin:10px 0 6px;line-height:1.2}
+.promo-head{padding:20px 26px 13px;border-bottom:1px solid var(--line)}
+.promo-eyebrow{font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--gold-2);display:flex;align-items:center;gap:8px;line-height:1.35}
+.promo-eyebrow .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--red-b);box-shadow:0 0 0 5px rgba(225,29,72,.20)}
+.promo-title{font-size:28px;font-weight:900;letter-spacing:-.01em;margin:8px 0 5px;line-height:1.2;padding-right:44px;word-break:keep-all}
 .promo-title em{font-style:normal;color:var(--gold-2)}
-.promo-sub{font-size:15px;color:var(--muted);line-height:1.55;margin:0;max-width:600px}
-.promo-grid{padding:16px 18px 6px;display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:auto}
-.promo-item{display:flex;gap:12px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.promo-sub{font-size:14.5px;color:var(--muted);line-height:1.5;margin:0;max-width:620px;word-break:keep-all}
+.promo-grid{padding:13px 16px 4px;display:grid;grid-template-columns:1fr 1fr;gap:9px;overflow:auto;flex:1 1 auto;min-height:0;align-content:start}
+.promo-item{display:flex;gap:11px;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.035);min-width:0}
 .promo-item.ready{border-color:rgba(245,185,66,.40);background:linear-gradient(180deg,rgba(245,185,66,.10),rgba(255,255,255,.02))}
-.promo-num{flex:0 0 30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:900;color:#0A1120;background:linear-gradient(180deg,#FCD34D,#F5B942);font-variant-numeric:tabular-nums}
-.promo-item:not(.ready) .promo-num{color:#CBD5E1;background:rgba(148,163,184,.16)}
-.promo-name{font-size:16.5px;font-weight:900;color:var(--strong);display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.3}
-.promo-desc{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:3px}
-.promo-tag{font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:99px;letter-spacing:.02em}
+.promo-item:last-child:nth-child(odd){grid-column:1 / -1}
+.promo-num{flex:0 0 30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#0A1120;background:linear-gradient(180deg,#FCD34D,#F5B942);font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(0,0,0,.35)}
+.promo-item:not(.ready) .promo-num{color:#CBD5E1;background:rgba(148,163,184,.16);box-shadow:none}
+.promo-item > div:last-child{min-width:0}
+.promo-name{font-size:16px;font-weight:900;color:var(--strong);display:flex;align-items:center;gap:6px 7px;flex-wrap:wrap;line-height:1.28}
+.promo-desc{font-size:13.5px;color:var(--muted);line-height:1.42;margin-top:2px;word-break:keep-all}
+.promo-tag{font-size:13px;font-weight:800;padding:1px 7px;border-radius:99px;letter-spacing:.01em;white-space:nowrap}
 .promo-tag.on{background:rgba(245,185,66,.16);color:var(--gold-2);border:1px solid rgba(245,185,66,.4)}
 .promo-tag.soon{background:rgba(96,165,250,.14);color:#93C5FD;border:1px solid rgba(96,165,250,.3)}
-.promo-foot{padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.promo-hide{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);font-weight:700;cursor:pointer;user-select:none}
+.promo-foot{padding:10px 20px 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.promo-hide{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);font-weight:700;cursor:pointer;user-select:none;white-space:nowrap}
 .promo-hide input{width:16px;height:16px;accent-color:#F5B942;cursor:pointer}
-.promo-ok{padding:11px 22px;border-radius:11px;border:1px solid #96102F;background:linear-gradient(180deg,#F4516C,#BE123C);color:#fff;font-size:15.5px;font-weight:900;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
+.promo-ok{padding:9px 22px;border-radius:11px;border:1px solid #96102F;background:linear-gradient(180deg,#F4516C,#BE123C);color:#fff;font-size:15.5px;font-weight:900;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 #6D0A23;white-space:nowrap}
 .promo-ok:hover{filter:brightness(1.07)}
-.promo-note{flex:1;font-size:12.5px;color:var(--dim)}
-@media (max-width:720px){.promo-eyebrow{padding-right:46px;font-size:12px;letter-spacing:.08em}.promo-title{padding-right:38px;font-size:23px}.promo-grid{grid-template-columns:1fr}.promo-head{padding:20px 18px 14px}.promo-foot{padding:12px 16px 16px}.promo-note{display:none}}
-/* ===== 화이트(라이트) 모드: 신규 서비스 12종 시작 팝업 (고대비 · 다크/라이트 톤 통일) ===== */
+.promo-note{flex:1 1 200px;font-size:13px;color:var(--dim);line-height:1.35;word-break:keep-all}
+/* 오른쪽: 인사·의견 참여 안내 */
+.promo-card-r{background:radial-gradient(110% 75% at 100% 0%,rgba(245,185,66,.22),transparent 58%),radial-gradient(90% 70% at 0% 0%,rgba(225,29,72,.20),transparent 55%),linear-gradient(180deg,#121C33,#0A1120 62%)}
+.promo-card-r::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#E11D48,#F5B942 55%,#E11D48);opacity:.9}
+.promo-card-r .promo-head{border-bottom:0;padding-bottom:2px}
+.promo-r-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:8px 30px 24px}
+.promo-r-body{margin:0;font-size:29px;line-height:1.62;font-weight:900;letter-spacing:-.015em;color:var(--strong);word-break:keep-all;text-wrap:balance}
+.promo-r-body em{font-style:normal;color:var(--gold-2)}
+/* ===== 화이트(라이트) 모드: 시작 팝업 v2 (고대비 · 다크/라이트 톤 통일) ===== */
 [data-theme="light"] .promo-card{
   background:radial-gradient(120% 80% at 0% 0%,rgba(225,29,72,.07),transparent 55%),radial-gradient(100% 70% at 100% 0%,rgba(245,185,66,.14),transparent 55%),linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);
   border-color:rgba(180,83,9,.42);
   box-shadow:inset 0 1px 0 #FFFFFF, 0 5px 0 rgba(15,23,42,.16), 0 14px 28px rgba(15,23,42,.20);
 }
+[data-theme="light"] .promo-card-r{background:radial-gradient(110% 75% at 100% 0%,rgba(245,185,66,.20),transparent 58%),radial-gradient(90% 70% at 0% 0%,rgba(225,29,72,.07),transparent 55%),linear-gradient(180deg,#FFFFFF 0%,#F5F2EA 100%)}
 [data-theme="light"] .promo-close{background:#FFFFFF;color:#0F172A;border-color:rgba(15,23,42,.24);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.15)}
 [data-theme="light"] .promo-close:hover{background:#E11D48;border-color:#96102F;color:#fff}
 [data-theme="light"] .promo-head{border-bottom-color:rgba(15,23,42,.14)}
@@ -1267,33 +1276,67 @@ body::before{
 [data-theme="light"] .promo-note{color:#475569}
 [data-theme="light"] .promo-hide{color:#334155}
 [data-theme="light"] .promo-hide input{accent-color:#B45309}
-[data-theme="light"] .promo-ok{background:linear-gradient(180deg,#E11D48 0%,#BE123C 55%,#9F1239 100%);border-color:#96102F;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 2px 0 #6D0A23}
-/* ===== PC 2분할: 시작 팝업 반으로 잘라 좌·우 2팝업 (모바일은 기존 1팝업 그대로) ===== */
-.promo-split{display:block;width:min(94vw,820px);max-height:90vh}
-.promo-card-r{display:none}
+[data-theme="light"] .promo-ok{background:linear-gradient(180deg,#E11D48 0%,#BE123C 55%,#9F1239 100%);border-color:#96102F;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 3px 0 #6D0A23}
+[data-theme="light"] .promo-r-body{color:#0F172A}
+[data-theme="light"] .promo-r-body em{color:#92400E}
+/* ===== 배치: 모바일(기본) 위·아래 세로 / PC(>=1024px) 좌·우 나란히 ===== */
+.promo-split{display:flex;flex-direction:column;justify-content:center;width:100%;max-width:560px;gap:12px;margin:auto 0}
+.promo-split .promo-card{width:auto;max-height:none}
+.promo-split .promo-card-r{order:-1}
+.promo-split .promo-grid{grid-template-columns:1fr;overflow:visible}
 .promo-card.closed{display:none !important}
+@media (max-width:1023px){
+  .promo-modal{align-items:flex-start;padding:14px 12px;-webkit-overflow-scrolling:touch}
+  .promo-split .promo-card{flex:0 0 auto}
+  .promo-split .promo-head{padding:18px 20px 12px}
+  .promo-split .promo-eyebrow{padding-right:46px}
+  .promo-split .promo-title{font-size:24px;padding-right:44px}
+  .promo-r-wrap{padding:6px 22px 20px}
+  .promo-r-body{font-size:25px;line-height:1.58}
+}
+@media (min-width:640px) and (max-width:1023px){
+  .promo-split{max-width:760px}
+  .promo-split .promo-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .promo-split .promo-head{padding:17px 16px 11px}
+  .promo-split .promo-title{font-size:23px}
+  .promo-split .promo-sub{font-size:13.5px}
+  .promo-split .promo-grid{padding:12px 12px 2px;gap:8px}
+  .promo-split .promo-item{padding:9px 10px;gap:9px}
+  .promo-split .promo-foot{padding:9px 14px 11px}
+  .promo-r-wrap{padding:4px 18px 18px}
+  .promo-r-body{font-size:23px}
+}
 @media (min-width:1024px){
-  .promo-split{display:flex;align-items:stretch;justify-content:center;gap:14px;width:min(94vw,876px)}
-  .promo-split .promo-card{display:flex;flex:1 1 0;width:auto;min-width:0;max-height:90vh}
-  .promo-split .promo-card-r{display:flex}
-  .promo-split .promo-card.is-empty{display:none !important}
-  .promo-split.single{width:min(94vw,820px)}
-  .promo-split.single .promo-card{flex:1 1 0}
-  .promo-split.solo .promo-card{flex:0 0 calc((100% - 14px) / 2)}
-  .promo-split .promo-head{padding:20px 22px 13px}
-  .promo-split .promo-eyebrow{padding-right:44px;font-size:12.5px;letter-spacing:.08em}
-  .promo-split .promo-title{padding-right:42px;font-size:25px;margin:8px 0 5px}
-  .promo-split .promo-sub{font-size:14px;line-height:1.5}
-  .promo-split .promo-grid{grid-template-columns:1fr;flex:1 1 auto;padding:14px 16px 4px;gap:9px;min-height:0}
-  .promo-split .promo-sub,.promo-split .promo-name,.promo-split .promo-desc{word-break:keep-all}
-  .promo-split .promo-item{padding:11px 12px;gap:11px}
-  .promo-split .promo-item-b{display:none}
-  .promo-split .promo-name{font-size:16px}
-  .promo-split .promo-desc{font-size:13px;line-height:1.45}
-  .promo-split .promo-foot{display:grid;grid-template-columns:1fr auto;grid-template-areas:"note note" "hide ok";align-items:center;row-gap:9px;column-gap:10px;padding:12px 18px 14px}
-  .promo-split .promo-note{grid-area:note;font-size:12.5px;line-height:1.35}
-  .promo-split .promo-hide{grid-area:hide}
-  .promo-split .promo-ok{grid-area:ok}
+  .promo-split{flex-direction:row;align-items:stretch;justify-content:center;gap:16px;width:min(96vw,1240px);max-width:1240px;max-height:90vh;margin:0}
+  .promo-split .promo-card{display:flex;width:auto;min-width:0;max-height:90vh}
+  .promo-split .promo-card-l{flex:1 1 auto;max-width:780px;order:0}
+  .promo-split .promo-card-r{flex:0 1 440px;min-width:340px;order:0}
+  .promo-split .promo-grid{grid-template-columns:1fr 1fr}
+  .promo-split.solo .promo-card-l{flex:0 1 780px;width:780px;max-width:780px}
+  .promo-split.solo .promo-card-r{flex:0 1 440px;width:440px}
+  .promo-split .promo-head{padding:17px 24px 11px}
+  .promo-split .promo-eyebrow{padding-right:44px;letter-spacing:.08em}
+  .promo-split .promo-title{font-size:26px;margin:6px 0 4px}
+  .promo-split .promo-sub{font-size:14px;line-height:1.45}
+  .promo-split .promo-grid{padding:13px 14px 3px;gap:9px}
+  .promo-split .promo-foot{padding:9px 18px 11px}
+  .promo-split .promo-card-r .promo-head{padding-bottom:2px}
+  .promo-split .promo-r-wrap{padding:6px 30px 22px}
+  .promo-split .promo-r-body{font-size:28px}
+}
+@media (min-width:1024px) and (max-width:1200px){
+  .promo-split{gap:14px}
+  .promo-split .promo-head{padding:15px 20px 9px}
+  .promo-split .promo-title{font-size:24px}
+  .promo-split .promo-grid{padding:11px 12px 3px;gap:8px}
+  .promo-split .promo-item{padding:8px 10px;gap:9px}
+  .promo-split .promo-name{font-size:15px}
+  .promo-split .promo-desc{font-size:13px}
+  .promo-split .promo-foot{padding:8px 16px 10px}
+  .promo-split .promo-r-wrap{padding:6px 22px 20px}
+  .promo-split .promo-r-body{font-size:25px}
 }
 /* ===== 레드마 AI 경주 카드 클릭 + 상세·패스 선택·구매 모달 ===== */
 .race-card.clickable{cursor:pointer}
@@ -3513,8 +3556,8 @@ body::before{
         <div class="panel" style="margin-top:14px">
           <div class="panel-head">
             <div>
-              <div class="panel-title">📣 신규 서비스 12종 팝업</div>
-              <div class="panel-sub">진입·새로고침 팝업 문구와 12개 항목 ON/OFF · 문구를 수정합니다 → redma_site_settings 'promo' 저장</div>
+              <div class="panel-title">📣 시작 팝업 (통합 11종 + 안내)</div>
+              <div class="panel-sub">진입·새로고침 팝업 문구와 11개 항목 ON/OFF · 문구, 오른쪽 인사·의견 안내 문구를 수정합니다 → redma_site_settings 'promo' 저장</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <label class="switch"><input type="checkbox" id="promoEnabled" onchange="onPromoToggle(this)"><span class="track"></span><span class="sw-label" id="promoEnabledLabel">ON</span></label>
@@ -3526,8 +3569,12 @@ body::before{
             <input type="text" id="promoHighlightIn" placeholder="강조어" style="width:110px">
             <input type="text" id="promoSubIn" placeholder="부제" style="flex:2;min-width:260px">
           </div>
+          <div class="pe-head">
+            <input type="text" id="promoRightLabelIn" placeholder="오른쪽 안내 라벨 (예: NOTICE · 안내)" style="width:220px">
+            <input type="text" id="promoRightBodyIn" placeholder="오른쪽 인사·의견 안내 문구" style="flex:1;min-width:300px">
+          </div>
           <div class="pe-grid" id="promoAdminList"></div>
-          <div class="panel-foot">※ 저장 즉시 공개 사이트의 팝업에 반영됩니다. (오늘 하루 보지 않기 기능은 기존과 동일)</div>
+          <div class="panel-foot">※ 저장 즉시 공개 사이트의 팝업에 반영됩니다. 왼쪽 = 통합 신규 서비스(2열 그리드) · 오른쪽 = 인사·의견 안내. (오늘 하루 보지 않기 기능은 기존과 동일)</div>
         </div>
 
         <div class="panel" style="margin-top:14px">
@@ -3816,9 +3863,9 @@ body::before{
             <li>회원이 구매 모달에서 구독을 완료하면 여기에 표시됩니다.</li>
             </li></ul>
             <hr class="gd-sep">
-            <h3 class="gd-h">5. 04 보드판·공지 — 첫 화면 보드판·12종 팝업·가격표·공지</h3>
+            <h3 class="gd-h">5. 04 보드판·공지 — 첫 화면 보드판·시작 팝업·가격표·공지</h3>
             <h4 class="gd-h4">5-1. 어디에 있나요?</h4>
-            <p class="gd-p">왼쪽 메뉴 <strong>04 📰 보드판·공지</strong> 입니다. 위에서부터 ① 5단 슬라이드 보드판 ② 공지·속보 관리 ③ 신규 서비스 12종 팝업 ④ 패스 가격표 가 있습니다.</p>
+            <p class="gd-p">왼쪽 메뉴 <strong>04 📰 보드판·공지</strong> 입니다. 위에서부터 ① 5단 슬라이드 보드판 ② 공지·속보 관리 ③ 시작 팝업(통합 11종 + 안내) ④ 패스 가격표 가 있습니다.</p>
             <h4 class="gd-h4">5-2. 5단 슬라이드 보드판 문구·노출 바꾸기</h4>
             <ol class="gd-ol">
             <li><strong>5단 슬라이드 보드판</strong> 에서 슬라이드 1~5줄의 <strong>제목</strong> 과 <strong>문구</strong> 칸을 고칩니다. (오른쪽 스위치가 <span class="gd-ui">노출 ON</span> / <span class="gd-ui">노출 OFF</span>)</li>
@@ -3832,11 +3879,11 @@ body::before{
             <li>새로 추가: <strong>구분</strong>(공지/속보/이벤트) 고르기 → 제목을 입력 → <strong>+ 공지 추가</strong>.</li>
             <li>지우기: 그 줄 <strong>삭제</strong> 버튼.</li>
             </li></ol>
-            <h4 class="gd-h4">5-4. 12종 팝업 ON/OFF·문구 바꾸기</h4>
+            <h4 class="gd-h4">5-4. 시작 팝업 ON/OFF·문구 바꾸기</h4>
             <ol class="gd-ol">
-            <li><strong>📣 신규 서비스 12종 팝업</strong> 의 맨 위 스위치가 팝업 전체 <strong>ON/OFF</strong> 입니다.</li>
-            <li><strong>제목(강조어 앞부분)</strong> · <strong>강조어</strong>(예: 12가지) · <strong>부제</strong> 칸을 고칩니다.</li>
-            <li>12줄에서 각 항목의 <strong>ON 스위치</strong>(그 항목만 보이기/숨기기), <strong>이름</strong>, <strong>태그</strong>(예: 준비 완료), <strong>설명</strong> 을 고칩니다.</li>
+            <li><strong>📣 시작 팝업 (통합 11종 + 안내)</strong> 의 맨 위 스위치가 팝업 전체 <strong>ON/OFF</strong> 입니다.</li>
+            <li><strong>제목(강조어 앞부분)</strong> · <strong>강조어</strong>(예: 11가지) · <strong>부제</strong> 칸을 고칩니다.</li>
+            <li>11줄에서 각 항목의 <strong>ON 스위치</strong>(그 항목만 보이기/숨기기), <strong>이름</strong>, <strong>태그</strong>(예: 준비 완료), <strong>설명</strong> 을 고칩니다.</li>
             <li><strong>팝업 저장</strong> 을 누릅니다.</li>
             <li>공개 사이트의 팝업에 바로 반영됩니다. 항목을 OFF 하면 그 항목이 목록에서 빠지고, 전체를 OFF 하면 팝업이 아예 뜨지 않습니다.</li>
             </li></ol>
@@ -3896,7 +3943,7 @@ body::before{
             <li>☐ <strong>매니저 등급·승인·오늘의 픽</strong> 을 바꿨다면 → 공개 사이트 <strong>퀀트매니저</strong> 화면 확인</li>
             <li>☐ <strong>전문위원 픽</strong> 을 바꿨다면 → 구독한 계정으로 <strong>전문위원</strong> 화면 확인</li>
             <li>☐ <strong>구독 회수</strong> 를 했다면 → 그 회원 화면에서 해당 픽이 다시 잠겼는지 확인</li>
-            <li>☐ <strong>12종 팝업·패스 가격표·보드판</strong> 을 바꿨다면 → 공개 사이트를 새로고침(팝업은 새 창)해서 확인</li>
+            <li>☐ <strong>시작 팝업·패스 가격표·보드판</strong> 을 바꿨다면 → 공개 사이트를 새로고침(팝업은 새 창)해서 확인</li>
             <li>☐ <strong>채팅 숨김·차단·삭제</strong> 를 했다면 → 공개 사이트 <strong>라이브 토론</strong> 에서 확인</li>
             <li>☐ <strong>전화 픽 문구</strong> 를 저장했다면 → 아래 저장 목록에 카드가 생겼는지 확인</li>
             <li>☐ 작업이 끝나면 오른쪽 위 내 닉네임 → <strong>로그아웃</strong></li>
@@ -4664,10 +4711,10 @@ body::before{
 </li></ol>
 <figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/07-lounge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/07-lounge.webp" alt="라이브 토론 통합 라운지 — ① 실시간 채팅 목록 ② 메시지 입력칸과 전송 버튼" width="960" height="532" loading="lazy" decoding="async"></a><figcaption><b>①</b> 통합 라운지 — 메시지·작성자·배지·👍 좋아요가 한 줄씩 · <b>②</b> 맨 아래 입력칸에 글을 쓰고 Enter(모바일은 전송 버튼) — 로그인 후 작성됩니다</figcaption></figure>
 <hr class="gd-sep">
-<h3 class="gd-h">10. 12종 팝업 안내</h3>
+<h3 class="gd-h">10. 시작 팝업 안내</h3>
 <ol class="gd-ol">
-<li>사이트에 처음 들어오거나 새로고침하면 잠시 뒤 <strong>레드마 AI가 준비하는 12가지</strong> 팝업이 뜹니다.</li>
-<li>닫는 방법: 오른쪽 위 <strong>✕</strong> / 맨 아래 <strong>확인</strong> / 팝업 바깥 어두운 곳을 누르기 / 키보드 <strong>Esc</strong>.</li>
+<li>사이트에 처음 들어오거나 새로고침하면 잠시 뒤 두 장의 팝업이 뜹니다 — 왼쪽(PC) <strong>레드마 AI가 준비하는 11가지</strong>(통합 신규 서비스) 통합 카드와 <strong>인사·의견 안내</strong> 카드입니다. 모바일에서는 위·아래로 이어서 보입니다.</li>
+<li>닫는 방법: 오른쪽 위 <strong>✕</strong> / 맨 아래 <strong>확인</strong> / 팝업 바깥 어두운 곳을 누르기 / 키보드 <strong>Esc</strong>. PC에서 한쪽만 닫으면 남은 팝업이 가운데로 이동합니다.</li>
 <li><strong>오늘 하루 보지 않기</strong> 를 체크하고 닫으면 그날은 다시 뜨지 않고, <strong>다음 날</strong> 다시 볼 수 있습니다.</li>
 </li></ol>
 <hr class="gd-sep">
@@ -6182,11 +6229,13 @@ function renderPromoAdmin(){
   const cfg = (SUPA.settings && SUPA.settings.promo) || { items: [] };
   const en = $('#promoEnabled'); if(en) en.checked = cfg.enabled !== false;
   const lbl = $('#promoEnabledLabel'); if(lbl) lbl.textContent = cfg.enabled !== false ? 'ON' : 'OFF';
-  const hl = cfg.highlight || '12가지';
+  const hl = cfg.highlight || '11가지';
   const prefix = cfg.title_prefix != null ? cfg.title_prefix : String(cfg.title || '').replace(hl, '').trim();
   const ti = $('#promoTitleIn'); if(ti) ti.value = prefix;
   const hi = $('#promoHighlightIn'); if(hi) hi.value = hl;
   const si = $('#promoSubIn'); if(si) si.value = cfg.sub || '';
+  const rl = $('#promoRightLabelIn'); if(rl) rl.value = (cfg.right && cfg.right.eyebrow) || 'NOTICE · 안내';
+  const rb = $('#promoRightBodyIn'); if(rb) rb.value = (cfg.right && cfg.right.body) || '안녕하세요. 레드마 AI 입니다. 여러분의 많은 의견과 참신한 아이디어를 기다리고 있습니다. 많은 참여 부탁드립니다.';
   const box = $('#promoAdminList'); if(!box) return;
   box.innerHTML = (cfg.items || []).map((it, i) =>
     '<div class="pe-row">' +
@@ -6215,13 +6264,17 @@ async function savePromo(){
   const next = Object.assign({}, cfg, {
     enabled: $('#promoEnabled') ? $('#promoEnabled').checked : true,
     title_prefix: $('#promoTitleIn') ? $('#promoTitleIn').value : '',
-    highlight: ($('#promoHighlightIn') && $('#promoHighlightIn').value) || '12가지',
+    highlight: ($('#promoHighlightIn') && $('#promoHighlightIn').value) || '11가지',
     sub: $('#promoSubIn') ? $('#promoSubIn').value : cfg.sub,
+    right: {
+      eyebrow: (($('#promoRightLabelIn') && $('#promoRightLabelIn').value.trim()) || (cfg.right && cfg.right.eyebrow) || 'NOTICE · 안내'),
+      body: (($('#promoRightBodyIn') && $('#promoRightBodyIn').value.trim()) || (cfg.right && cfg.right.body) || '안녕하세요. 레드마 AI 입니다. 여러분의 많은 의견과 참신한 아이디어를 기다리고 있습니다. 많은 참여 부탁드립니다.')
+    },
     items
   });
   next.title = (next.title_prefix + ' ' + next.highlight).trim();
   const ok = await supaSaveSetting('promo', next);
-  if(ok){ renderPromoAdmin(); supaApplyPromo(); demoToast('💾 12종 팝업 저장 완료 — 공개 사이트에 바로 반영됩니다.'); }
+  if(ok){ renderPromoAdmin(); supaApplyPromo(); demoToast('💾 시작 팝업 저장 완료 — 공개 사이트에 바로 반영됩니다.'); }
 }
 function renderPassAdmin(){
   const box = $('#passAdminList'); if(!box) return;
@@ -8875,15 +8928,15 @@ document.addEventListener('keydown', e => {
 });
 </script>
 
-<!-- ===== 신규 서비스 12종 팝업 (redma_site_settings 'promo' 실연동) — PC 좌·우 2분할 ===== -->
+<!-- ===== 시작 팝업 v2 (redma_site_settings 'promo' 실연동) — 왼쪽 통합 11종(2열) + 오른쪽 인사·의견 안내 ===== -->
 <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle" hidden>
   <div class="promo-split" id="promoSplit">
-    <!-- 좌측 팝업: 앞 절반(1~6) / 모바일에서는 이 카드 하나에 12종 전체 -->
+    <!-- 왼쪽(모바일 아래): 통합 공지·신규 서비스 11종 — 2열 그리드 한 카드 -->
     <div class="promo-card promo-card-l" id="promoCard" role="document" aria-labelledby="promoTitle">
       <button type="button" class="promo-close" onclick="closePromo('L')" aria-label="닫기">✕</button>
       <div class="promo-head">
         <div class="promo-eyebrow"><span class="dot"></span><span id="promoEyebrowText">COMING SOON · 레드마 AI 신규 서비스</span></div>
-        <h2 class="promo-title" id="promoTitle">레드마 AI가 준비하는 <em>12가지</em></h2>
+        <h2 class="promo-title" id="promoTitle">레드마 AI가 준비하는 <em>11가지</em></h2>
         <p class="promo-sub" id="promoSub">레이스 픽을 넘어, 전화로 불러 주고 토론으로 모으고 함께 검증하는 새로운 서비스를 준비 중입니다.</p>
       </div>
       <div class="promo-grid" id="promoGrid"></div>
@@ -8893,17 +8946,16 @@ document.addEventListener('keydown', e => {
         <button type="button" class="promo-ok" onclick="closePromo('L')">확인</button>
       </div>
     </div>
-    <!-- 우측 팝업: 뒤 절반(7~12) — PC(>=1024px)에서만 표시 -->
+    <!-- 오른쪽(모바일 위): 인사·의견 참여 안내 -->
     <div class="promo-card promo-card-r" id="promoCardR" role="document" aria-labelledby="promoTitleR">
       <button type="button" class="promo-close" onclick="closePromo('R')" aria-label="닫기">✕</button>
       <div class="promo-head">
-        <div class="promo-eyebrow"><span class="dot"></span><span id="promoEyebrowTextR">COMING SOON · 레드마 AI 신규 서비스</span></div>
-        <h2 class="promo-title" id="promoTitleR">레드마 AI가 준비하는 <em>12가지</em></h2>
-        <p class="promo-sub" id="promoSubR">레이스 픽을 넘어, 전화로 불러 주고 토론으로 모으고 함께 검증하는 새로운 서비스를 준비 중입니다.</p>
+        <div class="promo-eyebrow"><span class="dot"></span><span id="promoEyebrowTextR">NOTICE · 안내</span></div>
       </div>
-      <div class="promo-grid" id="promoGridR"></div>
-      <div class="promo-foot">
-        <span class="promo-note" id="promoNoteR">준비 중인 신규 서비스는 출시 전에 달라질 수 있습니다.</span>
+      <div class="promo-r-wrap">
+        <h2 class="promo-r-body" id="promoTitleR">안녕하세요. <em>레드마 AI</em> 입니다. 여러분의 많은 의견과 참신한 아이디어를 기다리고 있습니다. 많은 참여 부탁드립니다.</h2>
+      </div>
+      <div class="promo-foot promo-r-foot">
         <label class="promo-hide"><input type="checkbox" id="promoHideTodayR">오늘 하루 보지 않기</label>
         <button type="button" class="promo-ok" onclick="closePromo('R')">확인</button>
       </div>
@@ -8911,16 +8963,18 @@ document.addEventListener('keydown', e => {
   </div>
 </div>
 <script>
-/* 신규 서비스 12종 팝업 — redma_site_settings('promo') 기반 렌더/노출
-   PC(>=1024px): 반으로 잘라 좌·우 2팝업(각각 독립 닫기) / 모바일: 기존 1팝업 그대로 */
+/* 시작 팝업 v2 — redma_site_settings('promo') 기반 렌더/노출
+   왼쪽: 통합 신규 서비스(2열 그리드) / 오른쪽: 인사·의견 안내
+   PC(>=1024px): 좌·우 나란히(각각 독립 닫기, 한쪽 닫으면 남은 쪽 가운데) / 모바일: 위·아래 세로 배치 */
 (function(){
   var M = document.getElementById('promoModal');
   if(!M) return;
   var SPLIT = document.getElementById('promoSplit');
   var CARD = { L: document.getElementById('promoCard'), R: document.getElementById('promoCardR') };
-  var GRID = { L: document.getElementById('promoGrid'), R: document.getElementById('promoGridR') };
+  var GRID = { L: document.getElementById('promoGrid') };
   var KEY = 'redma_promo_hide_';
   var DESK = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
+  var RIGHT_DEFAULT = { eyebrow: 'NOTICE · 안내', body: '안녕하세요. 레드마 AI 입니다. 여러분의 많은 의견과 참신한 아이디어를 기다리고 있습니다. 많은 참여 부탁드립니다.' };
   var shown = false;
   function ymdToday(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
   function isClosed(side){ return !CARD[side] || CARD[side].classList.contains('closed'); }
@@ -8952,26 +9006,28 @@ document.addEventListener('keydown', e => {
   window.escapePromoHTML = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
   window.renderPromoModal = function(cfg){
     if(!M || !cfg) return;
-    var hl = cfg.highlight || '12가지';
+    var hl = cfg.highlight || '11가지';
     var titlePrefix = cfg.title_prefix != null && cfg.title_prefix !== '' ? cfg.title_prefix : String(cfg.title || '').replace(hl, '').trim();
     var titleHTML = (titlePrefix ? window.escapePromoHTML(titlePrefix) + ' ' : '') + '<em>' + window.escapePromoHTML(hl) + '</em>';
     var eyebrow = cfg.eyebrow || 'COMING SOON · 레드마 AI 신규 서비스';
-    ['promoTitle', 'promoTitleR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.innerHTML = titleHTML; });
-    ['promoEyebrowText', 'promoEyebrowTextR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.textContent = eyebrow; });
-    ['promoSub', 'promoSubR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.textContent = cfg.sub || ''; });
-    ['promoNote', 'promoNoteR'].forEach(function(id){ var el = document.getElementById(id); if(el) el.textContent = cfg.note || ''; });
+    var tEl = document.getElementById('promoTitle'); if(tEl) tEl.innerHTML = titleHTML;
+    var eEl = document.getElementById('promoEyebrowText'); if(eEl) eEl.textContent = eyebrow;
+    var sEl = document.getElementById('promoSub'); if(sEl) sEl.textContent = cfg.sub || '';
+    var nEl = document.getElementById('promoNote'); if(nEl) nEl.textContent = cfg.note || '';
     var items = (cfg.items || []).filter(function(it){ return it.enabled !== false; });
-    var cut = Math.ceil(items.length / 2);
-    function itemHTML(it, isSecondHalf){
+    function itemHTML(it){
       var on = it.tag_type === 'on';
-      return '<div class="promo-item' + (on ? ' ready' : '') + (isSecondHalf ? ' promo-item-b' : '') + '"><div class="promo-num">' + window.escapePromoHTML(it.num) + '</div><div><div class="promo-name">' + window.escapePromoHTML(it.name) + ' <span class="promo-tag ' + (on ? 'on' : 'soon') + '">' + window.escapePromoHTML(it.tag || '') + '</span></div><div class="promo-desc">' + window.escapePromoHTML(it.desc || '') + '</div></div></div>';
+      return '<div class="promo-item' + (on ? ' ready' : '') + '"><div class="promo-num">' + window.escapePromoHTML(it.num) + '</div><div><div class="promo-name">' + window.escapePromoHTML(it.name) + '<span class="promo-tag ' + (on ? 'on' : 'soon') + '">' + window.escapePromoHTML(it.tag || '') + '</span></div><div class="promo-desc">' + window.escapePromoHTML(it.desc || '') + '</div></div></div>';
     }
-    /* 왼쪽 그리드: 전체 항목을 넣되 뒤 절반엔 promo-item-b (PC에서만 숨김 → 모바일 1팝업은 12종 전체 그대로) */
-    if(GRID.L) GRID.L.innerHTML = items.map(function(it, i){ return itemHTML(it, i >= cut); }).join('');
-    if(GRID.R) GRID.R.innerHTML = items.slice(cut).map(function(it){ return itemHTML(it, false); }).join('');
-    var single = (items.length - cut) === 0;
-    if(CARD.R) CARD.R.classList.toggle('is-empty', single);
-    if(SPLIT) SPLIT.classList.toggle('single', single);
+    if(GRID.L) GRID.L.innerHTML = items.map(itemHTML).join('');
+    /* 오른쪽: 인사·의견 참여 안내 */
+    var right = cfg.right || {};
+    var rEy = document.getElementById('promoEyebrowTextR'); if(rEy) rEy.textContent = right.eyebrow || RIGHT_DEFAULT.eyebrow;
+    var rBody = document.getElementById('promoTitleR');
+    if(rBody){
+      var safe = window.escapePromoHTML(right.body || RIGHT_DEFAULT.body);
+      rBody.innerHTML = safe.indexOf('레드마 AI') >= 0 ? safe.replace('레드마 AI', '<em>레드마 AI</em>') : safe;
+    }
   };
   window.maybeShowPromo = function(cfg){
     if(!M || !cfg) return;
