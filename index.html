@@ -2039,6 +2039,113 @@ body::before{
 .ab-cfg b{color:var(--text);font-weight:800;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
 .ab-cfg-label{font-size:14px;font-weight:800;color:var(--muted);margin:2px 0 7px}
 .ab-var-chip{font-size:13.5px;padding:4px 9px;cursor:default;pointer-events:none;line-height:1.3}
+
+/* ===== 🧠 레드마 AI v3 공식 변수 (총 26개) 상태 보드 (4. 변수 중요도 & 설정 표시 아래) ===== */
+.ab-v3-panel{margin-top:14px}
+.ab-v3-badges{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.ab-v3-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;font-size:14px;font-weight:900;line-height:1.35;border:1px solid var(--line-2);background:rgba(148,163,184,.12);color:var(--text);white-space:nowrap}
+.ab-v3-badge b{font-weight:900;font-variant-numeric:tabular-nums}
+.ab-v3-badge.is-total{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.36);color:var(--strong)}
+.ab-v3-badge.is-on{background:rgba(163,230,53,.16);border-color:rgba(163,230,53,.62);color:#D9F99D;box-shadow:0 0 12px rgba(163,230,53,.20),inset 0 1px 0 rgba(255,255,255,.12)}
+.ab-v3-badge.is-on b{color:#F7FEE7}
+.ab-v3-badge.is-wait{background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.52);color:#BFDBFE}
+.ab-v3-badge.is-out{background:rgba(148,163,184,.08);border-color:rgba(148,163,184,.30);color:#94A3B8}
+[data-theme="light"] .ab-v3-badge.is-total{background:#F1F5F9;border-color:rgba(15,23,42,.22);color:#334155}
+[data-theme="light"] .ab-v3-badge.is-on{background:#ECFCCB;border-color:#65A30D;color:#3F6212;box-shadow:0 0 10px rgba(101,163,13,.20),inset 0 1px 0 #FFFFFF}
+[data-theme="light"] .ab-v3-badge.is-on b{color:#1A2E05}
+[data-theme="light"] .ab-v3-badge.is-wait{background:#EFF6FF;border-color:rgba(37,99,235,.48);color:#1E40AF}
+[data-theme="light"] .ab-v3-badge.is-out{background:#F1F5F9;border-color:rgba(15,23,42,.22);color:#64748B}
+
+.ab-v3-groups{display:flex;flex-direction:column;gap:13px}
+.ab-v3-group{border-radius:13px;padding:10px 12px 12px;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.ab-v3-ghead{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;margin-bottom:9px}
+.ab-v3-gicon{font-size:16px;line-height:1}
+.ab-v3-ghead b{font-size:15.5px;font-weight:900;color:var(--text);letter-spacing:-.005em}
+.ab-v3-gcnt{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:13.5px;font-weight:900;border:1px solid var(--line-2);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ab-v3-gsub{flex-basis:100%;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.45;word-break:keep-all}
+.ab-v3-group.is-on{border-color:rgba(163,230,53,.38);background:linear-gradient(180deg,rgba(163,230,53,.075) 0%,rgba(163,230,53,.015) 100%)}
+.ab-v3-group.is-on .ab-v3-gcnt{background:rgba(163,230,53,.16);border-color:rgba(163,230,53,.58);color:#D9F99D}
+.ab-v3-group.is-blue{border-color:rgba(96,165,250,.40);background:linear-gradient(180deg,rgba(96,165,250,.07) 0%,rgba(96,165,250,.015) 100%)}
+.ab-v3-group.is-blue .ab-v3-gcnt{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#BFDBFE}
+.ab-v3-group.is-wait{border-color:rgba(245,185,66,.42);background:linear-gradient(180deg,rgba(245,185,66,.07) 0%,rgba(245,185,66,.015) 100%)}
+.ab-v3-group.is-wait .ab-v3-gcnt{background:rgba(245,185,66,.14);border-color:rgba(245,185,66,.52);color:#FCD34D}
+.ab-v3-group.is-out{border-color:rgba(148,163,184,.30);border-style:dashed;background:rgba(148,163,184,.035)}
+.ab-v3-group.is-out .ab-v3-gcnt{background:rgba(148,163,184,.10);border-color:rgba(148,163,184,.32);color:#94A3B8}
+[data-theme="light"] .ab-v3-group.is-on{background:linear-gradient(180deg,#F8FEEB 0%,#F2FBDD 100%);border-color:rgba(101,163,13,.42)}
+[data-theme="light"] .ab-v3-group.is-on .ab-v3-gcnt{background:#ECFCCB;border-color:#65A30D;color:#3F6212}
+[data-theme="light"] .ab-v3-group.is-blue{background:#F5F9FF;border-color:rgba(37,99,235,.36)}
+[data-theme="light"] .ab-v3-group.is-blue .ab-v3-gcnt{background:#DBEAFE;border-color:rgba(37,99,235,.45);color:#1E40AF}
+[data-theme="light"] .ab-v3-group.is-wait{background:#FFFCF2;border-color:rgba(180,83,9,.38)}
+[data-theme="light"] .ab-v3-group.is-wait .ab-v3-gcnt{background:#FEF3C7;border-color:rgba(180,83,9,.45);color:#78350F}
+[data-theme="light"] .ab-v3-group.is-out{background:#F8FAFC;border-color:rgba(15,23,42,.24)}
+[data-theme="light"] .ab-v3-group.is-out .ab-v3-gcnt{background:#E2E8F0;border-color:rgba(15,23,42,.22);color:#475569}
+
+.ab-v3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ab-v3-card{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:11px;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ab-v3-lamp{flex:0 0 auto;width:13px;height:13px;border-radius:50%;margin-top:3px;background:#334155;border:1px solid rgba(148,163,184,.45);box-sizing:border-box}
+.ab-v3-body{min-width:0;flex:1}
+.ab-v3-head{display:flex;align-items:center;gap:3px 6px;flex-wrap:wrap;line-height:1.35}
+.ab-v3-no{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:800;color:var(--dim);line-height:1.35}
+.ab-v3-name{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.005em}
+.ab-v3-tag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:13px;font-weight:800;line-height:1.4;border:1px solid var(--line-2);white-space:nowrap}
+.ab-v3-note{font-size:13px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:2px;word-break:keep-all}
+
+/* 🟢 ON — 불 켜짐 */
+.ab-v3-card.is-on{border-color:rgba(163,230,53,.68);background:linear-gradient(180deg,rgba(163,230,53,.17) 0%,rgba(132,204,22,.05) 100%);box-shadow:0 0 0 1px rgba(163,230,53,.22),0 0 16px rgba(163,230,53,.20),inset 0 1px 0 rgba(255,255,255,.12)}
+.ab-v3-card.is-on .ab-v3-lamp{background:radial-gradient(circle at 36% 32%,#FEFFF0 0%,#D9F99D 34%,#A3E635 62%,#65A30D 100%);border-color:#BEF264;box-shadow:0 0 0 2px rgba(163,230,53,.20),0 0 12px 2px rgba(163,230,53,.85),0 0 22px rgba(190,242,100,.42)}
+.ab-v3-card.is-on .ab-v3-no{color:#BEF264}
+.ab-v3-card.is-on .ab-v3-name{color:#F4FCE3}
+.ab-v3-card.is-on .ab-v3-note{color:#CBE5A4}
+.ab-v3-card.is-on .ab-v3-tag.is-part{background:rgba(245,185,66,.15);border-color:rgba(245,185,66,.55);color:#FDE68A}
+[data-theme="light"] .ab-v3-card.is-on{background:linear-gradient(180deg,#F4FDE3 0%,#E7F9C8 100%);border-color:#65A30D;box-shadow:0 0 0 1px rgba(101,163,13,.20),0 0 14px rgba(132,204,22,.22),inset 0 1px 0 #FFFFFF}
+[data-theme="light"] .ab-v3-card.is-on .ab-v3-lamp{background:radial-gradient(circle at 36% 32%,#FEFFF0 0%,#D9F99D 34%,#84CC16 64%,#4D7C0F 100%);border-color:#65A30D;box-shadow:0 0 0 2px rgba(101,163,13,.16),0 0 9px 1px rgba(101,163,13,.55)}
+[data-theme="light"] .ab-v3-card.is-on .ab-v3-no{color:#3F6212}
+[data-theme="light"] .ab-v3-card.is-on .ab-v3-name{color:#1A2E05}
+[data-theme="light"] .ab-v3-card.is-on .ab-v3-note{color:#365314}
+[data-theme="light"] .ab-v3-card.is-on .ab-v3-tag.is-part{background:#FEF3C7;border-color:#B45309;color:#78350F}
+
+/* 🔵 API 확보 · v3 학습 대기 */
+.ab-v3-card.is-blue{border-color:rgba(96,165,250,.62);border-style:dashed;background:rgba(96,165,250,.075)}
+.ab-v3-card.is-blue .ab-v3-lamp{background:radial-gradient(circle at 38% 34%,#DBEAFE 0%,#60A5FA 58%,#1D4ED8 100%);border-color:#93C5FD;box-shadow:0 0 0 2px rgba(96,165,250,.18),0 0 8px rgba(96,165,250,.55)}
+.ab-v3-card.is-blue .ab-v3-no{color:#93C5FD}
+.ab-v3-card.is-blue .ab-v3-name{color:#DBEAFE}
+.ab-v3-card.is-blue .ab-v3-note{color:#BFDBFE}
+[data-theme="light"] .ab-v3-card.is-blue{background:#EFF6FF;border-color:#2563EB}
+[data-theme="light"] .ab-v3-card.is-blue .ab-v3-lamp{box-shadow:0 0 0 2px rgba(37,99,235,.14),0 0 7px rgba(37,99,235,.45)}
+[data-theme="light"] .ab-v3-card.is-blue .ab-v3-no{color:#1D4ED8}
+[data-theme="light"] .ab-v3-card.is-blue .ab-v3-name{color:#1E3A8A}
+[data-theme="light"] .ab-v3-card.is-blue .ab-v3-note{color:#1E40AF}
+
+/* 🟡 추가 API · 현장 T-10 대기 */
+.ab-v3-card.is-wait{border-color:rgba(245,185,66,.58);border-style:dashed;background:rgba(245,185,66,.065)}
+.ab-v3-card.is-wait .ab-v3-lamp{background:radial-gradient(circle at 38% 34%,#FEF3C7 0%,#F5B942 58%,#B45309 100%);border-color:#FCD34D;box-shadow:0 0 0 2px rgba(245,185,66,.16),0 0 8px rgba(245,185,66,.5)}
+.ab-v3-card.is-wait .ab-v3-no{color:#FCD34D}
+.ab-v3-card.is-wait .ab-v3-name{color:#FDE68A}
+.ab-v3-card.is-wait .ab-v3-note{color:#E7CF96}
+[data-theme="light"] .ab-v3-card.is-wait{background:#FFFBEB;border-color:#B45309}
+[data-theme="light"] .ab-v3-card.is-wait .ab-v3-lamp{box-shadow:0 0 0 2px rgba(180,83,9,.14),0 0 7px rgba(180,83,9,.40)}
+[data-theme="light"] .ab-v3-card.is-wait .ab-v3-no{color:#B45309}
+[data-theme="light"] .ab-v3-card.is-wait .ab-v3-name{color:#78350F}
+[data-theme="light"] .ab-v3-card.is-wait .ab-v3-note{color:#92400E}
+
+/* ⛔ 수집 불가 (제외) — 꺼진 램프 */
+.ab-v3-card.is-out{border-color:rgba(148,163,184,.34);border-style:dashed;background:rgba(148,163,184,.035)}
+.ab-v3-card.is-out .ab-v3-lamp{background:#1E293B;border-color:rgba(148,163,184,.4);box-shadow:none}
+.ab-v3-card.is-out .ab-v3-no{color:#94A3B8}
+.ab-v3-card.is-out .ab-v3-name{color:#A8B6C8}
+.ab-v3-card.is-out .ab-v3-note{color:#94A3B8}
+[data-theme="light"] .ab-v3-card.is-out{background:#F8FAFC;border-color:rgba(15,23,42,.22)}
+[data-theme="light"] .ab-v3-card.is-out .ab-v3-lamp{background:#CBD5E1;border-color:#94A3B8}
+[data-theme="light"] .ab-v3-card.is-out .ab-v3-no{color:#64748B}
+[data-theme="light"] .ab-v3-card.is-out .ab-v3-name{color:#475569}
+[data-theme="light"] .ab-v3-card.is-out .ab-v3-note{color:#64748B}
+
+/* 켜진 변수 47개 칩 — v3 공식 항목과 겹치는 칩에 은은한 하이라이트 링 */
+.chip.ab-v3-hit{border-color:rgba(163,230,53,.55);background:rgba(163,230,53,.075);box-shadow:0 0 0 1px rgba(163,230,53,.30),0 0 9px rgba(163,230,53,.16)}
+[data-theme="light"] .chip.ab-v3-hit{background:#F7FEE7;border-color:#65A30D;box-shadow:0 0 0 1px rgba(101,163,13,.24)}
+
+@media (max-width:1180px){ .ab-v3-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:700px){ .ab-v3-grid{grid-template-columns:1fr} .ab-v3-ghead b{font-size:15px} }
 .ab-upload-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .ab-switch-wrap{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;margin-left:auto;padding:6px 10px;border-radius:10px;border:1px dashed var(--line-2);background:rgba(255,255,255,.02)}
 [data-theme="light"] .ab-switch-wrap{background:#F8FAFC}
@@ -6427,6 +6534,18 @@ body::before{
               </div>
             </div>
           </div>
+          <div class="panel ab-v3-panel" id="abV3Board">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">🧠 레드마 AI v3 공식 변수 (총 26개) 상태 보드</div>
+                <div class="panel-sub">v3 공식 26개를 v2 반영·수집 상태 그대로 표시합니다 — 켜진 변수 47개 목록에 없는 항목도 빠짐없이 26개 전체 표시, 확인되지 않은 항목은 불을 켜지 않습니다 (근거: V3_FEATURE_AUDIT v2 열)</div>
+              </div>
+              <div class="ab-v3-badges" id="abV3Badges"></div>
+            </div>
+            <div class="panel-body">
+              <div class="ab-v3-groups" id="abV3Groups"></div>
+            </div>
+          </div>
           </div>
         </div>
 
@@ -10183,6 +10302,102 @@ const AIB_FEATURE_KO = {
 };
 const AIB = { data:null, source:'auto', fileLabel:'', loading:false, tried:false, error:null, date:null, meet:'all', coreOnly:true, panel:null, coreKeys:[] };
 
+/* ----- 🧠 레드마 AI v3 공식 변수 26개 상태 보드 (근거: work_redma_v3_design/V3_FEATURE_AUDIT.md · v2 열 직접 확인) -----
+   st: on(🟢 v2 모델에 실제 반영) · blue(🔵 기존 API 수집 가능 · v2 피처엔 없음 → v3 학습 대기)
+       wait(🟡 추가 API · 현장 T-10 대기) · out(⛔ 수집 불가 · v3 제외)
+   kind: full(v2 그대로) · part(v2에 부분 반영 — 세분화 항목은 v3 학습 대기)
+   v2: 켜진 변수 47개(enabled_features) 중 이 변수와 겹치는 피처 키 (칩 하이라이트용) */
+var AIB_V3_GROUPS = [
+  { key:'on',   icon:'🟢', label:'실제 적용 중 (ON)', sub:'v2 모델 47개 변수에 실제 반영 — v2 그대로 10개 · 부분 반영 8개(세분화 항목은 v3 학습 대기)' },
+  { key:'blue', icon:'🔵', label:'API 확보 · v3 학습 대기', sub:'기존 마사회 API로 지금 수집 가능하지만 v2 모델 피처에는 아직 없음' },
+  { key:'wait', icon:'🟡', label:'추가 API · 현장 T-10 대기', sub:'추가 API 신청 또는 당일 현장(T-10) 입력 후 v3 투입' },
+  { key:'out',  icon:'⛔', label:'수집 불가 (제외)', sub:'어떤 API에도 없음 — 추측·가짜 값 없이 v3에서 제외' }
+];
+var AIB_V3_VARS = [
+  { n:1,  name:'AI 1순위 승률',                   st:'on',   kind:'full', v2:[], note:'v2 예측확률(p_win) 1순위 · 기준 랭킹 (테스트 990경주 승률 31.31%)' },
+  { n:2,  name:'외부 예상지 컨센서스 합의도',      st:'wait',             v2:[], note:'공개 예상지 수집 중(12/25 17경주·180두) · 모델 미투입' },
+  { n:3,  name:'이력 보유율 (신마·데뷔전)',        st:'on',   kind:'full', v2:[], note:'v2 이력 커버리지 · 신마·데뷔전 게이트 (커버<50% 경주 7.4%)' },
+  { n:4,  name:'기온',                            st:'on',   kind:'full', v2:['temperature_c'], note:'Open-Meteo · 24개월 4경마장 결측 0' },
+  { n:5,  name:'강수량',                          st:'on',   kind:'full', v2:['precip_mm','is_rain'], note:'Open-Meteo 강수(mm)·강우 여부 · 결측 0' },
+  { n:6,  name:'풍속',                            st:'on',   kind:'full', v2:['wind_ms'], note:'Open-Meteo 풍속 · 결측 0 (풍향은 미수집)' },
+  { n:7,  name:'주로 상태',                       st:'on',   kind:'full', v2:['track_cond_code'], note:'API214_1 track 파싱 · 유효 50,908행 100%' },
+  { n:8,  name:'함수율(%)',                       st:'on',   kind:'full', v2:['track_moisture_pct'], note:'API214_1 track 괄호 % 파싱 · 100%' },
+  { n:9,  name:'경마장별 함수율 특성',             st:'on',   kind:'part', v2:['meet_code','track_moisture_pct'], note:'v2: 경마장·함수율 각각 반영 / 경마장별 분위·상태 전환은 v3 대기' },
+  { n:10, name:'게이트(출발 번호)',               st:'on',   kind:'part', v2:['chul_no','day_bias_gate'], note:'v2: 출전번호·당일 내측 유리 반영 / 경마장×거리×게이트 버킷 편향은 v3 대기' },
+  { n:11, name:'직전 대비 거리 증감',              st:'blue',             v2:[], note:'기존 API로 수집 가능(거리 변경 49.3%) · v2 피처엔 아직 없음' },
+  { n:12, name:'선행/추입 전개(경합도)',          st:'on',   kind:'part', v2:['early_front_rate','day_bias_front'], note:'v2: 개인 선행률·당일 선행 편중 반영 / 경주 단위 경합도는 v3 대기' },
+  { n:13, name:'발주 불량/출발 지연 이력',         st:'out',              v2:[], note:'ordBigo에 출발지연·발주불량 사유 없음(유효행 100% "-") → v3 제외' },
+  { n:14, name:'당일 마체중 증감(±10kg+)',        st:'on',   kind:'part', v2:['horse_weight_diff','horse_weight_kg'], note:'v2: 마체중·증감(연속값) 반영 / ±10kg flag는 v3 대기 (|Δ|≥10kg 12.5%)' },
+  { n:15, name:'출전 주기(12주+ 휴양)',           st:'on',   kind:'part', v2:['days_since_last'], note:'v2: 휴식일수 반영 / 12주+(7.1%)·연투(≤14일 12.5%) flag는 v3 대기' },
+  { n:16, name:'나이·성별',                       st:'on',   kind:'full', v2:['age','sex_code'], note:'API26_2·API214_1 나이·성별 · 100%' },
+  { n:17, name:'새벽 조교(훈련) 강도/기록',        st:'wait',             v2:[], note:'마사회 조교 API 추가 신청 필요 (현재 API78 조교 횟수만)' },
+  { n:18, name:'부담중량 증감(감량 기수)',         st:'on',   kind:'part', v2:['budam_change','wg_budam','burden_ratio'], note:'v2: 부담중량·변화 반영 / 감량 기수(wgJk −1~−4, 6.4%)는 v3 대기' },
+  { n:19, name:'기수 교체',                       st:'on',   kind:'full', v2:['jockey_changed'], note:'직전 경주 대비 기수 변경 · 52.2%' },
+  { n:20, name:'조교사×기수 콤비 승률',           st:'blue',             v2:[], note:'기존 API로 수집 가능(출전행 73.0%가 ≥20회 쌍) · v2 피처엔 아직 없음' },
+  { n:21, name:'레이팅 변화·승급/강급',            st:'on',   kind:'part', v2:['rating'], note:'v2: 레이팅 현재값 반영 / 변화량(52.9%)·승급/강급(22.1%)은 v3 대기' },
+  { n:22, name:'장구 변화',                       st:'on',   kind:'full', v2:['equip_changed'], note:'v2: 장구 변경 여부 반영 / 항목별 신규·해제 세분은 v3 대기' },
+  { n:23, name:'직전 경주 불리/기록 편차',         st:'on',   kind:'part', v2:['speed_rel_avg','speed_rel_last','speed_rel_best','gap_to_winner_pct_avg','g3f_rel_avg','last_ord_pct','avg_ord_pct_lookback'], note:'v2: 속도·착순 지표 반영 / 4코너·외곽·착차·기록 편차는 v3 대기' },
+  { n:24, name:'부마/혈통 적성 (거리·함수율)',    st:'wait',             v2:[], note:'마사회 혈통 API 추가 신청 필요 (현재는 생산지만)' },
+  { n:25, name:'현재 배당 흐름 (T-10)',           st:'wait',             v2:[], note:'공식 API 없음 · 어드민 T-10 배당판 사진·수치 입력' },
+  { n:26, name:'예시장 말 상태 (T-10)',           st:'wait',             v2:[], note:'공식 API 없음 · 어드민 T-10 예시장 1~5점 체크에 이미 존재' }
+];
+var AIB_V3_CIRCLE = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳','㉑','㉒','㉓','㉔','㉕','㉖'];
+var AIB_V3_CHIP_MAP = (function(){
+  var m = {};
+  AIB_V3_VARS.forEach(function(v){
+    if(v.st !== 'on') return;
+    (v.v2 || []).forEach(function(k){ (m[k] = m[k] || []).push(v.n); });
+  });
+  return m;
+})();
+function aibV3Circle(n){ return AIB_V3_CIRCLE[n - 1] || String(n); }
+function aibRenderV3Board(){
+  var badges = aibEl('abV3Badges'), groupsBox = aibEl('abV3Groups');
+  if(!badges || !groupsBox) return;
+  var counts = { on:0, blue:0, wait:0, out:0 };
+  AIB_V3_VARS.forEach(function(v){ if(counts[v.st] != null) counts[v.st]++; });
+  var total = AIB_V3_VARS.length;
+  var waiting = counts.blue + counts.wait;
+  badges.innerHTML =
+    '<span class="ab-v3-badge is-total" data-v3-badge="total">총 <b>' + total + '</b>개</span>' +
+    '<span class="ab-v3-badge is-on" data-v3-badge="on">🟢 ON <b>' + counts.on + '</b>개</span>' +
+    '<span class="ab-v3-badge is-wait" data-v3-badge="wait">v3 대기 <b>' + waiting + '</b>개</span>' +
+    '<span class="ab-v3-badge is-out" data-v3-badge="out">⛔ 제외 <b>' + counts.out + '</b>개</span>';
+  groupsBox.innerHTML = AIB_V3_GROUPS.map(function(g){
+    var items = AIB_V3_VARS.filter(function(v){ return v.st === g.key; });
+    return '<div class="ab-v3-group is-' + g.key + '" data-v3group="' + g.key + '">' +
+      '<div class="ab-v3-ghead">' +
+        '<span class="ab-v3-gicon" aria-hidden="true">' + g.icon + '</span>' +
+        '<b>' + escHTML(g.label) + '</b>' +
+        '<span class="ab-v3-gcnt" data-v3count="' + g.key + '">' + items.length + '개</span>' +
+        '<span class="ab-v3-gsub">' + escHTML(g.sub) + '</span>' +
+      '</div>' +
+      '<div class="ab-v3-grid">' +
+        items.map(function(v){
+          var cls = 'ab-v3-card is-' + v.st + (v.kind === 'part' ? ' is-part' : '');
+          return '<div class="' + cls + '" data-v3n="' + v.n + '" data-v3st="' + v.st + '" data-v3kind="' + (v.kind || '') + '">' +
+            '<span class="ab-v3-lamp" aria-hidden="true"></span>' +
+            '<div class="ab-v3-body">' +
+              '<div class="ab-v3-head">' +
+                '<span class="ab-v3-no">' + aibV3Circle(v.n) + '</span>' +
+                '<span class="ab-v3-name">' + escHTML(v.name) + '</span>' +
+                (v.kind === 'part' ? '<span class="ab-v3-tag is-part">부분 반영</span>' : '') +
+              '</div>' +
+              '<div class="ab-v3-note">' + escHTML(v.note) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }).join('');
+  groupsBox.setAttribute('data-total', String(total));
+  groupsBox.setAttribute('data-on', String(counts.on));
+  groupsBox.setAttribute('data-blue', String(counts.blue));
+  groupsBox.setAttribute('data-waitgroup', String(counts.wait));
+  groupsBox.setAttribute('data-wait', String(waiting));
+  groupsBox.setAttribute('data-out', String(counts.out));
+}
+
 function aibEl(id){ return document.getElementById(id); }
 function aibSetText(id, text){ var el = aibEl(id); if(el) el.textContent = text; }
 function aibNum(v){
@@ -11884,9 +12099,14 @@ function aibRender(){
   var chipBox = aibEl('abEnabledChips');
   if(chipBox){
     chipBox.innerHTML = ef.length ? ef.map(function(nm){
-      return '<span class="chip ab-var-chip" title="' + escHTML(nm) + '">' + escHTML(AIB_FEATURE_KO[nm] || nm) + '</span>';
+      var v3n = AIB_V3_CHIP_MAP[nm];
+      var hit = !!(v3n && v3n.length);
+      var ringCls = hit ? ' ab-v3-hit' : '';
+      var v3attr = hit ? (' data-v3="' + v3n.join(',') + '" aria-label="v3 ' + escHTML(v3n.map(aibV3Circle).join('·')) + ' · ' + escHTML(AIB_FEATURE_KO[nm] || nm) + '"') : '';
+      return '<span class="chip ab-var-chip' + ringCls + '"' + v3attr + ' title="' + escHTML(nm + (hit ? (' · v3 ' + v3n.map(aibV3Circle).join('·')) : '')) + '">' + escHTML(AIB_FEATURE_KO[nm] || nm) + '</span>';
     }).join('') : '<span style="color:var(--dim);font-size:14.5px">켜진 변수 목록이 없습니다.</span>';
   }
+  aibRenderV3Board();
 
   /* 2. 경주 예측 */
   aibRenderRaces();
