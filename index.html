@@ -5302,7 +5302,7 @@ function goView(v){
   try{ history.replaceState(null, '', v === 'redma' ? location.pathname + location.search : '#' + v); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(v === 'live'){ setLiveMode(liveMode); if(typeof paperMeasure === 'function') paperMeasure(); }
-  if(v === 'talk') renderChat();
+  if(v === 'talk'){ renderChat(); chatPinBottom(true); }
 }
 
 /* ---------- 🤖 레드마 AI 분석 좌측 트리 서브메뉴 (한 번에 한 섹션만) ---------- */
@@ -6146,6 +6146,30 @@ function badgeClass(b){
 function talkAll(){
   return (SUPA.loungeRows || []).slice().sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : (Number(a.id) - Number(b.id))));
 }
+/* ---------- 수다 마방: 스크롤 맨 아래(최신글) 시작 · 하단 고정 ---------- */
+var CHAT_STICK_PX = 60;
+var chatStickBottom = true;
+function chatNearBottom(el){
+  el = el || document.getElementById('chatList');
+  if(!el) return true;
+  return (el.scrollHeight - el.scrollTop - el.clientHeight) <= CHAT_STICK_PX;
+}
+function chatPinBottom(settle){
+  var el = document.getElementById('chatList');
+  if(!el) return;
+  chatStickBottom = true;
+  el.scrollTop = el.scrollHeight;
+  requestAnimationFrame(function(){ if(chatStickBottom) el.scrollTop = el.scrollHeight; });
+  if(settle !== false){
+    setTimeout(function(){ if(chatStickBottom) el.scrollTop = el.scrollHeight; }, 50);
+  }
+}
+(function bindChatScroll(){
+  var list = document.getElementById('chatList');
+  if(!list || list.dataset.scrollBound) return;
+  list.dataset.scrollBound = '1';
+  list.addEventListener('scroll', function(){ chatStickBottom = chatNearBottom(list); }, { passive: true });
+})();
 function chatTimeLabel(m){
   if(m.time_label) return m.time_label;
   try{
@@ -6318,6 +6342,8 @@ function renderChat(){
   const list = talkAll();
   const box = $('#chatList');
   if(!box) return;
+  const wasStick = chatStickBottom || chatNearBottom(box);
+  const keepTop = box.scrollTop;
   if(!list.length){
     box.innerHTML = '<div class="chat-msg" style="text-align:center;color:var(--dim)">아직 메시지가 없습니다. 첫 메시지를 남겨 보세요.</div>';
     renderChatReplyUi();
@@ -6351,6 +6377,13 @@ function renderChat(){
     '</div>';
   }).join('');
   renderChatReplyUi();
+  if(wasStick){
+    chatStickBottom = true;
+    box.scrollTop = box.scrollHeight;
+  } else {
+    box.scrollTop = keepTop;
+    chatStickBottom = false;
+  }
 }
 async function likeChat(id){
   if(!SUPA.session){ openAuth('login', '좋아요는 로그인 후 누를 수 있습니다.'); return; }
@@ -6410,7 +6443,7 @@ async function submitChatMessage(body, replyTarget){
     if(input) input.value = '';
     chatReplyTarget = null;
     renderChat();
-    const list = $('#chatList'); if(list) list.scrollTop = list.scrollHeight;
+    chatPinBottom(true);
     demoToast(replyTarget ? ('↩ @' + replyTarget.user + ' 님에게 답글을 보냈습니다.') : '💬 메시지가 저장되어 라운지에 바로 표시됩니다.');
   }catch(e){ demoToast('⚠️ 메시지 저장 실패: ' + (e.message || e)); }
   finally{ chatSending = false; if(replyBtn) replyBtn.disabled = false; }
@@ -9287,6 +9320,7 @@ async function supaLoadLounge(){
   if(error){ console.warn(error); return; }
   SUPA.loungeRows = (data || []).map(supaMapLounge);
   renderChat();
+  if(currentView === 'talk') chatPinBottom(true);
 }
 async function supaLoadMyLikes(){
   if(!sb || !SUPA.session){ SUPA.myLikes = new Set(); return; }
