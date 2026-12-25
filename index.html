@@ -4315,7 +4315,7 @@ body::before{
 @media (max-width:600px){.gate-card{margin:18px auto;padding:32px 20px 28px;border-radius:18px}.gate-title{font-size:21.5px}.gate-desc{font-size:15.5px}.gate-actions{flex-direction:column}.gate-actions .btn{width:100%;min-width:0}}
 
 
-/* ===== 🤖 레드마 AI 픽(#raceGrid) · 🇯🇵 일경 픽(#japanGrid): 경주 카드 → 가로 1줄 행 (정보·동작 그대로, 레이아웃만) ===== */
+/* ===== 🤖 레드마 AI 픽(#raceGrid) · 🇯🇵 일경 AI(#japanGrid): 경주 카드 → 가로 1줄 행 (정보·동작 그대로, 레이아웃만) ===== */
 #raceGrid,#japanGrid{grid-template-columns:minmax(0,1fr);gap:10px}
 #raceGrid .race-card,#japanGrid .race-card{
   display:grid;
@@ -4595,7 +4595,7 @@ body::before{
         <!-- 상단 단독 메뉴 ‘전문위원’ 제거(2026-12-25 — 퀀트매니저 등급으로 활용). #view-expert 화면·EXPERTS 데이터는 코드에 그대로 보존
         <button class="nav-btn" data-view="expert" onclick="goView('expert')">전문위원</button>
         -->
-        <button class="nav-btn" data-view="japan" onclick="goView('japan')">일경 픽</button>
+        <button class="nav-btn" data-view="japan" onclick="goView('japan')">일경 AI</button>
         <button class="nav-btn" data-view="quant" onclick="goView('quant')">퀀트매니저</button>
         <button class="nav-btn" data-view="live" onclick="goView('live')">예상지</button>
         <button class="nav-btn" data-view="ranking" onclick="goView('ranking')">분석 랭킹</button>
@@ -4839,7 +4839,7 @@ body::before{
       <span class="sub-notice-badge">📢 공지</span>
       <div class="sub-notice-marquee" title="마우스를 올리면 잠시 멈춥니다">
         <div class="sub-notice-track" id="subNoticeTrack">
-          <span class="sub-notice-item"><span class="sub-notice-tag t-event">이벤트</span>일경 픽 12개 구장 오픈 — 7일 무료 · 첫 구독 50% 할인</span>
+          <span class="sub-notice-item"><span class="sub-notice-tag t-event">이벤트</span>일경 AI 12개 구장 오픈 — 7일 무료 · 첫 구독 50% 할인</span>
           <span class="sub-notice-item"><span class="sub-notice-tag">공지</span>모든 유료 구독은 전 경주가 아닌 4경주 기준입니다.</span>
         </div>
       </div>
@@ -4854,7 +4854,7 @@ body::before{
         <div class="gate-lock" aria-hidden="true">🔒</div>
         <div class="gate-eyebrow">MEMBERS ONLY · 회원 전용</div>
         <h2 class="gate-title" id="gateTitle">🔒 회원 전용 콘텐츠 — 로그인 후 이용하실 수 있습니다</h2>
-        <p class="gate-desc">레드마 AI의 예상지 · 분석 랭킹 · 일경 픽 · 퀀트매니저 · 수다 마방은 로그인한 회원만 이용하실 수 있습니다.</p>
+        <p class="gate-desc">레드마 AI의 예상지 · 분석 랭킹 · 일경 AI · 퀀트매니저 · 수다 마방은 로그인한 회원만 이용하실 수 있습니다.</p>
         <div class="gate-actions">
           <button type="button" class="btn btn-primary" id="gateLoginBtn" onclick="gateLogin()">로그인 / 회원가입</button>
           <button type="button" class="btn btn-dark" id="gateGuideBtn" onclick="openGuide()">이용 안내 보기</button>
@@ -4881,18 +4881,18 @@ body::before{
               <p class="hero-sub">AI 전개 분석과 퀀트 데이터로 증명하는 오늘의 승부수. 레드마 AI 픽과 퀀트 매니저 픽을 한 화면에서 확인하세요.</p>
             </div>
           </div>
-          <!-- 2. 일경 픽 오픈 -->
+          <!-- 2. 일경 AI 오픈 -->
           <div class="hero-slide s2" style="background-image:url('assets/slide2.webp')">
             <div class="hero-content">
-              <div class="hero-eyebrow">🇯🇵 NEW OPEN · 일본 경마 픽 런칭 프로모션</div>
-              <h2 class="hero-title hero-title-sm">일경 픽 오픈<span class="accent">!</span></h2>
-              <p class="hero-sub">JRA · 반에이 12개 구장의 경주별 추천 마번. 일경 픽 런칭 혜택으로 시작해 보세요.</p>
+              <div class="hero-eyebrow">🇯🇵 NEW OPEN · 일경 AI 런칭 프로모션</div>
+              <h2 class="hero-title hero-title-sm">일경 AI 오픈<span class="accent">!</span></h2>
+              <p class="hero-sub">JRA · 반에이 12개 구장의 경주별 추천 마번. 일경 AI 런칭 혜택으로 시작해 보세요.</p>
               <div class="hero-stats">
                 <div class="hero-stat"><span>런칭 혜택</span><strong>7일 무료</strong></div>
                 <div class="hero-stat"><span>첫 구독</span><strong>50% 할인</strong></div>
                 <div class="hero-stat"><span>지원 구장</span><strong>12곳 완비</strong></div>
               </div>
-              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="goView('japan')">일경 픽 보기 →</button></div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="goView('japan')">일경 AI 보기 →</button></div>
             </div>
           </div>
           <!-- 3. 전문가 방송 오픈 -->
@@ -5093,12 +5093,12 @@ body::before{
       <div class="rules-note">※ 전문위원 4경주 이용권 5,900원 · 구독 전에는 추천 마번이 가려지며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다. · 본 정보는 참고용이며 적중·수익을 보장하지 않습니다.</div>
     </section>
 
-    <!-- ============ VIEW: 일경 픽 ============ -->
+    <!-- ============ VIEW: 일경 AI ============ -->
     <section class="view" id="view-japan">
       <div class="page-hero">
         <div style="position:relative;z-index:1">
           <div class="eyebrow">🇯🇵 JAPAN RACING · JRA / NAR / 반에이</div>
-          <h2>일경 픽</h2>
+          <h2>일경 AI</h2>
           <p>일본 중앙·지방 경마 12개 구장의 경주별 추천 마번. 도쿄·나카야마·한신·교토·주쿄·니가타·고쿠라·삿포로·오이·가와사키·후나바시·오비히로(반에이)까지 한 곳에서 확인하세요.</p>
         </div>
         <div class="ph-stats">
@@ -5112,11 +5112,11 @@ body::before{
 
       <div class="plan-strip">
         <div>
-          <div class="plan-title">💳 일경 픽 · 4경주 기준 이용권</div>
+          <div class="plan-title">💳 일경 AI · 4경주 기준 이용권</div>
           <div class="plan-desc"><b>4경주 이용권 5,900원</b> · <b>월간 4경주 패스 34,000원</b> — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
         </div>
         <div class="plan-btns">
-          <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 픽 7일 무료 · 첫 구독 50% 할인')">런칭 혜택 받기</button>
+          <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 AI 7일 무료 · 첫 구독 50% 할인')">런칭 혜택 받기</button>
           <button class="btn btn-dark btn-sm" onclick="demoToast('💳 구독은 4경주 기준이며, 1일 무료 체험은 딱 1경주까지 제공됩니다.')">구독 안내</button>
         </div>
       </div>
@@ -5290,7 +5290,7 @@ body::before{
             <span class="brand-sub">레이스픽 전문</span>
           </span>
         </button>
-        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 픽 · 레드마 예상지 · 수다 마방.</p>
+        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 AI · 레드마 예상지 · 수다 마방.</p>
         <div class="f-tags"><span class="badge b-data">⚡ AI 전개 분석</span><span class="badge b-gray">4경주 기준</span></div>
       </div>
       <div class="f-col">
@@ -5298,7 +5298,7 @@ body::before{
         <button class="f-link" onclick="goView('redma')">레드마AI</button>
         <button class="f-link" onclick="goView('quant')">퀀트매니저</button>
         <button class="f-link" onclick="goView('expert')">전문위원</button>
-        <button class="f-link" onclick="goView('japan')">일경 픽</button>
+        <button class="f-link" onclick="goView('japan')">일경 AI</button>
         <button class="f-link" onclick="goView('live')">레드마 예상지</button>
         <button class="f-link" onclick="goView('talk')">수다 마방</button>
       </div>
@@ -5391,7 +5391,7 @@ body::before{
         <div class="a-head">
           <div>
             <h2>① 픽 관리</h2>
-            <p>레드마 AI · 일경 픽 경주별 추천 마번을 등록·수정하고 공개(잠금 해제)·무료 체험을 지정합니다. 저장하면 DB에 반영됩니다.</p>
+            <p>레드마 AI · 일경 AI 경주별 추천 마번을 등록·수정하고 공개(잠금 해제)·무료 체험을 지정합니다. 저장하면 DB에 반영됩니다.</p>
           </div>
           <div class="a-head-actions">
             <button class="btn btn-primary btn-sm" onclick="addAdminRace()">＋ 경주 추가</button>
@@ -5403,7 +5403,7 @@ body::before{
         <div class="kpi-grid">
           <div class="kpi"><div class="k-label">오늘 등록 경주</div><div class="k-val" id="pickKpiTotal">36<small>경주</small></div><div class="k-sub">레드마 AI 4개 지역 합산 (서울 · 부경 · 제주 · 영천)</div></div>
           <div class="kpi k-teal"><div class="k-label">공개 상태</div><div class="k-val" id="pickKpiOpen">0<small>공개</small></div><div class="k-sub">공개 설정 + 무료 체험 경주</div></div>
-          <div class="kpi k-gold"><div class="k-label">일경 픽 구장</div><div class="k-val">12<small>구장</small></div><div class="k-sub">JRA · NAR · 반에이 (구장별 12R)</div></div>
+          <div class="kpi k-gold"><div class="k-label">일경 AI 구장</div><div class="k-val">12<small>구장</small></div><div class="k-sub">JRA · NAR · 반에이 (구장별 12R)</div></div>
           <div class="kpi"><div class="k-label">오늘 확정 경주</div><div class="k-val">4<small>R</small></div><div class="k-sub">오늘 경주 기준</div></div>
         </div>
 
@@ -5411,7 +5411,7 @@ body::before{
           <div class="a-filters-left">
             <div class="svc-tabs">
               <button class="svc-tab active" data-svc="redma" onclick="setPickService('redma')">🤖 레드마 AI 픽</button>
-              <button class="svc-tab" data-svc="japan" onclick="setPickService('japan')">🇯🇵 일경 픽</button>
+              <button class="svc-tab" data-svc="japan" onclick="setPickService('japan')">🇯🇵 일경 AI</button>
             </div>
             <div class="chip-row" id="adminRegionChips">
               <button class="chip" data-region="교차" onclick="setPickRegion('교차')" title="한국마사회 지점에서 판매·중계하는 교차경주만 보기">교차경주</button>
@@ -5642,7 +5642,7 @@ body::before{
             <div class="slide-row">
               <span class="slide-idx">02</span>
               <div class="slide-thumb" style="background-image:url('assets/slide2.webp')"></div>
-              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="일경 픽 오픈 프로모션"></div>
+              <div class="slide-fields"><span class="slide-field-label">제목</span><input class="mini-input title-in" value="일경 AI 오픈 프로모션"></div>
               <div class="slide-fields"><span class="slide-field-label">문구</span><input class="mini-input wide" value="JRA · 반에이 12개 구장 — 7일 무료 · 첫 구독 50% 할인"></div>
               <label class="switch slide-switch"><input type="checkbox" checked onchange="onSlideToggle(this)"><span class="track"></span><span class="sw-label">노출 ON</span></label>
             </div>
@@ -5945,7 +5945,7 @@ body::before{
             <hr class="gd-sep">
             <h3 class="gd-h">2. 01 픽 관리 — 경주·AI 픽 등록·수정</h3>
             <h4 class="gd-h4">2-1. 어디에 있나요?</h4>
-            <p class="gd-p">왼쪽 메뉴 맨 위 <strong>01 🎯 픽 관리</strong> 입니다. 맨 위에 서비스 탭 <strong>🤖 레드마 AI 픽 / 🇯🇵 일경 픽</strong> 이 있고, 그 아래 <strong>서울 12R · 부경 8R · 제주 8R · 영천 8R</strong> 칩(또는 일본 구장 고르는 칸)으로 구장을 고릅니다.</p>
+            <p class="gd-p">왼쪽 메뉴 맨 위 <strong>01 🎯 픽 관리</strong> 입니다. 맨 위에 서비스 탭 <strong>🤖 레드마 AI 픽 / 🇯🇵 일경 AI</strong>가 있고, 그 아래 <strong>서울 12R · 부경 8R · 제주 8R · 영천 8R</strong> 칩(또는 일본 구장 고르는 칸)으로 구장을 고릅니다.</p>
             <p class="gd-p">표의 칸은 왼쪽부터 <strong>No. · 경주 · 발주 · 거리 · 등급 · 경주명 · 추천 마번 · 상태 · 공개 상태 · 저장</strong> 입니다.</p>
             <h4 class="gd-h4">2-2. 경주 제목 바꾸기</h4>
             <ol class="gd-ol">
@@ -5983,7 +5983,7 @@ body::before{
             </li></ol>
             <h4 class="gd-h4">2-8. 공개 사이트 어디에 바뀌나요?</h4>
             <ul class="gd-ul">
-            <li><strong>레드마AI</strong> 첫 화면(또는 <strong>일경 픽</strong> 화면)의 해당 경주 카드: 제목·마번·잠금 표시·무료 체험 표시가 바뀝니다.</li>
+            <li><strong>레드마AI</strong> 첫 화면(또는 <strong>일경 AI</strong> 화면)의 해당 경주 카드: 제목·마번·잠금 표시·무료 체험 표시가 바뀝니다.</li>
             <li>카드를 눌렀을 때 열리는 경주 상세 창(또는 패스 선택 창)에도 바뀐 제목·마번이 나옵니다.</li>
             </li></ul>
             <hr class="gd-sep">
@@ -6120,7 +6120,7 @@ body::before{
             <hr class="gd-sep">
             <h3 class="gd-h">9. 작업 후 반영 확인 체크리스트</h3>
             <ul class="gd-ul gd-check">
-            <li>☐ <strong>경주 제목·마번·공개·무료 체험</strong> 을 저장했다면 → 공개 사이트 <strong>레드마AI</strong>(또는 <strong>일경 픽</strong>)를 새로고침해서 그 카드가 바뀌었는지 확인</li>
+            <li>☐ <strong>경주 제목·마번·공개·무료 체험</strong> 을 저장했다면 → 공개 사이트 <strong>레드마AI</strong>(또는 <strong>일경 AI</strong>)를 새로고침해서 그 카드가 바뀌었는지 확인</li>
             <li>☐ <strong>매니저 등급·승인·오늘의 픽</strong> 을 바꿨다면 → 공개 사이트 <strong>퀀트매니저</strong> 화면 확인</li>
             <li>☐ <strong>전문위원 픽</strong> 을 바꿨다면 → 구독한 계정으로 <strong>전문위원</strong> 화면 확인</li>
             <li>☐ <strong>구독 회수</strong> 를 했다면 → 그 회원 화면에서 해당 픽이 다시 잠겼는지 확인</li>
@@ -7051,14 +7051,14 @@ body::before{
       <div class="gd-wrap">
 <h2 class="gd-title">레드마 AI 이용 안내 (사용자 매뉴얼)</h2>
 <p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다. 각 설명 아래에는 실제 화면 그림과 번호 표시(<strong>① ② ③</strong>)를 넣었으니, 그림에서 같은 번호를 찾아보세요. 그림을 누르면 원본 크기로 크게 볼 수도 있습니다.</p>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 일경 픽 · 퀀트매니저 · 예상지 · 분석 랭킹 · 수다 마방)</figcaption></figure>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 수다 마방)</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">1. 화면 전체 모습 한눈에 보기</h3>
 <p class="gd-p">사이트에 들어오면 맨 위에 <strong>상단 헤더(머리글)</strong> 가 있고, 그 아래로 큰 보드판과 경주 카드들이 이어집니다.</p>
 <h4 class="gd-h4">상단 헤더 — 왼쪽부터</h4>
 <ol class="gd-ol">
 <li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. (맨 앞의 두 사슴·산타 썰매 그림도 같은 역할)</li>
-<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>일경 픽</strong> : 일본 경마 12개 구장 픽</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>예상지</strong> : 마사회 교차경주 신문형 무료 예상지</li><li><strong>분석 랭킹</strong> : 전문위원 순 · 정보 사이트 순 · 퀀트 매니저 순 랭킹 대조</li><li><strong>수다 마방</strong> : 통합 라운지 실시간 채팅</li></ul></li>
+<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>일경 AI</strong> : 일본 경마 12개 구장 추천 마번</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>예상지</strong> : 마사회 교차경주 신문형 무료 예상지</li><li><strong>분석 랭킹</strong> : 전문위원 순 · 정보 사이트 순 · 퀀트 매니저 순 랭킹 대조</li><li><strong>수다 마방</strong> : 통합 라운지 실시간 채팅</li></ul></li>
 </li></ol>
 <h4 class="gd-h4">상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
 <ol class="gd-ol">
@@ -7129,7 +7129,7 @@ body::before{
 <li>오른쪽 위 <strong>👤 로그인 / 회원가입</strong> 버튼을 누릅니다.</li>
 <li><strong>로그인</strong> 탭에서 이메일·비밀번호를 넣고 <strong>로그인</strong> 을 누릅니다. (처음이면 <strong>회원가입</strong> 탭에서 이메일·닉네임·비밀번호를 넣고 <strong>가입하고 시작하기</strong>)</li>
 <li>로그인되면 오른쪽 위 버튼이 <strong>내 닉네임 + 구독 배지</strong> 로 바뀝니다.<ul class="gd-ul gd-sub"><li>구독이 없으면 회색 <strong>무료</strong></li><li>하나라도 열어 두면 금색 <strong>● 구독 중</strong></li></ul></li>
-<li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 / 매니저 / 전문위원)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
+<li>그 버튼을 다시 누르면 <strong>내 구독</strong> 창이 열립니다. 이 창에서 볼 수 있는 것:<ul class="gd-ul gd-sub"><li><strong>📞 출발 8분 전 자동 전화 픽 안내 (고정)</strong> — 모든 구독에 포함되는 전화 픽 안내</li><li><strong>내 구독 목록</strong> — 이용 중인 패스가 종류별로 표시됩니다 (경주 / 일경 AI / 매니저 / 전문위원)와 각 만료일</li><li><strong>닉네임</strong> 바꾸고 <strong>저장</strong></li><li><strong>새 비밀번호</strong> 입력 후 <strong>변경</strong></li><li><strong>🔄 내 구독 초기화</strong></li><li>(관리자만) <strong>⚙ ADMIN 콘솔 열기</strong></li><li><strong>로그아웃</strong></li></ul></li>
 </li></ol>
 <figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/02-login-badge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/02-login-badge.webp" alt="로그인 상태와 구독 배지 — ① 로그인 전 ② 로그인 후 무료 배지 ③ 구독 후 금색 구독 중 배지" width="960" height="307" loading="lazy" decoding="async"></a><figcaption><b>①</b> 로그인 전 — 오른쪽 위 👤 로그인 / 회원가입 버튼 · <b>②</b> 로그인 후 구독 전 — 회색 무료 배지 · <b>③</b> 하나라도 구독하면 — 금색 ● 구독 중 배지 (버튼을 누르면 내 구독 창이 열립니다)</figcaption></figure>
 <figure class="guide-fig tall"><a class="guide-fig-zoom" href="assets/guide/05-my-subs.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/05-my-subs.webp" alt="내 구독 창 — ① 구독 중 배지 ② 출발 8분 전 자동 전화 픽 안내 ③ 이용 중인 패스와 만료일" width="960" height="727" loading="lazy" decoding="async"></a><figcaption><b>①</b> 내 구독 배지 ● 구독 중 · <b>②</b> 📞 출발 8분 전 자동 전화 픽 안내 (고정) — 모든 구독에 포함 · <b>③</b> 이용 중인 패스 (1건) — 종류와 만료일 (예: 경주 · 서울 2R 4경주 패스 · 2027.01.22 만료)</figcaption></figure>
@@ -7151,9 +7151,9 @@ body::before{
 <li><strong>구독 안내</strong> 를 누르고 <strong>구독 완료하기</strong> 를 누르면 오늘의 픽 문구가 공개되고 버튼이 <strong>구독 중 ✓</strong> 로 바뀝니다.</li>
 </li></ol>
 <hr class="gd-sep">
-<h3 class="gd-h">7. 일경 픽 화면 (일본 경마)</h3>
+<h3 class="gd-h">7. 일경 AI 화면 (일본 경마)</h3>
 <ol class="gd-ol">
-<li>메뉴에서 <strong>일경 픽</strong> 을 누릅니다.</li>
+<li>메뉴에서 <strong>일경 AI</strong>를 누릅니다.</li>
 <li>구장 칩 12곳(도쿄 · 나카야마 · 한신 · 교토 · 주쿄 · 니가타 · 고쿠라 · 삿포로 · 오이 · 가와사키 · 후나바시 · 오비히로) 중 하나를 고릅니다.</li>
 <li>1R ~ 12R 카드가 나오고, 카드를 누르면 국내 경주와 같은 <strong>패스 선택 창</strong>이 열립니다.</li>
 <li>패스를 고르고 <strong>구독 완료하기</strong> 를 누르면 그 경주의 추천 마번이 공개됩니다.</li>
@@ -7732,7 +7732,7 @@ function pubFindRace(track, r){
 }
 function pubRaceConfText(race){ return (race && race.conf != null) ? (race.conf + '%') : '—'; }
 
-/* ---------- ⏱ 경주 행 '남은시간' 실시간 카운트다운 (레드마 AI 픽 · 일경 픽 공통) ----------
+/* ---------- ⏱ 경주 행 '남은시간' 실시간 카운트다운 (레드마 AI 픽 · 일경 AI 공통) ----------
    - data-race-ts = 오늘(KST) 출주 시각 epoch ms
    - 발주 10분 이상 전 : 연한 레드 배지   (예: 38:30 남음 / 1시간 20분 남음)
    - 발주 10분 이내   : 진한 레드 그라디언트 배지 (예: 09:42 남음)
@@ -7784,7 +7784,7 @@ function rcCountdownStart(){
 }
 function rcCdHTML(race){
   if(!race) return '';
-  /* 다른 날짜의 편성(예: 일경 픽 12/23 DB 행)은 오늘 카운트다운을 붙이지 않고 기준일만 표시 */
+  /* 다른 날짜의 편성(예: 일경 AI 12/23 DB 행)은 오늘 카운트다운을 붙이지 않고 기준일만 표시 */
   if(race.race_date && String(race.race_date).slice(0, 10) !== pubActiveKey()){
     var dl = pubDayLabel(String(race.race_date).slice(0, 10));
     return '<span class="rc-cd rc-cd-wait rc-cd-base" data-cd-base="1" title="' + escHTML(String(race.race_date).slice(0, 10)) + ' 기준 편성 — 오늘 편성이 아닙니다">' + escHTML(dl) + ' 기준</span>';
@@ -7962,7 +7962,7 @@ function raceFlowSummary(race){
   return lines[(race.r - 1) % lines.length];
 }
 function raceModalPass(){ return RACE_PASSES.find(p => p.id === raceModalPassId) || RACE_PASSES[0]; }
-/* 패스 선택 2옵션 마크업 — 레드마AI·일경 픽 경주 모달과 퀀트매니저 팔로우 모달이 같은 CSS·컴포넌트를 쓴다.
+/* 패스 선택 2옵션 마크업 — 레드마AI·일경 AI 경주 모달과 퀀트매니저 팔로우 모달이 같은 CSS·컴포넌트를 쓴다.
    이름·가격·배지는 RACE_PASSES(=SUPA.settings.passes)에서 오고, '단일 경주' 설명만 대상에 맞게 바꾼다. */
 function passOptionsHTML(kind){
   return RACE_PASSES.map(p => {
@@ -8041,7 +8041,7 @@ function raceModalDoneHTML(track, race){
       '<button type="button" class="btn btn-primary rm-btn-main" onclick="raceModalShowCard()">카드에서 확인하기</button>' +
     '</div>';
 }
-/* ---------- 퀀트매니저 + 팔로우 — 레드마AI·일경 픽과 같은 패스 선택 2옵션(4경주 패스 29,000원 · 단일 경주 3,000원) 모달 ---------- */
+/* ---------- 퀀트매니저 + 팔로우 — 레드마AI·일경 AI와 같은 패스 선택 2옵션(4경주 패스 29,000원 · 단일 경주 3,000원) 모달 ---------- */
 function managerFollowHeadHTML(m, eyebrow){
   return '<div class="rm-head">' +
       '<div class="rm-eyebrow"><span class="dot"></span>' + eyebrow + '</div>' +
@@ -9589,7 +9589,7 @@ function renderAdminPicks(){
 
   const trackName = isJapan ? pickJapanTrack : (isCross ? '교차경주' : pickRegion);
   const races = currentPickRaces();
-  const panelTitle = $('#pickPanelTitle'); if(panelTitle) panelTitle.textContent = (isJapan ? '🇯🇵 일경 픽 · ' : '🤖 레드마 AI 픽 · ') + trackName;
+  const panelTitle = $('#pickPanelTitle'); if(panelTitle) panelTitle.textContent = (isJapan ? '🇯🇵 일경 AI · ' : '🤖 레드마 AI 픽 · ') + trackName;
   const badge = $('#pickCountBadge'); if(badge) badge.textContent = trackName + ' ' + races.length + '경주';
 
   // 🏇 교차경주 필터 안내 (교차경주 칩을 눌렀을 때만 표시)
@@ -10018,7 +10018,7 @@ function renderNoticeTicker(){
   const raw = (typeof SUPA !== 'undefined' && SUPA.settings && Array.isArray(SUPA.settings.notices)) ? SUPA.settings.notices : [];
   const active = raw.filter(n => n && n.on !== false && (n.text || n.title));
   const fallback = [
-    { type: '이벤트', text: '일경 픽 12개 구장 오픈 — 7일 무료 · 첫 구독 50% 할인' },
+    { type: '이벤트', text: '일경 AI 12개 구장 오픈 — 7일 무료 · 첫 구독 50% 할인' },
     { type: '공지', text: '모든 유료 구독은 전 경주가 아닌 4경주 기준 · 1일 무료 체험은 딱 1경주입니다.' }
   ];
   const items = active.length ? active : fallback;
@@ -13963,7 +13963,7 @@ function renderAuth(){
       if(!keys.length) return '경주 · ' + keyLabel(s.target_key);
       const parts = [];
       if(kr.length) parts.push('경주 · ' + kr.map(keyLabel).join(', '));
-      if(jp.length) parts.push('일경 · ' + jp.map(keyLabel).join(', '));
+      if(jp.length) parts.push('일경 AI · ' + jp.map(keyLabel).join(', '));
       return parts.join(' / ');
     };
     const rows = subs.map(s => {
@@ -13977,7 +13977,7 @@ function renderAuth(){
       '<div class="sa-body">' +
         (authMsg ? '<div class="sa-msg' + (authMsgOk ? ' ok' : '') + '">' + escHTML(authMsg) + '</div>' : '') +
         '<div class="sa-t8-line">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
-        '<div class="sa-field"><label>이용 중인 패스 (' + subs.length + '건)</label><div class="sa-sub-list">' + (rows || '<div class="sa-note">아직 이용 중인 패스가 없습니다. 경주 카드·퀀트 매니저·전문위원·일경 픽에서 구독해 보세요.</div>') + '</div></div>' +
+        '<div class="sa-field"><label>이용 중인 패스 (' + subs.length + '건)</label><div class="sa-sub-list">' + (rows || '<div class="sa-note">아직 이용 중인 패스가 없습니다. 경주 카드·퀀트 매니저·전문위원·일경 AI에서 구독해 보세요.</div>') + '</div></div>' +
         '<div class="sa-field"><label>닉네임</label><div style="display:flex;gap:8px"><input id="authNickname" value="' + escHTML(prof.nickname || '') + '" maxlength="20"><button class="btn btn-dark btn-sm" onclick="saveNickname()">저장</button></div></div>' +
         '<div class="sa-field"><label>새 비밀번호 (변경할 때만 입력)</label><div style="display:flex;gap:8px"><input id="authNewPw" type="password" placeholder="6자 이상" autocomplete="new-password"><button class="btn btn-dark btn-sm" onclick="changePassword()">변경</button></div></div>' +
         '<div class="sa-actions">' +
@@ -15176,7 +15176,7 @@ var RADAR_MENUS = [
   {key:'paper', name:'예상지', icon:'📰', color:'#FF3D64'},
   {key:'talk', name:'수다 마방', icon:'💬', color:'#F5B942'},
   {key:'rank', name:'분석 랭킹', icon:'📊', color:'#60A5FA'},
-  {key:'jp', name:'일경 픽', icon:'🇯🇵', color:'#2DD4BF'},
+  {key:'jp', name:'일경 AI', icon:'🇯🇵', color:'#2DD4BF'},
   {key:'quant', name:'퀀트매니저', icon:'🏆', color:'#A78BFA'},
   {key:'redma', name:'레드마AI', icon:'🤖', color:'#FB7185'}
 ];
