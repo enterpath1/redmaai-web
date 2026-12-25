@@ -9587,7 +9587,7 @@ function renderAdminPicks(){
     return '<tr id="pickrow-' + idx + '" class="' + (race.open ? '' : 'row-dim') + '"' + (isCross ? ' data-track="' + rowTrack + '" data-race="' + race.r + '" data-time="' + escHTML(rowTime) + '"' : '') + '>' +
       '<td><span class="row-idx">' + String(race.r).padStart(2,'0') + '</span></td>' +
       '<td class="round-cell">' + (isCross
-        ? '<span class="cross-trk ct-' + trkCls + '" title="경마장">' + escHTML(rowTrack) + '</span><b>' + race.r + 'R</b><i class="cross-tag" title="마사회 교차(중계)경주">교차</i>'
+        ? '<span class="cross-trk ct-' + trkCls + '" title="경마장">' + escHTML(rowTrack) + '</span><b>' + race.r + 'R</b><i class="cross-tag" title="교차(중계)경주">교차</i>'
         : '<b>' + rowTrack + ' ' + race.r + 'R</b>') + '</td>' +
       '<td class="num' + (isCross ? ' cross-time' : '') + '">' + escHTML(rowTime) + '</td>' +
       '<td>' + escHTML(race.dist || '') + ' <span style="color:var(--dim)">·</span> ' + escHTML(race.grade || '') + '</td>' +
@@ -11631,7 +11631,7 @@ function aiBoosterOnOpen(){
 function aibSetDate(d){ AIB.date = String(d); AIB.meet = 'all'; aibRenderRaces(); }
 function aibSetMeet(m){ AIB.meet = String(m); aibRenderRaces(); }
 
-/* 🏇 교차경주 보기 — 마사회 교차(중계)경주만 골라 발주 시각(st_time) 오름차순 단일 목록으로 보여 준다.
+/* 🏇 교차경주 보기 — 교차(중계)경주만 골라 발주 시각(st_time) 오름차순 단일 목록으로 보여 준다.
    필터 조건 (교차경주만 노출 · 부경/제주 묶음 분리 없음):
      · is_cross / cross / cross_race / is_cross_race 가 명시적으로 false(0)면 교차경주에서 제외
      · 위 표시가 true(1)면 교차경주로 인정
@@ -12200,7 +12200,7 @@ function aibRenderRaces(){
     if(!list.length){
       grid.innerHTML = AIB.coreOnly
         ? '<div class="ab-empty"><b>예측 경주 없음</b><p>선택한 날짜·경마장에 표시할 레드마 AI 분석 예측이 없습니다.</p></div>'
-        : '<div class="ab-empty"><b>교차경주 없음</b><p>' + escHTML(aibDateLabel(AIB.date)) + '에는 마사회 교차(중계)경주가 없습니다. 다른 날짜를 선택하거나 <b>🎯 오늘의 핵심 4경주만 보기</b>에서 확인해 주세요.</p></div>';
+        : '<div class="ab-empty"><b>교차경주 없음</b><p>' + escHTML(aibDateLabel(AIB.date)) + '에는 교차(중계)경주가 없습니다. 다른 날짜를 선택하거나 <b>🎯 오늘의 핵심 4경주만 보기</b>에서 확인해 주세요.</p></div>';
     } else {
       grid.innerHTML = list.map(function(r){
         var rk = aibCoreRaceKey(r);
