@@ -4062,6 +4062,42 @@ body::before{
   #view-ranking .rk-acc-toolbar{justify-content:flex-end}
 }
 </style><!-- /rkAccStyle -->
+<style id="quantColStyle">
+/* ===== 📊 퀀트매니저 '오늘의 픽 (4경주 기준)' 컬럼 — 4경주명 배지 + 마감 상태 / 남은 시간 + 🔒 구독 후 마번 공개 ===== */
+/* 컬럼 폭(358px)은 개편 전과 동일하게 고정 — 오른쪽 운용금·적중 상금·환수율·팔로우 칸 폭은 그대로 */
+#view-quant .data-table thead th:nth-child(4){width:358px}
+/* 행 높이 균일(76px) — 첫 행·끝 행의 0.5px 반올림 차이 제거 */
+#view-quant #quantBody tr{height:76px}
+.qp-cell{display:flex;flex-direction:column;gap:5px;justify-content:center;min-height:52px;width:max-content;max-width:330px;white-space:normal}
+.qp-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;max-width:100%}
+.qp-race{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;border:1px solid rgba(148,163,184,.34);background:rgba(148,163,184,.10);color:var(--text);font-size:13px;font-weight:800;line-height:1.55;white-space:nowrap}
+.qp-race.is-done{background:rgba(148,163,184,.06);border-color:rgba(148,163,184,.20);color:var(--dim)}
+.qp-race.is-soon{border-color:rgba(255,61,100,.42);background:rgba(225,29,72,.13);color:#FFD4DC}
+.qp-race.is-live{border-color:rgba(255,255,255,.30);background:linear-gradient(135deg,#BE123C,#FF3D64);color:#fff}
+.qp-race .qp-ck{font-style:normal;font-size:11px;font-weight:900;color:#2DD4BF;margin-right:1px}
+.qp-status{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:8px;border:1px solid rgba(148,163,184,.28);background:rgba(148,163,184,.08);color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.55;white-space:nowrap}
+.qp-status b{font-weight:900;font-variant-numeric:tabular-nums}
+.qp-status i{font-style:normal;font-weight:600;color:var(--dim);font-size:12px}
+.qp-status.is-done{border-color:rgba(45,212,191,.34);background:rgba(45,212,191,.10);color:#5EEAD4}
+.qp-status.is-soon{border-color:rgba(245,185,66,.40);background:rgba(245,185,66,.10);color:var(--gold-2)}
+.qp-status.is-live{border-color:rgba(255,61,100,.65);background:linear-gradient(135deg,#BE123C,#FF3D64);color:#fff}
+.qp-status.is-live i,.qp-status.is-live b{color:#fff}
+.qp-lock{font-size:12.5px;font-weight:700;color:var(--dim);white-space:nowrap}
+.qp-open{font-size:12.5px;font-weight:800;color:var(--gold-2);white-space:nowrap}
+.qp-wait{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:8px;border:1px dashed rgba(148,163,184,.42);background:rgba(148,163,184,.06);color:var(--muted);font-size:13px;font-weight:700;line-height:1.55;white-space:nowrap}
+[data-theme="light"] .qp-race{border-color:rgba(15,23,42,.22);background:#F1F5F9;color:#0F172A}
+[data-theme="light"] .qp-race.is-done{background:#F8FAFC;border-color:rgba(15,23,42,.14);color:#5C6B80}
+[data-theme="light"] .qp-race.is-soon{border-color:rgba(190,18,60,.42);background:#FFF1F4;color:#BE123C}
+[data-theme="light"] .qp-race.is-live{background:linear-gradient(135deg,#BE123C,#E11D48);border-color:rgba(190,18,60,.5);color:#fff}
+[data-theme="light"] .qp-race .qp-ck{color:#0D9488}
+[data-theme="light"] .qp-status{border-color:rgba(15,23,42,.16);background:#F1F5F9;color:#475569}
+[data-theme="light"] .qp-status.is-done{border-color:rgba(13,148,136,.34);background:#CCFBF1;color:#0F766E}
+[data-theme="light"] .qp-status.is-soon{border-color:rgba(180,83,9,.36);background:#FEF3C7;color:#92400E}
+[data-theme="light"] .qp-status.is-live{border-color:rgba(190,18,60,.55);background:linear-gradient(135deg,#BE123C,#E11D48);color:#fff}
+[data-theme="light"] .qp-lock{color:#5C6B80}
+[data-theme="light"] .qp-open{color:#92400E}
+[data-theme="light"] .qp-wait{border-color:rgba(15,23,42,.26);background:#F8FAFC;color:#475569}
+</style><!-- /quantColStyle -->
 </head>
 <body>
 
@@ -7491,6 +7527,155 @@ function gradeBadge(grade){
   if(grade === '전문위원') return '<span class="badge b-expert">🎙️ 전문위원</span>';
   return '<span class="badge b-semi">세미</span>';
 }
+/* ---------- 📊 퀀트매니저 '오늘의 픽 (4경주 기준)' 컬럼 (2026-12-25 미리보기) ----------
+   · 매니저가 고른 오늘 4경주만 배지로 표시한다. (today_races 배열/문자열 · today_race 문자열 '부경 7R, 제주 4R')
+   · 오늘(KST) 공식 편성(PUB_KR_SCHEDULE_BY_DATE → CROSS_RACES_BY_DATE)에 없는 경주는 버린다
+     — 휴장 경마장(오늘 서울·영천)이나 지난 날짜의 옛 샘플('서울 5R' 등)은 0건으로 처리.
+   · 실제 픽 데이터가 없으면 지어내지 않고 '⏳ 오늘 4경주 등록 대기'로 표시한다.
+   · 상태: 경주별 마감(✓) / 발주 임박(10분 이내) / 남은 시간, 1초마다 텍스트만 갱신. */
+var QP_TIMER = null;
+var QP_SOON_MS = 10 * 60 * 1000;
+function quantKstToday(){
+  return (typeof pubKstTodayKey === 'function') ? pubKstTodayKey() : '';
+}
+function quantTodayRaceMap(){
+  var map = {};
+  var day = quantKstToday();
+  var sch = (typeof pubTodaySchedule === 'function') ? pubTodaySchedule() : null;
+  if(sch){
+    Object.keys(sch).forEach(function(track){
+      (sch[track] || []).forEach(function(rc){
+        if(!rc || rc.r == null) return;
+        map[track + ':' + Number(rc.r)] = { track: track, r: Number(rc.r), time: rc.time || '', status: rc.status || '' };
+      });
+    });
+    return map;
+  }
+  var keys = (typeof CROSS_RACES_BY_DATE !== 'undefined' && CROSS_RACES_BY_DATE[day]) || [];
+  var starts = (typeof CROSS_STARTS_BY_DATE !== 'undefined' && CROSS_STARTS_BY_DATE[day]) || {};
+  keys.forEach(function(k){
+    var p = String(k).split(':');
+    map[p[0] + ':' + Number(p[1])] = { track: p[0], r: Number(p[1]), time: starts[k] || '', status: '' };
+  });
+  return map;
+}
+function quantRawPickTokens(m){
+  var out = [];
+  function scan(v){
+    if(v == null) return;
+    if(Array.isArray(v)){ v.forEach(scan); return; }
+    if(typeof v === 'object'){
+      if(v.track != null && v.r != null){ out.push(v.track + ' ' + v.r + 'R'); return; }
+      if(v.race){ scan(v.race); return; }
+      if(v.label){ scan(v.label); return; }
+      return;
+    }
+    var re = /(서울|부경|제주|영천)\s*(\d{1,2})\s*R/gi, mm;
+    var s = String(v);
+    while((mm = re.exec(s))) out.push(mm[1] + ' ' + Number(mm[2]) + 'R');
+  }
+  scan(m && m.todayRaces);
+  scan(m && m.today_races);
+  scan(m && m.todayPick);
+  scan(m && m.today_race);
+  var seen = {};
+  return out.filter(function(t){ if(seen[t]) return false; seen[t] = true; return true; });
+}
+function quantManagerRaces(m){
+  var map = quantTodayRaceMap();
+  var out = [];
+  quantRawPickTokens(m).forEach(function(label){
+    var mm = /^(서울|부경|제주|영천)\s+(\d+)R$/.exec(label);
+    if(!mm) return;
+    var rc = map[mm[1] + ':' + Number(mm[2])];
+    if(!rc) return; /* 오늘 편성에 없는 경주(휴장 경마장 포함)는 표시하지 않음 */
+    out.push({ track: rc.track, r: rc.r, time: rc.time, status: rc.status, label: rc.track + ' ' + rc.r + 'R' });
+  });
+  out.sort(function(a, b){
+    var ka = (typeof crossTimeKey === 'function') ? crossTimeKey(a.time) : a.time;
+    var kb = (typeof crossTimeKey === 'function') ? crossTimeKey(b.time) : b.time;
+    if(ka !== kb) return ka < kb ? -1 : 1;
+    if(a.track !== b.track) return a.track < b.track ? -1 : 1;
+    return a.r - b.r;
+  });
+  return out.slice(0, 4);
+}
+function quantRacePhase(rc, now){
+  if(rc.status === 'done') return { phase: 'done', diff: 0 };
+  var ts = (typeof rcKstRaceTs === 'function' && rc.time) ? rcKstRaceTs(rc.time) : null;
+  if(ts == null) return { phase: 'soon', diff: null };
+  var diff = ts - now;
+  if(diff <= 0) return { phase: 'done', diff: 0 };
+  return { phase: diff <= QP_SOON_MS ? 'live' : 'soon', diff: diff };
+}
+function quantFmtRemain(ms){
+  var s = Math.max(0, Math.floor(ms / 1000));
+  if(s < 600) return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  var mins = Math.floor(s / 60), h = Math.floor(mins / 60);
+  if(h > 0) return h + '시간 ' + (mins % 60) + '분';
+  return Math.max(1, mins) + '분';
+}
+function quantPickCell(m, isF){
+  quantEnsureTimer();
+  var races = quantManagerRaces(m);
+  var nums = (SUPA.managerPicks && SUPA.managerPicks[m.id]) || '';
+  var lockHTML = (isF && nums)
+    ? '<span class="qp-open">🔓 마번 ' + escHTML(String(nums)) + ' · 구독 중</span>'
+    : '<span class="qp-lock">🔒 구독 후 마번 공개</span>';
+  if(!races.length){
+    return '<div class="qp-cell is-wait">' +
+      '<div class="qp-line"><span class="qp-wait" title="분석 중 · 오늘 픽 미등록">⏳ 오늘 4경주 등록 대기</span></div>' +
+      '<div class="qp-line qp-meta">' + lockHTML + '</div>' +
+    '</div>';
+  }
+  var now = Date.now();
+  var items = races.map(function(x){ var st = quantRacePhase(x, now); x.phase = st.phase; x.diff = st.diff; return x; });
+  var doneN = items.filter(function(x){ return x.phase === 'done'; }).length;
+  var next = null;
+  items.forEach(function(x){ if(!next && x.phase !== 'done') next = x; });
+  var badges = items.map(function(x){
+    var cls = x.phase === 'done' ? ' is-done' : (x.phase === 'live' ? ' is-live' : ' is-soon');
+    var tip = x.label + ' · ' + (x.time ? x.time + ' 발주' : '발주 시각') + (x.phase === 'done' ? ' · 마감' : '');
+    return '<span class="qp-race' + cls + '" title="' + escHTML(tip) + '">' +
+      (x.phase === 'done' ? '<i class="qp-ck">✓</i>' : '') + escHTML(x.label) + '</span>';
+  }).join('');
+  var statusHTML;
+  if(!next){
+    statusHTML = '<span class="qp-status is-done">✓ 마감 · ' + doneN + '/' + items.length + '경주 종료</span>';
+  } else {
+    var cls2 = next.phase === 'live' ? 'is-live' : 'is-soon';
+    var until = next.diff != null ? String(now + next.diff) : '';
+    var title = '오늘 ' + items.length + '경주 중 ' + doneN + '경주 마감' + (next.time ? ' · ' + next.label + ' ' + next.time + ' 발주' : '');
+    statusHTML = '<span class="qp-status ' + cls2 + '" title="' + escHTML(title) + '"' + (until ? ' data-qp-until="' + until + '" data-qp-phase="' + next.phase + '"' : '') + '>' +
+      (next.phase === 'live' ? '🔴 ' : '⏳ ') + escHTML(next.label) +
+      (until ? '까지 <b class="qp-cd">' + quantFmtRemain(next.diff) + '</b>' : ' 발주 전') + '</span>';
+  }
+  return '<div class="qp-cell">' +
+    '<div class="qp-line qp-badges">' + badges + '</div>' +
+    '<div class="qp-line qp-meta">' + statusHTML + lockHTML + '</div>' +
+  '</div>';
+}
+function quantTick(){
+  var view = document.getElementById('view-quant');
+  if(!view || !view.classList.contains('active')) return;
+  var els = document.querySelectorAll('#quantBody [data-qp-until]');
+  if(!els.length) return;
+  var now = Date.now(), needRender = false;
+  els.forEach(function(el){
+    var until = Number(el.getAttribute('data-qp-until'));
+    var diff = until - now;
+    if(diff <= 0){ needRender = true; return; }
+    var liveNow = diff <= QP_SOON_MS;
+    if((el.getAttribute('data-qp-phase') === 'live') !== liveNow){ needRender = true; return; }
+    var cd = el.querySelector('.qp-cd');
+    if(cd) cd.textContent = quantFmtRemain(diff);
+  });
+  if(needRender && typeof renderManagers === 'function') renderManagers();
+}
+function quantEnsureTimer(){
+  if(QP_TIMER) return;
+  QP_TIMER = setInterval(quantTick, 1000);
+}
 function renderManagers(){
   let list = QUANT_MANAGERS.slice();
   if(quantFilter === 'following'){
@@ -7510,11 +7695,7 @@ function renderManagers(){
     $('#quantBody').innerHTML = list.map(m => {
       const isF = SUPA.unlockedManagers.has(m.id);
       const rCls = m.rank <= 3 ? ' r' + m.rank : '';
-      const race = m.todayPick || m.today_race || '오늘 픽';
-      const nums = SUPA.managerPicks ? SUPA.managerPicks[m.id] : null;
-      const pickHTML = (isF && nums)
-        ? '<span class="pick-cell open">' + race + ' · ' + nums + ' · 구독 중</span>'
-        : '<span class="pick-cell"><span class="lock">🔒</span>' + race + ' · 마번 4경주 구독 후 공개</span>';
+      const pickHTML = quantPickCell(m, isF);
       const roi = typeof m.roi === 'number' ? m.roi : Number(m.roi);
       return '<tr>' +
         '<td><span class="rank-badge' + rCls + '">' + m.rank + '</span></td>' +
@@ -11801,7 +11982,7 @@ function supaMapLounge(row){
 function supaMapManager(m){
   return { id: m.id, rank: m.rank, name: m.name, grade: m.grade, style: m.style, roi: Number(m.roi),
     hit: m.hit, followers: m.followers, fund: m.fund, prize: m.prize, approval: m.approval,
-    todayPick: m.today_race || '', today_race: m.today_race || '' };
+    todayPick: m.today_race || '', today_race: m.today_race || '', todayRaces: (m.today_races != null ? m.today_races : (m.todayRaces != null ? m.todayRaces : null)) };
 }
 function supaMapExpert(e){
   return { id: e.id, rank: e.rank, name: e.name, media: e.media, roi: e.roi, hit: e.hit,
