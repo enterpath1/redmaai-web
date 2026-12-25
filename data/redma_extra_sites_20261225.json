@@ -2,8 +2,8 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261225",
  "date_label": "2026년 12월 25일 (금)",
- "collected_at_kst": "2026-12-25 18:14:34",
- "collected_label": "18:14 KST",
+ "collected_at_kst": "2026-12-25 18:43:15",
+ "collected_label": "18:43 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261225.json",
@@ -451,9 +451,9 @@
     "제주"
    ],
    "sample_note": "",
-   "collected_at_kst": "18:14 KST",
+   "collected_at_kst": "18:43 KST",
    "source": "live",
-   "source_html_sha256": "c8e02ce5f7963e509b0908a959a7d5d7b57f2ce383aa239fa321402e81e20973",
+   "source_html_sha256": "2cd1966e8eca330053c9b522ad3008a4cfd4371e72b30316c89708ef27c21bf4",
    "site_claim_ignored": {
     "place3_rate_pct": 54.2,
     "win_rate_pct": 24.9
@@ -811,15 +811,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": "date mismatch: page=2026-12-26 wanted=20261225",
-   "html_sha256": "6f3d6f2801ab14216e0c26a55ea1328406a01bbcc8648b8fac03931e7df73b5d",
+   "html_sha256": "abb8a905e81cb5dd3502e8b242971a1d6297c0d4b00876cea25daf3ebb33fe63",
    "html_bytes": 130795
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "c8e02ce5f7963e509b0908a959a7d5d7b57f2ce383aa239fa321402e81e20973",
-   "html_bytes": 258080
+   "html_sha256": "2cd1966e8eca330053c9b522ad3008a4cfd4371e72b30316c89708ef27c21bf4",
+   "html_bytes": 258006
   }
  }
 }
