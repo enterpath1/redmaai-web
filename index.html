@@ -2193,19 +2193,22 @@ body::before{
 [data-theme="light"] .ab-qc-core-note b{color:#7C2D12}
 #abRaceCount{white-space:normal;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
 .ab-core-metric{margin:-4px 0 10px;font-size:13.5px;font-weight:700;color:var(--dim);line-height:1.5}
-.ab-core-tabs{display:inline-flex;padding:3px;gap:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap;max-width:100%}
-[data-theme="light"] .ab-core-tabs{background:#F1F5F9}
+.ab-core-bar{display:inline-flex;align-items:stretch;padding:3px;gap:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap;max-width:100%}
+[data-theme="light"] .ab-core-bar{background:#F1F5F9}
 .ab-core-tab{border:none;background:transparent;color:var(--muted);padding:9px 14px;border-radius:8px;font-size:15.5px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:42px;transition:all .15s ease}
 .ab-core-tab:hover{color:var(--text)}
 .ab-core-tab.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(150,90,0,.45), 0 2px 0 rgba(126,83,8,.8)}
-/* 🎯 픽 4경주 설명 · 📰 오늘의 경주 헤드라인 — 상단 버튼 2개(버튼 같은 줄 오른쪽) + 펼침 패널 */
-.ab-core-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px}
-.ab-core-bar > .ab-core-tabs{margin-bottom:0}
+/* 4버튼 한 테두리 세그먼트 바(#abCoreBar) — PC 한 줄 / 모바일 390 2×2 */
+@media (max-width:640px){
+  .ab-core-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .ab-core-bar .ab-core-tab{white-space:normal;line-height:1.25;padding:8px 6px;font-size:14px;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;gap:3px}
+  .ab-core-bar .ab-core-tab .ab-core-caret{margin-left:2px;flex:0 0 auto}
+}
 .ab-core-tab .ab-core-caret{display:inline-block;margin-left:5px;font-size:12px;line-height:1;opacity:.8;transition:transform .15s ease}
 .ab-core-tab[aria-expanded="true"] .ab-core-caret{transform:rotate(180deg)}
 .ab-core-tab.ab-core-toggle:disabled{opacity:.4;cursor:not-allowed}
 .ab-core-tab.ab-core-toggle:disabled:hover{color:var(--muted)}
-.ab-core-panel{margin:12px 0 14px}
+.ab-core-panel{margin:2px 0 14px}
 .ab-race-card.ab-core-card{border-color:rgba(245,185,66,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 0 0 1px rgba(245,185,66,.32), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
 [data-theme="light"] .ab-race-card.ab-core-card{border-color:rgba(180,83,9,.6);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 0 0 1px rgba(245,185,66,.5), 0 3px 0 rgba(15,23,42,.15), 0 5px 8px rgba(15,23,42,.10)}
 .ab-core-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:13.5px;font-weight:900;background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(126,83,8,.75)}
@@ -5926,18 +5929,14 @@ body::before{
           </div>
           <div class="aisec active" data-aisec="picks" id="aisec-picks">
           <div class="ab-sec-head">
-            <h3>2. 경주 예측 번호</h3>
+            <h3>경주 예측 번호</h3>
             <span class="ab-sec-sub">🎯 하루 4경주 집중 · 1착 · 2착 · 3착 마번 · 상위 5마 (승률% 순)</span>
           </div>
-          <div class="ab-core-bar" id="abCoreBar">
-            <div class="ab-core-tabs" id="abCoreTabs" role="group" aria-label="오늘의 핵심 4경주만 보기 / 교차경주 보기">
-              <button type="button" class="ab-core-tab" data-core="1" onclick="aibSetCoreOnly(true)">🎯 오늘의 핵심 4경주만 보기</button>
-              <button type="button" class="ab-core-tab" data-core="0" onclick="aibSetCoreOnly(false)">교차경주 보기</button>
-            </div>
-            <div class="ab-core-tabs ab-core-panels" id="abCorePanels" role="group" aria-label="픽 4경주 설명 / 오늘의 경주 헤드라인 펼치기">
-              <button type="button" class="ab-core-tab ab-core-toggle" id="abCoreReasonsBtn" data-panel="reasons" aria-controls="abCoreReasons" aria-expanded="false" onclick="aibToggleCorePanel('reasons')">🎯 픽 4경주 설명<span class="ab-core-caret" aria-hidden="true">▾</span></button>
-              <button type="button" class="ab-core-tab ab-core-toggle" id="abHeadlineBtn" data-panel="headline" aria-controls="abHeadline" aria-expanded="false" onclick="aibToggleCorePanel('headline')">📰 오늘의 경주 헤드라인<span class="ab-core-caret" aria-hidden="true">▾</span></button>
-            </div>
+          <div class="ab-core-bar" id="abCoreBar" role="group" aria-label="오늘의 핵심 4경주만 보기 / 교차경주 보기 / 픽 4경주 설명 / 오늘의 경주 헤드라인">
+            <button type="button" class="ab-core-tab" data-core="1" onclick="aibSetCoreOnly(true)">🎯 오늘의 핵심 4경주만 보기</button>
+            <button type="button" class="ab-core-tab" data-core="0" onclick="aibSetCoreOnly(false)">교차경주 보기</button>
+            <button type="button" class="ab-core-tab ab-core-toggle" id="abCoreReasonsBtn" data-panel="reasons" aria-controls="abCoreReasons" aria-expanded="false" onclick="aibToggleCorePanel('reasons')">🎯 픽 4경주 설명<span class="ab-core-caret" aria-hidden="true">▾</span></button>
+            <button type="button" class="ab-core-tab ab-core-toggle" id="abHeadlineBtn" data-panel="headline" aria-controls="abHeadline" aria-expanded="false" onclick="aibToggleCorePanel('headline')">📰 오늘의 경주 헤드라인<span class="ab-core-caret" aria-hidden="true">▾</span></button>
           </div>
           <section class="ab-cr ab-core-panel" id="abCoreReasons" aria-labelledby="abCoreReasonsTitle" hidden></section>
           <section class="ab-hl ab-core-panel" id="abHeadline" aria-labelledby="abHeadlineTitle" hidden></section>
@@ -10603,7 +10602,7 @@ function aibCoreRaces(dayRaces){
   scored.sort(function(a, b){ return (b.score - a.score) || (b.margin - a.margin) || (b.p1 - a.p1) || (a.idx - b.idx); });
   return scored.slice(0, 4).map(function(x){ return x.key; });
 }
-function aibSetCoreOnly(v){ AIB.coreOnly = !!v; aibRenderRaces(); }
+function aibSetCoreOnly(v){ AIB.coreOnly = !!v; AIB.panel = null; aibRenderRaces(); }
 
 /* 🎯 픽 4경주 설명 · 📰 오늘의 경주 헤드라인 — 상단 버튼으로 버튼 아래(경주 카드 위)에 펼치기/접기. 한 번에 하나만 열림, 기본 둘 다 접힘. */
 function aibCorePanelHas(name){
@@ -10614,6 +10613,16 @@ function aibCorePanelHas(name){
 }
 function aibSyncCorePanels(){
   if(AIB.panel && !aibCorePanelHas(AIB.panel)) AIB.panel = null;
+  /* 한 테두리 4버튼 바 — 금색 활성은 언제나 정확히 1개. 패널이 열려 있으면 그 패널 버튼만, 닫혀 있으면 직전 경주 뷰(핵심 4경주/교차경주)만 활성. */
+  var barEl = aibEl('abCoreBar');
+  if(barEl){
+    if(AIB.data && AIB.data.core4 && AIB.data.core4.rule) barEl.title = AIB.data.core4.rule;
+    Array.prototype.forEach.call(barEl.querySelectorAll('.ab-core-tab[data-core]'), function(b){
+      var on = !AIB.panel && ((b.dataset.core === '1') === !!AIB.coreOnly);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   [['reasons', 'abCoreReasonsBtn', '픽 4경주 설명'], ['headline', 'abHeadlineBtn', '오늘의 경주 헤드라인']].forEach(function(m){
     var btn = aibEl(m[1]);
     if(!btn) return;
@@ -10818,15 +10827,6 @@ function aibRenderRaces(){
     } else {
       cmEl.hidden = true;
     }
-  }
-  var ct = aibEl('abCoreTabs');
-  if(ct){
-    if(d.core4 && d.core4.rule) ct.title = d.core4.rule;
-    Array.prototype.forEach.call(ct.querySelectorAll('.ab-core-tab[data-core]'), function(b){
-      var on = ((b.dataset.core === '1') === !!AIB.coreOnly);
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
   }
   var baseList = AIB.coreOnly ? dayRaces.filter(function(r){ return coreKeys.indexOf(aibCoreRaceKey(r)) >= 0; }) : crossRaces;
   var meets = [];
