@@ -13834,10 +13834,12 @@ async function supaRefreshAccess(){
       supaApplyPicksToRaces(supaPickMapFromRows(pubRes.data));
     }catch(e){ supaApplyPicksToRaces({}); }
   } else {
+    const sess = SUPA.session;   // 로그아웃·계정 전환 경합 대비: 시작 시 세션을 붙들고 둔다
     const [accRes, pickRes, mpRes, epRes] = await Promise.all([
       sb.rpc('redma_my_access'), sb.rpc('redma_get_race_picks'),
       sb.rpc('redma_get_manager_picks'), sb.rpc('redma_get_expert_picks')
     ]);
+    if(!SUPA.session || SUPA.session !== sess) return;   // 기다리는 사이 로그아웃됐으면 옛 세션 결과로 덮어쓰지 않는다
     const acc = accRes.data || {};
     SUPA.isAdmin = !!acc.is_admin;
     SUPA.allRacesUnlocked = !!acc.all_races;
@@ -13850,8 +13852,9 @@ async function supaRefreshAccess(){
     supaApplyPicksToRaces(supaPickMapFromRows(pickRes.data));
     await supaLoadMyLikes();
     await supaLoadMyReports();
-    const { data: prof } = await sb.from('redma_profiles').select('*').eq('user_id', SUPA.session.user.id).maybeSingle();
-    SUPA.profile = prof || { user_id: SUPA.session.user.id, email: SUPA.session.user.email, nickname: ((SUPA.session.user.email || '').split('@')[0]), role: 'user' };
+    if(!SUPA.session || SUPA.session !== sess) return;
+    const { data: prof } = await sb.from('redma_profiles').select('*').eq('user_id', sess.user.id).maybeSingle();
+    SUPA.profile = prof || { user_id: sess.user.id, email: sess.user.email, nickname: ((sess.user.email || '').split('@')[0]), role: 'user' };
     SUPA.isAdmin = SUPA.isAdmin || SUPA.profile.role === 'admin';
   }
   supaUpdateHeaderBtn();
