@@ -1,0 +1,615 @@
+{
+ "schema": "redma_analysis_ranking_v1",
+ "date": "20261226",
+ "date_label": "2026년 12월 26일 (토)",
+ "generated_at_kst": "2026-12-25 20:07:49",
+ "updated_label": "20:07 KST",
+ "result_fetched_at_kst": null,
+ "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
+ "consensus_collected": "2026-12-25 20:03 수집",
+ "summary": {
+  "races_total": 17,
+  "races_finished": 0,
+  "races_pending": 17,
+  "targets_total": 46,
+  "targets": {
+   "전문위원": 9,
+   "정보 사이트": 6,
+   "퀀트 매니저": 31
+  }
+ },
+ "finished_races": [],
+ "pending_races": [
+  {
+   "key": "sl-1",
+   "meet": "서울",
+   "rc_no": 1,
+   "st_time": "10:35",
+   "rc_dist": 1200,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-2",
+   "meet": "서울",
+   "rc_no": 2,
+   "st_time": "11:00",
+   "rc_dist": 1300,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-3",
+   "meet": "서울",
+   "rc_no": 3,
+   "st_time": "11:25",
+   "rc_dist": 1700,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "jj-1",
+   "meet": "제주",
+   "rc_no": 1,
+   "st_time": "12:05",
+   "rc_dist": 900,
+   "n_entries": 10,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-4",
+   "meet": "서울",
+   "rc_no": 4,
+   "st_time": "12:45",
+   "rc_dist": 1200,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "jj-2",
+   "meet": "제주",
+   "rc_no": 2,
+   "st_time": "13:10",
+   "rc_dist": 900,
+   "n_entries": 10,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-5",
+   "meet": "서울",
+   "rc_no": 5,
+   "st_time": "13:35",
+   "rc_dist": 1400,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "jj-3",
+   "meet": "제주",
+   "rc_no": 3,
+   "st_time": "14:00",
+   "rc_dist": 1110,
+   "n_entries": 10,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-6",
+   "meet": "서울",
+   "rc_no": 6,
+   "st_time": "14:25",
+   "rc_dist": 1800,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "jj-4",
+   "meet": "제주",
+   "rc_no": 4,
+   "st_time": "14:50",
+   "rc_dist": 1110,
+   "n_entries": 10,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-7",
+   "meet": "서울",
+   "rc_no": 7,
+   "st_time": "15:15",
+   "rc_dist": 1200,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "jj-5",
+   "meet": "제주",
+   "rc_no": 5,
+   "st_time": "15:40",
+   "rc_dist": 1200,
+   "n_entries": 10,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-8",
+   "meet": "서울",
+   "rc_no": 8,
+   "st_time": "16:05",
+   "rc_dist": 1400,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "jj-6",
+   "meet": "제주",
+   "rc_no": 6,
+   "st_time": "16:30",
+   "rc_dist": 1400,
+   "n_entries": 10,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-9",
+   "meet": "서울",
+   "rc_no": 9,
+   "st_time": "16:55",
+   "rc_dist": 1600,
+   "n_entries": 10,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-10",
+   "meet": "서울",
+   "rc_no": 10,
+   "st_time": "17:25",
+   "rc_dist": 1200,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  },
+  {
+   "key": "sl-11",
+   "meet": "서울",
+   "rc_no": 11,
+   "st_time": "17:55",
+   "rc_dist": 1200,
+   "n_entries": 11,
+   "rc_name": "일반",
+   "status": "발주 전"
+  }
+ ],
+ "info_ranking": [
+  {
+   "key": "info_d",
+   "label": "정보 사이트 D",
+   "desc": "완료 경주만 공개된 상위 3두 (공개된 3경주)",
+   "order": 4,
+   "n": 0,
+   "win_hits": 0,
+   "win_pct": 0.0,
+   "combo_hits": 0,
+   "combo_pct": 0.0,
+   "place_hits": 0,
+   "place_pct": 0.0,
+   "top3_cover_hits": 0,
+   "top3_cover_pct": 0.0,
+   "return_pct": null,
+   "races": [],
+   "rank": null,
+   "sample_note": "",
+   "meets_covered": []
+  },
+  {
+   "key": "expert_group",
+   "label": "전문가 그룹",
+   "desc": "전문가 9인 종합 5두 (부경 10경주)",
+   "order": 5,
+   "n": 0,
+   "win_hits": 0,
+   "win_pct": 0.0,
+   "combo_hits": 0,
+   "combo_pct": 0.0,
+   "place_hits": 0,
+   "place_pct": 0.0,
+   "top3_cover_hits": 0,
+   "top3_cover_pct": 0.0,
+   "return_pct": null,
+   "races": [],
+   "rank": null,
+   "sample_note": "",
+   "meets_covered": []
+  },
+  {
+   "key": "info_a",
+   "label": "정보 사이트 A",
+   "desc": "공개 예상 순위 상위 5두 (17경주 전체)",
+   "order": 1,
+   "n": 0,
+   "win_hits": 0,
+   "win_pct": 0.0,
+   "combo_hits": 0,
+   "combo_pct": 0.0,
+   "place_hits": 0,
+   "place_pct": 0.0,
+   "top3_cover_hits": 0,
+   "top3_cover_pct": 0.0,
+   "return_pct": null,
+   "races": [],
+   "rank": null,
+   "sample_note": "",
+   "meets_covered": []
+  },
+  {
+   "key": "consensus",
+   "label": "공개 컨센서스 통합",
+   "desc": "전문가 의견·인기도·공개 예상 목록을 모은 통합 순위(예상지 컨센서스)",
+   "order": 0,
+   "n": 0,
+   "win_hits": 0,
+   "win_pct": 0.0,
+   "combo_hits": 0,
+   "combo_pct": 0.0,
+   "place_hits": 0,
+   "place_pct": 0.0,
+   "top3_cover_hits": 0,
+   "top3_cover_pct": 0.0,
+   "return_pct": null,
+   "races": [],
+   "rank": null,
+   "sample_note": "",
+   "meets_covered": []
+  },
+  {
+   "key": "info_b",
+   "label": "정보 사이트 B",
+   "desc": "공개 예상 목록 상위 5두 (17경주 전체)",
+   "order": 2,
+   "n": 0,
+   "win_hits": 0,
+   "win_pct": 0.0,
+   "combo_hits": 0,
+   "combo_pct": 0.0,
+   "place_hits": 0,
+   "place_pct": 0.0,
+   "top3_cover_hits": 0,
+   "top3_cover_pct": 0.0,
+   "return_pct": null,
+   "races": [],
+   "rank": null,
+   "sample_note": "",
+   "meets_covered": []
+  },
+  {
+   "key": "info_c",
+   "label": "정보 사이트 C",
+   "desc": "공개 예상 목록 상위 5두 (17경주 전체)",
+   "order": 3,
+   "n": 0,
+   "win_hits": 0,
+   "win_pct": 0.0,
+   "combo_hits": 0,
+   "combo_pct": 0.0,
+   "place_hits": 0,
+   "place_pct": 0.0,
+   "top3_cover_hits": 0,
+   "top3_cover_pct": 0.0,
+   "return_pct": null,
+   "races": [],
+   "rank": null,
+   "sample_note": "",
+   "meets_covered": []
+  }
+ ],
+ "expert_notice": "실시간 적중 집계 대기 (첫 경주 발주 전)",
+ "expert_roster": [
+  {
+   "id": 1,
+   "order": 1,
+   "name": "디바이",
+   "media": "이미지 기반 픽",
+   "media_kind": "image",
+   "status": "집계 중"
+  },
+  {
+   "id": 2,
+   "order": 2,
+   "name": "조훈현AI",
+   "media": "음성 녹음 픽",
+   "media_kind": "voice",
+   "status": "집계 중"
+  },
+  {
+   "id": 3,
+   "order": 3,
+   "name": "찬이형님",
+   "media": "이미지 기반 픽",
+   "media_kind": "image",
+   "status": "집계 중"
+  },
+  {
+   "id": 4,
+   "order": 4,
+   "name": "천상대간",
+   "media": "음성 녹음 픽",
+   "media_kind": "voice",
+   "status": "집계 중"
+  },
+  {
+   "id": 5,
+   "order": 5,
+   "name": "버드나무",
+   "media": "이미지 기반 픽",
+   "media_kind": "image",
+   "status": "집계 중"
+  },
+  {
+   "id": 6,
+   "order": 6,
+   "name": "오룡",
+   "media": "음성 녹음 픽",
+   "media_kind": "voice",
+   "status": "집계 중"
+  },
+  {
+   "id": 7,
+   "order": 7,
+   "name": "백토",
+   "media": "이미지 기반 픽",
+   "media_kind": "image",
+   "status": "집계 중"
+  },
+  {
+   "id": 8,
+   "order": 8,
+   "name": "분당갑부",
+   "media": "음성 녹음 픽",
+   "media_kind": "voice",
+   "status": "집계 중"
+  },
+  {
+   "id": 9,
+   "order": 9,
+   "name": "대라마선",
+   "media": "이미지 기반 픽",
+   "media_kind": "image",
+   "status": "집계 중"
+  }
+ ],
+ "quant": {
+  "ai_v2": {
+   "name": "레드마 AI v2",
+   "kind": "레드마 AI 검증 모델 (v2.0-local-final)",
+   "version": "v2.0-local-final",
+   "generated_at": "2026-12-24T19:35:39",
+   "data_period": "2025-01 ~ 2026-12",
+   "completed_races": 4936,
+   "completed_dates": 299,
+   "test_races": 990,
+   "test_dates": 60,
+   "test_range": [
+    "20260808",
+    "20261220"
+   ],
+   "backtest": {
+    "races": 990,
+    "win_hits": 310,
+    "win_hit_rate_pct": 31.31,
+    "place_hits": 595,
+    "place_hit_rate_pct": 60.1,
+    "top3_cover_hits": 638,
+    "top3_cover_rate_pct": 64.44,
+    "total_stake": 9900000,
+    "total_return": 8587000,
+    "net_profit": -1313000,
+    "roi_pct": 86.74,
+    "mdd": 1361000,
+    "max_losing_streak": 17,
+    "bet_unit": 10000,
+    "favorite_baseline_win_pct": 37.17,
+    "favorite_baseline_roi_pct": 81.02,
+    "speed_baseline_win_pct": 27.27,
+    "speed_baseline_roi_pct": 78.41
+   },
+   "today": {
+    "n": 0,
+    "win_hits": 0,
+    "win_pct": null,
+    "combo_hits": 0,
+    "combo_pct": null,
+    "place_hits": 0,
+    "place_pct": null,
+    "top3_cover_hits": 0,
+    "top3_cover_pct": null,
+    "return_pct": null,
+    "races": []
+   }
+  },
+  "registered": {
+   "total": 30,
+   "grades": {
+    "프로": 10,
+    "세미": 12,
+    "전문위원": 8
+   },
+   "managers": [
+    {
+     "order": 1,
+     "name": "알파터프",
+     "grade": "프로"
+    },
+    {
+     "order": 2,
+     "name": "퀀트제왕",
+     "grade": "프로"
+    },
+    {
+     "order": 3,
+     "name": "EV헌터",
+     "grade": "전문위원"
+    },
+    {
+     "order": 4,
+     "name": "시그마레이스",
+     "grade": "세미"
+    },
+    {
+     "order": 5,
+     "name": "데이터마왕",
+     "grade": "프로"
+    },
+    {
+     "order": 6,
+     "name": "켈리공식",
+     "grade": "프로"
+    },
+    {
+     "order": 7,
+     "name": "배당스나이퍼",
+     "grade": "전문위원"
+    },
+    {
+     "order": 8,
+     "name": "백테스트랩",
+     "grade": "세미"
+    },
+    {
+     "order": 9,
+     "name": "포아송픽",
+     "grade": "전문위원"
+    },
+    {
+     "order": 10,
+     "name": "샤프레이싱",
+     "grade": "프로"
+    },
+    {
+     "order": 11,
+     "name": "모멘텀99",
+     "grade": "프로"
+    },
+    {
+     "order": 12,
+     "name": "언더밸류",
+     "grade": "세미"
+    },
+    {
+     "order": 13,
+     "name": "오즈메이커",
+     "grade": "전문위원"
+    },
+    {
+     "order": 14,
+     "name": "델타트랙",
+     "grade": "세미"
+    },
+    {
+     "order": 15,
+     "name": "베타질주",
+     "grade": "프로"
+    },
+    {
+     "order": 16,
+     "name": "감마복승",
+     "grade": "전문위원"
+    },
+    {
+     "order": 17,
+     "name": "뉴럴터프",
+     "grade": "프로"
+    },
+    {
+     "order": 18,
+     "name": "벡터기수",
+     "grade": "세미"
+    },
+    {
+     "order": 19,
+     "name": "매트릭스픽",
+     "grade": "세미"
+    },
+    {
+     "order": 20,
+     "name": "로그수익",
+     "grade": "전문위원"
+    },
+    {
+     "order": 21,
+     "name": "프랙탈마",
+     "grade": "세미"
+    },
+    {
+     "order": 22,
+     "name": "코사인런",
+     "grade": "세미"
+    },
+    {
+     "order": 23,
+     "name": "아비트라지",
+     "grade": "프로"
+    },
+    {
+     "order": 24,
+     "name": "몬테카를로",
+     "grade": "세미"
+    },
+    {
+     "order": 25,
+     "name": "시계열승부",
+     "grade": "전문위원"
+    },
+    {
+     "order": 26,
+     "name": "마코프체인",
+     "grade": "프로"
+    },
+    {
+     "order": 27,
+     "name": "베이즈예상",
+     "grade": "세미"
+    },
+    {
+     "order": 28,
+     "name": "회귀분석가",
+     "grade": "세미"
+    },
+    {
+     "order": 29,
+     "name": "하이브리드Q",
+     "grade": "전문위원"
+    },
+    {
+     "order": 30,
+     "name": "제로리스크",
+     "grade": "세미"
+    }
+   ],
+   "status": "집계 대기"
+  }
+ },
+ "footnotes": {
+  "method": "단승 적중 = 각 소스 1순위가 1착 / 복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 3착 안 = 1순위가 1~3착 이내 / 단승 환수율 = 1순위 적중 경주 공식 단승 배당(winOdds 합) ÷ 집계 경주 수 × 100 (미적중 경주 0)",
+  "auto_update": "매 경주 확정 결과 발표 후 자동 집계 · KST 기준 표시",
+  "snapshot": "현재 화면은 로컬 정적 스냅샷입니다"
+ },
+ "prev_day": {
+  "date": "20261225",
+  "label": "2026년 12월 25일 (금)",
+  "file": "data/redma_ranking_20261225.json",
+  "races_total": 17,
+  "races_finished": 17,
+  "generated_at_kst": "2026-12-25 18:12:47"
+ }
+}
