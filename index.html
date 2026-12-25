@@ -14340,6 +14340,7 @@ async function supaHandleSession(session){
   SUPA.session = session || null;
   if(!SUPA.session) closeMyPage();
   await supaRefreshAccess();
+  if (window.WonilToolbox) WonilToolbox.setAllowedForEmail(SUPA.session && SUPA.isAdmin ? ((SUPA.profile && SUPA.profile.email) || (SUPA.session.user && SUPA.session.user.email) || '') : '');
   renderPublicRaces(); renderManagers(); renderExperts(); renderJapanRaces();
   renderChat();
   if(SUPA.isAdmin){
@@ -16497,6 +16498,19 @@ function radarRenderModeBar(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   setTimeout(run, 0);
+})();
+</script>
+<!-- 🧰 내 도구 박스 (wonil-toolbox.js) — Supabase Auth 관리자(role === 'admin')에게만 표시 -->
+<script src="assets/wonil-toolbox.js"></script>
+<script>
+(function () {
+  if (!window.WonilToolbox) return;
+  WonilToolbox.configure({ site: 'redmaai', label: '레드마 AI' });
+  try {
+    if (typeof SUPA !== 'undefined' && SUPA.session && SUPA.isAdmin) {
+      WonilToolbox.setAllowedForEmail((SUPA.profile && SUPA.profile.email) || (SUPA.session.user && SUPA.session.user.email) || '');
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
