@@ -266,6 +266,9 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
 .race-empty b{display:block;font-size:20px;font-weight:900;color:var(--text);letter-spacing:-.01em;word-break:keep-all}
 .race-empty span{display:block;margin-top:8px;font-size:15px;color:var(--muted);line-height:1.6;font-weight:600;word-break:keep-all}
 [data-theme="light"] .race-empty{background:#FFFFFF;border-color:rgba(15,23,42,.18)}
+/* 🗂️ 확정(종료) 경주 — 구매 불가 안내 */
+.rm-closed{padding:16px 18px;border-radius:14px;border:1px solid rgba(45,212,191,.32);background:rgba(45,212,191,.08);font-size:16px;font-weight:800;line-height:1.55;color:#5EEAD4;text-align:center;word-break:keep-all}
+[data-theme="light"] .rm-closed{background:#CCFBF1;border-color:rgba(13,148,136,.32);color:#0F766E}
 
 /* ============ page hero (sub views) ============ */
 .page-hero{
@@ -6851,8 +6854,8 @@ const PUB_KR_SCHEDULE_BY_DATE = {
       {r:4, time:'13:45', dist:'1600m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'3-10-4'},
       {r:5, time:'14:35', dist:'1200m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'5-8-10'},
       {r:6, time:'15:25', dist:'1300m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'11-8-3'},
-      {r:7, time:'16:15', dist:'1800m', grade:'혼3등급', title:'일반 · 혼3등급 핸디캡', n:11, status:'soon'},
-      {r:8, time:'17:05', dist:'1800m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'soon'},
+      {r:7, time:'16:15', dist:'1800m', grade:'혼3등급', title:'일반 · 혼3등급 핸디캡', n:11, status:'done', result:'2-7-11'},
+      {r:8, time:'17:05', dist:'1800m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'8-3-7'},
       {r:9, time:'17:30', dist:'1400m', grade:'국3등급', title:'일반 · 국3등급 핸디캡', n:11, status:'soon'},
       {r:10, time:'17:55', dist:'1200m', grade:'혼4등급', title:'일반 · 혼4등급 핸디캡', n:11, status:'soon'},
     ],
@@ -6863,7 +6866,7 @@ const PUB_KR_SCHEDULE_BY_DATE = {
       {r:4, time:'14:10', dist:'1110m', grade:'제4등급', title:'일반 · 제4등급 핸디캡', n:10, status:'done', result:'1-4-7'},
       {r:5, time:'15:00', dist:'1200m', grade:'제4등급', title:'일반 · 제4등급 핸디캡', n:10, status:'done', result:'5-10-3'},
       {r:6, time:'15:50', dist:'1200m', grade:'제3등급', title:'일반 · 제3등급 핸디캡', n:10, status:'done', result:'3-7-4'},
-      {r:7, time:'16:40', dist:'1400m', grade:'제2등급', title:'일반 · 제2등급 핸디캡', n:10, status:'soon'},
+      {r:7, time:'16:40', dist:'1400m', grade:'제2등급', title:'일반 · 제2등급 핸디캡', n:10, status:'done', result:'9-7-6'},
     ],
   },
 };
@@ -6923,8 +6926,11 @@ function pubMergedList(track){
   pubMergedCache[track] = list;
   return list;
 }
-/* 공개 홈페이지 지역 경마장 탭에 보여 줄 오늘의 경주 목록 (교차경주는 발주 시각순) */
-function pubRaceList(track){
+/* 🗂️ 확정(종료) 경주 판정 — 확정된 경주는 구매할 수 없으므로 어느 탭에서도 숨기고 배지에도 세지 않는다 */
+function pubRaceIsDone(race){ return !!race && race.status === 'done'; }
+function pubRaceIsRemaining(race){ return !!race && race.status !== 'done'; }
+/* 공개 홈페이지 지역 경마장 탭의 오늘 경주 목록 — 전체(확정 포함, 교차경주는 발주 시각순) */
+function pubRaceListAll(track){
   const sch = pubTodaySchedule();
   if(track === PUB_CROSS_TRACK){
     const out = [];
@@ -6944,6 +6950,8 @@ function pubRaceList(track){
   if(sch) return pubMergedList(track);
   return RACES[track] || [];
 }
+/* 🗂️ 탭 목록·배지에는 확정되지 않은 '남은 경주'만 — 확정 경주는 목록에서 완전히 숨긴다 */
+function pubRaceList(track){ return pubRaceListAll(track).filter(pubRaceIsRemaining); }
 function pubRaceCount(track){ return pubRaceList(track).length; }
 function pubFindRace(track, r){
   if(KR_TRACKS.indexOf(track) !== -1 && pubTodaySchedule()) return pubMergedList(track).find(x => x.r === Number(r)) || null;
@@ -6998,14 +7006,15 @@ function renderTrackChips(){
     btn.textContent = t + ' ' + n + 'R';
     const off = (t !== PUB_CROSS_TRACK && n === 0);
     btn.classList.toggle('is-off', off);
-    btn.setAttribute('aria-label', off ? (t + ' — 오늘 경주 없음 (휴장)') : (t + ' ' + n + '경주'));
+    btn.setAttribute('aria-label', off ? (t + ' — 오늘 남은 경주 없음') : (t + ' — 남은 경주 ' + n + '경주'));
     if(TRACK_META[t]) TRACK_META[t].total = n;
   });
 }
 function renderPublicRaces(){
   renderTrackChips();
   const isCross = pubTrack === PUB_CROSS_TRACK;
-  const list = pubRaceList(pubTrack);
+  const list = pubRaceList(pubTrack);      /* 🗂️ 남은(미확정) 경주만 */
+  const hadRaces = pubRaceListAll(pubTrack).length > 0;   /* 오늘 편성이 있었는지(휴장과 종료 구분용) */
   const grid = $('#raceGrid');
   if(isCross){
     const by = {};
@@ -7013,19 +7022,18 @@ function renderPublicRaces(){
     const parts = KR_TRACKS.filter(t => by[t]).map(t => t + ' ' + by[t] + '경주').join(' · ');
     $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · 교차경주';
     $('#raceSecSub').textContent = list.length
-      ? ('오늘 교차경주 ' + list.length + '경주' + (parts ? ' (' + parts + ')' : '') + ' · 발주 시각순 — 카드를 누르면 상세·패스 선택 창이 열립니다')
-      : '오늘은 교차경주가 없습니다 — 다른 지역 경마장을 확인해 보세요';
+      ? ('오늘 남은 교차경주 ' + list.length + '경주' + (parts ? ' (' + parts + ')' : '') + ' · 발주 시각순 — 카드를 누르면 상세·패스 선택 창이 열립니다')
+      : (hadRaces ? '오늘 교차경주는 모두 종료되었습니다' : '오늘은 교차경주가 없습니다 — 다른 지역 경마장을 확인해 보세요');
   } else {
     $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · ' + pubTrack + ' 경마장';
     $('#raceSecSub').textContent = list.length
-      ? (pubTrack + ' ' + list.length + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다')
-      : (pubTrack + ' 0경주 · 오늘은 ' + pubTrack + ' 경주가 없습니다 (휴장)');
+      ? (pubTrack + ' 남은 ' + list.length + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다')
+      : (hadRaces ? ('오늘 ' + pubTrack + ' 경마는 모두 종료되었습니다') : ('오늘은 ' + pubTrack + ' 경주가 없습니다 (휴장)'));
   }
   if(grid) grid.classList.toggle('is-cross', isCross);
   if(!list.length){
-    const emptyTitle = isCross ? '오늘은 교차경주가 없습니다' : ('오늘은 ' + pubTrack + ' 경주가 없습니다 (휴장)');
-    const emptySub = isCross ? '다른 지역 경마장을 확인해 보세요.' : ('오늘 ' + pubTrack + ' 경마는 편성되어 있지 않습니다. 다른 지역 경마장을 확인해 보세요.');
-    if(grid) grid.innerHTML = '<div class="race-empty" role="status"><b>' + emptyTitle + '</b><span>' + emptySub + '</span></div>';
+    /* 🗂️ 남은 경주 0개 — "오늘 남은 경주가 없습니다." 안내 박스만 (버튼 없음) */
+    if(grid) grid.innerHTML = '<div class="race-empty" role="status"><b>오늘 남은 경주가 없습니다.</b></div>';
     updateRaceDemoResetBtn();
     return;
   }
@@ -7213,6 +7221,20 @@ function raceModalDetailHTML(track, race){
     '</div>';
 }
 
+/* 🗂️ 확정(종료) 경주 — 구매 불가 안내만 (확정 경주는 목록에서 숨겨지므로 정상 흐름에선 열리지 않음) */
+function raceModalClosedHTML(track, race){
+  return '<div class="rm-head">' +
+      '<div class="rm-eyebrow"><span class="dot"></span>RACE CLOSED · 경주 종료</div>' +
+      '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
+      '<div class="rm-title">' + race.title + '</div>' +
+    '</div>' +
+    '<div class="rm-body">' +
+      '<div class="rm-closed">🏁 종료된 경주입니다 (구매 불가) — 결과가 확정된 경주는 구매·패스 선택을 할 수 없습니다.</div>' +
+    '</div>' +
+    '<div class="rm-foot">' +
+      '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
+    '</div>';
+}
 function renderRaceModal(){
   const box = document.getElementById('rmScroll');
   if(!box || !raceModalRace) return;
@@ -7221,6 +7243,7 @@ function renderRaceModal(){
   if(raceModalStep === 'select') html = raceModalSelectHTML(track, race);
   else if(raceModalStep === 'confirm') html = raceModalConfirmHTML(track, race);
   else if(raceModalStep === 'done') html = raceModalDoneHTML(track, race);
+  else if(raceModalStep === 'closed') html = raceModalClosedHTML(track, race);
   else html = raceModalDetailHTML(track, race);
   box.innerHTML = html;
   box.scrollTop = 0;
@@ -7229,7 +7252,8 @@ function openRaceModal(track, race){
   raceModalTrack = track;
   raceModalRace = race;
   raceModalPassId = 'p5';
-  raceModalStep = isRaceRevealed(track, race) ? 'detail' : 'select';
+  /* 🗂️ 확정(종료) 경주는 구매·패스 선택 불가 — 목록에서 숨겨지므로 정상 흐름에선 열리지 않지만 방어 */
+  raceModalStep = pubRaceIsDone(race) ? 'closed' : (isRaceRevealed(track, race) ? 'detail' : 'select');
   raceModalLastFocus = document.activeElement;
   raceModalOpen = true;
   renderRaceModal();
@@ -7535,9 +7559,17 @@ function renderJapanTracks(){
   ).join('');
 }
 function renderJapanRaces(){
-  const races = RACES[japanTrack] || [];
+  const all = RACES[japanTrack] || [];
+  /* 🗂️ 확정(종료) 경주는 숨기고 남은 경주만 — 레드마 AI 픽과 같은 규칙 */
+  const races = all.filter(pubRaceIsRemaining);
   $('#japanSecTitle').textContent = '🇯🇵 ' + japanTrack + ' 경마장 · 1R ~ 12R';
-  $('#japanGrid').innerHTML = races.map(race => {
+  const grid = $('#japanGrid');
+  if(!races.length){
+    /* 🗂️ 남은 경주 0개 — "오늘 남은 경주가 없습니다." 안내 박스만 (버튼 없음) */
+    if(grid) grid.innerHTML = '<div class="race-empty" role="status"><b>오늘 남은 경주가 없습니다.</b></div>';
+    return;
+  }
+  if(grid) grid.innerHTML = races.map(race => {
     const revealed = isRaceRevealed(japanTrack, race);
     return raceCardHTML(japanTrack, race, {isOpen: revealed, clickable: true, openLabel: '공개'});
   }).join('');
