@@ -3642,21 +3642,28 @@ body::before{
 .psl-bbtn:disabled{opacity:.28;cursor:default}
 .psl-bbtn:focus-visible{outline:2px solid var(--pp-blue);outline-offset:2px}
 .psl-bico{font-size:16px;line-height:1}
-/* ③ 표지(첫 화면) — 안내 박스 바로 아래 '▶ 1경주 보기' 버튼 */
-.psl-cover{display:flex;justify-content:flex-end;margin:12px 0 0}
-.psl-cover[hidden]{display:none}
-.psl-cover-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border:2px solid var(--pp-ink);border-radius:6px;background:var(--pp-ink);color:var(--pp-bg);font-weight:900;font-size:16.5px;line-height:1.2;cursor:pointer;font-family:inherit;box-shadow:0 2px 0 var(--pp-edge);touch-action:manipulation}
-.psl-cover-btn:hover{background:var(--pp-bg2);color:var(--pp-ink)}
-.psl-cover-btn:active{transform:translateY(1px)}
-.psl-cover-btn:focus-visible{outline:2px solid var(--pp-blue);outline-offset:2px}
-.psl-cover-btn .psl-bico{font-size:15px}
+/* ③ 표지(첫 화면) — 경주 카드·슬라이드는 숨기고 1면 오른쪽 가장자리에 경주 카드와 같은 ▶ 넘김 화살표 · 꼬리말(자료·안내)은 맨 끝에 유지 */
+.paper.is-cover #paperBody{display:none}
+.paper.is-cover > .mpm,
+.paper.is-cover > .plead,
+.paper.is-cover > .psum,
+.paper.is-cover > .plegend,
+.paper.is-cover > .paper-promo,
+.paper.is-cover > .paper-foot{margin-right:26px}
+.psl-cover-arrow{--psl-ah:104px;position:sticky;top:calc(var(--paper-hdr-h,0px) + var(--paper-nav-h,0px) + 14px);width:48px;height:var(--psl-ah);margin:0 -30px calc(-1 * var(--psl-ah)) auto;padding:0;background:var(--pp-bg2);color:var(--pp-ink);border:2px solid var(--pp-rule);border-radius:6px;font-size:24px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit;box-shadow:0 2px 0 var(--pp-edge);touch-action:manipulation;transition:background .15s ease,color .15s ease}
+.psl-cover-arrow:hover{background:var(--pp-ink);color:var(--pp-bg);border-color:var(--pp-ink)}
+.psl-cover-arrow:active{transform:translateY(1px)}
+.psl-cover-arrow:focus-visible{outline:2px solid var(--pp-blue);outline-offset:2px}
+.psl-cover-arrow[hidden]{display:none}
 @media (max-width:1360px){
   .psl-stage{grid-template-columns:38px minmax(0,1fr) 38px;gap:5px}
   .psl-arrow{font-size:19px;height:92px}
+  .psl-cover-arrow{--psl-ah:92px}
 }
 @media (max-width:1300px){
   .psl-stage{grid-template-columns:32px minmax(0,1fr) 32px;gap:4px}
   .psl-arrow{font-size:17px;height:84px}
+  .psl-cover-arrow{--psl-ah:84px}
 }
 @media (max-width:1080px){
   .psl-arrow{height:84px}
@@ -3670,8 +3677,13 @@ body::before{
   .psl-bot{display:flex}
   .psl-head .pmeet-title{font-size:24px}
   .psl-head .pmeet-meta{font-size:12.5px}
-  .psl-cover{justify-content:stretch;margin-top:10px}
-  .psl-cover-btn{flex:1 1 auto;font-size:16px}
+  .paper.is-cover > .mpm,
+  .paper.is-cover > .plead,
+  .paper.is-cover > .psum,
+  .paper.is-cover > .plegend,
+  .paper.is-cover > .paper-promo,
+  .paper.is-cover > .paper-foot{margin-right:0}
+  .paper.is-cover .pn-parr{min-width:60px;min-height:44px;font-size:20px;padding:8px 12px}
 }
 @media (prefers-reduced-motion:reduce){
   .psl-track,.psl-viewport{transition:none}
@@ -14549,6 +14561,8 @@ document.addEventListener('keydown', e => {
 
     var bar = $('paperPosBar');
     if(bar) bar.hidden = cover ? !(n > 0) : !el;
+    var sheetEl = $('paperSheet');
+    if(sheetEl) sheetEl.classList.toggle('is-cover', cover);   /* 표지: 경주 카드·슬라이드 숨김 · 우측 ▶ 화살표 표시 · 꼬리말 유지 */
     if(els.cover) els.cover.hidden = !(cover && n > 0);
     if(els.slider){
       els.slider.hidden = cover || !el;
@@ -14732,15 +14746,17 @@ document.addEventListener('keydown', e => {
     body.insertBefore(head, slider);
     els.head = head; els.slider = slider;
     els.viewport = $('paperViewport'); els.track = $('paperTrack');
-    /* 표지(첫 화면) — 교차경주 안내 박스 바로 아래 '▶ 1경주 보기' 버튼 */
-    var cover = document.createElement('div');
-    cover.id = 'paperCoverCta';
-    cover.className = 'psl-cover';
+    /* 표지(첫 화면) — 1면 오른쪽 가장자리 '▶' 넘김 화살표(경주 카드 .psl-arrow와 같은 톤) — 누르면 바로 1경주 */
+    var cover = document.createElement('button');
+    cover.type = 'button';
+    cover.id = 'paperCoverNext';
+    cover.className = 'psl-arrow psl-cover-arrow';
+    cover.setAttribute('aria-label', '다음 경주 — 1경주 보기');
+    cover.title = '1경주 보기 (→)';
     cover.hidden = true;
-    cover.innerHTML = '<button type="button" class="psl-cover-btn" id="paperCoverNext"><span>1경주 보기</span><span class="psl-bico" aria-hidden="true">▶</span></button>';
-    var navEl = $('paperNav');
-    if(navEl && navEl.parentNode) navEl.parentNode.insertBefore(cover, navEl.nextSibling);
-    else body.parentNode.insertBefore(cover, body);
+    cover.innerHTML = '<span aria-hidden="true">▶</span>';
+    var sheetEl = $('paperSheet');
+    if(sheetEl) sheetEl.insertBefore(cover, sheetEl.firstChild);
     els.cover = cover;
     /* 섹션 헤더 3개(교차·부경·제주)를 #paperMeetHead 안으로 모아 두고 현재 경주에 맞는 것만 표시 */
     slice(body.querySelectorAll('.pmeet .pmeet-head')).forEach(function(h){
@@ -14761,10 +14777,12 @@ document.addEventListener('keydown', e => {
   }
 
   function bindSwipe(){
-    [els.viewport, els.cover].forEach(function(vp){
+    [{ el: els.viewport, coverOnly: false }, { el: $('paperSheet'), coverOnly: true }].forEach(function(cfg){
+      var vp = cfg.el, coverOnly = cfg.coverOnly;
       if(!vp) return;
       var sx = 0, sy = 0, tracking = false, skip = false;
       vp.addEventListener('touchstart', function(e){
+        if(coverOnly && state.index >= 0){ tracking = false; return; }   /* 표지 스와이프는 #paperSheet가 받는다(경주 카드는 #paperViewport 담당) */
         if(!e.touches || e.touches.length !== 1){ tracking = false; return; }
         tracking = true; skip = false;
         sx = e.touches[0].clientX; sy = e.touches[0].clientY;
