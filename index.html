@@ -3014,7 +3014,7 @@ body::before{
   [data-theme="light"] .ai-sub-chips .side-sub-chip.active{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;border-color:rgba(180,83,9,.4)}
 }
 
-/* ============ 수다 마방 · 답글(reply) ============ */
+/* ============ 레드마 라운지 · 답글(reply) ============ */
 .chat-msg{cursor:pointer;border-radius:10px;transition:background .15s ease, box-shadow .15s ease}
 .chat-msg:hover{background:rgba(148,163,184,.07)}
 .chat-msg.selected-reply{background:rgba(245,185,66,.12);box-shadow:inset 4px 0 0 #F5B942}
@@ -3077,7 +3077,7 @@ body::before{
   .chat-quote-body{font-size:15.5px}
 }
 
-/* ============ 수다 마방 · 하트 좋아요(시간 앞 ♡) + 펑 하트 + 🔥 인기글 랭킹 ============ */
+/* ============ 레드마 라운지 · 하트 좋아요(시간 앞 ♡) + 펑 하트 + 🔥 인기글 랭킹 ============ */
 .chat-heart-btn{position:relative;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 8px;margin-left:auto;border-radius:999px;border:1px solid rgba(148,163,184,.34);background:rgba(148,163,184,.08);color:#94A3B8;font-size:13px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;flex:0 0 auto;transform-origin:center;transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
 .chat-msg-top .chat-time{margin-left:0}
 .chat-heart-btn:hover{border-color:rgba(251,113,133,.62);color:#FDA4AF;background:rgba(244,63,94,.10)}
@@ -3161,7 +3161,7 @@ body::before{
 }
 
 
-/* ============ 수다 마방 · 🚩 메시지 신고 버튼 + 신고 사유 모달 + 어드민 신고함 ============ */
+/* ============ 레드마 라운지 · 🚩 메시지 신고 버튼 + 신고 사유 모달 + 어드민 신고함 ============ */
 .chat-likes{align-items:center}
 .chat-report-btn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 10px 0 8px;border-radius:999px;border:1px solid rgba(148,163,184,.32);background:rgba(148,163,184,.07);color:#94A3B8;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;flex:0 0 auto;transition:background .15s ease,border-color .15s ease,color .15s ease}
 .chat-report-btn .crb-ico{font-size:12px;line-height:1}
@@ -4599,7 +4599,7 @@ body::before{
         <button class="nav-btn" data-view="quant" onclick="goView('quant')">퀀트매니저</button>
         <button class="nav-btn" data-view="live" onclick="goView('live')">예상지</button>
         <button class="nav-btn" data-view="ranking" onclick="goView('ranking')">분석 랭킹</button>
-        <button class="nav-btn" data-view="talk" onclick="goView('talk')">수다 마방</button>
+        <button class="nav-btn" data-view="talk" onclick="goView('talk')">레드마 라운지</button>
       </nav>
       <div class="header-right">
         <button type="button" class="admin-btn guide-btn" id="guideBtn" onclick="openGuide()" aria-label="레드마 AI 이용 안내 열기">📖 이용 안내</button>
@@ -4854,7 +4854,7 @@ body::before{
         <div class="gate-lock" aria-hidden="true">🔒</div>
         <div class="gate-eyebrow">MEMBERS ONLY · 회원 전용</div>
         <h2 class="gate-title" id="gateTitle">🔒 회원 전용 콘텐츠 — 로그인 후 이용하실 수 있습니다</h2>
-        <p class="gate-desc">레드마 AI의 예상지 · 분석 랭킹 · 일경 AI · 퀀트매니저 · 수다 마방은 로그인한 회원만 이용하실 수 있습니다.</p>
+        <p class="gate-desc">레드마 AI의 예상지 · 분석 랭킹 · 일경 AI · 퀀트매니저 · 레드마 라운지는 로그인한 회원만 이용하실 수 있습니다.</p>
         <div class="gate-actions">
           <button type="button" class="btn btn-primary" id="gateLoginBtn" onclick="gateLogin()">로그인 / 회원가입</button>
           <button type="button" class="btn btn-dark" id="gateGuideBtn" onclick="openGuide()">이용 안내 보기</button>
@@ -5211,12 +5211,12 @@ body::before{
 </script>
 
 
-    <!-- ============ VIEW: 수다 마방 ============ -->
+    <!-- ============ VIEW: 레드마 라운지 ============ -->
     <section class="view" id="view-talk">
       <div class="page-hero">
         <div style="position:relative;z-index:1">
-          <div class="eyebrow">LIVE TALK · 수다 마방</div>
-          <h2>수다 마방</h2>
+          <div class="eyebrow">LIVE TALK · 레드마 라운지</div>
+          <h2>레드마 라운지</h2>
           <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다.</p>
         </div>
         <div class="ph-stats">
@@ -5290,7 +5290,7 @@ body::before{
             <span class="brand-sub">레이스픽 전문</span>
           </span>
         </button>
-        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 AI · 레드마 예상지 · 수다 마방.</p>
+        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · 퀀트매니저 · 전문위원 · 일경 AI · 레드마 예상지 · 레드마 라운지.</p>
         <div class="f-tags"><span class="badge b-data">⚡ AI 전개 분석</span><span class="badge b-gray">4경주 기준</span></div>
       </div>
       <div class="f-col">
@@ -5300,7 +5300,7 @@ body::before{
         <button class="f-link" onclick="goView('expert')">전문위원</button>
         <button class="f-link" onclick="goView('japan')">일경 AI</button>
         <button class="f-link" onclick="goView('live')">레드마 예상지</button>
-        <button class="f-link" onclick="goView('talk')">수다 마방</button>
+        <button class="f-link" onclick="goView('talk')">레드마 라운지</button>
       </div>
       <div class="f-col">
         <h5>이용 안내</h5>
@@ -5340,7 +5340,7 @@ body::before{
       <button class="side-btn" data-atab="2" onclick="switchAdminTab(2)"><span class="num">02</span>🏆 매니저·전문위원</button>
       <button class="side-btn" data-atab="3" onclick="switchAdminTab(3)"><span class="num">03</span>👥 회원·구독</button>
       <button class="side-btn" data-atab="4" onclick="switchAdminTab(4)"><span class="num">04</span>📰 보드판·공지</button>
-      <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">05</span>💬 수다 마방·신고</button>
+      <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">05</span>💬 레드마 라운지·신고</button>
       <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">06</span>📞 전화 픽 (T-8)</button>
       <button class="side-btn" data-atab="9" onclick="adminAiBtnClick()" aria-controls="aiSubNav" aria-expanded="false"><span class="num">🤖</span>레드마 AI 분석<span class="ai-tree-chev" id="aiTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="aiSubNav" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
@@ -5739,12 +5739,12 @@ body::before{
         </div>
       </section>
 
-      <!-- ===== ⑤ 수다 마방·신고 관리 ===== -->
+      <!-- ===== ⑤ 레드마 라운지·신고 관리 ===== -->
       <section class="atab" id="atab-5">
         <div class="a-head">
           <div>
-            <h2>⑤ 수다 마방·신고 관리</h2>
-            <p>수다 마방 채팅을 모니터링하고 숨김·차단·삭제 처리합니다. 조치는 즉시 DB에 저장되어 공개 라운지에 반영됩니다.</p>
+            <h2>⑤ 레드마 라운지·신고 관리</h2>
+            <p>레드마 라운지 채팅을 모니터링하고 숨김·차단·삭제 처리합니다. 조치는 즉시 DB에 저장되어 공개 라운지에 반영됩니다.</p>
           </div>
           <div class="a-head-actions">
             <button class="btn btn-dark btn-sm" onclick="demoToast('신고 내역 CSV 내보내기는 아직 준비 중입니다.')">⬇ 신고 내역</button>
@@ -5762,7 +5762,7 @@ body::before{
           <div class="panel-head">
             <div>
               <div class="panel-title">🚩 신고함 <span class="badge b-rej" id="adminReportCount">0 대기</span></div>
-              <div class="panel-sub">수다 마방에서 접수된 신고 내역 — 처리 완료 · 글 숨김까지 즉시 반영됩니다</div>
+              <div class="panel-sub">레드마 라운지에서 접수된 신고 내역 — 처리 완료 · 글 숨김까지 즉시 반영됩니다</div>
             </div>
             <div class="chip-row" id="adminReportFilter">
               <button class="chip active" data-rf="all" onclick="setAdminReportFilter('all')">전체</button>
@@ -5937,7 +5937,7 @@ body::before{
             <ul class="gd-ul">
             <li><strong>왼쪽 사이드바(관리 메뉴)</strong> — 8개:</li>
             </li></ul>
-            <p class="gd-p">- <span class="gd-ui">01 🎯 픽 관리</span><br>- <span class="gd-ui">02 🏆 매니저·전문위원</span><br>- <span class="gd-ui">03 👥 회원·구독</span><br>- <span class="gd-ui">04 📰 보드판·공지</span><br>- <span class="gd-ui">05 💬 수다 마방·신고</span><br>- <span class="gd-ui">06 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">📘 사용 설명서</span> (지금 보고 있는 이 설명서가 콘솔 안에 그대로 나옵니다)<br>- <span class="gd-ui">🔑 아이디 개설하기</span> (테스트 기간에 로그인할 아이디를 관리자가 직접 개설 · 정지 · 삭제합니다)</p>
+            <p class="gd-p">- <span class="gd-ui">01 🎯 픽 관리</span><br>- <span class="gd-ui">02 🏆 매니저·전문위원</span><br>- <span class="gd-ui">03 👥 회원·구독</span><br>- <span class="gd-ui">04 📰 보드판·공지</span><br>- <span class="gd-ui">05 💬 레드마 라운지·신고</span><br>- <span class="gd-ui">06 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">📘 사용 설명서</span> (지금 보고 있는 이 설명서가 콘솔 안에 그대로 나옵니다)<br>- <span class="gd-ui">🔑 아이디 개설하기</span> (테스트 기간에 로그인할 아이디를 관리자가 직접 개설 · 정지 · 삭제합니다)</p>
             <ul class="gd-ul">
             <li><strong>위쪽 맨줄</strong> — 왼쪽에 <strong>← 사이트로 돌아가기</strong> 와 "ADMIN 콘솔", 오른쪽에 <span class="gd-ui">⚡ 실시간 반영</span> 표시, 관리자 이름, <strong>☀️ 라이트 / 🌙 다크</strong> 버튼, 관리자 아이콘이 있습니다.</li>
             <li>공개 사이트에서 바꾼 내용은 <strong>저장하는 순간 바로</strong> 공개 사이트에 반영됩니다. 공개 사이트를 새로고침하면 확실히 확인할 수 있습니다.</li>
@@ -6075,13 +6075,13 @@ body::before{
             <li>공개 사이트 첫 화면 <strong>이용권 안내 줄</strong> 과 경주 카드를 눌렀을 때 나오는 <strong>패스 선택 창</strong> 의 가격이 바뀝니다.</li>
             </li></ol>
             <hr class="gd-sep">
-            <h3 class="gd-h">6. 05 수다 마방·신고 — 채팅 숨김·차단·삭제</h3>
+            <h3 class="gd-h">6. 05 레드마 라운지·신고 — 채팅 숨김·차단·삭제</h3>
             <h4 class="gd-h4">6-1. 어디에 있나요?</h4>
-            <p class="gd-p">왼쪽 메뉴 <strong>05 💬 수다 마방·신고</strong> 입니다. 맨 위 숫자 카드: <strong>라운지 전체 메시지 · 공개 메시지 · 신고 접수 · 차단 회원</strong>.</p>
+            <p class="gd-p">왼쪽 메뉴 <strong>05 💬 레드마 라운지·신고</strong> 입니다. 맨 위 숫자 카드: <strong>라운지 전체 메시지 · 공개 메시지 · 신고 접수 · 차단 회원</strong>.</p>
             <h4 class="gd-h4">6-2. 메시지 숨기기 / 되살리기</h4>
             <ol class="gd-ol">
             <li><strong>전체 · 신고 있음 · 숨김됨</strong> 칩으로 목록을 고릅니다.</li>
-            <li>그 줄 <strong>조치</strong> 칸의 <strong>숨김</strong> 을 누르면 공개 사이트 <strong>수다 마방</strong> 에서 그 메시지가 바로 사라집니다.</li>
+            <li>그 줄 <strong>조치</strong> 칸의 <strong>숨김</strong> 을 누르면 공개 사이트 <strong>레드마 라운지</strong>에서 그 메시지가 바로 사라집니다.</li>
             <li>다시 보이게 하려면 <strong>해제</strong> 를 누릅니다. (상태가 <span class="gd-ui">숨김됨</span> 으로 바뀝니다)</li>
             </li></ol>
             <h4 class="gd-h4">6-3. 작성자 차단 / 차단 해제</h4>
@@ -6125,7 +6125,7 @@ body::before{
             <li>☐ <strong>전문위원 픽</strong> 을 바꿨다면 → 구독한 계정으로 <strong>전문위원</strong> 화면 확인</li>
             <li>☐ <strong>구독 회수</strong> 를 했다면 → 그 회원 화면에서 해당 픽이 다시 잠겼는지 확인</li>
             <li>☐ <strong>시작 팝업·패스 가격표·보드판</strong> 을 바꿨다면 → 공개 사이트를 새로고침(팝업은 새 창)해서 확인</li>
-            <li>☐ <strong>채팅 숨김·차단·삭제</strong> 를 했다면 → 공개 사이트 <strong>수다 마방</strong> 에서 확인</li>
+            <li>☐ <strong>채팅 숨김·차단·삭제</strong> 를 했다면 → 공개 사이트 <strong>레드마 라운지</strong>에서 확인</li>
             <li>☐ <strong>전화 픽 문구</strong> 를 저장했다면 → 아래 저장 목록에 카드가 생겼는지 확인</li>
             <li>☐ 작업이 끝나면 오른쪽 위 내 닉네임 → <strong>로그아웃</strong></li>
             </li></ol>
@@ -6928,7 +6928,7 @@ body::before{
           <div class="panel-head">
             <div>
               <div class="panel-title">③ 세부 핫스팟</div>
-              <div class="panel-sub">예상지 내부 탭 · 수다 마방 활동 · 이용 안내 이탈 포인트</div>
+              <div class="panel-sub">예상지 내부 탭 · 레드마 라운지 활동 · 이용 안내 이탈 포인트</div>
             </div>
             <span class="badge b-gray rd-mode-tag" data-kind="data">실시간 집계</span>
           </div>
@@ -6939,7 +6939,7 @@ body::before{
                 <div class="rd-hot-bars" id="rdPaperTabs"></div>
               </div>
               <div class="rd-hot-card">
-                <div class="rd-hot-h">💬 수다 마방 활동 <span class="rd-hot-total" id="rdTalkTotal">–</span></div>
+                <div class="rd-hot-h">💬 레드마 라운지 활동 <span class="rd-hot-total" id="rdTalkTotal">–</span></div>
                 <div class="rd-hot-bars" id="rdTalkAct"></div>
               </div>
             </div>
@@ -7019,7 +7019,7 @@ body::before{
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- ===== 수다 마방 신고 사유 모달 ===== -->
+<!-- ===== 레드마 라운지 신고 사유 모달 ===== -->
 <div class="race-modal report-modal" id="chatReportModal" role="dialog" aria-modal="true" aria-labelledby="crTitle" hidden>
   <div class="rm-card" id="chatReportCard">
     <button type="button" class="rm-close" id="chatReportClose" onclick="closeChatReport()" aria-label="신고 창 닫기 (Esc)">✕</button>
@@ -7051,14 +7051,14 @@ body::before{
       <div class="gd-wrap">
 <h2 class="gd-title">레드마 AI 이용 안내 (사용자 매뉴얼)</h2>
 <p class="gd-p">이 안내서는 redmaai.com에 처음 오신 분도 그대로 따라 할 수 있게, 쉬운 말로 차근차근 적었습니다. 화면에서 <strong>어디에 있나요? → 뭘 누르나요? → 어떻게 바뀌나요?</strong> 순서로만 설명합니다. 각 설명 아래에는 실제 화면 그림과 번호 표시(<strong>① ② ③</strong>)를 넣었으니, 그림에서 같은 번호를 찾아보세요. 그림을 누르면 원본 크기로 크게 볼 수도 있습니다.</p>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 수다 마방)</figcaption></figure>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/01-header.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/01-header.webp" alt="상단 헤더 한눈에 보기 — ① 로고 ② 이용 안내 ③ 로그인·회원가입 ④ 라이트·다크 ⑤ 메뉴 6개" width="960" height="118" loading="lazy" decoding="async"></a><figcaption><b>①</b> 레드마 AI 로고(누르면 새로고침) · <b>②</b> 📖 이용 안내 · <b>③</b> 👤 로그인 / 회원가입 · <b>④</b> ☀️ 라이트 / 🌙 다크 · <b>⑤</b> 메뉴 6개 (레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지)</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">1. 화면 전체 모습 한눈에 보기</h3>
 <p class="gd-p">사이트에 들어오면 맨 위에 <strong>상단 헤더(머리글)</strong> 가 있고, 그 아래로 큰 보드판과 경주 카드들이 이어집니다.</p>
 <h4 class="gd-h4">상단 헤더 — 왼쪽부터</h4>
 <ol class="gd-ol">
 <li><strong>레드마 AI 로고(그림 + 글자)</strong> — 누르면 화면이 새로고침됩니다. (맨 앞의 두 사슴·산타 썰매 그림도 같은 역할)</li>
-<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>일경 AI</strong> : 일본 경마 12개 구장 추천 마번</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>예상지</strong> : 마사회 교차경주 신문형 무료 예상지</li><li><strong>분석 랭킹</strong> : 전문위원 순 · 정보 사이트 순 · 퀀트 매니저 순 랭킹 대조</li><li><strong>수다 마방</strong> : 통합 라운지 실시간 채팅</li></ul></li>
+<li><strong>메뉴 6개</strong> — 가운데에 나란히 있습니다.<ul class="gd-ul gd-sub"><li><strong>레드마AI</strong> : 오늘의 경주 카드와 AI 추천 마번 (첫 화면)</li><li><strong>일경 AI</strong> : 일본 경마 12개 구장 추천 마번</li><li><strong>퀀트매니저</strong> : 퀀트 매니저 30명 순위표</li><li><strong>예상지</strong> : 마사회 교차경주 신문형 무료 예상지</li><li><strong>분석 랭킹</strong> : 전문위원 순 · 정보 사이트 순 · 퀀트 매니저 순 랭킹 대조</li><li><strong>레드마 라운지</strong> : 통합 라운지 실시간 채팅</li></ul></li>
 </li></ol>
 <h4 class="gd-h4">상단 헤더 — 오른쪽 버튼 (왼쪽부터)</h4>
 <ol class="gd-ol">
@@ -7169,16 +7169,16 @@ body::before{
 </li></ol>
 <figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/06-quant-live.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/06-quant-live.webp" alt="레드마 예상지 화면 — ① 실시간 라이브·녹화 영상 칩 ② 큰 영상 재생 버튼 ③ 진행 중인 라이브 목록" width="960" height="689" loading="lazy" decoding="async"></a><figcaption><b>①</b> 오른쪽 위 칩에서 🔴 실시간 라이브 / 🎬 녹화 영상 전환 · <b>②</b> 큰 영상 가운데 ▶ 를 누르면 재생, 다시 누르면 멈춤 · <b>③</b> 오른쪽 진행 중인 라이브 목록에서 다른 방송을 누르면 그 방송으로 바뀝니다</figcaption></figure>
 <hr class="gd-sep">
-<h3 class="gd-h">9. 수다 마방 (통합 라운지) — 실시간 채팅</h3>
+<h3 class="gd-h">9. 레드마 라운지 (통합 라운지) — 실시간 채팅</h3>
 <ol class="gd-ol">
-<li>메뉴에서 <strong>수다 마방</strong> 을 누릅니다.</li>
+<li>메뉴에서 <strong>레드마 라운지</strong>를 누릅니다.</li>
 <li>서울·부경·제주·영천의 메시지가 <strong>한 방</strong>에 시간순으로 모여 있습니다. 메시지마다 작성자, 배지(회원/고수/새싹), 구장 배지, 시간이 표시됩니다.</li>
 <li>맨 아래 <strong>입력칸(메시지를 입력해 보세요)</strong> 에 글을 쓰고 <strong>Enter</strong>(모바일은 키보드의 보내기/완료)를 누르면 올라갑니다. (로그인 필요)</li>
 <li>메시지의 <strong>👍 숫자 버튼</strong> 을 누르면 좋아요가 하나 올라가고, 다시 누르면 취소됩니다. (로그인 필요)</li>
 <li>다른 사람이 새로 쓴 글·좋아요는 새로고침하지 않아도 바로 나타납니다.</li>
 <li>라운지는 실시간으로 저장되는 공개 라운지입니다. 광고·욕설·불법 사이트 유도 글은 자동 숨김 처리됩니다.</li>
 </li></ol>
-<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/07-lounge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/07-lounge.webp" alt="수다 마방 통합 라운지 — ① 실시간 채팅 목록 ② 메시지 입력칸과 전송 버튼" width="960" height="532" loading="lazy" decoding="async"></a><figcaption><b>①</b> 통합 라운지 — 메시지·작성자·배지·👍 좋아요가 한 줄씩 · <b>②</b> 맨 아래 입력칸에 글을 쓰고 Enter(모바일은 전송 버튼) — 로그인 후 작성됩니다</figcaption></figure>
+<figure class="guide-fig"><a class="guide-fig-zoom" href="assets/guide/07-lounge.webp" target="_blank" rel="noopener" title="눌러서 크게 보기" aria-label="그림 크게 보기"><img src="assets/guide/07-lounge.webp" alt="레드마 라운지 통합 라운지 — ① 실시간 채팅 목록 ② 메시지 입력칸과 전송 버튼" width="960" height="532" loading="lazy" decoding="async"></a><figcaption><b>①</b> 통합 라운지 — 메시지·작성자·배지·👍 좋아요가 한 줄씩 · <b>②</b> 맨 아래 입력칸에 글을 쓰고 Enter(모바일은 전송 버튼) — 로그인 후 작성됩니다</figcaption></figure>
 <hr class="gd-sep">
 <h3 class="gd-h">10. 시작 팝업 안내</h3>
 <ol class="gd-ol">
@@ -8810,7 +8810,7 @@ function badgeClass(b){
 function talkAll(){
   return (SUPA.loungeRows || []).slice().sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : (Number(a.id) - Number(b.id))));
 }
-/* ---------- 수다 마방: 스크롤 맨 아래(최신글) 시작 · 하단 고정 ---------- */
+/* ---------- 레드마 라운지: 스크롤 맨 아래(최신글) 시작 · 하단 고정 ---------- */
 var CHAT_STICK_PX = 60;
 var chatStickBottom = true;
 function chatNearBottom(el){
@@ -8841,7 +8841,7 @@ function chatTimeLabel(m){
     return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   }catch(e){ return ''; }
 }
-/* ---------- 수다 마방: 답글(인용 + ↳ 화살표) 기능 ---------- */
+/* ---------- 레드마 라운지: 답글(인용 + ↳ 화살표) 기능 ---------- */
 var chatReplyTarget = null;
 var chatReplyGuideTimer = null;
 var chatMentionRe = /^@([^\s@]+)(?:\s+([\s\S]*))?$/;
@@ -9052,7 +9052,7 @@ function renderChat(){
     chatStickBottom = false;
   }
 }
-/* ---------- 수다 마방: ♡ 하트 좋아요 + 펑 터지는 하트 액션 ----------
+/* ---------- 레드마 라운지: ♡ 하트 좋아요 + 펑 터지는 하트 액션 ----------
    · 시간 앞 ♡ 버튼과 하단 👍 버튼은 같은 좋아요 상태(SUPA.myLikes + row.likes)를 공유한다.
    · 클릭 즉시 낙관적으로 UI를 바꾸고(하트 채움 + 숫자 +1 + 통통 바운스 + 미니 하트 펑),
      기존 redma_toggle_like RPC 결과로 맞춘다. 실패하면 원래대로 되돌린다.
@@ -9178,7 +9178,7 @@ async function likeChat(id, btn, ev){
     demoToast('⚠️ 좋아요 실패: ' + (e.message || e));
   }finally{ chatLikeBusy[num] = false; }
 }
-/* ---------- 수다 마방: 🔥 인기글 랭킹 (좋아요 많은 순 TOP 3) ---------- */
+/* ---------- 레드마 라운지: 🔥 인기글 랭킹 (좋아요 많은 순 TOP 3) ---------- */
 function chatRankTop(n){
   var rows = talkAll().filter(function(m){ return (Number(m.likes) || 0) > 0; });
   rows.sort(function(a, b){
@@ -9285,7 +9285,7 @@ async function sendReplyChat(){
   await submitChatMessage(body, target);
 }
 async function submitChatMessage(body, replyTarget){
-  if(!SUPA.session){ openAuth('login', '수다 마방 채팅은 로그인 후 작성할 수 있습니다.'); return; }
+  if(!SUPA.session){ openAuth('login', '레드마 라운지 채팅은 로그인 후 작성할 수 있습니다.'); return; }
   if(chatSending) return;
   chatSending = true;
   const input = $('#chatInput');
@@ -9308,7 +9308,7 @@ async function submitChatMessage(body, replyTarget){
   finally{ chatSending = false; if(replyBtn) replyBtn.disabled = false; }
 }
 
-/* ---------- 수다 마방: 🚩 메시지 신고 버튼 + 신고 사유 모달 ----------
+/* ---------- 레드마 라운지: 🚩 메시지 신고 버튼 + 신고 사유 모달 ----------
    · redma_lounge_reports(message_id, reporter_id, target_nick, reason, note, status, created_at)에 INSERT.
    · 이미 신고한 글은 SUPA.myReports + unique(message_id, reporter_id) 로 중복을 막는다.
    · 본인 글에는 신고 버튼을 숨긴다. 비로그인 클릭은 로그인 안내. */
@@ -9373,7 +9373,7 @@ function renderChatReportModal(){
     return '<button type="button" class="cr-reason" role="radio" aria-checked="false" data-reason="' + escHTML(r) + '" onclick="selectChatReportReason(this, event)"><span class="cr-radio" aria-hidden="true"></span><span>' + escHTML(r) + '</span></button>';
   }).join('');
   box.innerHTML =
-    '<div class="cr-head"><div class="cr-eyebrow"><span aria-hidden="true">🚩</span> 신고 접수 · 수다 마방</div>' +
+    '<div class="cr-head"><div class="cr-eyebrow"><span aria-hidden="true">🚩</span> 신고 접수 · 레드마 라운지</div>' +
       '<h2 class="cr-title" id="crTitle">이 글을 신고하시겠어요?</h2>' +
       '<p class="cr-sub">운영자가 신고 내용을 확인한 뒤 숨김·차단 등을 처리합니다.</p></div>' +
     '<div class="cr-body">' +
@@ -15177,7 +15177,7 @@ var RADAR_LIVE = {state:'idle', total:0, data:null, loadedAt:null, error:null};
 var RADAR_SRC_WORD = '실시간 집계';
 var RADAR_MENUS = [
   {key:'paper', name:'예상지', icon:'📰', color:'#FF3D64'},
-  {key:'talk', name:'수다 마방', icon:'💬', color:'#F5B942'},
+  {key:'talk', name:'레드마 라운지', icon:'💬', color:'#F5B942'},
   {key:'rank', name:'분석 랭킹', icon:'📊', color:'#60A5FA'},
   {key:'jp', name:'일경 AI', icon:'🇯🇵', color:'#2DD4BF'},
   {key:'quant', name:'퀀트매니저', icon:'🏆', color:'#A78BFA'},
@@ -15479,8 +15479,8 @@ function radarHint(m, period, device){
     var fm = falling.menu, fText, fEv;
     if(fm.key === 'talk'){
       var replyShare = m.clicks[1] ? m.talkAct[0] / m.clicks[1] * 100 : 0;
-      fText = fm.icon + ' 수다 마방 클릭이 ' + dl + ' ' + radarSigned(falling.pct) + ' 줄었습니다 — 가장 많이 누르는 답글 버튼(' + replyShare.toFixed(1) + '%)을 목록 위에 더 눈에 띄게 배치해 보세요.';
-      fEv = '근거 · 수다 마방 ' + radarNum(falling.cur) + '클릭 (' + pw + ' ' + radarNum(falling.prev) + ' → ' + radarSigned(falling.pct) + ') · 답글 ' + radarNum(m.talkAct[0]) + ' / 좋아요 ' + radarNum(m.talkAct[1]) + ' / 메시지 ' + radarNum(m.talkAct[2]);
+      fText = fm.icon + ' 레드마 라운지 클릭이 ' + dl + ' ' + radarSigned(falling.pct) + ' 줄었습니다 — 가장 많이 누르는 답글 버튼(' + replyShare.toFixed(1) + '%)을 목록 위에 더 눈에 띄게 배치해 보세요.';
+      fEv = '근거 · 레드마 라운지 ' + radarNum(falling.cur) + '클릭 (' + pw + ' ' + radarNum(falling.prev) + ' → ' + radarSigned(falling.pct) + ') · 답글 ' + radarNum(m.talkAct[0]) + ' / 좋아요 ' + radarNum(m.talkAct[1]) + ' / 메시지 ' + radarNum(m.talkAct[2]);
     } else {
       fText = fm.icon + ' ' + fm.name + ' 클릭이 ' + dl + ' ' + radarSigned(falling.pct) + ' 줄었습니다 — ' + fm.name + ' 첫 화면 진입 버튼과 안내를 먼저 손보세요.';
       fEv = '근거 · ' + fm.name + ' ' + radarNum(falling.cur) + '클릭 (' + pw + ' ' + radarNum(falling.prev) + ' → ' + radarSigned(falling.pct) + ')';
@@ -15600,7 +15600,7 @@ function radarRender(){
   /* ③ 세부 핫스팟 */
   radarSetText('rdPaperTotal', '예상지 ' + radarNum(m.clicks[0]) + '클릭 기준');
   radarSetHtml('rdPaperTabs', radarHotBars(m.paperTabs, ['전체','마사회 교차경주','부경','제주']));
-  radarSetText('rdTalkTotal', '수다 마방 ' + radarNum(m.clicks[1]) + '클릭 기준');
+  radarSetText('rdTalkTotal', '레드마 라운지 ' + radarNum(m.clicks[1]) + '클릭 기준');
   radarSetHtml('rdTalkAct', radarHotBars(m.talkAct, ['답글','좋아요','메시지']));
   radarSetText('rdGuideTotal', '이용 안내 연 사람 ' + radarNum(m.guideReach[0]) + '명 기준');
   var gs = radarGuideStats(m);
