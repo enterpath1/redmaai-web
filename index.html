@@ -10547,7 +10547,7 @@ function selectChatReplyTarget(id){
   if(!user) return;
   const raw = row.body != null ? row.body : (row.text || '');
   const q = parseChatQuote(raw);
-  chatReplyTarget = { id: row.id, user: user, text: q ? q.text : raw };
+  chatReplyTarget = { id: row.id, user: user, text: q ? q.text : raw, room: (typeof window.loungeRoomCode === 'function') ? window.loungeRoomCode() : 'KRA' };
   applyReplyMentionToInput(user);
   clearChatReplyGuide();
   renderChatReplyUi();
@@ -10870,6 +10870,12 @@ async function sendReplyChat(){
 }
 async function submitChatMessage(body, replyTarget){
   if(!SUPA.session){ openAuth('login', '레드마 라운지 채팅은 로그인 후 작성할 수 있습니다.'); return; }
+  /* 현재 보고 있는 채팅방(KRA / JRA) — DB redma_lounge_messages.room 에 그대로 저장한다 */
+  const roomCode = (typeof window.loungeRoomCode === 'function') ? window.loungeRoomCode() : 'KRA';
+  if(replyTarget && replyTarget.room && replyTarget.room !== roomCode){
+    demoToast('⚠️ 다른 채팅방의 글에는 답글을 달 수 없습니다.');
+    chatReplyTarget = null; renderChatReplyUi(); return;
+  }
   if(chatSending) return;
   chatSending = true;
   const input = $('#chatInput');
@@ -10877,7 +10883,7 @@ async function submitChatMessage(body, replyTarget){
   if(replyBtn) replyBtn.disabled = true;
   try{
     const nick = chatOwnNickname();
-    const data = await insertLoungeMessage({ room: '', author_id: SUPA.session.user.id, author_name: nick, badge: '회원', body: body });
+    const data = await insertLoungeMessage({ room: roomCode, author_id: SUPA.session.user.id, author_name: nick, badge: '회원', body: body });
     if(data){
       const mapped = (typeof supaMapLounge === 'function') ? supaMapLounge(data) : data;
       if(!(SUPA.loungeRows || []).some(m => Number(m.id) === Number(mapped.id))) SUPA.loungeRows.push(mapped);
@@ -15980,9 +15986,13 @@ SUPA.unlockedExperts = (SUPA.unlockedExperts instanceof Set) ? SUPA.unlockedExpe
 SUPA.unlockedRaces = (SUPA.unlockedRaces instanceof Set) ? SUPA.unlockedRaces : new Set();
 SUPA.refreshAccess = function(){ return supaRefreshAccess(); };
 
+/* DB room 컬럼 정규화 — 'JRA' 만 JRA 방, 그 밖(NULL·빈값·국내 경마장 이름)은 모두 KRA 방 */
+function supaNormLoungeRoom(v){
+  return String(v == null ? '' : v).trim().toUpperCase() === 'JRA' ? 'JRA' : 'KRA';
+}
 function supaMapLounge(row){
   return {
-    id: row.id, room: row.room, author_id: row.author_id, author_name: row.author_name,
+    id: row.id, room: supaNormLoungeRoom(row.room), author_id: row.author_id, author_name: row.author_name,
     badge: row.badge, body: row.body, reply_user: row.reply_user, reply_body: row.reply_body,
     reply_time: row.reply_time, posted_at: row.posted_at, time_label: row.time_label,
     likes: row.likes, state: row.state, reports: row.reports, created_at: row.created_at,
@@ -16194,7 +16204,7 @@ async function supaLoadPublicData(){
 }
 async function supaLoadLounge(){
   if(!sb) return;
-  const { data, error } = await sb.from('redma_lounge_messages').select('*').eq('state', 'normal').order('posted_at', { ascending: true }).order('id', { ascending: true });
+  const { data, error } = await sb.from('redma_lounge_messages').select('*').eq('state', 'normal').in('room', ['KRA', 'JRA']).order('posted_at', { ascending: true }).order('id', { ascending: true });
   if(error){ console.warn(error); return; }
   SUPA.loungeRows = (data || []).map(supaMapLounge);
   renderChat();
@@ -20421,10 +20431,10 @@ function toggleLoungeMax(ev){
   if(talkNow && talkNow.classList.contains('active')) playLoungeStageIntro();
 })();
 
-/* ============ 레드마 라운지 · KRA / JRA 채팅방 전환 (UI 전용, 2026-12-27) ============
+/* ============ 레드마 라운지 · KRA / JRA 채팅방 (DB room 컬럼 실분리, 2026-12-27) ============
    · 히어로의 KRA·JRA 필을 누르면 오른쪽 채팅 카드(최대화 팝업 포함) 제목이 💬 KRA ↔ 💬 JRA 로 바뀐다.
-   · DB 스키마는 그대로 — 기존 메시지(room 없음/국내 경마장)는 모두 KRA 방,
-     room === 'JRA' 인 행만 JRA 방(지금은 없음 → 가짜 메시지 없이 안내 문구만). */
+   · redma_lounge_messages.room 컬럼에 'KRA' / 'JRA' 를 저장하고, 로드·표시·답글·실시간 모두 그 방 행만 다룬다.
+     (기존 NULL·빈값·국내 경마장 이름 행은 모두 KRA 방으로 정규화) */
 (function(){
   var ROOMS = { kra: { label: 'KRA' }, jra: { label: 'JRA' } };
   var room = 'kra';
@@ -20477,6 +20487,7 @@ function toggleLoungeMax(ev){
   }
   window.loungeRoomOf = roomOf;
   window.loungeGetRoom = function(){ return room; };
+  window.loungeRoomCode = function(){ return room === 'jra' ? 'JRA' : 'KRA'; };
   window.loungeSetRoom = function(next){
     next = (next === 'jra') ? 'jra' : 'kra';
     var changed = (next !== room);
