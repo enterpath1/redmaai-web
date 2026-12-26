@@ -18783,7 +18783,7 @@ html.lounge-max-lock body{position:fixed;left:0;right:0;top:var(--lounge-lock-to
 .lounge-intro-overlay.is-playing .li-trace{animation:liTrace .7s cubic-bezier(.55,.06,.32,1) both}
 .lounge-intro-overlay.is-playing .li-logo{animation:liLogoIn .62s cubic-bezier(.3,.25,.35,1) .06s both,liLogoGlow .5s ease-out .65s both}
 .lounge-intro-overlay.is-playing .li-sub{animation:liSubIn .34s ease .62s both}
-.lounge-intro-overlay.is-leaving{pointer-events:none;animation:loungeIntroOut .35s ease forwards}
+.lounge-intro-overlay.is-leaving{pointer-events:none;animation:loungeIntroOut .4s ease forwards}
 @keyframes liTrace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes liLogoIn{from{opacity:0;transform:scale(.90)}to{opacity:1;transform:scale(1)}}
 @keyframes liLogoGlow{from{filter:drop-shadow(0 0 0 rgba(212,175,55,0))}to{filter:drop-shadow(0 0 12px rgba(212,175,55,.5)) drop-shadow(0 0 3px rgba(245,197,66,.4))}}
@@ -18907,7 +18907,7 @@ function toggleLoungeMax(ev){
 (function(){
   var OVERLAY = document.getElementById('loungeIntroOverlay');
   if(!OVERLAY) return;
-  var OUT_AT = 1300, END_AT = 1650;   /* 0.0~0.7 윤곽 드로잉+로고 등장 · 0.7~1.3 선명 + 부제 · 1.3~1.65 페이드아웃 */
+  var OUT_AT = 2000, END_AT = 2400;   /* 0.0~0.7 윤곽 드로잉+로고 등장 · 0.7~2.0 선명 + 부제 · 2.0~2.4 페이드아웃 */
   var tOut = null, tEnd = null;
   function clearIntroTimers(){
     if(tOut){ clearTimeout(tOut); tOut = null; }
