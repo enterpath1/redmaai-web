@@ -4838,6 +4838,92 @@ body::before{
   .qa-submit{font-size:16px;padding:13px 14px}
   .qa-field input,.qa-field select,.qa-field textarea{font-size:16px}
 }
+
+/* ===== 💡 픽 관리 — 경주별 추천 이유 아코디언 (2026-12-27) ===== */
+#pickReasonAllBtn{font-weight:800}
+#pickReasonAllBtn[hidden]{display:none}
+#pickReasonAllBtn:disabled{opacity:.5;cursor:not-allowed}
+#pickReasonAllBtn[aria-expanded="false"]{
+  background:linear-gradient(180deg,rgba(245,185,66,.24) 0%,rgba(217,154,31,.16) 100%);
+  border-color:rgba(245,185,66,.58);color:var(--gold-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(120,80,0,.40), 0 2px 0 rgba(3,6,12,.85), 0 3px 5px rgba(0,0,0,.30);
+}
+#pickReasonAllBtn[aria-expanded="false"]:hover{filter:brightness(1.08);border-color:rgba(245,185,66,.88)}
+#pickReasonAllBtn[aria-expanded="true"]{
+  background:linear-gradient(180deg,#FFE08A 0%,#F5B942 48%,#D99A1F 100%);
+  border-color:#A4690A;color:#1B1303;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -2px 0 rgba(150,90,0,.50), 0 2px 0 #7E5308, 0 3px 5px rgba(0,0,0,.30);
+}
+[data-theme="light"] #pickReasonAllBtn[aria-expanded="false"]{
+  background:linear-gradient(180deg,#FFFBEB 0%,#FEF3C7 100%);
+  border-color:rgba(180,83,9,.50);color:#92400E;
+  box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(180,83,9,.12), 0 2px 0 rgba(180,83,9,.30), 0 3px 5px rgba(15,23,42,.08);
+}
+[data-theme="light"] #pickReasonAllBtn[aria-expanded="false"]:hover{background:linear-gradient(180deg,#FFFFFF 0%,#FEF3C7 100%);color:#78350F}
+[data-theme="light"] #pickReasonAllBtn[aria-expanded="true"]{
+  background:linear-gradient(180deg,#FFE08A 0%,#F5B942 48%,#D99A1F 100%);
+  border-color:#A4690A;color:#1B1303;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 -2px 0 rgba(150,90,0,.35), 0 2px 0 rgba(126,83,8,.70), 0 3px 5px rgba(15,23,42,.10);
+}
+
+/* 경주 줄 안 💡 이유 버튼 */
+.pick-reason-btn{
+  display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:4px 7px;
+  border-radius:999px;border:1px solid rgba(245,185,66,.50);
+  background:rgba(245,185,66,.12);color:#FCD34D;
+  font-size:12.5px;font-weight:800;line-height:1.15;white-space:nowrap;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.pick-reason-btn:hover{background:rgba(245,185,66,.24);border-color:rgba(245,185,66,.85);color:#FDE68A}
+.pick-reason-btn[aria-expanded="true"]{background:linear-gradient(180deg,#FFE08A 0%,#F5B942 55%,#D99A1F 100%);border-color:#A4690A;color:#1B1303}
+[data-theme="light"] .pick-reason-btn{background:#FFFBEB;color:#92400E;border-color:rgba(180,83,9,.45)}
+[data-theme="light"] .pick-reason-btn:hover{background:#FEF3C7;color:#78350F;border-color:rgba(180,83,9,.75)}
+[data-theme="light"] .pick-reason-btn[aria-expanded="true"]{background:linear-gradient(180deg,#FFE08A 0%,#F5B942 100%);border-color:#A4690A;color:#1B1303}
+
+/* 펼침 아코디언 줄 */
+#pickTable tr.pick-reason-row > td{padding:0!important;white-space:normal;background:rgba(245,185,66,.055);border-bottom:1px solid rgba(245,185,66,.28)}
+#pickTable tbody tr.pick-reason-row:hover{background:transparent}
+[data-theme="light"] #pickTable tr.pick-reason-row > td{background:#FFFDF5;border-bottom-color:rgba(180,83,9,.30)}
+.pick-reason-panel{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;padding:11px 14px 12px;animation:prIn .22s ease}
+@keyframes prIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pr-empty{font-size:14px;font-weight:700;color:var(--muted);padding:2px 0}
+.pr-block{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 9px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+[data-theme="light"] .pr-block{background:#FFFFFF;border-color:rgba(15,23,42,.12);box-shadow:0 1px 0 rgba(15,23,42,.04)}
+.pr-h{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pr-margin{font-size:12.5px;font-weight:700;color:var(--dim);padding-left:6px;border-left:1px solid var(--line);white-space:nowrap}
+.pr-margin b{color:var(--gold-2);font-weight:900;font-variant-numeric:tabular-nums}
+.pr-ranks{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px}
+.pr-rank{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 4px;border-radius:999px;background:rgba(148,163,184,.10);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--text);white-space:nowrap}
+.pr-rank.r1{background:rgba(245,185,66,.16);border-color:rgba(245,185,66,.55)}
+[data-theme="light"] .pr-rank{background:#F8FAFC}
+[data-theme="light"] .pr-rank.r1{background:#FFF3D1;border-color:rgba(180,83,9,.45)}
+.pr-rk{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:12px;font-weight:900;background:rgba(148,163,184,.28);color:#E2E8F0;flex-shrink:0}
+.pr-rank.r1 .pr-rk{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303}
+.pr-rank.r2 .pr-rk{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:#0F172A}
+.pr-rank.r3 .pr-rk{background:linear-gradient(135deg,#FDBA74,#C2410C);color:#1F1300}
+[data-theme="light"] .pr-rk{background:#E2E8F0;color:#334155}
+[data-theme="light"] .pr-rank.r1 .pr-rk{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303}
+[data-theme="light"] .pr-rank.r2 .pr-rk{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:#0F172A}
+[data-theme="light"] .pr-rank.r3 .pr-rk{background:linear-gradient(135deg,#FDBA74,#C2410C);color:#fff}
+.pr-no{font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
+.pr-name{color:var(--text);font-weight:700}
+.pr-new{font-size:11px;font-weight:800;padding:1px 5px;border-radius:6px;background:rgba(96,165,250,.18);border:1px solid rgba(96,165,250,.45);color:#93C5FD}
+[data-theme="light"] .pr-new{background:#DBEAFE;border-color:rgba(29,78,216,.35);color:#1D4ED8}
+.pr-prob{font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.pr-combo-i{display:inline-flex;align-items:center;gap:4px;font-size:14px;white-space:nowrap}
+.pr-combo-i em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted)}
+.pr-combo-i b{font-weight:900;color:var(--text);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.pr-trust.has-warn{border-color:rgba(245,185,66,.60);background:rgba(245,185,66,.10)}
+[data-theme="light"] .pr-trust.has-warn{background:#FFFBEB;border-color:rgba(180,83,9,.45)}
+.pr-trust-i{font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pr-trust-i b{color:var(--text);font-weight:900;font-variant-numeric:tabular-nums}
+.pr-warn{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:#FCD34D;padding:2px 7px;border-radius:7px;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.50);white-space:nowrap}
+[data-theme="light"] .pr-warn{color:#92400E;background:#FEF3C7;border-color:rgba(180,83,9,.40)}
+.pr-src{flex-basis:100%;font-size:12px;font-weight:600;color:var(--dim);padding-left:2px;line-height:1.4}
+@media (max-width:760px){
+  .pr-block{width:100%}
+  .pr-src{font-size:11.5px}
+}
 </style>
 
 <script>
@@ -6161,6 +6247,7 @@ body.sk-lock{overflow:hidden}
             </div>
             <select class="mini-select" id="adminJapanTrack" style="display:none" onchange="setPickJapanTrack(this.value)" aria-label="일본 경마장 선택"></select>
           </div>
+          <button type="button" class="chip pick-reason-all" id="pickReasonAllBtn" aria-expanded="false" aria-controls="pickTbody" onclick="toggleAllPickReasons()" title="지금 보이는 경주 줄의 추천 이유를 모두 펴거나 접습니다">💡 전체 이유 펴기</button>
           <div class="a-filters-right">
             <span class="badge b-gray" id="pickCountBadge">서울 12경주</span>
           </div>
@@ -10999,7 +11086,11 @@ function renderAdminPicks(){
     const inputs = [0,1,2].map(k =>
       '<input class="mini-input num" type="number" min="1" max="16" value="' + (ai[k] != null ? ai[k] : '') + '" data-idx="' + idx + '" data-k="' + k + '" onchange="onPickNum(this)" aria-label="' + rowTrack + ' ' + race.r + 'R 추천 마번">'
     ).join('<span class="dash">·</span>');
-    return '<tr id="pickrow-' + idx + '" class="' + (race.open ? '' : 'row-dim') + '"' + (isCross ? ' data-track="' + rowTrack + '" data-race="' + race.r + '" data-time="' + escHTML(rowTime) + '"' : '') + '>' +
+    const rKey = pickReasonKey(rowTrack, race);
+    const rOpen = !isJapan && !!pickReasonOpen[rKey];
+    const reasonBtn = isJapan ? '' :
+      '<button type="button" class="pick-reason-btn" aria-expanded="' + (rOpen ? 'true' : 'false') + '" aria-controls="pickreason-' + idx + '" onclick="togglePickReason(' + idx + ')" title="이 경주 추천 마번의 AI 분석 근거 보기">💡 이유</button>';
+    const mainRow = '<tr id="pickrow-' + idx + '" class="' + (race.open ? '' : 'row-dim') + '"' + (isCross ? ' data-track="' + rowTrack + '" data-race="' + race.r + '" data-time="' + escHTML(rowTime) + '"' : '') + '>' +
       '<td><span class="row-idx">' + String(race.r).padStart(2,'0') + '</span></td>' +
       '<td class="round-cell">' + (isCross
         ? '<span class="cross-trk ct-' + trkCls + '" title="경마장">' + escHTML(rowTrack) + '</span><b>' + race.r + 'R</b><i class="cross-tag" title="교차(중계)경주">교차</i>'
@@ -11007,15 +11098,187 @@ function renderAdminPicks(){
       '<td class="num' + (isCross ? ' cross-time' : '') + '">' + escHTML(rowTime) + '</td>' +
       '<td>' + escHTML(race.dist || '') + ' <span style="color:var(--dim)">·</span> ' + escHTML(race.grade || '') + '</td>' +
       '<td style="min-width:170px"><input class="mini-input" id="pick-title-' + idx + '" value="' + escHTML(race.title || '') + '" onchange="onPickTitle(this, ' + idx + ')" style="width:100%" aria-label="경주명"></td>' +
-      '<td><span class="pick-editor">' + inputs + '</span></td>' +
+      '<td><span class="pick-editor">' + inputs + reasonBtn + '</span></td>' +
       '<td>' + pickStatusBadge(race.status) + '</td>' +
       '<td><label class="switch sw-open"><input type="checkbox" ' + (race.open ? 'checked' : '') + ' onchange="onPickToggle(this, ' + idx + ')"><span class="track"></span><span class="sw-label">' + (race.open ? '공개' : '잠금') + '</span></label>' +
         '<label class="switch sw-trial" style="margin-top:5px"><input type="checkbox" ' + (race.trial ? 'checked' : '') + ' onchange="onPickTrial(this, ' + idx + ')"><span class="track"></span><span class="sw-label">' + (race.trial ? '🎁 무료' : '무료') + '</span></label></td>' +
       '<td><button class="btn-mini' + (race.open ? ' primary' : '') + '" onclick="savePickRow(' + idx + ')">저장</button></td>' +
     '</tr>';
+    return mainRow + (rOpen ? pickReasonRowHTML(idx, race, rowTrack, rKey) : '');
   }).join('') || '<tr><td colspan="9" style="padding:30px;text-align:center;color:var(--dim)">' + (isCross ? '등록된 교차경주 픽이 없습니다.' : '경주가 없습니다. [+ 경주 추가]로 등록하세요.') + '</td></tr>';
   tbody.dataset.openCount = races.filter(r => r.open).length;
   tbody.dataset.total = races.length;
+  pickReasonSyncAllBtn();
+}
+
+/* ---------- 💡 픽 이유 아코디언 (2026-12-27) ----------
+   · 실제 AI 분석 데이터(AIB.data.live_predictions 또는 redma_ai_booster_docs.latest.payload.live_predictions)만 표시 — 없는 값은 지어내지 않는다.
+   · 경주 줄의 💡 이유 버튼 → 바로 아래 <tr class="pick-reason-row"> 한 칸이 펼쳐지고, 다시 누르면 접힌다.
+   · 상단 💡 전체 이유 펴기/접기 → 지금 보이는 경주 줄 전체를 한 번에 펴거나 접는다. */
+let pickReasonOpen = {};   // key(track:r) → true
+let pickReasonDoc = { loading: false, rows: null, error: null };
+
+function pickReasonKey(track, race){ return String(track) + ':' + String(race ? race.r : ''); }
+function pickReasonResetOpen(){ pickReasonOpen = {}; }
+function pickReasonVisibleKeys(){
+  if(pickService === 'japan') return [];
+  return currentPickRaces().map(function(race){ return pickReasonKey(pickRaceTrack(race), race); });
+}
+function pickReasonSyncAllBtn(){
+  var btn = document.getElementById('pickReasonAllBtn');
+  if(!btn) return;
+  var keys = pickReasonVisibleKeys();
+  btn.hidden = (pickService === 'japan');
+  var all = keys.length > 0 && keys.every(function(k){ return !!pickReasonOpen[k]; });
+  btn.textContent = all ? '💡 전체 이유 접기' : '💡 전체 이유 펴기';
+  btn.setAttribute('aria-expanded', all ? 'true' : 'false');
+  btn.disabled = (keys.length === 0);
+}
+function toggleAllPickReasons(){
+  var keys = pickReasonVisibleKeys();
+  if(!keys.length) return;
+  var all = keys.every(function(k){ return !!pickReasonOpen[k]; });
+  keys.forEach(function(k){ if(all) delete pickReasonOpen[k]; else pickReasonOpen[k] = true; });
+  if(!all) pickReasonEnsureLoaded();
+  renderAdminPicks();
+}
+function togglePickReason(idx){
+  var races = currentPickRaces();
+  var race = races[idx];
+  if(!race) return;
+  var track = pickRaceTrack(race);
+  var key = pickReasonKey(track, race);
+  if(pickReasonOpen[key]) delete pickReasonOpen[key];
+  else { pickReasonOpen[key] = true; pickReasonEnsureLoaded(); }
+  renderAdminPicks();
+  if(pickReasonOpen[key]){
+    var pr = document.getElementById('pickreason-' + idx);
+    if(pr){
+      var r = pr.getBoundingClientRect();
+      if(r.bottom > window.innerHeight - 8){
+        try{ pr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }catch(e){ pr.scrollIntoView(false); }
+      }
+    }
+  }
+}
+function pickReasonRows(){
+  if(typeof AIB !== 'undefined' && AIB && AIB.data && Array.isArray(AIB.data.live_predictions) && AIB.data.live_predictions.length) return AIB.data.live_predictions;
+  if(pickReasonDoc.rows) return pickReasonDoc.rows;
+  return null;
+}
+function pickReasonEnsureLoaded(){
+  if(pickReasonDoc.loading || pickReasonDoc.rows) return;
+  if(typeof sb === 'undefined' || !sb){ pickReasonDoc.error = 'DB 연결 없음'; return; }
+  pickReasonDoc.loading = true;
+  pickReasonDoc.error = null;
+  sb.from(AIB_DOC_TABLE).select('payload').eq('doc_key', AIB_DOC_KEY).maybeSingle().then(function(res){
+    if(res && res.error) throw res.error;
+    var payload = res && res.data && res.data.payload;
+    pickReasonDoc.rows = (payload && Array.isArray(payload.live_predictions)) ? payload.live_predictions : [];
+  }).catch(function(err){
+    pickReasonDoc.rows = null;
+    pickReasonDoc.error = (err && err.message) ? err.message : String(err);
+  }).then(function(){
+    pickReasonDoc.loading = false;
+    pickReasonRefreshOpen();
+  });
+}
+function pickReasonFindRow(race, track, rows){
+  if(!rows || !rows.length) return null;
+  var dateKey = (race && race.race_date) ? String(race.race_date).slice(0, 10).replace(/-/g, '') : pickTodayKey().replace(/-/g, '');
+  var no = Number(race && race.r);
+  for(var i = 0; i < rows.length; i++){
+    var p = rows[i] || {};
+    if(String(p.rc_date) === dateKey && String(p.meet) === String(track) && Number(p.rc_no) === no) return p;
+  }
+  return null;
+}
+function pickReasonPct(v){
+  var n = aibNum(v);
+  return n === null ? '—' : aibTrim(n, 1) + '%';
+}
+function pickReasonRankChip(hr, rank){
+  var isNew = (hr.starts_n === null || hr.starts_n === undefined);
+  return '<span class="pr-rank r' + rank + '">' +
+    '<span class="pr-rk">' + rank + '</span>' +
+    '<b class="pr-no">' + escHTML(hr.chul_no != null ? hr.chul_no : '—') + '번</b>' +
+    '<span class="pr-name">' + escHTML(hr.hr_name || '—') + '</span>' +
+    (isNew ? '<span class="pr-new">신마</span>' : '') +
+    '<span class="pr-prob">' + pickReasonPct(hr.prob_pct) + '</span>' +
+  '</span>';
+}
+function pickReasonBodyHTML(race, track){
+  var rows = pickReasonRows();
+  if(rows === null){
+    if(pickReasonDoc.error){
+      return '<div class="pick-reason-panel"><div class="pr-empty">⚠️ AI 분석 상세 데이터를 불러오지 못했습니다. (' + escHTML(pickReasonDoc.error) + ')</div></div>';
+    }
+    pickReasonEnsureLoaded();
+    return '<div class="pick-reason-panel"><div class="pr-empty">⏳ AI 분석 상세 데이터를 불러오는 중…</div></div>';
+  }
+  var p = pickReasonFindRow(race, track, rows);
+  if(!p){
+    return '<div class="pick-reason-panel"><div class="pr-empty">아직 이 경주의 AI 분석 상세 데이터가 없습니다.</div></div>';
+  }
+  var top = Array.isArray(p.top5) ? p.top5 : [];
+  var h = [];
+  h.push('<div class="pick-reason-panel">');
+  /* 1·2·3순위 + 1~2순위 격차 */
+  if(top.length){
+    var mp = aibNum(p.margin_pp);
+    var marginTxt = (mp === null) ? '' : '<span class="pr-margin">1·2순위 격차 <b>' + (mp >= 0 ? '+' : '') + aibTrim(mp, 1) + '%p</b></span>';
+    h.push('<div class="pr-block pr-podium"><div class="pr-h">🏆 1·2·3순위' + marginTxt + '</div><div class="pr-ranks">');
+    top.slice(0, 3).forEach(function(hr, i){ h.push(pickReasonRankChip(hr, i + 1)); });
+    h.push('</div></div>');
+  }
+  /* 예비 4·5순위 */
+  if(top.length > 3){
+    h.push('<div class="pr-block pr-backup"><div class="pr-h">예비 4·5순위</div><div class="pr-ranks">');
+    top.slice(3, 5).forEach(function(hr, i){ h.push(pickReasonRankChip(hr, i + 4)); });
+    h.push('</div></div>');
+  }
+  /* 복승 / 삼복승 추천 조합 */
+  var q = Array.isArray(p.quinella) ? p.quinella.filter(function(v){ return v !== null && v !== undefined && v !== ''; }) : [];
+  var t = Array.isArray(p.trio) ? p.trio.filter(function(v){ return v !== null && v !== undefined && v !== ''; }) : [];
+  if(q.length === 2 || t.length === 3){
+    h.push('<div class="pr-block pr-combo"><div class="pr-h">추천 조합</div>');
+    if(q.length === 2) h.push('<span class="pr-combo-i"><em>복승</em><b>' + escHTML(q[0]) + ' - ' + escHTML(q[1]) + '</b></span>');
+    if(t.length === 3) h.push('<span class="pr-combo-i"><em>삼복승</em><b>' + escHTML(t[0]) + ' - ' + escHTML(t[1]) + ' - ' + escHTML(t[2]) + '</b></span>');
+    h.push('</div>');
+  }
+  /* 데이터 신뢰도 / 경고 */
+  var warns = Array.isArray(p.warnings) ? p.warnings : [];
+  var ne = aibNum(p.n_entries), nh = aibNum(p.n_with_history), cov = aibNum(p.history_coverage_pct);
+  if((ne !== null && nh !== null) || cov !== null || warns.length){
+    h.push('<div class="pr-block pr-trust' + (warns.length ? ' has-warn' : '') + '"><div class="pr-h">데이터 신뢰도</div>');
+    if(ne !== null && nh !== null){
+      h.push('<span class="pr-trust-i">이력 보유 <b>' + escHTML(nh) + '/' + escHTML(ne) + '두' + (cov !== null ? ' (' + aibTrim(cov, 1) + '%)' : '') + '</b></span>');
+    } else if(cov !== null){
+      h.push('<span class="pr-trust-i">이력 커버리지 <b>' + aibTrim(cov, 1) + '%</b></span>');
+    }
+    warns.forEach(function(w){ h.push('<span class="pr-warn">⚠️ ' + escHTML(w) + '</span>'); });
+    h.push('</div>');
+  }
+  h.push('<div class="pr-src">출처 · 레드마 AI v2 분석 실측 데이터(live_predictions) · 승률은 AI 예측 승률(%)</div>');
+  h.push('</div>');
+  return h.join('');
+}
+function pickReasonRowHTML(idx, race, track, key){
+  return '<tr class="pick-reason-row" id="pickreason-' + idx + '" data-reason-key="' + escHTML(key) + '">' +
+    '<td colspan="9">' + pickReasonBodyHTML(race, track) + '</td></tr>';
+}
+function pickReasonRefreshOpen(){
+  var trs = document.querySelectorAll('#pickTbody tr.pick-reason-row[data-reason-key]');
+  if(!trs.length) return;
+  var races = currentPickRaces();
+  Array.prototype.forEach.call(trs, function(tr){
+    var cell = tr.firstElementChild; if(!cell) return;
+    var m = /^pickreason-(\d+)$/.exec(tr.id || '');
+    var idx = m ? Number(m[1]) : -1;
+    var race = races[idx];
+    if(!race) return;
+    cell.innerHTML = pickReasonBodyHTML(race, pickRaceTrack(race));
+  });
 }
 function onPickTitle(inp, idx){
   const races = currentPickRaces();
@@ -11119,6 +11382,7 @@ async function addAdminRace(){
 }
 function setPickService(svc){
   pickService = svc;
+  pickReasonResetOpen();
   $$('.svc-tab').forEach(t => t.classList.toggle('active', t.dataset.svc === svc));
   if(svc === 'japan'){
     const sel = $('#adminJapanTrack');
@@ -11130,11 +11394,13 @@ function setPickService(svc){
 }
 function setPickRegion(region){
   pickRegion = region;
+  pickReasonResetOpen();
   $$('#adminRegionChips .chip').forEach(c => c.classList.toggle('active', c.dataset.region === region));
   renderAdminPicks();
 }
 function setPickJapanTrack(name){
   pickJapanTrack = name;
+  pickReasonResetOpen();
   renderAdminPicks();
 }
 
