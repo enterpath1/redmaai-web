@@ -4788,6 +4788,12 @@ body::before{
 .qp-pick{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:8px;border:1px solid rgba(245,185,66,.46);background:rgba(245,185,66,.13);font-size:13px;font-weight:800;line-height:1.55;white-space:nowrap}
 .qp-pick em{font-style:normal;font-weight:700;color:var(--muted)}
 .qp-pick b{font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.qp-pick.is-live{border-color:rgba(255,61,100,.65);background:linear-gradient(135deg,#BE123C,#FF3D64)}
+.qp-pick.is-live em,.qp-pick.is-live b{color:#fff}
+.qp-pick.is-done{border-color:rgba(148,163,184,.30);background:rgba(148,163,184,.08)}
+.qp-pick.is-done em{color:var(--dim)}
+.qp-pick.is-done b{color:var(--muted)}
+.qp-pick .qp-ck{font-style:normal;font-size:11px;font-weight:900;color:#2DD4BF;margin-right:1px}
 /* 어드민 4경주 입력 */
 .qm-slots{display:flex;flex-direction:column;gap:3px;margin-top:6px;min-width:248px}
 .qm-slot-row{display:flex;align-items:center;gap:4px}
@@ -4836,6 +4842,12 @@ body::before{
 [data-theme="light"] .qp-pick{border-color:rgba(180,83,9,.36);background:#FEF3C7}
 [data-theme="light"] .qp-pick em{color:#78350F}
 [data-theme="light"] .qp-pick b{color:#92400E}
+[data-theme="light"] .qp-pick.is-live{background:linear-gradient(135deg,#BE123C,#E11D48);border-color:rgba(190,18,60,.5)}
+[data-theme="light"] .qp-pick.is-live em,[data-theme="light"] .qp-pick.is-live b{color:#fff}
+[data-theme="light"] .qp-pick.is-done{background:#F8FAFC;border-color:rgba(15,23,42,.14)}
+[data-theme="light"] .qp-pick.is-done em{color:#5C6B80}
+[data-theme="light"] .qp-pick.is-done b{color:#475569}
+[data-theme="light"] .qp-pick .qp-ck{color:#0D9488}
 [data-theme="light"] .qglory .qg-svg{filter:drop-shadow(0 2px 2px rgba(15,23,42,.22))}
 [data-theme="light"] #view-quant #quantBody tr.q-rank1{background:#FFFBEA}
 [data-theme="light"] #view-quant #quantBody tr.q-rank2{background:#F6F8FB}
@@ -9054,19 +9066,40 @@ function quantPickCell(m, isF){
   var doneN = items.filter(function(x){ return x.phase === 'done'; }).length;
   var next = null;
   items.forEach(function(x){ if(!next && x.phase !== 'done') next = x; });
+  /* 2026-12-26 · 구독자·관리자: redma_get_my_quant_race_picks 로 받은 경주별 마번을
+     경주 배지와 합쳐 '경주명 + 마번' 칩 1세트로만 그린다(위 경주명 줄 + 아래 마번 줄 중복 제거). */
+  var pickRows = [];
+  if(isF && myPicks.length){
+    myPicks.forEach(function(p){
+      var nums = String(p.pick_nums == null ? '' : p.pick_nums).trim();
+      if(!nums) return;
+      pickRows.push({ slot: (p.slot != null ? Number(p.slot) : 0), label: String(p.race_label || '').trim(), nums: nums, used: false });
+    });
+  }
+  function takePick(x){
+    for(var i = 0; i < pickRows.length; i++){
+      if(!pickRows[i].used && x.slot && pickRows[i].slot === Number(x.slot)){ pickRows[i].used = true; return pickRows[i]; }
+    }
+    for(var j = 0; j < pickRows.length; j++){
+      if(!pickRows[j].used && pickRows[j].label && pickRows[j].label === String(x.label || '').trim()){ pickRows[j].used = true; return pickRows[j]; }
+    }
+    return null;
+  }
   var badges = items.map(function(x){
     var cls = x.phase === 'done' ? ' is-done' : (x.phase === 'live' ? ' is-live' : ' is-soon');
     var tip = x.label + ' · ' + (x.time ? x.time + ' 발주' : '발주 시각') + (x.phase === 'done' ? ' · 마감' : '');
-    return '<span class="qp-race' + cls + '" title="' + escHTML(tip) + '">' +
-      (x.phase === 'done' ? '<i class="qp-ck">✓</i>' : '') + escHTML(x.label) + '</span>';
-  }).join('');
-  /* 구독자·관리자: redma_get_my_quant_race_picks 로 받은 경주별 마번 (예: 서울 5R 2-3-4) */
-  var picksHTML = '';
-  if(isF && myPicks.length){
-    picksHTML = '<div class="qp-line qp-picks">' + myPicks.map(function(p){
-      return '<span class="qp-pick" title="' + escHTML(String(p.race_label) + ' 추천 마번 ' + String(p.pick_nums)) + '"><em>' + escHTML(String(p.race_label)) + '</em> <b>' + escHTML(String(p.pick_nums)) + '</b></span>';
-    }).join('') + '</div>';
-  }
+    var ck = x.phase === 'done' ? '<i class="qp-ck">✓</i>' : '';
+    var p = takePick(x);
+    if(p){
+      return '<span class="qp-pick' + cls + '" title="' + escHTML(tip + ' · 추천 마번 ' + p.nums) + '">' +
+        ck + '<em>' + escHTML(p.label || String(x.label)) + '</em> <b>' + escHTML(p.nums) + '</b></span>';
+    }
+    return '<span class="qp-race' + cls + '" title="' + escHTML(tip) + '">' + ck + escHTML(x.label) + '</span>';
+  });
+  pickRows.forEach(function(p){
+    if(p.used) return;
+    badges.push('<span class="qp-pick" title="' + escHTML(p.label + ' 추천 마번 ' + p.nums) + '"><em>' + escHTML(p.label) + '</em> <b>' + escHTML(p.nums) + '</b></span>');
+  });
   var statusHTML;
   if(!next){
     statusHTML = '<span class="qp-status is-done">✓ 마감 · ' + doneN + '/' + items.length + '경주 종료</span>';
@@ -9079,8 +9112,7 @@ function quantPickCell(m, isF){
       (until ? '까지 <b class="qp-cd">' + quantFmtRemain(next.diff) + '</b>' : ' 발주 전') + '</span>';
   }
   return '<div class="qp-cell">' +
-    '<div class="qp-line qp-badges">' + badges + '</div>' +
-    picksHTML +
+    '<div class="qp-line qp-badges">' + badges.join('') + '</div>' +
     '<div class="qp-line qp-meta">' + statusHTML + lockHTML + '</div>' +
   '</div>';
 }
