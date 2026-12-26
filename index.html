@@ -1164,6 +1164,11 @@ body::before{
 .btn-mini:hover{background:linear-gradient(180deg,#33425F 0%,#212C44 100%)}
 .btn-mini.primary{background:linear-gradient(180deg,#F4516C,#E11D48 46%,#BE123C);border-color:#96102F;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(120,10,36,.60), 0 2px 0 #6D0A23}
 .btn-mini.gold{background:linear-gradient(180deg,#FFDE8A,#F5B942 48%,#D99A1F);border-color:#A4690A;color:#1B1303;box-shadow:inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(150,90,0,.50), 0 2px 0 #7E5308}
+/* 퀀트 매니저 오늘 픽 미등록 — 결제 모달 대신 '픽 등록 대기' (2026-12-26 #64191) */
+.btn-mini.wait{font-size:13px;padding:5px 7px;letter-spacing:-.02em;background:rgba(148,163,184,.10);border-color:var(--line-2);color:var(--dim);box-shadow:none;font-weight:800;cursor:not-allowed}
+.btn-mini.wait:hover{background:rgba(148,163,184,.16)}
+[data-theme="light"] .btn-mini.wait{background:#F1F5F9;border-color:rgba(15,23,42,.16);color:#64748B}
+[data-theme="light"] .btn-mini.wait:hover{background:#E2E8F0}
 [data-theme="light"] .btn-mini{
   background:linear-gradient(180deg,#FFFFFF 0%,#E8EEF6 100%);
   border-color:rgba(15,23,42,.26);color:#0F172A;
@@ -8921,6 +8926,11 @@ function quantManagerRaces(m){
   });
   return out.slice(0, 4);
 }
+/* 오늘(KST) 공식 편성에 있는 유효한 오늘의 픽 경주가 하나라도 있는지 (2026-12-26 #64191)
+   — 없으면 '+ 팔로우'로 결제 모달을 열지 않고 '픽 등록 대기'로 막는다. */
+function quantManagerHasTodayPick(m){
+  try { return quantManagerRaces(m).length > 0; } catch(e) { return false; }
+}
 /* + 팔로우 구매 모달 설명 — 목록 테이블(quantPickCell)과 같은 규칙: 오늘 실제 4경주 픽이 있으면 그 경주명, 없으면 '⏳ 4경주 등록 대기' */
 function quantFollowPickLabel(m){
   var races = quantManagerRaces(m);
@@ -9032,7 +9042,11 @@ function renderManagers(){
         '<td class="num" style="text-align:right">' + won(m.fund) + '만원</td>' +
         '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
         '<td class="roi" style="text-align:right">' + roi.toFixed(1) + '%</td>' +
-        '<td><button class="btn-mini' + (isF ? ' gold' : ' primary') + '" onclick="toggleFollow(\'' + m.id + '\')">' + (isF ? '팔로잉 ✓' : '+ 팔로우') + '</button></td>' +
+        '<td>' + (isF
+          ? '<button class="btn-mini gold" onclick="toggleFollow(\'' + m.id + '\')">팔로잉 ✓</button>'
+          : (quantManagerHasTodayPick(m)
+              ? '<button class="btn-mini primary" onclick="toggleFollow(\'' + m.id + '\')">+ 팔로우</button>'
+              : '<button class="btn-mini wait" aria-disabled="true" title="아직 오늘의 픽이 등록되지 않은 매니저입니다" onclick="toggleFollow(\'' + m.id + '\')">픽 등록 대기</button>')) + '</td>' +
       '</tr>';
     }).join('');
   }
@@ -9056,7 +9070,15 @@ function toggleFollow(id){
   const m = QUANT_MANAGERS.find(x => x.id === id);
   if(!m) return;
   if(SUPA.unlockedManagers.has(id)){
+    if(!quantManagerHasTodayPick(m)){
+      demoToast('⏳ 아직 오늘의 픽이 등록되지 않았습니다. 픽이 등록되면 바로 확인할 수 있습니다.');
+      return;
+    }
     demoToast('⭐ ' + m.name + ' 구독 중입니다 (관리자가 회수할 때까지 유지)');
+    return;
+  }
+  if(!quantManagerHasTodayPick(m)){
+    demoToast('아직 오늘의 픽이 등록되지 않은 매니저입니다. 픽 등록 후 팔로우할 수 있습니다.');
     return;
   }
   if(!SUPA.session){ openAuth('login', '퀀트 매니저 픽 구독은 로그인 후 이용할 수 있습니다.'); return; }
@@ -10322,6 +10344,7 @@ async function saveManagerPick(i){
       const { error: e2 } = await sb.from('redma_quant_picks').upsert({ manager_id: m.id, pick_nums: nums, updated_at: new Date().toISOString() });
       if(e2) throw e2;
     }
+    m.today_race = race; m.todayPick = race;   /* 저장 즉시 '+ 팔로우'로 자동 복귀 (#64191) */
     await supaRefreshAccess();
     renderAdminManagers(); renderManagers();
     demoToast('💾 ' + m.name + ' 오늘 픽 저장 — ' + race + (nums ? ' · ' + nums : ''));
