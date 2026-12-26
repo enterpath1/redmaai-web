@@ -2,21 +2,22 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261226",
  "date_label": "2026년 12월 26일 (토)",
- "collected_at_kst": "2026-12-26 13:10:11",
- "collected_label": "13:10 KST",
+ "collected_at_kst": "2026-12-26 13:20:20",
+ "collected_label": "13:20 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261226.json",
-  "generated_at_kst": "2026-12-26 13:10:00",
-  "updated_label": "13:10 KST",
+  "generated_at_kst": "2026-12-26 13:20:03",
+  "updated_label": "13:20 KST",
   "races_total": 17,
-  "races_finished": 5,
+  "races_finished": 6,
   "same_md_races": [
    "서울 1R",
    "서울 2R",
    "서울 3R",
    "제주 1R",
-   "서울 4R"
+   "서울 4R",
+   "제주 2R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
   "odds_fetched_at_kst": "2026-12-26 13:02:36",
@@ -29,7 +30,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 5,
+   "n": 6,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -39,12 +40,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 20.0,
+   "win_pct": 16.7,
    "place_hits": 3,
-   "place_pct": 60.0,
+   "place_pct": 50.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 36.0,
+   "return_pct": 30.0,
    "return_sum": 1.8,
    "races": [
     {
@@ -111,6 +112,27 @@
      }
     },
     {
+     "key": "jj-2",
+     "meet": "제주",
+     "rc_no": 2,
+     "st_time": "13:10",
+     "picks": [
+      6
+     ],
+     "pick_name": "미르황후",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": false,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 10,
+      "hr_name": "전승자"
+     }
+    },
+    {
      "key": "sl-3",
      "meet": "서울",
      "rc_no": 3,
@@ -154,11 +176,6 @@
     }
    ],
    "pending_races": [
-    {
-     "meet": "제주",
-     "rc_no": 2,
-     "pick_name": "미르황후"
-    },
     {
      "meet": "제주",
      "rc_no": 3,
@@ -222,7 +239,7 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "13:10 KST",
+   "collected_at_kst": "13:20 KST",
    "source": "live",
    "source_html_sha256": "56a59f67d324566d5aebffd4111bfcee6b31a8b76272152b48e71b951af73e12",
    "site_claim_ignored": {
@@ -669,7 +686,7 @@
    ],
    "site_flag_check": {
     "agree": 2,
-    "disagree": 0,
+    "disagree": 1,
     "site_unfinished": 12
    }
   },
@@ -679,23 +696,23 @@
    "url": "https://oddscast.bet/",
    "desc": "오늘의 AI 마스터 픽 축마 + AI 컨센서스 2순위 (상위 2두 · 17경주 전체)",
    "status": "ok",
-   "n": 5,
+   "n": 6,
    "quinella_eligible": true,
    "combo_hits": 0,
-   "combo_n": 5,
+   "combo_n": 6,
    "combo_pct": 0.0,
    "combo_pct_over_combo_n": 0.0,
    "combo_return_pct": 0.0,
    "combo_return_sum": 0,
    "combo_odds_missing": [],
-   "win_hits": 1,
-   "win_pct": 20.0,
-   "place_hits": 3,
-   "place_pct": 60.0,
+   "win_hits": 2,
+   "win_pct": 33.3,
+   "place_hits": 4,
+   "place_pct": 66.7,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 36.0,
-   "return_sum": 1.8,
+   "return_pct": 93.3,
+   "return_sum": 5.6,
    "races": [
     {
      "key": "sl-1",
@@ -764,6 +781,28 @@
      }
     },
     {
+     "key": "jj-2",
+     "meet": "제주",
+     "rc_no": 2,
+     "st_time": "13:10",
+     "picks": [
+      10,
+      6
+     ],
+     "pick_name": "전승자",
+     "pick_prob": 38.0,
+     "identity_ok": true,
+     "win": true,
+     "combo": false,
+     "place": true,
+     "win_odds_hit": 3.8,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 10,
+      "hr_name": "전승자"
+     }
+    },
+    {
      "key": "sl-3",
      "meet": "서울",
      "rc_no": 3,
@@ -809,11 +848,6 @@
     }
    ],
    "pending_races": [
-    {
-     "meet": "제주",
-     "rc_no": 2,
-     "pick_name": "전승자"
-    },
     {
      "meet": "제주",
      "rc_no": 3,
@@ -876,9 +910,9 @@
     "제주"
    ],
    "sample_note": "",
-   "collected_at_kst": "13:10 KST",
+   "collected_at_kst": "13:20 KST",
    "source": "live",
-   "source_html_sha256": "6b31375088b14244b84b50e6f57c96056b23b5b6dcadc696a7dddd611f8a005b",
+   "source_html_sha256": "88cabc20cc05d14734e4d2382f96362e73b6e7c568e85ef55df385fa946f71fe",
    "site_claim_ignored": {
     "place3_rate_pct": 54.3,
     "win_rate_pct": 24.8
@@ -1243,7 +1277,7 @@
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "6b31375088b14244b84b50e6f57c96056b23b5b6dcadc696a7dddd611f8a005b",
+   "html_sha256": "88cabc20cc05d14734e4d2382f96362e73b6e7c568e85ef55df385fa946f71fe",
    "html_bytes": 299409
   }
  }
