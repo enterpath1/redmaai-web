@@ -4639,6 +4639,81 @@ body::before{
 [data-theme="light"] .chg-list time{color:#0369A1}
 [data-theme="light"] .chg-list .chg-to,[data-theme="light"] .chg-list .chg-arrow{color:#92400E}
 [data-theme="light"] .chg-list .chg-rs{color:#1D4ED8}
+
+/* ===== 🏆 제1회 퀀트 매니저 선발 대회 접수 (2026-12-26) ===== */
+.qa-hero-btn{font-weight:900;letter-spacing:-.01em;box-shadow:0 0 0 3px rgba(245,185,66,.22),0 8px 22px rgba(245,185,66,.35);animation:qaHeroGlow 2.2s ease-in-out infinite}
+.qa-hero-btn:hover{filter:brightness(1.07)}
+@keyframes qaHeroGlow{0%,100%{box-shadow:0 0 0 3px rgba(245,185,66,.22),0 8px 20px rgba(245,185,66,.30)}50%{box-shadow:0 0 0 6px rgba(245,185,66,.10),0 10px 28px rgba(245,185,66,.55)}}
+@media (prefers-reduced-motion:reduce){.qa-hero-btn{animation:none}}
+.qa-hero-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.36);font-weight:800;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.qa-hero-ghost:hover{background:rgba(255,255,255,.20)}
+.qa-card{width:min(94vw,580px)}
+.qa-scroll{display:flex;flex-direction:column}
+.qa-head{padding:22px 64px 4px 22px;display:flex;flex-direction:column;gap:6px}
+.qa-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--gold-2,#FCD34D);text-transform:uppercase}
+.qa-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime,#c6ff00);display:inline-block}
+.qa-title{margin:0;font-size:22px;font-weight:900;line-height:1.32;color:var(--strong,#fff);letter-spacing:-.01em;word-break:keep-all}
+.qa-sub{margin:0;font-size:14px;color:var(--dim,#93A4BA);line-height:1.5;font-weight:700;word-break:keep-all}
+.qa-body{padding:10px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.qa-form{display:flex;flex-direction:column;gap:12px}
+.qa-form[hidden]{display:none}
+.qa-field{display:flex;flex-direction:column;gap:5px}
+.qa-field label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14.5px;font-weight:800;color:var(--strong,#fff)}
+.qa-req{font-size:11.5px;font-weight:900;padding:1px 6px;border-radius:6px;background:rgba(225,29,72,.18);border:1px solid rgba(225,29,72,.45);color:#ff9bb0;line-height:1.5}
+.qa-opt{font-size:11.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.32);color:var(--dim,#93A4BA);line-height:1.5}
+.qa-field input,.qa-field select,.qa-field textarea{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line-2,rgba(148,163,184,.26));background:rgba(255,255,255,.05);color:var(--strong,#fff);font-size:15.5px;font-weight:600;box-sizing:border-box;font-family:inherit;line-height:1.45}
+.qa-field textarea{resize:vertical;min-height:82px}
+.qa-field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%2394A3B8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.qa-field select option{background:#0E1524;color:#E2E8F0}
+.qa-field input::placeholder,.qa-field textarea::placeholder{color:rgba(147,164,186,.72)}
+.qa-field input:focus,.qa-field select:focus,.qa-field textarea:focus{outline:2px solid var(--gold,#f5c542);outline-offset:1px}
+.qa-count{font-size:12px;color:var(--dim,#93A4BA);text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.qa-agree{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border-radius:12px;border:1px solid var(--line-2,rgba(148,163,184,.26));background:rgba(255,255,255,.035);cursor:pointer;font-size:14.5px;color:var(--strong,#fff);line-height:1.45}
+.qa-agree input{flex:0 0 auto;appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border-radius:7px;border:2px solid var(--line-2,rgba(148,163,184,.42));background:rgba(255,255,255,.07);cursor:pointer;display:grid;place-items:center;transition:background .12s ease,border-color .12s ease}
+.qa-agree input:checked{background:linear-gradient(135deg,#F7C455,#D99A1F);border-color:#F7C455}
+.qa-agree input:checked::after{content:"✓";color:#1B1303;font-weight:900;font-size:15px;line-height:1}
+.qa-agree input:focus-visible{outline:2px solid var(--gold,#f5c542);outline-offset:2px}
+[data-theme="light"] .qa-agree input{background:#FFFFFF;border-color:rgba(15,23,42,.38)}
+[data-theme="light"] .qa-agree input:checked{background:linear-gradient(135deg,#F7C455,#D99A1F);border-color:#D99A1F}
+.qa-agree small{display:block;margin-top:3px;font-size:12.5px;color:var(--dim,#93A4BA);font-weight:600;word-break:keep-all}
+.qa-msg{font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:10px;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.35);color:#ffb3b3;font-weight:700;word-break:keep-all}
+.qa-msg[hidden]{display:none}
+.qa-submit{width:100%;justify-content:center;padding:14px 16px;font-size:17px;font-weight:900;border-radius:12px}
+.qa-submit:disabled{opacity:.65;cursor:default}
+.qa-done{padding:12px 4px 4px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:11px}
+.qa-done[hidden]{display:none}
+.qa-done-ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:rgba(70,220,140,.16);border:1px solid rgba(70,220,140,.4)}
+.qa-done-msg{margin:0;font-size:19px;font-weight:900;line-height:1.45;color:var(--strong,#fff);word-break:keep-all}
+.qa-done-msg strong{display:block;font-size:22px;font-weight:900;color:#86efac}
+.qa-done-msg span{display:block;margin-top:4px;font-size:14.5px;font-weight:700;color:var(--muted,#BCC9DB)}
+.qa-done-info{width:100%;text-align:left;display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2,rgba(148,163,184,.26));background:rgba(255,255,255,.035);font-size:14px}
+.qa-done-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.qa-done-row .k{color:var(--dim,#93A4BA);font-weight:700;white-space:nowrap}
+.qa-done-row .v{color:var(--strong,#fff);font-weight:800;text-align:right;word-break:break-all}
+.qa-done .qa-submit{max-width:260px}
+[data-theme="light"] .qa-title,[data-theme="light"] .qa-field label,[data-theme="light"] .qa-agree,[data-theme="light"] .qa-done-row .v,[data-theme="light"] .qa-done-msg{color:#0F172A}
+[data-theme="light"] .qa-eyebrow{color:#B45309}
+[data-theme="light"] .qa-done-msg strong{color:#15803D}
+[data-theme="light"] .qa-done-msg span{color:#475569}
+[data-theme="light"] .qa-field input,[data-theme="light"] .qa-field select,[data-theme="light"] .qa-field textarea{background:#FFFFFF;border-color:rgba(15,23,42,.22);color:#0F172A}
+[data-theme="light"] .qa-field select option{background:#FFFFFF;color:#0F172A}
+[data-theme="light"] .qa-field input::placeholder,[data-theme="light"] .qa-field textarea::placeholder{color:#64748B}
+[data-theme="light"] .qa-agree{background:#F8FAFC;border-color:rgba(15,23,42,.16)}
+[data-theme="light"] .qa-req{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#BE123C}
+[data-theme="light"] .qa-opt{background:#F1F5F9;border-color:rgba(15,23,42,.16);color:#475569}
+[data-theme="light"] .qa-done-info{background:#F8FAFC;border-color:rgba(15,23,42,.14)}
+[data-theme="light"] .qa-msg{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#9F1239}
+[data-theme="light"] .qa-done-ico{background:#DCFCE7;border-color:rgba(22,163,74,.35)}
+@media (max-width:540px){
+  .qa-head{padding:18px 58px 4px 16px}
+  .qa-title{font-size:19px}
+  .qa-sub{font-size:13px}
+  .qa-body{padding:10px 16px 18px}
+  .qa-done-msg{font-size:17px}
+  .qa-done-msg strong{font-size:20px}
+  .qa-submit{font-size:16px;padding:13px 14px}
+  .qa-field input,.qa-field select,.qa-field textarea{font-size:16px}
+}
 </style>
 
 <script>
@@ -5414,7 +5489,7 @@ body.sk-lock{overflow:hidden}
                 <span class="benefit-pill">📺 채널 개설권</span>
                 <span class="benefit-pill">💰 운용금 지원</span>
               </div>
-              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🏆 2027.01.15 제1회 퀀트 매니저 선발 대회 — 선착순 대모집')">참가 안내 →</button></div>
+              <div class="hero-cta"><button type="button" class="btn btn-gold btn-sm qa-hero-btn" id="quantApplyOpenBtn" onclick="openQuantApply()">🏆 접수하기</button><button type="button" class="btn btn-sm qa-hero-ghost" onclick="demoToast('🏆 2027.01.15 제1회 퀀트 매니저 선발 대회 — 선착순 대모집')">참가 안내 →</button></div>
             </div>
           </div>
           <!-- 6. 레드마 예상지 오픈 (2026-12-26 추가 — 왼쪽 30% 문구 · 오른쪽 예상지 캡처) -->
@@ -7594,6 +7669,64 @@ body.sk-lock{overflow:hidden}
           <button type="button" class="btn btn-primary btn-sm" id="mypLogoutBtn" onclick="mypLogout()">로그아웃</button>
         </div>
         <div class="sa-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 🏆 제1회 퀀트 매니저 선발 대회 접수 모달 (2026-12-26) ===== -->
+<div class="race-modal" id="quantApplyModal" role="dialog" aria-modal="true" aria-labelledby="qaTitle" hidden>
+  <div class="rm-card qa-card" id="quantApplyCard">
+    <button type="button" class="rm-close" id="quantApplyClose" onclick="closeQuantApply()" aria-label="대회 접수 창 닫기 (Esc)">✕</button>
+    <div class="rm-scroll qa-scroll" id="quantApplyScroll">
+      <div class="qa-head">
+        <div class="qa-eyebrow"><span class="dot"></span>QUANT MANAGER · 대회 접수</div>
+        <h3 class="qa-title" id="qaTitle">🏆 제1회 퀀트 매니저 선발 대회 접수</h3>
+        <p class="qa-sub">2027.01.15(금) 선착순 대모집 · 매니저 활동 · 채널 개설권 · 운용금 지원</p>
+      </div>
+      <div class="qa-body">
+        <form class="qa-form" id="quantApplyForm" novalidate onsubmit="return quantApplySubmit(event)">
+          <div class="qa-field">
+            <label for="qaNickname">닉네임 / 활동명 <span class="qa-req">필수</span></label>
+            <input id="qaNickname" type="text" maxlength="40" autocomplete="nickname" placeholder="예: 알파터프">
+          </div>
+          <div class="qa-field">
+            <label for="qaPhone">연락처 (휴대폰) <span class="qa-req">필수</span></label>
+            <input id="qaPhone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-1234-5678" oninput="qaFormatPhone(this)">
+          </div>
+          <div class="qa-field">
+            <label for="qaStyle">주요 분석 스타일 <span class="qa-req">필수</span></label>
+            <select id="qaStyle">
+              <option value="">선택해 주세요</option>
+              <option value="배당왜곡 EV">배당왜곡 EV</option>
+              <option value="축마 고정형">축마 고정형</option>
+              <option value="복승·쌍승">복승·쌍승</option>
+              <option value="삼복승">삼복승</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="qa-field">
+            <label for="qaEmail">이메일 <span class="qa-opt">선택</span></label>
+            <input id="qaEmail" type="email" maxlength="120" autocomplete="email" placeholder="example@email.com">
+          </div>
+          <div class="qa-field">
+            <label for="qaBio">간단한 각오 / 경력 <span class="qa-opt">선택 · 최대 400자</span></label>
+            <textarea id="qaBio" rows="3" maxlength="400" placeholder="본인만의 분석 스타일이나 경험을 자유롭게 적어 주세요." oninput="qaBioCount()"></textarea>
+            <div class="qa-count"><span id="qaBioCount">0</span> / 400자</div>
+          </div>
+          <label class="qa-agree" for="qaPrivacy">
+            <input id="qaPrivacy" type="checkbox">
+            <span><b>개인정보 수집·이용 동의</b> <span class="qa-req">필수</span><small>합격·대회 일정 안내 목적만 사용하며 관리자 외 비공개됩니다.</small></span>
+          </label>
+          <div class="qa-msg" id="qaMsg" role="alert" hidden></div>
+          <button type="submit" class="btn btn-gold qa-submit" id="qaSubmitBtn">접수 완료하기</button>
+        </form>
+        <div class="qa-done" id="qaDone" hidden>
+          <div class="qa-done-ico" aria-hidden="true">🎉</div>
+          <p class="qa-done-msg" id="qaDoneMsg" role="status"><strong>✅ 접수가 완료되었습니다!</strong><span>일정 안내를 위해 입력하신 연락처로 안내드릴게요.</span></p>
+          <div class="qa-done-info" id="qaDoneInfo"></div>
+          <button type="button" class="btn btn-dark qa-submit" onclick="closeQuantApply()">닫기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -15522,10 +15655,119 @@ document.addEventListener('keydown', e => {
   const bm = document.getElementById('buyModal'); if(bm && bm.classList.contains('open')) closeBuy();
   const mm = document.getElementById('myPageModal'); if(mm && mm.classList.contains('open')) closeMyPage();
 });
-[['authModal', closeAuth], ['buyModal', closeBuy], ['guideModal', closeGuide], ['myPageModal', closeMyPage]].forEach(pair => {
+[['authModal', closeAuth], ['buyModal', closeBuy], ['guideModal', closeGuide], ['myPageModal', closeMyPage], ['quantApplyModal', closeQuantApply]].forEach(pair => {
   const m = document.getElementById(pair[0]);
   if(m) m.addEventListener('click', e => { if(e.target === m) pair[1](); });
 });
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  const qm = document.getElementById('quantApplyModal'); if(qm && qm.classList.contains('open')) closeQuantApply();
+});
+
+/* ---------- 🏆 제1회 퀀트 매니저 선발 대회 접수 모달 (2026-12-26) ---------- */
+const QA_STYLES = ['배당왜곡 EV', '축마 고정형', '복승·쌍승', '삼복승', '기타'];
+let quantApplyBusy = false;
+let quantApplyDone = false;
+let quantApplyLastFocus = null;
+function qaFormatPhone(el){
+  if(!el) return;
+  const d = String(el.value || '').replace(/\D/g, '').slice(0, 11);
+  if(d.length <= 3) el.value = d;
+  else if(d.length <= 7) el.value = d.slice(0, 3) + '-' + d.slice(3);
+  else el.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+}
+function qaBioCount(){
+  const b = document.getElementById('qaBio'), c = document.getElementById('qaBioCount');
+  if(b && c) c.textContent = String((b.value || '').length);
+}
+function qaMsgShow(text){
+  const el = document.getElementById('qaMsg'); if(!el) return;
+  el.textContent = text || '';
+  el.hidden = !text;
+}
+function qaEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function quantApplyResetForm(){
+  ['qaNickname','qaPhone','qaEmail','qaBio'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  const st = document.getElementById('qaStyle'); if(st) st.value = '';
+  const pr = document.getElementById('qaPrivacy'); if(pr) pr.checked = false;
+  qaBioCount(); qaMsgShow('');
+}
+function openQuantApply(){
+  const m = document.getElementById('quantApplyModal'); if(!m) return;
+  quantApplyLastFocus = document.activeElement;
+  const form = document.getElementById('quantApplyForm'), done = document.getElementById('qaDone');
+  if(quantApplyDone){ quantApplyResetForm(); quantApplyDone = false; }
+  if(form) form.hidden = false;
+  if(done) done.hidden = true;
+  qaMsgShow('');
+  quantApplyBusy = false;
+  const btn = document.getElementById('qaSubmitBtn'); if(btn){ btn.disabled = false; btn.textContent = '접수 완료하기'; }
+  m.hidden = false; m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const sc = document.getElementById('quantApplyScroll'); if(sc) sc.scrollTop = 0;
+  const n = document.getElementById('qaNickname');
+  if(n){ setTimeout(() => { try{ n.focus({preventScroll:true}); }catch(e){} }, 60); }
+}
+function closeQuantApply(){
+  const m = document.getElementById('quantApplyModal'); if(!m) return;
+  m.classList.remove('open'); m.hidden = true;
+  if(!document.querySelector('.race-modal.open')) document.body.style.overflow = '';
+  if(quantApplyDone){ quantApplyResetForm(); quantApplyDone = false; }
+  if(quantApplyLastFocus && document.contains(quantApplyLastFocus)){ try{ quantApplyLastFocus.focus({preventScroll:true}); }catch(e){} }
+  quantApplyLastFocus = null;
+}
+async function quantApplySubmit(ev){
+  if(ev && ev.preventDefault) ev.preventDefault();
+  if(quantApplyBusy) return false;
+  const nickEl = document.getElementById('qaNickname'), phEl = document.getElementById('qaPhone'), stEl = document.getElementById('qaStyle'),
+        emEl = document.getElementById('qaEmail'), bioEl = document.getElementById('qaBio'), prEl = document.getElementById('qaPrivacy');
+  const nickname = String(nickEl ? nickEl.value : '').trim();
+  const phoneDigits = String(phEl ? phEl.value : '').replace(/\D/g, '');
+  const style = String(stEl ? stEl.value : '').trim();
+  const email = String(emEl ? emEl.value : '').trim();
+  const bio = String(bioEl ? bioEl.value : '').trim();
+  const agreed = !!(prEl && prEl.checked);
+
+  if(!nickname){ qaMsgShow('닉네임 / 활동명을 입력해 주세요.'); if(nickEl) nickEl.focus(); return false; }
+  if(nickname.length > 40){ qaMsgShow('닉네임 / 활동명은 40자 이내로 입력해 주세요.'); if(nickEl) nickEl.focus(); return false; }
+  if(!/^01\d{8,9}$/.test(phoneDigits)){ qaMsgShow('휴대폰 번호를 010-1234-5678 형식으로 정확히 입력해 주세요.'); if(phEl) phEl.focus(); return false; }
+  const phone = phoneDigits.length === 11 ? phoneDigits.slice(0, 3) + '-' + phoneDigits.slice(3, 7) + '-' + phoneDigits.slice(7) : phoneDigits.slice(0, 3) + '-' + phoneDigits.slice(3, 6) + '-' + phoneDigits.slice(6);
+  if(!style || QA_STYLES.indexOf(style) < 0){ qaMsgShow('주요 분석 스타일을 선택해 주세요.'); if(stEl) stEl.focus(); return false; }
+  if(email && (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))){ qaMsgShow('이메일 형식을 확인해 주세요. (예: example@email.com)'); if(emEl) emEl.focus(); return false; }
+  if(bio.length > 400){ qaMsgShow('각오 / 경력은 400자 이내로 입력해 주세요.'); if(bioEl) bioEl.focus(); return false; }
+  if(!agreed){ qaMsgShow('개인정보 수집·이용 동의에 체크해 주세요.'); if(prEl) prEl.focus(); return false; }
+  if(!sb){ qaMsgShow('지금은 접수를 저장할 수 없습니다. 잠시 후 다시 시도해 주세요.'); return false; }
+
+  quantApplyBusy = true;
+  const btn = document.getElementById('qaSubmitBtn');
+  if(btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
+  qaMsgShow('');
+  if(phEl) phEl.value = phone;
+  try{
+    const row = { nickname: nickname, phone: phone, email: email || null, style: style, bio: bio || null, privacy_agreed: true };
+    const res = await sb.from('redma_quant_applications').insert(row);
+    if(res && res.error) throw res.error;
+    quantApplyDone = true;
+    const info = document.getElementById('qaDoneInfo');
+    if(info){
+      const rows = [['닉네임 / 활동명', nickname], ['연락처', phone], ['분석 스타일', style]];
+      if(email) rows.push(['이메일', email]);
+      info.innerHTML = rows.map(r => '<div class="qa-done-row"><span class="k">' + qaEsc(r[0]) + '</span><span class="v">' + qaEsc(r[1]) + '</span></div>').join('');
+    }
+    const form = document.getElementById('quantApplyForm'), done = document.getElementById('qaDone');
+    if(form) form.hidden = true;
+    if(done) done.hidden = false;
+    const sc = document.getElementById('quantApplyScroll'); if(sc) sc.scrollTop = 0;
+  }catch(e){
+    qaMsgShow('접수 저장에 실패했습니다. ' + (e && e.message ? e.message : e) + ' — 잠시 후 다시 시도해 주세요.');
+  }finally{
+    quantApplyBusy = false;
+    if(btn){ btn.disabled = false; btn.textContent = '접수 완료하기'; }
+  }
+  return false;
+}
 </script>
 
 <!-- ===== 시작 팝업 v2 (redma_site_settings 'promo' 실연동) — 왼쪽 통합 11종(2열) + 오른쪽 인사·의견 안내 ===== -->
