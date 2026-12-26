@@ -151,7 +151,8 @@
     background: var(--card-2); border: 1.5px solid var(--border); color: var(--ink);
   }
   .hud-status.racing { border-color: var(--accent-border); color: var(--accent-strong); background: var(--accent-bg); }
-  .hud-status.spurt { border-color: var(--red-border); color: var(--red); background: var(--red-bg); }
+  .hud-status.spurt { border-color: var(--red-border); color: var(--red); background: var(--red-bg); animation: spurtPulse .6s ease-in-out infinite; }
+  @keyframes spurtPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
   .hud-status.finish { border-color: var(--green-border); color: var(--green); background: var(--green-bg); }
   .hud-status.warn { border-color: var(--red-border); color: var(--red); background: var(--red-bg); }
   .hud-bar { flex: 1 1 auto; height: 10px; border-radius: 999px; background: var(--card-2); border: 1.5px solid var(--border); overflow: hidden; }
@@ -163,9 +164,9 @@
   /* 캔버스 + 결승 배너 */
   .canvas-box {
     position: relative; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--border);
-    background: var(--canvas-bg); height: clamp(420px, calc(100vh - 402px), 560px); min-height: 420px;
+    background: var(--canvas-bg); height: clamp(640px, calc(100vh - 260px), 720px); min-height: 640px;
   }
-  @media (max-width: 1020px) { .canvas-box { height: clamp(420px, 58vh, 540px); } }
+  @media (max-width: 1020px) { .canvas-box { height: clamp(640px, 82vh, 700px); } }
   #raceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .finish-banner { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; padding: 8px 12px 82px; }
@@ -318,7 +319,6 @@
     .finish-banner { padding: 6px 8px 70px; }
   }
   @media (max-height: 760px) and (min-width: 1021px) {
-    .canvas-box { height: clamp(420px, calc(100vh - 372px), 480px); }
     .card { padding: 11px 13px 12px; }
   }
 </style>
@@ -435,11 +435,17 @@
      설정
   ============================================================ */
   const CFG = {
-    N_ROWS: 6,          // 가로줄(행) 수 — 4레인이 함께 쓰는 하나의 공용 사다리 (행 간격 ~50px 확보)
+    N_ROWS_MIN: 9,      // 가로줄(행) 수 최소 — 4레인 공용 사다리 (9~10행, 행 간격 44px 이상 확보)
+    N_ROWS_MAX: 10,     // 가로줄(행) 수 최대
+    GAP_MIN: 2,         // 1↔2 · 2↔3 · 3↔4 세 구간 모두 최소 가로목 2개
+    GAP_MAX: 3,         // 구간마다 최대 가로목 3개
+    RUNGS_MIN: 7,       // 전체 가로목 최소 7개
+    RUNGS_MAX: 9,       // 전체 가로목 최대 9개
     RUNG_TIME: 0.014,   // (공정성 모델) 가로줄 한 번 꺾는 시간 가중치 — 승률 3줄/4줄 균형 유지
     TURN_TIME: 0.055,   // (연출) 가로줄을 가로지르는 진행 비중 — 한 번 꺾을 때 약 0.7초, 또렷하게
     SPEED_VAR: 0.058,   // 말 컨디션(속도) 편차 ±5.8%
     WOBBLE: 0.055,      // 중반 엎치락뒤치락 흔들림
+    SURGE: 0.25,        // 막판 가속 곡선 — 진행률 u = τ + SURGE·(τ³−τ) (완만한 출발 → 결승으로 갈수록 급가속)
     SPREAD: 0.65,       // 1위~4위 결승 시간 차(초)
     T_START: 1.0,       // 발주기 오픈 = 질주 시작
     SPURT_AT: 13.0,     // 막판 스퍼트 시작 (초) — 140 BPM 그루브 14마디(1.0~13.0초) 끝에 정확히 맞춤
@@ -479,7 +485,7 @@
 
   // ① 화이트/다크 · ② 레드 · ③ 블루 · ④ 골드
   const HORSES = [
-    { n: 1, silk: '#F8FAFC', silkText: '#1E3A8A', sleeve: '#1E3A8A', jacketLine: '#1E3A8A', helmet: '#1E3A8A', stripe: '#F8FAFC', badgeBg: '#1E3A8A', badgeFg: '#FFFFFF', gateBorder: { dark: '#F8FAFC', light: '#1E3A8A' }, trail: { dark: '#F1F5F9', light: '#1E3A8A' } },
+    { n: 1, silk: '#F8FAFC', silkText: '#1E3A8A', sleeve: '#1E3A8A', jacketLine: '#1E3A8A', helmet: '#1E3A8A', stripe: '#F8FAFC', badgeBg: '#1E3A8A', badgeFg: '#FFFFFF', gateBorder: { dark: '#F8FAFC', light: '#1E3A8A' }, trail: { dark: '#F1F5F9', light: '#0F172A' } },
     { n: 2, silk: '#E11D48', silkText: '#FFFFFF', sleeve: '#9F1239', jacketLine: '#9F1239', helmet: '#E11D48', stripe: '#FFFFFF', badgeBg: '#FFFFFF', badgeFg: '#9F1239', gateBorder: { dark: '#FB7185', light: '#BE123C' }, trail: { dark: '#FB7185', light: '#BE123C' } },
     { n: 3, silk: '#2563EB', silkText: '#FFFFFF', sleeve: '#1E3A8A', jacketLine: '#1E3A8A', helmet: '#2563EB', stripe: '#FFFFFF', badgeBg: '#FFFFFF', badgeFg: '#1D4ED8', gateBorder: { dark: '#60A5FA', light: '#1D4ED8' }, trail: { dark: '#60A5FA', light: '#1D4ED8' } },
     { n: 4, silk: '#F5B942', silkText: '#1B1815', sleeve: '#B45309', jacketLine: '#B45309', helmet: '#F5B942', stripe: '#1B1815', badgeBg: '#1B1815', badgeFg: '#FCD34D', gateBorder: { dark: '#FCD34D', light: '#B45309' }, trail: { dark: '#FCD34D', light: '#B45309' } },
@@ -496,7 +502,7 @@
       checkLight: '#F1F5F9', checkDark: '#0B0F17', checkEdge: 'rgba(245,185,66,.75)',
       plateBg: '#182134', plateBorder: '#47556D', plateTxt: '#C2CEE0',
       gateBg: 'rgba(255,255,255,.045)', gateFrame: '#3D4C66',
-      dust: 'rgba(228,216,192,.5)', dust2: 'rgba(228,216,192,.26)',
+      dust: 'rgba(240,228,205,.72)', dust2: 'rgba(240,228,205,.4)',
       tape: '#E11D48', tapeHi: '#FFD5DC',
       trailAlpha: 0.82,
       rankBg: '#F5B942', rankTxt: '#1B1815', rankOtherBg: '#1D2739', rankOtherTxt: '#A9B7CC', rankOtherBorder: '#3B485E',
@@ -514,7 +520,7 @@
       checkLight: '#FFFDF8', checkDark: '#1B1815', checkEdge: 'rgba(180,83,9,.6)',
       plateBg: '#FFFDF8', plateBorder: '#B9AC90', plateTxt: '#4A4338',
       gateBg: 'rgba(27,24,21,.04)', gateFrame: '#B9AC90',
-      dust: 'rgba(120,95,60,.38)', dust2: 'rgba(120,95,60,.2)',
+      dust: 'rgba(110,84,48,.55)', dust2: 'rgba(110,84,48,.3)',
       tape: '#BE123C', tapeHi: '#FFE4E8',
       trailAlpha: 0.88,
       rankBg: '#B45309', rankTxt: '#FFFFFF', rankOtherBg: '#FFFDF8', rankOtherTxt: '#5E574C', rankOtherBorder: '#C9BFA8',
@@ -561,14 +567,40 @@
   // 한 줄(행)에 놓을 수 있는 가로줄 조합: 없음 / 1-2 / 2-3 / 3-4 / (1-2 + 3-4)
   // → 같은 줄에 이웃한 가로줄이 겹치지 않아 항상 1:1 순열이 보장됨
   const PATTERNS = [[], [0], [1], [2], [0, 2]];
-  const WEIGHTS = [0.36, 0.17, 0.17, 0.17, 0.13];
+
+  // ── 구간별 가로목 개수 (1↔2 = gap0, 2↔3 = gap1, 3↔4 = gap2) ──
+  function gapCountsOf(rows) {
+    const g = [0, 0, 0];
+    for (let r = 0; r < rows.length; r++) {
+      const pat = rows[r] || [];
+      for (let k = 0; k < pat.length; k++) g[pat[k]]++;
+    }
+    return g;
+  }
+  // 같은 구간의 가로목이 바로 윗줄·아랫줄에 붙어 있으면 즉시 되돌아오는 ㄹ자 꺾임이 생겨 경로가 헷갈림
+  // → 같은 구간 가로목은 한 줄 이상 띄워 '잘 배치된(well-spaced)' 가로목만 허용
+  function sameGapAdjacent(rows) {
+    for (let e = 0; e < 3; e++) {
+      let prev = -9;
+      for (let r = 0; r < rows.length; r++) {
+        if ((rows[r] || []).indexOf(e) >= 0) {
+          if (r - prev === 1) return true;
+          prev = r;
+        }
+      }
+    }
+    return false;
+  }
 
   // 🔒 정통 사다리타기 불변식:
   //  ① 1~4번 말(모든 레인)은 세로 레일 4개 + 같은 rows(가로줄)를 그대로 함께 쓴다 — 말마다 다른 코스 없음
   //  ② 한 행에 이웃한 가로줄이 겹치면(4갈래 X자) 해석이 불가능하므로 절대 금지 — 허용 패턴은 [[], [0], [1], [2], [0,2]] 뿐
+  //  ③ 1↔2 · 2↔3 · 3↔4 세 구간에 가로목이 각각 2~3개씩(전체 7~9개, 9~10행) — 가운데 2↔3이 비는 사다리는 절대 만들지 않는다
   function rowsValid(rows) {
-    if (!rows || rows.length !== CFG.N_ROWS) return false;
-    for (let r = 0; r < rows.length; r++) {
+    if (!rows) return false;
+    const n = rows.length;
+    if (n < CFG.N_ROWS_MIN || n > CFG.N_ROWS_MAX) return false;
+    for (let r = 0; r < n; r++) {
       const pat = rows[r] || [];
       const used = [0, 0, 0, 0];
       for (let e = 0; e < pat.length; e++) {
@@ -578,21 +610,76 @@
       }
       for (let j = 0; j < 4; j++) if (used[j] > 1) return false;
     }
+    const g = gapCountsOf(rows);
+    for (let e = 0; e < 3; e++) if (g[e] < CFG.GAP_MIN || g[e] > CFG.GAP_MAX) return false;
+    const tot = g[0] + g[1] + g[2];
+    if (tot < CFG.RUNGS_MIN || tot > CFG.RUNGS_MAX) return false;
+    if (sameGapAdjacent(rows)) return false;
     return true;
   }
 
-  function randomRows(rng) {
-    const rows = [];
-    for (let r = 0; r < CFG.N_ROWS; r++) {
-      const x = rng();
-      let acc = 0, chosen = PATTERNS[0];
-      for (let p = 0; p < PATTERNS.length; p++) {
-        acc += WEIGHTS[p];
-        if (x <= acc) { chosen = PATTERNS[p]; break; }
+  // 같은 구간 가로목이 서로 이웃한 행에 오지 않도록 고른 '독립 집합' 목록 (행 9~10 · 개수 2~3 — 경우의 수가 적어 캐시)
+  const INDEP_CACHE = {};
+  function independentRowSets(n, k) {
+    const key = n + ':' + k;
+    if (INDEP_CACHE[key]) return INDEP_CACHE[key];
+    const out = [];
+    (function rec(start, cur) {
+      if (cur.length === k) { out.push(cur.slice()); return; }
+      for (let i = start; i < n; i++) {
+        if (cur.length && i === cur[cur.length - 1] + 1) continue;
+        cur.push(i); rec(i + 1, cur); cur.pop();
       }
-      rows.push(chosen.slice());
+    })(0, []);
+    INDEP_CACHE[key] = out;
+    return out;
+  }
+
+  // 구간별 가로목(2~3개)을 9~10행 위에 무작위로 배치 — 1↔2(gap0)와 3↔4(gap2)는 같은 행에 나란히([0,2]) 놓일 수 있고,
+  // 2↔3(gap1)은 이웃 구간과 같은 행에 겹칠 수 없다(4갈래 X자 금지).
+  function randomRows(rng) {
+    const n = rng() < 0.5 ? CFG.N_ROWS_MIN : CFG.N_ROWS_MAX;
+    let g;
+    do {
+      g = [CFG.GAP_MIN + Math.floor(rng() * 2), CFG.GAP_MIN + Math.floor(rng() * 2), CFG.GAP_MIN + Math.floor(rng() * 2)];
+    } while (g[0] + g[1] + g[2] < CFG.RUNGS_MIN || g[0] + g[1] + g[2] > CFG.RUNGS_MAX);
+    for (let attempt = 0; attempt < 120; attempt++) {
+      const order = [0, 1, 2];
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = order[i]; order[i] = order[j]; order[j] = t; }
+      const pick = [null, null, null];
+      const blocked = [[], [], []];   // blocked[e] = 이웃 구간 가로목이 차지한 행
+      let ok = true;
+      for (let oi = 0; oi < order.length; oi++) {
+        const e = order[oi];
+        const cand = independentRowSets(n, g[e]).filter((set) => {
+          for (let q = 0; q < set.length; q++) if (blocked[e].indexOf(set[q]) >= 0) return false;
+          return true;
+        });
+        if (!cand.length) { ok = false; break; }
+        const set = cand[Math.floor(rng() * cand.length)];
+        pick[e] = set;
+        for (let q = 0; q < set.length; q++) {
+          if (e > 0) blocked[e - 1].push(set[q]);
+          if (e < 2) blocked[e + 1].push(set[q]);
+        }
+      }
+      if (!ok) continue;
+      const rows = [];
+      for (let r = 0; r < n; r++) {
+        const pat = [];
+        for (let e = 0; e < 3; e++) if (pick[e].indexOf(r) >= 0) pat.push(e);
+        rows.push(pat);
+      }
+      return rows;
     }
-    return rows;
+    return null;
+  }
+
+  // 좌측 출발(1·2번)이 우측(3·4번 게이트)으로, 우측 출발이 좌측으로 건너간 쌍의 수 (1~2)
+  function crossMixOf(perm) {
+    let c = 0;
+    for (let i = 0; i < 2; i++) if (perm[i] >= 2) c++;
+    return c;
   }
 
   // 가로줄을 수학적으로 따라가 각 말의 도착 게이트(순열)와 꺾은 횟수(줄 수)를 계산
@@ -620,13 +707,21 @@
     return { perm: perm, ks: ks, paths: paths };
   }
 
+  // 진행률 곡선(τ: 자기 결승 시각 대비 시간비): 완만한 출발 → 중반 탄력 → 결승 직전 급가속(스퍼트)
+  //   u(τ) = τ + SURGE·(τ³ − τ) + wobble·sin(πτ)·(1 − 0.55τ)
+  //   · du/dτ = (1−SURGE) + 3·SURGE·τ² + … → τ=0 에서 0.75배속, τ=1 에서 1.5배속 (단조 증가 보장)
+  function progressOfTau(wob, tau) {
+    const q = Math.max(0, Math.min(1, tau));
+    return q + CFG.SURGE * (q * q * q - q) + wob * Math.sin(Math.PI * q) * (1 - 0.55 * q);
+  }
+
   function progressAt(race, i, t) {
     if (t <= CFG.T_START) return 0;
     const dur = race.fin[i] - CFG.T_START;
     const tau = (t - CFG.T_START) / dur;
     if (tau >= 1) return 1;
     if (tau <= 0) return 0;
-    return tau + race.wob[i] * Math.sin(Math.PI * tau);
+    return progressOfTau(race.wob[i], tau);
   }
 
   function leadChangesOf(fin, wob) {
@@ -637,7 +732,7 @@
       let best = 0, bu = -1;
       for (let i = 0; i < 4; i++) {
         const tau = Math.min(1, Math.max(0, (t - CFG.T_START) / (fin[i] - CFG.T_START)));
-        const u = tau + wob[i] * Math.sin(Math.PI * tau);
+        const u = progressOfTau(wob[i], tau);
         if (u > bu) { bu = u; best = i; }
       }
       if (leader >= 0 && best !== leader) changes++;
@@ -661,8 +756,8 @@
       const rows = randomRows(rng);
       if (!rowsValid(rows)) continue;
       const an = analyzeRows(rows);
-      const tot = an.ks[0] + an.ks[1] + an.ks[2] + an.ks[3];
-      if (tot < 6 || tot > 13) continue;
+      if (new Set(an.perm).size !== 4) continue;
+      if (crossMixOf(an.perm) < 1) continue;   // 좌↔우가 반드시 한 번 이상 엇갈려야 — 가운데 2↔3 가로목이 살아 있다는 증거
       const spd = [0, 0, 0, 0], wob = [0, 0, 0, 0], T = [0, 0, 0, 0];
       for (let i = 0; i < 4; i++) {
         spd[i] = 1 + (rng() * 2 - 1) * CFG.SPEED_VAR;
@@ -693,8 +788,7 @@
       const rows = randomRows(rng);
       if (!rowsValid(rows)) continue;
       const an = analyzeRows(rows);
-      const tot = an.ks[0] + an.ks[1] + an.ks[2] + an.ks[3];
-      if (tot < 6 || tot > 13) continue;
+      if (new Set(an.perm).size !== 4 || crossMixOf(an.perm) < 1) continue;
       const spd = [1, 1, 1, 1], wob = [0.02, -0.02, 0.02, -0.02], T = [0, 0, 0, 0], fin = [0, 0, 0, 0];
       for (let i = 0; i < 4; i++) T[i] = 1 + CFG.RUNG_TIME * an.ks[i] + (i * 0.01);
       const order = [0, 1, 2, 3].sort((a, b) => T[a] - T[b]);
@@ -751,7 +845,7 @@
     let lo = 0, hi = 1;
     for (let k = 0; k < 26; k++) {
       const mid = (lo + hi) / 2;
-      const val = mid + race.wob[i] * Math.sin(Math.PI * mid);
+      const val = progressOfTau(race.wob[i], mid);
       if (val < u) lo = mid; else hi = mid;
     }
     return CFG.T_START + ((lo + hi) / 2) * dur;
@@ -1255,29 +1349,31 @@
     const xc = [0, 1, 2, 3].map((j) => padX + laneW * (j + 0.5));
     // 말 크기는 가로줄 간격을 가리지 않도록 절제 — 다음 가로줄/꺾임점이 늘 잘 보이게
     const sp = Math.max(0.76, Math.min(0.98, laneW / 138));
-    const gateTop = 4;
-    const gateH = Math.max(52, Math.min(70, Math.round(H * 0.14)));
+    // ① 맨 위 번호 띠(1·2·3·4 — 말·발주기 박스 위에 또렷하게) → ② 발주기 박스 → ③ 9~10행 레일 → ④ 결승선 → ⑤ 도착 번호판
+    const numBandH = Math.max(24, Math.min(28, Math.round(H * 0.042)));
+    const gateTop = numBandH + 4;
+    const gateH = Math.max(46, Math.min(58, Math.round(H * 0.092)));
     const gateBottom = gateTop + gateH;
-    const finH = Math.max(44, Math.min(56, Math.round(H * 0.105)));
+    const finH = Math.max(42, Math.min(50, Math.round(H * 0.079)));
     const yFinish = H - finH;
     const checkSq = Math.max(6, Math.round(Math.min(10, finH * 0.19)));
     const checkH = checkSq * 2;
-    const gateCenterY = gateTop + gateH * 0.5 + 3;
+    const gateCenterY = gateTop + gateH * 0.5 + 2;
     const ay0 = gateCenterY + 6;
-    const ay1 = yFinish - 36 * sp - 2;
-    const rowY = [];
-    for (let r = 0; r < CFG.N_ROWS; r++) rowY.push(ay0 + (ay1 - ay0) * ((r + 1) / (CFG.N_ROWS + 1)));
-    const rowGap = (ay1 - ay0) / (CFG.N_ROWS + 1);   // 세로줄 간격 — 가로줄이 절대 뭉치거나 겹치지 않게 충분히 확보
+    const ay1 = yFinish - 30 * sp - 4;   // 마지막 행 아래로 말(다리·꼬리)이 서는 여유
+    // 행 간격 = (ay1 − ay0) / (행수 + 1) → 9행 약 49px · 10행 약 44px (PC·모바일 모두 ≥42px 보장)
 
     lay = {
-      padX, laneW, xc, gateTop, gateH, gateBottom, finH, yFinish, checkSq, checkH,
-      gateCenterY, ay0, ay1, rowY, rowGap, sp,
+      padX, laneW, xc, numBandH, gateTop, gateH, gateBottom, finH, yFinish, checkSq, checkH,
+      gateCenterY, ay0, ay1, sp,
       plateY: yFinish + checkH + (H - (yFinish + checkH)) / 2 - 1,
-      plateR: Math.max(11, Math.min(17, Math.min((H - (yFinish + checkH)) / 2 - 2, laneW * 0.17))),
+      plateR: Math.max(11, Math.min(16, Math.min((H - (yFinish + checkH)) / 2 - 2, laneW * 0.17))),
     };
   }
   const xOf = (laneF) => lay.xc[0] + laneF * lay.laneW;
   const yOf = (frac) => lay.ay0 + frac * (lay.ay1 - lay.ay0);
+  const rowYAt = (r, n) => lay.ay0 + (lay.ay1 - lay.ay0) * ((r + 1) / (n + 1));
+  const rowGapFor = (n) => (lay.ay1 - lay.ay0) / (n + 1);
 
   /* ============================================================
      캔버스 그리기
@@ -1299,9 +1395,10 @@
 
   function drawRungs(P, race, t) {
     const h = Math.max(8, Math.min(12, lay.laneW * 0.085));
-    for (let r = 0; r < race.rows.length; r++) {
+    const nRows = race.rows.length;
+    for (let r = 0; r < nRows; r++) {
       const edges = race.rows[r];
-      const y = lay.rowY[r];
+      const y = rowYAt(r, nRows);
       for (let e = 0; e < edges.length; e++) {
         const ei = edges[e];
         const x = lay.xc[ei];
@@ -1341,14 +1438,6 @@
       rr(bx, by, bw, bh, 10); ctx.fill();
       ctx.strokeStyle = border; ctx.lineWidth = 2.5;
       rr(bx, by, bw, bh, 10); ctx.stroke();
-      // 번호 워터마크
-      ctx.save();
-      ctx.globalAlpha = 0.26;
-      ctx.fillStyle = border;
-      ctx.font = '900 ' + Math.round(bh * 0.84) + 'px "Pretendard Variable", Pretendard, sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(H0.n), lay.xc[j], layerGateTextY(by, bh));
-      ctx.restore();
       // 문짝 (발주기)
       let doorOpen = 0;
       if (t != null) doorOpen = Math.max(0, Math.min(1, (t - 0.93) / 0.16));
@@ -1372,11 +1461,42 @@
         ctx.restore();
       }
     }
-    // 발주기 상단 기둥
-    ctx.fillStyle = P.gateFrame;
-    rr(lay.padX + 2, 1, W - lay.padX * 2 - 4, 5, 2.5); ctx.fill();
+    // 번호 띠와 발주기 사이 구분선
+    ctx.save();
+    ctx.globalAlpha = 0.7;
+    ctx.strokeStyle = P.gateFrame; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(lay.padX, lay.gateTop - 2.5); ctx.lineTo(W - lay.padX, lay.gateTop - 2.5); ctx.stroke();
+    ctx.restore();
   }
-  function layerGateTextY(by, bh) { return by + bh * 0.46; }
+
+  // 1·2·3·4 게이트 번호 — 말·발주기 박스 위 번호 띠에 크고 또렷하게 (말 스프라이트에 가려지지 않음)
+  function drawGateNumbers(P, race, t) {
+    const th = themeName();
+    const cy = lay.numBandH / 2;
+    const r = Math.max(10.5, Math.min(13, lay.numBandH / 2 - 1));
+    for (let j = 0; j < 4; j++) {
+      const H0 = HORSES[j];
+      const cx = lay.xc[j];
+      const border = H0.gateBorder[th];
+      ctx.save();
+      // 살짝 떠 있는 번호 배지
+      ctx.fillStyle = 'rgba(0,0,0,.22)';
+      ctx.beginPath(); ctx.arc(cx + 0.5, cy + 1.5, r, 0, TAU); ctx.fill();
+      ctx.fillStyle = H0.silk;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = border; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+      ctx.fillStyle = H0.silkText;
+      ctx.font = '900 ' + Math.round(r * 1.3) + 'px "Pretendard Variable", Pretendard, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(H0.n), cx, cy + 0.6);
+      // 게이트 쪽을 가리키는 작은 화살꼴
+      ctx.fillStyle = border;
+      ctx.beginPath();
+      ctx.moveTo(cx - 3.8, cy + r + 0.4); ctx.lineTo(cx + 3.8, cy + r + 0.4); ctx.lineTo(cx, cy + r + 3.6); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+  }
 
   function drawFinish(P, race, t) {
     // 체커무늬 결승선
@@ -1479,11 +1599,17 @@
   }
 
   // 지나온 궤적(폴리라인) + 꺾임점 정션 도트 계산 — pathPos와 같은 TURN_TIME 가중치·이징 사용
+  //  · 말마다 고유한 좌우 슬롯 오프셋(±1.6~±5.5px)을 적용해 같은 세로 레일을 지나도 4색 궤적이 뭉개지거나 겹치지 않는다.
+  function trailSlotOffset(i) {
+    const spacing = Math.max(3.4, Math.min(4.4, lay.laneW * 0.022));
+    return (i - 1.5) * spacing;
+  }
   function buildTrail(race, i, u) {
     const segs = race.paths[i].segs;
     const L = 1 + CFG.TURN_TIME * race.ks[i];
     let m = Math.max(0, Math.min(1, u)) * L;
-    const pts = [[lay.xc[i], yOf(0)]];
+    const off = trailSlotOffset(i);
+    const pts = [[lay.xc[i] + off, yOf(0)]];
     const dots = [];
     for (let si = 0; si < segs.length; si++) {
       if (m <= 1e-9) break;
@@ -1494,12 +1620,12 @@
         const fromRung = si > 0 && segs[si - 1].k === 'r';
         const toRung = si + 1 < segs.length && segs[si + 1].k === 'r';
         const e = legEase(raw, fromRung, toRung);
-        pts.push([lay.xc[s.lane], yOf(s.f0 + (s.f1 - s.f0) * e)]);
+        pts.push([lay.xc[s.lane] + off, yOf(s.f0 + (s.f1 - s.f0) * e)]);
       } else {
         // 꺾임 시작점(들어선 순간) · 다 건넜으면 도착 꺾임점까지 도트로 표시
-        if (raw > 0.02) dots.push([xOf(s.from), yOf(s.f)]);
-        if (raw >= 1) dots.push([xOf(s.to), yOf(s.f)]);
-        pts.push([xOf(s.from + (s.to - s.from) * smoothStep(raw)), yOf(s.f)]);
+        if (raw > 0.02) dots.push([xOf(s.from) + off, yOf(s.f) + off]);
+        if (raw >= 1) dots.push([xOf(s.to) + off, yOf(s.f) + off]);
+        pts.push([xOf(s.from + (s.to - s.from) * smoothStep(raw)) + off * 0, yOf(s.f) + off]);
       }
       if (m < len) break;
       m -= len;
@@ -1507,79 +1633,113 @@
     return { pts: pts, dots: dots };
   }
 
-  function drawTrail(P, race, i, u) {
-    if (u <= 0.001) return;
-    const built = buildTrail(race, i, u);
-    const pts = built.pts, dots = built.dots;
-    if (pts.length < 2) return;
+  // 4색 궤적을 한 번에: 케이싱 전부 → 컬러 코어 전부 → 꺾임 도트 순서(옆 궤적의 코어를 가리지 않게)
+  function drawTrails(P, race, us) {
     const th = themeName();
-    const col = HORSES[i].trail[th];
-    const casing = th === 'dark' ? 'rgba(4,7,12,.88)' : 'rgba(255,252,244,.96)';   // 선명한 대비 테두리(번짐·글로우 없음)
-    const coreW = Math.max(5, Math.min(6, lay.laneW * 0.034));
+    const order = [0, 1, 2, 3].sort((a, b) => us[a] - us[b]);   // 선두 궤적이 맨 위로
+    const built = [null, null, null, null];
+    for (let k = 0; k < 4; k++) {
+      const i = order[k];
+      if (us[i] <= 0.001) continue;
+      const b = buildTrail(race, i, us[i]);
+      if (b.pts.length >= 2) built[i] = b;
+    }
+    const spacing = Math.max(3.4, Math.min(4.4, lay.laneW * 0.022));
+    const coreW = Math.max(2.8, Math.min(3.8, spacing - 0.2));
+    const casing = th === 'dark' ? 'rgba(4,7,12,.92)' : 'rgba(255,252,244,.97)';   // 선명한 대비 테두리(번짐·글로우 없음)
     ctx.save();
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    // 1) 대비 케이싱
-    ctx.strokeStyle = casing; ctx.lineWidth = coreW + 3;
-    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
-    ctx.stroke();
-    // 2) 핵심 컬러 라인 (5~6px 고대비 단색)
-    ctx.strokeStyle = col; ctx.lineWidth = coreW;
-    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
-    ctx.stroke();
-    // 3) 꺾임점 정션 도트
-    const dr = Math.max(3.0, Math.min(4.4, lay.laneW * 0.024));
-    for (let k = 0; k < dots.length; k++) {
-      ctx.beginPath(); ctx.arc(dots[k][0], dots[k][1], dr + 1.5, 0, TAU); ctx.fillStyle = casing; ctx.fill();
-      ctx.beginPath(); ctx.arc(dots[k][0], dots[k][1], dr, 0, TAU); ctx.fillStyle = col; ctx.fill();
+    // 1) 대비 케이싱 → 2) 컬러 코어
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.lineWidth = pass === 0 ? coreW + 2.0 : coreW;
+      for (let k = 0; k < 4; k++) {
+        const i = order[k], b = built[i];
+        if (!b) continue;
+        ctx.strokeStyle = pass === 0 ? casing : HORSES[i].trail[th];
+        ctx.beginPath(); ctx.moveTo(b.pts[0][0], b.pts[0][1]);
+        for (let q = 1; q < b.pts.length; q++) ctx.lineTo(b.pts[q][0], b.pts[q][1]);
+        ctx.stroke();
+      }
+    }
+    // 3) 꺾임점 정션 도트 — 모든 꺾임마다 또렷하게
+    const dr = Math.max(2.8, Math.min(4.0, lay.laneW * 0.023));
+    for (let k = 0; k < 4; k++) {
+      const i = order[k], b = built[i];
+      if (!b) continue;
+      const col = HORSES[i].trail[th];
+      for (let q = 0; q < b.dots.length; q++) {
+        ctx.beginPath(); ctx.arc(b.dots[q][0], b.dots[q][1], dr + 1.3, 0, TAU); ctx.fillStyle = casing; ctx.fill();
+      }
+      for (let q = 0; q < b.dots.length; q++) {
+        ctx.beginPath(); ctx.arc(b.dots[q][0], b.dots[q][1], dr, 0, TAU); ctx.fillStyle = col; ctx.fill();
+      }
     }
     ctx.restore();
   }
 
-  function drawHorse(cx, cy, i, sp, tilt, phase, moving) {
+  function drawHorse(cx, cy, i, sp, tilt, phase, moving, power) {
     const th = themeName();
     const P = PAL[th];
     const HO = HORSES[i];
+    const pw = power == null ? 0 : power;
     const p = ((phase % 1) + 1) % 1;
-    const s1 = moving ? Math.sin(TAU * p) : 0;
-    const s2 = moving ? Math.sin(TAU * p + Math.PI) : 0;
-    const s3 = moving ? Math.sin(TAU * p + Math.PI * 0.5) : 0;
-    const s4 = moving ? Math.sin(TAU * p + Math.PI * 1.5) : 0;
+    const amp = moving ? 0.55 + 0.45 * pw : 0;
+    const sinP = (ph) => (moving ? Math.sin(TAU * p + ph) : 0);
+    const cosP = (ph) => (moving ? Math.cos(TAU * p + ph) : 0);
+
+    // 갤럽 보행 사이클: 뒷다리 밀기(0) → 공중 부양 → 앞다리 뻗기(0.86π) — 몸통이 들렸다 내려앉는 리듬
+    const hind = sinP(0), fore = sinP(Math.PI * 0.86);
+    const lift = moving ? (0.5 - 0.5 * Math.cos(TAU * p)) * (1.2 + 1.6 * pw) : 0;   // 공중 부양 높이
+    const bounce = moving ? -lift : 0;
+
+    /* ── 1) 바닥 그림자 (회전하지 않는 지면에 고정 — 공중에 뜨면 작아짐) ── */
+    const shK = 1 - 0.13 * (lift / 2.8);
+    ctx.save();
+    ctx.translate(cx, cy + 27.5 * sp);
+    ctx.scale(sp, sp);
+    ctx.fillStyle = P.leaderGlow;
+    ctx.beginPath(); ctx.ellipse(0, 0, 19 * shK, 5.4 * shK, 0, 0, TAU); ctx.fill();
+    ctx.restore();
 
     ctx.save();
-    ctx.translate(cx, cy);
+    ctx.translate(cx, cy + bounce * sp);
     ctx.scale(sp, sp);
     if (tilt) ctx.rotate(tilt);
+    // 질주 리듬의 미세한 몸 기울임
+    if (moving) ctx.rotate(0.035 * sinP(0.9) * amp);
 
-    // 바닥 그림자
-    ctx.fillStyle = P.leaderGlow;
-    ctx.beginPath(); ctx.ellipse(0, 29, 18, 5, 0, 0, TAU); ctx.fill();
-
-    const leg = (hx, hy, fx, fy, w) => {
+    // 다리: 2관절(무릎 굽힘) 곡선 — 앞뒤 다리가 교차 리듬으로 뻗었다 접혔다
+    const leg = (hx, hy, fx, fy, bend, w) => {
+      const mx = (hx + fx) / 2 + bend, my = (hy + fy) / 2 - 1.2;
       ctx.lineCap = 'round';
       ctx.strokeStyle = P.coatLine; ctx.lineWidth = w + 2.2;
-      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(fx, fy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo(mx, my, fx, fy); ctx.stroke();
       ctx.strokeStyle = P.coat; ctx.lineWidth = w;
-      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(fx, fy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo(mx, my, fx, fy); ctx.stroke();
+      // 말굽(작은 원 + 하이라이트)
       ctx.fillStyle = P.hoof;
-      ctx.beginPath(); ctx.arc(fx, fy, w * 0.62, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(fx, fy, w * 0.64, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.20)'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.arc(fx - w * 0.16, fy - w * 0.18, w * 0.32, 0, TAU); ctx.stroke();
     };
     // 뒷다리 (엉덩이 뒤)
-    leg(-10.5, 9, -13.5 - 2.2 * s1, 22.5 + 4.2 * s1, 5.2);
-    leg(10.5, 9, 13.5 + 2.2 * s2, 22.5 + 4.2 * s2, 5.2);
+    const hFootY = 21.5 + 5.2 * hind * amp, hFootX = 2.6 * cosP(0) * amp;
+    leg(-9.5, 10, -12.2 - hFootX, hFootY, -3.0 - 1.6 * hind, 4.8);
+    leg(9.5, 10, 12.2 + hFootX, hFootY, 3.0 + 1.6 * hind, 4.8);
     // 앞다리 (앞으로 뻗으며 질주)
-    leg(-9.5, 18, -11.5 - 1.8 * s3, 31.5 + 4.6 * s3, 4.8);
-    leg(9.5, 18, 11.5 + 1.8 * s4, 31.5 + 4.6 * s4, 4.8);
+    const fFootY = 30.5 + 5.6 * fore * amp, fFootX = 2.2 * cosP(Math.PI * 0.86) * amp;
+    leg(-8.0, 17.5, -10.6 - fFootX, fFootY, -3.2 - 1.7 * fore, 4.4);
+    leg(8.0, 17.5, 10.6 + fFootX, fFootY, 3.2 + 1.7 * fore, 4.4);
 
-    // 꼬리
-    const sway = Math.sin(TAU * (p * 0.8) + i) * (moving ? 4.5 : 1.5);
+    // 꼬리 (펄럭임 — 스퍼트에서 더 크게)
+    const sway = Math.sin(TAU * (p * 0.9) + i) * (moving ? 4.2 + 3.8 * pw : 1.3);
+    const tailLift = moving ? -2.2 * amp * sinP(1.1) : 0;
     ctx.strokeStyle = P.mane; ctx.lineCap = 'round';
     for (let k = -1; k <= 1; k++) {
-      ctx.lineWidth = k === 0 ? 4 : 3;
+      ctx.lineWidth = k === 0 ? 4.2 : 3;
       ctx.beginPath();
       ctx.moveTo(k * 2.4, -8);
-      ctx.quadraticCurveTo(k * 5 + sway * 0.5, -20, k * 3.5 + sway, -31 + Math.abs(k) * 2);
+      ctx.quadraticCurveTo(k * 5 + sway * 0.55, -20 + tailLift, k * 3.5 + sway, -32 + Math.abs(k) * 2 + tailLift);
       ctx.stroke();
     }
 
@@ -1607,16 +1767,47 @@
     ctx.beginPath(); ctx.ellipse(0, 28, 5.4, 7.4, 0, 0, TAU); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.82)';
     ctx.beginPath(); ctx.ellipse(0, 27.5, 1.5, 5.4, 0, 0, TAU); ctx.fill();
+    // 갈기 (질주할 때 흩날림)
     ctx.fillStyle = P.mane;
-    ctx.beginPath(); ctx.ellipse(0, 17.2, 4.2, 2.2, 0, 0, TAU); ctx.fill();
+    const maneF = moving ? sinP(2.2) * (1.0 + 1.4 * pw) : 0;
+    for (let k = -1; k <= 1; k++) {
+      ctx.beginPath();
+      ctx.ellipse(k * 2.6 + maneF * (k === 0 ? 0 : 0.5), 16.6 - Math.abs(k) * 0.4, 1.6, 2.6, k * 0.35 + maneF * 0.08, 0, TAU);
+      ctx.fill();
+    }
+
+    // 기수 펄럭이는 저지 자락 (등 뒤로 날림 — 스퍼트에서 더 세차게)
+    const flap = moving ? Math.sin(TAU * p * 2 + i * 1.3) * (1.5 + 2.6 * pw) : 0;
+    ctx.fillStyle = HO.sleeve;
+    ctx.beginPath();
+    ctx.moveTo(-7.6, -5.5);
+    ctx.quadraticCurveTo(-10.5 + flap * 0.35, -14, -5.6 + flap, -22 - 2.2 * pw);
+    ctx.lineTo(5.6 + flap, -22 - 2.2 * pw);
+    ctx.quadraticCurveTo(10.5 + flap * 0.35, -14, 7.6, -5.5);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = HO.stripe; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-5.2 + flap, -21 - 2.0 * pw); ctx.lineTo(5.2 + flap, -21 - 2.0 * pw); ctx.stroke();
 
     // 기수 몸통
     ctx.fillStyle = HO.silk; ctx.strokeStyle = HO.jacketLine; ctx.lineWidth = 1.8;
     rr(-9.5, -8.5, 19, 20, 6); ctx.fill(); ctx.stroke();
-    // 양팔
+    // 양팔 (말발굽 리듬에 맞춰 앞뒤로 펌프질)
+    const pump = moving ? Math.sin(TAU * p + 0.8) * 1.7 * amp : 0;
     ctx.strokeStyle = HO.sleeve; ctx.lineWidth = 4.4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-8, -1); ctx.lineTo(-6.2, 10.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(8, -1); ctx.lineTo(6.2, 10.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-8, -1); ctx.lineTo(-6.4, 10.2 - pump); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(8, -1); ctx.lineTo(6.4, 10.2 + pump); ctx.stroke();
+    // 스퍼트 채찍질 (pw가 높을 때 오른손 채찍이 휘둘러짐)
+    if (moving && pw > 0.5) {
+      const wAng = -0.25 + Math.sin(TAU * p + 0.4) * 0.55 * (pw - 0.3);
+      ctx.save();
+      ctx.translate(6.4, 10.2 + pump);
+      ctx.rotate(wAng);
+      ctx.strokeStyle = P.coatLine; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -13.5); ctx.stroke();
+      ctx.strokeStyle = '#D9C7A3'; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -13.5); ctx.stroke();
+      ctx.restore();
+    }
     // 등번호
     ctx.fillStyle = HO.badgeBg; rr(-7.6, -5.8, 15.2, 15.2, 3.5); ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1; rr(-7.6, -5.8, 15.2, 15.2, 3.5); ctx.stroke();
@@ -1624,11 +1815,15 @@
     ctx.font = '900 11.5px "Pretendard Variable", Pretendard, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(HO.n), 0, 2.0);
-    // 헬멧
+    // 헬멧 + 고글
     ctx.fillStyle = HO.helmet; ctx.strokeStyle = HO.jacketLine; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.arc(0, -12, 7.4, 0, TAU); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = HO.stripe; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(-3.6, -16.8); ctx.lineTo(3.6, -7.2); ctx.stroke();
+    ctx.fillStyle = 'rgba(15,23,42,.72)';
+    rr(-4.6, -13.2, 9.2, 3.2, 1.6); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    rr(-3.4, -12.6, 2.4, 1.1, 0.55); ctx.fill();
 
     ctx.restore();
   }
@@ -1694,11 +1889,30 @@
     ctx.restore();
   }
 
-  function gallopPhase(i, t) {
-    const f0 = 2.75, f1 = 3.6; // Hz: 보통 질주 → 스퍼트
-    const t1 = CFG.SPURT_AT;
-    if (t < t1) return (t - CFG.T_START) * f0 + i * 0.23;
-    return (t1 - CFG.T_START) * f0 + (t - t1) * f1 + i * 0.23;
+  // 갤럽 보폭 주기(Hz) — 시간이 갈수록 점점 빨라지고 결승 직전(13.0~16.8초)에 5.1Hz로 폭주
+  const GAIT_SEG = [
+    [1.0, 8.0, 2.55, 2.95],
+    [8.0, 13.0, 2.95, 3.55],
+    [13.0, 16.8, 3.55, 5.10],
+    [16.8, 18.0, 5.10, 5.10],
+  ];
+  function gallopPhaseAt(t) {
+    let ph = 0;
+    for (let k = 0; k < GAIT_SEG.length; k++) {
+      const a = GAIT_SEG[k][0], b = GAIT_SEG[k][1], f0 = GAIT_SEG[k][2], f1 = GAIT_SEG[k][3];
+      if (t <= a) break;
+      const dt = Math.min(t, b) - a;
+      const fb = f0 + (f1 - f0) * (dt / (b - a));
+      ph += (f0 + fb) * 0.5 * dt;
+    }
+    return ph;
+  }
+  function gallopPhase(i, t) { return gallopPhaseAt(t) + i * 0.23; }
+  // 달리기 강도 0~1 — 중반까지 완만히 오르고, 13초 스퍼트부터 결승까지 1.0으로 치솟는다
+  function runPowerAt(t) {
+    if (t <= CFG.T_START) return 0;
+    if (t >= CFG.SPURT_AT) return Math.min(1, 0.55 + 0.45 * (t - CFG.SPURT_AT) / (CFG.FIN_WIN - CFG.SPURT_AT));
+    return 0.55 * (t - CFG.T_START) / (CFG.SPURT_AT - CFG.T_START);
   }
 
   function render(now) {
@@ -1755,19 +1969,21 @@
     // 5) 결승선 · 게이트 번호판 · 테이프
     drawFinish(P, race, t);
 
-    // 6) 발주기 게이트 박스
+    // 6) 발주기 게이트 박스 + 게이트 번호(1·2·3·4 — 말 위 번호 띠)
     drawGates(P, race, t);
+    drawGateNumbers(P, race, t);
 
-    // 7) 진행 경로(궤적) — 선두 궤적이 맨 위로 오도록 진행률 오름차순으로 그린다
+    // 7) 진행 경로(궤적) — 4색 궤적을 슬롯 오프셋으로 분리, 케이싱→코어→꺾임 도트 순서로 선명하게
     if (t != null) {
       const us = [0, 1, 2, 3].map((i) => progressAt(race, i, t));
-      const trailOrder = [0, 1, 2, 3].sort((a, b) => us[a] - us[b]);
-      for (let k = 0; k < 4; k++) drawTrail(P, race, trailOrder[k], us[trailOrder[k]]);
+      drawTrails(P, race, us);
     }
 
     // 8) 위치 계산
     const hpos = [];
     const gallopOn = t != null && t > CFG.T_START;
+    const power = t != null ? runPowerAt(t) : 0;
+    const spurtP = t != null ? Math.max(0, Math.min(1, (t - CFG.SPURT_AT) / (CFG.FIN_WIN - CFG.SPURT_AT))) : 0;
     for (let i = 0; i < 4; i++) {
       let px, py, tilt = 0, u = 0, running = false, finished = false, rung = 0, spHere = sp;
       if (t == null || t < CFG.T_START) {
@@ -1780,61 +1996,87 @@
         px = xOf(pp.x); py = yOf(pp.y);
         running = t < race.fin[i];
         finished = u >= 1;
-        if (pp.rung) { tilt = pp.dir * 0.3 * Math.sin(Math.PI * pp.f); py -= 5 * Math.sin(Math.PI * pp.f); rung = 1; }
-        if (running) py += Math.sin(TAU * (gallopPhase(i, t) * 2)) * 0.9;
+        // 가로줄을 건널 때는 진행 방향으로 몸을 크게 기울이며 곡선으로 돌아간다
+        if (pp.rung) {
+          const sn = Math.sin(Math.PI * pp.f);
+          tilt = pp.dir * 0.42 * sn;
+          py -= 6.5 * sn;
+          px -= pp.dir * 2.5 * sn;
+          rung = 1;
+        }
+        if (running) py += Math.sin(TAU * (gallopPhase(i, t) * 2)) * 0.7;
       }
       hpos.push({ px, py, tilt, u, running, finished, rung, spHere });
     }
 
-    // 9) 먼지 (질주 중)
+    // 9) 흙먼지 — 달릴수록·결승에 가까울수록 커지고 짙어진다 (말 뒤로 피어오름)
     if (t != null && t > CFG.T_START) {
       ctx.save();
       for (let i = 0; i < 4; i++) {
         const hp = hpos[i];
         if (!hp.running) continue;
-        const spurt = t >= CFG.SPURT_AT;
-        for (let k = 0; k < 4; k++) {
-          const tp = t - 0.06 - k * 0.09;
+        const puffK = 1 + 0.7 * power;
+        for (let k = 0; k < 5; k++) {
+          const tp = t - 0.05 - k * 0.085;
           if (tp <= CFG.T_START) continue;
           const pp = pathPos(race, i, progressAt(race, i, tp));
-          const dxx = xOf(pp.x), dyy = yOf(pp.y) + 20 * sp;
+          const dxx = xOf(pp.x), dyy = yOf(pp.y) + 22 * sp;
           const hh = hash01(i * 17 + k * 31 + Math.floor(tp * 12));
-          ctx.globalAlpha = (0.42 - k * 0.09) * (spurt ? 0.85 : 0.62);
+          const hh2 = hash01(i * 41 + k * 13 + Math.floor(tp * 12) + 7);
+          ctx.globalAlpha = Math.min(1, (0.66 - k * 0.1) * (0.6 + 0.5 * power));
           ctx.fillStyle = k % 2 ? P.dust : P.dust2;
-          ctx.beginPath(); ctx.arc(dxx + (hh - 0.5) * 12, dyy - k * 3.5, (3 + k * 1.7) * sp, 0, TAU); ctx.fill();
+          const rad = (2.6 + k * 1.55) * sp * puffK * (0.8 + 0.5 * hh2);
+          ctx.beginPath();
+          ctx.arc(dxx + (hh - 0.5) * (13 + 7 * power), dyy - k * 4.4 - 1.5, rad, 0, TAU);
+          ctx.fill();
+        }
+        // 말굽이 차올리는 잔디·흙 알갱이 (스퍼트에서 더 튀어 오름)
+        const grains = power > 0.45 ? 4 : 2;
+        for (let k = 0; k < grains; k++) {
+          const hh = hash01(i * 23 + k * 11 + Math.floor(t * 22));
+          const age = (t * 7 + k * 0.37) % 1;
+          ctx.globalAlpha = (1 - age) * (0.5 + 0.4 * power);
+          ctx.fillStyle = k % 2 ? P.dust : P.hoof;
+          const gx = hp.px + (hh - 0.5) * 22 * sp;
+          const gy = hp.py + (16 + age * 16 + k * 2) * sp;
+          ctx.beginPath(); ctx.arc(gx, gy, (1.2 + hh * 1.4) * sp, 0, TAU); ctx.fill();
         }
         if (hp.rung) {
-          ctx.globalAlpha = 0.5; ctx.fillStyle = P.dust;
-          for (let k = 0; k < 3; k++) {
+          ctx.globalAlpha = 0.55; ctx.fillStyle = P.dust;
+          for (let k = 0; k < 4; k++) {
             const hh = hash01(k * 19 + i * 7 + Math.floor(t * 20));
-            ctx.beginPath(); ctx.arc(hp.px + (hh - 0.5) * 26, hp.py + (14 + k * 3) * sp, (3.5 + k * 1.6) * sp, 0, TAU); ctx.fill();
+            ctx.beginPath(); ctx.arc(hp.px + (hh - 0.5) * 30, hp.py + (13 + k * 3.4) * sp, (3.4 + k * 1.7) * sp * puffK, 0, TAU); ctx.fill();
           }
         }
       }
       ctx.restore();
     }
 
-    // 10) 말들 (앞선 말이 위로)
+    // 10) 말들 (앞선 말이 위로) — 스퍼트 속도선도 강도에 따라 길고 굵게
     const orderDraw = [0, 1, 2, 3].sort((a, b) => hpos[a].py - hpos[b].py);
     for (let k = 0; k < orderDraw.length; k++) {
       const i = orderDraw[k];
       const hp = hpos[i];
       const phase = gallopOn && hp.running ? gallopPhase(i, t) : (now / 1400 + i * 0.31);
-      // 스퍼트 속도선
+      // 스퍼트 속도선 — 결승 테이프에 가까울수록 길어지고 선명해진다
       if (hp.running && t >= CFG.SPURT_AT) {
         ctx.save();
-        ctx.strokeStyle = P.spurtLine; ctx.lineCap = 'round';
-        for (let s = 0; s < 3; s++) {
-          const hh = hash01(i * 13 + s * 7 + Math.floor(t * 14));
-          const sx = hp.px + (s - 1) * 13 * sp + (hh - 0.5) * 6;
-          const sy = hp.py - (34 + s * 2) * sp;
-          ctx.globalAlpha = 0.45 + 0.35 * hh;
-          ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - (10 + hh * 12)); ctx.stroke();
+        ctx.lineCap = 'round';
+        const lines = 3 + (spurtP > 0.35 ? 1 : 0) + (spurtP > 0.7 ? 1 : 0);
+        for (let s = 0; s < lines; s++) {
+          const hh = hash01(i * 13 + s * 7 + Math.floor(t * 16));
+          const off = (s - (lines - 1) / 2) * 10.5 * sp;
+          const sx = hp.px + off + (hh - 0.5) * 5;
+          const sy = hp.py - (30 + Math.abs(off) * 0.55) * sp;
+          const len = (10 + 20 * spurtP) * (0.7 + 0.6 * hh);
+          ctx.strokeStyle = P.spurtLine;
+          ctx.globalAlpha = 0.32 + 0.5 * spurtP * (0.6 + 0.4 * hh);
+          ctx.lineWidth = 2.0 + 1.4 * spurtP;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - len); ctx.stroke();
         }
         ctx.restore();
       }
-      drawHorse(hp.px, hp.py, i, hp.spHere, hp.tilt, phase, hp.running);
+      drawHorse(hp.px, hp.py, i, hp.spHere, hp.tilt, phase, hp.running, power);
     }
 
     // 11) 1위 · 순위 칩
@@ -2287,6 +2529,17 @@
         const row = race.rows[r];
         if (row.length > 2 || (row.indexOf(0) >= 0 && row.indexOf(1) >= 0) || (row.indexOf(1) >= 0 && row.indexOf(2) >= 0)) out.errors.push('invalid row ' + r + ' ' + JSON.stringify(row));
       }
+      // 🔒 구간별 가로목(1↔2 · 2↔3 · 3↔4 각 2~3개, 총 7~9개, 9~10행) + 좌우 엇갈림
+      if (!rowsValid(race.rows)) out.errors.push('rowsValid false');
+      const gc = gapCountsOf(race.rows);
+      for (let e = 0; e < 3; e++) {
+        if (gc[e] < CFG.GAP_MIN || gc[e] > CFG.GAP_MAX) out.errors.push('gap ' + e + ' count ' + gc[e]);
+      }
+      const totR = gc[0] + gc[1] + gc[2];
+      if (totR < CFG.RUNGS_MIN || totR > CFG.RUNGS_MAX) out.errors.push('rungs total ' + totR);
+      if (race.rows.length < CFG.N_ROWS_MIN || race.rows.length > CFG.N_ROWS_MAX) out.errors.push('rows count ' + race.rows.length);
+      if (sameGapAdjacent(race.rows)) out.errors.push('same-gap adjacent');
+      if (crossMixOf(race.perm) < 1) out.errors.push('no cross-side mix');
       // 독립 추적(행만 보고 다시 계산)
       const perm2 = [], ks2 = [];
       for (let s = 0; s < 4; s++) {
@@ -2322,7 +2575,7 @@
 
   function sampleOutcomes(n) {
     n = n || 200;
-    const out = { n: n, k: { 3: 0, 4: 0 }, side: { L: 0, R: 0 }, horse: { 1: 0, 2: 0, 3: 0, 4: 0 }, gate: { 1: 0, 2: 0, 3: 0, 4: 0 }, changesMin: 99, changesSum: 0 };
+    const out = { n: n, k: { 3: 0, 4: 0 }, side: { L: 0, R: 0 }, horse: { 1: 0, 2: 0, 3: 0, 4: 0 }, gate: { 1: 0, 2: 0, 3: 0, 4: 0 }, cross: { 1: 0, 2: 0 }, gapsOk: 0, rungs: { 7: 0, 8: 0, 9: 0 }, rows: { 9: 0, 10: 0 }, changesMin: 99, changesSum: 0 };
     for (let i = 0; i < n; i++) {
       const r = generateRace();
       if (!r) continue;
@@ -2331,6 +2584,11 @@
       out.side[g < 2 ? 'L' : 'R']++;
       out.horse[w + 1]++;
       out.gate[g + 1]++;
+      const gc = gapCountsOf(r.rows);
+      if (gc[0] >= CFG.GAP_MIN && gc[1] >= CFG.GAP_MIN && gc[2] >= CFG.GAP_MIN) out.gapsOk++;
+      out.cross[crossMixOf(r.perm)]++;
+      out.rungs[gc[0] + gc[1] + gc[2]]++;
+      out.rows[r.rows.length]++;
       const ch = leadChangesOf(r.fin, r.wob);
       out.changesMin = Math.min(out.changesMin, ch);
       out.changesSum += ch;
@@ -2362,6 +2620,8 @@
   window.__ladderGame = {
     CFG: CFG, DIFFS: DIFFS, HORSES: HORSES,
     generateRace: generateRace, analyzeRows: analyzeRows, pathPos: pathPos, progressAt: progressAt,
+    progressOfTau: progressOfTau, gapCountsOf: gapCountsOf, crossMixOf: crossMixOf, sameGapAdjacent: sameGapAdjacent,
+    gallopPhaseAt: gallopPhaseAt, runPowerAt: runPowerAt, trailSlotOffset: function (i) { return lay ? trailSlotOffset(i) : 0; },
     leadChangesOf: leadChangesOf, evaluateOutcome: evaluateOutcome,
     checkMath: checkMath, sampleOutcomes: sampleOutcomes,
     audioInfo: function () { return Sound.info(); },
