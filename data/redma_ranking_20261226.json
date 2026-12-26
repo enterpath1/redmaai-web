@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261226,
  "date_label": "2026년 12월 26일 (토)",
- "generated_at_kst": "2026-12-26 15:45:03",
- "updated_label": "15:45 KST",
- "result_fetched_at_kst": "2026-12-26 15:44:47",
+ "generated_at_kst": "2026-12-26 15:50:00",
+ "updated_label": "15:50 KST",
+ "result_fetched_at_kst": "2026-12-26 15:49:46",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-26 09:12 수집",
  "summary": {
@@ -1567,7 +1567,7 @@
      "chul_no": 7,
      "hr_name": "미래세계",
      "jk_name": "박성광",
-     "rc_time": 0.0,
+     "rc_time": 98.9,
      "win_odds": 4.3
     },
     {
@@ -1575,7 +1575,7 @@
      "chul_no": 4,
      "hr_name": "소록열풍",
      "jk_name": "전현준",
-     "rc_time": 0.0,
+     "rc_time": 99.0,
      "win_odds": 4.4
     },
     {
@@ -1583,7 +1583,7 @@
      "chul_no": 1,
      "hr_name": "전승스타",
      "jk_name": "양민재",
-     "rc_time": 0.0,
+     "rc_time": 99.1,
      "win_odds": 10.0
     }
    ],
