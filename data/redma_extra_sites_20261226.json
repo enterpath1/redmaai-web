@@ -2,13 +2,13 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261226",
  "date_label": "2026년 12월 26일 (토)",
- "collected_at_kst": "2026-12-26 11:50:12",
- "collected_label": "11:50 KST",
+ "collected_at_kst": "2026-12-26 12:05:22",
+ "collected_label": "12:05 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261226.json",
-  "generated_at_kst": "2026-12-26 11:49:55",
-  "updated_label": "11:49 KST",
+  "generated_at_kst": "2026-12-26 12:05:12",
+  "updated_label": "12:05 KST",
   "races_total": 17,
   "races_finished": 3,
   "same_md_races": [
@@ -187,16 +187,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "11:50 KST",
+   "collected_at_kst": "12:05 KST",
    "source": "live",
-   "source_html_sha256": "fd7d93aebda23bf1b0fb4988b3986f86e38919c0b29ab8ec9bc6a6e6276ac059",
+   "source_html_sha256": "9ffb502f7144612701818eae17ee22c5c2166545d023068c6a3f8a48564bb58a",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.7
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16630,
+    "races": 16631,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -459,8 +459,8 @@
      "win_prob": null,
      "full_public": false,
      "site_final_rank": 3,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
+     "site_top1_hit": false,
+     "site_top3_hit": true,
      "site_win_odds": 3.7
     },
     {
@@ -635,7 +635,7 @@
    "site_flag_check": {
     "agree": 0,
     "disagree": 0,
-    "site_unfinished": 15
+    "site_unfinished": 14
    }
   },
   {
@@ -806,11 +806,11 @@
     "서울"
    ],
    "sample_note": "",
-   "collected_at_kst": "11:50 KST",
+   "collected_at_kst": "12:05 KST",
    "source": "live",
-   "source_html_sha256": "f9977cc960f6033508891c08c55b0c8cdb980f5c60165732e7e2662817eb3ea8",
+   "source_html_sha256": "6471bd50716c61999247b2b6e07e315d19f6c38576e7dd8128525623b7db6324",
    "site_claim_ignored": {
-    "place3_rate_pct": 54.2,
+    "place3_rate_pct": 54.3,
     "win_rate_pct": 24.9
    },
    "picks_raw": [
@@ -844,7 +844,7 @@
      "chul_no": 4,
      "hr_name": "해강",
      "win_prob": 22.0,
-     "reason": "직전 2착의 폼 85와 말 점수 최고로 이 판에서 가장 믿을 만한 실전형이라 우승 후보로 지목한다.",
+     "reason": "직전 2착과 폼 85로 이 출전마 중 유일하게 실전 입상 근거가 뚜렷한 말이다.",
      "second": {
       "chul_no": 2,
       "hr_name": "비상신화"
@@ -1166,15 +1166,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "fd7d93aebda23bf1b0fb4988b3986f86e38919c0b29ab8ec9bc6a6e6276ac059",
-   "html_bytes": 119727
+   "html_sha256": "9ffb502f7144612701818eae17ee22c5c2166545d023068c6a3f8a48564bb58a",
+   "html_bytes": 119728
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "f9977cc960f6033508891c08c55b0c8cdb980f5c60165732e7e2662817eb3ea8",
-   "html_bytes": 300932
+   "html_sha256": "6471bd50716c61999247b2b6e07e315d19f6c38576e7dd8128525623b7db6324",
+   "html_bytes": 300848
   }
  }
 }
