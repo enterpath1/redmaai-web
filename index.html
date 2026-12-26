@@ -4853,6 +4853,10 @@ body::before{
 [data-theme="light"] #view-quant #quantBody tr.q-rank2{background:#F6F8FB}
 [data-theme="light"] #view-quant #quantBody tr.q-rank3{background:#FFF6EE}
 [data-theme="light"] #view-quant #quantBody tr.q-rank1:hover,[data-theme="light"] #view-quant #quantBody tr.q-rank2:hover,[data-theme="light"] #view-quant #quantBody tr.q-rank3:hover{background:#FFF1F4}
+/* ===== 2026-12-26 · 팔로우 버튼 아래 실제 팔로워 수(공개 집계 RPC) ===== */
+.q-follow-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.15}
+.q-fl-count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+[data-theme="light"] .q-fl-count{color:#5C6B80}
 </style><!-- /quantColStyle -->
 <style id="rcaiStyle">
 /* =====================================================================
@@ -7722,7 +7726,7 @@ var sb = null;
 var SUPA = window.SUPA || {
   ready: false, session: null, profile: null, isAdmin: false, allRacesUnlocked: false,
   unlockedRaces: new Set(), unlockedManagers: new Set(), unlockedExperts: new Set(),
-  subscriptions: [], myLikes: new Set(), managerPicks: {}, expertPicks: {}, quantSlots: {}, quantMyPicks: {}, quantRaceDate: '', settings: {}, loungeRows: [],
+  subscriptions: [], myLikes: new Set(), managerPicks: {}, expertPicks: {}, quantSlots: {}, quantMyPicks: {}, quantRaceDate: '', managerFollowerCounts: null, settings: {}, loungeRows: [],
   refreshAccess: async function(){} 
 };
 window.SUPA = SUPA;
@@ -9168,6 +9172,15 @@ function quantPrevRoiCell(m){
   if(v < 0) return '<span class="pd-down" title="직전 경마일 ' + Number(m.prev_roi).toFixed(1) + '% → 오늘 ' + Number(m.roi).toFixed(1) + '%">▼ -' + Math.abs(v).toFixed(1) + '%</span>';
   return '<span class="pd-flat">— 0.0%</span>';
 }
+/* 2026-12-26 · 팔로우 버튼 아래 실제 팔로워(활성 구독) 수 — 공개 집계 RPC redma_get_quant_follower_counts()
+   · SUPA.managerFollowerCounts 가 아직 없으면(로드 전·실패) 아무것도 그리지 않는다(가짜 숫자 금지). */
+function quantFollowerCaption(m){
+  var counts = SUPA.managerFollowerCounts;
+  if(!counts || typeof counts !== 'object') return '';
+  var n = Number(counts[String(m.id)] || 0);
+  if(!isFinite(n) || n < 0) n = 0;
+  return '<div class="q-fl-count" title="현재 구독(팔로우) 중인 회원 수">👥 ' + n.toLocaleString('ko-KR') + '명</div>';
+}
 function renderManagers(){
   let list = QUANT_MANAGERS.slice();
   if(quantFilter === 'following'){
@@ -9198,11 +9211,11 @@ function renderManagers(){
         '<td class="num" style="text-align:right">' + won(m.fund) + '만원</td>' +
         '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
         '<td class="roi" style="text-align:right">' + roi.toFixed(1) + '%</td>' +
-        '<td>' + (isF
+        '<td><div class="q-follow-cell">' + (isF
           ? '<button class="btn-mini gold" onclick="toggleFollow(\'' + m.id + '\')">팔로잉 ✓</button>'
           : (quantManagerHasTodayPick(m)
               ? '<button class="btn-mini primary" onclick="toggleFollow(\'' + m.id + '\')">+ 팔로우</button>'
-              : '<button class="btn-mini wait" aria-disabled="true" title="아직 오늘의 픽이 등록되지 않은 매니저입니다" onclick="toggleFollow(\'' + m.id + '\')">픽 등록 대기</button>')) + '</td>' +
+              : '<button class="btn-mini wait" aria-disabled="true" title="아직 오늘의 픽이 등록되지 않은 매니저입니다" onclick="toggleFollow(\'' + m.id + '\')">픽 등록 대기</button>')) + quantFollowerCaption(m) + '</div></td>' +
       '</tr>';
     }).join('');
   }
@@ -14500,6 +14513,15 @@ async function supaLoadQuantSlots(){
     }
     SUPA.quantMyPicks = mine;
     SUPA.quantRaceDate = day;
+    /* 2026-12-26 · 매니저별 실제 팔로워(활성 구독) 수 — 공개 집계 RPC, 정수 카운트만(개인정보 없음) */
+    try{
+      var fc = await sb.rpc('redma_get_quant_follower_counts');
+      if(!fc || !fc.error){
+        var fmap = {};
+        ((fc && fc.data) || []).forEach(function(r){ fmap[String(r.manager_id)] = Math.max(0, Number(r.follower_count) || 0); });
+        SUPA.managerFollowerCounts = fmap;
+      }
+    }catch(e3){ /* 집계 RPC 실패 → 팔로워 수 숨김(가짜 숫자 표시 안 함) */ }
   }catch(e){
     console.warn('quant slots load failed', e);
     SUPA.quantSlots = {}; SUPA.quantMyPicks = {};
