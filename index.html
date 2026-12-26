@@ -204,6 +204,14 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
 .plan-desc{font-size:16px;color:#C7D2E0;margin-top:3px;line-height:1.5}
 .plan-desc b{color:var(--gold-2);font-weight:800;font-size:19px}
 .plan-btns{display:flex;gap:8px;flex-wrap:wrap}
+/* ===== 🔄 리플레이 패스 (미리보기) — 이용권 안내 줄 ===== */
+.plan-replay{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;line-height:1.45}
+.rp-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:13.5px;font-weight:900;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(135deg,#38BDF8,#2563EB);color:#fff;border:1px solid rgba(56,189,248,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(3,37,65,.55);text-shadow:0 1px 1px rgba(3,37,65,.45)}
+.rp-sum{font-size:15.5px;font-weight:700;color:#DCE9FF;word-break:keep-all}
+.rp-sum b{color:#7DD3FC;font-weight:900}
+[data-theme="light"] .rp-badge{background:linear-gradient(135deg,#38BDF8,#1D4ED8);color:#fff;border-color:rgba(29,78,216,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 rgba(29,78,216,.35);text-shadow:none}
+[data-theme="light"] .rp-sum{color:#1E3A5F}
+[data-theme="light"] .rp-sum b{color:#1D4ED8}
 
 /* ============ section headers ============ */
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 13px}
@@ -1429,6 +1437,19 @@ body::before{
 .rm-opt-price small{display:block;font-size:11.5px;font-weight:800;color:var(--dim);margin-top:2px;letter-spacing:0}
 .rm-note{margin-top:10px;font-size:13px;color:var(--dim);line-height:1.55;word-break:keep-all}
 .rm-note b{color:var(--muted)}
+/* ===== 🔄 리플레이 패스 (미리보기) — 패스 선택 모달 ===== */
+.rm-replay-pill{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:4px 9px;border-radius:8px;font-size:13px;font-weight:800;line-height:1.35;color:#BAE6FD;background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.42);word-break:keep-all;width:fit-content;max-width:100%}
+[data-theme="light"] .rm-replay-pill{color:#075985;background:#E0F2FE;border-color:rgba(3,105,161,.35)}
+.rm-replay-rules{margin:2px 24px 0;padding:11px 14px 12px;border-radius:12px;border:1px solid rgba(56,189,248,.36);background:rgba(56,189,248,.08);color:#DCE9FF}
+.rm-replay-rules[hidden]{display:none}
+.rm-replay-rules-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:800;line-height:1.45;word-break:keep-all}
+.rm-replay-rules-h em{font-style:normal;font-weight:700;color:#93C5FD;font-size:13px}
+.rm-replay-rules ul{margin:7px 0 0;padding-left:19px;display:flex;flex-direction:column;gap:3px}
+.rm-replay-rules li{font-size:13px;line-height:1.5;color:#C7DBF5;word-break:keep-all}
+[data-theme="light"] .rm-replay-rules{background:#EFF8FF;border-color:rgba(3,105,161,.32);color:#0C4A6E}
+[data-theme="light"] .rm-replay-rules-h em{color:#0369A1}
+[data-theme="light"] .rm-replay-rules li{color:#1E3A5F}
+@media (max-width:760px){ .rm-replay-rules{margin:2px 16px 0;padding:10px 12px} }
 .rm-foot{display:flex;align-items:center;gap:8px;padding:13px 24px 18px;border-top:1px solid var(--line);margin-top:12px;background:rgba(3,7,15,.25)}
 .rm-reset-link{margin-right:auto;border:none;background:none;padding:6px 4px;color:var(--dim);font-size:13.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 .rm-reset-link:hover{color:var(--gold-2)}
@@ -1584,6 +1605,24 @@ body::before{
   [data-theme="light"] .sub-badge.on{background:linear-gradient(180deg,#f7d36b,#e2a626);color:#3a2600}
   .sa-t8-line{padding:10px 13px;border-radius:10px;border:1px solid rgba(245,197,66,.4);background:rgba(245,197,66,.1);font-size:14.5px;font-weight:800;color:var(--gold-2,#ffe08a)}
   [data-theme="light"] .sa-t8-line{background:#FFF8E6;color:#6B4E00;border-color:rgba(180,83,9,.35)}
+  /* ===== 🔄 리플레이 패스 (미리보기) — 내 구독 배지 예시 ===== */
+  .sa-replay-preview{border:1px dashed rgba(56,189,248,.55);background:rgba(56,189,248,.07);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+  .sa-replay-ph{font-size:12.5px;font-weight:800;color:#7DD3FC;line-height:1.45;word-break:keep-all}
+  .sa-replay-ph span{display:inline-block;padding:1px 7px;border-radius:6px;background:rgba(56,189,248,.2);border:1px solid rgba(56,189,248,.5);color:#BAE6FD;font-size:11.5px;margin-right:4px;vertical-align:1px}
+  .sa-replay-ticket{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 11px;border-radius:10px;background:linear-gradient(135deg,rgba(56,189,248,.20),rgba(37,99,235,.12));border:1px solid rgba(56,189,248,.5)}
+  .sa-replay-ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:rgba(56,189,248,.22);border:1px solid rgba(56,189,248,.55)}
+  .sa-replay-main{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .sa-replay-main b{font-size:15px;font-weight:900;color:#E0F2FE;line-height:1.3}
+  .sa-replay-main small{font-size:12.5px;color:#A5C8EA;font-weight:700}
+  .sa-replay-badge{flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap;background:linear-gradient(135deg,#38BDF8,#2563EB);color:#fff;border:1px solid rgba(56,189,248,.75)}
+  .sa-replay-note{font-size:12px;color:var(--dim,#a9b0bd);line-height:1.45}
+  [data-theme="light"] .sa-replay-preview{background:#F0F9FF;border-color:rgba(3,105,161,.45)}
+  [data-theme="light"] .sa-replay-ph{color:#0369A1}
+  [data-theme="light"] .sa-replay-ph span{background:#E0F2FE;color:#075985;border-color:rgba(3,105,161,.4)}
+  [data-theme="light"] .sa-replay-ticket{background:linear-gradient(135deg,#E0F2FE,#DBEAFE);border-color:rgba(3,105,161,.45)}
+  [data-theme="light"] .sa-replay-main b{color:#0C4A6E}
+  [data-theme="light"] .sa-replay-main small{color:#1E40AF}
+  [data-theme="light"] .sa-replay-badge{background:linear-gradient(135deg,#38BDF8,#1D4ED8);color:#fff}
   .sa-title .sub-badge{font-size:14px;padding:3px 11px}
     /* ===== 이용 안내 모달 / ADMIN 사용 설명서 (큰 글씨, 다크·라이트 공통) ===== */
   .guide-card{width:min(860px, calc(100vw - 32px));max-height:88vh}
@@ -1625,6 +1664,12 @@ body::before{
   [data-theme="light"] .gd-acc-btn{border-color:rgba(180,83,9,.45);background:#FFF8E6;color:#92400E}
   [data-theme="light"] .gd-acc.open{border-color:#B45309;background:#FFFDF6}
   [data-theme="light"] .gd-acc-body{border-top-color:#E2E8F0}
+  /* ===== 🔄 리플레이 패스 (미리보기) — 이용 안내 아코디언 ===== */
+  .gd-replay-box{margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.4)}
+  .gd-replay-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:17px;color:#E0F2FE;line-height:1.45;word-break:keep-all;margin-bottom:4px}
+  .gd-replay-box .gd-ul{margin-top:4px}
+  [data-theme="light"] .gd-replay-box{background:#F0F9FF;border-color:rgba(3,105,161,.35)}
+  [data-theme="light"] .gd-replay-title{color:#0C4A6E}
   @media (max-width:760px){
     .gd-acc-head{padding:12px 14px;font-size:18px;gap:8px}
     .gd-acc-btn{padding:4px 10px;font-size:13.5px}
@@ -4914,6 +4959,10 @@ body::before{
         <div>
           <div class="plan-title">💳 레드마 AI 픽 · 4경주 기준 이용권</div>
           <div class="plan-desc" id="planDesc"><b>4경주 패스 29,000원</b> · <b>단일 경주 9,900원</b> — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
+          <div class="plan-replay" role="note" aria-label="리플레이 패스">
+            <span class="rp-badge">🔄 리플레이 패스</span>
+            <span class="rp-sum">유료 4경주 패스 <b>복승 0적중</b> 시 <b>다음 경마일 무료 재이용권 1매</b> 제공</span>
+          </div>
         </div>
         <div class="plan-btns">
           <button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다')">1일 무료 체험 신청</button>
@@ -5052,6 +5101,10 @@ body::before{
         <div>
           <div class="plan-title">💳 일경 AI · 4경주 기준 이용권</div>
           <div class="plan-desc" id="planDescJp"><b>4경주 패스 29,000원</b> · <b>단일 경주 9,900원</b> — 모든 구독은 전 경주가 아닌 <b>4경주 기준</b>이며, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다.</div>
+          <div class="plan-replay" role="note" aria-label="리플레이 패스">
+            <span class="rp-badge">🔄 리플레이 패스</span>
+            <span class="rp-sum">유료 4경주 패스 <b>복승 0적중</b> 시 <b>다음 경마일 무료 재이용권 1매</b> 제공</span>
+          </div>
         </div>
         <div class="plan-btns">
           <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 AI 7일 무료 · 첫 구독 50% 할인')">런칭 혜택 받기</button>
@@ -7056,7 +7109,7 @@ body::before{
 <li><strong>6단 보드판(큰 그림 6장)</strong> — 6.5초마다 자동으로 넘어갑니다. 좌우의 <strong>‹ › 화살표</strong> 또는 아래 <strong>점 6개</strong>를 누르면 원하는 장을 바로 볼 수 있습니다.</li>
 <li><strong>안내 띠</strong> — "베타 서비스 안내 · 현재 베타 기간 중 실제 결제는 청구되지 않습니다." 안내가 있습니다.</li>
 <li><strong>지역 경마장 칩</strong> — <strong>서울 12R · 부경 8R · 제주 8R · 영천 8R</strong> 중 하나를 누르면 그 지역 경주 카드가 바뀝니다.</li>
-<li><strong>이용권 안내 줄</strong> — 4경주 패스·단일 경주 가격이 한 줄로 보이고, 오른쪽에 무료 체험 신청 버튼이 있습니다.</li>
+<li><strong>이용권 안내 줄</strong> — 4경주 패스·단일 경주 가격이 한 줄로 보이고, 그 아래 <strong>🔄 리플레이 패스</strong> 배지와 한 줄 안내(복승 0적중 시 다음 경마일 무료 재이용권 1매 제공), 오른쪽에 무료 체험 신청 버튼이 있습니다.</li>
 <li><strong>경주 카드 12장 (서울 기준)</strong> — 카드 한 장에 구장·회차, 상태, 발주 시각·거리·등급, 경주명, AI 추천 마번, AI 신뢰도가 들어 있습니다.</li>
 </li></ol>
 <h4 class="gd-h4">맨 아래 푸터(바닥글)</h4>
@@ -7224,6 +7277,28 @@ body::before{
 <li><strong>바로가기</strong> — 패널의 노란 버튼(예: 일경 AI에서 보기 · 예상지에서 보기 · 레드마 라운지 가기)을 누르면 그 화면으로 이동합니다.</li>
 <li><strong>닫기</strong> — 패널의 <strong>닫기 · ✕</strong> 버튼, 같은 공지를 한 번 더 누르기, <strong>Esc</strong> 키, 패널 바깥 빈 곳 누르기 중 아무 것이나 하면 닫힙니다.</li>
 </ul>
+</div>
+</div>
+<div class="gd-acc" data-gd-acc="13">
+<button type="button" class="gd-acc-head" onclick="toggleGuideAcc(this)" aria-expanded="false" aria-controls="gdAccBody13"><span class="gd-acc-title">13. 🔄 리플레이 패스 — 복승 0적중 시 다음 경마일 무료 재이용권</span><span class="gd-acc-btn">열기 ▾</span></button>
+<div class="gd-acc-body" id="gdAccBody13" hidden>
+<p class="gd-p"><strong>유료 4경주 패스</strong>를 이용한 날, 그날 4경주 가운데 <strong>복승 적중이 0건</strong>이면 <strong>다음 경마일 4경주 패스 무료 재이용권 1매</strong>를 드립니다. <strong>복승 0적중 시 무료 재이용권 1매 제공 (이용권 혜택 · 참고용 정보 서비스)</strong></p>
+<div class="gd-replay-box">
+<div class="gd-replay-title"><span class="rp-badge">🔄 리플레이 패스</span><span>복승 0적중 시 다음 경마일 무료 재이용권 1매 제공</span></div>
+<ul class="gd-ul">
+<li><strong>① 유료 결제 4경주 패스 1회당 최대 1회</strong> — 무료 재이용권·1일 무료 체험·단일 경주 구매분은 재발급 대상에서 빠집니다. (같은 혜택이 끝없이 이어지지 않습니다)</li>
+<li><strong>② 다음 경마일 기준</strong> — 경마가 열리지 않는 평일·휴장일은 빼고, 다음 정상 경마일에 1회 자동으로 지급됩니다.</li>
+<li><strong>③ 이용권 혜택</strong> — 적중·수익과 무관한 이용권 혜택이며, 현금으로 돌려드리는 제도가 아닙니다. (참고용 정보 서비스)</li>
+</ul>
+</div>
+<h4 class="gd-h4">이럴 때는 어떻게 되나요?</h4>
+<ul class="gd-ul">
+<li><strong>복승 적중은 무엇으로 세나요?</strong> — 그날 4경주 패스로 이용한 경주의 추천 픽이 복승(1·2착)을 맞혔는지로 셉니다. 네 경주 모두 한 경주도 맞히지 못하면(0건) 다음 경마일에 무료 재이용권이 지급됩니다.</li>
+<li><strong>무료 재이용권으로 이용한 날도 또 받을 수 있나요?</strong> — 아니요. 무료 재이용권으로 이용한 날은 다음 재이용권 지급 대상이 아닙니다. (유료 결제 4경주 패스 1회당 최대 1회)</li>
+<li><strong>무료 재이용권은 어디서 보나요?</strong> — <strong>내 구독</strong> 창에서 <strong>🔄 리플레이 패스 이용권</strong> 배지로 확인할 수 있습니다.</li>
+<li><strong>쉬는 날(평일·휴장일)에 끝났어요.</strong> — "다음날"이 아니라 <strong>다음 경마일</strong> 기준입니다. 경마가 없는 날은 건너뛰고 다음 정상 경마일 1회 지급됩니다.</li>
+</ul>
+<div class="gd-tip">🔄 <strong>리플레이 패스</strong>는 “한 번 더” 기회를 드리는 <strong>이용권 혜택</strong>입니다. 적중·수익을 약속하거나 현금으로 돌려드리는 제도가 아닙니다.</div>
 </div>
 </div>
 
@@ -7992,6 +8067,7 @@ function passOptionsHTML(kind){
       '<span class="rm-opt-main">' +
         '<span class="rm-opt-head">' + escHTML(p.name) + badges + '</span>' +
         '<span class="rm-opt-desc">' + escHTML(desc || '') + '</span>' +
+        (p.id === 'p5' ? '<span class="rm-replay-pill">🔄 리플레이 패스 · 복승 0적중 시 다음 경마일 무료 재이용권 1매</span>' : '') +
       '</span>' +
       '<span class="rm-opt-price">' + escHTML(p.price) + '<small>' + escHTML(p.priceNote || '') + '</small></span>' +
     '</label>';
@@ -8010,6 +8086,14 @@ function raceModalSelectHTML(track, race){
       '<div class="rm-sec-title">패스 선택</div>' +
       '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + opts + '</div>' +
       '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
+    '</div>' +
+    '<div class="rm-replay-rules" id="rmReplayRules"' + (raceModalPassId === 'p5' ? '' : ' hidden') + '>' +
+      '<div class="rm-replay-rules-h"><span class="rp-badge">🔄 리플레이 패스</span><span>복승 0적중 시 무료 재이용권 1매 제공 <em>(이용권 혜택 · 참고용 정보 서비스)</em></span></div>' +
+      '<ul>' +
+        '<li>유료 결제 4경주 패스 1회당 최대 1회 — 무료 재이용권·무료 체험·단일 경주 구매분은 제외</li>' +
+        '<li>경마 휴장일·평일 제외, 다음 정상 경마일 1회 자동 지급</li>' +
+        '<li>적중·수익과 무관한 이용권 혜택이며 현금으로 지급하지 않습니다</li>' +
+      '</ul>' +
     '</div>' +
     '<div class="rm-foot">' +
       '<button type="button" class="rm-reset-link" onclick="resetRaceDemo()">내 구독 초기화</button>' +
@@ -8073,6 +8157,14 @@ function managerFollowSelectHTML(m){
       '<div class="rm-sec-title">패스 선택</div>' +
       '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + passOptionsHTML('manager') + '</div>' +
       '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
+    '</div>' +
+    '<div class="rm-replay-rules" id="rmReplayRules"' + (raceModalPassId === 'p5' ? '' : ' hidden') + '>' +
+      '<div class="rm-replay-rules-h"><span class="rp-badge">🔄 리플레이 패스</span><span>복승 0적중 시 무료 재이용권 1매 제공 <em>(이용권 혜택 · 참고용 정보 서비스)</em></span></div>' +
+      '<ul>' +
+        '<li>유료 결제 4경주 패스 1회당 최대 1회 — 무료 재이용권·무료 체험·단일 경주 구매분은 제외</li>' +
+        '<li>경마 휴장일·평일 제외, 다음 정상 경마일 1회 자동 지급</li>' +
+        '<li>적중·수익과 무관한 이용권 혜택이며 현금으로 지급하지 않습니다</li>' +
+      '</ul>' +
     '</div>' +
     '<div class="rm-foot">' +
       '<button type="button" class="btn rm-btn-ghost" onclick="closeRaceModal()">닫기</button>' +
@@ -8335,6 +8427,8 @@ function trapRaceModalFocus(e){
           const inp = l.querySelector('input[name="rmPass"]');
           l.classList.toggle('selected', !!(inp && inp.checked));
         });
+        const rpRules = document.getElementById('rmReplayRules');
+        if(rpRules) rpRules.hidden = (raceModalPassId !== 'p5');
       }
     });
   }
@@ -10033,7 +10127,8 @@ function noticeTypeBadge(t){
 var NOTICE_POP = { open: false, idx: -1, link: '' };
 var NOTICE_FALLBACK = [
   { type: '이벤트', text: '일경 AI 12개 구장 오픈 — 7일 무료 · 첫 구독 50% 할인' },
-  { type: '공지', text: '모든 유료 구독은 전 경주가 아닌 4경주 기준 · 1일 무료 체험은 딱 1경주입니다.' }
+  { type: '공지', text: '모든 유료 구독은 전 경주가 아닌 4경주 기준 · 1일 무료 체험은 딱 1경주입니다.' },
+  { type: '이벤트', text: '🔄 리플레이 패스 — 유료 4경주 패스 복승 0적중 시 다음 경마일 무료 재이용권 1매 (이용권 혜택)' }
 ];
 var NOTICE_LINK_LABEL = {
   redma: '레드마AI에서 보기', expert: '전문위원에서 보기', japan: '일경 AI에서 보기', quant: '퀀트매니저에서 보기',
@@ -10047,6 +10142,9 @@ function noticeActiveItems(){
 /* DB 공지에 body/link 필드가 없을 때(현재 라이브 4건) 제목에 이미 적힌 사실만으로 상세 문구·바로가기를 고른다 */
 function noticeAutoDetail(n){
   var t = String((n && (n.title || n.text)) || '');
+  if (/리플레이\s*패스/.test(t)) {
+    return { body: '유료 4경주 패스로 그날 복승 적중이 0건이면 다음 경마일 4경주 패스 무료 재이용권 1매를 드립니다. 유료 결제 4경주 패스 1회당 최대 1회, 경마 휴장일·평일 제외 다음 정상 경마일 1회 지급이며 적중·수익과 무관한 이용권 혜택입니다. 자세한 내용은 이용 안내의 13번 리플레이 패스 항목을 확인하세요.', link: 'guide' };
+  }
   if (/일경\s*AI/.test(t) && /7일\s*무료/.test(t) && /50%/.test(t)) {
     return { body: '일경 AI 런칭 프로모션입니다. 일본 중앙·지방 경마 12개 구장의 추천 마번을 7일 무료로 이용하시고, 첫 구독은 50% 할인으로 시작하실 수 있습니다.', link: 'japan' };
   }
@@ -14147,6 +14245,15 @@ function renderAuth(){
       '<div class="sa-body">' +
         (authMsg ? '<div class="sa-msg' + (authMsgOk ? ' ok' : '') + '">' + escHTML(authMsg) + '</div>' : '') +
         '<div class="sa-t8-line">📞 출발 8분 전 자동 전화 픽 안내 (고정)</div>' +
+        '<div class="sa-replay-preview">' +
+          '<div class="sa-replay-ph"><span>미리보기</span> 🔄 리플레이 패스 무료 재이용권이 지급되면 이렇게 표시됩니다</div>' +
+          '<div class="sa-replay-ticket">' +
+            '<span class="sa-replay-ico" aria-hidden="true">🔄</span>' +
+            '<span class="sa-replay-main"><b>리플레이 패스 이용권</b><small>다음 경마일 무료 1회 · 4경주 패스</small></span>' +
+            '<span class="sa-replay-badge">무료 재이용권 1매</span>' +
+          '</div>' +
+          '<div class="sa-replay-note">※ 디자인 미리보기용 예시입니다. 실제로 지급된 이용권이 아닙니다.</div>' +
+        '</div>' +
         '<div class="sa-field"><label>이용 중인 패스 (' + subs.length + '건)</label><div class="sa-sub-list">' + (rows || '<div class="sa-note">아직 이용 중인 패스가 없습니다. 경주 카드·퀀트 매니저·전문위원·일경 AI에서 구독해 보세요.</div>') + '</div></div>' +
         '<div class="sa-field"><label>닉네임</label><div style="display:flex;gap:8px"><input id="authNickname" value="' + escHTML(prof.nickname || '') + '" maxlength="20"><button class="btn btn-dark btn-sm" onclick="saveNickname()">저장</button></div></div>' +
         '<div class="sa-field"><label>새 비밀번호 (변경할 때만 입력)</label><div style="display:flex;gap:8px"><input id="authNewPw" type="password" placeholder="6자 이상" autocomplete="new-password"><button class="btn btn-dark btn-sm" onclick="changePassword()">변경</button></div></div>' +
