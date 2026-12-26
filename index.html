@@ -7404,6 +7404,39 @@ body.sk-lock{overflow:hidden}
               <span class="badge b-pro" id="ab4sRaceBadge">경주 선택 전</span>
             </div>
             <div class="panel-body ab4s-body">
+              
+              <!-- ===== 📡 PC ↔ 전용 캠 원격 셔터 · REDMA_REMOTE_CAM (2026-12-27 · 로컬 미리보기) ===== -->
+              <div class="rc-bar" id="rcBar" data-state="off" aria-labelledby="rcTitle" hidden>
+                <div class="rc-bar-head">
+                  <div class="rc-bar-titlewrap">
+                    <div class="rc-title" id="rcTitle">📡 PC ↔ 전용 캠 원격 셔터</div>
+                    <div class="rc-sub">PC에서 아래 버튼을 누르면 거치대의 <b>전용 캠(공기계)</b>이 대신 <b>찰칵 · 녹화 · 자동 저장 · AI 판독</b>까지 합니다. 기존 직접 촬영 버튼도 그대로 쓸 수 있습니다.</div>
+                  </div>
+                  <div class="rc-head-chips">
+                    <span class="rc-chip" id="rcChip" data-state="off" role="status" aria-live="polite">⚪ 전용 캠 대기 안 됨</span>
+                    <button type="button" class="btn btn-dark btn-sm rc-standby-btn" id="rcStandbyToggle" onclick="aibRcamToggleStandby()">📡 전용 캠 대기 켜기</button>
+                  </div>
+                </div>
+                <div class="rc-cam-hint" id="rcCamHint" hidden>📱 이 기기는 <b>전용 캠 계정(redmacam@redmaai.local)</b>입니다 — <b>📡 전용 캠 대기 켜기</b>를 누르면 카메라가 켜지고 PC 신호를 기다립니다.</div>
+                <div class="rc-race-row">
+                  <span class="rc-race-now" id="rcRaceNow">🎯 현재 경주: —</span>
+                  <span class="rc-race-cam" id="rcRaceCam" data-state="none">전용 캠 경주: —</span>
+                  <button type="button" class="btn btn-dark btn-sm rc-sync-btn" id="rcSyncRaceBtn" onclick="aibRcamPushRace(true)">🔄 현재 경주 맞추기</button>
+                </div>
+                <div class="rc-btns" role="group" aria-label="전용 캠 원격 촬영 버튼">
+                  <button type="button" class="btn btn-primary rc-btn rc-btn-snap" id="rcSnapT10Btn" onclick="aibRcamSendSnap('t10')">📸 단승 찰칵</button>
+                  <button type="button" class="btn btn-primary rc-btn rc-btn-video" id="rcRecVideoBtn" onclick="aibRcamToggleRec('video')">🎥 예시장 녹화 시작</button>
+                  <button type="button" class="btn btn-primary rc-btn rc-btn-snap2" id="rcSnapQBtn" onclick="aibRcamSendSnap('quinella')">📸 복승 찰칵</button>
+                  <button type="button" class="btn btn-dark rc-btn rc-btn-weight" id="rcRecWeightBtn" onclick="aibRcamToggleRec('weight')">🎥 부담중량 녹화</button>
+                </div>
+                <div class="rc-counters">
+                  <span class="rc-count" id="rcCountT10" data-n="0">단승 0 / 4장</span>
+                  <span class="rc-count" id="rcCountQ" data-n="0">복승 0 / 4장</span>
+                  <span class="rc-count rc-count-rec" id="rcRecNow" hidden>● 녹화 중</span>
+                </div>
+                <div class="rc-status" id="rcStatus" data-state="off" role="status" aria-live="polite">⚪ 전용 캠 대기 안 됨 — 공기계에서 ‘📡 전용 캠 대기 켜기’를 누르면 연결됩니다.</div>
+                <div class="rc-log" id="rcLog" aria-label="전용 캠 최근 기록"></div>
+              </div>
               <div class="ab4s-race" id="ab4sRaceLine" role="status" aria-live="polite">—</div>
               <div class="ab4s-grid">
                 <!-- 1. 부담중량 영상 (최대 30초) -->
@@ -21556,5 +21589,1072 @@ body.ab-cam-lock{overflow:hidden}
   else init();
 })();
 </script>
+
+
+<!-- ===== 📡 전용 캠(공기계) 전체 화면 대기 오버레이 · REDMA_REMOTE_CAM (2026-12-27) ===== -->
+<div class="rc-standby" id="rcStandby" hidden role="region" aria-label="전용 캠 원격 대기 화면">
+  <div class="rc-standby-top">
+    <span class="rc-standby-badge" id="rcStandbyBadge" data-state="off" role="status" aria-live="polite">○ 대기 꺼짐</span>
+    <span class="rc-standby-race" id="rcStandbyRace">🎯 경주 —</span>
+    <button type="button" class="btn btn-dark btn-sm rc-standby-exit" id="rcStandbyExit" onclick="aibRcamToggleStandby()">⏹ 대기 끄기</button>
+  </div>
+  <div class="rc-standby-stage" id="rcStandbyStage">
+    <video id="rcCamVideo" class="rc-standby-video" autoplay muted playsinline aria-label="전용 캠 미리보기"></video>
+    <div class="rc-standby-flash" id="rcCamFlash" aria-hidden="true"></div>
+    <div class="rc-standby-msgs">
+      <div class="rc-standby-msg" id="rcStandbyMsg" role="status" aria-live="polite">카메라를 준비하는 중…</div>
+      <div class="rc-standby-rec" id="rcStandbyRec" hidden>● 녹화 중 00:00</div>
+    </div>
+  </div>
+  <div class="rc-standby-foot">
+    <div class="rc-standby-log" id="rcStandbyLog" aria-label="전용 캠 기록"></div>
+    <div class="rc-standby-note">📱 이 화면을 켜 둔 채 거치대에 세워 두세요 — PC에서 <b>📸 단승 찰칵 · 🎥 예시장 녹화</b>를 누르면 이 카메라가 자동으로 찍고 저장합니다. (화면 꺼짐 방지 켜짐)</div>
+  </div>
+</div>
+
+<style id="redmaRemoteCamStyle">
+/* ============ 📡 PC ↔ 전용 캠 원격 셔터 — REDMA_REMOTE_CAM (2026-12-27 · 로컬 미리보기) ============ */
+.rc-bar{margin:0;border-radius:14px;padding:12px 13px 13px;display:flex;flex-direction:column;gap:9px;min-width:0;border:1px solid rgba(45,212,191,.45);background:linear-gradient(180deg,rgba(45,212,191,.13) 0%,rgba(17,26,44,.6) 100%)}
+[data-theme="light"] .rc-bar{background:linear-gradient(180deg,#ECFEFF 0%,#FFFFFF 100%);border-color:rgba(13,148,136,.34)}
+.rc-bar[hidden]{display:none!important}
+.rc-bar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;min-width:0}
+.rc-bar-titlewrap{flex:1 1 320px;min-width:0}
+.rc-title{font-size:17px;font-weight:900;line-height:1.3;color:var(--text);letter-spacing:-.01em}
+.rc-sub{margin-top:3px;font-size:13.5px;font-weight:700;line-height:1.5;color:var(--muted);word-break:keep-all}
+.rc-sub b{color:var(--text)}
+.rc-head-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.rc-chip{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:13.5px;font-weight:900;white-space:nowrap;border:1px solid var(--line-2);background:rgba(148,163,184,.14);color:var(--muted)}
+.rc-chip[data-state="on"]{border-color:rgba(45,212,191,.65);background:rgba(45,212,191,.18);color:#5EEAD4}
+[data-theme="light"] .rc-chip[data-state="on"]{border-color:rgba(13,148,136,.4);background:#CCFBF1;color:#0F766E}
+.rc-bar .rc-standby-btn{min-height:40px;font-weight:900;font-size:13.5px;white-space:nowrap}
+.rc-bar .rc-standby-btn.rc-primary{background:linear-gradient(180deg,#2DD4BF,#0D9488);color:#04231F;border-color:rgba(45,212,191,.85);box-shadow:0 0 0 2px rgba(45,212,191,.25)}
+[data-theme="light"] .rc-bar .rc-standby-btn.rc-primary{background:linear-gradient(180deg,#0D9488,#0F766E);color:#FFFFFF;border-color:rgba(13,148,136,.8)}
+.rc-cam-hint{padding:8px 10px;border-radius:10px;font-size:13.5px;font-weight:800;line-height:1.5;border:1px solid rgba(245,185,66,.55);background:rgba(245,185,66,.14);color:#FDE68A;overflow-wrap:anywhere}
+[data-theme="light"] .rc-cam-hint{background:#FEF3C7;border-color:rgba(180,83,9,.4);color:#92400E}
+.rc-cam-hint[hidden]{display:none!important}
+.rc-race-row{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;min-width:0}
+.rc-race-now{font-size:14.5px;font-weight:900;line-height:1.4;color:var(--text);overflow-wrap:anywhere}
+.rc-race-cam{font-size:13.5px;font-weight:800;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.rc-race-cam[data-state="match"]{color:#5EEAD4;font-weight:900}
+[data-theme="light"] .rc-race-cam[data-state="match"]{color:#0F766E}
+.rc-race-cam[data-state="diff"]{color:#FDE68A;font-weight:900}
+[data-theme="light"] .rc-race-cam[data-state="diff"]{color:#92400E}
+.rc-bar .rc-sync-btn{margin-left:auto;min-height:40px;font-weight:900;font-size:13.5px}
+.rc-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rc-bar .rc-btn{width:100%;min-height:52px;padding:10px 12px;font-size:16px;font-weight:900;letter-spacing:.01em;border-radius:11px;line-height:1.25;white-space:normal;word-break:keep-all}
+.rc-bar .rc-btn:disabled{opacity:.5;filter:grayscale(.35);cursor:not-allowed}
+.rc-bar .rc-btn.rc-btn-rec-on{animation:rcRecPulse 1.2s ease-in-out infinite;background:linear-gradient(180deg,#F43F5E,#BE123C);border-color:rgba(244,63,94,.85);color:#FFFFFF}
+@keyframes rcRecPulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,72,.55)}50%{box-shadow:0 0 0 7px rgba(225,29,72,0)}}
+.rc-counters{display:flex;align-items:center;gap:6px 7px;flex-wrap:wrap;min-width:0}
+.rc-count{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;border:1px solid var(--line-2);background:rgba(148,163,184,.12);color:var(--muted);white-space:nowrap}
+.rc-count.is-ok{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.14);color:#5EEAD4}
+[data-theme="light"] .rc-count.is-ok{border-color:rgba(13,148,136,.35);background:#CCFBF1;color:#0F766E}
+.rc-count.is-full{border-color:rgba(245,185,66,.65);background:rgba(245,185,66,.18);color:#FDE68A}
+[data-theme="light"] .rc-count.is-full{background:#FEF3C7;color:#92400E}
+.rc-count.rc-count-rec{border-color:rgba(225,29,72,.65);background:rgba(225,29,72,.16);color:#FDA4AF;font-variant-numeric:tabular-nums}
+[data-theme="light"] .rc-count.rc-count-rec{background:#FFE4E6;color:#9F1239}
+.rc-count[hidden]{display:none!important}
+.rc-status{padding:8px 10px;border-radius:9px;font-size:14px;font-weight:900;line-height:1.5;border:1px solid var(--line);background:rgba(148,163,184,.10);color:var(--muted);overflow-wrap:anywhere}
+.rc-status[data-state="ok"]{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.45);color:#99F6E4}
+[data-theme="light"] .rc-status[data-state="ok"]{background:#F0FDFA;border-color:rgba(13,148,136,.3);color:#0F766E}
+.rc-status[data-state="busy"]{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#DBEAFE}
+[data-theme="light"] .rc-status[data-state="busy"]{background:#EFF6FF;border-color:rgba(37,99,235,.26);color:#1E3A8A}
+.rc-status[data-state="warn"]{background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.45);color:#FDE68A}
+[data-theme="light"] .rc-status[data-state="warn"]{background:#FFF8E6;border-color:rgba(180,83,9,.35);color:#7C2D12}
+.rc-status[data-state="err"]{background:rgba(225,29,72,.12);border-color:rgba(225,29,72,.45);color:#FDA4AF}
+[data-theme="light"] .rc-status[data-state="err"]{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#9F1239}
+.rc-status[data-state="rec"]{background:rgba(225,29,72,.14);border-color:rgba(225,29,72,.55);color:#FDA4AF}
+[data-theme="light"] .rc-status[data-state="rec"]{background:#FFE4E6;border-color:rgba(225,29,72,.35);color:#9F1239}
+.rc-log{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rc-log:empty{display:none}
+.rc-log-item{display:flex;gap:7px;align-items:baseline;font-size:13px;font-weight:700;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.rc-log-t{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--dim)}
+.rc-log-x{flex:1 1 auto;min-width:0}
+/* 전용 캠(공기계) 전체 화면 대기 오버레이 */
+.rc-standby{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;gap:9px;padding:10px 12px 12px;background:#05070d;color:#E5E7EB;overflow:auto;overscroll-behavior:contain}
+.rc-standby[hidden]{display:none!important}
+.rc-standby-top{display:flex;align-items:center;gap:7px 8px;flex-wrap:wrap;min-width:0}
+.rc-standby-badge{display:inline-flex;align-items:center;gap:4px;padding:6px 13px;border-radius:999px;font-size:15px;font-weight:900;letter-spacing:.01em;border:1px solid rgba(148,163,184,.5);background:rgba(148,163,184,.16);color:#CBD5E1;white-space:nowrap}
+.rc-standby-badge[data-state="on"]{border-color:rgba(45,212,191,.8);background:rgba(45,212,191,.22);color:#5EEAD4}
+.rc-standby-race{font-size:14px;font-weight:900;color:#F3F4F6;overflow-wrap:anywhere}
+.rc-standby .rc-standby-exit{margin-left:auto;min-height:44px;padding:8px 14px;font-size:14.5px;font-weight:900;border-radius:11px;white-space:nowrap;background:#1E293B;color:#E2E8F0;border:1px solid rgba(148,163,184,.5)}
+.rc-standby-stage{position:relative;flex:1 1 auto;min-height:240px;border-radius:16px;overflow:hidden;border:1px solid rgba(148,163,184,.35);background:#000;display:flex;align-items:center;justify-content:center}
+.rc-standby-video{display:block;width:100%;height:100%;max-height:none;object-fit:contain;background:#000}
+.rc-standby-flash{position:absolute;inset:0;background:#FFFFFF;opacity:0;pointer-events:none}
+.rc-standby-flash.go{animation:rcFlash .45s ease-out}
+@keyframes rcFlash{0%{opacity:.85}100%{opacity:0}}
+.rc-standby-msgs{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.rc-standby-msg{align-self:flex-start;max-width:100%;padding:7px 11px;border-radius:10px;font-size:14px;font-weight:900;line-height:1.45;background:rgba(5,7,13,.82);color:#E5E7EB;border:1px solid rgba(148,163,184,.35);overflow-wrap:anywhere}
+.rc-standby-rec{align-self:flex-start;padding:6px 11px;border-radius:10px;font-size:14.5px;font-weight:900;font-variant-numeric:tabular-nums;background:rgba(225,29,72,.92);color:#FFFFFF;border:1px solid rgba(255,255,255,.35)}
+.rc-standby-rec[hidden]{display:none!important}
+.rc-standby-foot{display:flex;flex-direction:column;gap:7px;min-width:0}
+.rc-standby-log{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rc-standby-log .rc-log-item{color:#CBD5E1;font-size:13.5px}
+.rc-standby-log .rc-log-t{color:#94A3B8}
+.rc-standby-note{font-size:13px;font-weight:700;line-height:1.5;color:#94A3B8;word-break:keep-all}
+.rc-standby-note b{color:#E5E7EB}
+@media (max-width:640px){
+  .rc-bar-titlewrap{flex:1 1 100%}
+  .rc-bar .rc-sync-btn{margin-left:0}
+  .rc-title{font-size:16.5px}
+  .rc-bar .rc-btn{font-size:15.5px;min-height:54px}
+  .rc-standby{padding:8px 9px 10px}
+  .rc-standby-badge{font-size:14.5px}
+}
+@media (max-width:360px){ .rc-btns{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .rc-standby-flash.go,.rc-bar .rc-btn.rc-btn-rec-on{animation:none} }
+</style>
+
+<script id="redmaRemoteCamScript">
+/* ============================================================
+   📡 PC ↔ 전용 캠 원격 셔터 — REDMA_REMOTE_CAM (2026-12-27 · 로컬 미리보기 전용)
+   · Supabase Realtime Broadcast 채널 'redma-remote-cam-v1' (private:true · 관리자 role=admin 세션만)
+   · 공기계(전용 캠): 후면 카메라 스트림을 켜 둔 채(cam_ready 하트비트 3초) PC 신호를 기다렸다가
+       set_race  → 경주 자동 전환 (PC 와 100% 같은 경주로 고정)
+       snap      → 켜 둔 스트림에서 즉시 JPEG 촬영 → 기존 aibCamUploadFiles(ai-booster-media) 저장 → 자동 GPT-4o-mini OCR
+       rec_start → MediaRecorder 시작(부담중량 30초 · 예시장 5분 상한) / rec_stop → 정지 후 자동 업로드
+   · PC 어드민: #rcBar 리모컨 — 현재 경주 기준 단승·복승 찰칵 / 예시장·부담중량 녹화 / 현재 경주 맞추기
+   · 추가 DB 테이블 0 · 기존 직접 촬영 버튼·저장 경로·OCR 그대로 유지 (fallback)
+   ============================================================ */
+(function(){
+  'use strict';
+  var TOPIC = 'redma-remote-cam-v1';
+  var CAM_EMAIL = 'redmacam@redmaai.local';
+  var HB_MS = 3000;
+  var CAM_TIMEOUT_MS = 8000;
+  var PENDING_TTL_MS = 40000;
+  var OCR_TIMEOUT_MS = 25000;
+  var QUI_OCR_TIMEOUT_MS = 18000;
+
+  var R = window.AIB_RCAM = window.AIB_RCAM || {};
+  R.topic = TOPIC;
+  R.standby = false;
+  R.ch = null; R.chState = 'idle';
+  R.cam = null;          /* PC 가 본 전용 캠 마지막 하트비트 { lastAt, race_key, race_label, recording, rec_slot, rec_elapsed_ms, device } */
+  R.raceKey = '';        /* 전용 캠이 마지막으로 동기화된 경주 키 */
+  R.rec = null;          /* PC 가 보는 원격 녹화 상태 { slot, startedAt, maxMs, stopping } */
+  R.pending = null;      /* PC 가 보낸 snap 응답 대기 { seq, slot, at } */
+  R.snapping = false;
+  R.seq = 0;
+  R.stream = null; R.wakeLock = null;
+  R.recorder = null; R.recChunks = []; R.recSlot = null; R.recSeq = 0; R.recT0 = 0; R.recMaxMs = 0; R.recTimer = null; R.recDiscard = false; R.recMime = '';
+  R.caps = R.caps || { weight: 30000, video: 300000 };
+  R.log = [];
+  R.diag = { wakeLockCalls: 0, wakeLockActive: 0, heartbeats: 0, lastHeartbeatAt: 0, snaps: 0, lastCaptureMs: 0 };
+  R.status = R.status || null;
+  var hbTimer = null, tickTimer = null;
+
+  function el(id){ return document.getElementById(id); }
+  function toast(m){ try{ if(typeof demoToast === 'function') demoToast(m); }catch(e){} }
+  function pad2(n){ return String(n).padStart(2, '0'); }
+  function hhmmss(t){ var d = new Date(t || Date.now()); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function durTxt(ms){ var s = Math.max(0, Math.floor((Number(ms) || 0) / 1000)); return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60); }
+  function stamp(){ var d = new Date(); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function sleep(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+  function adminOk(){ try{ return (typeof sb !== 'undefined') && !!sb && typeof SUPA !== 'undefined' && !!SUPA.session && SUPA.isAdmin === true; }catch(e){ return false; } }
+  function myEmail(){ try{ return String((SUPA.profile && SUPA.profile.email) || (SUPA.session && SUPA.session.user && SUPA.session.user.email) || '').toLowerCase(); }catch(e){ return ''; } }
+  function isCamEmail(){ return myEmail() === CAM_EMAIL; }
+  function payloadOf(p){ return (p && typeof p === 'object' && p.payload !== undefined) ? p.payload : (p || {}); }
+  function slotLabel(slot){
+    if(slot === 'weight') return '부담중량 영상';
+    if(slot === 'video') return '예시장 영상';
+    if(slot === 'quinella') return '복승식 배당판';
+    if(slot === 't20') return 'T-20 배당판';
+    return '단승식 배당판';
+  }
+  function curRace(){
+    try{
+      if(typeof aibQcSelectedRace !== 'function') return null;
+      var r = aibQcSelectedRace(); if(!r) return null;
+      var meta = (typeof aibQcMetaFor === 'function') ? aibQcMetaFor(r) : null;
+      var key = (typeof aibQcRaceKey === 'function') ? aibQcRaceKey(r) : '';
+      if(!key) return null;
+      return { r: r, key: key, meta: meta, label: (meta && meta.race_label) || ((r.meet || '') + ' ' + r.rc_no + '경주 · 발주 ' + (r.st_time || '—')) };
+    }catch(e){ return null; }
+  }
+  function curKey(){ var c = curRace(); return c ? c.key : ''; }
+  function camOnline(){ return !!(R.cam && (Date.now() - R.cam.lastAt) < CAM_TIMEOUT_MS); }
+  function isRecording(){ return !!(R.recorder && R.recorder.state && R.recorder.state !== 'inactive'); }
+
+  /* ---------- 상태줄 · 기록 ---------- */
+  function setStatus(text, state){
+    R.status = { text: String(text || ''), state: state || 'idle' };
+    var st = el('rcStatus');
+    if(st){ if(st.textContent !== R.status.text) st.textContent = R.status.text; st.setAttribute('data-state', R.status.state); }
+  }
+  function setStandbyMsg(t){ var m = el('rcStandbyMsg'); if(m) m.textContent = String(t || ''); }
+  function logEvent(text, who){
+    R.log.push({ at: Date.now(), text: String(text || ''), who: who || 'rc' });
+    if(R.log.length > 40) R.log.shift();
+    paintLog();
+  }
+  function paintLog(){
+    var items = R.log.slice(-5).reverse();
+    var html = items.map(function(x){
+      return '<div class="rc-log-item" data-who="' + esc(x.who) + '"><span class="rc-log-t">' + hhmmss(x.at) + '</span><span class="rc-log-x">' + esc(x.text) + '</span></div>';
+    }).join('');
+    var a = el('rcLog'); if(a) a.innerHTML = html;
+    var b = el('rcStandbyLog'); if(b) b.innerHTML = html;
+  }
+
+  /* ---------- Realtime Broadcast (private · 관리자 전용) ---------- */
+  function ensureChannel(){
+    if(!adminOk() || R.ch) return;
+    if(typeof sb === 'undefined' || !sb || typeof sb.channel !== 'function') return;
+    try{
+      if(sb.realtime && typeof sb.realtime.setAuth === 'function'){
+        var tok = null; try{ tok = (SUPA.session && SUPA.session.access_token) || null; }catch(e){}
+        if(tok){
+          /* supabase-js 2.45.4: realtime.setAuth(access_token) → join payload 에 access_token 이 실려 private 채널 RLS(auth.uid()) 를 통과한다.
+             토큰이 없을 때는 부르지 않는다(undefined 로 기존 토큰을 지우지 않게). */
+          var pr = sb.realtime.setAuth(tok);
+          if(pr && typeof pr.catch === 'function') pr.catch(function(){});
+        }
+      }
+    }catch(e){}
+    try{
+      var ch = sb.channel(TOPIC, { config: { private: true, broadcast: { self: false, ack: false } } });
+      ch.on('broadcast', { event: 'cam_ready' }, function(p){ onCamReady(p); });
+      ch.on('broadcast', { event: 'cam_event' }, function(p){ onCamEvent(p); });
+      ch.on('broadcast', { event: 'set_race' }, function(p){ if(R.standby) onSetRace(payloadOf(p)); });
+      ch.on('broadcast', { event: 'snap' }, function(p){ if(R.standby) onSnapCmd(payloadOf(p)); });
+      ch.on('broadcast', { event: 'rec_start' }, function(p){ if(R.standby) onRecStartCmd(payloadOf(p)); });
+      ch.on('broadcast', { event: 'rec_stop' }, function(p){ if(R.standby) onRecStopCmd(payloadOf(p)); });
+      ch.subscribe(function(status){
+        if(status === 'SUBSCRIBED'){ R.chState = 'subscribed'; if(R.standby) sendHeartbeat(); }
+        else if(status === 'CHANNEL_ERROR'){ R.chState = 'error'; if(R.standby) setStandbyMsg('⚠ 채널 연결 거부됨 — 관리자 계정으로 로그인했는지 확인해 주세요.'); }
+        else if(status === 'TIMED_OUT'){ R.chState = 'timeout'; }
+        else if(status === 'CLOSED'){ R.chState = 'closed'; }
+        paint();
+      });
+      R.ch = ch; R.chState = 'joining';
+    }catch(e){ R.chState = 'error'; }
+  }
+  function leaveChannel(){
+    try{
+      if(R.ch && typeof sb !== 'undefined' && sb && typeof sb.removeChannel === 'function') sb.removeChannel(R.ch);
+      else if(R.ch && typeof R.ch.unsubscribe === 'function') R.ch.unsubscribe();
+    }catch(e){}
+    R.ch = null; R.chState = 'idle';
+  }
+  function send(event, payload){
+    if(!R.ch) return false;
+    try{
+      var p = R.ch.send({ type: 'broadcast', event: event, payload: payload || {} });
+      if(p && typeof p.catch === 'function') p.catch(function(){});
+      return true;
+    }catch(e){ return false; }
+  }
+  function sendEvent(type, d){
+    d = d || {};
+    var c = curRace();
+    var payload = { type: type, slot: d.slot || '', race_key: d.race_key || (c ? c.key : ''), seq: d.seq || 0, at: Date.now() };
+    Object.keys(d).forEach(function(k){ payload[k] = d[k]; });
+    send('cam_event', payload);
+  }
+
+  /* ---------- 전용 캠(공기계) 하트비트 ---------- */
+  function sendHeartbeat(){
+    if(!R.standby) return;
+    var c = curRace();
+    R.raceKey = c ? c.key : '';
+    R.diag.heartbeats++;
+    R.diag.lastHeartbeatAt = Date.now();
+    var recOn = isRecording();
+    send('cam_ready', {
+      device: '캠전용', online: !!R.stream, race_key: R.raceKey, race_label: c ? c.label : '',
+      recording: recOn, rec_slot: recOn ? R.recSlot : null,
+      rec_elapsed_ms: recOn ? Math.round(performance.now() - R.recT0) : 0,
+      ts: Date.now(), email: myEmail()
+    });
+  }
+
+  /* ---------- 전용 캠(공기계) 대기 켜기/끄기 ---------- */
+  async function startStandby(){
+    if(!adminOk()){ toast('🔐 관리자 로그인 후 전용 캠 대기를 켤 수 있습니다.'); return false; }
+    if(R.standby) return true;
+    R.standby = true;
+    ensureChannel();
+    document.body.classList.add('rc-standby-on');
+    var box = el('rcStandby'); if(box) box.hidden = false;
+    setStandbyMsg('📷 카메라를 여는 중… 권한 요청이 뜨면 "허용"을 눌러 주세요.');
+    logEvent('📡 전용 캠 대기 시작');
+    var okCam = false;
+    try{ okCam = await startCam(); }catch(e){ okCam = false; }
+    if(R.standby){
+      requestWakeLock();
+      sendHeartbeat();
+      if(hbTimer) clearInterval(hbTimer);
+      hbTimer = setInterval(function(){ sendHeartbeat(); }, HB_MS);
+    }
+    paint();
+    return okCam;
+  }
+  function stopStandby(){
+    var was = R.standby;
+    R.standby = false;
+    if(hbTimer){ clearInterval(hbTimer); hbTimer = null; }
+    if(was){ send('cam_ready', { device: '캠전용', online: false, race_key: R.raceKey, ts: Date.now() }); }
+    stopRecorder(true);
+    stopCam();
+    releaseWakeLock();
+    document.body.classList.remove('rc-standby-on');
+    var box = el('rcStandby'); if(box) box.hidden = true;
+    if(was){
+      logEvent('⏹ 전용 캠 대기 끄기');
+      setStatus('⚪ 전용 캠 대기 꺼짐 — 다시 켜려면 [📡 전용 캠 대기 켜기]를 누르세요.', 'off');
+    }
+    paint();
+  }
+  async function toggleStandby(){
+    if(R.standby){ stopStandby(); toast('⏹ 전용 캠 대기를 껐습니다.'); return false; }
+    if(!adminOk()){ toast('🔐 관리자 로그인 후 전용 캠 대기를 켤 수 있습니다.'); return false; }
+    var ok = await startStandby();
+    if(ok) toast('📡 전용 캠 대기 켜짐 — PC 신호를 기다립니다.');
+    return ok;
+  }
+
+  /* ---------- 후면 카메라 스트림 (한 번 열고 계속 따뜻하게 유지) ---------- */
+  function stopTracks(stream){ try{ if(stream && stream.getTracks) stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); }catch(e){} }
+  function camError(msg){
+    setStandbyMsg(msg);
+    logEvent('⚠ ' + msg);
+    toast(msg);
+  }
+  async function startCam(){
+    if(R.stream) return true;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || (typeof window.isSecureContext === 'boolean' && window.isSecureContext === false)){
+      camError('🔒 이 주소에서는 카메라를 열 수 없습니다. https://redmaai.com 에서 열어 주세요.');
+      return false;
+    }
+    var stream = null, lastErr = null;
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    }catch(err){
+      lastErr = err;
+      try{ stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); }catch(err2){ lastErr = err2; }
+    }
+    if(!R.standby){ if(stream) stopTracks(stream); return false; }
+    if(!stream){
+      var nm = String((lastErr && lastErr.name) || '');
+      camError('⚠️ 카메라를 열지 못했습니다' + (nm ? (' (' + nm + ')') : '') + ' — 권한을 허용한 뒤 [⏹ 대기 끄기] → [📡 전용 캠 대기 켜기]를 다시 눌러 주세요.');
+      return false;
+    }
+    R.stream = stream;
+    var v = el('rcCamVideo');
+    if(v){ try{ v.srcObject = stream; await v.play(); }catch(e){} }
+    var track = (stream.getVideoTracks && stream.getVideoTracks()[0]) || null;
+    if(track && track.addEventListener){
+      try{
+        track.addEventListener('ended', function(){
+          if(R.standby){ logEvent('⚠ 카메라 연결이 끊겼습니다'); setStandbyMsg('⚠ 카메라가 끊겼습니다 — [⏹ 대기 끄기] 후 다시 켜 주세요.'); }
+        });
+      }catch(e){}
+    }
+    setStandbyMsg('🟢 원격 대기 중 — PC에서 신호를 보내면 바로 찰칵·녹화합니다.');
+    logEvent('📷 카메라 준비 완료 · 원격 대기 중');
+    sendHeartbeat();
+    paint();
+    return true;
+  }
+  function stopCam(){
+    stopTracks(R.stream);
+    R.stream = null;
+    var v = el('rcCamVideo');
+    if(v){ try{ v.pause(); }catch(e){} try{ v.srcObject = null; }catch(e){} }
+  }
+  function requestWakeLock(){
+    R.diag.wakeLockCalls++;
+    try{
+      if(!R.standby || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function' || R.wakeLock) return;
+      var p = navigator.wakeLock.request('screen');
+      if(p && typeof p.then === 'function'){
+        p.then(function(wl){
+          if(!R.standby){ try{ wl.release(); }catch(e){} return; }
+          R.wakeLock = wl; R.diag.wakeLockActive = 1;
+          try{ wl.addEventListener('release', function(){ R.wakeLock = null; R.diag.wakeLockActive = 0; }); }catch(e){}
+        }).catch(function(){});
+      }
+    }catch(e){}
+  }
+  function releaseWakeLock(){
+    try{ if(R.wakeLock && typeof R.wakeLock.release === 'function'){ var pr = R.wakeLock.release(); if(pr && pr.catch) pr.catch(function(){}); } }catch(e){}
+    R.wakeLock = null; R.diag.wakeLockActive = 0;
+  }
+
+  /* ---------- 전용 캠: PC 신호 수신 ---------- */
+  function onSetRace(d){
+    if(!R.standby) return;
+    var key = String(d.race_key || ''); if(!key) return;
+    if(typeof AIB === 'undefined' || !AIB.data || !Array.isArray(AIB.data.live_predictions)){
+      logEvent('⚠ 경주 동기화 실패 — 분석 데이터가 아직 없습니다');
+      sendEvent('error', { message: '전용 캠에 레드마 AI 분석 데이터가 아직 없습니다.' });
+      return;
+    }
+    var target = null;
+    AIB.data.live_predictions.forEach(function(r){ if(typeof aibQcRaceKey === 'function' && aibQcRaceKey(r) === key) target = r; });
+    if(!target){
+      logEvent('⚠ 경주를 찾지 못했습니다 · ' + key);
+      sendEvent('error', { message: '전용 캠에서 경주를 찾지 못했습니다 (' + (d.label || key) + ')' });
+      return;
+    }
+    try{
+      if(String(AIB.date) !== String(target.rc_date) && typeof aibSetDate === 'function') aibSetDate(String(target.rc_date));
+      var sel = el('abQcRace');
+      var has = false;
+      if(sel){ for(var i = 0; i < sel.options.length; i++){ if(sel.options[i].value === key){ has = true; break; } } }
+      if(sel && has){
+        if(sel.value !== key){ sel.value = key; if(typeof aibQcOnRaceChange === 'function') aibQcOnRaceChange(); }
+        R.raceKey = key;
+        logEvent('🔄 경주 자동 동기화 → ' + (d.label || key));
+        setStandbyMsg('🔄 경주 동기화: ' + (d.label || key) + ' — 원격 대기 중');
+        sendHeartbeat();
+        paint();
+      } else {
+        logEvent('⚠ 이 기기 경주 목록에 없음 · ' + (d.label || key));
+        sendEvent('error', { message: '전용 캠 경주 목록에 없는 경주입니다 (' + (d.label || key) + ')' });
+      }
+    }catch(e){
+      logEvent('⚠ 경주 동기화 오류: ' + ((e && e.message) || e));
+    }
+  }
+
+  function flashCam(){ var f = el('rcCamFlash'); if(!f) return; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+  function snapFromVideo(){
+    return new Promise(function(resolve){
+      var v = el('rcCamVideo');
+      if(!v || !v.videoWidth || !v.videoHeight){ resolve(null); return; }
+      var w = v.videoWidth, h = v.videoHeight, maxW = 2560;
+      if(w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      var ctx = cv.getContext('2d');
+      try{ ctx.drawImage(v, 0, 0, w, h); }catch(e){ resolve(null); return; }
+      try{
+        cv.toBlob(function(blob){
+          if(!blob){ resolve(null); return; }
+          resolve({ blob: blob, w: w, h: h });
+        }, 'image/jpeg', 0.92);
+      }catch(e){ resolve(null); }
+    });
+  }
+  function collectCheckValues(key){
+    try{
+      var r = (typeof aibQcSelectedRace === 'function') ? aibQcSelectedRace() : null;
+      if(!r || (typeof aibQcRaceKey === 'function' && aibQcRaceKey(r) !== key)) return null;
+      var e = (typeof aibQcEntry === 'function') ? aibQcEntry() : null;
+      if(!e || !Array.isArray(e.horse_checks)) return null;
+      var top = (typeof aibPipeTop5 === 'function') ? aibPipeTop5(r) : [];
+      var out = [];
+      top.forEach(function(h, i){
+        var rk = Number(h.rank) || (i + 1);
+        var c = null;
+        for(var j = 0; j < e.horse_checks.length; j++){ if(Number(e.horse_checks[j].base_rank) === rk) c = e.horse_checks[j]; }
+        if(!c) return;
+        out.push({
+          chul_no: Number(c.chul_no !== undefined && c.chul_no !== null ? c.chul_no : h.chul_no),
+          odds_t10: (c.odds_t10 === undefined) ? null : c.odds_t10,
+          weight_cur_kg: (c.weight_cur_kg === undefined) ? null : c.weight_cur_kg,
+          weight_prev_kg: (c.weight_prev_kg === undefined) ? null : c.weight_prev_kg
+        });
+      });
+      return { horses: out, track_water_pct: (e.track_water_pct === undefined ? null : e.track_water_pct), track_note: e.track_note || '' };
+    }catch(e){ return null; }
+  }
+  async function waitT10OcrAndReport(seq, key, lastAtBefore){
+    var deadline = Date.now() + OCR_TIMEOUT_MS;
+    await sleep(80);
+    while(Date.now() < deadline){
+      var L = null, busy = false;
+      try{ L = (typeof AIB_OCR !== 'undefined' && AIB_OCR && AIB_OCR.last) ? AIB_OCR.last[key] : null; busy = !!(typeof AIB_OCR !== 'undefined' && AIB_OCR && AIB_OCR.busy); }catch(e){}
+      if(L && (L.at || 0) > lastAtBefore && !busy){
+        var text = L.text || '';
+        var state = L.state || 'ok';
+        var vals = collectCheckValues(key);
+        logEvent((state === 'ok' ? '🤖 ' : '⚠ ') + text);
+        setStandbyMsg((state === 'ok' ? '🤖 ' : '⚠ ') + text + ' — 원격 대기 중');
+        sendEvent('ocr_done', { slot: 't10', seq: seq, state: state, code: L.code || '', text: text, detail: L.detail || '', values: vals });
+        return true;
+      }
+      await sleep(120);
+    }
+    sendEvent('ocr_done', { slot: 't10', seq: seq, state: 'warn', code: 'timeout', text: 'AI 판독 응답이 늦어지고 있습니다 — PC에서 [🤖 사진 자동 판독]을 눌러 주세요.', detail: '', values: collectCheckValues(key) });
+    return false;
+  }
+  async function waitQuinellaOcrAndReport(seq, beforeText){
+    var deadline = Date.now() + QUI_OCR_TIMEOUT_MS;
+    await sleep(120);
+    while(Date.now() < deadline){
+      var box = el('ab4sRefQ');
+      if(box && !box.hidden){
+        var state = box.getAttribute('data-state') || '';
+        var txt = String(box.textContent || '').trim();
+        if((state === 'ok' || state === 'warn' || state === 'err') && txt && txt.indexOf('판독 중') < 0 && txt !== beforeText){
+          logEvent((state === 'ok' ? '🤖 ' : '⚠ ') + txt);
+          setStandbyMsg((state === 'ok' ? '🤖 ' : '⚠ ') + txt + ' — 원격 대기 중');
+          sendEvent('ocr_done', { slot: 'quinella', seq: seq, state: state, text: txt, detail: '', values: null });
+          return true;
+        }
+      }
+      await sleep(120);
+    }
+    sendEvent('ocr_done', { slot: 'quinella', seq: seq, state: 'warn', code: 'timeout', text: '복승식 참고 판독 결과를 기다리는 중입니다 — PC에서 확인해 주세요.', detail: '', values: null });
+    return false;
+  }
+
+  async function onSnapCmd(d){
+    if(!R.standby) return;
+    var slot = d.slot === 'quinella' ? 'quinella' : 't10';
+    var seq = d.seq || 0;
+    if(R.snapping){ sendEvent('error', { slot: slot, seq: seq, message: '이미 사진을 찍고 저장·판독 중입니다 — 잠시 뒤 다시 눌러 주세요.' }); return; }
+    if(isRecording()){ sendEvent('error', { slot: slot, seq: seq, message: '녹화 중에는 찰칵할 수 없습니다 — 먼저 녹화를 정지해 주세요.' }); return; }
+    if(!R.stream){ sendEvent('error', { slot: slot, seq: seq, message: '카메라가 켜져 있지 않습니다 — 전용 캠 대기를 다시 켜 주세요.' }); return; }
+    var c = curRace(); var key = c ? c.key : '';
+    if(d.race_key && key && String(d.race_key) !== key){ sendEvent('error', { slot: slot, seq: seq, message: '경주가 다릅니다 — PC에서 [🔄 현재 경주 맞추기]를 먼저 눌러 주세요.' }); return; }
+    var cnt = 0; try{ cnt = (typeof window.aib4sCount === 'function') ? window.aib4sCount(slot) : 0; }catch(e){}
+    if(cnt >= 4){ sendEvent('error', { slot: slot, seq: seq, message: slotLabel(slot) + ' 사진이 이미 4장(최대)입니다.' }); return; }
+    R.snapping = true;
+    try{
+      var cap0 = performance.now();
+      var shot = await snapFromVideo();
+      var capMs = performance.now() - cap0;
+      if(!shot){ sendEvent('error', { slot: slot, seq: seq, message: '카메라 화면이 아직 준비되지 않았습니다 — 잠시 뒤 다시 눌러 주세요.' }); return; }
+      R.diag.snaps++; R.diag.lastCaptureMs = Math.round(capMs);
+      flashCam();
+      var photoNo = cnt + 1;
+      logEvent('📸 찰칵 · ' + slotLabel(slot) + ' #' + photoNo + ' · ' + Math.round(capMs) + 'ms');
+      setStandbyMsg('📤 저장 중… ' + slotLabel(slot) + ' #' + photoNo);
+      sendEvent('uploading', { slot: slot, seq: seq, ms: Math.round(capMs), photo_no: photoNo, w: shot.w, h: shot.h });
+      if(typeof window.aibCamUploadFiles !== 'function') throw new Error('업로드 기능을 찾지 못했습니다.');
+      var lastAtBefore = 0, qBefore = '';
+      try{ lastAtBefore = (typeof AIB_OCR !== 'undefined' && AIB_OCR && AIB_OCR.last && AIB_OCR.last[key]) ? (AIB_OCR.last[key].at || 0) : 0; }catch(e){}
+      try{ var qb = el('ab4sRefQ'); qBefore = (qb && !qb.hidden) ? String(qb.textContent || '').trim() : ''; }catch(e){}
+      var file = new File([shot.blob], 'rcam-' + slot + '-' + stamp() + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+      var res = await window.aibCamUploadFiles(slot, file);
+      if(!res || !res.ok) throw new Error((res && res.error) || '업로드에 실패했습니다.');
+      var pathsAfter = []; try{ pathsAfter = (typeof window.aib4sSlotPaths === 'function') ? window.aib4sSlotPaths(slot) : []; }catch(e){}
+      var ent = null; try{ ent = (typeof aibQcEntry === 'function') ? aibQcEntry() : null; }catch(e){}
+      var total = (res.count || pathsAfter.length || photoNo);
+      logEvent('☁️ 저장 완료 · ' + slotLabel(slot) + ' ' + total + ' / 4장');
+      setStandbyMsg('☁️ 저장 완료 · ' + slotLabel(slot) + ' ' + total + ' / 4장 · 🤖 AI 판독 중…');
+      sendEvent('saved', { slot: slot, seq: seq, path: res.path || '', count: total, photo_no: photoNo, paths: pathsAfter, db_updated_at: (ent && ent.db_updated_at) || '', db_id: (ent && ent.db_id) || '' });
+      if(slot === 't10') await waitT10OcrAndReport(seq, key, lastAtBefore);
+      else await waitQuinellaOcrAndReport(seq, qBefore);
+    }catch(err){
+      var em = (err && err.message) ? err.message : String(err);
+      logEvent('⚠ ' + em);
+      setStandbyMsg('⚠ 저장 실패: ' + em + ' — 원격 대기 중');
+      sendEvent('error', { slot: slot, seq: seq, message: em });
+    }finally{
+      R.snapping = false;
+      paint();
+    }
+  }
+
+  /* ---------- 전용 캠: 녹화 (MediaRecorder · 30초/5분 상한) ---------- */
+  function pickMime(){
+    if(typeof MediaRecorder === 'undefined') return null;
+    var cands = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4;codecs=avc1.42E01E', 'video/mp4'];
+    for(var i = 0; i < cands.length; i++){ try{ if(MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }catch(e){} }
+    return '';
+  }
+  function onRecStartCmd(d){
+    if(!R.standby) return;
+    var slot = d.slot === 'weight' ? 'weight' : 'video';
+    var seq = d.seq || 0;
+    if(isRecording()){ sendEvent('error', { slot: slot, seq: seq, message: '이미 녹화 중입니다 — 먼저 녹화를 정지해 주세요.' }); return; }
+    if(R.snapping){ sendEvent('error', { slot: slot, seq: seq, message: '사진 저장·판독 중입니다 — 잠시 뒤 다시 눌러 주세요.' }); return; }
+    if(!R.stream){ sendEvent('error', { slot: slot, seq: seq, message: '카메라가 켜져 있지 않습니다 — 전용 캠 대기를 다시 켜 주세요.' }); return; }
+    if(typeof MediaRecorder === 'undefined'){ sendEvent('error', { slot: slot, seq: seq, message: '이 브라우저는 영상 녹화(MediaRecorder)를 지원하지 않습니다.' }); return; }
+    var mime = pickMime();
+    var rec = null;
+    try{ rec = mime ? new MediaRecorder(R.stream, { mimeType: mime }) : new MediaRecorder(R.stream); }
+    catch(e){
+      try{ rec = new MediaRecorder(R.stream); }
+      catch(e2){ sendEvent('error', { slot: slot, seq: seq, message: '녹화를 시작하지 못했습니다: ' + ((e2 && e2.message) || e2) }); return; }
+    }
+    R.recorder = rec; R.recChunks = []; R.recSlot = slot; R.recSeq = seq; R.recDiscard = false;
+    R.recMime = rec.mimeType || mime || 'video/webm';
+    R.recT0 = performance.now();
+    R.recMaxMs = (slot === 'weight') ? Number(R.caps.weight) || 30000 : Number(R.caps.video) || 300000;
+    rec.ondataavailable = function(ev){ if(R.recorder !== rec) return; if(ev && ev.data && ev.data.size) R.recChunks.push(ev.data); };
+    rec.onstop = function(){ onRecorderStop(rec); };
+    rec.onerror = function(ev){
+      if(R.recorder !== rec) return;
+      var msg = '녹화 중 오류: ' + ((ev && ev.error && ev.error.message) || '알 수 없음');
+      logEvent('⚠ ' + msg);
+      sendEvent('error', { slot: slot, seq: seq, message: msg });
+      cleanupRec();
+    };
+    try{ rec.start(200); }
+    catch(e){ sendEvent('error', { slot: slot, seq: seq, message: '녹화를 시작하지 못했습니다: ' + ((e && e.message) || e) }); cleanupRec(); return; }
+    var maxSec = Math.round(R.recMaxMs / 1000);
+    logEvent('● 녹화 시작 · ' + slotLabel(slot) + ' · 최대 ' + maxSec + '초');
+    setStandbyMsg('● 녹화 중 · ' + slotLabel(slot) + ' (최대 ' + maxSec + '초)');
+    sendEvent('rec_started', { slot: slot, seq: seq, max_sec: maxSec });
+    paint();
+    if(R.recTimer) clearInterval(R.recTimer);
+    R.recTimer = setInterval(function(){
+      if(!isRecording()) return;
+      var ms = performance.now() - R.recT0;
+      var rEl = el('rcStandbyRec');
+      if(rEl){ rEl.hidden = false; rEl.textContent = '● 녹화 중 ' + durTxt(ms) + ' / ' + durTxt(R.recMaxMs); }
+      if(ms >= R.recMaxMs) stopRecorder(false);
+    }, 200);
+  }
+  function cleanupRec(){
+    if(R.recTimer){ clearInterval(R.recTimer); R.recTimer = null; }
+    var rEl = el('rcStandbyRec'); if(rEl){ rEl.hidden = true; rEl.textContent = ''; }
+    R.recorder = null; R.recSlot = null; R.recChunks = [];
+  }
+  function stopRecorder(discard){
+    if(!R.recorder) return;
+    if(discard) R.recDiscard = true;
+    try{
+      if(R.recorder.state && R.recorder.state !== 'inactive') R.recorder.stop();
+      else onRecorderStop(R.recorder);
+    }catch(e){ try{ onRecorderStop(R.recorder); }catch(_e){} }
+  }
+  function onRecStopCmd(d){
+    if(!R.standby) return;
+    if(!isRecording()){ sendEvent('error', { slot: d.slot === 'weight' ? 'weight' : 'video', seq: d.seq || 0, message: '지금 녹화 중이 아닙니다.' }); return; }
+    logEvent('⏹ 녹화 정지 신호 받음 · ' + slotLabel(R.recSlot));
+    stopRecorder(false);
+  }
+  async function onRecorderStop(rec){
+    if(R.recStopHandled === rec) return;
+    R.recStopHandled = rec;
+    var chunks = R.recChunks || [];
+    var slot = R.recSlot || 'video';
+    var seq = R.recSeq || 0;
+    var durMs = Math.max(0, performance.now() - R.recT0);
+    var type = (rec && rec.mimeType) || R.recMime || 'video/webm';
+    cleanupRec();
+    if(R.recDiscard || !R.standby){ R.recDiscard = false; paint(); return; }
+    var blob = null; try{ blob = new Blob(chunks, { type: type }); }catch(e){ blob = null; }
+    if(!blob || !blob.size){
+      sendEvent('error', { slot: slot, seq: seq, message: '녹화된 영상이 비어 있습니다 — 다시 녹화해 주세요.' });
+      setStandbyMsg('⚠ 녹화된 영상이 비어 있습니다 — 원격 대기 중'); logEvent('⚠ 녹화 실패 (빈 영상)'); paint(); return;
+    }
+    var isMp4 = /mp4/i.test(type);
+    var durSec = Math.round(durMs / 100) / 10;
+    var file = new File([blob], 'rcam-' + slot + '-' + stamp() + (isMp4 ? '.mp4' : '.webm'), { type: isMp4 ? 'video/mp4' : 'video/webm', lastModified: Date.now() });
+    logEvent('⏹ 녹화 정지 · ' + durSec.toFixed(1) + '초 · ' + slotLabel(slot) + ' → 업로드 중…');
+    setStandbyMsg('📤 저장 중… ' + slotLabel(slot) + ' · ' + durSec.toFixed(1) + '초');
+    sendEvent('uploading', { slot: slot, seq: seq, dur_sec: durSec });
+    try{
+      if(typeof window.aibCamUploadFiles !== 'function') throw new Error('업로드 기능을 찾지 못했습니다.');
+      var res = await window.aibCamUploadFiles(slot, file);
+      if(!res || !res.ok) throw new Error((res && res.error) || '업로드에 실패했습니다.');
+      logEvent('☁️ 저장 완료 · ' + slotLabel(slot) + ' · ' + durSec.toFixed(1) + '초');
+      setStandbyMsg('☁️ 저장 완료 · ' + slotLabel(slot) + ' · ' + durSec.toFixed(1) + '초 — 원격 대기 중');
+      sendEvent('saved', { slot: slot, seq: seq, path: res.path || '', dur_sec: durSec });
+    }catch(err){
+      var em = (err && err.message) ? err.message : String(err);
+      logEvent('⚠ ' + em); setStandbyMsg('⚠ 저장 실패: ' + em + ' — 원격 대기 중');
+      sendEvent('error', { slot: slot, seq: seq, message: em });
+    }
+    paint();
+  }
+
+  /* ---------- PC 리모컨: 명령 보내기 ---------- */
+  function nextSeq(){ R.seq = (R.seq || 0) + 1; return R.seq; }
+  function pushRace(manual){
+    if(!adminOk()){ if(manual) toast('🔐 관리자 로그인 후 사용할 수 있습니다.'); return false; }
+    ensureChannel();
+    var c = curRace();
+    if(!c){ if(manual) toast('⚠️ 먼저 경주를 선택해 주세요.'); return false; }
+    if(!R.ch){ if(manual) toast('📡 연결 준비 중입니다 — 잠시 뒤 다시 눌러 주세요.'); return false; }
+    if(!manual && R.lastPushAt && (Date.now() - R.lastPushAt) < 1200 && R.lastPushKey === c.key) return false;
+    send('set_race', { race_key: c.key, date: String(c.r.rc_date), meet: c.meta ? c.meta.meet : null, rc_no: c.meta ? c.meta.rc_no : null, label: c.label, ts: Date.now() });
+    R.lastPushAt = Date.now(); R.lastPushKey = c.key;
+    logEvent('🔄 현재 경주 맞추기 → ' + c.label);
+    if(manual){ setStatus('🔄 전용 캠에 현재 경주(' + c.label + ')를 보냈습니다.', 'busy'); toast('🔄 전용 캠에 현재 경주를 맞췄습니다 · ' + c.label); }
+    paint();
+    return true;
+  }
+  function sendSnap(slot){
+    slot = slot === 'quinella' ? 'quinella' : 't10';
+    if(!adminOk()){ toast('🔐 관리자 로그인 후 사용할 수 있습니다.'); return false; }
+    ensureChannel();
+    var c = curRace(); if(!c){ toast('⚠️ 먼저 경주를 선택해 주세요.'); return false; }
+    if(!camOnline()){ setStatus('⚪ 전용 캠 대기 안 됨 — 공기계에서 [📡 전용 캠 대기 켜기]를 누르면 연결됩니다.', 'off'); toast('⚪ 전용 캠이 대기 중이 아닙니다 — 공기계에서 [📡 전용 캠 대기 켜기]를 먼저 눌러 주세요.'); return false; }
+    if(R.pending && (Date.now() - R.pending.at) < PENDING_TTL_MS){ toast('⏳ 전용 캠이 사진을 저장·판독하는 중입니다 — 잠시만요.'); return false; }
+    if(R.rec){ toast('● 녹화 중입니다 — 먼저 [⏹ 녹화 정지]를 눌러 주세요.'); return false; }
+    var cnt = 0; try{ cnt = (typeof window.aib4sCount === 'function') ? window.aib4sCount(slot) : 0; }catch(e){}
+    if(cnt >= 4){ toast('⚠️ ' + slotLabel(slot) + ' 사진이 이미 4장(최대)입니다 — ✕ 로 한 장을 빼고 찍어 주세요.'); return false; }
+    var seq = nextSeq();
+    R.pending = { seq: seq, slot: slot, at: Date.now(), race_key: c.key };
+    send('snap', { slot: slot, seq: seq, race_key: c.key, ts: Date.now() });
+    setStatus('📷 찰칵 신호 보냄… · ' + slotLabel(slot) + ' #' + (cnt + 1), 'busy');
+    logEvent('📷 찰칵 신호 → 전용 캠 · ' + slotLabel(slot) + ' #' + (cnt + 1));
+    paint();
+    return true;
+  }
+  function toggleRec(slot){
+    slot = slot === 'weight' ? 'weight' : 'video';
+    if(!adminOk()){ toast('🔐 관리자 로그인 후 사용할 수 있습니다.'); return false; }
+    ensureChannel();
+    var c = curRace(); if(!c){ toast('⚠️ 먼저 경주를 선택해 주세요.'); return false; }
+    if(!camOnline()){ setStatus('⚪ 전용 캠 대기 안 됨 — 공기계에서 [📡 전용 캠 대기 켜기]를 누르면 연결됩니다.', 'off'); toast('⚪ 전용 캠이 대기 중이 아닙니다 — 공기계에서 [📡 전용 캠 대기 켜기]를 먼저 눌러 주세요.'); return false; }
+    if(R.rec && R.rec.slot === slot){
+      if(R.rec.stopping){ toast('⏳ 녹화 영상을 저장하는 중입니다 — 잠시만요.'); return false; }
+      var seq = nextSeq();
+      R.rec.stopping = true;
+      send('rec_stop', { slot: slot, seq: seq, race_key: c.key, ts: Date.now() });
+      setStatus('⏹ 녹화 정지 신호 보냄… · ' + slotLabel(slot), 'busy');
+      logEvent('⏹ 녹화 정지 신호 → 전용 캠 · ' + slotLabel(slot));
+      paint();
+      return true;
+    }
+    if(R.rec){ toast('● ' + slotLabel(R.rec.slot) + ' 녹화 중입니다 — 먼저 [⏹ 녹화 정지]를 눌러 주세요.'); return false; }
+    if(R.pending && (Date.now() - R.pending.at) < PENDING_TTL_MS){ toast('⏳ 사진 저장·판독 중입니다 — 잠시만요.'); return false; }
+    var seq2 = nextSeq();
+    send('rec_start', { slot: slot, seq: seq2, race_key: c.key, ts: Date.now() });
+    setStatus('🎥 녹화 시작 신호 보냄… · ' + slotLabel(slot), 'busy');
+    logEvent('🎥 녹화 시작 신호 → 전용 캠 · ' + slotLabel(slot));
+    paint();
+    return true;
+  }
+
+  /* ---------- PC: 전용 캠 신호 수신 ---------- */
+  function onCamReady(p){
+    var d = payloadOf(p);
+    if(R.standby) return;   /* 전용 캠 본인·다른 대기 기기는 무시 */
+    if(d.online === false){
+      if(R.cam) logEvent('⚪ 전용 캠 대기 꺼짐 (' + (d.email || '캠전용') + ')');
+      R.cam = null; R.rec = null;
+      setStatus('⚪ 전용 캠 대기 안 됨 — 공기계에서 [📡 전용 캠 대기 켜기]를 누르면 연결됩니다.', 'off');
+      paint();
+      return;
+    }
+    var prev = R.cam;
+    R.cam = {
+      lastAt: Date.now(), race_key: String(d.race_key || ''), race_label: d.race_label || '',
+      recording: !!d.recording, rec_slot: d.rec_slot || null, rec_elapsed_ms: Number(d.rec_elapsed_ms) || 0,
+      device: d.device || '캠전용'
+    };
+    if(!prev){
+      logEvent('🟢 전용 캠 연결됨 (' + R.cam.device + ')');
+      setStatus('🟢 전용 캠 연결됨 (' + R.cam.device + ') — 아래 버튼으로 원격 촬영하세요.', 'ok');
+      toast('🟢 전용 캠 연결됨 (' + R.cam.device + ')');
+    } else if(prev.race_key !== R.cam.race_key && R.cam.race_key){
+      logEvent('🔄 전용 캠 경주 → ' + (R.cam.race_label || R.cam.race_key));
+    }
+    if(R.cam.recording && R.cam.rec_slot){
+      if(!R.rec || R.rec.slot !== R.cam.rec_slot){
+        R.rec = { slot: R.cam.rec_slot, startedAt: Date.now() - R.cam.rec_elapsed_ms, maxMs: (R.cam.rec_slot === 'weight' ? Number(R.caps.weight) : Number(R.caps.video)), stopping: false };
+      }
+    } else if(R.rec && !R.rec.stopping){
+      R.rec = null;
+    }
+    var ck = curKey();
+    if(ck && (!R.cam.race_key || R.cam.race_key !== ck)) pushRace(false);
+    paint();
+  }
+  function onCamEvent(p){
+    var d = payloadOf(p);
+    if(R.standby) return;
+    var slot = d.slot || '';
+    var label = slotLabel(slot);
+    var typ = d.type || '';
+    if(typ === 'uploading'){
+      if(slot === 'video' || slot === 'weight'){
+        if(R.rec && R.rec.slot === slot) R.rec.stopping = true;
+        setStatus('📤 전용 캠 업로드 중… · ' + label + (d.dur_sec ? (' · ' + Number(d.dur_sec).toFixed(1) + '초') : ''), 'busy');
+        logEvent('📤 업로드 중 · ' + label);
+      } else {
+        setStatus('📤 전용 캠 업로드 중… · ' + label + (d.photo_no ? (' #' + d.photo_no) : '') + (d.ms ? (' · 촬영 ' + d.ms + 'ms') : ''), 'busy');
+        logEvent('📤 업로드 중 · ' + label + (d.photo_no ? (' #' + d.photo_no) : '') + (d.ms ? (' (' + d.ms + 'ms)') : ''));
+      }
+    } else if(typ === 'saved'){
+      var applied = pcApplySaved(d);
+      if(slot === 'video' || slot === 'weight'){ R.rec = null; }
+      var extra = (slot === 't10' || slot === 'quinella') ? (' · ' + (d.count || 0) + ' / 4장') : (d.dur_sec ? (' · ' + Number(d.dur_sec).toFixed(1) + '초') : '');
+      if(slot === 't10' || slot === 'quinella'){
+        setStatus('☁️ 저장 완료 · ' + label + extra + ' · 🤖 AI 판독 중…', 'busy');
+      } else {
+        setStatus('☁️ 저장 완료 · ' + label + extra + ' · 비공개 Storage(ai-booster-media)', 'ok');
+      }
+      logEvent('☁️ 저장 완료 · ' + label + extra + (applied ? '' : ' (⚠ PC 화면 반영 실패)'));
+      toast('☁️ ' + label + extra + ' 저장 완료');
+    } else if(typ === 'ocr_done'){
+      pcApplyOcr(d);
+      if(R.pending && (!R.pending.slot || R.pending.slot === slot)) R.pending = null;
+      var stt = d.state === 'ok' ? 'ok' : (d.state === 'err' ? 'err' : 'warn');
+      setStatus((stt === 'ok' ? '🤖 AI 판독 완료' : (stt === 'err' ? '⚠ AI 판독 오류' : '🤖 AI 판독 확인 필요')) + ' · ' + (d.text || ''), stt);
+      logEvent('🤖 ' + (d.text || 'AI 판독 완료'));
+      toast((stt === 'ok' ? '🤖 ' : '⚠️ ') + (d.text || 'AI 판독 완료'));
+    } else if(typ === 'rec_started'){
+      R.rec = { slot: slot, startedAt: Date.now(), maxMs: (d.max_sec ? d.max_sec * 1000 : (slot === 'weight' ? Number(R.caps.weight) : Number(R.caps.video))), stopping: false };
+      setStatus('● 전용 캠 녹화 중 · ' + label + ' · 최대 ' + Math.round(R.rec.maxMs / 1000) + '초', 'rec');
+      logEvent('● 녹화 시작 · ' + label);
+    } else if(typ === 'error'){
+      if(slot === 'video' || slot === 'weight'){ if(R.rec && R.rec.slot === slot) R.rec = null; }
+      if(R.pending && R.pending.slot === slot) R.pending = null;
+      setStatus('⚠ 전용 캠 오류 · ' + (d.message || '알 수 없는 오류'), 'err');
+      logEvent('⚠ ' + (d.message || '오류'));
+      toast('⚠️ 전용 캠: ' + (d.message || '오류'));
+    }
+    paint();
+  }
+
+  /* ---------- PC: 저장·판독 결과를 PC 화면에 반영 ---------- */
+  function pcApplySaved(d){
+    try{
+      var key = String(d.race_key || curKey());
+      if(!key || key !== curKey()) return false;
+      var e = (typeof aibQcEntry === 'function') ? aibQcEntry() : null; if(!e) return false;
+      var slot = d.slot;
+      if(slot === 't10' || slot === 'quinella'){
+        var kp = slot === 't10' ? 'odds_photo_t10_paths' : 'quinella_photo_paths';
+        var ks = slot === 't10' ? 'odds_photo_t10_path' : 'quinella_photo_path';
+        var arr = Array.isArray(e[kp]) ? e[kp].slice() : (e[ks] ? [e[ks]] : []);
+        if(d.path && arr.indexOf(String(d.path)) < 0) arr.push(String(d.path));
+        if(Array.isArray(d.paths)) d.paths.forEach(function(pp){ if(pp && arr.indexOf(pp) < 0) arr.push(pp); });
+        e[kp] = arr; e[ks] = arr[0] || null;
+        if(d.db_updated_at) e.db_updated_at = d.db_updated_at;
+        if(d.db_id) e.db_id = d.db_id;
+      } else if(slot === 'video'){
+        if(d.path) e.video_path = String(d.path);
+      } else if(slot === 'weight'){
+        if(d.path) e.weight_video_path = String(d.path);
+      }
+      e.saved_at = (typeof aibNowLocalISO === 'function') ? aibNowLocalISO() : e.saved_at;
+      try{ if(typeof aibQcPersist === 'function') aibQcPersist(); }catch(_e){}
+      try{
+        if(typeof AIB4S !== 'undefined' && AIB4S && AIB4S.meta){
+          if(slot === 'video' && d.path) AIB4S.meta.video = { state: 'ok', text: '☁️ 저장됨 · 2. 예시장 영상 · ' + String(d.path).split('/').pop() + (d.dur_sec ? (' · ' + Number(d.dur_sec).toFixed(1) + '초') : '') + ' (최대 5분)' };
+          if(slot === 'weight' && d.path) AIB4S.meta.weight = { state: 'ok', text: '☁️ 저장됨 · 1. 부담중량 영상 · ' + String(d.path).split('/').pop() + (d.dur_sec ? (' · ' + Number(d.dur_sec).toFixed(1) + '초') : '') + ' (최대 30초)' };
+        }
+      }catch(_e2){}
+      try{ if(typeof aib4sRenderAll === 'function') aib4sRenderAll(); }catch(_e3){}
+      if(slot === 'video' || slot === 'weight'){
+        try{ if(typeof aibQcRenderSavedMedia === 'function') aibQcRenderSavedMedia(); }catch(_e4){}
+      }
+      return true;
+    }catch(err){ return false; }
+  }
+  function pcApplyOcr(d){
+    try{
+      var key = String(d.race_key || curKey());
+      if(!key || key !== curKey()) return false;
+      var slot = d.slot === 'quinella' ? 'quinella' : (d.slot === 't20' ? 't20' : 't10');
+      if(slot === 'quinella'){
+        try{ var rq = el('ab4sRefQ'); if(rq){ rq.hidden = false; rq.setAttribute('data-state', d.state || 'warn'); rq.textContent = d.text || ''; } }catch(_q){}
+        return true;
+      }
+      var r = (typeof aibQcSelectedRace === 'function') ? aibQcSelectedRace() : null; if(!r) return false;
+      var e = null;
+      try{ e = (typeof aibPipeEntries === 'function') ? aibPipeEntries(r, true) : null; }catch(_e){ e = null; }
+      if(!e && typeof aibQcEntry === 'function') e = aibQcEntry();
+      if(!e) return false;
+      var vals = d.values || {};
+      var horses = Array.isArray(vals.horses) ? vals.horses : [];
+      var top = (typeof aibPipeTop5 === 'function') ? aibPipeTop5(r) : [];
+      horses.forEach(function(h){
+        var no = Number(h.chul_no); if(!isFinite(no)) return;
+        var c = null;
+        for(var i = 0; i < top.length; i++){
+          if(Number(top[i].chul_no) === no && typeof aibPipeCheck === 'function'){ c = aibPipeCheck(e, Number(top[i].rank) || (i + 1)); }
+        }
+        if(!c) return;
+        if(slot === 't10' && h.odds_t10 !== null && h.odds_t10 !== undefined && isFinite(Number(h.odds_t10))) c.odds_t10 = Math.round(Number(h.odds_t10) * 10) / 10;
+        if(h.weight_cur_kg !== null && h.weight_cur_kg !== undefined && isFinite(Number(h.weight_cur_kg))){
+          c.weight_cur_kg = Number(h.weight_cur_kg);
+          if(h.weight_prev_kg !== null && h.weight_prev_kg !== undefined && isFinite(Number(h.weight_prev_kg))) c.weight_prev_kg = Number(h.weight_prev_kg);
+        }
+        if(typeof aibPipeDelta === 'function') c.weight_delta_kg = aibPipeDelta(c);
+      });
+      if(vals.track_water_pct !== null && vals.track_water_pct !== undefined && isFinite(Number(vals.track_water_pct))) e.track_water_pct = Number(vals.track_water_pct);
+      if(vals.track_note && !e.track_note) e.track_note = String(vals.track_note).slice(0, 40);
+      e.saved_at = (typeof aibNowLocalISO === 'function') ? aibNowLocalISO() : e.saved_at;
+      try{ if(typeof aibQcPersist === 'function') aibQcPersist(); }catch(_e2){}
+      try{ if(typeof aibPipeRefresh === 'function') aibPipeRefresh(); }catch(_e3){}
+      try{
+        if(typeof AIB_OCR !== 'undefined' && AIB_OCR && AIB_OCR.last){
+          AIB_OCR.last[key] = { state: d.state || 'ok', text: d.text || '', detail: d.detail || '', slot: slot, at: Date.now(), code: d.code || '' };
+        }
+        var p = el('abOcrPanel');
+        if(p){
+          p.setAttribute('data-state', d.state || 'ok');
+          var stt = el('abOcrState'); if(stt) stt.textContent = ({ idle: '대기', busy: '판독 중', ok: '완료', warn: '확인 필요', err: '오류' })[d.state || 'ok'] || '완료';
+          var ms = el('abOcrStatus'); if(ms) ms.textContent = d.text || '';
+          var dt = el('abOcrDetail'); if(dt){ if(d.detail){ dt.hidden = false; dt.textContent = d.detail; } else { dt.hidden = true; dt.textContent = ''; } }
+          var ln = el('abOcrLineT10'); if(ln && slot === 't10'){ ln.setAttribute('data-state', d.state || 'ok'); ln.textContent = d.text || ''; }
+        }
+      }catch(_e4){}
+      try{ if(typeof aib4sRenderAll === 'function') aib4sRenderAll(); }catch(_e5){}
+      return true;
+    }catch(err){ return false; }
+  }
+
+  /* ---------- 화면 그리기 ---------- */
+  function paint(){
+    var ok = adminOk();
+    var bar = el('rcBar'); if(bar) bar.hidden = !ok;
+    var hint = el('rcCamHint'); if(hint) hint.hidden = !(ok && isCamEmail());
+    var tog = el('rcStandbyToggle');
+    if(tog){
+      var tTxt = R.standby ? '⏹ 전용 캠 대기 끄기' : '📡 전용 캠 대기 켜기';
+      if(tog.textContent !== tTxt) tog.textContent = tTxt;
+      tog.classList.toggle('rc-primary', isCamEmail() && !R.standby);
+    }
+    var online = camOnline();
+    var chip = el('rcChip');
+    if(chip){
+      var cTxt = online ? ('🟢 전용 캠 연결됨 (' + ((R.cam && R.cam.device) || '캠전용') + ')') : '⚪ 전용 캠 대기 안 됨';
+      if(chip.textContent !== cTxt) chip.textContent = cTxt;
+      chip.setAttribute('data-state', online ? 'on' : 'off');
+      if(bar) bar.setAttribute('data-state', online ? 'online' : 'off');
+    }
+    var c = curRace();
+    var rn = el('rcRaceNow'); if(rn){ var rnT = c ? ('🎯 현재 경주: ' + c.label) : '🎯 현재 경주: — (경주를 먼저 선택)'; if(rn.textContent !== rnT) rn.textContent = rnT; }
+    var rc = el('rcRaceCam');
+    if(rc){
+      if(online){
+        var same = !!(R.cam.race_key && c && R.cam.race_key === c.key);
+        rc.setAttribute('data-state', same ? 'match' : 'diff');
+        var rcT = '전용 캠 경주: ' + (R.cam.race_label || R.cam.race_key || '—') + (same ? ' · 일치 ✓' : ' · 다름 ⚠');
+        if(rc.textContent !== rcT) rc.textContent = rcT;
+      } else { rc.setAttribute('data-state', 'none'); if(rc.textContent !== '전용 캠 경주: —') rc.textContent = '전용 캠 경주: —'; }
+    }
+    var sync = el('rcSyncRaceBtn'); if(sync) sync.disabled = !ok;
+    var pending = !!(R.pending && (Date.now() - R.pending.at) < PENDING_TTL_MS);
+    var recEl = R.rec ? Math.max(0, Date.now() - R.rec.startedAt) : 0;
+    var nT10 = 0, nQ = 0;
+    try{ nT10 = (typeof window.aib4sCount === 'function') ? window.aib4sCount('t10') : 0; nQ = (typeof window.aib4sCount === 'function') ? window.aib4sCount('quinella') : 0; }catch(e){}
+    var recV = el('rcRecVideoBtn'), recW = el('rcRecWeightBtn');
+    if(recV){
+      if(R.rec && R.rec.slot === 'video'){
+        recV.textContent = R.rec.stopping ? ('⏳ 예시장 영상 저장 중… ' + durTxt(Math.min(recEl, R.rec.maxMs))) : ('⏹ 녹화 정지 · ' + durTxt(Math.min(recEl, R.rec.maxMs)) + ' / ' + durTxt(R.rec.maxMs));
+        recV.classList.toggle('rc-btn-rec-on', !R.rec.stopping);
+      } else { recV.textContent = '🎥 예시장 녹화 시작'; recV.classList.remove('rc-btn-rec-on'); }
+      recV.disabled = !ok || !online || !!(R.rec && R.rec.slot !== 'video') || pending || !!(R.rec && R.rec.stopping);
+    }
+    if(recW){
+      if(R.rec && R.rec.slot === 'weight'){
+        recW.textContent = R.rec.stopping ? ('⏳ 부담중량 영상 저장 중… ' + durTxt(Math.min(recEl, R.rec.maxMs))) : ('⏹ 부담중량 정지 · ' + durTxt(Math.min(recEl, R.rec.maxMs)) + ' / ' + durTxt(R.rec.maxMs));
+        recW.classList.toggle('rc-btn-rec-on', !R.rec.stopping);
+      } else { recW.textContent = '🎥 부담중량 녹화'; recW.classList.remove('rc-btn-rec-on'); }
+      recW.disabled = !ok || !online || !!(R.rec && R.rec.slot !== 'weight') || pending || !!(R.rec && R.rec.stopping);
+    }
+    var sT = el('rcSnapT10Btn'), sQ = el('rcSnapQBtn');
+    if(sT){
+      sT.textContent = (pending && R.pending.slot === 't10') ? '⏳ 저장·판독 중…' : '📸 단승 찰칵';
+      sT.disabled = !ok || !online || pending || !!R.rec || nT10 >= 4;
+    }
+    if(sQ){
+      sQ.textContent = (pending && R.pending.slot === 'quinella') ? '⏳ 저장·판독 중…' : '📸 복승 찰칵';
+      sQ.disabled = !ok || !online || pending || !!R.rec || nQ >= 4;
+    }
+    var ct = el('rcCountT10');
+    if(ct){
+      var tT = '단승 ' + nT10 + ' / 4장'; if(ct.textContent !== tT) ct.textContent = tT;
+      ct.setAttribute('data-n', String(nT10));
+      ct.classList.toggle('is-ok', nT10 >= 2 && nT10 < 4); ct.classList.toggle('is-full', nT10 >= 4);
+    }
+    var cq = el('rcCountQ');
+    if(cq){
+      var qT = '복승 ' + nQ + ' / 4장'; if(cq.textContent !== qT) cq.textContent = qT;
+      cq.setAttribute('data-n', String(nQ));
+      cq.classList.toggle('is-ok', nQ >= 2 && nQ < 4); cq.classList.toggle('is-full', nQ >= 4);
+    }
+    var rnow = el('rcRecNow');
+    if(rnow){
+      if(R.rec && !R.rec.stopping){ rnow.hidden = false; rnow.textContent = '● 녹화 중 · ' + slotLabel(R.rec.slot) + ' ' + durTxt(Math.min(recEl, R.rec.maxMs)) + ' / ' + durTxt(R.rec.maxMs); }
+      else { rnow.hidden = true; if(rnow.textContent) rnow.textContent = ''; }
+    }
+    var stat = el('rcStatus');
+    if(stat){
+      var ss = R.status || { text: '⚪ 전용 캠 대기 안 됨 — 공기계에서 ‘📡 전용 캠 대기 켜기’를 누르면 연결됩니다.', state: 'off' };
+      if(stat.textContent !== ss.text) stat.textContent = ss.text;
+      stat.setAttribute('data-state', ss.state || 'idle');
+    }
+    var sbr = el('rcStandbyRace'); if(sbr){ var brT = '🎯 ' + (c ? c.label : '경주 미선택'); if(sbr.textContent !== brT) sbr.textContent = brT; }
+    var sbb = el('rcStandbyBadge');
+    if(sbb){
+      var bbT = R.standby ? '● 원격 대기 중' : '○ 대기 꺼짐';
+      if(sbb.textContent !== bbT) sbb.textContent = bbT;
+      sbb.setAttribute('data-state', R.standby ? (R.stream ? 'on' : 'starting') : 'off');
+    }
+  }
+
+  /* ---------- 250ms 틱: 채널 연결 유지 · 연결 끊김 감지 · 타이머 ---------- */
+  function tick(){
+    try{
+      var ok = adminOk();
+      if(ok && !R.ch) ensureChannel();
+      if(!ok){
+        if(R.ch) leaveChannel();
+        if(R.standby) stopStandby();
+        if(R.cam) R.cam = null;
+        if(R.rec) R.rec = null;
+        if(R.pending) R.pending = null;
+      }
+      if(R.cam && (Date.now() - R.cam.lastAt) >= CAM_TIMEOUT_MS){
+        R.cam = null; R.rec = null;
+        if(!R.standby){
+          logEvent('⚪ 전용 캠 연결 끊김 (8초 무신호)');
+          setStatus('⚪ 전용 캠 대기 안 됨 — 공기계 화면이 꺼졌거나 연결이 끊겼습니다. 공기계에서 [📡 전용 캠 대기 켜기]를 다시 눌러 주세요.', 'off');
+          toast('⚪ 전용 캠 연결이 끊겼습니다.');
+        }
+      }
+      if(R.pending && (Date.now() - R.pending.at) >= PENDING_TTL_MS){
+        var ps = R.pending.slot; R.pending = null;
+        setStatus('⚠ 전용 캠 응답이 없습니다 · ' + slotLabel(ps) + ' — 연결 상태를 확인해 주세요.', 'err');
+        logEvent('⚠ 응답 시간 초과 · ' + slotLabel(ps));
+      }
+      paint();
+    }catch(e){}
+  }
+
+  /* ---------- 기존 경주 변경 함수 감싸기: PC 경주가 바뀌면 자동 set_race ---------- */
+  function hookRaceChange(){
+    try{
+      if(typeof window.aibQcOnRaceChange !== 'function' || window.aibQcOnRaceChange.__rcamWrapped) return;
+      var orig = window.aibQcOnRaceChange;
+      var w = function(){
+        var r = orig.apply(this, arguments);
+        try{
+          if(!R.standby && adminOk()){
+            setTimeout(function(){ try{ if(camOnline()) pushRace(false); paint(); }catch(e){} }, 0);
+          }
+        }catch(e){}
+        return r;
+      };
+      w.__rcamWrapped = true;
+      window.aibQcOnRaceChange = w;
+    }catch(e){}
+  }
+
+  function init(){
+    hookRaceChange();
+    paintLog();
+    paint();
+    if(tickTimer) clearInterval(tickTimer);
+    tickTimer = setInterval(tick, 250);
+    try{
+      document.addEventListener('visibilitychange', function(){
+        if(!document.hidden && R.standby) requestWakeLock();
+      });
+      window.addEventListener('beforeunload', function(){
+        try{ if(R.standby) send('cam_ready', { device: '캠전용', online: false, race_key: R.raceKey, ts: Date.now() }); }catch(e){}
+      });
+    }catch(e){}
+  }
+
+  window.aibRcamToggleStandby = toggleStandby;
+  window.aibRcamSendSnap = sendSnap;
+  window.aibRcamToggleRec = toggleRec;
+  window.aibRcamPushRace = pushRace;
+  window.aibRcamStartStandby = startStandby;
+  window.aibRcamStopStandby = stopStandby;
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
