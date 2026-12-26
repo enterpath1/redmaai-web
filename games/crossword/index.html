@@ -922,6 +922,7 @@
       master.connect(comp); comp.connect(limiter); limiter.connect(ctx.destination);
       sfxBus = ctx.createGain(); sfxBus.gain.value = tension.sfx; sfxBus.connect(master);
       tickBus = ctx.createGain(); tickBus.gain.value = tension.tick; tickBus.connect(master);
+      shown = { sfx: tension.sfx, tick: tension.tick };
       const len = Math.floor(ctx.sampleRate * 2);
       noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0);
@@ -939,6 +940,7 @@
       } catch (e) { failed = true; ctx = null; return false; }
     }
     function isOffline() { return !!(ctx && typeof ctx.startRendering === "function"); }
+    function isOfflineCtx(c) { return !!(c && typeof c.startRendering === "function"); }
     function resume() { if (ctx && ctx.state === "suspended" && !isOffline()) { try { ctx.resume().catch(() => {}); } catch (e) {} } }
     function gesture() { if (init() && !isOffline()) resume(); }
     function ready() {
@@ -948,29 +950,43 @@
       return true;
     }
 
-    function rampParam(param, target, dur) {
-      if (!param) return;
-      const now = ctx.currentTime;
-      try {
-        if (typeof param.cancelAndHoldAtTime === "function") param.cancelAndHoldAtTime(now);
-        else { const cur = param.value; param.cancelScheduledValues(now); param.setValueAtTime(cur, now); }
-        param.linearRampToValueAtTime(target, now + dur);
-      } catch (e) { try { param.value = target; } catch (e2) {} }
+    // 버스 게인(sfxBus·tickBus)은 AudioParam 자동화 대신 JS 트윈으로 직접 .value에 써서
+    // 어떤 브라우저·임베드 환경에서도 게인 이동이 확실히 반영되게 한다.
+    let shown = { sfx: tension.sfx, tick: tension.tick };
+    let tweenId = null, tweenTimer = null;
+    function writeBuses(s, k) {
+      shown = { sfx: s, tick: k };
+      if (!sfxBus || !tickBus) return;
+      try { sfxBus.gain.value = s; } catch (e) {}
+      try { tickBus.gain.value = k; } catch (e) {}
+    }
+    function stopTween() {
+      if (tweenId) { try { cancelAnimationFrame(tweenId); } catch (e) {} tweenId = null; }
+      if (tweenTimer) { clearTimeout(tweenTimer); tweenTimer = null; }
+    }
+    function tweenBuses(toSfx, toTick, durMs) {
+      stopTween();
+      const fromSfx = shown.sfx, fromTick = shown.tick;
+      const snap = () => { stopTween(); writeBuses(toSfx, toTick); };
+      if (!ctx || isOfflineCtx(ctx) || !(durMs > 0) || (Math.abs(fromSfx - toSfx) < 1e-4 && Math.abs(fromTick - toTick) < 1e-4)) { snap(); return; }
+      const t0 = (typeof performance !== "undefined" ? performance.now() : Date.now());
+      const step = (nowMs) => {
+        const k = Math.min(1, Math.max(0, (nowMs - t0) / durMs));
+        const e = k * k * (3 - 2 * k);
+        writeBuses(fromSfx + (toSfx - fromSfx) * e, fromTick + (toTick - fromTick) * e);
+        if (k < 1) tweenId = requestAnimationFrame(step);
+        else tweenId = null;
+      };
+      tweenId = requestAnimationFrame(step);
+      // 백그라운드 탭 등 rAF가 멈춰도 목표 값에는 반드시 도달
+      tweenTimer = setTimeout(snap, durMs + 140);
     }
 
-    // remaining에 따른 목표 게인을 부드럽게 반영 (오프라인·검증용으로 즉시 설정도 지원)
-    function applyTension(remaining, dur = 0.2, immediate = false) {
+    // remaining에 따른 목표 게인을 부드럽게 반영 (durMs: 이동 시간, immediate: 즉시 고정)
+    function applyTension(remaining, durMs = 220, immediate = false) {
       const g = computeTensionGains(remaining);
       tension = g;
-      if (ctx) {
-        if (immediate) {
-          try { sfxBus.gain.cancelScheduledValues(ctx.currentTime); tickBus.gain.cancelScheduledValues(ctx.currentTime); } catch (e) {}
-          sfxBus.gain.value = g.sfx; tickBus.gain.value = g.tick;
-        } else {
-          rampParam(sfxBus.gain, g.sfx, dur);
-          rampParam(tickBus.gain, g.tick, dur);
-        }
-      }
+      tweenBuses(g.sfx, g.tick, immediate ? 0 : durMs);
       return g;
     }
     function resetTension() { return applyTension(999); }
@@ -979,12 +995,7 @@
       soundOn = !!v;
       if (!opts.forceOn) { try { localStorage.setItem(SND_STORE_KEY, soundOn ? "on" : "off"); } catch (e) {} }
       if (master && ctx) {
-        const now = ctx.currentTime;
-        try {
-          if (typeof master.gain.cancelAndHoldAtTime === "function") master.gain.cancelAndHoldAtTime(now);
-          else { const cur = master.gain.value; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(cur, now); }
-          master.gain.linearRampToValueAtTime(soundOn ? MASTER_VOL : 0, now + 0.06);
-        } catch (e) { try { master.gain.value = soundOn ? MASTER_VOL : 0; } catch (e2) {} }
+        try { master.gain.value = soundOn ? MASTER_VOL : 0; } catch (e) {}
       }
       return soundOn;
     }
@@ -1162,11 +1173,11 @@
     }
     // 시간 종료: 텐션 원복 후 마무리 징
     function onTimeOver() {
-      applyTension(999, 0.08);
+      applyTension(999, 80);
       timeOver();
     }
     // 판 완성/중단: 텐션 원복 (째깍 정지)
-    function calm(dur = 0.1) { applyTension(999, dur); }
+    function calm(durMs = 100) { applyTension(999, durMs); }
 
     function blip() {
       if (!ready()) return;
@@ -1211,7 +1222,8 @@
     function setTensionImmediate(rem) {
       const g = computeTensionGains(rem);
       tension = g;
-      if (ctx) { sfxBus.gain.value = g.sfx; tickBus.gain.value = g.tick; }
+      stopTween();
+      writeBuses(g.sfx, g.tick);
       return g;
     }
     function getGains() {
@@ -1737,7 +1749,7 @@
       resetComp();
       if (!allSolved) setSeqStatus("단어 완성! 🎉 다음 열쇠로", "ok", 1600);
       // 단어 완성 '팡!' 화음(불꽃과 동시) · 판 전체 완성은 텐션 원복 후 승리 팡파레
-      if (allSolved) Sound.calm(0.05);
+      if (allSolved) Sound.calm(50);
       Sound.wordComplete();
       if (allSolved) Sound.victory();
       const rect = gridEl.getBoundingClientRect();
