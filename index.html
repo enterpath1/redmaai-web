@@ -2615,6 +2615,29 @@ body::before{
   .ab-t5-chip > span{font-size:16px}
   .ab-t5-guide{font-size:15px}
 }
+/* ----- ⏱ 현장 T-10 촬영 카운트다운 배지 (예시장 촬영 대상 카드 · 1초마다 갱신 · KST 고정) -----
+   - T-10 전          : ⏱ T-10까지 HH:MM:SS (1시간 미만 MM:SS) · 연한 파랑
+   - T-10 15분 이내    : 같은 문구 · amber 긴급 pulse
+   - T-10 ~ 발주      : 🔥 촬영 중 · 발주까지 MM:SS · amber/red 강조
+   - 발주 후·지난 날짜 : 마감 · muted */
+.ab-t5-cd{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:2px 9px;border-radius:7px;border:1px solid rgba(96,165,250,.45);background:rgba(96,165,250,.14);color:#BFDBFE;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.4}
+[data-theme="light"] .ab-t5-cd{background:#EFF6FF;border-color:rgba(37,99,235,.30);color:#1E40AF}
+.ab-t5-cd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto;opacity:.85}
+.ab-t5-card.active .ab-t5-cd{margin-left:0}
+.ab-t5-card.active .ab-t5-sel{margin-left:auto}
+.ab-t5-cd.soon{background:linear-gradient(135deg,#F7C455,#D99A1F);border-color:#B45309;color:#1B1303;font-weight:900;box-shadow:0 2px 8px rgba(245,185,66,.45)}
+[data-theme="light"] .ab-t5-cd.soon{background:linear-gradient(135deg,#F7C455,#D99A1F);border-color:#B45309;color:#1B1303;box-shadow:0 2px 8px rgba(245,185,66,.45)}
+.ab-t5-cd.soon::before{background:#1B1303;animation:abCdPulse 1.1s ease-in-out infinite}
+.ab-t5-cd.live{background:linear-gradient(135deg,#EF4444,#F59E0B);border-color:#B91C1C;color:#FFFFFF;font-weight:900;box-shadow:0 2px 10px rgba(239,68,68,.5)}
+[data-theme="light"] .ab-t5-cd.live{background:linear-gradient(135deg,#EF4444,#F59E0B);border-color:#B91C1C;color:#FFFFFF;box-shadow:0 2px 10px rgba(239,68,68,.45)}
+.ab-t5-cd.live::before{background:#FFFFFF;animation:abCdPulse .9s ease-in-out infinite}
+.ab-t5-cd.done{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.30);color:#CBD5E1;font-weight:800;box-shadow:none}
+[data-theme="light"] .ab-t5-cd.done{background:#F1F5F9;border-color:rgba(15,23,42,.16);color:#475569;box-shadow:none}
+.ab-t5-cd.done::before{background:#94A3B8;opacity:.7}
+@media (prefers-reduced-motion:reduce){.ab-t5-cd.soon::before,.ab-t5-cd.live::before{animation:none}}
+@media (max-width:640px){
+  .ab-t5-cd{font-size:13px;padding:2px 8px}
+}
 /* ----- ⑩ T-10 → 재계산 → T-8 최종 픽 (5마리 현장 체크 · final_pick_at_t8) ----- */
 .ab-tp-panel{margin-bottom:12px}
 .ab-tp-body{padding:13px 14px 14px}
@@ -13080,6 +13103,7 @@ function aibCountdownTick(){
   var now = Date.now();
   var els = document.querySelectorAll('.ab-rc-cd[data-race-ts]');
   for(var i = 0; i < els.length; i++) aibCdPaint(els[i], now);
+  aibT10CdTick();
   return els.length;
 }
 function aibCountdownStart(){
@@ -13761,6 +13785,68 @@ function aibQcSync(){
 /* ----- ⏱ 현장 T-10 체크 상단 · 🎥 예시장 촬영 대상 (총 5마리 = 픽 1~3순위 + 예비 4~5순위) -----
    · 데이터: 화면에 불러온 레드마 AI 분석 JSON(redma_ai_booster_docs.latest)의 live_predictions[].top5
    · top5가 없는 경주는 trio 3두만 표시하고 예비 4·5순위는 '자료 없음'으로 비운다(추측 금지). */
+/* ----- ⏱ 현장 T-10 촬영 카운트다운 (예시장 촬영 대상 카드 · data-t10-ts / data-post-ts = KST epoch ms) -----
+   · T-10 전          : ⏱ T-10까지 HH:MM:SS (1시간 미만 MM:SS) — 15분 이내면 amber 긴급(soon)
+   · T-10 ~ 발주      : 🔥 촬영 중 · 발주까지 MM:SS — amber/red(live)
+   · 발주 후·지난 날짜 : 마감 — muted(done)
+   · 기존 aibCountdownTick() 과 같은 1초 interval 안에서 함께 갱신한다(별도 setInterval 없음 → 중복 타이머 없음).
+   · 카드 경주의 rc_date + st_time(T-10 = 발주 - 10분) 기준 · 한국 경마 KST(UTC+9) 고정. */
+var AIB_T10_CD_SOON_MS = 15 * 60 * 1000;
+function aibT10CdPad2(n){ return String(n).padStart(2, '0'); }
+function aibT10CdTs(rcDate, hhmm){
+  if(!rcDate || !hhmm) return null;
+  var m = String(hhmm).match(/^(\d{1,2}):(\d{2})/);
+  if(!m) return null;
+  var s = String(rcDate);
+  if(s.length !== 8) return null;
+  var y = Number(s.slice(0,4)), mo = Number(s.slice(4,6)), da = Number(s.slice(6,8));
+  if(!y || !mo || !da) return null;
+  // 한국 경마는 KST(UTC+9) 고정 — 브라우저 시간대와 무관하게 계산한다
+  return Date.UTC(y, mo - 1, da, Number(m[1]), Number(m[2])) - 9 * 60 * 60 * 1000;
+}
+function aibT10CdPostTs(r){ return aibT10CdTs(r && r.rc_date, r && r.st_time); }
+function aibT10CdT10Ts(r){ return aibT10CdTs(r && r.rc_date, aibT10(r && r.st_time)); }
+function aibT10CdState(remMs, leftMs){
+  if(remMs > 0){
+    var sec = Math.floor(remMs / 1000);
+    var txt;
+    if(sec >= 3600){
+      txt = '⏱ T-10까지 ' + aibT10CdPad2(Math.floor(sec / 3600)) + ':' + aibT10CdPad2(Math.floor((sec % 3600) / 60)) + ':' + aibT10CdPad2(sec % 60);
+    } else {
+      txt = '⏱ T-10까지 ' + aibT10CdPad2(Math.floor(sec / 60)) + ':' + aibT10CdPad2(sec % 60);
+    }
+    if(remMs <= AIB_T10_CD_SOON_MS) return { cls: 'soon', state: 'soon', text: txt };
+    return { cls: 'pre', state: 'pre', text: txt };
+  }
+  if(leftMs > 0){
+    var lsec = Math.floor(leftMs / 1000);
+    return { cls: 'live', state: 'live', text: '🔥 촬영 중 · 발주까지 ' + aibT10CdPad2(Math.floor(lsec / 60)) + ':' + aibT10CdPad2(lsec % 60) };
+  }
+  return { cls: 'done', state: 'done', text: '마감' };
+}
+function aibT10CdPaint(el, now){
+  var t10 = Number(el.getAttribute('data-t10-ts'));
+  var post = Number(el.getAttribute('data-post-ts'));
+  if(!isFinite(t10) || !isFinite(post)) return;
+  var st = aibT10CdState(t10 - now, post - now);
+  if(el.textContent !== st.text) el.textContent = st.text;
+  var cls = 'ab-t5-cd ' + st.cls;
+  if(el.className !== cls) el.className = cls;
+  if(el.getAttribute('data-cd-state') !== st.state) el.setAttribute('data-cd-state', st.state);
+}
+function aibT10CdTick(){
+  var now = Date.now();
+  var els = document.querySelectorAll('.ab-t5-cd[data-t10-ts][data-post-ts]');
+  for(var i = 0; i < els.length; i++) aibT10CdPaint(els[i], now);
+  return els.length;
+}
+function aibT10CdBadgeHTML(r){
+  var t10 = aibT10CdT10Ts(r), post = aibT10CdPostTs(r);
+  if(t10 === null || post === null) return '';
+  var st = aibT10CdState(t10 - Date.now(), post - Date.now());
+  var t10Txt = aibT10(r.st_time) || '';
+  return '<span class="ab-t5-cd ' + st.cls + '" data-t10-ts="' + t10 + '" data-post-ts="' + post + '" data-cd-state="' + st.state + '" title="T-10 ' + escHTML(t10Txt) + ' · 발주 ' + escHTML(r.st_time) + ' (KST) 기준 남은 시간 · 1초마다 갱신">' + escHTML(st.text) + '</span>';
+}
 function aibT10Top5Races(){
   var d = AIB.data; if(!d) return [];
   var day = (d.live_predictions || []).filter(function(r){ return String(r.rc_date) === String(AIB.date); });
@@ -13816,6 +13902,7 @@ function aibT10Top5CardHTML(r){
         '<span class="ab-rc-time">🕦 발주 ' + (r.st_time ? escHTML(r.st_time) : '—') + '</span>' +
         (t10 ? '<span class="ab-rc-t10">⏱ T-10 ' + escHTML(t10) + '</span>' : '') +
         '<span class="ab-t5-sel">✔ 입력 중</span>' +
+        aibT10CdBadgeHTML(r) +
       '</span>' +
       '<span class="ab-t5-strip" aria-label="예시장 촬영 대상 (총 5마리)">' +
         '<span class="ab-t5-strip-h"><span class="ab-t5-strip-t">🎥 예시장 촬영 대상</span><span class="ab-t5-total' + (full ? '' : ' partial') + '">' + totalTxt + '</span></span>' +
@@ -13853,6 +13940,7 @@ function aibT10Top5Render(){
     grid.innerHTML = races.map(aibT10Top5CardHTML).join('');
   }
   aibT10Top5Active();
+  aibT10CdTick();
 }
 function aibT10Top5SetDate(k){
   if(!k) return;
