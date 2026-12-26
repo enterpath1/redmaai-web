@@ -4775,6 +4775,72 @@ body::before{
 [data-theme="light"] .qp-lock{color:#5C6B80}
 [data-theme="light"] .qp-open{color:#92400E}
 [data-theme="light"] .qp-wait{border-color:rgba(15,23,42,.26);background:#F8FAFC;color:#475569}
+
+/* ===== 2026-12-26 · 직전 등락 · 시작금 100만원 · 4경주 마번 표시 · 1~3위 영광 배지 ===== */
+.qh-sub{display:block;font-size:11.5px;font-weight:800;color:var(--gold-2);margin-top:1px;white-space:nowrap;letter-spacing:-.01em}
+.pd-td{text-align:center}
+.pd-cell{display:flex;justify-content:center;align-items:center}
+.pd-up,.pd-down,.pd-flat,.pd-wait{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:8px;font-size:13.5px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.5}
+.pd-up{color:#FF5C7A;background:rgba(225,29,72,.14);border:1px solid rgba(255,61,100,.40)}
+.pd-down{color:#7DB4FF;background:rgba(37,99,235,.16);border:1px solid rgba(96,165,250,.42)}
+.pd-flat,.pd-wait{font-weight:700;color:var(--dim);background:rgba(148,163,184,.08);border:1px dashed rgba(148,163,184,.30)}
+.qp-picks{display:flex;flex-wrap:wrap;gap:4px}
+.qp-pick{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:8px;border:1px solid rgba(245,185,66,.46);background:rgba(245,185,66,.13);font-size:13px;font-weight:800;line-height:1.55;white-space:nowrap}
+.qp-pick em{font-style:normal;font-weight:700;color:var(--muted)}
+.qp-pick b{font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums}
+/* 어드민 4경주 입력 */
+.qm-slots{display:flex;flex-direction:column;gap:3px;margin-top:6px;min-width:248px}
+.qm-slot-row{display:flex;align-items:center;gap:4px}
+.qm-slot-no{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;background:rgba(148,163,184,.20);color:var(--muted);font-size:11px;font-weight:800;flex:none}
+.qm-slot-label{width:108px;min-width:108px;flex:none}
+.qm-slot-nums{width:86px;min-width:86px;flex:none}
+/* 1~3위 영광 배지 (순수 인라인 SVG + GPU 가속 CSS) */
+.qglory{position:relative;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;line-height:1;isolation:isolate}
+.qglory-1{width:54px;height:60px}
+.qglory-2,.qglory-3{width:54px;height:50px}
+.qglory .qg-svg{position:relative;z-index:2;display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.qglory .qg-aura{position:absolute;z-index:1;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;opacity:.5;animation:qgGlow 2.8s ease-in-out infinite;will-change:opacity,transform}
+.qglory-1 .qg-aura{background:radial-gradient(circle,rgba(251,191,36,.60) 0%,rgba(251,191,36,0) 70%)}
+.qglory-2 .qg-aura{background:radial-gradient(circle,rgba(203,213,225,.55) 0%,rgba(203,213,225,0) 70%)}
+.qglory-3 .qg-aura{background:radial-gradient(circle,rgba(217,119,6,.50) 0%,rgba(217,119,6,0) 70%)}
+.qglory .qg-sheen{position:absolute;z-index:3;left:50%;width:40px;height:40px;margin-left:-20px;border-radius:50%;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.qglory-1 .qg-sheen{top:19px}
+.qglory-2 .qg-sheen,.qglory-3 .qg-sheen{top:10px}
+.qglory .qg-sheen::before{content:"";position:absolute;top:-25%;left:-80%;width:44%;height:150%;transform:skewX(-22deg) translateX(0);will-change:transform;animation:qgSheen 3.4s ease-in-out infinite}
+.qglory-1 .qg-sheen::before{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.92),rgba(255,255,255,0))}
+.qglory-2 .qg-sheen::before{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));animation-duration:4.2s}
+.qglory-3 .qg-sheen::before{background:linear-gradient(90deg,rgba(255,236,214,0),rgba(255,236,214,.70),rgba(255,236,214,0));animation-duration:4.6s}
+.qglory .qg-spark{position:absolute;z-index:4;pointer-events:none;font-size:10px;line-height:1;color:#FFE27A;text-shadow:0 0 6px rgba(253,224,71,.9);animation:qgSpark 2.4s ease-in-out infinite;will-change:opacity,transform}
+.qglory .qg-s1{left:1px;top:20px}
+.qglory .qg-s2{right:2px;top:24px;font-size:8px;animation-delay:.9s}
+.qglory .qg-s3{left:8px;top:2px;font-size:9px;animation-delay:1.6s}
+@keyframes qgGlow{0%,100%{opacity:.30;transform:scale(.90)}50%{opacity:.85;transform:scale(1.10)}}
+@keyframes qgSheen{0%{transform:skewX(-22deg) translateX(0)}55%,100%{transform:skewX(-22deg) translateX(280%)}}
+@keyframes qgSpark{0%,100%{opacity:0;transform:scale(.35) rotate(0deg)}45%{opacity:1;transform:scale(1.15) rotate(28deg)}}
+@media (prefers-reduced-motion: reduce){
+  .qglory .qg-aura,.qglory .qg-sheen::before,.qglory .qg-spark{animation:none}
+  .qglory .qg-aura{opacity:.55}
+  .qglory .qg-spark{opacity:.85}
+}
+/* 1~3위 행 강조 (왼쪽 3px 액센트 + 옅은 톤) */
+#view-quant #quantBody tr.q-rank1>td:first-child{box-shadow:inset 3px 0 0 #E8B032}
+#view-quant #quantBody tr.q-rank2>td:first-child{box-shadow:inset 3px 0 0 #A7B4C6}
+#view-quant #quantBody tr.q-rank3>td:first-child{box-shadow:inset 3px 0 0 #C97A3D}
+#view-quant #quantBody tr.q-rank1{background:rgba(251,191,36,.075)}
+#view-quant #quantBody tr.q-rank2{background:rgba(203,213,225,.07)}
+#view-quant #quantBody tr.q-rank3{background:rgba(217,119,6,.065)}
+#view-quant #quantBody tr.q-rank1:hover,#view-quant #quantBody tr.q-rank2:hover,#view-quant #quantBody tr.q-rank3:hover{background:rgba(225,29,72,.12)}
+[data-theme="light"] .pd-up{color:#BE123C;background:#FFF1F4;border-color:rgba(190,18,60,.36)}
+[data-theme="light"] .pd-down{color:#1D4ED8;background:#EFF6FF;border-color:rgba(37,99,235,.32)}
+[data-theme="light"] .pd-flat,[data-theme="light"] .pd-wait{color:#5C6B80;background:#F1F5F9;border-color:rgba(15,23,42,.20)}
+[data-theme="light"] .qp-pick{border-color:rgba(180,83,9,.36);background:#FEF3C7}
+[data-theme="light"] .qp-pick em{color:#78350F}
+[data-theme="light"] .qp-pick b{color:#92400E}
+[data-theme="light"] .qglory .qg-svg{filter:drop-shadow(0 2px 2px rgba(15,23,42,.22))}
+[data-theme="light"] #view-quant #quantBody tr.q-rank1{background:#FFFBEA}
+[data-theme="light"] #view-quant #quantBody tr.q-rank2{background:#F6F8FB}
+[data-theme="light"] #view-quant #quantBody tr.q-rank3{background:#FFF6EE}
+[data-theme="light"] #view-quant #quantBody tr.q-rank1:hover,[data-theme="light"] #view-quant #quantBody tr.q-rank2:hover,[data-theme="light"] #view-quant #quantBody tr.q-rank3:hover{background:#FFF1F4}
 </style><!-- /quantColStyle -->
 <style id="rcaiStyle">
 /* =====================================================================
@@ -5296,7 +5362,7 @@ body::before{
         <div style="position:relative;z-index:1">
           <div class="eyebrow">QUANT MANAGERS · 레이스픽 퀀트</div>
           <h2>퀀트 매니저</h2>
-          <p>배당 왜곡과 기댓값을 노리는 퀀트 매니저 픽. 운용금 · 적중 상금 · 환수율 기준 순위표로 상위 10명을 먼저 보여드리고, 팔로우 구독은 4경주 기준입니다.</p>
+          <p>배당 왜곡과 기댓값을 노리는 퀀트 매니저 픽. <b style="color:var(--gold-2)">시작금 100만원 동일 기준(레드마 AI와 동일)</b>의 운용금 · 적중 상금 · 환수율 순위표로 상위 10명을 먼저 보여드리고, 팔로우 구독은 4경주 기준입니다.</p>
         </div>
         <div class="ph-stats">
           <div class="ph-stat"><b>30</b><span>등록 매니저</span></div>
@@ -5328,7 +5394,8 @@ body::before{
                 <th>매니저</th>
                 <th>등급</th>
                 <th>오늘의 픽 (4경주 기준)</th>
-                <th style="text-align:right">운용금</th>
+                <th style="text-align:center;width:118px">직전 등락</th>
+                <th style="text-align:right">운용금<span class="qh-sub">시작금 100만원</span></th>
                 <th style="text-align:right">적중 상금</th>
                 <th style="text-align:right">환수율</th>
                 <th style="width:96px">팔로우</th>
@@ -5337,7 +5404,7 @@ body::before{
             <tbody id="quantBody"></tbody>
           </table>
         </div>
-        <div class="panel-foot" id="quantFoot">환수율 = 적중 상금 ÷ 운용금 기준</div>
+        <div class="panel-foot" id="quantFoot">시작금 100만원 동일 기준 (레드마 AI와 동일) · 환수율 = 적중 상금 ÷ 운용금 기준</div>
       </div>
       <div style="margin-top:12px;display:flex;justify-content:center">
         <button class="btn btn-dark btn-sm" id="quantMoreBtn" onclick="toggleQuantMore()">퀀트 매니저 하위 모두 보기 (30명) ↓</button>
@@ -5797,7 +5864,7 @@ body::before{
           <div class="panel-head">
             <div>
               <div class="panel-title">🏆 매니저 · 전문위원 목록</div>
-              <div class="panel-sub">등급·승인·오늘 픽 변경은 즉시 DB에 저장됩니다 (오늘 픽 칸에서 마번까지 수정 후 저장)</div>
+              <div class="panel-sub">상위 10명 표시 · 등급·승인·오늘 4경주(1~4경주 칸) 변경은 즉시 DB(redma_quant_race_picks)에 저장됩니다 — 빈 칸은 저장 시 삭제</div>
             </div>
             <span class="badge b-gray" id="adminMgrCount">30명 표시</span>
           </div>
@@ -5820,7 +5887,7 @@ body::before{
               <tbody id="adminMgrBody"></tbody>
             </table>
           </div>
-          <div class="panel-foot">등급 표기: 🏆 프로(대회 우승) / 세미 / 🎙️ 전문위원 · 등급·승인·오늘 픽은 redma_quant_managers · redma_quant_picks 에 저장됩니다.</div>
+          <div class="panel-foot">등급 표기: 🏆 프로(대회 우승) / 세미 / 🎙️ 전문위원 · 등급·승인·오늘 4경주 픽은 redma_quant_managers · redma_quant_race_picks 에 저장됩니다 (상위 10명 표시).</div>
         </div>
 
         <div class="panel" style="margin-top:14px">
@@ -7640,7 +7707,7 @@ var sb = null;
 var SUPA = window.SUPA || {
   ready: false, session: null, profile: null, isAdmin: false, allRacesUnlocked: false,
   unlockedRaces: new Set(), unlockedManagers: new Set(), unlockedExperts: new Set(),
-  subscriptions: [], myLikes: new Set(), managerPicks: {}, expertPicks: {}, settings: {}, loungeRows: [],
+  subscriptions: [], myLikes: new Set(), managerPicks: {}, expertPicks: {}, quantSlots: {}, quantMyPicks: {}, quantRaceDate: '', settings: {}, loungeRows: [],
   refreshAccess: async function(){} 
 };
 window.SUPA = SUPA;
@@ -8909,6 +8976,17 @@ function quantRawPickTokens(m){
 }
 function quantManagerRaces(m){
   var map = quantTodayRaceMap();
+  /* 2026-12-26 · 정규화 DB(redma_quant_race_picks → 공개 RPC redma_get_quant_race_slots)가 있으면 그 4슬롯이 기준 */
+  var dbSlots = (SUPA.quantSlots && SUPA.quantSlots[m.id]) || null;
+  if(dbSlots && dbSlots.length){
+    return dbSlots.slice().sort(function(a, b){ return Number(a.slot) - Number(b.slot); }).map(function(s){
+      var label = String(s.race_label || '').trim();
+      var mm = /^(서울|부경|제주|영천)\s*(\d{1,2})\s*R$/.exec(label);
+      var rc = mm ? map[mm[1] + ':' + Number(mm[2])] : null;
+      return { track: mm ? mm[1] : '', r: mm ? Number(mm[2]) : 0, time: rc ? rc.time : '', status: rc ? rc.status : '',
+               label: label, slot: Number(s.slot), result_status: s.result_status || 'pending' };
+    }).slice(0, 4);
+  }
   var out = [];
   quantRawPickTokens(m).forEach(function(label){
     var mm = /^(서울|부경|제주|영천)\s+(\d+)R$/.exec(label);
@@ -8955,10 +9033,13 @@ function quantFmtRemain(ms){
 function quantPickCell(m, isF){
   quantEnsureTimer();
   var races = quantManagerRaces(m);
-  var nums = (SUPA.managerPicks && SUPA.managerPicks[m.id]) || '';
-  var lockHTML = (isF && nums)
-    ? '<span class="qp-open">🔓 마번 ' + escHTML(String(nums)) + ' · 구독 중</span>'
-    : '<span class="qp-lock">🔒 구독 후 마번 공개</span>';
+  var myPicks = (SUPA.quantMyPicks && SUPA.quantMyPicks[m.id]) || [];
+  var legacyNums = (SUPA.managerPicks && SUPA.managerPicks[m.id]) || '';
+  var lockHTML = (isF && myPicks.length)
+    ? '<span class="qp-open">🔓 구독 중 · 마번 공개</span>'
+    : ((isF && legacyNums)
+        ? '<span class="qp-open">🔓 마번 ' + escHTML(String(legacyNums)) + ' · 구독 중</span>'
+        : '<span class="qp-lock">🔒 구독 후 마번 공개</span>');
   if(!races.length){
     return '<div class="qp-cell is-wait">' +
       '<div class="qp-line"><span class="qp-wait" title="분석 중 · 픽 미등록">⏳ ' + (typeof pubDayWord === 'function' ? pubDayWord() : '오늘') + ' 4경주 등록 대기</span></div>' +
@@ -8976,6 +9057,13 @@ function quantPickCell(m, isF){
     return '<span class="qp-race' + cls + '" title="' + escHTML(tip) + '">' +
       (x.phase === 'done' ? '<i class="qp-ck">✓</i>' : '') + escHTML(x.label) + '</span>';
   }).join('');
+  /* 구독자·관리자: redma_get_my_quant_race_picks 로 받은 경주별 마번 (예: 서울 5R 2-3-4) */
+  var picksHTML = '';
+  if(isF && myPicks.length){
+    picksHTML = '<div class="qp-line qp-picks">' + myPicks.map(function(p){
+      return '<span class="qp-pick" title="' + escHTML(String(p.race_label) + ' 추천 마번 ' + String(p.pick_nums)) + '"><em>' + escHTML(String(p.race_label)) + '</em> <b>' + escHTML(String(p.pick_nums)) + '</b></span>';
+    }).join('') + '</div>';
+  }
   var statusHTML;
   if(!next){
     statusHTML = '<span class="qp-status is-done">✓ 마감 · ' + doneN + '/' + items.length + '경주 종료</span>';
@@ -8989,6 +9077,7 @@ function quantPickCell(m, isF){
   }
   return '<div class="qp-cell">' +
     '<div class="qp-line qp-badges">' + badges + '</div>' +
+    picksHTML +
     '<div class="qp-line qp-meta">' + statusHTML + lockHTML + '</div>' +
   '</div>';
 }
@@ -9013,6 +9102,37 @@ function quantEnsureTimer(){
   if(QP_TIMER) return;
   QP_TIMER = setInterval(quantTick, 1000);
 }
+/* ===== 2026-12-26 · 1~3위 영광 배지(왕관·월계관 메달, 순수 인라인 SVG + GPU CSS) ===== */
+function quantRankBadge(rank){
+  var r = Number(rank);
+  if(r === 1){
+    return '<span class="qglory qglory-1" role="img" aria-label="1위">' +
+      '<span class="qg-aura"></span>' + QUANT_GLORY_SVG[1] +
+      '<span class="qg-sheen"></span>' +
+      '<span class="qg-spark qg-s1" aria-hidden="true">✦</span><span class="qg-spark qg-s2" aria-hidden="true">✦</span><span class="qg-spark qg-s3" aria-hidden="true">✧</span>' +
+    '</span>';
+  }
+  if(r === 2 || r === 3){
+    return '<span class="qglory qglory-' + r + '" role="img" aria-label="' + r + '위">' +
+      '<span class="qg-aura"></span>' + QUANT_GLORY_SVG[r] + '<span class="qg-sheen"></span>' +
+    '</span>';
+  }
+  return '<span class="rank-badge">' + rank + '</span>';
+}
+var QUANT_GLORY_SVG = {  1: '<svg class="qg-svg" width="52" height="58" viewBox="0 0 52 58" aria-hidden="true" focusable="false"><defs><linearGradient id="qgM1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".48" stop-color="#F7C948"/><stop offset="1" stop-color="#B7791F"/></linearGradient><linearGradient id="qgC1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4B8"/><stop offset="1" stop-color="#B7791F"/></linearGradient></defs><ellipse cx="20.07" cy="55.26" rx="3.3" ry="1.5" fill="#FFE28A" stroke="#7A4E06" stroke-width=".55" transform="rotate(198 20.07 55.26)"/><ellipse cx="12.91" cy="51.04" rx="3.3" ry="1.5" fill="#E7B02E" stroke="#7A4E06" stroke-width=".55" transform="rotate(223 12.91 51.04)"/><ellipse cx="8.20" cy="44.19" rx="3.3" ry="1.5" fill="#FFE28A" stroke="#7A4E06" stroke-width=".55" transform="rotate(248 8.20 44.19)"/><ellipse cx="6.83" cy="36.00" rx="3.3" ry="1.5" fill="#E7B02E" stroke="#7A4E06" stroke-width=".55" transform="rotate(273 6.83 36.00)"/><ellipse cx="9.05" cy="27.99" rx="3.3" ry="1.5" fill="#FFE28A" stroke="#7A4E06" stroke-width=".55" transform="rotate(298 9.05 27.99)"/><ellipse cx="14.45" cy="21.67" rx="3.3" ry="1.5" fill="#E7B02E" stroke="#7A4E06" stroke-width=".55" transform="rotate(323 14.45 21.67)"/><ellipse cx="31.93" cy="55.26" rx="3.3" ry="1.5" fill="#FFE28A" stroke="#7A4E06" stroke-width=".55" transform="rotate(162 31.93 55.26)"/><ellipse cx="39.09" cy="51.04" rx="3.3" ry="1.5" fill="#E7B02E" stroke="#7A4E06" stroke-width=".55" transform="rotate(137 39.09 51.04)"/><ellipse cx="43.80" cy="44.19" rx="3.3" ry="1.5" fill="#FFE28A" stroke="#7A4E06" stroke-width=".55" transform="rotate(112 43.80 44.19)"/><ellipse cx="45.17" cy="36.00" rx="3.3" ry="1.5" fill="#E7B02E" stroke="#7A4E06" stroke-width=".55" transform="rotate(87 45.17 36.00)"/><ellipse cx="42.95" cy="27.99" rx="3.3" ry="1.5" fill="#FFE28A" stroke="#7A4E06" stroke-width=".55" transform="rotate(62 42.95 27.99)"/><ellipse cx="37.55" cy="21.67" rx="3.3" ry="1.5" fill="#E7B02E" stroke="#7A4E06" stroke-width=".55" transform="rotate(37 37.55 21.67)"/><path d="M12.5 16.5 L10 5.2 L18.6 10.4 L26 3.4 L33.4 10.4 L42 5.2 L39.5 16.5 Z" fill="url(#qgC1)" stroke="#7A4E06" stroke-width="1.1" stroke-linejoin="round"/><rect x="12.5" y="15.2" width="27" height="4.4" rx="1.8" fill="url(#qgC1)" stroke="#7A4E06" stroke-width="1.1"/><circle cx="26" cy="3.4" r="2" fill="#FFF4B8" stroke="#7A4E06" stroke-width=".8"/><circle cx="10" cy="5.2" r="1.6" fill="#FFF4B8" stroke="#7A4E06" stroke-width=".8"/><circle cx="42" cy="5.2" r="1.6" fill="#FFF4B8" stroke="#7A4E06" stroke-width=".8"/><circle cx="26" cy="17.4" r="1.25" fill="#E11D48"/><circle cx="26" cy="37" r="15.2" fill="url(#qgM1)" stroke="#7A4E06" stroke-width="1.4"/><circle cx="26" cy="37" r="12.6" fill="none" stroke="#FFF4B8" stroke-opacity=".75" stroke-width="1"/><text x="26" y="43.2" text-anchor="middle" font-size="17" font-weight="900" font-family="Pretendard Variable,Pretendard,Noto Sans KR,Apple SD Gothic Neo,sans-serif" fill="#3B2503">1</text></svg>',
+  2: '<svg class="qg-svg" width="52" height="49" viewBox="0 9 52 49" aria-hidden="true" focusable="false"><defs><linearGradient id="qgM2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DDE4EE"/><stop offset="1" stop-color="#8D9AAE"/></linearGradient><linearGradient id="qgC2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8D9AAE"/></linearGradient></defs><ellipse cx="20.07" cy="55.26" rx="3.3" ry="1.5" fill="#F1F5F9" stroke="#516074" stroke-width=".55" transform="rotate(198 20.07 55.26)"/><ellipse cx="12.91" cy="51.04" rx="3.3" ry="1.5" fill="#B9C4D3" stroke="#516074" stroke-width=".55" transform="rotate(223 12.91 51.04)"/><ellipse cx="8.20" cy="44.19" rx="3.3" ry="1.5" fill="#F1F5F9" stroke="#516074" stroke-width=".55" transform="rotate(248 8.20 44.19)"/><ellipse cx="6.83" cy="36.00" rx="3.3" ry="1.5" fill="#B9C4D3" stroke="#516074" stroke-width=".55" transform="rotate(273 6.83 36.00)"/><ellipse cx="9.05" cy="27.99" rx="3.3" ry="1.5" fill="#F1F5F9" stroke="#516074" stroke-width=".55" transform="rotate(298 9.05 27.99)"/><ellipse cx="14.45" cy="21.67" rx="3.3" ry="1.5" fill="#B9C4D3" stroke="#516074" stroke-width=".55" transform="rotate(323 14.45 21.67)"/><ellipse cx="31.93" cy="55.26" rx="3.3" ry="1.5" fill="#F1F5F9" stroke="#516074" stroke-width=".55" transform="rotate(162 31.93 55.26)"/><ellipse cx="39.09" cy="51.04" rx="3.3" ry="1.5" fill="#B9C4D3" stroke="#516074" stroke-width=".55" transform="rotate(137 39.09 51.04)"/><ellipse cx="43.80" cy="44.19" rx="3.3" ry="1.5" fill="#F1F5F9" stroke="#516074" stroke-width=".55" transform="rotate(112 43.80 44.19)"/><ellipse cx="45.17" cy="36.00" rx="3.3" ry="1.5" fill="#B9C4D3" stroke="#516074" stroke-width=".55" transform="rotate(87 45.17 36.00)"/><ellipse cx="42.95" cy="27.99" rx="3.3" ry="1.5" fill="#F1F5F9" stroke="#516074" stroke-width=".55" transform="rotate(62 42.95 27.99)"/><ellipse cx="37.55" cy="21.67" rx="3.3" ry="1.5" fill="#B9C4D3" stroke="#516074" stroke-width=".55" transform="rotate(37 37.55 21.67)"/><circle cx="26" cy="37" r="15.2" fill="url(#qgM2)" stroke="#516074" stroke-width="1.4"/><circle cx="26" cy="37" r="12.6" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1"/><text x="26" y="43.2" text-anchor="middle" font-size="17" font-weight="900" font-family="Pretendard Variable,Pretendard,Noto Sans KR,Apple SD Gothic Neo,sans-serif" fill="#1E293B">2</text></svg>',
+  3: '<svg class="qg-svg" width="52" height="49" viewBox="0 9 52 49" aria-hidden="true" focusable="false"><defs><linearGradient id="qgM3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9BA"/><stop offset=".48" stop-color="#E59A5F"/><stop offset="1" stop-color="#9C5221"/></linearGradient><linearGradient id="qgC3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9BA"/><stop offset="1" stop-color="#9C5221"/></linearGradient></defs><ellipse cx="20.07" cy="55.26" rx="3.3" ry="1.5" fill="#FFD2AE" stroke="#66330F" stroke-width=".55" transform="rotate(198 20.07 55.26)"/><ellipse cx="12.91" cy="51.04" rx="3.3" ry="1.5" fill="#C97B3F" stroke="#66330F" stroke-width=".55" transform="rotate(223 12.91 51.04)"/><ellipse cx="8.20" cy="44.19" rx="3.3" ry="1.5" fill="#FFD2AE" stroke="#66330F" stroke-width=".55" transform="rotate(248 8.20 44.19)"/><ellipse cx="6.83" cy="36.00" rx="3.3" ry="1.5" fill="#C97B3F" stroke="#66330F" stroke-width=".55" transform="rotate(273 6.83 36.00)"/><ellipse cx="9.05" cy="27.99" rx="3.3" ry="1.5" fill="#FFD2AE" stroke="#66330F" stroke-width=".55" transform="rotate(298 9.05 27.99)"/><ellipse cx="14.45" cy="21.67" rx="3.3" ry="1.5" fill="#C97B3F" stroke="#66330F" stroke-width=".55" transform="rotate(323 14.45 21.67)"/><ellipse cx="31.93" cy="55.26" rx="3.3" ry="1.5" fill="#FFD2AE" stroke="#66330F" stroke-width=".55" transform="rotate(162 31.93 55.26)"/><ellipse cx="39.09" cy="51.04" rx="3.3" ry="1.5" fill="#C97B3F" stroke="#66330F" stroke-width=".55" transform="rotate(137 39.09 51.04)"/><ellipse cx="43.80" cy="44.19" rx="3.3" ry="1.5" fill="#FFD2AE" stroke="#66330F" stroke-width=".55" transform="rotate(112 43.80 44.19)"/><ellipse cx="45.17" cy="36.00" rx="3.3" ry="1.5" fill="#C97B3F" stroke="#66330F" stroke-width=".55" transform="rotate(87 45.17 36.00)"/><ellipse cx="42.95" cy="27.99" rx="3.3" ry="1.5" fill="#FFD2AE" stroke="#66330F" stroke-width=".55" transform="rotate(62 42.95 27.99)"/><ellipse cx="37.55" cy="21.67" rx="3.3" ry="1.5" fill="#C97B3F" stroke="#66330F" stroke-width=".55" transform="rotate(37 37.55 21.67)"/><circle cx="26" cy="37" r="15.2" fill="url(#qgM3)" stroke="#66330F" stroke-width="1.4"/><circle cx="26" cy="37" r="12.6" fill="none" stroke="#FFD9BA" stroke-opacity=".75" stroke-width="1"/><text x="26" y="43.2" text-anchor="middle" font-size="17" font-weight="900" font-family="Pretendard Variable,Pretendard,Noto Sans KR,Apple SD Gothic Neo,sans-serif" fill="#2F1405">3</text></svg>'};
+/* 직전 환수율 스냅샷(prev_roi) 기준 등락 — NULL 이면 지어내지 않고 '— 집계 대기' */
+function quantPrevRoiCell(m){
+  var hasPrev = m && m.prev_roi != null && m.prev_roi !== '' && isFinite(Number(m.prev_roi));
+  if(!hasPrev) return '<span class="pd-wait">— 집계 대기</span>';
+  var d = Number(m.roi) - Number(m.prev_roi);
+  if(!isFinite(d)) return '<span class="pd-wait">— 집계 대기</span>';
+  var v = Math.round(d * 10) / 10;
+  if(v > 0) return '<span class="pd-up" title="직전 경마일 ' + Number(m.prev_roi).toFixed(1) + '% → 오늘 ' + Number(m.roi).toFixed(1) + '%">▲ +' + v.toFixed(1) + '%</span>';
+  if(v < 0) return '<span class="pd-down" title="직전 경마일 ' + Number(m.prev_roi).toFixed(1) + '% → 오늘 ' + Number(m.roi).toFixed(1) + '%">▼ -' + Math.abs(v).toFixed(1) + '%</span>';
+  return '<span class="pd-flat">— 0.0%</span>';
+}
 function renderManagers(){
   let list = QUANT_MANAGERS.slice();
   if(quantFilter === 'following'){
@@ -9027,18 +9147,19 @@ function renderManagers(){
   $('#myFollowCount').textContent = SUPA.unlockedManagers.size;
 
   if(list.length === 0){
-    $('#quantBody').innerHTML = '<tr><td colspan="8" style="padding:34px 14px;text-align:center;color:var(--dim)">아직 팔로우한 매니저가 없습니다. <b style="color:var(--strong)">전체 순위</b>에서 매니저를 팔로우해 보세요.</td></tr>';
+    $('#quantBody').innerHTML = '<tr><td colspan="9" style="padding:34px 14px;text-align:center;color:var(--dim)">아직 팔로우한 매니저가 없습니다. <b style="color:var(--strong)">전체 순위</b>에서 매니저를 팔로우해 보세요.</td></tr>';
   } else {
     $('#quantBody').innerHTML = list.map(m => {
       const isF = SUPA.unlockedManagers.has(m.id);
-      const rCls = m.rank <= 3 ? ' r' + m.rank : '';
       const pickHTML = quantPickCell(m, isF);
       const roi = typeof m.roi === 'number' ? m.roi : Number(m.roi);
-      return '<tr data-mgr-id="' + escHTML(m.id) + '">' +
-        '<td><span class="rank-badge' + rCls + '">' + m.rank + '</span></td>' +
+      const rankRowCls = m.rank <= 3 ? ' class="q-rank' + m.rank + '"' : '';
+      return '<tr data-mgr-id="' + escHTML(m.id) + '"' + rankRowCls + '>' +
+        '<td>' + quantRankBadge(m.rank) + '</td>' +
         '<td><div class="mgr-name">' + escHTML(m.name) + '</div><div class="mgr-style">' + escHTML(m.style || '') + '</div></td>' +
         '<td>' + gradeBadge(m.grade) + '</td>' +
         '<td>' + pickHTML + '</td>' +
+        '<td class="pd-td">' + quantPrevRoiCell(m) + '</td>' +
         '<td class="num" style="text-align:right">' + won(m.fund) + '만원</td>' +
         '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
         '<td class="roi" style="text-align:right">' + roi.toFixed(1) + '%</td>' +
@@ -9055,7 +9176,7 @@ function renderManagers(){
     moreBtn.style.display = quantFilter === 'all' ? '' : 'none';
     moreBtn.textContent = quantShowAll ? '퀀트 매니저 TOP 10만 보기 ↑' : '퀀트 매니저 하위 모두 보기 (30명) ↓';
   }
-  $('#quantFoot').textContent = '환수율 = 적중 상금 ÷ 운용금 기준 · 4경주 기준 · 총 ' + list.length + '명 표시';
+  $('#quantFoot').textContent = '시작금 100만원 동일 기준 (레드마 AI와 동일) · 환수율 = 적중 상금 ÷ 운용금 기준 · 4경주 기준 · 총 ' + list.length + '명 표시';
 }
 function setQuantFilter(f){
   quantFilter = f;
@@ -10273,8 +10394,10 @@ function renderAdminManagers(){
   if(adminMgrFilter === 'pending') list = list.filter(x => x.m.approval === '검토 중');
   else if(adminMgrFilter !== 'all') list = list.filter(x => x.m.grade === adminMgrFilter);
   if(q) list = list.filter(x => (x.m.name || '').includes(q) || (x.m.style || '').includes(q));
+  /* #64361 · 어드민도 상위 10명만 표시 (DB 30행 유지) */
+  list = list.slice(0, 10);
 
-  $('#adminMgrCount').textContent = list.length + '명 표시';
+  $('#adminMgrCount').textContent = '상위 ' + list.length + '명 표시';
   $('#adminMgrBody').innerHTML = list.map(({m, i}) => {
     const st = m.approval || '승인 완료';
     const stBadge = st === '승인 완료' ? '<span class="badge b-ok">승인 완료</span>' : st === '검토 중' ? '<span class="badge b-wait">검토 중</span>' : '<span class="badge b-rej">반려</span>';
@@ -10284,15 +10407,18 @@ function renderAdminManagers(){
       '<option value="전문위원"' + (m.grade === '전문위원' ? ' selected' : '') + '>🎙️ 전문위원</option>' +
     '</select>';
     const roi = Number(m.roi);
-    const nums = (SUPA.managerPicks || {})[m.id] || '';
-    const race = m.todayPick || m.today_race || '';
+    const slotVals = adminQuantSlotValues(m);
+    const slotHTML = '<div class="qm-slots" aria-label="오늘 4경주 픽 입력">' + [1,2,3,4].map(function(sn){
+      const sv = slotVals[sn - 1] || { label: '', nums: '' };
+      return '<div class="qm-slot-row">' +
+        '<span class="qm-slot-no">' + sn + '</span>' +
+        '<input class="mini-input qm-slot-label" id="mgr-label-' + i + '-' + sn + '" value="' + escHTML(sv.label) + '" placeholder="경주명" aria-label="' + sn + '경주 경주명 (예: 서울 5R)">' +
+        '<input class="mini-input qm-slot-nums" id="mgr-nums-' + i + '-' + sn + '" value="' + escHTML(sv.nums) + '" placeholder="마번" aria-label="' + sn + '경주 마번 (예: 2-3-4)">' +
+      '</div>';
+    }).join('') + '</div>';
     return '<tr id="mgrrow-' + i + '">' +
       '<td><span class="row-idx">' + String(m.rank).padStart(2,'0') + '</span></td>' +
-      '<td><div class="mgr-name">' + escHTML(m.name) + '</div>' +
-        '<div class="sub" style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:4px">오늘 픽 ' +
-        '<input class="mini-input pe-today-in" id="mgr-race-' + i + '" value="' + escHTML(race) + '" aria-label="오늘 픽 경주">' +
-        '<input class="mini-input pe-today-in nums" id="mgr-nums-' + i + '" value="' + escHTML(nums) + '" placeholder="1-2-3" aria-label="오늘 픽 마번">' +
-        '</div></td>' +
+      '<td><div class="mgr-name">' + escHTML(m.name) + '</div>' + slotHTML + '</td>' +
       '<td>' + escHTML(m.style || '') + '</td>' +
       '<td>' + sel + '</td>' +
       '<td>' + stBadge + '</td>' +
@@ -10300,7 +10426,7 @@ function renderAdminManagers(){
       '<td class="num" style="text-align:right">' + won(m.prize) + '만원</td>' +
       '<td class="roi" style="text-align:right">' + roi.toFixed(1) + '%</td>' +
       '<td class="num" style="text-align:right">' + won(m.followers) + '</td>' +
-      '<td style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-mini gold" onclick="setApproval(' + i + ', \'승인 완료\')">승인</button><button class="btn-mini" onclick="setApproval(' + i + ', \'반려\')">반려</button><button class="btn-mini primary" onclick="saveManagerPick(' + i + ')">픽 저장</button></td>' +
+      '<td style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-mini gold" onclick="setApproval(' + i + ', \'승인 완료\')">승인</button><button class="btn-mini" onclick="setApproval(' + i + ', \'반려\')">반려</button><button class="btn-mini primary" onclick="saveManagerPick(' + i + ')">4경주 저장</button></td>' +
     '</tr>';
   }).join('') || '<tr><td colspan="10" style="padding:30px;text-align:center;color:var(--dim)">조건에 맞는 매니저가 없습니다.</td></tr>';
 }
@@ -10330,25 +10456,43 @@ async function setApproval(i, status){
     demoToast('🏆 ' + m.name + ' 승인 상태 → ' + status + ' (DB 저장)');
   }catch(e){ demoToast('⚠️ 승인 저장 실패: ' + (e.message || e)); }
 }
+/* 어드민 4경주 입력값 복원: 공개 슬롯(경주명) + 구독자/관리자 RPC(마번) → 1~4슬롯 배열 */
+function adminQuantSlotValues(m){
+  var out = [{label:'', nums:''},{label:'', nums:''},{label:'', nums:''},{label:'', nums:''}];
+  var rows = (SUPA.quantSlots && SUPA.quantSlots[m.id]) || [];
+  rows.forEach(function(r){ var s = Number(r.slot); if(s >= 1 && s <= 4) out[s - 1].label = String(r.race_label || ''); });
+  var mine = (SUPA.quantMyPicks && SUPA.quantMyPicks[m.id]) || [];
+  mine.forEach(function(r){ var s = Number(r.slot); if(s >= 1 && s <= 4) out[s - 1].nums = String(r.pick_nums || ''); });
+  if(!rows.length){
+    /* 폴백: 슬롯 로드 전이거나 옛 데이터(today_race 문자열)만 있을 때 — 경주명만 채운다 */
+    String(m.today_race || m.todayPick || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean).slice(0, 4).forEach(function(lb, idx){ out[idx].label = lb; });
+    var leg = (SUPA.managerPicks || {})[m.id] || '';
+    if(leg && !out[0].nums) out[0].nums = String(leg);
+  }
+  return out;
+}
 async function saveManagerPick(i){
   const m = QUANT_MANAGERS[i]; if(!m) return;
-  const raceEl = document.getElementById('mgr-race-' + i);
-  const numsEl = document.getElementById('mgr-nums-' + i);
-  const race = raceEl ? raceEl.value.trim() : '';
-  const nums = numsEl ? numsEl.value.trim() : '';
-  if(!race){ demoToast('오늘 픽 경주를 입력해 주세요 (예: 서울 5R).'); return; }
+  const slots = [];
+  for(let sn = 1; sn <= 4; sn++){
+    const lEl = document.getElementById('mgr-label-' + i + '-' + sn);
+    const nEl = document.getElementById('mgr-nums-' + i + '-' + sn);
+    const label = lEl ? lEl.value.trim() : '';
+    const nums = nEl ? nEl.value.trim() : '';
+    if(!label && !nums) continue;
+    if(!label || !nums){ demoToast('⏳ ' + sn + '경주 칸은 경주명과 마번을 둘 다 입력하거나 둘 다 비워 주세요.'); return; }
+    slots.push({ slot: sn, race_label: label, pick_nums: nums });
+  }
   try{
-    const { error } = await sb.from('redma_quant_managers').update({ today_race: race, updated_at: new Date().toISOString() }).eq('id', m.id);
+    const day = (typeof quantKstToday === 'function' ? quantKstToday() : '');
+    const { data, error } = await sb.rpc('redma_save_quant_race_slots', { p_manager_id: m.id, p_race_date: day, p_slots: slots });
     if(error) throw error;
-    if(nums){
-      const { error: e2 } = await sb.from('redma_quant_picks').upsert({ manager_id: m.id, pick_nums: nums, updated_at: new Date().toISOString() });
-      if(e2) throw e2;
-    }
-    m.today_race = race; m.todayPick = race;   /* 저장 즉시 '+ 팔로우'로 자동 복귀 (#64191) */
+    const todayRace = (data && data.today_race) || '';
+    m.today_race = todayRace; m.todayPick = todayRace;
     await supaRefreshAccess();
     renderAdminManagers(); renderManagers();
-    demoToast('💾 ' + m.name + ' 오늘 픽 저장 — ' + race + (nums ? ' · ' + nums : ''));
-  }catch(e){ demoToast('⚠️ 픽 저장 실패: ' + (e.message || e)); }
+    demoToast('💾 ' + m.name + ' 4경주 저장 — ' + (slots.length ? slots.map(s => s.race_label).join(', ') : '픽 비움'));
+  }catch(e){ demoToast('⚠️ 4경주 저장 실패: ' + (e.message || e)); }
 }
 function renderAdminExperts(){
   const body = $('#adminExpertBody'); if(!body) return;
@@ -14239,6 +14383,8 @@ function supaMapLounge(row){
 function supaMapManager(m){
   return { id: m.id, rank: m.rank, name: m.name, grade: m.grade, style: m.style, roi: Number(m.roi),
     hit: m.hit, followers: m.followers, fund: m.fund, prize: m.prize, approval: m.approval,
+    prev_roi: (m.prev_roi == null ? null : Number(m.prev_roi)), roi_delta_updated_at: m.roi_delta_updated_at || null,
+    initial_fund: (m.initial_fund == null ? 100 : Number(m.initial_fund)),
     todayPick: m.today_race || '', today_race: m.today_race || '', todayRaces: (m.today_races != null ? m.today_races : (m.todayRaces != null ? m.todayRaces : null)) };
 }
 function supaMapExpert(e){
@@ -14292,6 +14438,37 @@ async function supaReloadManagers(){
   if(!sb) return;
   const { data } = await sb.from('redma_quant_managers').select('*').order('rank', { ascending: true });
   if(data && data.length){ QUANT_MANAGERS.length = 0; data.forEach(m => QUANT_MANAGERS.push(supaMapManager(m))); }
+}
+/* 2026-12-26 · 퀀트매니저 4경주 슬롯 로드
+   - 공개 RPC redma_get_quant_race_slots : 마번(pick_nums) 없이 슬롯 현황만 (누구나)
+   - 구독자 RPC redma_get_my_quant_race_picks : 로그인 사용자 중 구독(또는 관리자)인 매니저의 마번만 */
+async function supaLoadQuantSlots(){
+  if(!sb) return;
+  var day = (typeof quantKstToday === 'function' ? quantKstToday() : '');
+  try{
+    var pub = await sb.rpc('redma_get_quant_race_slots', { p_race_date: day });
+    var map = {};
+    ((pub && pub.data) || []).forEach(function(r){
+      (map[r.manager_id] = map[r.manager_id] || []).push(r);
+    });
+    Object.keys(map).forEach(function(k){ map[k].sort(function(a, b){ return Number(a.slot) - Number(b.slot); }); });
+    SUPA.quantSlots = map;
+    var mine = {};
+    if(SUPA.session){
+      try{
+        var my = await sb.rpc('redma_get_my_quant_race_picks', { p_race_date: day });
+        ((my && my.data) || []).forEach(function(r){
+          (mine[r.manager_id] = mine[r.manager_id] || []).push(r);
+        });
+        Object.keys(mine).forEach(function(k){ mine[k].sort(function(a, b){ return Number(a.slot) - Number(b.slot); }); });
+      }catch(e2){ /* 구독 아님·권한 없음 → 마번 없음 */ }
+    }
+    SUPA.quantMyPicks = mine;
+    SUPA.quantRaceDate = day;
+  }catch(e){
+    console.warn('quant slots load failed', e);
+    SUPA.quantSlots = {}; SUPA.quantMyPicks = {};
+  }
 }
 async function supaReloadExperts(){
   if(!sb) return;
@@ -14419,6 +14596,7 @@ async function supaRefreshAccess(){
     SUPA.profile = prof || { user_id: sess.user.id, email: sess.user.email, nickname: ((sess.user.email || '').split('@')[0]), role: 'user' };
     SUPA.isAdmin = SUPA.isAdmin || SUPA.profile.role === 'admin';
   }
+  await supaLoadQuantSlots();
   supaUpdateHeaderBtn();
   updateRaceDemoResetBtn();
 }
@@ -14537,7 +14715,13 @@ function supaBindRealtime(){
       .subscribe();
     sb.channel('redma-managers')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_quant_managers' }, async () => {
-        await supaReloadManagers(); renderManagers();
+        await supaReloadManagers(); await supaLoadQuantSlots(); renderManagers();
+        if(SUPA.isAdmin) renderAdminManagers();
+      })
+      .subscribe();
+    sb.channel('redma-quant-race-picks')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'redma_quant_race_picks' }, async () => {
+        await supaLoadQuantSlots(); renderManagers();
         if(SUPA.isAdmin) renderAdminManagers();
       })
       .subscribe();
