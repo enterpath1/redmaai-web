@@ -227,6 +227,15 @@
   .video-end .ve-s { font-size: 13.5px; font-weight: 700; color: #B4BFCE; }
   .video-end .ve-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
 
+  .video-error {
+    position: absolute; inset: 0; z-index: 6; padding: 52px 16px 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; text-align: center;
+    background: rgba(6,9,15,.94); color: #F1F4F9;
+  }
+  .video-error .ve-t { font-size: 20px; font-weight: 900; }
+  .video-error .ve-s { font-size: 13.5px; font-weight: 700; color: #B4BFCE; word-break: keep-all; }
+  .video-error .ve-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
   .video-credit { display: flex; align-items: center; gap: 8px; padding: 8px 4px 2px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); flex-wrap: wrap; }
   .video-credit .vc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--crimson); flex: 0 0 auto; }
   .video-credit b { color: var(--ink); font-weight: 900; }
@@ -622,6 +631,14 @@
             <button type="button" class="chipbtn cta" id="endRevealBtn" style="width:auto"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">정답 확인</span></span></span></button>
           </div>
         </div>
+        <div class="video-error" id="videoError" hidden role="alert">
+          <div class="ve-t">⚠️ 영상 안내</div>
+          <div class="ve-s" id="ytErrorText">이 영상은 유튜브 정책상 외부 재생이 제한되어 있어요.</div>
+          <div class="ve-btns">
+            <a class="chipbtn line" id="ytDirectLink" href="https://www.youtube.com/" target="_blank" rel="noopener" style="width:auto"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">유튜브에서 직접 보기 ↗</span></span></span></a>
+            <button type="button" class="chipbtn cta" id="ytRetryBtn" style="width:auto"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">🔄 다시 시도</span></span></span></button>
+          </div>
+        </div>
       </div>
       <div class="video-credit">
         <span class="vc-dot" aria-hidden="true"></span>
@@ -967,44 +984,79 @@
   /* ============================================================
      영상 (포스터 → 클릭 시 iframe 생성, 재생 상태 감지)
   ============================================================ */
-  let ytFrame = null, ytListenTimer = 0, ytFallbackTimer = 0, ytListened = false;
+  let ytFrame = null, ytListenTimer = 0, ytFallbackTimer = 0, ytRevealTimer = 0, ytListened = false;
 
   function ytCmd(func, args) {
     if (ytFrame && ytFrame.contentWindow) {
       ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), 'https://www.youtube.com');
     }
   }
+  function revealVideo() { $('#videoPoster').hidden = true; }
   function clearYt() {
-    clearInterval(ytListenTimer); clearTimeout(ytFallbackTimer);
+    clearInterval(ytListenTimer); clearTimeout(ytFallbackTimer); clearTimeout(ytRevealTimer);
     if (ytFrame) { try { ytFrame.remove(); } catch (e) {} }
     ytFrame = null; state.ytState = -1; state.playing = false; ytListened = false;
+    const err = $('#videoError'); if (err) err.hidden = true;
   }
   function resetVideoUI() {
     const poster = $('#videoPoster');
     poster.hidden = false;
     $('#vpState').textContent = '';
     $('#videoEnd').hidden = true;
+    const err = $('#videoError'); if (err) err.hidden = true;
     $('#playBtn').disabled = false;
     const r = cur();
     $('#vmRound').textContent = 'ROUND ' + (state.ri + 1);
     $('#vpEyebrow').textContent = 'ROUND ' + (state.ri + 1) + ' · 공식 경주 영상';
   }
+  function showYtError(code) {
+    let text;
+    if (code === 101 || code === 150) text = '이 영상은 유튜브 정책상 외부 재생이 제한되어 있어요. 유튜브에서 직접 볼 수 있어요.';
+    else if (code === 153) text = '영상 연결 정보를 확인하지 못했어요. 다시 시도해 주세요.';
+    else if (code === 100) text = '영상을 찾을 수 없어요.';
+    else if (code === 2) text = '영상 주소가 올바르지 않아요.';
+    else if (code === 5) text = '이 브라우저에서는 영상을 재생할 수 없어요.';
+    else text = '영상을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+    const err = $('#videoError');
+    const msg = $('#ytErrorText');
+    if (msg) msg.textContent = text;
+    const link = $('#ytDirectLink');
+    if (link) link.href = YT_WATCH + cur().video;
+    $('#videoPoster').hidden = true;
+    $('#videoEnd').hidden = true;
+    if (err) err.hidden = false;
+    $('#vpState').textContent = '';
+    state.playing = false;
+  }
   function startVideo() {
-    if (ytFrame) return;
     const r = cur();
-    const origin = encodeURIComponent(location.origin || '');
-    const src = 'https://www.youtube.com/embed/' + r.video + '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&autoplay=1&origin=' + origin;
+    // 이미 플레이어가 만들어져 있으면 죽은 버튼이 되지 않게 다시 보여 주고 재생을 요청한다
+    if (ytFrame) {
+      revealVideo();
+      $('#videoEnd').hidden = true;
+      $('#videoError').hidden = true;
+      ytCmd('playVideo');
+      return;
+    }
+    const validOrigin = /^https?:\/\//.test(location.origin || '');
+    const origin = validOrigin ? encodeURIComponent(location.origin) : '';
+    const src = 'https://www.youtube.com/embed/' + r.video + '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&autoplay=1' + (origin ? '&origin=' + origin : '');
     const f = document.createElement('iframe');
     f.id = 'ytFrame';
     f.title = '공식 경주 영상 (ROUND ' + (state.ri + 1) + ')';
     f.src = src;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.addEventListener('load', () => { if (ytFrame === f) revealVideo(); });
     $('#videoFrame').insertBefore(f, $('#videoPoster'));
     ytFrame = f;
+    $('#videoEnd').hidden = true;
+    $('#videoError').hidden = true;
     $('#vpState').textContent = '영상 연결 중… 잠시만 기다려 주세요';
-    $('#playBtn').disabled = true;
+    // 자동 재생이 막혀도 포스터를 걷어 유튜브 플레이어의 자체 재생 버튼을 바로 보여 준다
+    clearTimeout(ytRevealTimer);
+    ytRevealTimer = setTimeout(() => { if (ytFrame === f) revealVideo(); }, 1200);
     // listening 메시지를 몇 번 보내 onReady/onStateChange 를 받는다
     let tries = 0;
     clearInterval(ytListenTimer);
@@ -1016,29 +1068,39 @@
     }, 500);
     clearTimeout(ytFallbackTimer);
     ytFallbackTimer = setTimeout(() => {
-      if (!ytFrame || state.playing) return;
-      $('#vpState').textContent = '영상이 아직 열리지 않았어요. 다시 재생을 눌러 주세요.';
-      $('#playBtn').disabled = false;
-    }, 8000);
+      if (!ytFrame || ytFrame !== f || ytListened || state.playing) return;
+      showYtError(0);
+    }, 10000);
   }
   function onYtEvent(d) {
     if (d.event === 'onReady') {
       ytListened = true;
+      revealVideo();
       ytCmd('playVideo');
+      return;
+    }
+    if (d.event === 'onError') {
+      showYtError(d.info);
       return;
     }
     if (d.event === 'onStateChange') {
       const s = d.info;
       state.ytState = s;
-      if (s === 1) { // playing
-        state.playing = true;
-        $('#videoPoster').hidden = true;
+      if (s === 1 || s === 3) { // playing / buffering
+        state.playing = s === 1;
+        revealVideo();
         $('#videoEnd').hidden = true;
         $('#vpState').textContent = '';
       } else if (s === 0) { // ended
         state.playing = false;
         $('#videoEnd').hidden = false;
+      } else {
+        state.playing = false;
       }
+      return;
+    }
+    if ((d.event === 'initialDelivery' || d.event === 'infoDelivery') && d.info && d.info.videoData && d.info.videoData.errorCode) {
+      showYtError(d.info.videoData.errorCode);
     }
   }
   window.addEventListener('message', (ev) => {
@@ -1051,8 +1113,15 @@
   $('#replayBtn').addEventListener('click', () => {
     SFX.click();
     $('#videoEnd').hidden = true;
-    if (ytFrame) { ytCmd('seekTo', [0, true]); ytCmd('playVideo'); }
+    $('#videoError').hidden = true;
+    if (ytFrame) { revealVideo(); ytCmd('seekTo', [0, true]); ytCmd('playVideo'); }
     else startVideo();
+  });
+  $('#ytRetryBtn').addEventListener('click', () => {
+    SFX.click();
+    clearYt();
+    resetVideoUI();
+    startVideo();
   });
   $('#endRevealBtn').addEventListener('click', () => { onReveal(); });
 
