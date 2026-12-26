@@ -1935,6 +1935,67 @@ body::before{
 .brand-sub{font-size:var(--hdr-brand-sub-fs);font-weight:700;letter-spacing:.05em;color:var(--gold);opacity:.95;white-space:nowrap}
 [data-theme="light"] .brand-sub{opacity:1}
 
+/* ===== REDMA WORDMARK NEON — ra-logo 네온 R(레드)·A(블루) 튜브 스타일 (로컬 미리보기 패치) ===== */
+/* 샘플: web/redmaai-web/assets/ra-logo.png (1254x1254) 픽셀 분석
+   · R 네온 레드  포화 튜브 평균 rgb(241,39,24) #F12718 · 심지 화이트-핑크 #FFB7B3 · 딥 #C4120A
+   · A 네온 블루  포화 튜브 평균 rgb(10,153,243) #0A99F3 · 심지 화이트-시안 #B6F3FD · 딥 #0062CC */
+:root{
+  --wm-red-hot:#FFDAD3;
+  --wm-red:#FF2E1A;
+  --wm-red-deep:#C4120A;
+  --wm-red-rgb:255,46,26;
+  --wm-blue-hot:#CDEEFF;
+  --wm-blue:#0A99F3;
+  --wm-blue-deep:#0062CC;
+  --wm-blue-rgb:10,153,243;
+}
+/* '레드마' — 네온 레드 튜브: 화이트-핫 심지 + 레드 스트로크 + 겹겹 레드 글로우 */
+.brand-title .wm-red,
+.as-brand .t1 .wm-red{
+  color:var(--wm-red-hot);
+  -webkit-text-stroke:.04em var(--wm-red);
+  text-shadow:
+    0 0 .03em rgba(255,236,232,.95),
+    0 0 .10em rgba(255,120,96,.95),
+    0 0 .24em rgba(var(--wm-red-rgb),.95),
+    0 0 .46em rgba(var(--wm-red-rgb),.80),
+    0 0 .80em rgba(var(--wm-red-rgb),.50);
+}
+/* 'AI' — 네온 블루 튜브: 화이트-핫 심지 + 블루 스트로크 + 겹겹 블루 글로우 */
+.brand-title .ai,
+.brand-title .wm-ai,
+.as-brand .t1 .wm-ai{
+  color:var(--wm-blue-hot);
+  -webkit-text-stroke:.04em var(--wm-blue);
+  text-shadow:
+    0 0 .03em rgba(232,250,255,.95),
+    0 0 .10em rgba(120,214,255,.95),
+    0 0 .24em rgba(var(--wm-blue-rgb),.95),
+    0 0 .46em rgba(var(--wm-blue-rgb),.80),
+    0 0 .80em rgba(var(--wm-blue-rgb),.50);
+}
+/* 라이트 모드: 흰 바탕에서도 또렷한 진한 네온 레드 · 로열 블루 + 얇은 딥 컬러 아웃라인 + 옅은 글로우 */
+[data-theme="light"] .brand-title .wm-red,
+[data-theme="light"] .as-brand .t1 .wm-red{
+  color:#D2141F;
+  -webkit-text-stroke:.025em #8A0B12;
+  text-shadow:
+    0 0 .08em rgba(255,46,26,.42),
+    0 0 .22em rgba(255,46,26,.20),
+    0 .03em .06em rgba(138,11,18,.35);
+}
+[data-theme="light"] .brand-title .ai,
+[data-theme="light"] .brand-title .wm-ai,
+[data-theme="light"] .as-brand .t1 .wm-ai{
+  color:#0A6FD8;
+  -webkit-text-stroke:.025em #064B96;
+  text-shadow:
+    0 0 .08em rgba(10,153,243,.42),
+    0 0 .22em rgba(10,153,243,.20),
+    0 .03em .06em rgba(6,75,150,.35);
+}
+/* ===== /REDMA WORDMARK NEON ===== */
+
 .site-nav{display:flex;align-items:center;justify-content:var(--hdr-nav-justify);gap:var(--hdr-nav-gap);order:var(--hdr-nav-order);flex:var(--hdr-nav-flex);width:var(--hdr-nav-width);min-width:0;overflow-x:var(--hdr-nav-overflow);padding:var(--hdr-nav-pad);margin:var(--hdr-nav-margin)}
 .nav-btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:var(--hdr-navbtn-pad);border-radius:var(--hdr-navbtn-radius);font-size:var(--hdr-navbtn-fs);font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s ease;box-shadow:none;flex:var(--hdr-navbtn-flex)}
 .nav-btn:hover{color:#fff;background:linear-gradient(180deg,#232E45 0%,#18223A 100%);border-color:rgba(148,163,184,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 2px 0 rgba(3,6,12,.90)}
@@ -5553,7 +5614,7 @@ body.sk-lock{overflow:hidden}
       <button class="brand" onclick="refreshSite()" aria-label="레드마 AI 홈 (새로고침)" title="새로고침">
         <span class="brand-logo"><img src="assets/ra-logo.png" alt="레드마 AI RA 로고"></span>
         <span class="brand-copy">
-          <span class="brand-title">레드마 <span class="ai">AI</span></span>
+          <span class="brand-title"><span class="wm-red">레드마</span> <span class="ai wm-ai">AI</span></span>
           <span class="brand-sub">레이스픽 전문</span>
         </span>
       </button>
@@ -6197,7 +6258,7 @@ body.sk-lock{overflow:hidden}
         <button type="button" class="f-brand" onclick="refreshSite()" aria-label="레드마 AI 홈 (새로고침)" title="새로고침">
           <span class="brand-logo"><img src="assets/ra-logo.png" alt="RA 로고"></span>
           <span class="brand-copy">
-            <span class="brand-title">레드마 <span class="ai">AI</span></span>
+            <span class="brand-title"><span class="wm-red">레드마</span> <span class="ai wm-ai">AI</span></span>
             <span class="brand-sub">레이스픽 전문</span>
           </span>
         </button>
@@ -6241,7 +6302,7 @@ body.sk-lock{overflow:hidden}
     <button type="button" class="as-brand" onclick="refreshSite()" aria-label="레드마 AI ADMIN 콘솔 새로고침" title="새로고침">
       <img src="assets/ra-logo.png" alt="RA 로고">
       <span class="as-copy">
-        <span class="t1">레드마 AI</span>
+        <span class="t1"><span class="wm-red">레드마</span> <span class="wm-ai">AI</span></span>
         <span class="t2">ADMIN CONSOLE</span>
       </span>
     </button>
@@ -20214,6 +20275,49 @@ main.site-main{padding-top:8px}
   #view-talk .page-hero .hero-org-cards{display:none}
   #view-talk .page-hero .ph-stat-live .ph-live-unit{display:none !important}
 }
+
+/* ===== REDMA LOUNGE POLISH — 헤더 정리 · 히어로 3필 정렬 · 글자 크기 통일 · 채팅창 높이 고정 (2026-12-27) ===== */
+/* 1) 💬 채팅방 입장하기 버튼(#chatMaxBtn) 숨김 — 헤더에는 💬 KRA/JRA(좌) · 🔥 인기글 랭킹 ▾(우)만 남긴다.
+      버튼 요소는 DOM에 그대로 두어 기존 JS(setLoungeMax 등)의 참조가 깨지지 않게 하고 화면에서만 숨긴다.
+      (최대화 중 '↙ 이전으로'[aria-pressed="true"] 상태는 숨기지 않는다) */
+#loungeCard .lounge-max-btn:not([aria-pressed="true"]){display:none !important}
+
+@media (min-width:768px){
+  /* 2) 히어로 오른쪽 3필 클러스터(KRA · JRA · 실시간 접속)를 바로 아래 #loungeCard(376px)와 좌·우 정렬
+        · 폭 376px · margin-right:-16px(히어로 오른쪽 패딩 16px 상쇄) → 카드와 좌·우 끝 1px 이내 일치
+        · 1fr 1fr 1fr 균등 3열(gap 8px) — 오른쪽에 몰리지 않고 카드 폭 전체에 고르게 펼침 */
+  #view-talk .page-hero .ph-stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px;
+    width:376px;max-width:376px;flex:0 0 376px;margin-right:-16px;flex-wrap:nowrap;
+  }
+  #view-talk .page-hero .hero-org-cards{display:contents}
+  #view-talk .page-hero .hero-org-card,
+  #view-talk .page-hero .ph-stat.ph-stat-live{width:auto;min-width:0;flex:1 1 0;padding:5px 6px}
+
+  /* 3) 3필 글자 크기 통일 — 위 라벨(KRA · JRA · 실시간 접속) / 아래 값(—명 · —명 · 1,284명) */
+  #view-talk .page-hero .ph-stat-live .ph-live-label,
+  #view-talk .page-hero .hero-org-card .hoc-code{
+    font-size:11.5px;font-weight:900;line-height:1.15;letter-spacing:.04em;padding-left:0;
+  }
+  #view-talk .page-hero .ph-stat-live .ph-live-value,
+  #view-talk .page-hero .hero-org-card .hoc-value{
+    font-size:16.5px;font-weight:900;line-height:1.15;letter-spacing:-.01em;
+  }
+  #view-talk .page-hero .ph-stat-live .ph-live-value b,
+  #view-talk .page-hero .hero-org-card .hoc-value b{
+    font-size:16.5px;font-weight:900;line-height:1.15;letter-spacing:-.01em;
+  }
+  #view-talk .page-hero .ph-stat-live .ph-live-unit,
+  #view-talk .page-hero .hero-org-card .hoc-unit{
+    font-size:12px;font-weight:800;line-height:1.15;letter-spacing:normal;
+  }
+
+  /* 4) KRA ↔ JRA 전환 시 채팅창 길이 고정 — #chatList 높이 520px 로 잠금 (두 방·빈 상태 모두 같은 높이, 0px 점프) */
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .chat-list{
+    height:520px;min-height:520px;max-height:520px;
+  }
+}
+/* ===== /REDMA LOUNGE POLISH ===== */
 </style>
 <!-- LOUNGE_STAGE_LOGO_STYLE_END -->
 <script id="loungeMaxScript">
