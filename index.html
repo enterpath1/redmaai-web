@@ -18507,7 +18507,7 @@ function radarRenderModeBar(){
 .lounge-placeholder{grid-column:1;min-height:0;pointer-events:none}
 .lounge-placeholder[hidden]{display:none}
 html.lounge-max-lock body{position:fixed;left:0;right:0;top:var(--lounge-lock-top,0px);width:auto;overflow:hidden;padding-right:var(--lounge-sbw,0px)}
-.lounge-card.lounge-max{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:501;width:75vw;height:75vh;max-width:1440px;min-width:320px;margin:0;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid rgba(148,163,184,.34);box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.45);animation:loungeMaxIn .2s ease-out}
+.lounge-card.lounge-max{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:501;width:75vw;height:75vh;max-width:1440px;min-width:320px;margin:0;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:2px solid #D4AF37;box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 1px rgba(245,197,66,.26),0 0 24px rgba(212,175,55,.24);animation:loungeMaxIn .2s ease-out}
 .lounge-card.lounge-max > *{flex:0 0 auto}
 .lounge-card.lounge-max > .chat-list{flex:1 1 auto;min-height:0;max-height:none}
 .lounge-card.lounge-max .chat-rank-pop{z-index:60}
@@ -18519,7 +18519,7 @@ html.lounge-max-lock body{position:fixed;left:0;right:0;top:var(--lounge-lock-to
 [data-theme="light"] .lounge-max-close{border-color:rgba(15,23,42,.22);background:#FFFFFF;color:#334155;box-shadow:0 1px 0 rgba(15,23,42,.08)}
 [data-theme="light"] .lounge-max-close:hover{background:#FFE4E6;border-color:rgba(225,29,72,.45);color:#BE123C}
 [data-theme="light"] .lounge-max-backdrop{background:rgba(15,23,42,.46)}
-[data-theme="light"] .lounge-card.lounge-max{border-color:rgba(15,23,42,.18);box-shadow:0 30px 80px rgba(15,23,42,.30),0 0 0 1px rgba(15,23,42,.06)}
+[data-theme="light"] .lounge-card.lounge-max{border:2px solid #B8860B;box-shadow:0 22px 56px rgba(15,23,42,.22),0 0 0 1px rgba(184,134,11,.18),0 0 18px rgba(184,134,11,.20)}
 /* 좁은 화면 */
 @media (max-width:640px){
   .lounge-card.lounge-max{width:96vw;max-width:96vw;min-width:0;height:86vh;border-radius:18px}
