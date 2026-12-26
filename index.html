@@ -6074,7 +6074,7 @@ body.sk-lock{overflow:hidden}
     <section class="view" id="view-talk">
       <div class="page-hero">
         <div style="position:relative;z-index:1">
-          <div class="eyebrow">LIVE TALK · 레드마 라운지</div>
+          <div class="eyebrow">LIVE TALK</div>
           <h2>레드마 라운지</h2>
           <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다.</p>
         </div>
@@ -19924,7 +19924,8 @@ html.lounge-max-lock body{position:fixed;left:0;right:0;top:var(--lounge-lock-to
    main padding-top 을 8px 로 통일해 탭을 옮겨 다녀도 첫 박스 윗선이 움직이지 않는다. */
 main.site-main{padding-top:8px}
 
-/* 3) 상단 히어로(LIVE TALK · 레드마 라운지) — 슬림 유지 + 세로 약 1/3 확대 (48.7px → ~66.7px) */
+/* 3) 상단 히어로(LIVE TALK) — 슬림 유지 + 세로 약 1/3 확대 (48.7px → ~66.7px)
+   왼쪽: LIVE TALK + 레드마 라운지 · 오른쪽: 1,284 실시간 접속 칩 (space-between 으로 좌·우 끝 정렬) */
 #view-talk .page-hero{
   margin-top:0;
   padding:17px 16px;min-height:66px;border-radius:14px;
@@ -19935,7 +19936,11 @@ main.site-main{padding-top:8px}
 }
 #view-talk .page-hero .eyebrow{font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
 #view-talk .page-hero h2{font-size:24px;line-height:1.15;margin:0;white-space:nowrap}
-#view-talk .page-hero p{font-size:14px;line-height:1.45;margin:0;max-width:none}
+/* 3b) 히어로 부제 문단('회원들이 함께 경주를 읽는 실시간 라운지. … 1,284명이 대화 중입니다.') 및 '1 통합 라운지' 칩 숨김 (2026-12-27 사용자 요청).
+   상단 eyebrow 는 'LIVE TALK' 만 남기고(중복 '· 레드마 라운지' 제거), 오른쪽에는 '1,284 실시간 접속' 칩만 표시한다.
+   마크업·카운터 숫자는 그대로 두어 JS 참조가 깨지지 않게 하고, 화면에서만 보이지 않게 한다. 히어로 높이는 min-height:66px 로 유지. */
+#view-talk .page-hero > div:first-child > p{display:none !important}
+#view-talk .page-hero .ph-stats > .ph-stat:nth-child(2){display:none !important}
 #view-talk .page-hero .ph-stats{gap:6px;flex-wrap:nowrap}
 #view-talk .page-hero .ph-stat{
   display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap;
