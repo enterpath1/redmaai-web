@@ -1550,6 +1550,45 @@ body::before{
 [data-theme="light"] .rm-next{background:#EFF6FF;border-color:rgba(29,78,216,.28);color:#334155}
 [data-theme="light"] .rm-next b{color:#1E3A8A}
 
+/* ===== 🎁 1일 무료 체험 — 패스 선택 3번째 카드 + 상세 모달 금색 배너 (2026-12-26) ===== */
+.rm-opt-trial{width:100%;font:inherit;color:inherit;text-align:left;appearance:none;-webkit-appearance:none;margin-top:9px;
+  border:1.5px solid rgba(245,185,66,.62);
+  background:linear-gradient(180deg,rgba(245,185,66,.17),rgba(225,29,72,.06));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(110,72,0,.55)}
+.rm-opt-trial:hover{border-color:rgba(252,211,77,.95);background:linear-gradient(180deg,rgba(245,185,66,.24),rgba(225,29,72,.08))}
+.rm-opt-trial:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 1px 0 rgba(110,72,0,.55)}
+.rm-opt-trial .rm-radio-gift{display:grid;place-items:center;font-size:12px;line-height:1;
+  border-color:rgba(252,211,77,.85);background:linear-gradient(180deg,#FCD34D,#E39A1B);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 1px 0 rgba(110,72,0,.6)}
+.rm-opt-trial .rm-opt-head{color:#FFF7DB}
+.rm-opt-trial .rm-opt-desc{color:#E7D6A8}
+.rm-opt-trial .rm-opt-price{color:#FCD34D}
+.rm-opt-trial .rm-opt-price small{color:#D9B566}
+.rm-badge.trial{background:linear-gradient(135deg,#FCD34D,#F5B942);color:#1B1303}
+.rm-opt-trial.is-used{pointer-events:none;cursor:default;border-color:var(--line);background:rgba(148,163,184,.06);box-shadow:none;opacity:.8}
+.rm-opt-trial.is-used .rm-radio-gift{border-color:rgba(148,163,184,.45);background:rgba(148,163,184,.18);box-shadow:none;filter:grayscale(1)}
+.rm-opt-trial.is-used .rm-opt-head{color:var(--muted)}
+.rm-opt-trial.is-used .rm-opt-desc{color:var(--dim)}
+.rm-opt-trial.is-used .rm-opt-price{color:var(--muted)}
+.rm-opt-trial.is-used .rm-opt-price small{color:var(--dim)}
+[data-theme="light"] .rm-opt-trial{border-color:rgba(180,83,9,.6);background:linear-gradient(180deg,#FFF8E6,#FCEFCB);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(180,83,9,.45)}
+[data-theme="light"] .rm-opt-trial:hover{border-color:rgba(146,64,14,.85);background:linear-gradient(180deg,#FFF3D0,#FBE7B4)}
+[data-theme="light"] .rm-opt-trial .rm-opt-head{color:#3B2503}
+[data-theme="light"] .rm-opt-trial .rm-opt-desc{color:#6B4E00}
+[data-theme="light"] .rm-opt-trial .rm-opt-price{color:#92400E}
+[data-theme="light"] .rm-opt-trial .rm-opt-price small{color:#8A6A2B}
+[data-theme="light"] .rm-opt-trial.is-used{border-color:rgba(15,23,42,.14);background:#F1F5F9;box-shadow:none}
+[data-theme="light"] .rm-opt-trial.is-used .rm-opt-head{color:#475569}
+[data-theme="light"] .rm-opt-trial.is-used .rm-opt-desc{color:#64748B}
+[data-theme="light"] .rm-opt-trial.is-used .rm-opt-price{color:#475569}
+[data-theme="light"] .rm-opt-trial.is-used .rm-opt-price small{color:#64748B}
+.rm-trial-banner{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:11px 14px;border-radius:12px;
+  font-size:16.5px;font-weight:900;line-height:1.4;color:#1B1303;word-break:keep-all;
+  background:linear-gradient(135deg,#FCD34D 0%,#F5B942 55%,#E39A1B 100%);
+  border:1px solid rgba(110,72,0,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 rgba(110,72,0,.55)}
+[data-theme="light"] .rm-trial-banner{border-color:rgba(146,64,14,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.75), 0 2px 0 rgba(146,64,14,.45)}
+@media (max-width:540px){ .rm-trial-banner{font-size:14.5px;padding:10px 12px} }
+
 @media (max-width:540px){
   .race-modal{padding:10px}
   .rm-card{width:100%;max-height:94vh;border-radius:18px}
@@ -5490,7 +5529,7 @@ body.sk-lock{overflow:hidden}
                 <div class="hero-stat"><span>선택 가능</span><strong>픽 1종</strong></div>
                 <div class="hero-stat"><span>체험 비용</span><strong>0원</strong></div>
               </div>
-              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다')">체험 신청 →</button></div>
+              <div class="hero-cta"><button class="btn btn-gold btn-sm" onclick="startDailyFreeTrial('kr')">체험 신청 →</button></div>
             </div>
           </div>
           <!-- 5. 퀀트 매니저 선발 대회 -->
@@ -5573,7 +5612,7 @@ body.sk-lock{overflow:hidden}
           </div>
         </div>
         <div class="plan-btns">
-          <button class="btn btn-gold btn-sm" onclick="demoToast('🎁 1일 무료 체험은 원하는 픽 1종 · 딱 1경주까지 제공됩니다')">1일 무료 체험 신청</button>
+          <button class="btn btn-gold btn-sm" onclick="startDailyFreeTrial('kr')">1일 무료 체험 신청</button>
           <button class="btn btn-dark btn-sm" onclick="demoToast('💳 구독은 4경주 기준이며, 1일 무료 체험은 딱 1경주까지 제공됩니다.')">구독 안내</button>
         </div>
       </div>
@@ -5720,7 +5759,7 @@ body.sk-lock{overflow:hidden}
           </div>
         </div>
         <div class="plan-btns">
-          <button class="btn btn-gold btn-sm" onclick="demoToast('🇯🇵 일경 AI 7일 무료 · 첫 구독 50% 할인')">런칭 혜택 받기</button>
+          <button class="btn btn-gold btn-sm" onclick="startDailyFreeTrial('jp')">🎁 1일 무료 체험 신청</button>
           <button class="btn btn-dark btn-sm" onclick="demoToast('💳 구독은 4경주 기준이며, 1일 무료 체험은 딱 1경주까지 제공됩니다.')">구독 안내</button>
         </div>
       </div>
@@ -8003,7 +8042,7 @@ const won = n => n.toLocaleString('ko-KR');
 var sb = null;
 var SUPA = window.SUPA || {
   ready: false, session: null, profile: null, isAdmin: false, allRacesUnlocked: false,
-  unlockedRaces: new Set(), unlockedManagers: new Set(), unlockedExperts: new Set(),
+  unlockedRaces: new Set(), unlockedManagers: new Set(), unlockedExperts: new Set(), dailyTrial: null,
   subscriptions: [], myLikes: new Set(), managerPicks: {}, expertPicks: {}, quantSlots: {}, quantMyPicks: {}, quantRaceDate: '', managerFollowerCounts: null, settings: {}, loungeRows: [],
   refreshAccess: async function(){} 
 };
@@ -8717,7 +8756,7 @@ function renderPublicRaces(){
   }
   if(grid) grid.innerHTML = list.map(race => {
     const tr = race.track || pubTrack;
-    const isTrial = isTrialRace(tr, race);
+    const isTrial = isTrialRace(tr, race) || isDailyTrialRace(race);
     const revealed = isRaceRevealed(tr, race);
     const isOpen = revealed;
     const openLabel = isTrial ? '무료 체험 공개' : '공개';
@@ -8775,9 +8814,14 @@ let raceModalLastFocus = null;
 
 function findRaceByNo(track, r){ return (RACES[track] || []).find(x => x.r === Number(r)) || null; }
 function isTrialRace(track, race){ if(!race) return false; if(race.trial === true) return true; if(race.trial === false) return false; return track === '서울' && race.r === 1; }
+/* 🎁 오늘(KST) 내가 받은 1일 무료 체험 경주인가 (redma_my_access.daily_trial) */
+function isDailyTrialRace(race){
+  const dt = (typeof SUPA !== 'undefined' && SUPA) ? SUPA.dailyTrial : null;
+  return !!(race && race.id != null && dt && Number(dt.race_id) === Number(race.id));
+}
 function isRaceRevealed(track, race){
   if(!race || !Array.isArray(race.ai) || race.ai.length !== 3) return false;
-  if(isTrialRace(track, race) || race.open === true) return true;
+  if(isTrialRace(track, race) || race.open === true || isDailyTrialRace(race)) return true;
   return !!(SUPA.allRacesUnlocked || (race.id && SUPA.unlockedRaces && SUPA.unlockedRaces.has(race.id)));
 }
 function raceHeadingHTML(track, race){
@@ -8815,6 +8859,40 @@ function passOptionsHTML(kind){
     '</label>';
   }).join('');
 }
+/* ===== 🎁 1일 무료 체험 카드 (레드마 AI · 일경 AI 공통 · 2026-12-26) =====
+   · 아직 안 받았으면: 누르면 startDailyFreeTrial(region) → RPC → 오늘 픽 1경주 자동 공개
+   · 오늘 이미 받았으면: '오늘 무료 체험 완료 (내일 경마일 재제공)' (1인 1일 1경주 · 지역 통합) */
+function raceModalRegion(track){ return JAPAN_TRACKS.some(t => t.name === track) ? 'jp' : 'kr'; }
+function dailyTrialUsedToday(){
+  const dt = (typeof SUPA !== 'undefined' && SUPA) ? SUPA.dailyTrial : null;
+  return !!(dt && String(dt.trial_date || '').slice(0, 10) === pubKstTodayKey());
+}
+function trialCardHTML(track){
+  const region = raceModalRegion(track);
+  if(dailyTrialUsedToday()){
+    const dt = SUPA.dailyTrial || {};
+    const where = dt.track ? (' · 오늘 경주: ' + escHTML(String(dt.track)) + ' ' + escHTML(String(dt.race_no)) + 'R') : '';
+    return '<div class="rm-opt rm-opt-trial is-used" aria-disabled="true" data-daily-trial="used">' +
+      '<span class="rm-radio rm-radio-gift" aria-hidden="true">🎁</span>' +
+      '<span class="rm-opt-main">' +
+        '<span class="rm-opt-head">🎁 1일 무료 체험</span>' +
+        '<span class="rm-opt-desc">오늘 무료 체험 완료 (내일 경마일 재제공)' + where + '</span>' +
+      '</span>' +
+      '<span class="rm-opt-price">0원<small>체험 완료</small></span>' +
+    '</div>';
+  }
+  const desc = (region === 'jp')
+    ? '올라와 있는 오늘 일경 AI 픽 중 1경주 자동 공개'
+    : '올라와 있는 오늘 픽 중 1경주 자동 공개';
+  return '<button type="button" class="rm-opt rm-opt-trial" id="rmTrialCard" data-daily-trial="available" data-region="' + region + '" onclick="startDailyFreeTrial(\'' + region + '\')">' +
+    '<span class="rm-radio rm-radio-gift" aria-hidden="true">🎁</span>' +
+    '<span class="rm-opt-main">' +
+      '<span class="rm-opt-head">🎁 1일 무료 체험 <span class="rm-badge trial">1인 1일 · 딱 1경주</span></span>' +
+      '<span class="rm-opt-desc">' + desc + '</span>' +
+    '</span>' +
+    '<span class="rm-opt-price">0원<small>무료 체험</small></span>' +
+  '</button>';
+}
 function raceModalSelectHTML(track, race){
   const opts = passOptionsHTML('race');
   return '<div class="rm-head">' +
@@ -8827,6 +8905,7 @@ function raceModalSelectHTML(track, race){
     '<div class="rm-body">' +
       '<div class="rm-sec-title">패스 선택</div>' +
       '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + opts + '</div>' +
+      trialCardHTML(track) +
       chgListHTML(race, {locked: true, track: track, r: race.r}) +
       '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
     '</div>' +
@@ -8950,13 +9029,15 @@ function managerFollowDoneHTML(m){
     '</div>';
 }
 function raceModalDetailHTML(track, race){
-  const trial = isTrialRace(track, race);
+  const daily = isDailyTrialRace(race);
+  const trial = isTrialRace(track, race) || daily;
   const eyebrow = trial ? 'FREE TRIAL · 1일 무료 체험 · 딱 1경주' : 'RACE DETAIL · 구독 공개';
   const next = pubFindRace(track, race.r + 1);
   const nextHtml = next
     ? '<div class="rm-next"><span>다음 경주: <b>' + track + ' ' + next.r + 'R</b> · ' + next.time + ' · ' + next.dist + ' · ' + next.grade + '</span><button type="button" class="btn btn-gold btn-sm" onclick="raceModalNextRace()">다음 경주 보러 가기 →</button></div>'
     : '<div class="rm-next"><span>오늘 <b>' + track + '</b> 경주가 모두 끝났습니다. 다른 지역 경마장을 확인해 보세요.</span><button type="button" class="btn btn-dark btn-sm" onclick="closeRaceModal()">닫기</button></div>';
   return '<div class="rm-head">' +
+      (daily ? '<div class="rm-trial-banner" role="status">🎁 오늘의 1일 무료 체험 경주가 열렸어요! (1인 1일 1경주)</div>' : '') +
       '<div class="rm-eyebrow"><span class="dot"></span>' + eyebrow + '</div>' +
       '<div class="rm-race" id="rmHeading">' + raceHeadingHTML(track, race) + '</div>' +
       '<div class="rm-title">' + race.title + '</div>' +
@@ -9020,7 +9101,7 @@ function openRaceModal(track, race){
   raceModalRace = race;
   raceModalPassId = 'p5';
   /* 🗂️ 확정(종료) 경주는 구매·패스 선택 불가 — 목록에서 숨겨지므로 정상 흐름에선 열리지 않지만 방어 */
-  raceModalStep = pubRaceIsDone(race) ? 'closed' : (isRaceRevealed(track, race) ? 'detail' : 'select');
+  raceModalStep = (pubRaceIsDone(race) && !isDailyTrialRace(race)) ? 'closed' : (isRaceRevealed(track, race) ? 'detail' : 'select');
   raceModalLastFocus = document.activeElement;
   raceModalOpen = true;
   renderRaceModal();
@@ -9668,7 +9749,8 @@ function renderJapanRaces(){
   }
   if(grid) grid.innerHTML = races.map(race => {
     const revealed = isRaceRevealed(japanTrack, race);
-    return raceCardHTML(japanTrack, race, {isOpen: revealed, clickable: true, openLabel: '공개'});
+    const isTrial = isTrialRace(japanTrack, race) || isDailyTrialRace(race);
+    return raceCardHTML(japanTrack, race, {isOpen: revealed, trial: isTrial, clickable: true, openLabel: isTrial ? '무료 체험 공개' : '공개'});
   }).join('');
 }
 function selectJapanTrack(name){
@@ -15006,6 +15088,7 @@ async function supaRefreshAccess(){
   if(!SUPA.session){
     SUPA.isAdmin = false; SUPA.profile = null; SUPA.subscriptions = [];
     SUPA.allRacesUnlocked = false;
+    SUPA.dailyTrial = null;
     SUPA.unlockedRaces = new Set(); SUPA.unlockedManagers = new Set(); SUPA.unlockedExperts = new Set();
     SUPA.managerPicks = {}; SUPA.expertPicks = {}; SUPA.myLikes = new Set(); SUPA.myReports = new Set();
     try{
@@ -15026,6 +15109,7 @@ async function supaRefreshAccess(){
     SUPA.unlockedManagers = new Set(acc.unlocked_managers || []);
     SUPA.unlockedExperts = new Set((acc.unlocked_experts || []).map(String));
     SUPA.subscriptions = acc.subscriptions || [];
+    SUPA.dailyTrial = acc.daily_trial || null;
     SUPA.managerPicks = {}; (mpRes.data || []).forEach(x => { SUPA.managerPicks[x.manager_id] = x.pick_nums; });
     SUPA.expertPicks = {}; (epRes.data || []).forEach(x => { SUPA.expertPicks[String(x.expert_id)] = x.pick_text; });
     supaApplyPicksToRaces(supaPickMapFromRows(pickRes.data));
@@ -15039,6 +15123,69 @@ async function supaRefreshAccess(){
   await supaLoadQuantSlots();
   supaUpdateHeaderBtn();
   updateRaceDemoResetBtn();
+}
+
+/* ===== 🎁 1일 무료 체험 자동 지급 (2026-12-26 · 1인 1일 딱 1경주 · 0원) =====
+   경주 모달 3번째 카드 · 히어로 4번 슬라이드 · 이용권 줄 CTA 가 모두 이 한 곳으로 모인다.
+   redma_claim_daily_trial(p_region='kr'|'jp') → 오늘 올라온 픽 중 1경주 자동 배정(또는 오늘 이미 받은 경주)
+   → 그 경주의 상세 모달(실제 AI 픽 + 금색 배너)이 바로 열린다. */
+let dailyTrialBusy = false;
+function dailyTrialNoPicksMsg(region){
+  return region === 'jp'
+    ? '오늘 등록된 일경 AI 픽이 아직 없습니다. 픽 등록 후 무료 체험을 이용하실 수 있어요!'
+    : '오늘 등록된 레드마 AI 픽이 아직 없습니다. 픽 등록 후 무료 체험을 이용하실 수 있어요!';
+}
+async function startDailyFreeTrial(region){
+  region = (region === 'jp') ? 'jp' : 'kr';
+  if(dailyTrialBusy) return;
+  if(typeof SUPA === 'undefined' || !SUPA.session || !sb){
+    window.dailyTrialPending = region;
+    if(typeof raceModalOpen !== 'undefined' && raceModalOpen) closeRaceModal();
+    openAuth('login', '🎁 1일 무료 체험은 로그인 후 바로 받을 수 있습니다.');
+    return;
+  }
+  dailyTrialBusy = true;
+  try{
+    const { data, error } = await sb.rpc('redma_claim_daily_trial', { p_region: region });
+    if(error) throw error;
+    const res = data || {};
+    if(res.no_picks_available){
+      if(typeof raceModalOpen !== 'undefined' && raceModalOpen) closeRaceModal();
+      demoToast(dailyTrialNoPicksMsg(region));
+      return;
+    }
+    if(!res.track || !res.race_no || !Array.isArray(res.ai_pick) || res.ai_pick.length !== 3){
+      if(typeof raceModalOpen !== 'undefined' && raceModalOpen) closeRaceModal();
+      demoToast('⚠️ 오늘 무료 체험 경주를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    const tr = String(res.track), rno = Number(res.race_no), pick = res.ai_pick.map(Number);
+    const resRegion = (res.region === 'jp') ? 'jp' : 'kr';
+    SUPA.dailyTrial = { race_id: res.race_id, track: tr, race_no: rno, region: resRegion, trial_date: res.trial_date };
+    /* ① 저장된 경주 행(RACES)에도 픽을 넣어 — 새로고침 없이 카드·상세가 바로 열리게 */
+    const baseRow = (RACES[tr] || []).find(x => x && Number(x.r) === rno) || null;
+    if(baseRow) baseRow.ai = pick.slice();
+    if(typeof pubResetRaceCache === 'function') pubResetRaceCache();
+    /* ② 그 서비스 화면 + 경마장(구장)으로 이동 */
+    try{ goView(resRegion === 'jp' ? 'japan' : 'redma'); }catch(e){}
+    if(resRegion === 'jp'){ try{ if(typeof selectJapanTrack === 'function') selectJapanTrack(tr); }catch(e){} }
+    else { try{ if(typeof setTrack === 'function') setTrack(tr); }catch(e){} }
+    /* ③ 경주 객체 확보 — 공개 목록(병합)에서 찾고, 없으면 RPC 값으로 최소 객체를 만든다 */
+    let race = (resRegion === 'jp') ? findRaceByNo(tr, rno) : pubFindRace(tr, rno);
+    if(!race || Number(race.id) !== Number(res.race_id)){
+      race = { id: res.race_id, r: rno, track: tr, time: res.start_time || '', dist: res.dist || '', grade: res.grade || '',
+               title: res.title || (tr + ' ' + rno + 'R'), conf: res.conf, status: 'soon', st: '', ai: null, open: false, trial: false };
+    }
+    race.ai = pick.slice();
+    try{ renderPublicRaces(); renderJapanRaces(); }catch(e2){ console.warn(e2); }
+    openRaceModal(tr, race);
+  }catch(e){
+    const msg = (e && e.message) ? e.message : String(e);
+    if(typeof raceModalOpen !== 'undefined' && raceModalOpen) closeRaceModal();
+    demoToast('⚠️ 무료 체험 실패: ' + (/not_authenticated/i.test(msg) ? '로그인 후 이용해 주세요.' : msg));
+  }finally{
+    dailyTrialBusy = false;
+  }
 }
 
 /* ---------- ADMIN 데이터 로드 ---------- */
@@ -15375,6 +15522,13 @@ async function authSubmit(){
     }
     if(authMsgOk && SUPA.session && _gatePendingView){
       closeAuth();   // 🔒 게이트에서 로그인 성공 — 원래 보려던 탭이 바로 열리도록 모달을 닫는다
+      return;
+    }
+    if(authMsgOk && SUPA.session && window.dailyTrialPending){
+      const _dtRegion = window.dailyTrialPending;
+      window.dailyTrialPending = null;
+      closeAuth();
+      setTimeout(function(){ try{ startDailyFreeTrial(_dtRegion); }catch(e){} }, 80);
       return;
     }
     renderAuth();
