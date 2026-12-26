@@ -4594,6 +4594,34 @@ body::before{
 .rk-prev-head b{font-size:16px;font-weight:900;color:var(--gold-2)}
 .rk-pending-wrap{margin-top:16px}
 @media (max-width:600px){.rk-daytab{font-size:13px;padding:9px 11px}.rk-daytab span{font-size:11.5px}}
+/* ===== 🔄 추천 마번 변경 이력 (T-10 재계산 · 관리자 수정) ===== */
+.rc-chg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding:6px 9px;border-radius:10px;font-size:13px;font-weight:800;line-height:1.45;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.10);color:#BAE6FD;word-break:keep-all}
+.rc-chg b{font-weight:900;color:#7DD3FC}
+.rc-chg .rc-chg-arrow{font-weight:900;color:#FCD34D}
+.rc-chg .rc-chg-rs{font-weight:700;color:#93C5FD;font-size:12.5px}
+.rc-chg.is-locked{border-color:rgba(148,163,184,.45);background:rgba(148,163,184,.10);color:#CBD5E1}
+[data-theme="light"] .rc-chg{border-color:rgba(3,105,161,.35);background:#EFF8FF;color:#0C4A6E}
+[data-theme="light"] .rc-chg b{color:#0369A1}
+[data-theme="light"] .rc-chg .rc-chg-arrow{color:#92400E}
+[data-theme="light"] .rc-chg .rc-chg-rs{color:#1D4ED8}
+[data-theme="light"] .rc-chg.is-locked{background:#F1F5F9;color:#475569;border-color:rgba(15,23,42,.18)}
+.chg-list{margin-top:12px;border-radius:12px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:11px 13px}
+.chg-list-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14.5px;font-weight:900;color:#BAE6FD;margin-bottom:7px}
+.chg-list-h small{font-weight:700;font-size:12.5px;color:#93C5FD}
+.chg-list ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.chg-list li{padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(56,189,248,.25);font-size:13.5px;font-weight:800;line-height:1.5;color:#DBEAFE;word-break:keep-all}
+.chg-list time{font-variant-numeric:tabular-nums;font-weight:900;color:#7DD3FC;margin-right:5px}
+.chg-list .chg-from{color:var(--muted);font-weight:800}
+.chg-list .chg-to{color:#FCD34D;font-weight:900}
+.chg-list .chg-arrow{font-weight:900;color:#FCD34D}
+.chg-list .chg-rs{display:block;margin-top:2px;font-weight:700;color:#93C5FD;font-size:12.5px}
+[data-theme="light"] .chg-list{background:#F0F9FF;border-color:rgba(3,105,161,.32)}
+[data-theme="light"] .chg-list-h{color:#0C4A6E}
+[data-theme="light"] .chg-list-h small{color:#0369A1}
+[data-theme="light"] .chg-list li{background:#FFFFFF;border-color:rgba(3,105,161,.22);color:#1E3A5F}
+[data-theme="light"] .chg-list time{color:#0369A1}
+[data-theme="light"] .chg-list .chg-to,[data-theme="light"] .chg-list .chg-arrow{color:#92400E}
+[data-theme="light"] .chg-list .chg-rs{color:#1D4ED8}
 </style>
 
 <script>
@@ -7903,6 +7931,71 @@ function pickMarkup(nums, conf, isOpen, openLabel){
     '</div>' +
     '</div>';
 }
+/* ===== 🔄 추천 마번 변경 이력 (T-10 재계산 · 관리자 수정) =====
+   · 경주에 실제 변경 기록이 있을 때만 표시한다(없으면 아무것도 그리지 않음 — 평소 화면 그대로).
+   · 데이터: race.change_log = [{ at, from:{win,second,third}, to:{win,second,third}, reason }]
+             또는 final_pick_at_t8.changed === true → base_pick → pick 1건을 이력으로 변환.
+   · 잠금 상태에서는 마번 없이 "🔄 T-10 변경 있음 (HH:MM)"만 보여 준다(유료 픽 유출 방지). */
+function chgTimeHM(at){
+  if(!at) return '';
+  var m = String(at).match(/(\d{1,2}):(\d{2})/);
+  return m ? (('0' + m[1]).slice(-2) + ':' + m[2]) : String(at).slice(0, 5);
+}
+function chgOneNo(v){
+  if(v === null || v === undefined || v === '') return null;
+  if(typeof v === 'number') return v;
+  if(typeof v === 'object' && v.chul_no !== null && v.chul_no !== undefined) return Number(v.chul_no);
+  var n = parseInt(String(v), 10);
+  return isNaN(n) ? null : n;
+}
+function chgNums(p){
+  if(!p) return '';
+  if(typeof p === 'number' || typeof p === 'string') return String(p);
+  var a = [chgOneNo(p.win), chgOneNo(p.second), chgOneNo(p.third)].filter(function(x){ return x !== null; });
+  return a.join('·');
+}
+function chgLogOf(obj, track, r){
+  if(!obj) return [];
+  var t = track || obj.track, rr = (r !== null && r !== undefined) ? r : obj.r;
+  if(Array.isArray(obj.change_log) && obj.change_log.length) return obj.change_log;
+  var fp = obj.final_pick_at_t8;
+  if(fp && typeof fp === 'object' && (fp.changed === true || Number(fp.change_count) > 0)){
+    var rs = Array.isArray(fp.change_reason) ? fp.change_reason : [];
+    return [{ at: fp.computed_at || '', from: fp.base_pick || {}, to: fp.pick || {}, reason: rs.join(' · ') || 'T-10 현장 체크 재계산' }];
+  }
+  return [];
+}
+function chgBadgeHTML(track, race, isOpen){
+  var log = chgLogOf(race, track, race && race.r);
+  if(!log.length) return '';
+  var latest = log[log.length - 1];
+  var hm = chgTimeHM(latest.at);
+  if(!isOpen){
+    return '<div class="rc-chg is-locked" title="T-10 현장 체크 재계산 등으로 추천 마번이 바뀐 이력이 있습니다. 마번은 구독 후 공개됩니다.">🔄 T-10 변경 있음' + (hm ? ' (' + escHTML(hm) + ')' : '') + '</div>';
+  }
+  var from = chgNums(latest.from), to = chgNums(latest.to);
+  var more = log.length > 1 ? (' <span class="rc-chg-rs">외 ' + (log.length - 1) + '건</span>') : '';
+  return '<div class="rc-chg" title="' + escHTML(latest.reason || '') + '">🔄 <b>T-10 변경</b>' + (hm ? ' ' + escHTML(hm) : '') +
+    (from && to ? (' · 기존 <b>' + escHTML(from) + '</b> <span class="rc-chg-arrow">→</span> 변경 <b>' + escHTML(to) + '</b>') : '') + more + '</div>';
+}
+function chgListHTML(obj, opts){
+  opts = opts || {};
+  var log = chgLogOf(obj, opts.track, opts.r);
+  if(!log.length) return '';
+  var locked = !!opts.locked;
+  var h = '<div class="chg-list" role="note" aria-label="추천 마번 변경 이력"><div class="chg-list-h">🔄 변경 이력 <small>시각 · 기존 → 변경 · 사유</small></div><ol>';
+  log.forEach(function(x){
+    var hm = chgTimeHM(x.at) || '—';
+    if(locked){
+      h += '<li><time>' + escHTML(hm) + '</time>🔄 T-10 변경 있음 <span class="chg-rs">마번은 구독 후 공개됩니다.</span></li>';
+      return;
+    }
+    var from = chgNums(x.from), to = chgNums(x.to);
+    h += '<li><time>' + escHTML(hm) + '</time>기존 <span class="chg-from">' + escHTML(from || '—') + '</span> <span class="chg-arrow">→</span> 변경 <span class="chg-to">' + escHTML(to || '—') + '</span>' +
+      (x.reason ? '<span class="chg-rs">사유 · ' + escHTML(x.reason) + '</span>' : '') + '</li>';
+  });
+  return h + '</ol></div>';
+}
 function raceCardHTML(track, race, opts){
   opts = opts || {};
   const stCls = race.status === 'done' ? 'st-done' : race.status === 'live' ? 'st-live' : 'st-soon';
@@ -7926,6 +8019,7 @@ function raceCardHTML(track, race, opts){
     '<div class="rc-info"><b>' + race.time + '</b><span class="sep">·</span><span>' + race.dist + '</span><span class="sep">·</span><span>' + race.grade + '</span>' + rcCdHTML(race) + '</div>' +
     '<div class="rc-title">' + race.title + '</div>' +
     pickMarkup(race.ai, race.conf, isOpen, openLabel) +
+    chgBadgeHTML(track, race, isOpen) +
     '<div class="rc-conf"><span>AI 신뢰도</span><span class="bar"><i style="width:' + (race.conf || 0) + '%"></i></span><b>' + pubRaceConfText(race) + '</b></div>' +
   '</article>';
 }
@@ -8085,6 +8179,7 @@ function raceModalSelectHTML(track, race){
     '<div class="rm-body">' +
       '<div class="rm-sec-title">패스 선택</div>' +
       '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + opts + '</div>' +
+      chgListHTML(race, {locked: true, track: track, r: race.r}) +
       '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
     '</div>' +
     '<div class="rm-replay-rules" id="rmReplayRules"' + (raceModalPassId === 'p5' ? '' : ' hidden') + '>' +
@@ -8226,6 +8321,7 @@ function raceModalDetailHTML(track, race){
         '<div class="rm-pick-nums">' + race.ai.map(n => '<span>' + n + '</span>').join('<span class="dot">·</span>') + '</div>' +
         '<div class="rm-pick-sub">AI 신뢰도 ' + pubRaceConfText(race) + ' · 1순위 ' + race.ai[0] + '번</div>' +
       '</div>' +
+      chgListHTML(race, {locked: false, track: track, r: race.r}) +
       '<div class="rm-flow"><div class="rm-sec-title">경주 전개 요약</div><p>' + raceFlowSummary(race) + '</p></div>' +
       nextHtml +
     '</div>' +
@@ -12995,6 +13091,8 @@ function aibPipeSummaryHTML(r, e){
   if(fp && fp.computed_at){
     h += '<div class="ab-t8-meta">⏱ 재계산 ' + escHTML(String(fp.calc_ms === null || fp.calc_ms === undefined ? '—' : fp.calc_ms)) + 'ms · ' + escHTML(aibFmtKST(fp.computed_at)) + ' · final_pick_at_t8 ' + (missing ? '기본 픽' : (fp.changed ? '교체 반영' : '유지')) + '</div>';
   }
+  var chgLog = chgLogOf(e);
+  if(chgLog.length) h += chgListHTML(e, {locked: false});
   return h + '</div>';
 }
 function aibPipeRefresh(){
