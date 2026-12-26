@@ -4920,9 +4920,65 @@ body::before{
 .pr-warn{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:#FCD34D;padding:2px 7px;border-radius:7px;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.50);white-space:nowrap}
 [data-theme="light"] .pr-warn{color:#92400E;background:#FEF3C7;border-color:rgba(180,83,9,.40)}
 .pr-src{flex-basis:100%;font-size:12px;font-weight:600;color:var(--dim);padding-left:2px;line-height:1.4}
+
+/* 말별 상세 선정 근거 카드 (redma_consensus_YYYYMMDD.json 실데이터) */
+.pr-details{flex-basis:100%;width:100%;min-width:0;margin-top:4px;padding-top:10px;border-top:1px dashed rgba(245,185,66,.28);display:flex;flex-direction:column;gap:9px}
+[data-theme="light"] .pr-details{border-top-color:rgba(180,83,9,.25)}
+.pr-race-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.pr-race-title{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:900;color:var(--gold-2);padding:3px 9px;border-radius:999px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.42);white-space:nowrap}
+[data-theme="light"] .pr-race-title{color:#92400E;background:#FFF3D1;border-color:rgba(180,83,9,.35)}
+.pr-race-i{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap}
+.pr-race-i b{color:var(--text);font-weight:900;font-variant-numeric:tabular-nums}
+[data-theme="light"] .pr-race-i{background:#FFFFFF;border-color:rgba(15,23,42,.12)}
+.pr-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.pr-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px 13px 13px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.045);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+[data-theme="light"] .pr-card{background:#FFFFFF;border-color:rgba(15,23,42,.12);box-shadow:0 1px 0 rgba(15,23,42,.04),0 2px 6px rgba(15,23,42,.04)}
+.pr-card.r1{border-color:rgba(245,185,66,.55)}
+.pr-card.r2{border-color:rgba(203,213,225,.42)}
+.pr-card.r3{border-color:rgba(251,146,60,.45)}
+[data-theme="light"] .pr-card.r1{border-color:rgba(180,83,9,.45)}
+[data-theme="light"] .pr-card.r2{border-color:rgba(100,116,139,.35)}
+[data-theme="light"] .pr-card.r3{border-color:rgba(194,65,12,.35)}
+.pr-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
+.pr-card-rk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:900;flex:0 0 24px;background:rgba(148,163,184,.28);color:#E2E8F0}
+.pr-card.r1 .pr-card-rk{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303}
+.pr-card.r2 .pr-card-rk{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:#0F172A}
+.pr-card.r3 .pr-card-rk{background:linear-gradient(135deg,#FDBA74,#C2410C);color:#FFF7ED}
+[data-theme="light"] .pr-card-rk{background:#E2E8F0;color:#334155}
+[data-theme="light"] .pr-card.r1 .pr-card-rk{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303}
+[data-theme="light"] .pr-card.r2 .pr-card-rk{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:#0F172A}
+[data-theme="light"] .pr-card.r3 .pr-card-rk{background:linear-gradient(135deg,#FDBA74,#C2410C);color:#FFF7ED}
+.pr-card-no{font-size:15px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-card-name{font-size:16.5px;font-weight:900;color:var(--text);line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.pr-card-prob{margin-left:auto;font-size:15.5px;font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-theme="light"] .pr-card-prob{color:#92400E}
+.pr-card .pr-new{font-size:12.5px;padding:2px 6px}
+.pr-card-sub{font-size:13px;font-weight:700;color:var(--dim);line-height:1.3}
+.pr-card-sum{font-size:14px;font-weight:800;line-height:1.5;color:var(--text);padding:7px 10px;border-radius:9px;background:rgba(245,185,66,.11);border-left:3px solid var(--gold-2);overflow-wrap:anywhere}
+[data-theme="light"] .pr-card-sum{background:#FFF8E6;border-left-color:#D99A1F}
+.pr-facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.pr-facts li{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;line-height:1.45;min-width:0}
+.pr-fk{flex:0 0 76px;font-weight:800;color:var(--dim);white-space:nowrap}
+.pr-fv{flex:1 1 auto;min-width:0;font-weight:700;color:var(--text);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pr-rd{font-weight:900;margin-left:2px}
+.pr-rd.up{color:#86EFAC}
+.pr-rd.down{color:#FCA5A5}
+.pr-rd.flat{color:var(--dim)}
+[data-theme="light"] .pr-rd.up{color:#15803D}
+[data-theme="light"] .pr-rd.down{color:#B91C1C}
+.pr-jkchg{display:inline-flex;align-items:center;margin-left:5px;padding:1px 6px;border-radius:6px;font-size:12.5px;font-weight:800;background:rgba(96,165,250,.18);border:1px solid rgba(96,165,250,.45);color:#93C5FD;white-space:nowrap}
+[data-theme="light"] .pr-jkchg{background:#DBEAFE;border-color:rgba(29,78,216,.35);color:#1D4ED8}
+.pr-eqplus{color:#86EFAC;font-weight:900}
+.pr-eqminus{color:#FCA5A5;font-weight:900}
+[data-theme="light"] .pr-eqplus{color:#15803D}
+[data-theme="light"] .pr-eqminus{color:#B91C1C}
+@media (max-width:899px){
+  .pr-cards{grid-template-columns:1fr}
+}
 @media (max-width:760px){
   .pr-block{width:100%}
   .pr-src{font-size:11.5px}
+  .pr-fk{flex-basis:68px}
 }
 </style>
 
@@ -11151,6 +11207,7 @@ function renderAdminPicks(){
    · 상단 💡 전체 이유 펴기/접기 → 지금 보이는 경주 줄 전체를 한 번에 펴거나 접는다. */
 let pickReasonOpen = {};   // key(track:r) → true
 let pickReasonDoc = { loading: false, rows: null, error: null };
+let pickReasonConsCache = {};   // dateKey(YYYYMMDD) → { loading, data, error } (redma_consensus_YYYYMMDD.json)
 
 function pickReasonKey(track, race){ return String(track) + ':' + String(race ? race.r : ''); }
 function pickReasonResetOpen(){ pickReasonOpen = {}; }
@@ -11231,6 +11288,304 @@ function pickReasonPct(v){
   var n = aibNum(v);
   return n === null ? '—' : aibTrim(n, 1) + '%';
 }
+/* ---------- 말별 상세 선정 근거 (redma_consensus_YYYYMMDD.json · 실데이터만) ---------- */
+function pickReasonDateKey(race){
+  var raw = (race && race.race_date) ? String(race.race_date) : '';
+  var m = raw.match(/(\d{4})\D?(\d{2})\D?(\d{2})/);
+  if(m) return m[1] + m[2] + m[3];
+  return String(pickTodayKey()).replace(/-/g, '');
+}
+function pickReasonConsState(dateKey){
+  if(!dateKey) return null;
+  var st = pickReasonConsCache[dateKey];
+  if(!st) st = pickReasonConsCache[dateKey] = { loading: false, data: null, error: null };
+  if(!st.loading && !st.data && !st.error){
+    st.loading = true;
+    fetch('data/redma_consensus_' + dateKey + '.json')
+      .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function(json){ st.data = json; st.loading = false; })
+      .catch(function(err){ st.error = (err && err.message) ? err.message : String(err); st.loading = false; })
+      .then(function(){ if(typeof pickReasonRefreshOpen === 'function') pickReasonRefreshOpen(); });
+  }
+  return st;
+}
+function pickReasonFindConsRace(cons, track, race){
+  if(!cons || !Array.isArray(cons.races) || !race) return null;
+  var no = Number(race.r);
+  for(var i = 0; i < cons.races.length; i++){
+    var cr = cons.races[i] || {};
+    if(Number(cr.rc_no) === no && String(cr.meet) === String(track)) return cr;
+  }
+  if(race.meet_code !== undefined && race.meet_code !== null){
+    for(var j = 0; j < cons.races.length; j++){
+      var cr2 = cons.races[j] || {};
+      if(Number(cr2.rc_no) === no && String(cr2.meet_code) === String(race.meet_code)) return cr2;
+    }
+  }
+  return null;
+}
+function pickReasonFindConsHorse(crace, hr){
+  if(!crace || !Array.isArray(crace.horses) || !hr) return null;
+  var no = Number(hr.chul_no);
+  if(!isFinite(no)) return null;
+  for(var i = 0; i < crace.horses.length; i++){
+    var h = crace.horses[i] || {};
+    if(Number(h.chul_no) !== no) continue;
+    var a = String(hr.hr_name || '').replace(/\s+/g, '');
+    var b = String(h.hr_name || '').replace(/\s+/g, '');
+    if(a && b && a !== b) return null;
+    return h;
+  }
+  return null;
+}
+function prSigned(v, maxD){
+  var n = aibNum(v);
+  if(n === null) return '';
+  if(n === 0) return '0';
+  var s = aibTrim(Math.abs(n), maxD === undefined ? 1 : maxD);
+  return (n > 0 ? '+' : '−') + s;
+}
+function pickReasonHorseSummary(hc, hr, isNew){
+  var items = [];
+  function add(score, text){ if(text) items.push({ s: score, t: text }); }
+  if(hc){
+    var an = aibNum(hc.agree_n), am = aibNum(hc.agree_m), ap = aibNum(hc.agree_pct), cr = aibNum(hc.cons_rank);
+    if(an !== null && am !== null && am > 0){
+      var ct = '예상지 ' + aibTrim(an, 0) + '/' + aibTrim(am, 0) + '곳 일치' + (cr !== null ? ' (합의 ' + aibTrim(cr, 0) + '위)' : '');
+      var strong = (ap !== null && ap >= 50) || (cr !== null && cr <= 3);
+      add(strong ? 100 + (ap || 0) : 30, ct);
+    }
+  }
+  if(isNew) add(105, '신마(이력 없음)');
+  if(hc){
+    var ords = Array.isArray(hc.recent_ord) ? hc.recent_ord : [];
+    var rr = aibNum(hc.recent_rate);
+    if(ords.length){
+      if(aibNum(ords[0]) === 1) add(115, '최근 우승');
+      else if(rr !== null && rr >= 100) add(95, '최근 3착률 100%');
+      else if(rr !== null && rr >= 50) add(85, '최근 3착률 ' + aibTrim(rr, 1) + '%');
+      else add(40, '최근 ' + ords.length + '전 ' + ords.map(function(o){ return aibTrim(o, 0); }).join('·') + '위');
+    } else if(hr){
+      var rp = aibNum(hr.recent_place_rate_pct);
+      if(rp !== null) add(rp >= 100 ? 95 : (rp >= 50 ? 85 : 40), '최근 3착률 ' + aibTrim(rp, 1) + '%');
+    }
+    var rating = aibNum(hc.rating), rd = aibNum(hc.rating_delta);
+    if(rating !== null){
+      if(rd !== null && rd > 0) add(80, '레이팅 ' + aibTrim(rating, 1) + '(+' + aibTrim(rd, 1) + ') 상승세');
+      else add(50, '레이팅 ' + aibTrim(rating, 1) + (rd !== null && rd !== 0 ? '(' + prSigned(rd, 1) + ')' : ''));
+    }
+    if(hc.jk_change && hc.jk_change.from && hc.jk_change.to) add(70, '기수 교체(' + hc.jk_change.from + '→' + hc.jk_change.to + ')');
+    var st = aibNum(hc.starts), wn = aibNum(hc.wins), sc = aibNum(hc.seconds), th = aibNum(hc.thirds);
+    if(st !== null && st > 0){
+      if(wn !== null && wn > 0) add(75, '통산 ' + aibTrim(st, 0) + '전 ' + aibTrim(wn, 0) + '승');
+      else if((sc || 0) > 0 || (th || 0) > 0){
+        var pl = [];
+        if((sc || 0) > 0) pl.push('2착 ' + aibTrim(sc, 0));
+        if((th || 0) > 0) pl.push('3착 ' + aibTrim(th, 0));
+        add(55, '통산 ' + aibTrim(st, 0) + '전 ' + pl.join('·'));
+      }
+    }
+    var tg = aibNum(hc.trng_tcnt);
+    if(tg !== null && tg > 0) add(45, '조교 ' + aibTrim(tg, 0) + '회');
+    var ep = Array.isArray(hc.equip_plus) ? hc.equip_plus.filter(Boolean) : [];
+    var em = Array.isArray(hc.equip_minus) ? hc.equip_minus.filter(Boolean) : [];
+    if(ep.length || em.length){
+      var eqs = [];
+      if(ep.length) eqs.push(ep.join('·') + ' 신규 장착');
+      if(em.length) eqs.push(em.join('·') + ' 해제');
+      add(35, eqs.join(' · '));
+    }
+  } else if(hr){
+    if(!isNew){
+      var wr = aibNum(hr.win_rate_pct);
+      if(wr !== null && wr > 0) add(75, '통산 승률 ' + aibTrim(wr, 1) + '%');
+      var jw = aibNum(hr.jockey_win_rate_pct);
+      if(jw !== null) add(45, '기수 승률 ' + aibTrim(jw, 1) + '%');
+    }
+  }
+  items.sort(function(a, b){ return b.s - a.s; });
+  var seen = {}, out = [];
+  for(var i = 0; i < items.length && out.length < 3; i++){
+    if(seen[items[i].t]) continue;
+    seen[items[i].t] = 1;
+    out.push(items[i].t);
+  }
+  return out.join(' · ');
+}
+function pickReasonHorseCardHTML(hr, rank, hc){
+  hr = hr || {};
+  var no = (hr.chul_no !== undefined && hr.chul_no !== null) ? hr.chul_no : (hc ? hc.chul_no : null);
+  var name = (hc && hc.hr_name) ? hc.hr_name : (hr.hr_name || '—');
+  var prob = aibNum(hr.prob_pct);
+  var starts = hc ? aibNum(hc.starts) : null;
+  var liveStarts = aibNum(hr.starts_n);
+  var liveNoHist = !hc && (hr.starts_n === null || hr.starts_n === undefined);
+  var isNew = (starts !== null) ? (starts === 0) : (liveStarts !== null ? liveStarts === 0 : liveNoHist);
+  var sub = '';
+  if(hc){
+    var meta = [];
+    if(hc.sex) meta.push(String(hc.sex));
+    var age = aibNum(hc.age);
+    if(age !== null) meta.push(aibTrim(age, 0) + '세');
+    sub = meta.join(' · ');
+  }
+  var facts = [];
+  function fact(k, v){ if(v) facts.push('<li><span class="pr-fk">' + escHTML(k) + '</span><span class="pr-fv">' + v + '</span></li>'); }
+
+  /* 통산 전적 */
+  if(hc && starts !== null){
+    if(starts === 0){
+      fact('통산 전적', '출전 이력 없음 (신마)');
+    } else {
+      var wins = aibNum(hc.wins) || 0, sec = aibNum(hc.seconds) || 0, thi = aibNum(hc.thirds) || 0;
+      fact('통산 전적', escHTML(aibTrim(starts, 0) + '전 ' + wins + '승 · 2착 ' + sec + ' · 3착 ' + thi));
+    }
+  } else if(liveStarts !== null){
+    if(liveStarts === 0) fact('통산 전적', '출전 이력 없음 (신마)');
+    else {
+      var wr = aibNum(hr.win_rate_pct);
+      fact('통산 전적', escHTML(aibTrim(liveStarts, 0) + '전' + (wr !== null ? ' · 승률 ' + aibTrim(wr, 1) + '%' : '')));
+    }
+  } else if(liveNoHist){
+    fact('통산 전적', '출전 이력 없음 (신마)');
+  }
+
+  /* 최근 성적 */
+  if(hc && Array.isArray(hc.recent_ord) && hc.recent_ord.length){
+    var ords = hc.recent_ord.map(function(o){ return aibTrim(o, 0); });
+    var rr = aibNum(hc.recent_rate);
+    fact('최근 성적', escHTML('최근 ' + ords.length + '전 ' + ords.join('·') + '위' + (rr !== null ? ' · 3착률 ' + aibTrim(rr, 1) + '%' : '')));
+  } else if(!hc && aibNum(hr.recent_place_rate_pct) !== null){
+    fact('최근 성적', escHTML('최근 3착률 ' + aibTrim(hr.recent_place_rate_pct, 1) + '%'));
+  }
+
+  /* 레이팅 */
+  if(hc && aibNum(hc.rating) !== null){
+    var rt = aibNum(hc.rating), rd = aibNum(hc.rating_delta);
+    var rtHtml = escHTML(aibTrim(rt, 1));
+    if(rd !== null){
+      var rc = rd > 0 ? 'up' : (rd < 0 ? 'down' : 'flat');
+      rtHtml += '<span class="pr-rd ' + rc + '">(' + escHTML(prSigned(rd, 1)) + ')</span>';
+    }
+    fact('레이팅', rtHtml);
+  }
+
+  /* 기수 · 조교사 */
+  if(hc && (hc.jk_name || hc.tr_name)){
+    var jt = escHTML(hc.jk_name || '—');
+    var jr = aibNum(hc.jk_reduce);
+    if(jr !== null && jr !== 0) jt += ' <span class="pr-card-sub">' + escHTML(prSigned(jr, 1) + 'kg') + '</span>';
+    if(hc.jk_change){
+      var jc = hc.jk_change;
+      var jcTxt = '';
+      if(jc && typeof jc === 'object'){
+        if(jc.from && jc.to) jcTxt = ' (' + jc.from + '→' + jc.to + ')';
+      } else if(typeof jc === 'string' && jc) jcTxt = ' (' + jc + ')';
+      jt += '<span class="pr-jkchg">기수 교체' + escHTML(jcTxt) + '</span>';
+    }
+    if(hc.tr_name) jt += ' · 조교사 ' + escHTML(hc.tr_name);
+    fact('기수·조교사', jt);
+  } else if(hr.jk_name || hr.tr_name){
+    var lt = escHTML(hr.jk_name || '—');
+    if(hr.tr_name) lt += ' · 조교사 ' + escHTML(hr.tr_name);
+    fact('기수·조교사', lt);
+  }
+
+  /* 부담중량 */
+  if(hc && aibNum(hc.budam_w) !== null){
+    fact('부담중량', escHTML(aibTrim(hc.budam_w, 1) + 'kg' + (hc.budam_star ? '*' : '')));
+  }
+
+  /* 조교 */
+  if(hc && aibNum(hc.trng_tcnt) !== null && aibNum(hc.trng_tcnt) > 0){
+    fact('조교', escHTML(aibTrim(hc.trng_tcnt, 0) + '회'));
+  }
+
+  /* 예상지 합의율 */
+  if(hc && aibNum(hc.agree_n) !== null && aibNum(hc.agree_m) !== null){
+    var an = aibNum(hc.agree_n), am = aibNum(hc.agree_m), ap = aibNum(hc.agree_pct), crk = aibNum(hc.cons_rank);
+    var agTxt = aibTrim(an, 0) + '/' + aibTrim(am, 0) + '곳 일치';
+    if(ap !== null) agTxt += ' · ' + aibTrim(ap, 1) + '%';
+    if(crk !== null) agTxt += ' · 합의 ' + aibTrim(crk, 0) + '위';
+    fact('예상지 합의', escHTML(agTxt));
+  }
+
+  /* 장구 변경 */
+  if(hc){
+    var ep = Array.isArray(hc.equip_plus) ? hc.equip_plus.filter(Boolean) : [];
+    var em = Array.isArray(hc.equip_minus) ? hc.equip_minus.filter(Boolean) : [];
+    if(ep.length || em.length){
+      var eqParts = [];
+      if(ep.length) eqParts.push('<span class="pr-eqplus">+' + escHTML(ep.join('·')) + '</span> 장착');
+      if(em.length) eqParts.push('<span class="pr-eqminus">−' + escHTML(em.join('·')) + '</span> 해제');
+      fact('장구 변경', eqParts.join(' · '));
+    }
+  }
+
+  var summary = pickReasonHorseSummary(hc, hr, isNew);
+  var h = [];
+  h.push('<article class="pr-card r' + rank + '" data-chul="' + escHTML(no != null ? String(no) : '') + '">');
+  h.push('<div class="pr-card-head">' +
+    '<span class="pr-card-rk">' + rank + '</span>' +
+    '<span class="pr-card-no">' + escHTML(no != null ? String(no) : '—') + '번</span>' +
+    '<span class="pr-card-name">' + escHTML(name) + '</span>' +
+    (isNew ? '<span class="pr-new">신마</span>' : '') +
+    (prob !== null ? '<span class="pr-card-prob" title="AI 예측 승률">' + escHTML(aibTrim(prob, 1) + '%') + '</span>' : '') +
+    '</div>');
+  if(sub) h.push('<div class="pr-card-sub">' + escHTML(sub) + '</div>');
+  if(summary) h.push('<div class="pr-card-sum">' + escHTML(summary) + '</div>');
+  if(facts.length) h.push('<ul class="pr-facts">' + facts.join('') + '</ul>');
+  h.push('</article>');
+  return h.join('');
+}
+function pickReasonDetailsHTML(p, race, track){
+  var top = Array.isArray(p && p.top5) ? p.top5.slice(0, 3) : [];
+  var dateKey = pickReasonDateKey(race);
+  var st = pickReasonConsState(dateKey);
+  var cons = st && st.data ? st.data : null;
+  var crace = cons ? pickReasonFindConsRace(cons, track, race) : null;
+  if(!top.length && !crace) return '';
+  var h = [];
+  h.push('<div class="pr-details">');
+  if(crace){
+    var items = [];
+    var dist = aibNum(crace.rc_dist);
+    if(dist !== null) items.push('<span class="pr-race-i">거리 <b>' + escHTML(aibTrim(dist, 0) + 'm') + '</b></span>');
+    if(crace.grade) items.push('<span class="pr-race-i">등급 <b>' + escHTML(crace.grade) + '</b></span>');
+    var ne = aibNum(crace.n_entries);
+    if(ne !== null) items.push('<span class="pr-race-i">출전 <b>' + escHTML(aibTrim(ne, 0) + '두') + '</b></span>');
+    var nh = aibNum(crace.n_with_history), cov = aibNum(crace.coverage_pct);
+    if(nh !== null){
+      items.push('<span class="pr-race-i">이력 보유 <b>' + escHTML(aibTrim(nh, 0) + '두' + (cov !== null ? ' (' + aibTrim(cov, 1) + '%)' : '')) + '</b></span>');
+    } else if(cov !== null){
+      items.push('<span class="pr-race-i">이력 커버리지 <b>' + escHTML(aibTrim(cov, 1) + '%') + '</b></span>');
+    }
+    var w = crace.weather;
+    if(w && typeof w === 'object'){
+      var wt = [];
+      var tc = aibNum(w.temperature_c);
+      if(tc !== null) wt.push('기온 ' + aibTrim(tc, 1) + '℃');
+      var wm = aibNum(w.wind_ms);
+      if(wm !== null) wt.push('풍속 ' + aibTrim(wm, 1) + 'm/s');
+      var pm = aibNum(w.precip_mm);
+      if(pm !== null && pm > 0) wt.push('강수 ' + aibTrim(pm, 1) + 'mm');
+      if(wt.length) items.push('<span class="pr-race-i">날씨 <b>' + escHTML(wt.join(' · ')) + '</b></span>');
+    }
+    if(items.length){
+      h.push('<div class="pr-race-line"><span class="pr-race-title">🏇 경주 요약</span>' + items.join('') + '</div>');
+    }
+  }
+  if(top.length){
+    h.push('<div class="pr-cards">');
+    top.forEach(function(hr, i){
+      var hc = crace ? pickReasonFindConsHorse(crace, hr) : null;
+      h.push(pickReasonHorseCardHTML(hr, i + 1, hc));
+    });
+    h.push('</div>');
+  }
+  h.push('</div>');
+  return h.join('');
+}
 function pickReasonRankChip(hr, rank){
   var isNew = (hr.starts_n === null || hr.starts_n === undefined);
   return '<span class="pr-rank r' + rank + '">' +
@@ -11293,7 +11648,8 @@ function pickReasonBodyHTML(race, track){
     warns.forEach(function(w){ h.push('<span class="pr-warn">⚠️ ' + escHTML(w) + '</span>'); });
     h.push('</div>');
   }
-  h.push('<div class="pr-src">출처 · 레드마 AI v2 분석 실측 데이터(live_predictions) · 승률은 AI 예측 승률(%)</div>');
+  h.push(pickReasonDetailsHTML(p, race, track));
+  h.push('<div class="pr-src">출처 · 레드마 AI v2 분석 실측 데이터(live_predictions) · 말별 상세 근거는 한국마사회 출전표·공개 예상 컨센서스 · 승률은 AI 예측 승률(%)</div>');
   h.push('</div>');
   return h.join('');
 }
