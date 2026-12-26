@@ -4766,6 +4766,267 @@ body::before{
 [data-theme="light"] .qp-open{color:#92400E}
 [data-theme="light"] .qp-wait{border-color:rgba(15,23,42,.26);background:#F8FAFC;color:#475569}
 </style><!-- /quantColStyle -->
+<style id="rcaiStyle">
+/* =====================================================================
+   🤖 실시간 상담AI — redmaai.com (스마트 FAQ 상담 + 관리자 문의 접수)
+   - 외부 API 키 0 · 비용 0 · 지어내는 데이터 0
+   - 라이트(기본)·다크 테마 공통, 모달(z 400/520)보다 아래(z 150)
+   ===================================================================== */
+#rcaiRoot{
+  position:fixed; right:14px; top:50%; width:64px; height:0; z-index:150;
+  pointer-events:none; text-align:left; line-height:1.5;
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+#rcaiRoot *{box-sizing:border-box}
+#rcaiRoot [hidden]{display:none!important}
+#rcaiRoot.rcai-off{display:none!important}
+#rcaiRoot button{font-family:inherit;margin:0;-webkit-appearance:none;appearance:none}
+
+/* ── 런처: 오른쪽 가운데 세로 알약 ── */
+.rcai-launch{
+  position:absolute; right:0; top:0; transform:translateY(-50%);
+  width:64px; min-height:160px; padding:10px 0 9px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  pointer-events:auto; cursor:pointer; color:#fff;
+  border:1px solid rgba(252,211,77,.78); border-radius:21px;
+  background:linear-gradient(180deg,#FF3D64 0%,#E11D48 52%,#9F1239 100%);
+  box-shadow:0 12px 30px rgba(225,29,72,.42), inset 0 1px 0 rgba(255,255,255,.34), 0 3px 0 rgba(107,14,36,.9);
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.rcai-launch:hover{transform:translateY(calc(-50% - 2px)); box-shadow:0 16px 36px rgba(225,29,72,.5), inset 0 1px 0 rgba(255,255,255,.4), 0 4px 0 rgba(107,14,36,.9); filter:brightness(1.04)}
+.rcai-launch:active{transform:translateY(-50%) scale(.97)}
+.rcai-launch:focus-visible{outline:3px solid var(--gold-2,#FCD34D); outline-offset:3px}
+.rcai-launch-ico{font-size:23px; line-height:1; pointer-events:none}
+.rcai-launch-txt{
+  writing-mode:vertical-rl; text-orientation:mixed;
+  font-size:14.5px; font-weight:900; letter-spacing:1.5px; line-height:1.08; white-space:nowrap;
+  text-shadow:0 1px 2px rgba(80,7,25,.45); pointer-events:none;
+}
+.rcai-launch-dot{
+  width:8px; height:8px; border-radius:50%; background:#4ADE80; pointer-events:none;
+  box-shadow:0 0 0 3px rgba(74,222,128,.26);
+  animation:rcaiPulse 2.2s ease-in-out infinite;
+}
+#rcaiRoot[data-open="true"] .rcai-launch{filter:brightness(.96); box-shadow:0 8px 20px rgba(225,29,72,.36), inset 0 2px 6px rgba(80,7,25,.35), 0 2px 0 rgba(107,14,36,.9)}
+
+/* ── 채팅 패널 (데스크톱: 런처 왼쪽, 세로 가운데) ── */
+.rcai-panel{
+  position:absolute; right:calc(100% + 10px); top:0; transform:translateY(-50%);
+  width:min(400px, calc(100vw - 124px)); height:min(684px, 84vh);
+  display:flex; flex-direction:column; overflow:hidden; pointer-events:auto;
+  border-radius:20px; border:1px solid var(--line-2,rgba(148,163,184,.26));
+  background:linear-gradient(180deg,#111A2C 0%,#0E1524 100%); color:var(--text,#F3F6FB);
+  box-shadow:0 26px 64px rgba(2,6,18,.62), 0 4px 14px rgba(2,6,18,.4);
+  animation:rcaiIn .18s ease-out;
+}
+[data-theme="light"] .rcai-panel{background:#FFFFFF; border-color:rgba(15,23,42,.16); box-shadow:0 26px 64px rgba(15,23,42,.22), 0 4px 14px rgba(15,23,42,.10)}
+
+/* 헤더 */
+.rcai-head{
+  flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:12px 12px 12px 14px;
+  background:linear-gradient(135deg,#E11D48 0%,#BE123C 56%,#881337 100%); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);
+}
+.rcai-head-ico{
+  flex:0 0 40px; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:22px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.32); box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.rcai-head-tx{flex:1 1 auto; min-width:0}
+.rcai-title{margin:0; font-size:19px; font-weight:900; letter-spacing:-.2px; line-height:1.25; color:#fff; text-shadow:0 1px 2px rgba(80,7,25,.35)}
+.rcai-status{margin:2px 0 0; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:rgba(255,255,255,.94); line-height:1.3}
+.rcai-dot{width:8px; height:8px; border-radius:50%; background:#4ADE80; box-shadow:0 0 0 3px rgba(74,222,128,.28); animation:rcaiPulse 2.2s ease-in-out infinite}
+.rcai-x{
+  flex:0 0 38px; width:38px; height:38px; border-radius:50%; cursor:pointer; color:#fff;
+  border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.14);
+  font-size:17px; font-weight:900; display:flex; align-items:center; justify-content:center;
+  transition:background .15s ease;
+}
+.rcai-x:hover{background:rgba(255,255,255,.28)}
+.rcai-x:focus-visible{outline:3px solid #FCD34D; outline-offset:2px}
+
+/* 대화 본문 */
+.rcai-body{
+  flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  padding:14px 14px 10px; display:flex; flex-direction:column; gap:11px;
+  background:transparent; scrollbar-width:thin;
+}
+[data-theme="light"] .rcai-body{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%)}
+.rcai-body::-webkit-scrollbar{width:8px}
+.rcai-body::-webkit-scrollbar-thumb{background:rgba(148,163,184,.32); border-radius:99px}
+[data-theme="light"] .rcai-body::-webkit-scrollbar-thumb{background:rgba(15,23,42,.18)}
+
+.rcai-msg{display:flex; gap:8px; align-items:flex-start; max-width:100%}
+.rcai-msg-me{justify-content:flex-end}
+.rcai-av{
+  flex:0 0 30px; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:16px; background:var(--red-soft,rgba(225,29,72,.14)); border:1px solid var(--line-2,rgba(148,163,184,.26));
+}
+.rcai-bub{
+  max-width:calc(100% - 38px); padding:11px 13px; border-radius:4px 16px 16px 16px;
+  background:var(--panel-3,#17233A); border:1px solid var(--line,rgba(148,163,184,.14));
+  color:var(--text,#F3F6FB); font-size:15px; line-height:1.58; word-break:keep-all; overflow-wrap:anywhere;
+}
+[data-theme="light"] .rcai-bub{background:#F1F5F9; border-color:rgba(15,23,42,.10); color:#0F172A}
+.rcai-bub-me{
+  max-width:84%; padding:9px 13px; border:none; border-radius:16px 4px 16px 16px;
+  background:linear-gradient(135deg,#E11D48,#BE123C); color:#fff; font-weight:800; font-size:15px;
+  box-shadow:0 6px 14px rgba(225,29,72,.26);
+}
+
+/* 답변 타이포그래피 */
+.rcai-ans-h{font-size:16.5px; font-weight:900; letter-spacing:-.2px; margin:0 0 7px; color:var(--text,#F3F6FB)}
+[data-theme="light"] .rcai-ans-h{color:#0F172A}
+.rcai-sec + .rcai-sep{height:1px; margin:12px 0; background:var(--line-2,rgba(148,163,184,.26)); border:0}
+.rcai-ans p{margin:0 0 7px}
+.rcai-ans p:last-child{margin-bottom:0}
+.rcai-list{margin:3px 0 6px; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+.rcai-list li{position:relative; padding-left:14px}
+.rcai-list li::before{content:""; position:absolute; left:1px; top:.64em; width:6px; height:6px; border-radius:50%; background:var(--red-b,#FF3D64)}
+[data-theme="light"] .rcai-list li::before{background:#E11D48}
+.rcai-ans b{font-weight:800}
+.rcai-hi{color:#FF6B8A; font-weight:900; white-space:nowrap}
+[data-theme="light"] .rcai-hi{color:#BE123C}
+.rcai-note{
+  margin-top:9px!important; padding:8px 10px; border-radius:10px; font-size:13.5px; line-height:1.5;
+  background:rgba(245,185,66,.12); border:1px solid rgba(245,185,66,.34); color:var(--text,#F3F6FB);
+}
+[data-theme="light"] .rcai-note{background:#FFF8E6; border-color:rgba(180,83,9,.28); color:#5B3A00}
+
+/* 이어서 보기 / 빠른 질문 칩 */
+.rcai-rel{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line-2,rgba(148,163,184,.26))}
+.rcai-relbtn{
+  font-size:13px; font-weight:800; padding:6px 10px; border-radius:999px; cursor:pointer; line-height:1.25;
+  border:1px solid var(--line-2,rgba(148,163,184,.26)); background:var(--panel-2,#121B2D); color:var(--text,#F3F6FB);
+  transition:border-color .15s ease, background .15s ease;
+}
+.rcai-relbtn:hover{border-color:var(--red-b,#FF3D64); background:var(--red-soft,rgba(225,29,72,.14))}
+[data-theme="light"] .rcai-relbtn{background:#FFFFFF; color:#0F172A; border-color:rgba(15,23,42,.2)}
+[data-theme="light"] .rcai-relbtn:hover{background:#FFF1F2; border-color:rgba(225,29,72,.5)}
+.rcai-quickwrap{display:flex; flex-wrap:wrap; gap:7px; padding-left:38px}
+.rcai-chip{
+  font-size:13.5px; font-weight:800; padding:8px 12px; border-radius:999px; cursor:pointer; line-height:1.2;
+  border:1px solid rgba(225,29,72,.42); background:var(--red-soft,rgba(225,29,72,.14)); color:var(--text,#F3F6FB);
+  transition:background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
+}
+.rcai-chip:hover{background:linear-gradient(135deg,#E11D48,#BE123C); color:#fff; border-color:rgba(190,18,60,.9)}
+.rcai-chip:active{transform:translateY(1px)}
+[data-theme="light"] .rcai-chip{background:#FFF1F2; color:#881337; border-color:rgba(225,29,72,.38)}
+[data-theme="light"] .rcai-chip:hover{background:linear-gradient(135deg,#E11D48,#BE123C); color:#fff}
+.rcai-chip:focus-visible,.rcai-relbtn:focus-visible{outline:2px solid var(--red-b,#FF3D64); outline-offset:2px}
+
+/* 타이핑 표시 */
+.rcai-typing{display:inline-flex; align-items:center; gap:4px; padding:3px 2px}
+.rcai-typing i{width:7px; height:7px; border-radius:50%; background:var(--dim,#93A4BA); animation:rcaiDot 1s infinite ease-in-out}
+.rcai-typing i:nth-child(2){animation-delay:.15s}
+.rcai-typing i:nth-child(3){animation-delay:.3s}
+
+/* 관리자 문의 접수 (실서버 저장 · public.redma_inquiries) */
+.rcai-inq{margin-top:10px; padding:12px; border-radius:14px; border:1px solid var(--line-2,rgba(148,163,184,.26)); background:var(--panel-2,#121B2D)}
+[data-theme="light"] .rcai-inq{background:#FFFFFF; border-color:rgba(15,23,42,.16)}
+.rcai-inq-top{display:flex; flex-wrap:wrap; gap:5px; align-items:center}
+.rcai-inq-badge, .rcai-inq-badge2{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:800; padding:3px 9px; border-radius:999px; line-height:1.3}
+.rcai-inq-badge{background:rgba(245,185,66,.14); border:1px solid rgba(245,185,66,.45); color:var(--gold,#F5B942)}
+[data-theme="light"] .rcai-inq-badge{color:#92400E; background:#FEF3C7; border-color:rgba(180,83,9,.36)}
+.rcai-inq-badge2{background:var(--panel-3,#17233A); border:1px solid var(--line-2,rgba(148,163,184,.26)); color:var(--muted,#BCC9DB)}
+[data-theme="light"] .rcai-inq-badge2{background:#F1F5F9; color:#475569; border-color:rgba(15,23,42,.14)}
+.rcai-inq-title{font-size:16px; font-weight:900; margin:8px 0 2px}
+.rcai-inq-desc{font-size:13.5px; color:var(--muted,#BCC9DB); margin:0 0 6px}
+[data-theme="light"] .rcai-inq-desc{color:#475569}
+.rcai-inq-lb{display:block; font-size:13.5px; font-weight:800; margin:9px 0 4px}
+.rcai-inq-lb span{font-weight:600; color:var(--dim,#93A4BA)}
+[data-theme="light"] .rcai-inq-lb span{color:#64748B}
+.rcai-inq-in, .rcai-inq-ta{
+  display:block; width:100%; border-radius:10px; border:1px solid var(--line-2,rgba(148,163,184,.26));
+  background:var(--bg,#070A12); color:var(--text,#F3F6FB); font-family:inherit; font-size:15px; padding:10px 12px; outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+[data-theme="light"] .rcai-inq-in, [data-theme="light"] .rcai-inq-ta{background:#F8FAFC; color:#0F172A; border-color:rgba(15,23,42,.2)}
+.rcai-inq-in::placeholder, .rcai-inq-ta::placeholder{color:var(--dim,#93A4BA)}
+[data-theme="light"] .rcai-inq-in::placeholder, [data-theme="light"] .rcai-inq-ta::placeholder{color:#64748B}
+.rcai-inq-ta{min-height:86px; resize:vertical; line-height:1.5}
+.rcai-inq-in:focus, .rcai-inq-ta:focus{border-color:var(--red-b,#FF3D64); box-shadow:0 0 0 3px rgba(225,29,72,.22)}
+.rcai-inq-err{margin-top:6px; font-size:13px; font-weight:800; color:#FB7185}
+[data-theme="light"] .rcai-inq-err{color:#BE123C}
+.rcai-inq-btn{
+  margin-top:10px; width:100%; height:44px; border:none; border-radius:12px; cursor:pointer;
+  background:linear-gradient(135deg,#E11D48,#BE123C); color:#fff; font-size:15.5px; font-weight:900;
+  box-shadow:0 8px 18px rgba(225,29,72,.28); transition:box-shadow .15s ease, transform .1s ease;
+}
+.rcai-inq-btn:hover{box-shadow:0 10px 24px rgba(225,29,72,.4)}
+.rcai-inq-btn:active{transform:translateY(1px)}
+.rcai-inq-note{margin:8px 0 0; font-size:12.5px; line-height:1.45; color:var(--dim,#93A4BA)}
+[data-theme="light"] .rcai-inq-note{color:#64748B}
+.rcai-inq-ok{
+  margin-top:10px; padding:12px; border-radius:14px; font-size:14.5px; line-height:1.55;
+  background:rgba(45,212,191,.10); border:1px solid rgba(45,212,191,.42); color:var(--text,#F3F6FB);
+}
+[data-theme="light"] .rcai-inq-ok{background:#F0FDFA; border-color:rgba(13,148,136,.36); color:#0F172A}
+.rcai-ok-h{font-size:16px; font-weight:900; margin-bottom:6px}
+.rcai-ok-h span{font-size:13px; font-weight:800; color:#2DD4BF}
+[data-theme="light"] .rcai-ok-h span{color:#0F766E}
+.rcai-ok-row{margin:3px 0; font-size:14px; word-break:break-word}
+.rcai-ok-row b{display:inline-block; min-width:58px; font-weight:800; color:var(--muted,#BCC9DB)}
+[data-theme="light"] .rcai-ok-row b{color:#475569}
+.rcai-ok-note{margin:8px 0 0; font-size:12.5px; color:var(--dim,#93A4BA); line-height:1.45}
+[data-theme="light"] .rcai-ok-note{color:#64748B}
+
+/* 푸터(입력 + 법적 안내) */
+.rcai-foot{flex:0 0 auto; padding:10px 12px 10px; border-top:1px solid var(--line,rgba(148,163,184,.14)); background:rgba(148,163,184,.06)}
+[data-theme="light"] .rcai-foot{background:#FFFFFF; border-top-color:rgba(15,23,42,.10)}
+.rcai-form{display:flex; gap:8px; align-items:center}
+.rcai-input{
+  flex:1 1 auto; min-width:0; height:44px; padding:0 14px; border-radius:12px;
+  border:1px solid var(--line-2,rgba(148,163,184,.26)); background:var(--bg,#070A12); color:var(--text,#F3F6FB);
+  font-family:inherit; font-size:15px; outline:none; transition:border-color .15s ease, box-shadow .15s ease;
+}
+[data-theme="light"] .rcai-input{background:#F8FAFC; color:#0F172A; border-color:rgba(15,23,42,.2)}
+.rcai-input::placeholder{color:var(--dim,#93A4BA)}
+[data-theme="light"] .rcai-input::placeholder{color:#64748B}
+.rcai-input:focus{border-color:var(--red-b,#FF3D64); box-shadow:0 0 0 3px rgba(225,29,72,.22)}
+.rcai-send{
+  flex:0 0 44px; width:44px; height:44px; border:none; border-radius:12px; cursor:pointer;
+  background:linear-gradient(135deg,#E11D48,#BE123C); color:#fff; font-size:17px; font-weight:900;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(225,29,72,.3);
+  transition:box-shadow .15s ease, transform .1s ease;
+}
+.rcai-send:hover{box-shadow:0 8px 18px rgba(225,29,72,.42)}
+.rcai-send:active{transform:translateY(1px)}
+.rcai-legal{margin:8px 2px 0; font-size:13px; line-height:1.4; color:var(--dim,#93A4BA); text-align:center; word-break:keep-all}
+[data-theme="light"] .rcai-legal{color:#64748B}
+
+@keyframes rcaiIn{from{opacity:0; transform:translateY(-50%) translateX(10px) scale(.985)} to{opacity:1; transform:translateY(-50%) translateX(0) scale(1)}}
+@keyframes rcaiPulse{0%,100%{box-shadow:0 0 0 3px rgba(74,222,128,.26)} 50%{box-shadow:0 0 0 6px rgba(74,222,128,.08)}}
+@keyframes rcaiDot{0%,80%,100%{opacity:.35; transform:translateY(0)} 40%{opacity:1; transform:translateY(-3px)}}
+
+/* ── 모바일 (≤720px): 작은 세로 알약 + 하단 시트형 패널 ── */
+@media (max-width:720px){
+  #rcaiRoot{right:8px; width:46px}
+  .rcai-launch{width:46px; min-height:132px; padding:9px 0 8px; gap:5px; border-radius:16px}
+  .rcai-launch-ico{font-size:18px}
+  .rcai-launch-txt{font-size:13px; letter-spacing:1.5px}
+  .rcai-launch-dot{width:7px; height:7px}
+  .rcai-panel{
+    position:fixed; left:8px; right:8px; top:auto; bottom:calc(8px + env(safe-area-inset-bottom, 0px));
+    width:auto; height:min(78vh, 620px); transform:none; border-radius:18px; animation:rcaiInM .18s ease-out;
+  }
+  .rcai-head{padding:10px 10px 10px 12px}
+  .rcai-title{font-size:18px}
+  .rcai-x{flex-basis:40px; width:40px; height:40px}
+  .rcai-body{padding:12px 12px 8px}
+  .rcai-bub{font-size:14.5px; padding:10px 12px}
+  .rcai-bub-me, .rcai-input, .rcai-inq-in, .rcai-inq-ta{font-size:14.5px}
+  .rcai-quickwrap{padding-left:0}
+  .rcai-chip{font-size:13px; padding:8px 11px}
+  .rcai-legal{font-size:12.5px}
+  .rcai-inq-note,.rcai-ok-note{font-size:12.5px}
+}
+@media (max-width:720px) and (max-height:560px){
+  .rcai-panel{height:calc(100vh - 16px)}
+}
+@media (prefers-reduced-motion:reduce){
+  #rcaiRoot *, #rcaiRoot *::before, #rcaiRoot *::after{animation:none!important; transition:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -16719,6 +16980,583 @@ function radarRenderModeBar(){
       WonilToolbox.setAllowedForEmail((SUPA.profile && SUPA.profile.email) || (SUPA.session.user && SUPA.session.user.email) || '');
     }
   } catch (e) {}
+})();
+</script>
+
+<!-- ===== 🤖 실시간 상담AI — 스마트 FAQ 상담 + 관리자 문의 접수 (2026-12-26) ===== -->
+<div id="rcaiRoot" class="rcai-root" data-open="false">
+  <button type="button" id="rcaiLaunch" class="rcai-launch" aria-label="실시간 상담AI 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="rcaiPanel" title="실시간 상담AI">
+    <span class="rcai-launch-ico" aria-hidden="true">🤖</span>
+    <span class="rcai-launch-txt">실시간 상담AI</span>
+    <span class="rcai-launch-dot" aria-hidden="true"></span>
+  </button>
+  <section id="rcaiPanel" class="rcai-panel" role="dialog" aria-modal="false" aria-labelledby="rcaiTitle" hidden>
+    <header class="rcai-head">
+      <div class="rcai-head-ico" aria-hidden="true">🤖</div>
+      <div class="rcai-head-tx">
+        <h2 class="rcai-title" id="rcaiTitle">🤖 실시간 상담AI</h2>
+        <p class="rcai-status"><span class="rcai-dot" aria-hidden="true"></span>즉시 응답 · 24시간</p>
+      </div>
+      <button type="button" id="rcaiClose" class="rcai-x" aria-label="상담 창 닫기">✕</button>
+    </header>
+    <div class="rcai-body" id="rcaiBody" role="log" aria-live="polite" aria-label="상담 대화"></div>
+    <footer class="rcai-foot">
+      <form class="rcai-form" id="rcaiForm" autocomplete="off">
+        <input type="text" id="rcaiInput" class="rcai-input" placeholder="궁금한 점을 입력해 주세요" aria-label="질문 입력" maxlength="200" enterkeyhint="send">
+        <button type="submit" id="rcaiSend" class="rcai-send" aria-label="질문 보내기">➤</button>
+      </form>
+      <p class="rcai-legal">※ 참고용 정보 서비스 · 적중·수익을 보장하지 않습니다 (도박문제 상담 1336)</p>
+    </footer>
+  </section>
+</div>
+<script id="rcaiScript">
+/* =====================================================================
+   🤖 실시간 상담AI — 스마트 FAQ 상담 + 관리자 문의 접수 (redmaai.com 실서버)
+   - 외부 API 키 0 · 비용 0 · 지어낸 데이터 0 (redmaai.com에 실제로 있는 안내만 답변)
+   - 답변 데이터는 이 파일 안 INTENTS 하나만 고치면 바로 바뀝니다.
+   - 관리자 문의 접수는 Supabase public.redma_inquiries 에 INSERT 합니다.
+     (anon INSERT 전용 RLS · 조회/변경은 관리자만) — 실패하면 성공으로 표시하지 않습니다.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var root = document.getElementById('rcaiRoot');
+  if (!root || root.getAttribute('data-init') === '1') return;
+  root.setAttribute('data-init', '1');
+
+  var launch = document.getElementById('rcaiLaunch');
+  var panel = document.getElementById('rcaiPanel');
+  var bodyEl = document.getElementById('rcaiBody');
+  var form = document.getElementById('rcaiForm');
+  var input = document.getElementById('rcaiInput');
+  var closeBtn = document.getElementById('rcaiClose');
+
+  var isOpen = false;
+  var inqSeq = 0;
+
+  /* ─────────────── 유틸 ─────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/[\s·?!.,~"'`^&*()_+=\[\]{}<>|\\\/:;]+/g, '');
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ─────────────── FAQ 데이터 (redmaai.com 실제 안내 기준) ─────────────── */
+  var LABEL = {
+    pricing: '💳 요금·패스',
+    replay: '🔄 리플레이 패스',
+    phone: '📞 T-8 전화 픽',
+    trial: '🎁 무료 체험',
+    paper: '📰 예상지',
+    ranking: '📊 분석 랭킹',
+    japan: '🇯🇵 일경 AI',
+    quant: '🏇 퀀트매니저',
+    lounge: '💬 레드마 라운지',
+    account: '👤 가입·마이페이지',
+    guide: '📖 이용 안내',
+    theme: '☀️ 화면 밝기',
+    schedule: '⏱ 경주 시간',
+    contact: '📝 관리자 문의'
+  };
+
+  var INTENTS = {
+    pricing: {
+      kw: ['요금', '요금제', '가격', '가격표', '얼마', '비용', '이용료', '구독료', '금액', '패스', '패스권', '4경주패스', '4경주', '단일경주', '단일', '29000', '9900', '39600', '10600', '할인', '결제', '구독신청', '구독방법', '구매'],
+      rel: ['replay', 'trial', 'phone'],
+      html:
+        '<div class="rcai-ans-h">💳 요금·패스 안내</div>' +
+        '<ul class="rcai-list">' +
+          '<li><b>4경주 패스 — <span class="rcai-hi">29,000원</span></b> · 하루 4경주 기준</li>' +
+          '<li><b>단일 경주 — <span class="rcai-hi">9,900원</span></b> · 고른 경주 1개만 열람</li>' +
+          '<li>단일 경주 4번(9,900원 × 4 = 39,600원)을 한 번에 사는 대신 4경주 패스는 29,000원 — <b>10,600원 절약</b></li>' +
+          '<li>모든 유료 구독은 전 경주가 아닌 <b>4경주 기준</b>, 1일 무료 체험은 <b>딱 1경주</b>만 열립니다</li>' +
+          '<li>구독 전에는 추천 마번이 🔒 가려집니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note">잠긴 경주 카드를 누르면 나오는 구독 창에서 패스를 고르고 <b>구독 신청하기</b>를 누르면 됩니다.</p>'
+    },
+    replay: {
+      kw: ['리플레이', '리플레이패스', '0적중', '영적중', '제로적중', '복승0', '0건', '다음경마일', '재이용', '재이용권', '무료재이용', '무료재이용권', '한번더', '다시받'],
+      rel: ['pricing', 'trial'],
+      html:
+        '<div class="rcai-ans-h">🔄 리플레이 패스</div>' +
+        '<p><b>유료 4경주 패스</b>를 이용한 날, 그날 4경주 가운데 <b>복승 적중이 0건</b>이면 <b>다음 경마일 4경주 패스 무료 재이용권 1매</b>를 드립니다.</p>' +
+        '<ul class="rcai-list">' +
+          '<li><b>1회당 최대 1회</b> — 유료 결제 4경주 패스 1회당 최대 1회이고, 무료 재이용권·1일 무료 체험·단일 경주 구매분은 제외됩니다</li>' +
+          '<li><b>다음 경마일 기준</b> — 평일·휴장일은 건너뛰고 다음 정상 경마일에 1회 지급됩니다</li>' +
+          '<li><b>이용권 혜택</b> — 적중·수익과 무관한 이용권 혜택이며 현금으로 돌려드리는 제도가 아닙니다</li>' +
+          '<li>무료 재이용권으로 이용한 날은 다시 재이용권 지급 대상이 아닙니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note">내 구독 창에서 <b>🔄 리플레이 패스 이용권</b> 배지로 확인할 수 있습니다.</p>'
+    },
+    phone: {
+      kw: ['전화', '전화픽', 't-8', 't8', 't-10', 't10', '알림', '자동전화', '전화안내', '전화로', '문자', 'sms', '발주8분', '8분전', '10분전', '현장체크', '전화오', '전화주', '전화해'],
+      rel: ['pricing', 'account'],
+      html:
+        '<div class="rcai-ans-h">📞 T-8 전화 픽</div>' +
+        '<ul class="rcai-list">' +
+          '<li><b>출발 10분 전(T-10)</b> 현장 체크 — 예시장 컨디션·마체중 변화·배당 이상 징후 등을 확인합니다</li>' +
+          '<li>체크 내용을 저장하면 <b>1~2초 안에 재계산</b>합니다</li>' +
+          '<li><b>출발 8분 전(T-8)</b> 구독자에게 <b>자동 전화</b>로 픽을 안내합니다 — 전화에서는 1착·2착·3착 번호를 간결하게 전달합니다</li>' +
+          '<li>전화 픽 안내는 <b>모든 구독에 포함</b>됩니다 (내 구독 창에 고정 안내)</li>' +
+        '</ul>' +
+        '<p class="rcai-note">전화번호는 <b>☰ → 👤 마이페이지</b>에서 저장·변경할 수 있습니다.</p>'
+    },
+    trial: {
+      kw: ['무료체험', '체험', '1일무료', '1일체험', '하루무료', '1경주', '공짜', 'free', '체험신청', '1일', '무료'],
+      rel: ['pricing', 'paper'],
+      html:
+        '<div class="rcai-ans-h">🎁 1일 무료 체험</div>' +
+        '<ul class="rcai-list">' +
+          '<li>첫 방문 혜택 <b>1일 무료 체험</b> — 원하는 픽 <b>1종</b>을 고르면 오늘 <b>딱 1경주</b>의 추천 마번이 무료로 열립니다</li>' +
+          '<li>체험 범위: <b>딱 1경주 · 픽 1종</b></li>' +
+          '<li>무료 체험 경주는 주로 맨 앞 경주(예: 서울 1R)에 <b>🎁 표시</b>가 붙어 있습니다</li>' +
+          '<li>🎁 경주가 없는 날에는 모든 경주가 🔒 잠금 상태입니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note"><b>1일 무료 체험 신청 → 체험 신청</b>에서 신청할 수 있습니다.</p>'
+    },
+    paper: {
+      kw: ['예상지', '레드마예상지', '신문형', '신문', '컨센서스', '책장', '책장넘김', '넘김', '넘기기', '교차경주', '인기도', '공개예상', '무료예상지', '합의', '지면'],
+      rel: ['ranking', 'trial'],
+      html:
+        '<div class="rcai-ans-h">📰 예상지 · 컨센서스</div>' +
+        '<ul class="rcai-list">' +
+          '<li><b>무료 신문형</b> 레드마 예상지 — 공개 예상과 인기도를 모은 <b>컨센서스</b> 통계입니다</li>' +
+          '<li><b>좌우로 책장 넘기듯</b> 넘겨 보며, <b>교차경주</b> 지면에서 오늘 경주를 확인합니다</li>' +
+          '<li>공개 예상 통계라 레드마 AI의 유료 픽과는 다른 자료입니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note">상단 <b>예상지</b> 메뉴에서 로그인 후 이용할 수 있습니다.</p>'
+    },
+    ranking: {
+      kw: ['랭킹', '분석랭킹', '순위', '전문위원', '전문위원순', '정보사이트', '정보사이트순', '적중률', '복승', '쌍승', '집계', '집계중', '정확도', '누가잘', '몇명'],
+      rel: ['paper', 'quant'],
+      html:
+        '<div class="rcai-ans-h">📊 분석 랭킹</div>' +
+        '<ul class="rcai-list">' +
+          '<li><b>전문위원 순 · 정보 사이트 순 · 퀀트 매니저 순</b> 세 랭킹을 한 화면에 나란히 집계합니다</li>' +
+          '<li>집계 대상: <b>전문위원 9 · 정보 사이트 6 · 퀀트 31</b></li>' +
+          '<li>기준은 <b>복승(상위 2두)</b>이고, 1순위→2순위가 1착→2착이면 쌍승 대조도 함께 표시합니다</li>' +
+          '<li>첫 경주 결과 확정 전에는 수치를 지어내지 않고 <b>⏳ 결과 집계 중</b>으로 표시하고, 결과가 확정되면 실시간으로 복승·쌍승을 집계합니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note">상단 <b>분석 랭킹</b> 메뉴에서 로그인 후 이용할 수 있습니다.</p>'
+    },
+    japan: {
+      kw: ['일경', '일경ai', '일본', '일본경마', 'jra', 'nar', '반에이', '12개구장', '12구장', '구장', '도쿄', '나카야마', '한신', '교토', '주쿄', '니가타', '고쿠라', '삿포로', '오이', '가와사키', '후나바시', '오비히로'],
+      rel: ['pricing', 'ranking'],
+      html:
+        '<div class="rcai-ans-h">🇯🇵 일경 AI (일본 경마)</div>' +
+        '<ul class="rcai-list">' +
+          '<li>일본 경마 <b>12개 구장</b>의 1R~12R 추천 마번 — 도쿄·나카야마·한신·교토·주쿄·니가타·고쿠라·삿포로·오이·가와사키·후나바시·오비히로</li>' +
+          '<li>JRA·NAR·반에이(지방) 경마를 한 곳에서 확인합니다</li>' +
+          '<li>런칭 혜택은 <b>7일 무료 · 첫 구독 50% 할인</b>입니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note">상단 <b>일경 AI</b> 메뉴에서 확인할 수 있고, 유료 구독은 4경주 기준입니다.</p>'
+    },
+    quant: {
+      kw: ['퀀트매니저', '퀀트', '매니저', '팔로우', '운용금', '적중상금', '환수율', '선발대회', '등급'],
+      rel: ['ranking', 'pricing'],
+      html:
+        '<div class="rcai-ans-h">🏇 퀀트매니저</div>' +
+        '<ul class="rcai-list">' +
+          '<li>배당 왜곡과 기댓값을 노리는 <b>퀀트 매니저 픽</b>입니다</li>' +
+          '<li>순위표는 <b>운용금 · 적중 상금 · 환수율</b> 기준 — 상위 10명을 먼저 보여 주고 <b>하위 모두 보기</b>로 30명 전체를 봅니다</li>' +
+          '<li>등급은 <b>🏆 프로 · 세미 · 🎙️ 전문위원</b></li>' +
+          '<li><b>팔로우 구독은 4경주 기준</b>이고, 구독 전에는 마번이 🔒 가려집니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note">상단 <b>퀀트매니저</b> 메뉴에서 확인할 수 있습니다.</p>'
+    },
+    lounge: {
+      kw: ['라운지', '레드마라운지', '수다', '수다마방', '마방', '채팅', '커뮤니티', '신고', '토론', '소통', '글쓰기', '댓글', '좋아요', '인기글'],
+      rel: ['guide', 'account'],
+      html:
+        '<div class="rcai-ans-h">💬 레드마 라운지</div>' +
+        '<ul class="rcai-list">' +
+          '<li><b>실시간 커뮤니티</b> — 한 방에서 글과 답글로 바로 소통합니다</li>' +
+          '<li>답글 인용 ↳ · <b>♡ 좋아요</b> · <b>🔥 인기글 TOP 3</b> · <b>🚩 신고</b> 기능이 있습니다</li>' +
+          '<li>신고된 글은 관리자가 확인해 관리합니다</li>' +
+        '</ul>' +
+        '<p class="rcai-note">상단 <b>레드마 라운지</b> 메뉴에서 로그인 후 이용할 수 있습니다.</p>'
+    },
+    account: {
+      kw: ['가입', '회원가입', '로그인', '계정', '아이디', '비번', '비밀번호', '마이페이지', '내구독', '내정보', '닉네임', '전화번호', '로그아웃', '탈퇴', '구독확인', '구독목록', '멤버십', '개설'],
+      rel: ['pricing', 'guide'],
+      html:
+        '<div class="rcai-ans-h">👤 가입 · 로그인 · 마이페이지</div>' +
+        '<ul class="rcai-list">' +
+          '<li><b>로그인</b> — 상단 오른쪽 <b>👤 로그인 / 회원가입</b> 버튼을 누릅니다. 현재 테스트 기간에는 <b>관리자가 개설한 아이디</b>로만 로그인할 수 있고 🔒 회원가입은 잠겨 있습니다 — 아이디가 없으면 관리자에게 개설을 요청하세요</li>' +
+          '<li><b>마이페이지</b> — 로그인 후 상단 오른쪽 <b>☰</b> → <b>👤 마이페이지</b>에서 닉네임·전화번호·비밀번호를 바꾸고 로그아웃할 수 있습니다</li>' +
+          '<li><b>내 구독 확인</b> — 경주 카드를 누르면 내 구독 창에서 이용 중인 패스·만료일·🔄 리플레이 패스 이용권을 봅니다</li>' +
+          '<li>비밀번호를 잊었다면 로그인한 상태에서는 마이페이지에서 바꾸고, 로그인할 수 없다면 관리자에게 문의해 주세요</li>' +
+        '</ul>'
+    },
+    guide: {
+      kw: ['이용안내', '이용방법', '사용법', '사용방법', '가이드', '매뉴얼', '설명서', '어떻게사용', '어떻게쓰', '화면설명', '이용법', '초보', '처음'],
+      rel: ['account', 'theme'],
+      html:
+        '<div class="rcai-ans-h">📖 이용 안내</div>' +
+        '<ul class="rcai-list">' +
+          '<li>상단 오른쪽 <b>☰</b> → <b>📖 이용 안내</b>에 그림과 함께 항목별로 차근차근 정리되어 있습니다</li>' +
+          '<li>상단 메뉴 6개: <b>레드마AI · 일경 AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지</b></li>' +
+          '<li>예상지 · 분석 랭킹 · 레드마 라운지 등은 로그인 후 이용할 수 있습니다</li>' +
+        '</ul>'
+    },
+    theme: {
+      kw: ['다크', '라이트', '다크모드', '라이트모드', '화면밝기', '밝게', '어둡게', '테마', '배경색', '화면어둡', '화면밝'],
+      rel: ['guide'],
+      html:
+        '<div class="rcai-ans-h">☀️🌙 화면 밝기 (라이트 / 다크)</div>' +
+        '<ul class="rcai-list">' +
+          '<li>상단 오른쪽 <b>☰</b> → <b>☀️ 라이트</b> 또는 <b>🌙 다크</b>를 누르면 밝은 화면과 어두운 화면이 바뀝니다</li>' +
+          '<li>고른 모드는 이 기기에 기억됩니다</li>' +
+        '</ul>'
+    },
+    schedule: {
+      kw: ['몇시', '출발시간', '경주시간', '경마시간', '오늘경주', '경주일정', '시간표', '서울', '부경', '제주', '영천', '경마장', '지역경마장', '출발'],
+      req: /경주|경마|출마|발주|레이스|트랙|말/,
+      rel: ['paper', 'phone'],
+      html:
+        '<div class="rcai-ans-h">⏱ 경주 시간 · 지역 경마장</div>' +
+        '<ul class="rcai-list">' +
+          '<li><b>레드마AI</b> 화면의 지역 경마장 칩에서 <b>교차경주 · 서울 · 부경 · 제주 · 영천</b>을 골라 봅니다</li>' +
+          '<li>경주 카드에 발주(출발) 시각이 표시되고, 끝난 경주는 빼고 남은 경주만 보여 드립니다</li>' +
+          '<li><b>예상지</b>의 교차경주 지면에서도 발주 시각순으로 경주를 확인합니다</li>' +
+        '</ul>'
+    },
+    contact: {
+      kw: ['문의', '상담원', '연락처', '이메일', '카톡', '카카오', '불편', '오류', '버그', '에러', '안돼', '안되요', '문제가', '고장', '환불', '취소', '답변', '고객센터'],
+      html: ''
+    }
+  };
+  Object.keys(INTENTS).forEach(function (id) {
+    INTENTS[id].kw = INTENTS[id].kw.map(norm);
+  });
+
+  var QUICK = [
+    { label: '요금·패스 안내', ids: ['pricing'] },
+    { label: '리플레이 패스', ids: ['replay'] },
+    { label: 'T-8 전화 픽', ids: ['phone'] },
+    { label: '무료 체험', ids: ['trial'] },
+    { label: '예상지·분석 랭킹', ids: ['paper', 'ranking'] },
+    { label: '관리자 문의 남기기', ids: ['contact'] }
+  ];
+  /* 두 항목이 함께 나오면 같이 답해 주는 짝 */
+  var PAIRS = [['paper', 'ranking'], ['pricing', 'replay'], ['pricing', 'phone'], ['pricing', 'trial'], ['account', 'pricing'], ['ranking', 'quant']];
+
+  /* ─────────────── 스마트 키워드 매칭 ─────────────── */
+  function matchIntents(text) {
+    var n = norm(text);
+    if (!n) return [];
+    var scores = [];
+    Object.keys(INTENTS).forEach(function (id) {
+      var sc = 0;
+      if (INTENTS[id].req && !INTENTS[id].req.test(n)) return;
+      INTENTS[id].kw.forEach(function (k) { if (k && n.indexOf(k) !== -1) sc += k.length; });
+      if (sc > 0) scores.push({ id: id, score: sc });
+    });
+    scores.sort(function (a, b) { return b.score - a.score; });
+    if (!scores.length || scores[0].score < 2) return [];
+    var top = scores[0].score;
+    var picked = [scores[0].id];
+    if (picked[0] === 'contact') return ['contact'];
+    for (var i = 1; i < scores.length && picked.length < 2; i++) {
+      var sid = scores[i].id;
+      if (sid === 'contact') continue;
+      var pairHit = PAIRS.some(function (p) {
+        return (p[0] === picked[0] && p[1] === sid) || (p[1] === picked[0] && p[0] === sid);
+      });
+      if (scores[i].score >= top * 0.7 || pairHit) picked.push(sid);
+    }
+    return picked;
+  }
+  function greetKind(text) {
+    var n = norm(text);
+    if (!n) return null;
+    if (/^(안녕|하이|반가|헬로|hello|hi|ㅎㅇ)/.test(n)) return 'greet';
+    if (/고마|감사|땡큐|thank/.test(n)) return 'thanks';
+    return null;
+  }
+
+  /* ─────────────── 대화 렌더링 ─────────────── */
+  function scrollBottom() { try { bodyEl.scrollTop = bodyEl.scrollHeight; } catch (e) {} }
+
+  function addMsg(role, html) {
+    var row = document.createElement('div');
+    row.className = 'rcai-msg ' + (role === 'me' ? 'rcai-msg-me' : 'rcai-msg-ai');
+    if (role !== 'me') {
+      var av = document.createElement('div');
+      av.className = 'rcai-av'; av.setAttribute('aria-hidden', 'true'); av.textContent = '🤖';
+      row.appendChild(av);
+    }
+    var bub = document.createElement('div');
+    bub.className = 'rcai-bub' + (role === 'me' ? ' rcai-bub-me' : '');
+    if (role === 'me') bub.textContent = html; else bub.innerHTML = html;
+    row.appendChild(bub);
+    bodyEl.appendChild(row);
+    scrollBottom();
+    return row;
+  }
+
+  function buildAnswer(ids) {
+    var wrap = document.createElement('div');
+    wrap.className = 'rcai-ans';
+    var rels = [];
+    ids.forEach(function (id, i) {
+      var int = INTENTS[id];
+      if (!int || !int.html) return;
+      if (i > 0) { var sep = document.createElement('div'); sep.className = 'rcai-sep'; wrap.appendChild(sep); }
+      var sec = document.createElement('div');
+      sec.className = 'rcai-sec';
+      sec.innerHTML = int.html;
+      wrap.appendChild(sec);
+      (int.rel || []).forEach(function (r) { if (ids.indexOf(r) === -1 && rels.indexOf(r) === -1) rels.push(r); });
+    });
+    rels = rels.slice(0, 3);
+    if (rels.length) {
+      var relBox = document.createElement('div');
+      relBox.className = 'rcai-rel';
+      rels.forEach(function (rid) {
+        if (!INTENTS[rid]) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'rcai-relbtn'; b.setAttribute('data-intent', rid);
+        b.textContent = LABEL[rid] || rid;
+        relBox.appendChild(b);
+      });
+      wrap.appendChild(relBox);
+    }
+    return wrap;
+  }
+
+  function renderWelcome() {
+    addMsg('ai',
+      '<div class="rcai-ans">' +
+        '<div class="rcai-ans-h">🤖 안녕하세요, 레드마 AI 실시간 상담AI입니다</div>' +
+        '<p>요금·패스, 리플레이 패스, T-8 전화 픽, 무료 체험, 예상지·분석 랭킹 등을 바로 안내해 드려요. 아래 버튼을 누르거나 궁금한 점을 입력해 주세요.</p>' +
+      '</div>');
+    var chips = document.createElement('div');
+    chips.className = 'rcai-quickwrap';
+    QUICK.forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rcai-chip';
+      b.setAttribute('data-qid', q.ids.join('+'));
+      b.textContent = q.label;
+      chips.appendChild(b);
+    });
+    bodyEl.appendChild(chips);
+    scrollBottom();
+  }
+
+  function ask(text, explicitIds) {
+    text = String(text || '').trim();
+    if (!text) return;
+    addMsg('me', text);
+    var ids = explicitIds && explicitIds.length ? explicitIds.slice() : matchIntents(text);
+    var typing = addMsg('ai', '<span class="rcai-typing" role="status" aria-label="답변을 찾는 중"><i></i><i></i><i></i></span>');
+    setTimeout(function () {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      if (!ids.length) {
+        var g = greetKind(text);
+        if (g === 'greet') {
+          addMsg('ai', '<div class="rcai-ans"><p>안녕하세요! 레드마 AI <b>실시간 상담AI</b>입니다 🤖<br>아래 버튼을 누르거나 궁금한 점을 입력해 주세요.</p></div>');
+          return;
+        }
+        if (g === 'thanks') {
+          addMsg('ai', '<div class="rcai-ans"><p>천천히 도와드릴게요 😊 더 궁금한 점이 있으면 언제든 물어보세요.</p></div>');
+          return;
+        }
+        renderFallback(false);
+        return;
+      }
+      if (ids[0] === 'contact') { renderFallback(true); return; }
+      var row = addMsg('ai', '');
+      var bub = row.querySelector('.rcai-bub');
+      bub.innerHTML = '';
+      bub.appendChild(buildAnswer(ids));
+      scrollBottom();
+    }, 320);
+  }
+
+  function renderFallback(isContact) {
+    var row = addMsg('ai', '');
+    var bub = row.querySelector('.rcai-bub');
+    bub.innerHTML = '';
+    var head = document.createElement('div');
+    head.className = 'rcai-ans';
+    head.innerHTML = isContact
+      ? '<div class="rcai-ans-h">📝 관리자 문의 접수</div><p>궁금한 점이나 불편한 점을 아래에 남겨 주시면 관리자가 확인합니다.</p>'
+      : '<div class="rcai-ans-h">🤔 확인된 안내로 답하기 어려운 질문이에요</div><p>제가 가진 확인된 안내로는 답하기 어려운 내용이라 지어내지 않고 답하지 않아요. 아래에 문의를 남겨 주시면 관리자가 확인합니다.</p>';
+    bub.appendChild(head);
+    bub.appendChild(makeInquiryForm());
+    scrollBottom();
+  }
+
+  /* ─────────────── 관리자 문의 접수 (실서버 저장 · public.redma_inquiries) ─────────────── */
+  function inquiryPageTag() {
+    try { return ((location.hash || '#redma').replace(/^#\/?/, '') || 'redma').slice(0, 60); } catch (e) { return 'redma'; }
+  }
+
+  function makeInquiryForm() {
+    inqSeq++;
+    var n = inqSeq;
+    var box = document.createElement('div');
+    box.className = 'rcai-inq';
+    box.innerHTML =
+      '<div class="rcai-inq-top"><span class="rcai-inq-badge">📝 문의 접수</span><span class="rcai-inq-badge2">관리자 확인</span></div>' +
+      '<div class="rcai-inq-title">관리자 문의 접수</div>' +
+      '<label class="rcai-inq-lb" for="rcaiInqContact' + n + '">연락처 / 이메일 <span>(선택)</span></label>' +
+      '<input class="rcai-inq-in" id="rcaiInqContact' + n + '" type="text" maxlength="80" placeholder="예: 010-0000-0000 또는 이메일" autocomplete="off">' +
+      '<label class="rcai-inq-lb" for="rcaiInqText' + n + '">문의 내용 <span>(필수)</span></label>' +
+      '<textarea class="rcai-inq-ta" id="rcaiInqText' + n + '" maxlength="500" placeholder="궁금한 점이나 불편한 점을 적어 주세요"></textarea>' +
+      '<div class="rcai-inq-err" role="alert" hidden></div>' +
+      '<button type="button" class="rcai-inq-btn">문의 접수하기</button>' +
+      '<p class="rcai-inq-note">※ 남겨 주신 문의는 관리자만 확인합니다. 연락처는 답변이 필요할 때만 사용합니다.</p>';
+    box.querySelector('.rcai-inq-btn').addEventListener('click', function () { submitInquiry(box); });
+    return box;
+  }
+
+  /* Supabase public.redma_inquiries 에 INSERT (anon INSERT 전용 RLS) — 성공 여부를 정직하게 돌려준다 */
+  function sendInquiry(payload, cb) {
+    var done = false;
+    function finish(ok) { if (!done) { done = true; cb(!!ok); } }
+    if (typeof sb !== 'undefined' && sb && typeof sb.from === 'function') {
+      try {
+        sb.from('redma_inquiries').insert(payload).then(function (res) {
+          finish(!(res && res.error));
+        }, function () { finish(false); });
+        return;
+      } catch (e) {}
+    }
+    if (typeof SUPA_URL !== 'undefined' && typeof SUPA_KEY !== 'undefined') {
+      try {
+        fetch(SUPA_URL + '/rest/v1/redma_inquiries', {
+          method: 'POST',
+          headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { finish(r && r.ok); }, function () { finish(false); });
+        return;
+      } catch (e) {}
+    }
+    finish(false);
+  }
+
+  function submitInquiry(box) {
+    var ta = box.querySelector('.rcai-inq-ta');
+    var inp = box.querySelector('.rcai-inq-in');
+    var err = box.querySelector('.rcai-inq-err');
+    var btn = box.querySelector('.rcai-inq-btn');
+    var v = String(ta.value || '').trim();
+    var c = String(inp.value || '').trim();
+    if (!v) { err.hidden = false; err.textContent = '문의 내용을 입력해 주세요.'; try { ta.focus(); } catch (e) {} return; }
+    if (btn && btn.disabled) return;
+    err.hidden = true;
+    if (btn) { btn.disabled = true; btn.textContent = '접수 중...'; }
+    var now = new Date();
+    var stamp = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var payload = { contact: (c || null), message: v, source: 'chat_ai', page: inquiryPageTag() };
+    sendInquiry(payload, function (ok) {
+      if (!ok) {
+        if (btn) { btn.disabled = false; btn.textContent = '문의 접수하기'; }
+        err.hidden = false;
+        err.textContent = '문의 전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+        return;
+      }
+      var okBox = document.createElement('div');
+      okBox.className = 'rcai-inq-ok';
+      okBox.innerHTML =
+        '<div class="rcai-ok-h">✅ 문의 접수 완료</div>' +
+        '<div class="rcai-ok-row"><b>시간</b> ' + esc(stamp) + '</div>' +
+        '<div class="rcai-ok-row"><b>연락처</b> ' + (c ? esc(c) : '미입력') + '</div>' +
+        '<div class="rcai-ok-row"><b>문의 내용</b> ' + esc(v).replace(/\n/g, '<br>') + '</div>' +
+        '<p class="rcai-ok-note">※ 문의가 접수되었습니다. 관리자가 확인한 뒤 안내해 드립니다.</p>';
+      box.parentNode.replaceChild(okBox, box);
+      scrollBottom();
+    });
+  }
+
+  /* ─────────────── 열기 / 닫기 ─────────────── */
+  function openPanel() {
+    if (isOpen) return;
+    isOpen = true;
+    panel.hidden = false;
+    root.setAttribute('data-open', 'true');
+    launch.setAttribute('aria-expanded', 'true');
+    scrollBottom();
+    setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} } }, 60);
+  }
+  function closePanelSilent() {
+    isOpen = false;
+    panel.hidden = true;
+    root.setAttribute('data-open', 'false');
+    launch.setAttribute('aria-expanded', 'false');
+  }
+  function closePanel() {
+    if (!isOpen) return;
+    closePanelSilent();
+    try { launch.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  launch.addEventListener('click', function () { if (isOpen) closePanel(); else openPanel(); });
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) closePanel();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = String(input.value || '').trim();
+    if (!v) { try { input.focus(); } catch (e2) {} return; }
+    input.value = '';
+    ask(v);
+  });
+
+  bodyEl.addEventListener('click', function (e) {
+    var t = e.target;
+    var b = t && t.closest ? t.closest('button') : null;
+    if (!b || !bodyEl.contains(b)) return;
+    if (b.classList.contains('rcai-chip')) {
+      var qid = b.getAttribute('data-qid');
+      ask(b.textContent.trim(), qid ? qid.split('+') : null);
+    } else if (b.classList.contains('rcai-relbtn')) {
+      ask(b.textContent.trim(), [b.getAttribute('data-intent')]);
+    }
+  });
+
+  /* ─────────────── ADMIN 콘솔·모달 열리면 숨기기 ─────────────── */
+  function overlayOpen() {
+    var av = document.getElementById('adminView');
+    if (av && !av.hidden) return true;
+    var sv = document.getElementById('siteView');
+    if (sv && sv.style.display === 'none') return true;
+    var mods = document.querySelectorAll('.race-modal, .promo-modal');
+    for (var i = 0; i < mods.length; i++) {
+      var m = mods[i];
+      if (!m.hidden && getComputedStyle(m).display !== 'none') return true;
+    }
+    if (document.querySelector('#wtbRoot .wtb-modal')) return true;
+    return false;
+  }
+  function syncSuppression() {
+    var off = overlayOpen();
+    var has = root.classList.contains('rcai-off');
+    if (off === has) return;
+    root.classList.toggle('rcai-off', off);
+    if (off && isOpen) closePanelSilent();
+  }
+
+  renderWelcome();
+  syncSuppression();
+  try {
+    var mo = new MutationObserver(function () { syncSuppression(); });
+    ['adminView', 'siteView'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.race-modal, .promo-modal'), function (m) {
+      mo.observe(m, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    });
+  } catch (e) {}
+  setInterval(syncSuppression, 500);
 })();
 </script>
 </body>
