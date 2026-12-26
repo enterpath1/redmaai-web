@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261226,
  "date_label": "2026년 12월 26일 (토)",
- "generated_at_kst": "2026-12-26 17:34:59",
- "updated_label": "17:34 KST",
- "result_fetched_at_kst": "2026-12-26 17:34:44",
+ "generated_at_kst": "2026-12-26 17:39:55",
+ "updated_label": "17:39 KST",
+ "result_fetched_at_kst": "2026-12-26 17:39:40",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-26 09:12 수집",
  "summary": {
@@ -2109,7 +2109,7 @@
      "chul_no": 2,
      "hr_name": "싱싱내쉬",
      "jk_name": "조재로",
-     "rc_time": 0.0,
+     "rc_time": 73.5,
      "win_odds": 1.4
     },
     {
@@ -2117,7 +2117,7 @@
      "chul_no": 11,
      "hr_name": "스톰크라운",
      "jk_name": "코지",
-     "rc_time": 0.0,
+     "rc_time": 74.4,
      "win_odds": 9.3
     },
     {
@@ -2125,7 +2125,7 @@
      "chul_no": 10,
      "hr_name": "두손으뜸",
      "jk_name": "임다빈",
-     "rc_time": 0.0,
+     "rc_time": 74.4,
      "win_odds": 23.4
     }
    ],
