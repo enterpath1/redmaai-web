@@ -1937,66 +1937,43 @@ body::before{
 .brand-sub{font-size:var(--hdr-brand-sub-fs);font-weight:700;letter-spacing:.05em;color:var(--gold);opacity:.95;white-space:nowrap}
 [data-theme="light"] .brand-sub{opacity:1}
 
-/* ===== REDMA WORDMARK NEON — ra-logo 네온 R(레드)·A(블루) 튜브 스타일 (로컬 미리보기 패치) ===== */
-/* 샘플: web/redmaai-web/assets/ra-logo.png (1254x1254) 픽셀 분석
-   · R 네온 레드  포화 튜브 평균 rgb(241,39,24) #F12718 · 심지 화이트-핑크 #FFB7B3 · 딥 #C4120A
-   · A 네온 블루  포화 튜브 평균 rgb(10,153,243) #0A99F3 · 심지 화이트-시안 #B6F3FD · 딥 #0062CC */
+/* ===== REDMA WORDMARK SOLID — 빛 번짐·외곽선 없는 깔끔한 단색 레드·블루 ===== */
 :root{
-  --wm-red-hot:#FFDAD3;
-  --wm-red:#FF2E1A;
-  --wm-red-deep:#C4120A;
-  --wm-red-rgb:255,46,26;
-  --wm-blue-hot:#CDEEFF;
-  --wm-blue:#0A99F3;
-  --wm-blue-deep:#0062CC;
-  --wm-blue-rgb:10,153,243;
+  --wm-red:#FF3B30;
+  --wm-red-light:#D91E26;
+  --wm-blue:#1EA7FF;
+  --wm-blue-light:#0B74E5;
 }
-/* '레드마' — 네온 레드 튜브: 화이트-핫 심지 + 레드 스트로크 + 겹겹 레드 글로우 */
+/* '레드마' — 다크: 선명한 단색 레드 (글로우·스트로크 없음) */
 .brand-title .wm-red,
 .as-brand .t1 .wm-red{
-  color:var(--wm-red-hot);
-  -webkit-text-stroke:.04em var(--wm-red);
-  text-shadow:
-    0 0 .03em rgba(255,236,232,.95),
-    0 0 .10em rgba(255,120,96,.95),
-    0 0 .24em rgba(var(--wm-red-rgb),.95),
-    0 0 .46em rgba(var(--wm-red-rgb),.80),
-    0 0 .80em rgba(var(--wm-red-rgb),.50);
+  color:var(--wm-red);
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
 }
-/* 'AI' — 네온 블루 튜브: 화이트-핫 심지 + 블루 스트로크 + 겹겹 블루 글로우 */
+/* 'AI' — 다크: 선명한 단색 블루 (글로우·스트로크 없음) */
 .brand-title .ai,
 .brand-title .wm-ai,
 .as-brand .t1 .wm-ai{
-  color:var(--wm-blue-hot);
-  -webkit-text-stroke:.04em var(--wm-blue);
-  text-shadow:
-    0 0 .03em rgba(232,250,255,.95),
-    0 0 .10em rgba(120,214,255,.95),
-    0 0 .24em rgba(var(--wm-blue-rgb),.95),
-    0 0 .46em rgba(var(--wm-blue-rgb),.80),
-    0 0 .80em rgba(var(--wm-blue-rgb),.50);
+  color:var(--wm-blue);
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
 }
-/* 라이트 모드: 흰 바탕에서도 또렷한 진한 네온 레드 · 로열 블루 + 얇은 딥 컬러 아웃라인 + 옅은 글로우 */
+/* 라이트 모드: 흰 바탕에서 또렷한 진한 단색 레드 · 블루 */
 [data-theme="light"] .brand-title .wm-red,
 [data-theme="light"] .as-brand .t1 .wm-red{
-  color:#D2141F;
-  -webkit-text-stroke:.025em #8A0B12;
-  text-shadow:
-    0 0 .08em rgba(255,46,26,.42),
-    0 0 .22em rgba(255,46,26,.20),
-    0 .03em .06em rgba(138,11,18,.35);
+  color:var(--wm-red-light);
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
 }
 [data-theme="light"] .brand-title .ai,
 [data-theme="light"] .brand-title .wm-ai,
 [data-theme="light"] .as-brand .t1 .wm-ai{
-  color:#0A6FD8;
-  -webkit-text-stroke:.025em #064B96;
-  text-shadow:
-    0 0 .08em rgba(10,153,243,.42),
-    0 0 .22em rgba(10,153,243,.20),
-    0 .03em .06em rgba(6,75,150,.35);
+  color:var(--wm-blue-light);
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
 }
-/* ===== /REDMA WORDMARK NEON ===== */
+/* ===== /REDMA WORDMARK SOLID ===== */
 
 .site-nav{display:flex;align-items:center;justify-content:var(--hdr-nav-justify);gap:var(--hdr-nav-gap);order:var(--hdr-nav-order);flex:var(--hdr-nav-flex);width:var(--hdr-nav-width);min-width:0;overflow-x:var(--hdr-nav-overflow);padding:var(--hdr-nav-pad);margin:var(--hdr-nav-margin)}
 .nav-btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:var(--hdr-navbtn-pad);border-radius:var(--hdr-navbtn-radius);font-size:var(--hdr-navbtn-fs);font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s ease;box-shadow:none;flex:var(--hdr-navbtn-flex)}
@@ -20162,7 +20139,7 @@ main.site-main{padding-top:8px}
 /* ============ 레드마 라운지 · 히어로 오른쪽 3개 필 (KRA / JRA / 실시간 접속) — 같은 2줄 세로 중앙 필 (2026-12-27) ============
    · 높이 44px · padding 5px 12px · line-height 1.15 · 위(작은 라벨: KRA/JRA/실시간 접속) 아래(굵은 수: —명 / 1,284명)
    · KRA·JRA 는 클릭 가능한 채팅방 탭(button) · 영어만 — 공식 로고를 베끼지 않은 CSS 레이싱 아트워크
-     (KRA = 로열블루→에메랄드 잔디 / JRA = 크림슨→골드) · 선택된 방 필에는 골드 링 + 글로우
+     (KRA = 로열블루→에메랄드 잔디 / JRA = 크림슨→골드) · 선택된 방 필에는 골드 2px 테두리 (글로우 없음)
    · 숫자가 아직 없는 KRA·JRA 채팅방은 가짜 수 없이 `—명`
    · 데스크톱(>=768px) 전용 — 모바일 히어로는 기존 그대로 (필 숨김, `명` 숨김) */
 #view-talk .page-hero .hero-org-cards{display:none}
@@ -20193,9 +20170,10 @@ main.site-main{padding-top:8px}
   #view-talk .page-hero .hero-org-card:not(.is-active){filter:saturate(.94) brightness(.93)}
   #view-talk .page-hero .hero-org-card:not(.is-active):hover{filter:saturate(1) brightness(1.04)}
   #view-talk .page-hero .hero-org-card:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+  /* 선택된 방 필: 빛 번짐 0 — 깔끔한 2px 골드 테두리만 (그림자·글로우 없음) */
   #view-talk .page-hero .hero-org-card.is-active{
-    border-color:rgba(255,255,255,.90);filter:brightness(1.05);
-    box-shadow:0 0 0 2px var(--gold-2),0 0 18px rgba(245,185,66,.58),0 3px 12px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.34);
+    border:2px solid #F5B942;filter:brightness(1.05);
+    box-shadow:none !important;
   }
 
   /* 라벨 줄 (위): 실시간 접속(작은 muted) / KRA · JRA(작은 흰색 대문자) */
@@ -20206,7 +20184,7 @@ main.site-main{padding-top:8px}
   #view-talk .page-hero .ph-stat-live .ph-live-label{color:var(--muted)}
   #view-talk .page-hero .hero-org-card .hoc-code{
     color:#FFFFFF;font-weight:900;letter-spacing:.16em;padding-left:.16em;
-    text-shadow:0 1px 1px rgba(0,0,0,.55),0 0 10px rgba(255,255,255,.24);
+    text-shadow:0 1px 1px rgba(0,0,0,.55);
   }
 
   /* 수 줄 (아래): 1,284명 / —명 — 같은 크기·굵기 */
@@ -20263,8 +20241,8 @@ main.site-main{padding-top:8px}
   box-shadow:0 2px 8px rgba(15,23,42,.20),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.22);
 }
 [data-theme="light"] #view-talk .page-hero .hero-org-card.is-active{
-  border-color:#FFE9B0;
-  box-shadow:0 0 0 2px #B45309,0 0 16px rgba(184,134,11,.42),0 3px 10px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.34);
+  border:2px solid #B45309;
+  box-shadow:none !important;
 }
 
 /* JRA 채팅방 빈 상태 — 가짜 메시지 없이 안내 문구만 */
