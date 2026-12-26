@@ -7275,6 +7275,7 @@ body.sk-lock{overflow:hidden}
                 <span class="ab-disabled-note" id="abTpStatus">현장 체크를 입력하고 저장하면 자동으로 다시 계산합니다.</span>
                 <span class="ab-tp-actions">
                   <button type="button" class="btn btn-primary btn-sm" id="abTpSaveBtn" onclick="aibPipeSaveAndRecalc()">💾 저장 후 자동 재계산</button>
+                  <button type="button" class="btn btn-gold btn-sm ab-cam-open-btn" id="abCamOpenBtn" onclick="aibCamOpen()" title="웹캠·휴대폰 카메라로 바로 촬영해 비공개 Storage에 자동 저장">📷 바로 촬영</button>
                   <button type="button" class="btn btn-dark btn-sm" onclick="aibPipeReset()">↺ 입력 초기화</button>
                 </span>
               </div>
@@ -18950,6 +18951,625 @@ function toggleLoungeMax(ev){
       return r;
     };
   }
+})();
+</script>
+<style id="redmaCamCaptureStyle">
+/* ============ 📷 현장 바로 촬영 모달 — REDMA_CAM_CAPTURE (2026-12-26) ============ */
+.ab-cam-open-btn{font-weight:900}
+body.ab-cam-lock{overflow:hidden}
+#abCamModal.ab-cam-modal{position:fixed;inset:0;z-index:560;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,5,11,.80);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#abCamModal.ab-cam-modal[hidden]{display:none}
+.ab-cam-card{width:min(900px,100%);max-height:calc(100vh - 32px);overflow-y:auto;border-radius:20px;border:1px solid rgba(245,185,66,.58);background:linear-gradient(180deg,#16223B 0%,#0B1220 100%);color:var(--text);box-shadow:0 26px 70px rgba(0,0,0,.62),0 0 0 1px rgba(245,185,66,.16),inset 0 1px 0 rgba(255,255,255,.10)}
+[data-theme="light"] .ab-cam-card{background:linear-gradient(180deg,#FFFFFF 0%,#F1F5FB 100%);border-color:rgba(180,83,9,.5);box-shadow:0 26px 70px rgba(15,23,42,.28),0 0 0 1px rgba(245,185,66,.35),inset 0 1px 0 #FFFFFF}
+.ab-cam-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.ab-cam-head-txt{min-width:0}
+.ab-cam-title{font-size:19px;font-weight:900;line-height:1.3;color:var(--text)}
+.ab-cam-race{margin-top:3px;font-size:14px;font-weight:800;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+.ab-cam-race.warn{color:#FDE68A}
+[data-theme="light"] .ab-cam-race.warn{color:#92400E}
+.ab-cam-close{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.07);color:var(--text);font-size:17px;font-weight:900;line-height:1;cursor:pointer}
+[data-theme="light"] .ab-cam-close{background:#F1F5F9}
+.ab-cam-close:hover{border-color:rgba(225,29,72,.6);color:#FDA4AF}
+.ab-cam-close:focus-visible,.ab-cam-action:focus-visible,.ab-cam-pill:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.ab-cam-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;padding:14px 16px 16px;align-items:start}
+.ab-cam-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#050810;aspect-ratio:16/10;min-width:0}
+.ab-cam-video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.ab-cam-stage-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:rgba(5,8,16,.82);color:#F1F5F9;font-size:15px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.ab-cam-stage-msg[hidden]{display:none}
+.ab-cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.ab-cam-flash.go{animation:abCamFlash .3s ease-out}
+@keyframes abCamFlash{0%{opacity:.92}100%{opacity:0}}
+.ab-cam-rec{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(3,6,12,.80);border:1px solid rgba(225,29,72,.62);color:#FFFFFF;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ab-cam-rec[hidden]{display:none}
+.ab-cam-recdot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#FF3D64;animation:abCamBlink 1s ease-in-out infinite}
+@keyframes abCamBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.ab-cam-rec-time{flex:0 0 auto}
+.ab-cam-recbar{flex:1 1 auto;min-width:40px;height:8px;border-radius:99px;background:rgba(255,255,255,.20);overflow:hidden}
+.ab-cam-recbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#F5B942,#E11D48);transition:width .1s linear}
+.ab-cam-controls{display:flex;flex-direction:column;gap:11px;min-width:0}
+.ab-cam-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ab-cam-lb{font-size:13.5px;font-weight:900;color:var(--muted)}
+.ab-cam-select{width:100%;min-width:0;max-width:100%;min-height:46px;font-size:15.5px;padding:9px 30px 9px 11px}
+.ab-cam-pills{display:grid;grid-template-columns:1fr;gap:6px;min-width:0}
+.ab-cam-pill{display:flex;align-items:center;gap:7px;width:100%;min-width:0;min-height:46px;padding:8px 11px;text-align:left;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:15.5px;font-weight:800;line-height:1.3;cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+[data-theme="light"] .ab-cam-pill{background:#FFFFFF}
+.ab-cam-pill:hover{border-color:rgba(245,185,66,.7)}
+.ab-cam-pill.active{background:linear-gradient(135deg,#F7C455,#D99A1F);border-color:transparent;color:#1B1303;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(126,83,8,.75)}
+.ab-cam-pill:disabled{opacity:.5;cursor:not-allowed}
+.ab-cam-pic{flex:0 0 auto;font-size:16px;line-height:1}
+.ab-cam-action{width:100%;min-height:52px;padding:10px 14px;font-size:17px;font-weight:900;white-space:normal;line-height:1.3}
+.ab-cam-action:disabled{opacity:.75;cursor:default}
+.btn.ab-cam-action.is-rec{background:linear-gradient(135deg,#EF4444,#B91C1C);color:#FFFFFF;box-shadow:0 8px 20px rgba(239,68,68,.34)}
+.ab-cam-status{min-height:22px;padding:9px 11px;border-radius:10px;font-size:14.5px;font-weight:800;line-height:1.5;background:rgba(148,163,184,.10);border:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}
+.ab-cam-status.is-busy{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#BFDBFE}
+[data-theme="light"] .ab-cam-status.is-busy{background:#EFF6FF;border-color:rgba(37,99,235,.32);color:#1E40AF}
+.ab-cam-status.is-ok{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.5);color:#5EEAD4}
+[data-theme="light"] .ab-cam-status.is-ok{background:#CCFBF1;border-color:rgba(13,148,136,.35);color:#0F766E}
+.ab-cam-status.is-rec{background:rgba(225,29,72,.14);border-color:rgba(225,29,72,.55);color:#FDA4AF}
+[data-theme="light"] .ab-cam-status.is-rec{background:#FFE4E6;border-color:rgba(225,29,72,.35);color:#9F1239}
+.ab-cam-status.is-err{background:rgba(225,29,72,.14);border-color:rgba(225,29,72,.55);color:#FDA4AF}
+[data-theme="light"] .ab-cam-status.is-err{background:#FFE4E6;border-color:rgba(225,29,72,.35);color:#9F1239}
+.ab-cam-note{font-size:13.5px;font-weight:700;color:var(--dim);line-height:1.55}
+.ab-cam-note b{color:var(--muted)}
+@media (max-width:760px){
+  #abCamModal.ab-cam-modal{padding:10px;align-items:flex-start}
+  .ab-cam-body{grid-template-columns:1fr;padding:12px 12px 14px;gap:12px}
+  .ab-cam-head{padding:12px}
+  .ab-cam-title{font-size:18px}
+  .ab-cam-card{max-height:calc(100vh - 20px)}
+  .ab-cam-action{min-height:50px;font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){.ab-cam-recdot,.ab-cam-flash.go{animation:none}}
+</style>
+<!-- ===== 📷 현장 바로 촬영 모달 · REDMA_CAM_CAPTURE (2026-12-26) ===== -->
+<div id="abCamModal" class="ab-cam-modal" hidden role="dialog" aria-modal="true" aria-labelledby="abCamTitle" data-state="closed" onclick="if(event.target===this) aibCamClose();">
+  <div class="ab-cam-card">
+    <div class="ab-cam-head">
+      <div class="ab-cam-head-txt">
+        <div class="ab-cam-title" id="abCamTitle">📷 바로 촬영</div>
+        <div class="ab-cam-race" id="abCamRace">저장 대상: —</div>
+      </div>
+      <button type="button" class="ab-cam-close" id="abCamClose" onclick="aibCamClose()" aria-label="카메라 닫기">✕</button>
+    </div>
+    <div class="ab-cam-body">
+      <div class="ab-cam-stage">
+        <video id="abCamVideo" class="ab-cam-video" autoplay playsinline muted></video>
+        <div id="abCamStageMsg" class="ab-cam-stage-msg" hidden>카메라를 준비하는 중…</div>
+        <div id="abCamFlash" class="ab-cam-flash" aria-hidden="true"></div>
+        <div id="abCamRec" class="ab-cam-rec" hidden>
+          <span class="ab-cam-recdot" aria-hidden="true"></span>
+          <span id="abCamRecTime" class="ab-cam-rec-time">REC 00:00 / 00:10</span>
+          <span class="ab-cam-recbar" aria-hidden="true"><i id="abCamRecBar"></i></span>
+        </div>
+      </div>
+      <div class="ab-cam-controls">
+        <div class="ab-cam-field">
+          <label class="ab-cam-lb" for="abCamDevice">카메라</label>
+          <select id="abCamDevice" class="mini-select ab-cam-select" onchange="aibCamOnDeviceChange()" aria-label="카메라 선택"></select>
+        </div>
+        <div class="ab-cam-field">
+          <span class="ab-cam-lb" id="abCamSlotLb">촬영 대상</span>
+          <div class="ab-cam-pills" id="abCamSlots" role="group" aria-labelledby="abCamSlotLb">
+            <button type="button" class="ab-cam-pill active" data-slot="t10" onclick="aibCamSetSlot('t10')" aria-pressed="true"><span class="ab-cam-pic" aria-hidden="true">📷</span>T-10 배당판 (사진)</button>
+            <button type="button" class="ab-cam-pill" data-slot="t20" onclick="aibCamSetSlot('t20')" aria-pressed="false"><span class="ab-cam-pic" aria-hidden="true">🕗</span>T-20 배당판 (사진)</button>
+            <button type="button" class="ab-cam-pill" data-slot="video" onclick="aibCamSetSlot('video')" aria-pressed="false"><span class="ab-cam-pic" aria-hidden="true">🎥</span>예시장 영상 (10초 녹화)</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary ab-cam-action" id="abCamActionBtn" onclick="aibCamAction()">📷 T-10 배당판 촬영 → 바로 저장</button>
+        <div class="ab-cam-status" id="abCamStatus" role="status" aria-live="polite" data-status="idle"></div>
+        <div class="ab-cam-note">촬영·녹화가 끝나면 <b>확인 버튼 없이 바로</b> 비공개 Storage(<b>ai-booster-media</b>)에 자동 저장되고, 지금 선택된 경주에 첨부됩니다. 닫거나 저장이 끝나면 카메라는 즉시 꺼집니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="redmaCamCaptureScript">
+/* ============================================================
+   📷 현장 바로 촬영 — REDMA_CAM_CAPTURE (2026-12-26)
+   · #abCamModal · getUserMedia + MediaRecorder
+   · 촬영/녹화가 끝나면 즉시 자동 저장: 기존 aibQcSaveToDb() 업로드 경로를 그대로 호출
+     (비공개 버킷 ai-booster-media 업로드 + redma_ai_booster_field_checks 행 upsert → 현재 경주에 첨부)
+   · 저장 성공·닫기·Esc → track.stop() 으로 웹캠 LED 즉시 끔
+   ============================================================ */
+(function(){
+  'use strict';
+  var CAM_LS_DEVICE = 'redma_cam_device_v1';
+  var CAM_LS_SLOT = 'redma_cam_slot_v1';
+  var REC_MAX_MS = 10000;
+  var S = window.AIB_CAM = {
+    open:false, session:0, startSeq:0, stream:null, deviceId:'', devices:[], slot:'t10',
+    rec:null, recToken:0, chunks:[], recTimer:null, recT0:0, recAuto:false, recording:false,
+    busy:false, state:'closed', discard:false, mime:'', prevFocus:null, closeTimer:null
+  };
+
+  function el(id){ return document.getElementById(id); }
+  function pad2(n){ return String(n).padStart(2, '0'); }
+  function stamp(){
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+  }
+  function sizeTxt(bytes){
+    if(!bytes) return '';
+    return bytes >= 1048576 ? (Math.round(bytes / 104857.6) / 10 + 'MB') : (Math.max(1, Math.round(bytes / 1024)) + 'KB');
+  }
+  function slugSafe(s){ return String(s == null ? '' : s).replace(/[<>&"]/g, ' '); }
+  function setModalState(st){
+    S.state = st;
+    var m = el('abCamModal'); if(m) m.setAttribute('data-state', st);
+  }
+  function setStatus(txt, cls){
+    var s = el('abCamStatus'); if(!s) return;
+    s.textContent = txt || '';
+    s.className = 'ab-cam-status' + (cls ? (' is-' + cls) : '');
+    s.setAttribute('data-status', cls || 'idle');
+  }
+  function showStageMsg(txt){
+    var m = el('abCamStageMsg'); if(!m) return;
+    if(txt){ m.textContent = txt; m.hidden = false; } else { m.hidden = true; }
+  }
+  function slotLabel(slot){
+    return slot === 't20' ? 'T-20 배당판' : (slot === 'video' ? '예시장 영상 (10초)' : 'T-10 배당판');
+  }
+  function raceInfo(){
+    try{
+      if(typeof aibQcSelectedRace !== 'function') return null;
+      var r = aibQcSelectedRace(); if(!r) return null;
+      var meta = (typeof aibQcMetaFor === 'function') ? aibQcMetaFor(r) : null;
+      var label = (meta && meta.race_label) ? meta.race_label : ((r.meet || '') + ' ' + r.rc_no + '경주');
+      return { race: r, label: label };
+    }catch(e){ return null; }
+  }
+  function refreshRaceLine(){
+    var b = el('abCamRace'); if(!b) return;
+    var info = raceInfo();
+    if(info){ b.textContent = '저장 대상: ' + info.label; b.classList.remove('warn'); }
+    else { b.textContent = '저장 대상: 경주 선택 전 — 먼저 경주를 선택해 주세요'; b.classList.add('warn'); }
+  }
+  function syncActionBtn(){
+    var b = el('abCamActionBtn'); if(!b) return;
+    if(S.recording){ b.textContent = '■ 녹화 중지'; b.className = 'btn ab-cam-action is-rec'; b.disabled = false; return; }
+    if(S.busy){ b.textContent = '업로드 중...'; b.className = 'btn btn-primary ab-cam-action'; b.disabled = true; return; }
+    if(S.state === 'saved'){ b.textContent = '✓ 저장 완료'; b.className = 'btn btn-gold ab-cam-action'; b.disabled = true; return; }
+    if(S.state === 'error' || S.state === 'needstart'){ b.textContent = '↻ 카메라 다시 켜기'; b.className = 'btn btn-primary ab-cam-action'; b.disabled = false; return; }
+    b.className = 'btn btn-primary ab-cam-action'; b.disabled = false;
+    if(S.slot === 'video') b.textContent = '● 10초 녹화 시작';
+    else if(S.slot === 't20') b.textContent = '📷 T-20 배당판 촬영 → 바로 저장';
+    else b.textContent = '📷 T-10 배당판 촬영 → 바로 저장';
+  }
+  function syncSlotUi(){
+    var wrap = el('abCamSlots'); if(!wrap) return;
+    Array.prototype.forEach.call(wrap.querySelectorAll('.ab-cam-pill'), function(b){
+      var on = b.getAttribute('data-slot') === S.slot;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.disabled = S.recording || S.busy || S.state === 'saved';
+    });
+    var ds = el('abCamDevice');
+    if(ds){
+      if(S.recording || S.busy) ds.disabled = true;
+      else ds.disabled = !(S.devices || []).filter(function(d){ return d && d.kind === 'videoinput'; }).length;
+    }
+    var card = document.querySelector('#abCamModal .ab-cam-card');
+    if(card) card.classList.toggle('is-recording', !!S.recording);
+  }
+  function defaultHint(){
+    if(S.slot === 'video') return '녹화를 누르면 최대 10초 기록하고, 멈추는 즉시 비공개 Storage(ai-booster-media)에 자동 저장됩니다. 일찍 멈추려면 ■ 녹화 중지.';
+    return '셔터를 누르면 바로 비공개 Storage(ai-booster-media)에 자동 저장되고 지금 선택된 경주에 첨부됩니다.';
+  }
+
+  /* ---------- 스트림 ---------- */
+  function stopStream(){
+    if(S.stream){
+      try{ S.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); }catch(e){}
+    }
+    S.stream = null;
+    var v = el('abCamVideo');
+    if(v){ try{ v.pause(); }catch(e){} try{ v.srcObject = null; }catch(e){} }
+  }
+  function fillDevices(activeId){
+    var sel = el('abCamDevice'); if(!sel) return;
+    var vids = (S.devices || []).filter(function(d){ return d && d.kind === 'videoinput'; });
+    if(!vids.length){
+      sel.innerHTML = '<option value="">카메라 없음</option>';
+      sel.disabled = true;
+      return;
+    }
+    sel.disabled = false;
+    sel.innerHTML = vids.map(function(d, i){
+      var id = String(d.deviceId || '').replace(/"/g, '&quot;');
+      var label = slugSafe(d.label || ('카메라 ' + (i + 1)));
+      return '<option value="' + id + '">' + label + '</option>';
+    }).join('');
+    if(activeId){
+      var exists = vids.some(function(d){ return String(d.deviceId || '') === String(activeId); });
+      if(!exists){
+        var o = document.createElement('option');
+        o.value = activeId; o.textContent = '현재 카메라';
+        sel.appendChild(o);
+      }
+      sel.value = activeId;
+    }
+    if(sel.value) S.deviceId = sel.value;
+  }
+  function cameraErrMsg(err){
+    var nm = String((err && err.name) || '');
+    var msg = String((err && err.message) || '');
+    if(nm === 'NotAllowedError' || nm === 'PermissionDeniedError' || nm === 'SecurityError')
+      return '🚫 카메라 권한이 거부되었습니다. 주소창의 카메라 아이콘에서 "허용"을 고른 뒤 ↻ 카메라 다시 켜기를 눌러 주세요.';
+    if(nm === 'NotFoundError' || nm === 'DevicesNotFoundError')
+      return '📷 연결된 카메라를 찾을 수 없습니다. PC 웹캠을 연결하거나 카메라가 있는 휴대폰에서 다시 열어 주세요.';
+    if(nm === 'NotReadableError' || nm === 'TrackStartError')
+      return '⚠️ 카메라를 다른 앱이 쓰고 있습니다. 그 앱을 닫고 ↻ 카메라 다시 켜기를 눌러 주세요.';
+    if(nm === 'OverconstrainedError' || nm === 'ConstraintNotSatisfiedError')
+      return '⚠️ 이 카메라 설정은 쓸 수 없습니다. 카메라를 바꾸거나 ↻ 카메라 다시 켜기를 눌러 주세요.';
+    return '⚠️ 카메라를 열지 못했습니다' + (msg ? (': ' + msg) : '.') + ' ↻ 카메라 다시 켜기를 눌러 주세요.';
+  }
+  function failStart(msg){
+    stopStream();
+    setModalState('error');
+    showStageMsg('📷 카메라를 열 수 없습니다');
+    setStatus(msg, 'err');
+    syncSlotUi(); syncActionBtn();
+    return false;
+  }
+  async function startStream(){
+    if(S.stream) stopStream();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      return failStart('🔒 이 주소에서는 카메라를 열 수 없습니다. https://redmaai.com 처럼 HTTPS 주소에서 열어 주세요.');
+    }
+    if(typeof window.isSecureContext === 'boolean' && window.isSecureContext === false){
+      return failStart('🔒 이 주소는 보안 연결(HTTPS)이 아니라서 카메라를 열 수 없습니다. https://redmaai.com 에서 열어 주세요.');
+    }
+    var token = S.session;
+    var seq = S.startSeq = (S.startSeq || 0) + 1;
+    setModalState('starting');
+    showStageMsg('카메라를 준비하는 중…\n권한 요청이 뜨면 "허용"을 눌러 주세요.');
+    setStatus('카메라를 여는 중... 권한 요청이 뜨면 "허용"을 눌러 주세요.', 'busy');
+    syncSlotUi(); syncActionBtn();
+    var wantId = S.deviceId || '';
+    function build(deviceId){
+      var v = { width: { ideal: 1920 }, height: { ideal: 1080 } };
+      if(deviceId) v.deviceId = { exact: deviceId };
+      else v.facingMode = { ideal: 'environment' };
+      return { video: v, audio: false };
+    }
+    var tries = wantId ? [wantId, ''] : [''];
+    var stream = null, lastErr = null;
+    for(var i = 0; i < tries.length && !stream; i++){
+      try{ stream = await navigator.mediaDevices.getUserMedia(build(tries[i])); }
+      catch(err){
+        lastErr = err;
+        var nm = String((err && err.name) || '');
+        if(i === 0 && tries.length > 1 && (nm === 'OverconstrainedError' || nm === 'NotFoundError' || nm === 'ConstraintNotSatisfiedError')) continue;
+        break;
+      }
+    }
+    if(token !== S.session || seq !== S.startSeq || !S.open){
+      if(stream){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} }
+      return false;
+    }
+    if(!stream){
+      S.deviceId = '';
+      try{ localStorage.removeItem(CAM_LS_DEVICE); }catch(e){}
+      return failStart(cameraErrMsg(lastErr));
+    }
+    S.stream = stream;
+    var v = el('abCamVideo');
+    if(v){ v.srcObject = stream; try{ await v.play(); }catch(e){} }
+    var track = (stream.getVideoTracks && stream.getVideoTracks()[0]) || null;
+    var settings = (track && track.getSettings) ? track.getSettings() : {};
+    if(settings && settings.deviceId) S.deviceId = settings.deviceId;
+    try{ if(S.deviceId) localStorage.setItem(CAM_LS_DEVICE, S.deviceId); }catch(e){}
+    try{ S.devices = (await navigator.mediaDevices.enumerateDevices()) || []; }catch(e){ S.devices = []; }
+    if(token !== S.session || seq !== S.startSeq || !S.open){ stopStream(); return false; }
+    fillDevices(S.deviceId);
+    showStageMsg('');
+    setModalState('live');
+    setStatus(defaultHint(), '');
+    syncSlotUi(); syncActionBtn();
+    if(track && track.addEventListener){
+      try{
+        track.addEventListener('ended', function(){
+          if(S.open && S.state === 'live'){
+            S.stream = null;
+            setModalState('needstart');
+            showStageMsg('📷 카메라 연결이 끊겼습니다.\n↻ 카메라 다시 켜기를 눌러 주세요.');
+            setStatus('카메라 연결이 끊겼습니다. ↻ 카메라 다시 켜기를 눌러 주세요.', 'err');
+            syncSlotUi(); syncActionBtn();
+          }
+        });
+      }catch(e){}
+    }
+    return true;
+  }
+  function aibCamOnDeviceChange(){
+    if(S.recording || S.busy) return;
+    var sel = el('abCamDevice');
+    var id = sel ? sel.value : '';
+    if(!id || id === S.deviceId) return;
+    S.deviceId = id;
+    try{ localStorage.setItem(CAM_LS_DEVICE, id); }catch(e){}
+    startStream();
+  }
+
+  /* ---------- 모달 열기/닫기 ---------- */
+  function aibCamOpen(){
+    if(S.open) return;
+    var m = el('abCamModal'); if(!m) return;
+    S.open = true; S.session += 1; S.busy = false; S.recording = false; S.discard = false;
+    S.prevFocus = document.activeElement;
+    var lsSlot = ''; try{ lsSlot = localStorage.getItem(CAM_LS_SLOT) || ''; }catch(e){}
+    if(lsSlot === 't10' || lsSlot === 't20' || lsSlot === 'video') S.slot = lsSlot;
+    try{ S.deviceId = localStorage.getItem(CAM_LS_DEVICE) || ''; }catch(e){}
+    var recBar = el('abCamRec'); if(recBar) recBar.hidden = true;
+    var rb = el('abCamRecBar'); if(rb) rb.style.width = '0%';
+    m.hidden = false; m.classList.add('open');
+    document.body.classList.add('ab-cam-lock');
+    refreshRaceLine(); syncSlotUi(); syncActionBtn();
+    setStatus('카메라를 여는 중... 권한 요청이 뜨면 "허용"을 눌러 주세요.', 'busy');
+    setModalState('starting');
+    var c = el('abCamClose'); if(c){ try{ c.focus(); }catch(e){} }
+    startStream();
+  }
+  function aibCamClose(){
+    if(!S.open) return;
+    S.startSeq = (S.startSeq || 0) + 1; /* 열려 있던 getUserMedia 가 늦게 끝나도 버린다 */
+    if(S.closeTimer){ clearTimeout(S.closeTimer); S.closeTimer = null; }
+    S.discard = true;
+    if(S.recording){ stopRec(false); }
+    else if(S.rec && S.rec.state !== 'inactive'){ try{ S.rec.stop(); }catch(e){} }
+    stopRecTick();
+    stopStream();
+    S.open = false; S.busy = false; S.recording = false; S.rec = null; S.chunks = [];
+    var recBar = el('abCamRec'); if(recBar) recBar.hidden = true;
+    showStageMsg('');
+    var m = el('abCamModal');
+    if(m){ m.hidden = true; m.classList.remove('open'); m.setAttribute('data-state', 'closed'); }
+    S.state = 'closed';
+    document.body.classList.remove('ab-cam-lock');
+    try{
+      if(S.prevFocus && S.prevFocus !== document.body && S.prevFocus.focus) S.prevFocus.focus();
+      else { var b = el('abCamOpenBtn'); if(b) b.focus(); }
+    }catch(e){}
+    S.session += 1; /* 닫기 뒤 늦게 도착한 업로드 결과가 새 세션 UI를 덮지 않게 */
+  }
+  function aibCamSetSlot(slot){
+    if(slot !== 't10' && slot !== 't20' && slot !== 'video') slot = 't10';
+    if(S.recording || S.busy || S.state === 'saved') return;
+    S.slot = slot;
+    try{ localStorage.setItem(CAM_LS_SLOT, slot); }catch(e){}
+    syncSlotUi(); syncActionBtn();
+    if(S.state === 'live') setStatus(defaultHint(), '');
+  }
+  function flash(){
+    var f = el('abCamFlash'); if(!f) return;
+    f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  }
+
+  /* ---------- 기존 업로드 핸들러(aibQcSaveToDb)로 바로 저장 ---------- */
+  async function uploadThroughExistingHandler(slot, file){
+    try{
+      if(typeof aibQcSelectedRace !== 'function' || typeof aibQcSaveToDb !== 'function') return { ok:false, error:'저장 기능을 찾지 못했습니다.' };
+      var r = aibQcSelectedRace();
+      if(!r) return { ok:false, error:'저장할 경주를 먼저 선택해 주세요.' };
+      if(typeof aibHasAdminSession === 'function' && !aibHasAdminSession()) return { ok:false, error:'관리자 로그인 후 저장할 수 있습니다.' };
+      var meta = (typeof aibQcMetaFor === 'function') ? aibQcMetaFor(r) : null;
+      if(!meta) return { ok:false, error:'이 경주의 경마장 코드를 찾지 못해 저장할 수 없습니다.' };
+      var raceLabel = meta.race_label || ((r.meet || '') + ' ' + r.rc_no + '경주');
+      try{ if(typeof aibQcLoad === 'function') aibQcLoad(); }catch(e){}
+      /* 1) 기존 첨부 슬롯(미리보기 자리)에 촬영 파일을 넣는다 — 기존 업로드 핸들러가 읽는 자리 그대로 */
+      if(slot === 'video'){
+        if(typeof aibQcClearVideo === 'function') aibQcClearVideo(false);
+        AIB.qcVideoUrl = URL.createObjectURL(file);
+        AIB.qcVideoFile = file;
+        var vp = document.getElementById('abQcVideoPreview');
+        if(vp){ vp.src = AIB.qcVideoUrl; vp.hidden = false; try{ vp.load(); }catch(e){} }
+        if(typeof aibQcRenderVideoMeta === 'function') aibQcRenderVideoMeta(null);
+      } else {
+        if(typeof aibQcClearImage === 'function') aibQcClearImage(slot, false);
+        if(AIB.qcImg && AIB.qcImg[slot]){
+          AIB.qcImg[slot].url = URL.createObjectURL(file);
+          AIB.qcImg[slot].file = file;
+        }
+        var els = (typeof aibQcImgEls === 'function') ? aibQcImgEls(slot) : null;
+        if(els && els.img && AIB.qcImg && AIB.qcImg[slot]){ els.img.src = AIB.qcImg[slot].url; els.img.hidden = false; }
+        if(typeof aibQcRenderImageMeta === 'function') aibQcRenderImageMeta(slot);
+      }
+      /* 2) 기존 저장 핸들러 호출 → ai-booster-media 업로드 + redma_ai_booster_field_checks upsert */
+      var msgs = [];
+      var origToast = window.demoToast;
+      window.demoToast = function(m){ msgs.push(String(m == null ? '' : m)); try{ return origToast.apply(this, arguments); }catch(e){} };
+      try{ await aibQcSaveToDb(); }
+      finally{ if(origToast) window.demoToast = origToast; }
+      var e = (typeof aibQcEntry === 'function') ? aibQcEntry() : null;
+      var newPath = e ? (slot === 'video' ? e.video_path : (slot === 't20' ? e.odds_photo_t20_path : e.odds_photo_t10_path)) : null;
+      var joined = msgs.join(' | ');
+      var hardFail = msgs.some(function(m){ return m.indexOf('⚠️') === 0 || m.indexOf('🔐') === 0; });
+      var partialFail = msgs.some(function(m){ return m.indexOf('첨부 일부 업로드 실패') >= 0; });
+      if(hardFail) return { ok:false, error: joined.replace(/^⚠️\s*/, '') };
+      if(partialFail) return { ok:false, error: '첨부 업로드에 실패했습니다. ' + joined };
+      if(!newPath) return { ok:false, error:'업로드 주소가 저장되지 않았습니다.' };
+      return { ok:true, path:newPath, raceLabel:raceLabel };
+    }catch(err){
+      return { ok:false, error: (err && err.message) ? err.message : String(err) };
+    }
+  }
+  async function finishUpload(slot, file, info, token){
+    var res = await uploadThroughExistingHandler(slot, file);
+    if(token !== S.session || !S.open) return;
+    S.busy = false;
+    if(res && res.ok){
+      setModalState('saved');
+      showStageMsg('✓ 저장 완료');
+      setStatus('✓ 저장 완료 · ' + slotLabel(slot) + ' · ' + (info && info.desc ? info.desc + ' · ' : '') + (res.raceLabel ? res.raceLabel + ' · ' : '') + '자동 첨부', 'ok');
+      syncSlotUi(); syncActionBtn();
+      S.closeTimer = setTimeout(function(){
+        S.closeTimer = null;
+        if(S.open && S.state === 'saved') aibCamClose();
+      }, 1200);
+    } else {
+      setModalState('error');
+      showStageMsg('⚠️ 저장하지 못했습니다');
+      setStatus('⚠️ ' + ((res && res.error) || '저장에 실패했습니다.') + ' — ↻ 카메라 다시 켜기를 눌러 다시 찍어 주세요.', 'err');
+      syncSlotUi(); syncActionBtn();
+    }
+  }
+
+  /* ---------- 사진 촬영 ---------- */
+  function shootPhoto(){
+    if(S.busy || S.state !== 'live') return;
+    var v = el('abCamVideo');
+    if(!v || !v.videoWidth || !v.videoHeight){
+      setStatus('⚠️ 카메라 화면이 아직 준비되지 않았습니다. 잠시 후 다시 눌러 주세요.', 'err');
+      return;
+    }
+    var w = v.videoWidth, h = v.videoHeight;
+    var maxW = 2560;
+    if(w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    try{ ctx.drawImage(v, 0, 0, w, h); }
+    catch(e){ setStatus('⚠️ 화면을 사진으로 담지 못했습니다: ' + (e && e.message ? e.message : e), 'err'); return; }
+    flash();
+    var slot = S.slot, token = S.session;
+    stopStream(); /* 웹캠 LED 즉시 끄기 */
+    S.busy = true; setModalState('uploading'); syncSlotUi(); syncActionBtn();
+    showStageMsg('📷 촬영 완료 — 저장 중…');
+    setStatus('업로드 중...', 'busy');
+    cv.toBlob(function(blob){
+      if(token !== S.session || !S.open) return;
+      if(!blob){
+        S.busy = false; setModalState('error');
+        showStageMsg('⚠️ 저장할 사진을 만들지 못했습니다');
+        setStatus('⚠️ 사진 변환에 실패했습니다. ↻ 카메라 다시 켜기를 눌러 다시 찍어 주세요.', 'err');
+        syncSlotUi(); syncActionBtn();
+        return;
+      }
+      var file = new File([blob], 'cam-' + slot + '-' + stamp() + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+      finishUpload(slot, file, { desc: w + '×' + h + ' JPEG · ' + sizeTxt(file.size) }, token);
+    }, 'image/jpeg', 0.92);
+  }
+
+  /* ---------- 10초 영상 녹화 ---------- */
+  function pickMime(){
+    if(typeof MediaRecorder === 'undefined') return null;
+    var cands = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4;codecs=avc1.42E01E', 'video/mp4'];
+    for(var i = 0; i < cands.length; i++){
+      try{ if(MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }catch(e){}
+    }
+    return '';
+  }
+  function stopRecTick(){ if(S.recTimer){ clearTimeout(S.recTimer); S.recTimer = null; } }
+  function updateRecTick(){
+    var ms = Math.min(REC_MAX_MS, Math.max(0, performance.now() - S.recT0));
+    var sec = Math.min(10, Math.floor(ms / 1000));
+    var txt = el('abCamRecTime');
+    if(txt) txt.textContent = 'REC 00:' + pad2(sec) + ' / 00:10';
+    var bar = el('abCamRecBar');
+    if(bar) bar.style.width = Math.max(0, Math.min(100, Math.round(ms / REC_MAX_MS * 100))) + '%';
+    var m = el('abCamModal'); if(m) m.setAttribute('data-rec-sec', String(sec));
+  }
+  function startRec(){
+    if(S.busy || S.recording || S.state !== 'live') return;
+    if(typeof MediaRecorder === 'undefined' || !S.stream){
+      setStatus('⚠️ 이 브라우저는 영상 녹화(MediaRecorder)를 지원하지 않습니다. 최신 크롬·엣지·삼성 인터넷에서 다시 열어 주세요.', 'err');
+      return;
+    }
+    var mime = pickMime();
+    if(mime === null){ setStatus('⚠️ 이 브라우저는 영상 녹화를 지원하지 않습니다.', 'err'); return; }
+    var rec = null;
+    try{ rec = mime ? new MediaRecorder(S.stream, { mimeType: mime }) : new MediaRecorder(S.stream); }
+    catch(e){
+      try{ rec = new MediaRecorder(S.stream); }
+      catch(e2){ setStatus('⚠️ 녹화를 시작하지 못했습니다: ' + (e2 && e2.message ? e2.message : e2), 'err'); return; }
+    }
+    S.rec = rec; S.recToken = S.session; S.chunks = []; S.mime = rec.mimeType || mime || 'video/webm'; S.discard = false;
+    rec.ondataavailable = function(ev){ if(S.rec !== rec) return; if(ev && ev.data && ev.data.size) S.chunks.push(ev.data); };
+    rec.onstop = onRecStop;
+    rec.onerror = function(ev){
+      if(S.rec !== rec) return;
+      S.recording = false; stopRecTick();
+      var bar = el('abCamRec'); if(bar) bar.hidden = true;
+      setStatus('⚠️ 녹화 중 오류가 났습니다: ' + ((ev && ev.error && ev.error.message) || '알 수 없음'), 'err');
+      setModalState(S.stream ? 'live' : 'error');
+      syncSlotUi(); syncActionBtn();
+    };
+    try{ rec.start(200); }
+    catch(e){ setStatus('⚠️ 녹화를 시작하지 못했습니다: ' + (e && e.message ? e.message : e), 'err'); return; }
+    S.recording = true; S.recT0 = performance.now(); S.recAuto = false;
+    setModalState('recording');
+    var rb = el('abCamRec'); if(rb) rb.hidden = false;
+    updateRecTick();
+    setStatus('● 녹화 중 — 10초가 되면 저절로 멈추고 바로 저장됩니다. (일찍 멈추려면 ■ 녹화 중지)', 'rec');
+    syncSlotUi(); syncActionBtn();
+    (function tick(){
+      S.recTimer = null;
+      if(!S.recording) return;
+      updateRecTick();
+      if((performance.now() - S.recT0) >= REC_MAX_MS){ stopRec(true); return; }
+      S.recTimer = setTimeout(tick, 100);
+    })();
+  }
+  function stopRec(auto){
+    if(!S.recording) return;
+    S.recording = false;
+    S.recAuto = !!auto;
+    stopRecTick();
+    try{
+      if(S.rec && S.rec.state !== 'inactive') S.rec.stop();
+      else onRecStop();
+    }catch(e){ onRecStop(); }
+  }
+  function onRecStop(){
+    var rec = S.rec; var chunks = S.chunks; S.chunks = []; S.rec = null;
+    var bar = el('abCamRec'); if(bar) bar.hidden = true;
+    if(S.discard || !S.open || S.recToken !== S.session) return;
+    var token = S.recToken;
+    var durMs = Math.max(0, performance.now() - S.recT0);
+    var type = (rec && rec.mimeType) || S.mime || 'video/webm';
+    var blob = null;
+    try{ blob = new Blob(chunks, { type: type }); }catch(e){ blob = null; }
+    if(!blob || !blob.size){
+      stopStream();
+      setModalState('error');
+      showStageMsg('⚠️ 녹화된 영상이 비어 있습니다');
+      setStatus('⚠️ 녹화된 영상이 비어 있습니다 — ↻ 카메라 다시 켜기를 눌러 다시 녹화해 주세요.', 'err');
+      syncSlotUi(); syncActionBtn();
+      return;
+    }
+    var isMp4 = /mp4/i.test(type);
+    var file = new File([blob], 'cam-video-' + stamp() + (isMp4 ? '.mp4' : '.webm'), { type: isMp4 ? 'video/mp4' : 'video/webm', lastModified: Date.now() });
+    var secTxt = (Math.round(durMs / 100) / 10).toFixed(1);
+    stopStream(); /* 웹캠 LED 즉시 끄기 */
+    S.busy = true; setModalState('uploading'); syncSlotUi(); syncActionBtn();
+    showStageMsg('🎥 녹화 완료 — 저장 중…');
+    setStatus('업로드 중...', 'busy');
+    finishUpload('video', file, { desc: secTxt + '초 ' + (isMp4 ? 'MP4' : 'WebM') + ' · ' + sizeTxt(file.size) }, token);
+  }
+
+  /* ---------- 메인 동작 버튼 ---------- */
+  async function onAction(){
+    if(S.busy || S.state === 'starting') return;
+    if(S.recording){ stopRec(false); return; }
+    if(S.state === 'saved') return;
+    if(S.state === 'error' || S.state === 'needstart' || !S.stream){ await startStream(); return; }
+    if(S.state !== 'live') return;
+    if(S.slot === 'video') startRec();
+    else shootPhoto();
+  }
+
+  window.aibCamOpen = aibCamOpen;
+  window.aibCamClose = aibCamClose;
+  window.aibCamSetSlot = aibCamSetSlot;
+  window.aibCamAction = onAction;
+  window.aibCamOnDeviceChange = aibCamOnDeviceChange;
+
+  document.addEventListener('keydown', function(e){
+    if(!S.open) return;
+    if(e.key === 'Escape' || e.key === 'Esc'){
+      e.preventDefault(); e.stopPropagation();
+      aibCamClose();
+    }
+  }, true);
 })();
 </script>
 </body>
