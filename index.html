@@ -943,6 +943,20 @@ body::before{
   .hero-slide.s6 .hero-stat span{font-size:11px}
   .hero-slide.s6 .hero-stat strong{font-size:13px}
 }
+/* ── 5번 슬라이드(제1회 퀀트 매니저 선발 대회): 관리자 '문구'(.hero-sub)가 들어가면서 좁은 화면에서 내용이 넘치지 않게 압축 (2026-12-26) ── */
+@media (max-width:1180px){
+  .hero-slide.s5 .hero-sub{font-size:15px;line-height:1.45;margin-top:7px;max-width:100%}
+  .hero-slide.s5 .benefit-pills{margin-top:10px;gap:6px}
+  .hero-slide.s5 .benefit-pill{font-size:13.5px;padding:5px 9px}
+  .hero-slide.s5 .hero-cta{margin-top:11px}
+}
+@media (max-width:540px){
+  .hero-slide.s5 .hero-title{font-size:22px;margin-top:6px}
+  .hero-slide.s5 .hero-sub{font-size:14px;line-height:1.45;margin-top:6px}
+  .hero-slide.s5 .benefit-pills{margin-top:8px;gap:4px}
+  .hero-slide.s5 .benefit-pill{font-size:13px;padding:4px 8px}
+  .hero-slide.s5 .hero-cta{margin-top:10px}
+}
 .benefit-pill{
   background:rgba(6,10,18,.88);
   border:1px solid rgba(255,255,255,.24);
@@ -14899,6 +14913,7 @@ function supaApplyPromo(){
     if(typeof maybeShowPromo === 'function') maybeShowPromo(cfg);
   }
 }
+function heroNormText(t){ return String(t == null ? '' : t).replace(/[\s·!！?？.,\-—_~"'()\[\]]/g, ''); }
 function applyHeroSlides(){
   const slides = SUPA.settings.slides;
   if(!Array.isArray(slides) || !slides.length) return;
@@ -14906,8 +14921,44 @@ function applyHeroSlides(){
     const s = slides[i]; if(!s) return;
     const content = el.querySelector('.hero-content');
     if(content) content.style.display = (s.on !== false) ? '' : 'none';
-    const sub = el.querySelector('.hero-sub');
-    if(sub && s.desc) sub.textContent = s.desc;
+    /* ① 제목 — 관리자 '제목' 편집값을 히어로에 반영 (2026-12-26). 저장된 제목이 디자인 원래 제목과 같은 내용이면
+       강조색·줄바꿈(예: 5번 '제1회 퀀트 매니저<br>선발 대회')을 그대로 둔다. */
+    const title = el.querySelector('.hero-title');
+    if(title){
+      const sm = el.querySelector('.hero-title-sm:not(.hero-title)');   // 1번 슬라이드의 '레이스픽 전문' 줄
+      if(title.dataset.origHtml == null){
+        title.dataset.origHtml = title.innerHTML;
+        title.dataset.origText = heroNormText(title.textContent + (sm ? sm.textContent : ''));
+        if(sm) sm.dataset.origText = sm.textContent;
+      }
+      const newTitle = String(s.title || '').trim();
+      if(newTitle){
+        if(heroNormText(newTitle) === title.dataset.origText){
+          if(title.innerHTML !== title.dataset.origHtml) title.innerHTML = title.dataset.origHtml;
+          if(sm){ if(sm.textContent !== sm.dataset.origText) sm.textContent = sm.dataset.origText; sm.style.display = ''; }
+        } else if(sm && newTitle.indexOf('·') >= 0){
+          const parts = newTitle.split('·');
+          title.textContent = parts[0].trim();
+          sm.textContent = parts.slice(1).join('·').trim(); sm.style.display = '';
+        } else {
+          title.textContent = newTitle;
+          if(sm) sm.style.display = 'none';
+        }
+      }
+    }
+    /* ② 문구 — .hero-sub 이 없는 슬라이드(5번 퀀트 매니저 선발 대회)에도 관리자 '문구'가 보이도록
+       제목과 혜택 알약/버튼 사이에 <p class="hero-sub"> 를 새로 만들어 넣는다 (2026-12-26) */
+    let sub = el.querySelector('.hero-sub');
+    const desc = String(s.desc || '').trim();
+    if(desc){
+      if(!sub && content){
+        sub = document.createElement('p');
+        sub.className = 'hero-sub';
+        const anchor = content.querySelector('.benefit-pills, .hero-stats, .hero-cta');
+        content.insertBefore(sub, anchor || null);
+      }
+      if(sub) sub.textContent = desc;
+    }
   });
   $$('#heroDots .hero-dot').forEach((d, i) => { const s = slides[i]; if(s) d.style.display = (s.on !== false) ? '' : 'none'; });
 }
