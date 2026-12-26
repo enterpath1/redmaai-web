@@ -7390,6 +7390,9 @@ body.sk-lock{overflow:hidden}
                   <div class="ab4s-hint" id="ab4sHintQ" data-n="0">선택 항목 — 아직 사진이 없습니다 (최소 2장 · 최대 4장).</div>
                   <div class="ab4s-meta" id="ab4sMetaQ" data-state="idle" role="status" aria-live="polite"></div>
                   <div class="ab4s-ref" id="ab4sRefQ" data-state="idle" role="status" aria-live="polite" hidden></div>
+                  <div class="ab4s-foot-row">
+                    <button type="button" class="btn btn-primary ab4s-save-btn" id="ab4sSaveRecalcBtn" onclick="aibPipeSaveAndRecalc()" title="5마리 현장 체크를 저장하고 1~2초 안에 T-8 최종 픽을 다시 계산합니다">💾 저장 후 자동 재계산</button>
+                  </div>
                 </article>
               </div>
             </div>
@@ -14566,6 +14569,7 @@ async function aibPipeSaveAndRecalc(){
   if(AIB.pipe.busy) return;
   AIB.pipe.busy = true;
   var btn = aibEl('abTpSaveBtn'); if(btn) btn.disabled = true;
+  var btn4 = aibEl('ab4sSaveRecalcBtn'); if(btn4) btn4.disabled = true;
   var st = aibEl('abTpStatus'); if(st) st.textContent = '⏳ 저장 후 재계산 중…';
   try{
     var checks = (e.horse_checks || []).map(function(c){
@@ -14617,6 +14621,7 @@ async function aibPipeSaveAndRecalc(){
   }finally{
     AIB.pipe.busy = false;
     if(btn) btn.disabled = false;
+    if(btn4) btn4.disabled = false;
   }
 }
 function aibQcEntry(){
@@ -19999,14 +20004,14 @@ body.ab-cam-lock{overflow:hidden}
 .ab-ocr-line[data-state="err"]{background:rgba(225,29,72,.12);border-color:rgba(225,29,72,.45);color:#FDA4AF}
 [data-theme="light"] .ab-ocr-line[data-state="err"]{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#9F1239}
 /* 준비 완료 — 저장 후 자동 재계산 버튼 강조 */
-#abTpSaveBtn.ab-ocr-ready{animation:abOcrPulse 1.6s ease-out infinite}
+#abTpSaveBtn.ab-ocr-ready,#ab4sSaveRecalcBtn.ab-ocr-ready{animation:abOcrPulse 1.6s ease-out infinite}
 @keyframes abOcrPulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.68)}70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
 .ab-ocr-slot-btn{font-weight:900}
 @media (max-width:640px){
   .ab-ocr-actions .btn{flex:1 1 auto}
   .ab-ocr-ready-note{flex:1 1 100%}
 }
-@media (prefers-reduced-motion:reduce){#abTpSaveBtn.ab-ocr-ready{animation:none;box-shadow:0 0 0 3px rgba(45,212,191,.55)}}
+@media (prefers-reduced-motion:reduce){#abTpSaveBtn.ab-ocr-ready,#ab4sSaveRecalcBtn.ab-ocr-ready{animation:none;box-shadow:0 0 0 3px rgba(45,212,191,.55)}}
 </style>
 <script id="redmaFieldOcrScript">
 /* ============================================================
@@ -20180,6 +20185,7 @@ body.ab-cam-lock{overflow:hidden}
       else note.textContent = '';
     }
     var sb = el('abTpSaveBtn'); if(sb) sb.classList.toggle('ab-ocr-ready', !!ready);
+    var sb4 = el('ab4sSaveRecalcBtn'); if(sb4) sb4.classList.toggle('ab-ocr-ready', !!ready);
     return ready;
   }
 
@@ -20684,6 +20690,9 @@ body.ab-cam-lock{overflow:hidden}
 .ab4s-ocr-host{display:flex;flex-direction:column;gap:6px;min-width:0}
 .ab4s-ocr-host .ab-ocr-line{margin-top:0}
 .ab4s-ocr-host .ab-ocr-slot-btn{align-self:flex-start;min-height:40px;font-weight:900}
+.ab4s-foot-row{display:flex;justify-content:flex-end;margin-top:auto;padding-top:4px;min-width:0}
+.ab4s-save-btn{width:auto;min-height:42px;padding:8px 18px;font-size:15.5px;font-weight:800;letter-spacing:.01em;border-radius:11px;white-space:nowrap}
+.ab4s-save-btn:disabled{opacity:.55;filter:grayscale(.35);cursor:not-allowed}
 .ab-cam-pill-cnt{margin-left:auto;flex:0 0 auto;font-size:13px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(245,185,66,.18);color:#FDE68A;border:1px solid rgba(245,185,66,.45);white-space:nowrap}
 .ab-cam-pill-cnt:empty{display:none}
 .ab-cam-pill.active .ab-cam-pill-cnt{background:rgba(27,19,3,.16);color:#1B1303;border-color:rgba(27,19,3,.3)}
@@ -20694,6 +20703,10 @@ body.ab-cam-lock{overflow:hidden}
   .ab4s-cam{min-height:50px;font-size:16px}
   .ab4s-subrow .btn{min-height:36px}
   .ab4s-count{margin-left:auto}
+}
+@media (max-width:640px){
+  .ab4s-foot-row{justify-content:stretch}
+  .ab4s-save-btn{width:100%;min-height:46px;font-size:16px;padding:10px 14px}
 }
 @media (prefers-reduced-motion:reduce){.ab4s-slot,.ab4s-thumb{transition:none}}
 </style>
