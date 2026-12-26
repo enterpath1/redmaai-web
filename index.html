@@ -5693,13 +5693,24 @@ body.sk-lock{overflow:hidden}
 .rgh-note { margin: 12px 0 0; font-size: 13.5px; color: var(--dim); line-height: 1.55; word-break: keep-all; }
 
 /* 퍼즐 플레이 화면 — #view-redgame 안에서 이어서 */
-.rgh-stage { margin: 0; }
-.rgh-frame-wrap {
-  width: 100%; max-width: 640px; margin: 0 auto; overflow: hidden; border-radius: 18px;
-  border: 1px solid var(--line); background: var(--panel);
+.rgh-stage {
+  margin: 0; position: relative; border-radius: 18px; overflow: hidden; padding: 10px 0;
+  border: 1px solid var(--line); background-color: #0B0F18;
+  background-image: linear-gradient(180deg, rgba(7, 10, 18, .34) 0%, rgba(7, 10, 18, .28) 50%, rgba(7, 10, 18, .48) 100%), url('assets/games/crossword-bg-dark.webp');
+  background-repeat: no-repeat, no-repeat; background-position: center, center 58%; background-size: cover, cover;
 }
-[data-theme="light"] .rgh-frame-wrap { border-color: rgba(15, 23, 42, .14); background: #FFFFFF; }
-.rgh-frame { display: block; width: 100%; height: clamp(600px, calc(100dvh - 166px), 920px); border: 0; background: transparent; }
+/* PC 1440px 넓은 화면 — 낱말판 양옆으로 경마장 배경이 이어지도록 */
+[data-theme="light"] .rgh-stage {
+  border-color: rgba(15, 23, 42, .14); background-color: #F3EEE3;
+  background-image: linear-gradient(180deg, rgba(243, 238, 227, .34) 0%, rgba(243, 238, 227, .26) 50%, rgba(243, 238, 227, .42) 100%), url('assets/games/crossword-bg-light.webp');
+}
+.rgh-frame-wrap {
+  position: relative; width: 100%; max-width: 640px; margin: 0 auto; overflow: hidden; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--panel);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
+}
+[data-theme="light"] .rgh-frame-wrap { border-color: rgba(15, 23, 42, .14); background: #FFFFFF; box-shadow: 0 18px 44px rgba(15, 23, 42, .16); }
+.rgh-frame { display: block; width: 100%; height: clamp(600px, calc(100dvh - 186px), 920px); border: 0; background: transparent; }
 
 @media (max-width: 1024px) {
   .rgh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -5722,7 +5733,7 @@ body.sk-lock{overflow:hidden}
   .rgh-reward { gap: 2px 5px; padding: 7px 6px; }
   .rgh-reward-lv { font-size: 13px; }
   .rgh-reward-lv b { font-size: 14.5px; }
-  .rgh-frame { height: clamp(600px, calc(100dvh - 166px), 920px); }
+  .rgh-frame { height: clamp(600px, calc(100dvh - 186px), 920px); }
   .rgh-frame-wrap { border-radius: 14px; }
 }
 
@@ -6707,7 +6718,7 @@ body.sk-lock{overflow:hidden}
               <span class="rgh-badge rgh-badge-open">지금 플레이</span>
             </div>
             <h3 class="rgh-h3"><span class="rgh-ico" aria-hidden="true">🪜</span>레드마 사다리</h3>
-            <p class="rgh-desc">기다림 0초 · 10초 박진감 질주 · 사운드 ON/OFF · 무료/차감 0</p>
+            <p class="rgh-desc">정통 사다리타기 · 박진감 질주 · 사운드 ON/OFF · 무료/차감 0</p>
             <div class="rgh-reward" aria-label="난이도별 포인트 보상: 쉬움 +15P, 보통 +30P, 도전 +50P">
               <span class="rgh-reward-lv">쉬움 <b>+15P</b></span>
               <span class="rgh-reward-sep" aria-hidden="true">·</span>

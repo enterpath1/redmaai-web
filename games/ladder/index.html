@@ -81,10 +81,10 @@
   button { font-family: inherit; color: inherit; }
   button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-  .app { max-width: 1220px; margin: 0 auto; padding: 8px 20px 20px; }
+  .app { max-width: 1220px; margin: 0 auto; padding: 6px 20px 14px; }
 
   /* ============ 상단 바 ============ */
-  .topbar { display: flex; align-items: center; gap: 10px; padding: 6px 2px 10px; border-bottom: 1.5px solid var(--border); }
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 4px 2px 8px; border-bottom: 1.5px solid var(--border); }
   .back-btn {
     height: 44px; padding: 0 15px; border-radius: 12px; flex: 0 0 auto;
     border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
@@ -113,13 +113,13 @@
   .tool-btn.off { color: var(--ink-3); background: var(--card-2); border-style: dashed; }
 
   /* ============ 레이아웃 ============ */
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 342px; gap: 16px; margin-top: 14px; align-items: start; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 342px; gap: 16px; margin-top: 10px; align-items: start; }
   @media (max-width: 1020px) { .layout { grid-template-columns: 1fr; } }
 
   /* ============ 스테이지(왼쪽) ============ */
   .stage-card {
     background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
-    padding: 12px; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow);
+    padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
   }
   .diff-row, .pick-row, .cta-row { display: flex; align-items: stretch; gap: 8px; }
   .step-tag {
@@ -163,9 +163,9 @@
   /* 캔버스 + 결승 배너 */
   .canvas-box {
     position: relative; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--border);
-    background: var(--canvas-bg); height: clamp(340px, calc(100vh - 436px), 520px); min-height: 340px;
+    background: var(--canvas-bg); height: clamp(420px, calc(100vh - 402px), 560px); min-height: 420px;
   }
-  @media (max-width: 1020px) { .canvas-box { height: clamp(360px, 52vh, 480px); } }
+  @media (max-width: 1020px) { .canvas-box { height: clamp(420px, 58vh, 540px); } }
   #raceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .finish-banner { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; padding: 8px 12px 82px; }
@@ -197,13 +197,23 @@
   .fb-dot { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 900; border: 1.5px solid rgba(0,0,0,.22); }
   .fb-pick { font-size: 13.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 9px; }
   .fb-pick b { color: var(--ink); font-weight: 900; }
+  .fb-actions { display: flex; align-items: stretch; gap: 8px; width: 100%; }
   .fb-again {
-    width: 100%; height: 56px; border-radius: 13px; cursor: pointer;
+    flex: 1 1 auto; width: auto; height: 56px; border-radius: 13px; cursor: pointer;
     border: 2px solid #8A5A10; background: linear-gradient(180deg, #FCD34D, #EFA92B); color: #1B1815;
-    font-size: 21px; font-weight: 900; letter-spacing: -0.01em; box-shadow: 0 3px 0 #8A5A10;
+    font-family: inherit; font-size: 21px; font-weight: 900; letter-spacing: -0.01em; box-shadow: 0 3px 0 #8A5A10;
+    white-space: nowrap;
   }
   .fb-again:hover { filter: brightness(1.04); }
   .fb-again:active { transform: translateY(2px); box-shadow: 0 1px 0 #8A5A10; }
+  .fb-quit {
+    flex: 0 0 auto; min-width: 104px; height: 56px; padding: 0 16px; border-radius: 13px; cursor: pointer;
+    border: 2px solid var(--border); background: var(--card-2); color: var(--ink);
+    font-family: inherit; font-size: 18px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .fb-quit:hover { border-color: var(--accent-border); }
+  .fb-quit:active { transform: translateY(1px); }
+  .fb-quit:focus-visible, .fb-again:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 
   /* 답 고르기 */
   .pick-row .pick-grid { flex: 1 1 auto; display: grid; gap: 8px; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
@@ -272,7 +282,7 @@
   .h-item.miss .h-main { color: var(--ink-2); }
   .h-item .h-time { font-size: 11.5px; color: var(--ink-3); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-  .foot-note { margin: 12px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); font-weight: 600; }
+  .foot-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); font-weight: 600; }
 
   /* ============ 모바일 ============ */
   @media (max-width: 700px) {
@@ -304,10 +314,11 @@
     .fb-hnum { width: 36px; height: 36px; font-size: 20px; }
     .fb-verdict { font-size: 21px; }
     .fb-again { height: 52px; font-size: 19px; }
+    .fb-quit { height: 52px; min-width: 88px; padding: 0 12px; font-size: 16.5px; }
     .finish-banner { padding: 6px 8px 70px; }
   }
   @media (max-height: 760px) and (min-width: 1021px) {
-    .canvas-box { height: clamp(320px, calc(100vh - 380px), 460px); }
+    .canvas-box { height: clamp(420px, calc(100vh - 372px), 480px); }
     .card { padding: 11px 13px 12px; }
   }
 </style>
@@ -351,7 +362,7 @@
       <div class="race-hud">
         <span class="hud-status" id="hudStatus" aria-live="polite">출발 대기</span>
         <div class="hud-bar" aria-hidden="true"><div class="hud-fill" id="hudFill"></div></div>
-        <span class="hud-time">⏱ <b id="hudTime">10.0초</b></span>
+        <span class="hud-time">⏱ <b id="hudTime">17.5초</b></span>
       </div>
 
       <div class="canvas-box" id="canvasBox">
@@ -364,7 +375,10 @@
             <div class="fb-verdict hit" id="fbVerdict">🎯 적중! +15P<small></small></div>
             <div class="fb-order" id="fbOrder"></div>
             <div class="fb-pick" id="fbPick">내 선택: <b>좌</b></div>
-            <button type="button" class="fb-again" id="fbAgain">🔄 다시 출발!</button>
+            <div class="fb-actions">
+              <button type="button" class="fb-again" id="fbAgain">🔄 다시 출발!</button>
+              <button type="button" class="fb-quit" id="fbQuit" aria-label="그만하기 — 레드겜 목록으로 나가기">그만하기</button>
+            </div>
           </div>
         </div>
       </div>
@@ -386,10 +400,10 @@
     <aside class="side-col">
       <section class="card" aria-label="게임 방법">
         <h3>📖 게임 방법</h3>
-        <p class="guide-line"><span class="tag">한 줄 요약</span>사다리를 타고 내려오는 ①~④번 말! 결승선에 먼저 닿는 말의 도착을 맞히면 돼요. 딱 10초면 끝나요.</p>
+        <p class="guide-line"><span class="tag">한 줄 요약</span>①~④번 말 모두 <b>같은 사다리</b>를 함께 타고 내려와요! 결승선에 먼저 닿는 말의 도착을 맞히면 돼요. 약 17초, 한 번의 꺾임도 놓치지 않게 또렷하게 보여 드려요.</p>
         <ol class="how">
           <li><span class="num">1</span><div><b>난이도와 답을 골라요.</b> 쉬움(좌/우) · 보통(좌/우 + 3줄/4줄) · 도전(1~4번 말) — 3줄/4줄은 우승마가 꺾은 가로줄 수예요.</div></li>
-          <li><span class="num">2</span><div><b>🏁 출발!을 누르면 10초 질주.</b> 말들이 사다리 가로줄을 만날 때마다 꺾어 타고 내려와요.</div></li>
+          <li><span class="num">2</span><div><b>🏁 출발!을 누르면 약 17초 질주.</b> 세로 레일 4개와 가로줄을 모두가 함께 쓰는 정통 사다리타기예요. 가로줄을 만날 때마다 또렷하게 꺾어 타고 내려와요.</div></li>
           <li><span class="num">3</span><div><b>맞히면 +P 적립!</b> 틀려도 차감은 0이에요. 부담 없이 신나게 즐겨요.</div></li>
         </ol>
       </section>
@@ -421,15 +435,17 @@
      설정
   ============================================================ */
   const CFG = {
-    N_ROWS: 8,          // 사다리 가로줄 후보 줄 수
-    RUNG_TIME: 0.014,   // 가로줄 한 번 꺾는 데 드는 시간 비율 (세로 1 기준)
+    N_ROWS: 6,          // 가로줄(행) 수 — 4레인이 함께 쓰는 하나의 공용 사다리 (행 간격 ~50px 확보)
+    RUNG_TIME: 0.014,   // (공정성 모델) 가로줄 한 번 꺾는 시간 가중치 — 승률 3줄/4줄 균형 유지
+    TURN_TIME: 0.055,   // (연출) 가로줄을 가로지르는 진행 비중 — 한 번 꺾을 때 약 0.7초, 또렷하게
     SPEED_VAR: 0.058,   // 말 컨디션(속도) 편차 ±5.8%
     WOBBLE: 0.055,      // 중반 엎치락뒤치락 흔들림
-    SPREAD: 0.62,       // 1위~4위 결승 시간 차(초)
+    SPREAD: 0.65,       // 1위~4위 결승 시간 차(초)
     T_START: 1.0,       // 발주기 오픈 = 질주 시작
-    FIN_WIN: 9.30,      // 1위 결승선 통과 시각 (초)
-    RACE_END: 10.0,     // 카운트다운 끝 (초)
-    BANNER_AT: 9.60,    // 결승 배너 등장 (초)
+    SPURT_AT: 13.0,     // 막판 스퍼트 시작 (초) — 140 BPM 그루브 14마디(1.0~13.0초) 끝에 정확히 맞춤
+    FIN_WIN: 16.80,     // 1위 결승선 통과 시각 (초)
+    RACE_END: 17.50,    // 카운트다운 끝 (초)
+    BANNER_AT: 17.10,   // 결승 배너 등장 (초)
     DAILY_CAP: 150,
   };
 
@@ -547,6 +563,24 @@
   const PATTERNS = [[], [0], [1], [2], [0, 2]];
   const WEIGHTS = [0.36, 0.17, 0.17, 0.17, 0.13];
 
+  // 🔒 정통 사다리타기 불변식:
+  //  ① 1~4번 말(모든 레인)은 세로 레일 4개 + 같은 rows(가로줄)를 그대로 함께 쓴다 — 말마다 다른 코스 없음
+  //  ② 한 행에 이웃한 가로줄이 겹치면(4갈래 X자) 해석이 불가능하므로 절대 금지 — 허용 패턴은 [[], [0], [1], [2], [0,2]] 뿐
+  function rowsValid(rows) {
+    if (!rows || rows.length !== CFG.N_ROWS) return false;
+    for (let r = 0; r < rows.length; r++) {
+      const pat = rows[r] || [];
+      const used = [0, 0, 0, 0];
+      for (let e = 0; e < pat.length; e++) {
+        const ei = pat[e];
+        if (ei < 0 || ei > 2) return false;
+        used[ei]++; used[ei + 1]++;
+      }
+      for (let j = 0; j < 4; j++) if (used[j] > 1) return false;
+    }
+    return true;
+  }
+
   function randomRows(rng) {
     const rows = [];
     for (let r = 0; r < CFG.N_ROWS; r++) {
@@ -625,6 +659,7 @@
         targetSide = rng() < 0.5 ? 0 : 1;
       }
       const rows = randomRows(rng);
+      if (!rowsValid(rows)) continue;
       const an = analyzeRows(rows);
       const tot = an.ks[0] + an.ks[1] + an.ks[2] + an.ks[3];
       if (tot < 6 || tot > 13) continue;
@@ -656,6 +691,7 @@
     // 안전망(사실상 도달하지 않음): 아무 유효 사다리나 사용
     for (let guard = 0; guard < 500; guard++) {
       const rows = randomRows(rng);
+      if (!rowsValid(rows)) continue;
       const an = analyzeRows(rows);
       const tot = an.ks[0] + an.ks[1] + an.ks[2] + an.ks[3];
       if (tot < 6 || tot > 13) continue;
@@ -669,31 +705,87 @@
     return null;
   }
 
+  // ── 연출용 이징: 가로줄에 들어서고 나올 때 자연스럽게 감속·가속(구간 끝점은 그대로 0/1 유지) ──
+  const smoothStep = (x) => { const q = Math.max(0, Math.min(1, x)); return q * q * (3 - 2 * q); };
+  function legEase(f, fromRung, toRung) {
+    const q = Math.max(0, Math.min(1, f));
+    if (!fromRung && !toRung) return q;
+    const W = 0.24, A = 0.55, ZTOT = W / 3;
+    const Z = (t) => { if (t <= 0) return 0; if (t >= W) return ZTOT; const u = 1 - t / W; return ZTOT * (1 - u * u * u); };
+    let p = q;
+    if (fromRung) p -= A * Z(q);                 // 가로줄을 막 벗어나 가속
+    if (toRung) p -= A * (ZTOT - Z(1 - q));      // 가로줄에 다가가 감속(한 박자 살피는 느낌)
+    const end = 1 - A * (fromRung ? ZTOT : 0) - A * (toRung ? ZTOT : 0);
+    return p / end;
+  }
+
   // 경로 위 위치 (u: 0~1 시간비례 진행률). x는 레인 좌표(0~3, 소수 가능), y는 세로 비율(0~1)
+  // · 연출 가중치 TURN_TIME으로 가로줄 구간을 길게 잡고, 가로줄 안에서는 smoothStep으로 천천히 또렷하게 꺾는다.
   function pathPos(race, i, u) {
     const segs = race.paths[i].segs;
-    const L = 1 + CFG.RUNG_TIME * race.ks[i];
+    const L = 1 + CFG.TURN_TIME * race.ks[i];
     let m = Math.max(0, Math.min(1, u)) * L;
     for (let si = 0; si < segs.length; si++) {
       const s = segs[si];
-      const len = s.k === 'v' ? (s.f1 - s.f0) : CFG.RUNG_TIME;
+      const len = s.k === 'v' ? (s.f1 - s.f0) : CFG.TURN_TIME;
       const last = si === segs.length - 1;
       if (m <= len + 1e-12 || last) {
-        const f = len > 0 ? Math.max(0, Math.min(1, m / len)) : 1;
-        if (s.k === 'v') return { x: s.lane, y: s.f0 + (s.f1 - s.f0) * f, rung: 0, dir: 0, f: f };
-        return { x: s.from + (s.to - s.from) * f, y: s.f, rung: (f > 0.001 && f < 0.999) ? 1 : 0, dir: s.to > s.from ? 1 : -1, f: f };
+        const raw = len > 0 ? Math.max(0, Math.min(1, m / len)) : 1;
+        if (s.k === 'v') {
+          const fromRung = si > 0 && segs[si - 1].k === 'r';
+          const toRung = si + 1 < segs.length && segs[si + 1].k === 'r';
+          const f = legEase(raw, fromRung, toRung);
+          return { x: s.lane, y: s.f0 + (s.f1 - s.f0) * f, rung: 0, dir: 0, f: f, raw: raw };
+        }
+        const e = smoothStep(raw);
+        return { x: s.from + (s.to - s.from) * e, y: s.f, rung: (raw > 0.001 && raw < 0.999) ? 1 : 0, dir: s.to > s.from ? 1 : -1, f: raw };
       }
       m -= len;
     }
     return { x: race.perm[i], y: 1, rung: 0, dir: 0, f: 1 };
   }
 
+  // 진행률 u(0~1) → 실제 경주 시각(초). progressAt의 wobble(엎치락뒤치락)을 단조 이분법으로 역산.
+  function timeAtProgress(race, i, u) {
+    const dur = race.fin[i] - CFG.T_START;
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 26; k++) {
+      const mid = (lo + hi) / 2;
+      const val = mid + race.wob[i] * Math.sin(Math.PI * mid);
+      if (val < u) lo = mid; else hi = mid;
+    }
+    return CFG.T_START + ((lo + hi) / 2) * dur;
+  }
+
+  // 이번 경주에서 각 말이 가로줄을 꺾는 시각 목록 (꺾임 SFX · 연출 동기화용)
+  function turnEventsOf(race) {
+    const list = [];
+    if (!race || !race.paths) return list;
+    for (let i = 0; i < 4; i++) {
+      const segs = race.paths[i].segs;
+      const L = 1 + CFG.TURN_TIME * race.ks[i];
+      let m = 0, turn = 0;
+      for (let si = 0; si < segs.length; si++) {
+        const s = segs[si];
+        const len = s.k === 'v' ? (s.f1 - s.f0) : CFG.TURN_TIME;
+        if (s.k === 'r') {
+          const uMid = Math.min(0.999, Math.max(0.001, (m + len * 0.45) / L));
+          list.push({ horse: i, from: s.from, to: s.to, dir: s.to > s.from ? 1 : -1, row: s.r, y: s.f, turn: turn, t: +timeAtProgress(race, i, uMid).toFixed(3) });
+          turn++;
+        }
+        m += len;
+      }
+    }
+    list.sort((a, b) => a.t - b.t);
+    return list;
+  }
+
   /* ============================================================
-     사운드 (Web Audio API — 외부 MP3 없음, 0~10초 크레센도)
+     사운드 (Web Audio API — 외부 MP3 없음, 0~18초 레이어드 경마장 사운드스케이프)
   ============================================================ */
   function createAudioEngine() {
     let ctx = null, master = null, scoreGain = null, noiseBuf = null, failed = false;
-    const MASTER_VOL = 0.88;
+    const MASTER_VOL = 0.52;
 
     // 주어진 AudioContext에 그래프 연결 (실시간 · 오프라인 분석 공용)
     function wire(c, masterVol) {
@@ -798,20 +890,20 @@
       tone(t + 0.07, { f: 1318.5, type: 'triangle', dur: 0.14, vol: 0.1, atk: 0.004, rel: 0.08 });
     }
 
-    function playRace(hit) {
+    function playRace(hit, race) {
       if (!init()) return;
       resume();
-      const t0 = ctx.currentTime + 0.04;
+      const t0 = ctx.currentTime + 0.06;
       // 이전 경주 테일은 부드럽게 끊는다
       if (scoreGain) {
         try { scoreGain.gain.cancelScheduledValues(ctx.currentTime); scoreGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.025); } catch (e) {}
       }
       scoreGain = ctx.createGain(); scoreGain.gain.value = 1; scoreGain.connect(master);
-      scheduleScore(t0, hit);
+      scheduleScore(t0, hit, race || G.race);
     }
 
-    // 0~10초 전체 악보를 한 번에 예약 (시각 t0 기준 상대 시각)
-    function scheduleScore(t0, hit) {
+    // 0~18초 전체 악보를 한 번에 예약 (시각 t0 기준 상대 시각) — race의 꺾임 시각에 SFX 동기화
+    function scheduleScore(t0, hit, race) {
       const A = (t) => t0 + t;
 
       const N = {
@@ -837,33 +929,84 @@
         tone(A(t), { f: f / 2, type: 'sawtooth', dur: dur, vol: vol * 0.55, lp: 1250, q: 1.0, atk: 0.018, rel: 0.05, det: 5 });
       };
 
-      /* ---------- 0.0 ~ 1.0s : 발주기 찰칵 → 팡파르 → 탕! ---------- */
-      noiz(0.00, { dur: 0.03, vol: 0.26, type: 'highpass', f: 2300, q: 0.8 });
-      noiz(0.06, { dur: 0.035, vol: 0.3, type: 'highpass', f: 1900, q: 0.8 });
-      tone(A(0.02), { f: 1568, f2: 1480, type: 'triangle', dur: 0.09, vol: 0.09 });
-      brass(0.14, N.A4, 0.14, 0.15);
-      brass(0.31, N.A4, 0.10, 0.15);
-      brass(0.44, N.D5, 0.24, 0.17);
-      brass(0.44, N.Fs4, 0.24, 0.075);
+      /* ---------- 0.0 ~ 1.0s : 금속 발주기 클랭 + 트럼펫 기상 나팔(Call to Post) → '탕!' ---------- */
+      // 금속 발주기 클랭 (비화성 부분음 4개 — 짧고 또렷한 쇳소리)
+      [[742, 0.05, 0.11], [1187, 0.045, 0.085], [1663, 0.04, 0.065], [2210, 0.03, 0.045]].forEach((p, i) => {
+        tone(A(0.02 + i * 0.004), { f: p[0], type: 'triangle', dur: p[1] * 2.2, vol: p[2], atk: 0.001, rel: p[1] });
+      });
+      noiz(A(0.02), { dur: 0.05, vol: 0.3, type: 'highpass', f: 3200, q: 0.8 });
+      noiz(A(0.065), { dur: 0.045, vol: 0.26, type: 'highpass', f: 2300, q: 0.8 });
+      // 트럼펫 기상 나팔 — 솔-솔-도-미-솔! (밝고 또렷한 콜)
+      const trp = (t, f, dur, vol, pan) => {
+        tone(A(t), { f: f, type: 'sawtooth', dur: dur, vol: vol, lp: 2900, q: 1.1, atk: 0.02, rel: 0.06, det: -4, pan: pan == null ? -0.12 : pan });
+        tone(A(t), { f: f * 2, type: 'triangle', dur: dur, vol: vol * 0.32, atk: 0.015, rel: 0.06, pan: pan == null ? -0.12 : pan });
+        tone(A(t), { f: f, type: 'square', dur: dur * 0.9, vol: vol * 0.16, lp: 1800, atk: 0.03, rel: 0.05, pan: pan == null ? -0.12 : pan });
+      };
+      trp(0.12, N.A4, 0.13, 0.13); trp(0.27, N.A4, 0.09, 0.12); trp(0.38, N.D5, 0.12, 0.14);
+      trp(0.52, N.Fs5, 0.12, 0.15); trp(0.66, N.A5, 0.26, 0.16);
       noiz(A(0.50), { dur: 0.42, vol: 0.11, type: 'bandpass', f: 150, f2: 230, q: 0.9, atk: 0.24 });
-      // 발주기 오픈 "탕!"
+      // 발주기 오픈 "탕!" + 철문 열림
       noiz(A(0.96), { dur: 0.30, vol: 0.46, type: 'bandpass', f: 950, f2: 300, q: 0.6 });
       tone(A(0.96), { f: 165, f2: 42, type: 'sine', dur: 0.42, vol: 0.5, atk: 0.004, rel: 0.22 });
+      tone(A(0.96), { f: 420, f2: 260, type: 'square', dur: 0.12, vol: 0.07, lp: 1600, atk: 0.002, rel: 0.08 });
       noiz(A(0.95), { dur: 0.5, vol: 0.12, type: 'highpass', f: 5000, q: 0.5, atk: 0.01 });
 
-      /* ---------- 1.0 ~ 7.0s : 질주 그루브 (140 BPM, 점점 고조) ---------- */
-      const B1 = 6 / 14; // 140 BPM
+      /* ---------- 관중 웅성거림 베드 (필터된 노이즈 + 느린 숨쉬기 LFO, 스퍼트에서 부풀어 오름) ---------- */
+      const crowdBed = (start, end) => {
+        if (!ctx || !noiseBuf) return;
+        try {
+          const target = scoreGain || master;
+          const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 0.55;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1350;
+          const g = ctx.createGain();
+          src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(target);
+          g.gain.setValueAtTime(0.0001, A(start));
+          g.gain.linearRampToValueAtTime(0.026, A(start + 1.0));
+          g.gain.linearRampToValueAtTime(0.040, A(Math.max(start + 1.1, CFG.SPURT_AT - 0.2)));
+          g.gain.linearRampToValueAtTime(0.072, A(CFG.FIN_WIN - 0.05));
+          g.gain.linearRampToValueAtTime(0.0001, A(end));
+          const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.23;
+          const lfoG = ctx.createGain(); lfoG.gain.value = 0.014;
+          lfo.connect(lfoG); lfoG.connect(g.gain);
+          src.start(A(start)); src.stop(A(end) + 0.3);
+          lfo.start(A(start)); lfo.stop(A(end) + 0.3);
+        } catch (e) {}
+      };
+      crowdBed(0.0, CFG.RACE_END + 1.6);
+
+      /* ---------- 말발굽 (4박 레이어드): 흙/목 thud + 필터 노이즈 + 고음 클릭 ---------- */
+      const hoof = (t, accent, pan, f) => {
+        const base = f || 150;
+        tone(A(t), { f: base, f2: base * 0.46, type: 'sine', dur: 0.075, vol: 0.082 * accent, atk: 0.002, rel: 0.05, pan: pan });
+        tone(A(t), { f: base * 2.2, f2: base * 1.15, type: 'triangle', dur: 0.03, vol: 0.046 * accent, atk: 0.001, rel: 0.02, pan: pan });
+        noiz(A(t), { dur: 0.036, vol: 0.05 * accent, type: 'bandpass', f: 1500 + 320 * accent, q: 0.9, pan: pan });
+        noiz(A(t), { dur: 0.018, vol: 0.025 * accent, type: 'highpass', f: 5200, q: 0.7, pan: pan });
+      };
+      // 한 박 안의 '다그닥' 한 쌍 (두 번째는 살짝 약하게)
+      const hoofPair = (t, beatLen, accent, pan, f) => {
+        const gap = Math.min(0.075, beatLen * 0.17);
+        hoof(t, accent, pan, f);
+        hoof(t + gap, accent * 0.62, pan, f * 0.93);
+      };
+
+      /* ---------- 1.0 ~ SPURT_AT : 질주 그루브 (140 BPM, 점점 고조) ---------- */
+      const SP = CFG.SPURT_AT;
+      const B1 = 6 / 14; // 140 BPM (한 박 0.4286초)
+      const grooveDur = SP - 1.0;
+      const grooveBars = Math.max(2, Math.floor(grooveDur / (2 * B1)));
       const prog1 = ['D', 'D', 'Bm', 'G', 'D', 'A', 'A'];
-      for (let bar = 0; bar < 7; bar++) {
-        const cb = CH[prog1[bar]];
+      for (let bar = 0; bar < grooveBars; bar++) {
+        const chordName = prog1[bar % prog1.length];
+        const cb = CH[chordName];
         for (let bi = 0; bi < 2; bi++) {
           const bt = 1.0 + (bar * 2 + bi) * B1;
-          if (bt >= 6.999) break;
-          const inten = 0.8 + 0.34 * ((bt - 1) / 6);
-          // 말발굽 "타닥-타닥"
-          clop(bt, 185 * (0.94 + 0.1 * ((bt - 1) / 6)), 0.1 * inten);
-          clop(bt + 0.085, 170, 0.065 * inten);
-          clop(bt + 0.17, 165, 0.08 * inten);
+          if (bt >= SP - 0.001) break;
+          const ig = (bt - 1.0) / grooveDur;           // 0 → 1 고조 곡선
+          const inten = 0.8 + 0.34 * ig;
+          // 말발굽 "다그닥-다그닥" — 좌우 살짝 번갈아(입체감)
+          hoofPair(bt, B1, 0.95 * inten, -0.26, 160 * (0.94 + 0.1 * ig));
+          hoofPair(bt + 0.5 * B1, B1, 0.82 * inten, 0.26, 152 * (0.94 + 0.1 * ig));
           // 펌핑 베이스
           tone(A(bt), { f: cb.root, type: 'sawtooth', dur: B1 * 0.46, vol: 0.15 * inten, lp: 420, q: 1.6, atk: 0.006, rel: 0.05 });
           tone(A(bt + 0.5 * B1), { f: cb.root * 1.5, type: 'sawtooth', dur: B1 * 0.42, vol: 0.095 * inten, lp: 430, q: 1.6, atk: 0.006, rel: 0.04 });
@@ -877,70 +1020,113 @@
           if (bt >= 3.0) {
             for (let q = 0; q < 4; q++) {
               const at = bt + q * 0.25 * B1;
-              if (at >= 7.0) break;
+              if (at >= SP - 0.001) break;
               tone(A(at), { f: cb.arp[q % 4], type: 'triangle', dur: 0.25 * B1 * 0.9, vol: 0.042 * inten, lp: 3200, atk: 0.003, rel: 0.03 });
             }
           }
         }
-        // 3.5초 이후 멜로디 훅 (점점 올라가는 4음)
+        // 3마디 이후 두 마디마다 멜로디 훅 (코드에 맞춰 상승)
         const hookAt = 1.0 + bar * 2 * B1;
-        const hooks = {
-          3: [[N.A4, 0.30], [N.Fs4, 0.18]],
-          4: [[N.A4, 0.20], [N.B4, 0.24]],
-          5: [[N.Cs5, 0.28], [N.A4, 0.20]],
-          6: [[N.B4, 0.20], [N.Cs5, 0.26]],
+        const hookMap = {
+          D: [[N.A4, 0.30], [N.Fs4, 0.18]],
+          Bm: [[N.B4, 0.20], [N.Cs5, 0.24]],
+          G: [[N.B4, 0.20], [N.D5, 0.24]],
+          A: [[N.Cs5, 0.28], [N.A4, 0.20]],
         };
-        if (hooks[bar] && hookAt < 7.0) {
-          const hInten = 0.8 + 0.34 * ((hookAt - 1) / 6);
-          hooks[bar].forEach((hf, hi) => brass(hookAt + (hi ? 1.5 : 0) * B1, hf[0], hf[1], 0.075 * hInten, 2700));
+        if (bar >= 3 && (bar % 2 === 1) && hookAt < SP - 0.001 && hookMap[chordName]) {
+          const hInten = 0.8 + 0.34 * ((hookAt - 1.0) / grooveDur);
+          hookMap[chordName].forEach((hf, hi) => brass(hookAt + (hi ? 1.5 : 0) * B1, hf[0], hf[1], 0.075 * hInten, 2700));
         }
       }
 
-      /* ---------- 7.0 ~ 9.3s : 막판 스퍼트! (156.5 BPM · 상승 진행 · 스네어 롤) ---------- */
-      const B2 = 2.30 / 6; // 6박 = 2.30초 → 9.30초 정확히 도착
-      const prog2 = ['G', 'A', 'A'];
-      for (let bar = 0; bar < 3; bar++) {
-        const cb = CH[prog2[bar]];
+      /* ---------- 가로줄 꺾임 SFX : 레일 클릭/스냅 + 짧게 상승하는 차임 (말의 레인 이동과 동기화) ---------- */
+      const TURN_SCALE = [N.E5, N.G5, N.A5, N.B5, N.D6, N.E6, N.G6, N.A6, N.D7, N.Fs7];
+      const turns = turnEventsOf(race);
+      turns.forEach((ev) => {
+        const pan = ((ev.from + ev.to) / 2 - 1.5) / 1.5 * 0.5;
+        // 철제 레일 '클릭-스냅'
+        noiz(A(ev.t), { dur: 0.026, vol: 0.13, type: 'highpass', f: 2600, q: 0.9, pan: pan });
+        tone(A(ev.t), { f: 1900, f2: 920, type: 'square', dur: 0.045, vol: 0.035, lp: 3200, atk: 0.001, rel: 0.03, pan: pan });
+        noiz(A(ev.t + 0.028), { dur: 0.02, vol: 0.07, type: 'bandpass', f: 3400, q: 1.4, pan: pan });
+        // 꺾을 때마다 계단식으로 올라가는 두 음 차임
+        const ci = Math.max(0, Math.min(TURN_SCALE.length - 2, ev.horse + ev.turn));
+        tone(A(ev.t + 0.012), { f: TURN_SCALE[ci], type: 'triangle', dur: 0.10, vol: 0.068, atk: 0.003, rel: 0.06, pan: pan });
+        tone(A(ev.t + 0.078), { f: TURN_SCALE[ci + 1], type: 'triangle', dur: 0.17, vol: 0.06, atk: 0.003, rel: 0.10, pan: pan });
+        tone(A(ev.t + 0.078), { f: TURN_SCALE[ci + 1] * 2, type: 'sine', dur: 0.12, vol: 0.02, atk: 0.002, rel: 0.08, pan: pan });
+      });
+
+      /* ---------- SPURT_AT ~ FIN_WIN : 막판 스퍼트! (약 158 BPM · 상승 진행 · 말발굽·스네어·심장박동 빌드) ---------- */
+      const SD = CFG.FIN_WIN - SP;                 // 스퍼트 길이 (3.80초)
+      const SK = SD / 2.30;                        // 기존 2.30초 스퍼트 악보 대비 배율
+      const spurtBeats = Math.max(6, Math.round(SD / 0.38)); // ≈ 10박
+      const B2 = SD / spurtBeats;                  // 한 박 ≈ 0.38초 → 약 158 BPM
+      const spurtBars = Math.max(1, Math.floor(spurtBeats / 2));
+      const prog2 = ['G', 'A', 'A', 'D', 'D'];
+      // 심장 박동 빌드 — 스퍼트 직전부터 결승까지 점점 빨라지고 커진다
+      {
+        const hbStart = SP - 1.7;
+        let ht = hbStart;
+        while (ht < CFG.FIN_WIN - 0.02) {
+          const p = Math.max(0, Math.min(1, (ht - hbStart) / (CFG.FIN_WIN - hbStart)));
+          const v = 0.075 + 0.095 * p;
+          tone(A(ht), { f: 62 + 24 * p, f2: 40, type: 'sine', dur: 0.10, vol: v, atk: 0.006, rel: 0.06 });
+          tone(A(ht + 0.115 - 0.04 * p), { f: 52 + 18 * p, f2: 36, type: 'sine', dur: 0.09, vol: v * 0.62, atk: 0.006, rel: 0.05 });
+          ht += 0.40 - 0.20 * p;
+        }
+      }
+      for (let bar = 0; bar < spurtBars; bar++) {
+        const cb = CH[prog2[Math.min(prog2.length - 1, bar)]];
         for (let bi = 0; bi < 2; bi++) {
-          const bt = 7.0 + (bar * 2 + bi) * B2;
-          if (bt >= 9.299) break;
-          clop(bt, 238, 0.145);
-          clop(bt + 0.08, 220, 0.1);
-          clop(bt + 0.16, 212, 0.12);
-          tone(A(bt), { f: cb.root * 2, type: 'sawtooth', dur: B2 * 0.46, vol: 0.2, lp: 520, q: 1.6, atk: 0.005, rel: 0.04 });
-          tone(A(bt + 0.5 * B2), { f: cb.root * 2, type: 'sawtooth', dur: B2 * 0.42, vol: 0.155, lp: 520, q: 1.6, atk: 0.005, rel: 0.04 });
-          for (let k = 0; k < 3; k++) tone(A(bt + 0.5 * B2), { f: cb.tones[k] * 2, type: 'sawtooth', dur: 0.085, vol: 0.07, lp: 2900, q: 0.9, atk: 0.004, rel: 0.03, det: (k - 1) * 6 });
+          const bt = SP + (bar * 2 + bi) * B2;
+          if (bt >= CFG.FIN_WIN - 0.02) break;
+          // 더 빨라진 말발굽 — 한 박에 네 쌍(당김음 추가)
+          hoofPair(bt, B2, 0.88, -0.3, 174);
+          hoofPair(bt + 0.5 * B2, B2, 0.78, 0.3, 164);
+          hoofPair(bt + 0.25 * B2, B2, 0.40, -0.12, 156);
+          hoofPair(bt + 0.75 * B2, B2, 0.40, 0.12, 150);
+          tone(A(bt), { f: cb.root * 2, type: 'sawtooth', dur: B2 * 0.46, vol: 0.165, lp: 520, q: 1.6, atk: 0.005, rel: 0.04 });
+          tone(A(bt + 0.5 * B2), { f: cb.root * 2, type: 'sawtooth', dur: B2 * 0.42, vol: 0.125, lp: 520, q: 1.6, atk: 0.005, rel: 0.04 });
+          for (let k = 0; k < 3; k++) tone(A(bt + 0.5 * B2), { f: cb.tones[k] * 2, type: 'sawtooth', dur: 0.085, vol: 0.05, lp: 2900, q: 0.9, atk: 0.004, rel: 0.03, det: (k - 1) * 6 });
           for (let h = 0; h < 4; h++) noiz(A(bt + h * 0.25 * B2), { dur: 0.022, vol: h % 2 ? 0.06 : 0.04, type: 'highpass', f: 7000, q: 0.6 });
           if (bi === 1) noiz(A(bt), { dur: 0.08, vol: 0.2, type: 'bandpass', f: 2000, q: 0.7 });
           for (let q = 0; q < 4; q++) {
             const at = bt + q * 0.25 * B2;
-            if (at < 9.28) tone(A(at), { f: cb.arp[q % 4] * 2, type: 'triangle', dur: 0.25 * B2 * 0.85, vol: 0.066, lp: 3600, atk: 0.003, rel: 0.02 });
+            if (at < CFG.FIN_WIN - 0.02) tone(A(at), { f: cb.arp[q % 4] * 2, type: 'triangle', dur: 0.25 * B2 * 0.85, vol: 0.066, lp: 3600, atk: 0.003, rel: 0.02 });
           }
         }
       }
-      // 스퍼트 상승 멜로디
+      // 스퍼트 상승 멜로디 (기존 오프셋 × SK)
+      const sAt = (off) => SP + off * SK;
       const m2 = [
-        [7.00, N.G4, 0.15], [7.19, N.B4, 0.15], [7.38, N.D5, 0.15], [7.57, N.G5, 0.20],
-        [7.77, N.A4, 0.12], [7.87, N.Cs5, 0.12], [7.97, N.E5, 0.12], [8.06, N.A5, 0.22],
-        [8.30, N.A5, 0.12], [8.42, N.Cs6, 0.12],
+        [0.00, N.G4, 0.15], [0.19, N.B4, 0.15], [0.38, N.D5, 0.15], [0.57, N.G5, 0.20],
+        [0.77, N.A4, 0.12], [0.87, N.Cs5, 0.12], [0.97, N.E5, 0.12], [1.06, N.A5, 0.22],
+        [1.30, N.A5, 0.12], [1.42, N.Cs6, 0.12],
       ];
-      m2.forEach((m) => brass(m[0], m[1], m[2], 0.13, 3000));
+      m2.forEach((m) => brass(sAt(m[0]), m[1], m[2], 0.095, 3000));
       // 스네어 롤 (점점 촘촘·커지게)
-      for (let t = 8.15, gap = 0.115; t < 9.28; ) {
-        const p = (t - 8.15) / (9.30 - 8.15);
-        noiz(A(t), { dur: 0.05, vol: 0.065 + 0.27 * p, type: 'bandpass', f: 2300 + 700 * p, q: 0.7 });
-        gap = 0.115 - 0.062 * p;
+      const rollStart = sAt(1.15), rollEnd = sAt(2.28);
+      for (let t = rollStart, gap = 0.115 * SK; t < rollEnd; ) {
+        const p = (t - rollStart) / Math.max(0.001, rollEnd - rollStart);
+        noiz(A(t), { dur: 0.05, vol: 0.055 + 0.225 * p, type: 'bandpass', f: 2300 + 700 * p, q: 0.7 });
+        gap = (0.115 - 0.062 * p) * SK;
         t += gap;
       }
       // 심벌 스웰
-      noiz(A(8.30), { dur: 1.0, vol: 0.22, type: 'highpass', f: 5200, q: 0.5, atk: 0.85 });
+      noiz(A(sAt(1.30)), { dur: 1.0 * SK, vol: 0.22, type: 'highpass', f: 5200, q: 0.5, atk: 0.85 * SK });
       // 마지막 상승 런
       [N.A4, N.Cs5, N.E5, N.A5, N.Cs6, N.E6].forEach((f, i) => {
-        tone(A(8.72 + i * 0.095), { f: f, type: 'sawtooth', dur: 0.10, vol: 0.1 + i * 0.014, lp: 3200, q: 1.1, atk: 0.006, rel: 0.03 });
+        tone(A(sAt(1.72) + i * 0.095 * SK), { f: f, type: 'sawtooth', dur: 0.10 * SK, vol: 0.1 + i * 0.014, lp: 3200, q: 1.1, atk: 0.006, rel: 0.03 });
       });
 
-      /* ---------- 9.30s : 팡! 결승 + 결과 팡파르 ---------- */
+      /* ---------- FIN_WIN : 테이프 '팟!' + 관중 함성 + 결과 팡파르 ---------- */
       const TF = CFG.FIN_WIN;
+      // 1) 테이프가 끊기는 '팟!' — 짧은 스냅 팝 + 하강 휘슬
+      noiz(A(TF), { dur: 0.05, vol: 0.34, type: 'bandpass', f: 1400, f2: 400, q: 0.7 });
+      tone(A(TF), { f: 2400, f2: 700, type: 'triangle', dur: 0.05, vol: 0.12, atk: 0.001, rel: 0.03 });
+      // 2) 관중 함성 스웰 (적중 크게 · 아쉬움은 잔잔히)
+      noiz(A(TF + 0.02), { dur: hit ? 2.2 : 1.1, vol: hit ? 0.30 : 0.08, type: 'bandpass', f: 700, f2: 1250, q: 0.5, atk: hit ? 0.30 : 0.22 });
+      noiz(A(TF + 0.05), { dur: hit ? 1.8 : 0.9, vol: hit ? 0.13 : 0.04, type: 'highpass', f: 2800, q: 0.5, atk: 0.24 });
+      // 3) 결승 충격음
       noiz(A(TF), { dur: 1.5, vol: 0.26, type: 'highpass', f: 4200, q: 0.5, atk: 0.004 });
       noiz(A(TF), { dur: 0.16, vol: 0.18, type: 'bandpass', f: 2600, q: 0.6 });
       tone(A(TF), { f: 150, f2: 42, type: 'sine', dur: 0.5, vol: 0.42, atk: 0.004, rel: 0.3 });
@@ -948,46 +1134,49 @@
       [N.D4, N.Fs4, N.A4, N.D5].forEach((f) => tone(A(TF), { f: f, type: 'sawtooth', dur: 0.5, vol: 0.06, lp: 2800, q: 1.0, atk: 0.008, rel: 0.25 }));
 
       if (hit) {
-        // WIN 팡파르 — 밝은 장조 브라스 + 반짝임
+        // WIN 팡파르 — 밝은 장조 브라스 + 옥타브 반짝임
         const fan = (t, f, d, v) => {
-          tone(A(t), { f: f, type: 'sawtooth', dur: d, vol: v, lp: 3200, q: 1.1, atk: 0.012, rel: 0.05 });
+          tone(A(t), { f: f, type: 'sawtooth', dur: d, vol: v, lp: 3400, q: 1.1, atk: 0.012, rel: 0.05 });
           tone(A(t), { f: f / 2, type: 'sawtooth', dur: d, vol: v * 0.5, lp: 1800, q: 1.0, atk: 0.012, rel: 0.05 });
+          tone(A(t), { f: f * 2, type: 'triangle', dur: d, vol: v * 0.28, atk: 0.01, rel: 0.04 });
         };
-        fan(9.44, N.D5, 0.12, 0.17); fan(9.56, N.D5, 0.085, 0.16); fan(9.65, N.Fs5, 0.12, 0.175);
-        fan(9.77, N.A5, 0.12, 0.185); fan(9.89, N.A5, 0.085, 0.17);
-        fan(9.98, N.D6, 0.62, 0.195); fan(9.98, N.Fs5, 0.62, 0.075); fan(9.98, N.A5, 0.62, 0.075);
-        [N.D6, N.Fs6, N.A6, N.D7, N.Fs7, N.A7].forEach((f, i) => tone(A(9.98 + i * 0.07), { f: f, type: 'sine', dur: 0.38, vol: 0.07, atk: 0.002, rel: 0.2 }));
-        for (let i = 0; i < 8; i++) noiz(A(10.0 + i * 0.07), { dur: 0.03, vol: 0.045, type: 'highpass', f: 7500, q: 0.6 });
+        fan(TF + 0.14, N.D5, 0.13, 0.17); fan(TF + 0.28, N.D5, 0.085, 0.16); fan(TF + 0.38, N.Fs5, 0.13, 0.175);
+        fan(TF + 0.52, N.A5, 0.13, 0.185); fan(TF + 0.66, N.A5, 0.085, 0.17);
+        fan(TF + 0.77, N.D6, 0.85, 0.195); fan(TF + 0.77, N.Fs5, 0.85, 0.08); fan(TF + 0.77, N.A5, 0.85, 0.08); fan(TF + 0.77, N.D5, 0.85, 0.065);
+        [N.D6, N.Fs6, N.A6, N.D7, N.Fs7, N.A7].forEach((f, i) => tone(A(TF + 0.77 + i * 0.07), { f: f, type: 'sine', dur: 0.4, vol: 0.07, atk: 0.002, rel: 0.2 }));
+        for (let i = 0; i < 8; i++) noiz(A(TF + 0.79 + i * 0.07), { dur: 0.03, vol: 0.045, type: 'highpass', f: 7500, q: 0.6 });
       } else {
-        // 아쉬움 — 자극 없이 따뜻한 호른 두 음 + 은은한 차임
-        const horn = (t, f, d, v) => {
-          tone(A(t), { f: f, type: 'triangle', dur: d, vol: v, lp: 1000, q: 0.6, atk: 0.07, rel: 0.26 });
-          tone(A(t), { f: f, type: 'sine', dur: d, vol: v * 0.6, atk: 0.06, rel: 0.26 });
+        // 아쉬움 — 부드럽고 장난스러운 브라스 '와아-앙' 신음 + 은은한 차임 (자극 없이 다시 출발! 유도)
+        const sigh = (t, f1, f2, dur, vol) => {
+          tone(A(t), { f: f1, f2: f2, type: 'sawtooth', dur: dur, vol: vol, lp: 1100, lp2: 420, q: 1.2, atk: 0.05, rel: 0.12 });
+          tone(A(t), { f: f1 * 0.5, f2: f2 * 0.5, type: 'triangle', dur: dur, vol: vol * 0.5, lp: 700, atk: 0.05, rel: 0.12 });
         };
-        horn(9.42, N.Fs4, 0.42, 0.12); horn(9.88, N.A4, 0.74, 0.12);
-        tone(A(9.88), { f: N.A3, type: 'sine', dur: 0.74, vol: 0.07, atk: 0.06, rel: 0.3 });
-        tone(A(10.25), { f: N.D6, type: 'sine', dur: 0.5, vol: 0.045, atk: 0.003, rel: 0.3 });
-        tone(A(10.42), { f: N.A6, type: 'sine', dur: 0.5, vol: 0.035, atk: 0.003, rel: 0.3 });
-        noiz(A(9.30), { dur: 0.9, vol: 0.04, type: 'highpass', f: 5000, q: 0.5 });
+        sigh(TF + 0.12, N.D5, N.A4, 0.24, 0.11);
+        sigh(TF + 0.42, N.Cs5, N.G4, 0.42, 0.10);
+        tone(A(TF + 0.12), { f: N.A3, type: 'sine', dur: 0.30, vol: 0.07, atk: 0.05, rel: 0.16 });
+        tone(A(TF + 0.42), { f: N.D3, type: 'sine', dur: 0.56, vol: 0.075, atk: 0.06, rel: 0.24 });
+        tone(A(TF + 0.95), { f: N.D6, type: 'sine', dur: 0.5, vol: 0.045, atk: 0.003, rel: 0.3 });
+        tone(A(TF + 1.12), { f: N.A6, type: 'sine', dur: 0.5, vol: 0.035, atk: 0.003, rel: 0.3 });
+        noiz(A(TF), { dur: 0.9, vol: 0.04, type: 'highpass', f: 5000, q: 0.5 });
       }
     }
 
     return {
-      init, resume, setOn, blip, playRace, scheduleScore, wire, isOn: () => G.soundOn,
+      init, resume, setOn, blip, playRace, scheduleScore, wire, isOn: () => G.soundOn, masterVol: MASTER_VOL,
       info: () => (ctx ? { state: ctx.state, master: master ? master.gain.value : null, time: ctx.currentTime, hasScore: !!scoreGain } : null),
     };
   }
   const Sound = createAudioEngine();
 
-  // 오프라인 렌더로 0~10초 음악 전개(초당 RMS·피크)를 수치로 확인하는 검증 도구
-  async function analyzeScoreOffline(hit) {
+  // 오프라인 렌더로 전체 음악 전개(초당 RMS·피크)를 수치로 확인하는 검증 도구
+  async function analyzeScoreOffline(hit, race) {
     const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OAC) return null;
-    const sr = 44100, dur = 12.5;
+    const sr = 44100, dur = Math.ceil(CFG.RACE_END + 3.0);
     const off = new OAC(2, Math.ceil(sr * dur), sr);
     const eng = createAudioEngine();
-    eng.wire(off, 0.88);
-    eng.scheduleScore(0.05, !!hit);
+    eng.wire(off, eng.masterVol || 0.52);
+    eng.scheduleScore(0.05, !!hit, race || G.race);
     const buf = await off.startRendering();
     const L = buf.getChannelData(0), R2 = buf.getChannelData(1);
     const perSec = [];
@@ -1004,7 +1193,10 @@
       }
       perSec.push(+Math.sqrt(sum / n).toFixed(4));
     }
-    return { hit: !!hit, peak: +peak.toFixed(3), peakAt: +peakAt.toFixed(2), perSec: perSec };
+    // 꺾임 SFX 동기 검증: 각 꺾임 시각 직후(+0.05~+0.18s) 에너지가 직전(-0.24~-0.10s)보다 솟는지
+    const rmsWin = (a, b) => { const i0 = Math.max(0, Math.floor(a * sr)), i1 = Math.min(L.length, Math.floor(b * sr)); if (i1 <= i0) return 0; let sum = 0; for (let i = i0; i < i1; i++) sum += L[i] * L[i] + R2[i] * R2[i]; return +Math.sqrt(sum / (2 * (i1 - i0))).toFixed(4); };
+    const turnSync = turnEventsOf(race || G.race).slice(0, 8).map((ev) => ({ t: ev.t, horse: ev.horse + 1, after: rmsWin(0.05 + ev.t + 0.01, 0.05 + ev.t + 0.14), before: rmsWin(0.05 + ev.t - 0.24, 0.05 + ev.t - 0.10) }));
+    return { hit: !!hit, peak: +peak.toFixed(3), peakAt: +peakAt.toFixed(2), perSec: perSec, turns: turnEventsOf(race || G.race).length, turnSync: turnSync };
   }
 
   /* ============================================================
@@ -1031,6 +1223,7 @@
   const fbOrder = $('fbOrder');
   const fbPick = $('fbPick');
   const fbAgain = $('fbAgain');
+  const fbQuit = $('fbQuit');
   const soundBtn = $('soundBtn');
   const soundIco = $('soundIco');
   const soundTxt = $('soundTxt');
@@ -1060,11 +1253,12 @@
     const padX = Math.max(12, Math.round(W * 0.045));
     const laneW = (W - padX * 2) / 4;
     const xc = [0, 1, 2, 3].map((j) => padX + laneW * (j + 0.5));
-    const sp = Math.max(0.84, Math.min(1.28, laneW / 104));
+    // 말 크기는 가로줄 간격을 가리지 않도록 절제 — 다음 가로줄/꺾임점이 늘 잘 보이게
+    const sp = Math.max(0.76, Math.min(0.98, laneW / 138));
     const gateTop = 4;
-    const gateH = Math.max(56, Math.min(76, Math.round(H * 0.155)));
+    const gateH = Math.max(52, Math.min(70, Math.round(H * 0.14)));
     const gateBottom = gateTop + gateH;
-    const finH = Math.max(46, Math.min(60, Math.round(H * 0.115)));
+    const finH = Math.max(44, Math.min(56, Math.round(H * 0.105)));
     const yFinish = H - finH;
     const checkSq = Math.max(6, Math.round(Math.min(10, finH * 0.19)));
     const checkH = checkSq * 2;
@@ -1073,10 +1267,11 @@
     const ay1 = yFinish - 36 * sp - 2;
     const rowY = [];
     for (let r = 0; r < CFG.N_ROWS; r++) rowY.push(ay0 + (ay1 - ay0) * ((r + 1) / (CFG.N_ROWS + 1)));
+    const rowGap = (ay1 - ay0) / (CFG.N_ROWS + 1);   // 세로줄 간격 — 가로줄이 절대 뭉치거나 겹치지 않게 충분히 확보
 
     lay = {
       padX, laneW, xc, gateTop, gateH, gateBottom, finH, yFinish, checkSq, checkH,
-      gateCenterY, ay0, ay1, rowY, sp,
+      gateCenterY, ay0, ay1, rowY, rowGap, sp,
       plateY: yFinish + checkH + (H - (yFinish + checkH)) / 2 - 1,
       plateR: Math.max(11, Math.min(17, Math.min((H - (yFinish + checkH)) / 2 - 2, laneW * 0.17))),
     };
@@ -1283,33 +1478,62 @@
     }
   }
 
-  function drawTrail(P, race, i, u) {
-    if (u <= 0.001) return;
+  // 지나온 궤적(폴리라인) + 꺾임점 정션 도트 계산 — pathPos와 같은 TURN_TIME 가중치·이징 사용
+  function buildTrail(race, i, u) {
     const segs = race.paths[i].segs;
-    const L = 1 + CFG.RUNG_TIME * race.ks[i];
+    const L = 1 + CFG.TURN_TIME * race.ks[i];
     let m = Math.max(0, Math.min(1, u)) * L;
-    const pts = [[lay.xc[i], lay.ay0]];
+    const pts = [[lay.xc[i], yOf(0)]];
+    const dots = [];
     for (let si = 0; si < segs.length; si++) {
-      if (m <= 0) break;
+      if (m <= 1e-9) break;
       const s = segs[si];
-      const len = s.k === 'v' ? (s.f1 - s.f0) : CFG.RUNG_TIME;
-      const f = Math.min(1, m / len);
-      if (s.k === 'v') pts.push([lay.xc[s.lane], yOf(s.f0 + (s.f1 - s.f0) * f)]);
-      else pts.push([xOf(s.from + (s.to - s.from) * f), yOf(s.f)]);
+      const len = s.k === 'v' ? (s.f1 - s.f0) : CFG.TURN_TIME;
+      const raw = Math.min(1, m / len);
+      if (s.k === 'v') {
+        const fromRung = si > 0 && segs[si - 1].k === 'r';
+        const toRung = si + 1 < segs.length && segs[si + 1].k === 'r';
+        const e = legEase(raw, fromRung, toRung);
+        pts.push([lay.xc[s.lane], yOf(s.f0 + (s.f1 - s.f0) * e)]);
+      } else {
+        // 꺾임 시작점(들어선 순간) · 다 건넜으면 도착 꺾임점까지 도트로 표시
+        if (raw > 0.02) dots.push([xOf(s.from), yOf(s.f)]);
+        if (raw >= 1) dots.push([xOf(s.to), yOf(s.f)]);
+        pts.push([xOf(s.from + (s.to - s.from) * smoothStep(raw)), yOf(s.f)]);
+      }
       if (m < len) break;
       m -= len;
     }
+    return { pts: pts, dots: dots };
+  }
+
+  function drawTrail(P, race, i, u) {
+    if (u <= 0.001) return;
+    const built = buildTrail(race, i, u);
+    const pts = built.pts, dots = built.dots;
     if (pts.length < 2) return;
     const th = themeName();
+    const col = HORSES[i].trail[th];
+    const casing = th === 'dark' ? 'rgba(4,7,12,.88)' : 'rgba(255,252,244,.96)';   // 선명한 대비 테두리(번짐·글로우 없음)
+    const coreW = Math.max(5, Math.min(6, lay.laneW * 0.034));
     ctx.save();
-    ctx.globalAlpha = P.trailAlpha;
-    ctx.strokeStyle = HORSES[i].trail[th];
-    ctx.lineWidth = Math.max(3.2, lay.laneW * 0.028);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
+    // 1) 대비 케이싱
+    ctx.strokeStyle = casing; ctx.lineWidth = coreW + 3;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
     for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
     ctx.stroke();
+    // 2) 핵심 컬러 라인 (5~6px 고대비 단색)
+    ctx.strokeStyle = col; ctx.lineWidth = coreW;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+    ctx.stroke();
+    // 3) 꺾임점 정션 도트
+    const dr = Math.max(3.0, Math.min(4.4, lay.laneW * 0.024));
+    for (let k = 0; k < dots.length; k++) {
+      ctx.beginPath(); ctx.arc(dots[k][0], dots[k][1], dr + 1.5, 0, TAU); ctx.fillStyle = casing; ctx.fill();
+      ctx.beginPath(); ctx.arc(dots[k][0], dots[k][1], dr, 0, TAU); ctx.fillStyle = col; ctx.fill();
+    }
     ctx.restore();
   }
 
@@ -1471,8 +1695,8 @@
   }
 
   function gallopPhase(i, t) {
-    const f0 = 2.9, f1 = 3.55; // Hz: 보통 질주 → 스퍼트
-    const t1 = 7.0;
+    const f0 = 2.75, f1 = 3.6; // Hz: 보통 질주 → 스퍼트
+    const t1 = CFG.SPURT_AT;
     if (t < t1) return (t - CFG.T_START) * f0 + i * 0.23;
     return (t1 - CFG.T_START) * f0 + (t - t1) * f1 + i * 0.23;
   }
@@ -1485,7 +1709,7 @@
     if (!race) return;
     const racing = G.state === 'racing' || G.state === 'result';
     let t = racing ? (now - G.raceStartMs) / 1000 : null;
-    if (t != null) { t = Math.max(0, t); if (t > 13.5) t = 13.5; }
+    if (t != null) { t = Math.max(0, t); if (t > CFG.RACE_END + 2) t = CFG.RACE_END + 2; }
     const sp = lay.sp;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1534,9 +1758,11 @@
     // 6) 발주기 게이트 박스
     drawGates(P, race, t);
 
-    // 7) 진행 경로(궤적)
+    // 7) 진행 경로(궤적) — 선두 궤적이 맨 위로 오도록 진행률 오름차순으로 그린다
     if (t != null) {
-      for (let i = 0; i < 4; i++) drawTrail(P, race, i, progressAt(race, i, t));
+      const us = [0, 1, 2, 3].map((i) => progressAt(race, i, t));
+      const trailOrder = [0, 1, 2, 3].sort((a, b) => us[a] - us[b]);
+      for (let k = 0; k < 4; k++) drawTrail(P, race, trailOrder[k], us[trailOrder[k]]);
     }
 
     // 8) 위치 계산
@@ -1566,7 +1792,7 @@
       for (let i = 0; i < 4; i++) {
         const hp = hpos[i];
         if (!hp.running) continue;
-        const spurt = t >= 7.0;
+        const spurt = t >= CFG.SPURT_AT;
         for (let k = 0; k < 4; k++) {
           const tp = t - 0.06 - k * 0.09;
           if (tp <= CFG.T_START) continue;
@@ -1595,7 +1821,7 @@
       const hp = hpos[i];
       const phase = gallopOn && hp.running ? gallopPhase(i, t) : (now / 1400 + i * 0.31);
       // 스퍼트 속도선
-      if (hp.running && t >= 7.0) {
+      if (hp.running && t >= CFG.SPURT_AT) {
         ctx.save();
         ctx.strokeStyle = P.spurtLine; ctx.lineCap = 'round';
         for (let s = 0; s < 3; s++) {
@@ -1631,7 +1857,7 @@
     // 12.5) 출발 · 스퍼트 콜아웃 (짧고 선명하게 콕!)
     if (t != null) {
       drawCallout(P, '출발!', t, 0.97, 0.62, P.rankBg, P.rankTxt);
-      drawCallout(P, '스퍼트!', t, 7.0, 0.82, P.tape, '#FFFFFF');
+      drawCallout(P, '스퍼트!', t, CFG.SPURT_AT, 0.82, P.tape, '#FFFFFF');
     }
 
     // 13) 결승 플래시 (120ms)
@@ -1745,14 +1971,14 @@
     setHud('출발 대기', '');
     hudFill.style.width = '100%';
     hudFill.classList.remove('spurt');
-    hudTime.textContent = '10.0초';
+    hudTime.textContent = CFG.RACE_END.toFixed(1) + '초';
   }
 
   let lastHudStr = '';
   function updateHudForTime(t) {
     let text = '출발 대기', cls = '';
     if (t < CFG.T_START) { text = '출발 준비...'; cls = 'racing'; }
-    else if (t < 7.0) { text = '🏇 질주 중!'; cls = 'racing'; }
+    else if (t < CFG.SPURT_AT) { text = '🏇 질주 중!'; cls = 'racing'; }
     else if (t < CFG.FIN_WIN) { text = '🔥 스퍼트!'; cls = 'spurt'; }
     else { text = '🏁 결승!'; cls = 'finish'; }
     const remain = Math.max(0, CFG.RACE_END - t);
@@ -1761,7 +1987,7 @@
     lastHudStr = str;
     setHud(text, cls);
     hudFill.style.width = (Math.max(0, 1 - t / CFG.RACE_END) * 100).toFixed(1) + '%';
-    hudFill.classList.toggle('spurt', t >= 7.0 && t < CFG.FIN_WIN);
+    hudFill.classList.toggle('spurt', t >= CFG.SPURT_AT && t < CFG.FIN_WIN);
     hudTime.textContent = remain.toFixed(1) + '초';
   }
 
@@ -1929,7 +2155,7 @@
     updateDiffUI();
     updatePickSelection();
     updateCTA();
-    if (G.soundOn) Sound.playRace(res.hit);
+    if (G.soundOn) Sound.playRace(res.hit, race);
   }
 
   function finishRace() {
@@ -1987,6 +2213,17 @@
 
   fbAgain.addEventListener('click', () => {
     resetAfterResult();
+  });
+
+  fbQuit.addEventListener('click', () => {
+    prepareRace(true);
+    if (IS_EMBED) {
+      /* 허브로 복귀 + 다음 입장 때 새 사다리가 준비되도록 게임 화면 초기화 */
+      try { window.parent.postMessage({ source: 'redgame-ladder', type: 'rg-back' }, '*'); } catch (e) {}
+      setTimeout(() => { try { location.replace(location.pathname + location.search); } catch (e) { try { location.reload(); } catch (e2) {} } }, 60);
+    } else {
+      location.href = '../../index.html#redgame';
+    }
   });
 
   soundBtn.addEventListener('click', () => {
@@ -2129,6 +2366,10 @@
     checkMath: checkMath, sampleOutcomes: sampleOutcomes,
     audioInfo: function () { return Sound.info(); },
     analyzeScoreOffline: analyzeScoreOffline,
+    rowsValid: rowsValid,
+    turnEventsOf: turnEventsOf,
+    timeAtProgress: timeAtProgress,
+    getLayout: function () { return lay; },
     setDifficulty: setDifficulty, prepareRace: prepareRace,
     getState: function () {
       const racingNow = G.state === 'racing' || G.state === 'result';
