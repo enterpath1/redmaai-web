@@ -18572,10 +18572,10 @@ function setLoungeMax(on){
     card.setAttribute('aria-label', '통합 라운지 최대화');
     if(bd) bd.hidden = false;
     btn.setAttribute('aria-pressed', 'true');
-    btn.setAttribute('aria-label', '↙ 원래대로');
-    btn.setAttribute('title', '원래 화면으로 되돌리기 (Esc)');
+    btn.setAttribute('aria-label', '↙ 이전으로');
+    btn.setAttribute('title', '이전 화면으로 되돌리기 (Esc)');
     if(ico) ico.textContent = '↙';
-    if(lab) lab.textContent = '원래대로';
+    if(lab) lab.textContent = '이전으로';
     if(cls) cls.hidden = false;
     try{ btn.focus({preventScroll:true}); }catch(e){}
   } else {
