@@ -8684,6 +8684,19 @@ function gateLogin(){
 if(typeof window.authPendingView === 'undefined') window.authPendingView = null;
 function goView(v){
   if(!VIEWS.includes(v)) v = 'redma';
+  /* 🔒 레드겜은 오픈 준비 중 — 관리자(isAdmin)만 열 수 있다. 그 외에는 안내 토스트만 띄우고 현재 화면·탭 유지 (2026-12-27) */
+  if(v === 'redgame'){
+    var _rgAdmin = false;
+    try{ _rgAdmin = !!(typeof SUPA !== 'undefined' && SUPA && SUPA.session && (SUPA.isAdmin === true || (SUPA.profile && SUPA.profile.role === 'admin'))); }catch(e){}
+    if(!_rgAdmin){
+      if(document.readyState === 'loading') return;   /* 첫 진입(#redgame 해시)은 세션 복원 뒤 initRedmaSupa에서 판단 */
+      demoToast('레드겜은 오픈 준비 중입니다.');
+      try{ history.replaceState(null, '', currentView === 'redma' ? location.pathname + location.search : '#' + currentView); }catch(e){}
+      /* 로그인 확인 직후 게이트에만 머문 경우(관리자 로그아웃 뒤 회원 로그인 등) 기본 화면으로 */
+      if(SUPA.session){ var _rgGate = document.getElementById('view-gate'); if(_rgGate && _rgGate.classList.contains('active')){ window.authPendingView = null; goView('redma'); } }
+      return;
+    }
+  }
   if(siteIsLocked()){ gateLockedView(v); return; }
   window.authPendingView = null;
   currentView = v;
@@ -16936,6 +16949,7 @@ async function supaHandleSession(session){
 (async function initRedmaSupa(){
   if(!sb){ console.warn('supabase-js not loaded — static fallback'); return; }
   try{
+    const _rgDirect = /^#\/?redgame$/.test(location.hash || '');   /* 🔒 레드겜 해시로 첫 진입 — 세션 복원 뒤 관리자만 연다 (2026-12-27) */
     await supaLoadPublicData();
     supaApplyPasses();
     supaApplyPromo();
@@ -16946,6 +16960,7 @@ async function supaHandleSession(session){
     /* 세션 복원 후 해시 재확인: #admin / #admin-9 로 새로고침·북마크 진입해도 콘솔이 바로 열리게 (로그아웃이면 openAuth 로그인 모달) */
     const _ah = (location.hash || '').replace(/^#\/?/, '');
     if(_ah.startsWith('admin') && document.getElementById('adminView').hidden){ openAdmin(parseInt(_ah.split('-')[1] || '1', 10) || 1); }
+    if(_rgDirect && document.getElementById('adminView').hidden){ if(SUPA.isAdmin) goView('redgame'); else demoToast('레드겜은 오픈 준비 중입니다.'); }
     renderAdminAll();
     if(SUPA.isAdmin && !document.getElementById('adminView').hidden) supaAdminOnOpen(1);
     sb.auth.onAuthStateChange((event, session) => {
