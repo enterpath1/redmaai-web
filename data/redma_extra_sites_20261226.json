@@ -2,24 +2,25 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261226",
  "date_label": "2026년 12월 26일 (토)",
- "collected_at_kst": "2026-12-26 12:20:37",
- "collected_label": "12:20 KST",
+ "collected_at_kst": "2026-12-26 13:02:47",
+ "collected_label": "13:02 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261226.json",
-  "generated_at_kst": "2026-12-26 12:20:16",
-  "updated_label": "12:20 KST",
+  "generated_at_kst": "2026-12-26 13:02:36",
+  "updated_label": "13:02 KST",
   "races_total": 17,
-  "races_finished": 4,
+  "races_finished": 5,
   "same_md_races": [
    "서울 1R",
    "서울 2R",
    "서울 3R",
-   "제주 1R"
+   "제주 1R",
+   "서울 4R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2026-12-26 11:49:55",
-  "qnl_races": 3
+  "odds_fetched_at_kst": "2026-12-26 13:02:36",
+  "qnl_races": 5
  },
  "sites": [
   {
@@ -28,7 +29,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 4,
+   "n": 5,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -38,12 +39,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 25.0,
+   "win_pct": 20.0,
    "place_hits": 3,
-   "place_pct": 75.0,
+   "place_pct": 60.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 45.0,
+   "return_pct": 36.0,
    "return_sum": 1.8,
    "races": [
     {
@@ -129,6 +130,27 @@
       "chul_no": 9,
       "hr_name": "리더스파트너"
      }
+    },
+    {
+     "key": "sl-4",
+     "meet": "서울",
+     "rc_no": 4,
+     "st_time": "12:45",
+     "picks": [
+      4
+     ],
+     "pick_name": "런투윈",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": false,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 11,
+      "hr_name": "비트코드"
+     }
     }
    ],
    "pending_races": [
@@ -141,11 +163,6 @@
      "meet": "제주",
      "rc_no": 3,
      "pick_name": "비상천하"
-    },
-    {
-     "meet": "서울",
-     "rc_no": 4,
-     "pick_name": "런투윈"
     },
     {
      "meet": "제주",
@@ -205,16 +222,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "12:20 KST",
+   "collected_at_kst": "13:02 KST",
    "source": "live",
-   "source_html_sha256": "7cb2dffb28ce9fe6991f6dca26ba5a8bc81af9fd1f5687fec0f7a84aa47804c6",
+   "source_html_sha256": "b0fc6f97fc5f47dc59c05ebf9d4cd9a47acc4c21845cc31891a1d02f1a390ab5",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.7
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16631,
+    "races": 16632,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -336,7 +353,7 @@
        "chul_no": 10,
        "hr_name": "용담건아",
        "win_prob": 20.1,
-       "final_rank": null,
+       "final_rank": 5,
        "win_odds": 3.3
       },
       {
@@ -352,7 +369,7 @@
        "chul_no": 6,
        "hr_name": "제왕성",
        "win_prob": 5.9,
-       "final_rank": null,
+       "final_rank": 4,
        "win_odds": 29.4
       },
       {
@@ -368,7 +385,7 @@
        "chul_no": 7,
        "hr_name": "천명여제",
        "win_prob": 4.9,
-       "final_rank": null,
+       "final_rank": 6,
        "win_odds": 35.3
       },
       {
@@ -376,7 +393,7 @@
        "chul_no": 3,
        "hr_name": "사라호",
        "win_prob": 1.3,
-       "final_rank": null,
+       "final_rank": 8,
        "win_odds": 70.6
       },
       {
@@ -384,7 +401,7 @@
        "chul_no": 8,
        "hr_name": "부캉이",
        "win_prob": 0.9,
-       "final_rank": null,
+       "final_rank": 10,
        "win_odds": 46.6
       },
       {
@@ -392,7 +409,7 @@
        "chul_no": 5,
        "hr_name": "무패여장",
        "win_prob": 0.7,
-       "final_rank": null,
+       "final_rank": 7,
        "win_odds": 101.3
       },
       {
@@ -400,7 +417,7 @@
        "chul_no": 1,
        "hr_name": "일품걸작",
        "win_prob": 0.6,
-       "final_rank": null,
+       "final_rank": 9,
        "win_odds": 74.4
       }
      ]
@@ -435,8 +452,8 @@
      "win_prob": 42.9,
      "full_public": true,
      "site_final_rank": 3,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
+     "site_top1_hit": false,
+     "site_top3_hit": true,
      "site_win_odds": 2.1
     },
     {
@@ -507,7 +524,7 @@
      "site_final_rank": null,
      "site_top1_hit": null,
      "site_top3_hit": null,
-     "site_win_odds": null
+     "site_win_odds": 6.2
     },
     {
      "race_id": 28452,
@@ -651,9 +668,9 @@
     }
    ],
    "site_flag_check": {
-    "agree": 1,
+    "agree": 2,
     "disagree": 0,
-    "site_unfinished": 14
+    "site_unfinished": 13
    }
   },
   {
@@ -662,22 +679,22 @@
    "url": "https://oddscast.bet/",
    "desc": "오늘의 AI 마스터 픽 축마 + AI 컨센서스 2순위 (상위 2두 · 17경주 전체)",
    "status": "ok",
-   "n": 4,
+   "n": 5,
    "quinella_eligible": true,
    "combo_hits": 0,
-   "combo_n": 4,
+   "combo_n": 5,
    "combo_pct": 0.0,
    "combo_pct_over_combo_n": 0.0,
    "combo_return_pct": 0.0,
    "combo_return_sum": 0,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 25.0,
+   "win_pct": 20.0,
    "place_hits": 3,
-   "place_pct": 75.0,
+   "place_pct": 60.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 45.0,
+   "return_pct": 36.0,
    "return_sum": 1.8,
    "races": [
     {
@@ -767,6 +784,28 @@
       "chul_no": 9,
       "hr_name": "리더스파트너"
      }
+    },
+    {
+     "key": "sl-4",
+     "meet": "서울",
+     "rc_no": 4,
+     "st_time": "12:45",
+     "picks": [
+      3,
+      11
+     ],
+     "pick_name": "골든벨스타",
+     "pick_prob": 24.0,
+     "identity_ok": true,
+     "win": false,
+     "combo": false,
+     "place": false,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 11,
+      "hr_name": "비트코드"
+     }
     }
    ],
    "pending_races": [
@@ -779,11 +818,6 @@
      "meet": "제주",
      "rc_no": 3,
      "pick_name": "비상천하"
-    },
-    {
-     "meet": "서울",
-     "rc_no": 4,
-     "pick_name": "골든벨스타"
     },
     {
      "meet": "제주",
@@ -842,12 +876,12 @@
     "제주"
    ],
    "sample_note": "",
-   "collected_at_kst": "12:20 KST",
+   "collected_at_kst": "13:02 KST",
    "source": "live",
-   "source_html_sha256": "01a8312e442579fc4a90a177614a75e819ca099842d7953802d2afa155ca02da",
+   "source_html_sha256": "f2434d7a2b098545e19fbe1140e26112afbeed8145cd3a9a7935e3c39688cdbf",
    "site_claim_ignored": {
     "place3_rate_pct": 54.3,
-    "win_rate_pct": 24.9
+    "win_rate_pct": 24.8
    },
    "picks_raw": [
     {
@@ -919,8 +953,8 @@
      "rc_dist": 900,
      "chul_no": 10,
      "hr_name": "전승자",
-     "win_prob": 25.0,
-     "reason": "종합 1위(32.5점). 거리 적성 85.0 (출주마 중 상위), 레이팅 56.9 (출주마 중 상위). R하위17, 최근2위→1위→2위, 거리적합◎.",
+     "win_prob": 38.0,
+     "reason": "레이팅 57로 출전마 중 단연 최고이고 최근 [2,1,2]로 입상권을 지켜 900m 제주 단거리에서 가장 믿을 만한 선택입니다.",
      "second": {
       "chul_no": 6,
       "hr_name": "미르황후"
@@ -1202,15 +1236,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "7cb2dffb28ce9fe6991f6dca26ba5a8bc81af9fd1f5687fec0f7a84aa47804c6",
-   "html_bytes": 119703
+   "html_sha256": "b0fc6f97fc5f47dc59c05ebf9d4cd9a47acc4c21845cc31891a1d02f1a390ab5",
+   "html_bytes": 119682
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "01a8312e442579fc4a90a177614a75e819ca099842d7953802d2afa155ca02da",
-   "html_bytes": 301103
+   "html_sha256": "f2434d7a2b098545e19fbe1140e26112afbeed8145cd3a9a7935e3c39688cdbf",
+   "html_bytes": 299184
   }
  }
 }
