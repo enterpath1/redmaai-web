@@ -220,6 +220,11 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
 .sec-meta{font-size:15px;color:var(--dim);white-space:nowrap}
 .data-note{margin-top:16px;font-size:14.5px;color:var(--dim);line-height:1.6;padding:0 2px}
 
+/* ===== 3개 메뉴 핵심 설명 박스 (레드마AI · 일경AI · 퀀트매니저 · 2026-12-26 #64132/#64157) ===== */
+.svc-desc{margin:12px 0;padding:11px 15px 11px 17px;border-radius:12px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--panel-2),var(--panel));color:var(--text);font-size:14.5px;font-weight:700;line-height:1.6;word-break:keep-all;position:relative}
+.svc-desc::before{content:"";position:absolute;left:6px;top:11px;bottom:11px;width:4px;border-radius:3px;background:linear-gradient(180deg,var(--red-b),var(--gold))}
+[data-theme="light"] .svc-desc{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border-color:rgba(15,23,42,.14);box-shadow:0 2px 8px rgba(15,23,42,.06)}
+
 /* ============ race cards ============ */
 .race-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .race-card{
@@ -5266,6 +5271,8 @@ body::before{
         </div>
       </div>
 
+      <div class="svc-desc" role="note">한국마사회 공식 데이터(전적·기수·마체중·주로 상태)와 출발 10분 전 현장 체크 → 1~2초 재계산 → 출발 8분 전 자동 전화 픽으로 오늘 핵심 4경주를 분석해 드리는 대표 서비스입니다.</div>
+
       <div class="sec-head">
         <div>
           <div class="sec-title" id="raceSecTitle">🤖 레드마 AI 픽 · 교차경주</div>
@@ -5304,6 +5311,8 @@ body::before{
           <button class="chip" data-qf="following" onclick="setQuantFilter('following')">팔로잉 <span id="myFollowCount">0</span></button>
         </div>
       </div>
+
+      <div class="svc-desc" role="note">대회에서 선발·검증받은 전문위원과 프로 · 세미 · 아마 등급 매니저들을 환수율·적중률 기준으로 순위 매깁니다. 스타일이 맞는 매니저를 골라 4경주 픽을 팔로우할 수 있는 메뉴입니다.</div>
 
       <div class="panel">
         <div class="table-wrap">
@@ -5407,6 +5416,8 @@ body::before{
           <button class="btn btn-dark btn-sm" onclick="demoToast('💳 구독은 4경주 기준이며, 1일 무료 체험은 딱 1경주까지 제공됩니다.')">구독 안내</button>
         </div>
       </div>
+
+      <div class="svc-desc" role="note">일본 경마 12개 구장을 국내와 같은 4경주 기준으로 분석해 드리는 해외 경마 전용 픽입니다. (런칭 혜택: 7일 무료 · 첫 구독 50% 할인)</div>
 
       <div class="sec-head">
         <div>
