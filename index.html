@@ -2199,6 +2199,10 @@ body::before{
 [data-theme="light"] .hdr-menu-btn:hover{background:linear-gradient(180deg,#FFFFFF 0%,#EEF2F7 100%)}
 .hdr-menu-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:200;min-width:208px;padding:6px;display:flex;flex-direction:column;gap:2px;border-radius:13px;background:linear-gradient(180deg,#1A2438 0%,#111A2C 100%);border:1px solid rgba(245,185,66,.5);box-shadow:0 10px 26px rgba(0,0,0,.55), 0 2px 0 rgba(2,4,9,.9), inset 0 1px 0 rgba(255,255,255,.08)}
 .hdr-menu-pop[hidden]{display:none}
+/* 🖱️ [☰] 메뉴 호버 자동 펼침(2026-12-27) — 열 때 살짝 떠오르는 등장 */
+@keyframes hdrMenuIn{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hdr-menu-pop.open{animation:hdrMenuIn .15s ease-out}
+@media (prefers-reduced-motion:reduce){.hdr-menu-pop.open{animation:none}}
 [data-theme="light"] .hdr-menu-pop{background:#FFFFFF;border-color:rgba(180,83,9,.38);box-shadow:0 10px 26px rgba(15,23,42,.18), 0 2px 0 rgba(15,23,42,.10), inset 0 1px 0 #FFFFFF}
 .hdr-menu-pop .hdr-menu-item{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#EAF0FA;font-family:inherit;font-weight:800;font-size:15.5px;line-height:1.25;letter-spacing:.01em;text-align:left;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background .12s ease,border-color .12s ease}
 .hdr-menu-pop .hdr-menu-item:hover{background:rgba(245,185,66,.14);border-color:rgba(245,185,66,.38)}
@@ -17494,19 +17498,67 @@ function closeGuide(){
 }
 /* ---------- 헤더 우측 [☰] 메뉴 박스 (2026-12-25) — 이용 안내 · 라이트/다크 드롭다운 ---------- */
 function hdrMenuIsOpen(){ const p = document.getElementById('hdrMenuPop'); return !!(p && !p.hidden); }
+/* 🖱️ [☰] 메뉴 호버 자동 펼침(2026-12-27) — 마우스 포인터 기기에서만. 클릭·ESC·바깥 클릭은 그대로 유지 */
+let hdrHoverCloseTimer = null, hdrHoverOpenedAt = 0, hdrHoverPinned = false, hdrHoverOpenedByHover = false;
+function hdrHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
+function openHdrMenu(){
+  const p = document.getElementById('hdrMenuPop'), b = document.getElementById('hdrMenuBtn');
+  if(!p) return;
+  p.hidden = false; p.classList.add('open');
+  if(b) b.setAttribute('aria-expanded', 'true');
+}
 function closeHdrMenu(){
+  if(hdrHoverCloseTimer){ clearTimeout(hdrHoverCloseTimer); hdrHoverCloseTimer = null; }
+  hdrHoverOpenedAt = 0; hdrHoverPinned = false; hdrHoverOpenedByHover = false;
   const p = document.getElementById('hdrMenuPop'), b = document.getElementById('hdrMenuBtn');
   if(p){ p.hidden = true; p.classList.remove('open'); }
   if(b) b.setAttribute('aria-expanded', 'false');
 }
 function toggleHdrMenu(e){
   if(e) e.stopPropagation();
-  if(hdrMenuIsOpen()){ closeHdrMenu(); return; }
-  const p = document.getElementById('hdrMenuPop'), b = document.getElementById('hdrMenuBtn');
-  if(!p) return;
-  p.hidden = false; p.classList.add('open');
-  if(b) b.setAttribute('aria-expanded', 'true');
+  if(hdrMenuIsOpen()){
+    /* 호버로 펼쳐진 상태의 첫 클릭은 닫지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 (350ms 이내든 이후든) */
+    if(hdrHoverCapable() && hdrHoverOpenedByHover && !hdrHoverPinned){
+      hdrHoverPinned = true; hdrHoverOpenedByHover = false; hdrHoverOpenedAt = 0;
+      if(hdrHoverCloseTimer){ clearTimeout(hdrHoverCloseTimer); hdrHoverCloseTimer = null; }
+      return;
+    }
+    closeHdrMenu(); return;
+  }
+  openHdrMenu();
+  hdrHoverOpenedAt = 0; hdrHoverOpenedByHover = false; hdrHoverPinned = true;
 }
+/* 🖱️ 호버 이벤트: ☰ 버튼/메뉴판에 들어오면 즉시 펼침, 둘 다 벗어나면 200ms 유예 뒤 닫힘 (그 사이 다시 들어오면 취소) */
+(function(){
+  const wrap = document.querySelector('.hdr-menu-wrap');
+  if(!wrap) return;
+  const btn = document.getElementById('hdrMenuBtn'), pop = document.getElementById('hdrMenuPop');
+  if(!btn || !pop) return;
+  function hoverEnter(){
+    if(!hdrHoverCapable()) return;
+    if(hdrHoverCloseTimer){ clearTimeout(hdrHoverCloseTimer); hdrHoverCloseTimer = null; }
+    if(!hdrMenuIsOpen()){
+      openHdrMenu();
+      hdrHoverOpenedAt = Date.now(); hdrHoverOpenedByHover = true; hdrHoverPinned = false;
+      pop.scrollTop = 0;
+    }
+  }
+  function hoverLeave(){
+    if(!hdrHoverCapable() || hdrHoverPinned) return;
+    if(hdrHoverCloseTimer){ clearTimeout(hdrHoverCloseTimer); hdrHoverCloseTimer = null; }
+    hdrHoverCloseTimer = setTimeout(function(){
+      hdrHoverCloseTimer = null;
+      if(hdrHoverPinned) return;
+      if(hdrMenuIsOpen()) closeHdrMenu();
+    }, 200);
+  }
+  [btn, pop].forEach(function(el){
+    el.addEventListener('mouseenter', hoverEnter);
+    el.addEventListener('mouseleave', hoverLeave);
+  });
+})();
 function hdrMenuGuide(){ closeHdrMenu(); openGuide(); }
 /* ---------- 👤 마이페이지 모달 (2026-12-25) — [☰] 맨 위 '마이페이지'(로그인 시)에서 열림 ---------- */
 let mypNickBusy = false, mypPhoneBusy = false, mypPwBusy = false;
