@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261226,
  "date_label": "2026년 12월 26일 (토)",
- "generated_at_kst": "2026-12-26 15:24:54",
- "updated_label": "15:24 KST",
- "result_fetched_at_kst": "2026-12-26 15:24:41",
+ "generated_at_kst": "2026-12-26 15:30:24",
+ "updated_label": "15:30 KST",
+ "result_fetched_at_kst": "2026-12-26 15:30:03",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-26 09:12 수집",
  "summary": {
@@ -1423,7 +1423,7 @@
      "chul_no": 7,
      "hr_name": "에이케이준",
      "jk_name": "코지",
-     "rc_time": 0.0,
+     "rc_time": 73.5,
      "win_odds": 11.8
     },
     {
@@ -1431,7 +1431,7 @@
      "chul_no": 8,
      "hr_name": "컴백홀리몰리",
      "jk_name": "김효정",
-     "rc_time": 0.0,
+     "rc_time": 73.9,
      "win_odds": 14.4
     },
     {
@@ -1439,7 +1439,7 @@
      "chul_no": 6,
      "hr_name": "나르샤고트",
      "jk_name": "마이아",
-     "rc_time": 0.0,
+     "rc_time": 74.0,
      "win_odds": 9.5
     }
    ],
