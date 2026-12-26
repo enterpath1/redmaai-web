@@ -536,7 +536,9 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
   padding:6px 9px;font-size:15px;font-weight:600;font-family:inherit;outline:none;min-width:0;
 }
 .mini-input:focus{border-color:rgba(225,29,72,.65);box-shadow:0 0 0 3px rgba(225,29,72,.12)}
-.mini-input.num{width:42px;text-align:center;padding:6px 2px;font-weight:800;font-variant-numeric:tabular-nums}
+.mini-input.num{width:50px;text-align:center;padding:6px 4px;font-weight:800;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.mini-input.num::-webkit-outer-spin-button,
+.mini-input.num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mini-input.wide{width:100%}
 .mini-input.title-in{font-weight:800;color:#F1F5F9;width:100%}
 .mini-select{
@@ -1810,7 +1812,7 @@ body::before{
   #pickTable{font-size:14.5px}
   #pickTable th, #pickTable td{padding:8px 7px;font-size:14px}
   #pickTable .mini-input{padding:6px 6px;font-size:14px}
-  #pickTable .mini-input.num{width:38px}
+  #pickTable .mini-input.num{width:46px;padding:6px 4px}
   #pickTable td:nth-child(5){min-width:0!important;width:150px}
   #pickTable .pick-editor{display:inline-flex;align-items:center;gap:1px}
   #pickTable .dash{margin:0 1px}
