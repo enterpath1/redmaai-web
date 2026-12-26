@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261226,
  "date_label": "2026년 12월 26일 (토)",
- "generated_at_kst": "2026-12-26 17:04:57",
- "updated_label": "17:04 KST",
- "result_fetched_at_kst": "2026-12-26 17:04:43",
+ "generated_at_kst": "2026-12-26 17:10:10",
+ "updated_label": "17:10 KST",
+ "result_fetched_at_kst": "2026-12-26 17:09:54",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-26 09:12 수집",
  "summary": {
@@ -1967,7 +1967,7 @@
      "chul_no": 4,
      "hr_name": "포에버길",
      "jk_name": "김용근",
-     "rc_time": 0.0,
+     "rc_time": 100.5,
      "win_odds": 4.7
     },
     {
@@ -1975,7 +1975,7 @@
      "chul_no": 10,
      "hr_name": "대한파워",
      "jk_name": "장추열",
-     "rc_time": 0.0,
+     "rc_time": 100.7,
      "win_odds": 4.3
     },
     {
@@ -1983,7 +1983,7 @@
      "chul_no": 2,
      "hr_name": "스터닝플래터",
      "jk_name": "마이아",
-     "rc_time": 0.0,
+     "rc_time": 101.1,
      "win_odds": 9.9
     }
    ],
