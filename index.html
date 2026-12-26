@@ -4857,9 +4857,12 @@ body::before{
 #view-quant .data-table td.roi .q-pending,.admin-table td.roi .q-pending{color:var(--dim);font-weight:700}
 [data-theme="light"] .q-pending,[data-theme="light"] #view-quant .data-table td.roi .q-pending,[data-theme="light"] .admin-table td.roi .q-pending{color:#5C6B80}
 /* ===== 2026-12-26 · 팔로우 버튼 아래 실제 팔로워 수(공개 집계 RPC) ===== */
-.q-follow-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.15}
-.q-fl-count{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-[data-theme="light"] .q-fl-count{color:#5C6B80}
+/* 2026-12-26 #64692 · 버튼과의 간격 10px·13px·굵기 700, 다크 #F1F5F9 / 라이트 #1E293B 로 또렷하게 */
+.q-follow-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;line-height:1.15}
+.q-fl-count{font-size:13px;font-weight:700;line-height:1.1;color:#F1F5F9;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.q-fl-ico{display:inline-block;font-size:13px;line-height:1;vertical-align:middle;margin-right:3px}
+.q-fl-num{display:inline-block;line-height:1.1;vertical-align:middle}
+[data-theme="light"] .q-fl-count{color:#1E293B}
 </style><!-- /quantColStyle -->
 <style id="rcaiStyle">
 /* =====================================================================
@@ -9203,7 +9206,7 @@ function quantFollowerCaption(m){
   if(!counts || typeof counts !== 'object') return '';
   var n = Number(counts[String(m.id)] || 0);
   if(!isFinite(n) || n < 0) n = 0;
-  return '<div class="q-fl-count" title="현재 구독(팔로우) 중인 회원 수">👥 ' + n.toLocaleString('ko-KR') + '명</div>';
+  return '<div class="q-fl-count" title="현재 구독(팔로우) 중인 회원 수" aria-label="팔로워 ' + n.toLocaleString('ko-KR') + '명"><span class="q-fl-ico" aria-hidden="true">👥</span> <span class="q-fl-num">' + n.toLocaleString('ko-KR') + '명</span></div>';
 }
 function renderManagers(){
   let list = QUANT_MANAGERS.slice();
