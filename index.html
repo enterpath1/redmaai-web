@@ -5124,6 +5124,81 @@ body::before{
 @media (prefers-reduced-motion:reduce){
   #rcaiRoot *, #rcaiRoot *::before, #rcaiRoot *::after{animation:none!important; transition:none!important}
 }
+
+/* ===== 🏇 이번 주 대상경주 안내 모달 (공지 티커 '대상경주 출전표·배당' 클릭) — 2026-12-26 ===== */
+body.sk-lock{overflow:hidden}
+.sk-backdrop{position:fixed;inset:0;z-index:600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,16,.74);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sk-backdrop[hidden]{display:none}
+[data-theme="light"] .sk-backdrop{background:rgba(15,23,42,.46)}
+.sk-modal{position:relative;width:min(680px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;padding:16px 24px 14px;border-radius:20px;background:linear-gradient(180deg,#16213A 0%,#0D1526 100%);border:1px solid rgba(245,185,66,.55);box-shadow:0 24px 60px rgba(0,0,0,.65),0 2px 0 rgba(2,4,9,.92),inset 0 1px 0 rgba(255,255,255,.08);color:var(--text);text-align:left;animation:skIn .18s ease-out}
+[data-theme="light"] .sk-modal{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);border-color:rgba(180,83,9,.42);box-shadow:0 24px 60px rgba(15,23,42,.28),0 2px 0 rgba(15,23,42,.12),inset 0 1px 0 #FFFFFF}
+@keyframes skIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sk-modal{animation:none}}
+.sk-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sk-tag{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.4);color:var(--muted);background:rgba(255,255,255,.05);white-space:nowrap}
+[data-theme="light"] .sk-tag{border-color:rgba(15,23,42,.18);color:#475569;background:#F1F5F9}
+.sk-date{font-size:13px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sk-x{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:999px;border:1px solid rgba(148,163,184,.42);background:rgba(255,255,255,.04);color:var(--muted);font-family:inherit;font-size:16px;font-weight:900;line-height:1;cursor:pointer;transition:all .12s ease}
+.sk-x:hover{border-color:var(--gold-2);color:var(--gold-2);background:rgba(245,185,66,.14)}
+.sk-x:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+[data-theme="light"] .sk-x{background:#F8FAFC;border-color:rgba(15,23,42,.2);color:#475569}
+[data-theme="light"] .sk-x:hover{border-color:#B45309;color:#92400E;background:#FEF3C7}
+.sk-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:.02em;color:var(--gold-2)}
+[data-theme="light"] .sk-eyebrow{color:#92400E}
+.sk-title{margin:2px 0 0;font-size:22px;font-weight:900;line-height:1.3;letter-spacing:-.01em;color:var(--text);word-break:keep-all}
+.sk-lead{margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.55;color:var(--muted);word-break:keep-all}
+.sk-lead b{color:var(--text);font-weight:800}
+.sk-last{margin-top:10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(245,185,66,.4);background:linear-gradient(180deg,rgba(245,185,66,.13),rgba(245,185,66,.04))}
+[data-theme="light"] .sk-last{border-color:rgba(180,83,9,.34);background:linear-gradient(180deg,#FFF8E7,#FFFFFF)}
+.sk-last-eyebrow{font-size:12.5px;font-weight:800;color:var(--gold-2);letter-spacing:.02em}
+[data-theme="light"] .sk-last-eyebrow{color:#92400E}
+.sk-last-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;font-size:18px;font-weight:900;color:var(--text);line-height:1.3}
+.sk-grade{display:inline-flex;align-items:center;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;letter-spacing:.02em;background:#E11D48;color:#fff}
+.sk-last-meta{margin-top:3px;font-size:13.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;word-break:keep-all}
+.sk-last-win{margin-top:2px;font-size:14px;font-weight:700;color:var(--text);word-break:keep-all}
+.sk-last-win b{font-weight:900}
+.sk-last-sub{margin-top:3px;font-size:12.5px;font-weight:600;color:var(--dim);word-break:keep-all}
+.sk-sec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:12px 0 0;font-size:15px;font-weight:900;color:var(--text)}
+.sk-sec small{font-size:12.5px;font-weight:700;color:var(--dim)}
+.sk-day{margin-top:7px}
+.sk-day-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:900;color:var(--text);margin-bottom:5px}
+.sk-day-tag{display:inline-flex;align-items:center;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;background:rgba(96,165,250,.16);color:#93C5FD;border:1px solid rgba(96,165,250,.3)}
+[data-theme="light"] .sk-day-tag{background:#DBEAFE;color:#1D4ED8;border-color:rgba(29,78,216,.28)}
+.sk-day-sub{font-size:12.5px;font-weight:700;color:var(--dim)}
+.sk-races{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sk-races li{display:flex;align-items:center;gap:10px;padding:5px 11px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.16);font-size:14px;font-weight:700;color:var(--text);min-width:0}
+[data-theme="light"] .sk-races li{background:#F8FAFC;border-color:rgba(15,23,42,.1)}
+.sk-time{flex:0 0 46px;font-variant-numeric:tabular-nums;font-weight:900;color:var(--gold-2)}
+[data-theme="light"] .sk-time{color:#B45309}
+.sk-r{flex:0 0 auto;font-weight:900;white-space:nowrap}
+.sk-cls{flex:1 1 auto;min-width:0;font-weight:600;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-purse{flex:0 0 auto;font-weight:800;color:var(--text);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk-note{margin-top:5px;padding:6px 11px;border-radius:10px;background:rgba(225,29,72,.09);border:1px solid rgba(225,29,72,.22);font-size:13px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+.sk-note b{color:var(--text);font-weight:800}
+[data-theme="light"] .sk-note{background:#FFF1F2;border-color:rgba(225,29,72,.2)}
+.sk-src{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(148,163,184,.28);font-size:12px;font-weight:600;line-height:1.5;color:var(--dim);word-break:keep-all}
+.sk-src a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px}
+[data-theme="light"] .sk-src a{color:#92400E}
+.sk-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sk-actions .btn{font-size:15px;padding:9px 14px}
+.sk-btn-example{background:rgba(96,165,250,.14);color:#93C5FD;border:1px solid rgba(96,165,250,.4);border-radius:10px}
+.sk-btn-example:hover{background:rgba(96,165,250,.22);border-color:rgba(96,165,250,.6)}
+.sk-btn-example:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+[data-theme="light"] .sk-btn-example{background:#DBEAFE;color:#1D4ED8;border-color:rgba(29,78,216,.32)}
+[data-theme="light"] .sk-btn-example:hover{background:#BFDBFE;border-color:rgba(29,78,216,.5)}
+@media (max-width:520px){
+  .sk-backdrop{padding:10px}
+  .sk-modal{padding:16px 14px 14px;max-height:calc(100dvh - 20px);border-radius:16px}
+  .sk-title{font-size:20px}
+  .sk-lead{font-size:14.5px}
+  .sk-last{margin-top:10px;padding:10px 11px}
+  .sk-last-name{font-size:17.5px}
+  .sk-races li{gap:7px;padding:6px 9px;font-size:13.5px}
+  .sk-time{flex-basis:40px}
+  .sk-cls,.sk-purse{font-size:12.5px}
+  .sk-actions .btn{font-size:14.5px;padding:8px 12px}
+  .sk-actions .btn{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -5199,6 +5274,56 @@ body::before{
       <div class="notice-pop-actions">
         <button type="button" class="btn btn-gold btn-sm" id="subNoticePopLink" onclick="noticePopJump()" hidden>바로가기</button>
         <button type="button" class="btn btn-dark btn-sm" id="subNoticePopClose" onclick="closeNoticePop()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 🏇 이번 주 대상경주 안내 모달 (2026-12-26) — 공지 티커 '12월 4주차 대상경주 출전표 및 배당 업데이트' 클릭 시 열린다.
+       내용은 한국마사회 공식 편성(race.kra.co.kr · 2026-12-26 확인)만 담았다: 이번 주(12/25~12/27) 대상·특별경주 없음 → 12/6 그랑프리(G1)로 종료. ===== -->
+  <div class="sk-backdrop" id="stakesNoticeModal" hidden>
+    <div class="sk-modal" role="dialog" aria-modal="true" aria-labelledby="skTitle" aria-describedby="skLead">
+      <div class="sk-head">
+        <span class="sk-tag" id="skTag">공지</span>
+        <span class="sk-date" id="skDate">2026.12.23</span>
+        <button type="button" class="sk-x" id="skClose" onclick="closeStakesNotice()" aria-label="대상경주 안내 닫기">✕</button>
+      </div>
+      <div class="sk-eyebrow">🏇 이번 주 대상경주 안내</div>
+      <h2 class="sk-title" id="skTitle">12월 4주차 대상경주 출전표 및 배당 업데이트</h2>
+      <p class="sk-lead" id="skLead">한국마사회 공식 편성 기준, 이번 주(12/25~12/27)에는 <b>대상경주·특별경주가 편성되어 있지 않습니다.</b> 2026년 대상·특별경주 51개 경주는 12월 6일(일) 서울 그랑프리(G1)로 모두 마무리되었습니다.</p>
+
+      <div class="sk-last">
+        <div class="sk-last-eyebrow">확인된 2026년 마지막 대상경주</div>
+        <div class="sk-last-name">제44회 그랑프리 <span class="sk-grade">G1</span></div>
+        <div class="sk-last-meta">12.6(일) · 서울 · 2300m · 3세 이상 · 마령 · 상금 10억원</div>
+        <div class="sk-last-win">우승 <b>강풍마</b> (조재로 기수) · 2026 연도대표마</div>
+        <div class="sk-last-sub">같은 날 서울 제18회 브리더스컵 루키 G2 · 1400m · 국산 2세 · 7억원</div>
+      </div>
+
+      <div class="sk-sec">이번 주 남은 주요 경주 <small>한국마사회 공식 편성 · 모두 일반경주</small></div>
+      <div class="sk-day">
+        <div class="sk-day-head"><span class="sk-day-tag">토</span>12.26(토) <span class="sk-day-sub">서울 11R · 제주 6R</span></div>
+        <ul class="sk-races">
+          <li><span class="sk-time">17:55</span><span class="sk-r">서울 11R</span><span class="sk-cls">2등급 · 1200m</span><span class="sk-purse">9,000만원</span></li>
+          <li><span class="sk-time">17:25</span><span class="sk-r">서울 10R</span><span class="sk-cls">혼3등급 · 1200m</span><span class="sk-purse">7,500만원</span></li>
+          <li><span class="sk-time">16:30</span><span class="sk-r">제주 6R</span><span class="sk-cls">제1등급 · 1400m</span><span class="sk-purse">4,400만원</span></li>
+        </ul>
+      </div>
+      <div class="sk-day">
+        <div class="sk-day-head"><span class="sk-day-tag">일</span>12.27(일) <span class="sk-day-sub">서울 10R · 부경 7R</span></div>
+        <ul class="sk-races">
+          <li><span class="sk-time">17:55</span><span class="sk-r">서울 10R</span><span class="sk-cls">2등급 · 1400m</span><span class="sk-purse">9,000만원</span></li>
+          <li><span class="sk-time">16:55</span><span class="sk-r">부경 7R</span><span class="sk-cls">2등급 · 1200m</span><span class="sk-purse">9,000만원</span></li>
+          <li><span class="sk-time">16:30</span><span class="sk-r">서울 8R</span><span class="sk-cls">혼3등급 · 1800m</span><span class="sk-purse">7,500만원</span></li>
+          <li><span class="sk-time">10:35</span><span class="sk-r">서울 1R</span><span class="sk-cls">혼4등급 · 1200m</span><span class="sk-purse">7,500만원</span></li>
+        </ul>
+        <div class="sk-note">🏆 12.27(일) 서울 3R 종료 후 <b>2026 연도대표상 시상식</b> · 연도대표마 강풍마 기념 퍼레이드가 렛츠런파크 서울에서 열립니다.</div>
+      </div>
+
+      <div class="sk-src">출처 · 한국마사회 <a href="https://race.kra.co.kr/thisweekrace/EventRacePlan.do" target="_blank" rel="noopener">2026년 대상·특별경주 시행계획</a> · <a href="https://race.kra.co.kr/thisweekrace/ThisWeekDetailInfoList.do?Act=01&amp;Sub=2&amp;meet=" target="_blank" rel="noopener">금주의 경마 출전정보</a> · <a href="https://race.kra.co.kr/globalEn/raceCardsSeoul.do" target="_blank" rel="noopener">서울 경주표(상금)</a> · 2026.12.26 확인<br>2027년 대상경주 시행계획은 한국마사회 공식 페이지에 아직 게재되어 있지 않습니다.</div>
+
+      <div class="sk-actions">
+        <button type="button" class="btn sk-btn-example" onclick="stakesNoticeGoExample()">📰 오늘 예상지 보기</button>
+        <button type="button" class="btn btn-dark" onclick="closeStakesNotice()">닫기</button>
       </div>
     </div>
   </div>
@@ -10840,10 +10965,52 @@ function renderNoticePop(){
 function toggleNoticePop(el){
   var ni = parseInt(el && el.getAttribute('data-ni'), 10);
   if(isNaN(ni)) return;
+  var items = noticeActiveItems();
+  if(isStakesNoticeItem(items[ni])){ if(NOTICE_POP.open) closeNoticePop(); openStakesNotice(items[ni]); return; }
   if(NOTICE_POP.open && NOTICE_POP.idx === ni){ closeNoticePop(); return; }
   NOTICE_POP.open = true; NOTICE_POP.idx = ni;
   renderNoticePop();
 }
+/* ===== 🏇 이번 주 대상경주 안내 모달 (2026-12-26) — 공지 티커 '대상경주 … 출전표·배당' 클릭 시
+   일반 공지와 달리 티커 아래가 아니라 화면 가운데 별도 모달로 연다. (내용은 KRA 공식 편성 기준 고정) ===== */
+var STAKES_NOTICE_OPEN = false;
+function isStakesNoticeItem(n){
+  var t = String((n && (n.title || n.text)) || '');
+  return /대상\s*경주/.test(t) && /(출전표|배당)/.test(t);
+}
+function openStakesNotice(n){
+  var m = document.getElementById('stakesNoticeModal'); if(!m) return;
+  var items = noticeActiveItems();
+  var item = n || items.filter(isStakesNoticeItem)[0] || null;
+  var tagEl = document.getElementById('skTag'); if(tagEl) tagEl.textContent = (item && item.type) || '공지';
+  var dateEl = document.getElementById('skDate'); if(dateEl) dateEl.textContent = (item && item.date) || '';
+  var titleEl = document.getElementById('skTitle'); if(titleEl) titleEl.textContent = (item && (item.title || item.text)) || '12월 4주차 대상경주 출전표 및 배당 업데이트';
+  closeNoticePop();
+  m.hidden = false;
+  STAKES_NOTICE_OPEN = true;
+  document.body.classList.add('sk-lock');
+  var x = document.getElementById('skClose'); if(x && x.focus) x.focus();
+}
+function closeStakesNotice(){
+  var m = document.getElementById('stakesNoticeModal'); if(!m || m.hidden) return false;
+  m.hidden = true;
+  STAKES_NOTICE_OPEN = false;
+  document.body.classList.remove('sk-lock');
+  return true;
+}
+function stakesNoticeGoExample(){
+  closeStakesNotice();
+  if(typeof VIEWS !== 'undefined' && VIEWS.indexOf('live') >= 0 && typeof goView === 'function') goView('live');
+}
+(function bindStakesNoticeModal(){
+  document.addEventListener('click', function(e){
+    if(!STAKES_NOTICE_OPEN) return;
+    if(e.target && e.target.id === 'stakesNoticeModal') closeStakesNotice();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && STAKES_NOTICE_OPEN){ e.preventDefault(); closeStakesNotice(); }
+  });
+})();
 function closeNoticePop(){
   var pop = document.getElementById('subNoticePop');
   var wasOpen = NOTICE_POP.open || (pop && !pop.hidden);
@@ -17840,6 +18007,8 @@ function radarRenderModeBar(){
       var m = mods[i];
       if (!m.hidden && getComputedStyle(m).display !== 'none') return true;
     }
+    var sk = document.getElementById('stakesNoticeModal');
+    if (sk && !sk.hidden) return true;
     if (document.querySelector('#wtbRoot .wtb-modal')) return true;
     return false;
   }
@@ -17859,7 +18028,7 @@ function radarRenderModeBar(){
       var el = document.getElementById(id);
       if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.race-modal, .promo-modal'), function (m) {
+    Array.prototype.forEach.call(document.querySelectorAll('.race-modal, .promo-modal, #stakesNoticeModal'), function (m) {
       mo.observe(m, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
     });
   } catch (e) {}
