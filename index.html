@@ -7082,7 +7082,7 @@ body.sk-lock{overflow:hidden}
                     <span class="ab-gd-when w-t10">T-15 ~ T-10</span>
                     <div class="ab-gd-step-body">
                       <div class="ab-gd-step-title">3. 현장 T-10 빠른 체크 입력 → 💾 저장</div>
-                      현장 직원이 발주 10분 전까지 왼쪽 <b>⏱️ 현장 T-10 체크</b> 화면에서 ① 예시장 컨디션(1~5점) ② 당일 확정 마체중 급변(<b>±10kg</b>) ③ 실시간 배당 이상 징후 ④ 현장 주로 한 줄 메모 ⑤ 5~10초 예시장 영상 ⑥ T-10 배당판 사진(선택: T-20 비교 사진)을 넣고 <b>💾 저장</b>을 누릅니다.
+                      현장 직원이 발주 10분 전까지 왼쪽 <b>⏱️ 현장 T-10 체크</b> 화면에서 ① 예시장 컨디션(1~5점) ② 당일 확정 마체중 급변(<b>±10kg</b>) ③ 실시간 배당 이상 징후 ④ 현장 주로 한 줄 메모 + <b>🎬 현장 자료 4칸 원스톱 촬영</b>(1 부담중량 영상 최대 30초 · 2 예시장 영상 최대 60초 · 3 단승식 배당판 사진 최소 2장 · 4 복승식 배당판 사진 최소 2장·선택)을 넣고 <b>💾 저장 후 자동 재계산</b>을 누릅니다.
                     </div>
                   </div>
                   <div class="ab-gd-step">
@@ -7143,8 +7143,10 @@ body.sk-lock{overflow:hidden}
                   <span class="ab-gd-mini"><b>②</b> 당일 확정 마체중 (±10kg 급변)</span>
                   <span class="ab-gd-mini"><b>③</b> 실시간 배당 이상 징후</span>
                   <span class="ab-gd-mini"><b>④</b> 현장 주로 한 줄 메모</span>
-                  <span class="ab-gd-mini"><b>⑤</b> 예시장 5~10초 영상</span>
-                  <span class="ab-gd-mini"><b>⑥</b> T-10 배당판 사진 (+ T-20 선택)</span>
+                  <span class="ab-gd-mini"><b>1</b> 🎥 부담중량 영상 (최대 30초)</span>
+                  <span class="ab-gd-mini"><b>2</b> 🎥 예시장 영상 (최대 60초)</span>
+                  <span class="ab-gd-mini"><b>3</b> 📷 단승식 배당판 사진 (2~4장)</span>
+                  <span class="ab-gd-mini"><b>4</b> 📷 복승식 배당판 사진 (2~4장 · 선택)</span>
                 </div>
                 <p class="ab-gd-note">🎥 <b>예시장 촬영 대상</b>은 경주마다 <b>총 5마리(픽 1~3순위 + 예비 4~5순위)</b>입니다 — T-10 화면 맨 위 촬영 대상 띠에서 마번·마명을 확인합니다.</p>
                 <p class="ab-gd-note"><b>💾 저장</b>을 누르면 <b>Supabase 비공개 DB·Storage</b>에 안전하게 보관되어 <b>관리자만</b> 열람할 수 있습니다. 저장 전 입력 초안은 그 휴대폰 브라우저에만 임시로 남습니다.</p>
@@ -7152,8 +7154,8 @@ body.sk-lock{overflow:hidden}
                 <ul class="ab-gd-list">
                   <li>폰 화면 밝기는 <b>40~50%</b>로 낮춥니다 — 너무 밝으면 글자가 뭉개집니다.</li>
                   <li>배당판·예시장을 <b>정면으로</b> 두고 흔들리지 않게 고정합니다. <b>빛 반사</b>가 생기면 살짝 각도를 틀어 피합니다.</li>
-                  <li>예시장 영상은 <b>5~10초</b>로 짧게, 촬영 대상 <b>총 5마리</b>(픽 1~3순위 + 예비 4~5순위)의 등번호와 걸음걸이가 함께 보이게 담습니다.</li>
-                  <li>배당판은 T-10에 찍고, 여유가 되면 T-20에도 한 장 찍어 나란히 비교합니다.</li>
+                  <li>예시장 영상은 <b>최대 60초</b>로, 촬영 대상 <b>총 5마리</b>(픽 1~3순위 + 예비 4~5순위)의 등번호와 걸음걸이가 함께 보이게 담습니다. 부담중량 영상은 <b>최대 30초</b>이며 두 영상은 칸이 분리되어 서로 덮어쓰지 않습니다.</li>
+                  <li>배당판은 <b>단승식(3번)</b>과 <b>복승식(4번)</b> 칸을 나눠 찍습니다. 한 화면에 다 안 들어가면 <b>위·아래로 나눠 최소 2장(최대 4장)</b> 올리면 AI 판독이 사진을 합쳐서 읽습니다.</li>
                 </ul>
                 <div class="ab-gd-sub-h">📉 실시간 배당 이상 징후 체크 포인트</div>
                 <div class="ab-gd-sig">
@@ -7299,9 +7301,91 @@ body.sk-lock{overflow:hidden}
             </div>
             <div class="panel-body ab-t5-body">
               <div class="ab-t5-grid" id="abT10Top5Grid"></div>
-              <div class="ab-t5-guide" id="abT10Top5Guide">🎥 예시장에서 위 총 5마리(픽 1~3순위 + 예비 4~5순위)의 걸음걸이·땀·흥분도 + 배당판 1장만 올려 주세요</div>
+              <div class="ab-t5-guide" id="abT10Top5Guide">🎥 위 총 5마리(픽 1~3순위 + 예비 4~5순위)의 걸음걸이·땀·흥분도 → 아래 <b>4칸 원스톱 촬영</b>에서 1 부담중량 영상 · 2 예시장 영상 · 3 단승식 배당판 · 4 복승식 배당판 순서로 올려 주세요</div>
             </div>
             <div class="panel-foot">※ 촬영 대상은 레드마 AI 분석 JSON의 경주별 <b>top5</b>(보정 승률 상위 5마리)입니다. top5가 없는 경주는 trio 3두만 표시하고 예비 4~5순위는 <b>자료 없음</b>으로 둡니다(추측하지 않음).</div>
+          </div>
+<!-- ===== 🎬 현장 자료 4칸 원스톱 촬영 · REDMA_4SLOT (2026-12-26 · 로컬 미리보기 전용) ===== -->
+          <div class="panel ab4s-panel" id="ab4sPanel" aria-labelledby="ab4sTitle">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title" id="ab4sTitle">🎬 현장 자료 4칸 원스톱 촬영</div>
+                <div class="panel-sub">번호 순서대로 <b>촬영</b>하거나 <b>파일 고르기</b>만 하면 <b>바로 자동 저장</b>됩니다. 배당판 사진(3·4번)은 저장 직후 <b>🤖 GPT-4o-mini 판독</b>까지 자동으로 이어집니다.</div>
+              </div>
+              <span class="badge b-pro" id="ab4sRaceBadge">경주 선택 전</span>
+            </div>
+            <div class="panel-body ab4s-body">
+              <div class="ab4s-race" id="ab4sRaceLine" role="status" aria-live="polite">—</div>
+              <div class="ab4s-grid">
+                <!-- 1. 부담중량 영상 (최대 30초) -->
+                <article class="ab4s-slot" data-slot="weight" data-kind="video" id="ab4sSlotWeight" aria-labelledby="ab4sT1">
+                  <div class="ab4s-head">
+                    <h4 class="ab4s-title" id="ab4sT1"><span class="ab4s-ico" aria-hidden="true">🎥</span> <span class="ab4s-no">1.</span> 부담중량 영상</h4>
+                    <span class="ab4s-chip ab4s-chip-max" id="ab4sChipWeight">최대 30초</span>
+                  </div>
+                  <p class="ab4s-desc">부담중량 표시를 최대 <b>30초</b>까지 녹화합니다. <b>멈추면 바로 저장</b> — 2번 예시장 영상은 따로 보관되어 서로 덮어쓰지 않습니다.</p>
+                  <div class="ab4s-actions">
+                    <button type="button" class="btn btn-primary btn-sm ab4s-cam" id="ab4sCamWeight" onclick="aibCamOpen('weight')" data-cam-slot="weight">📷 바로 촬영</button>
+                    <button type="button" class="btn btn-dark btn-sm" id="ab4sPickWeight" onclick="document.getElementById('ab4sWeightVideoInput').click()">📁 파일 고르기</button>
+                    <button type="button" class="btn btn-dark btn-sm" id="ab4sClearWeight" onclick="aib4sClearVideoSlot('weight')" hidden>✕ 해제</button>
+                  </div>
+                  <input type="file" id="ab4sWeightVideoInput" accept="video/*" onchange="aib4sOnVideoFile('weight', this)" hidden>
+                  <div class="ab4s-meta" id="ab4sMetaWeight" data-state="idle" role="status" aria-live="polite">아직 저장된 부담중량 영상이 없습니다 · 최대 30초</div>
+                  <video id="ab4sWeightPreview" class="ab4s-video-el" controls playsinline muted preload="metadata" hidden></video>
+                </article>
+                <!-- 2. 예시장 영상 (최대 60초) -->
+                <article class="ab4s-slot" data-slot="video" data-kind="video" id="ab4sSlotVideo" aria-labelledby="ab4sT2">
+                  <div class="ab4s-head">
+                    <h4 class="ab4s-title" id="ab4sT2"><span class="ab4s-ico" aria-hidden="true">🎥</span> <span class="ab4s-no">2.</span> 예시장 영상</h4>
+                    <span class="ab4s-chip ab4s-chip-max" id="ab4sChipVideo">최대 60초</span>
+                  </div>
+                  <p class="ab4s-desc">예시장 <b>5마리</b>의 걸음걸이·땀·흥분도를 최대 <b>60초</b>까지. <b>멈추면 바로 저장</b> — 1번 부담중량 영상과 따로 보관됩니다.</p>
+                  <div class="ab4s-actions">
+                    <button type="button" class="btn btn-primary btn-sm ab4s-cam" id="ab4sCamVideo" onclick="aibCamOpen('video')" data-cam-slot="video">📷 바로 촬영</button>
+                    <button type="button" class="btn btn-dark btn-sm" id="ab4sPickVideo" onclick="document.getElementById('abQcVideoInput').click()">📁 파일 고르기</button>
+                    <button type="button" class="btn btn-dark btn-sm" id="ab4sClearVideo" onclick="aib4sClearVideoSlot('video')" hidden>✕ 해제</button>
+                  </div>
+                  <div id="ab4sVideoHost" class="ab4s-video-host"></div>
+                </article>
+                <!-- 3. 단승식 배당판 (사진 최소 2장 · 최대 4장) -->
+                <article class="ab4s-slot ab4s-photo" data-slot="t10" data-kind="photo" id="ab4sSlotT10" aria-labelledby="ab4sT3">
+                  <div class="ab4s-head">
+                    <h4 class="ab4s-title" id="ab4sT3"><span class="ab4s-ico" aria-hidden="true">📷</span> <span class="ab4s-no">3.</span> 단승식 배당판</h4>
+                    <span class="ab4s-chip ab4s-chip-go">단승 배당 자동 입력</span>
+                  </div>
+                  <p class="ab4s-desc">한 화면에 다 안 들어가면 <b>위·아래로 나눠 최소 2장</b>(최대 4장). 장마다 바로 저장되고 <b>🤖 AI 판독이 사진을 합쳐</b> 5마리 카드를 채웁니다.</p>
+                  <div class="ab4s-actions">
+                    <button type="button" class="btn btn-primary btn-sm ab4s-cam" id="ab4sCamT10" onclick="aibCamOpen('t10')" data-cam-slot="t10">📷 바로 촬영</button>
+                    <button type="button" class="btn btn-gold btn-sm" id="ab4sPickT10" onclick="document.getElementById('ab4sT10Input').click()">📁 파일 고르기 (여러 장)</button>
+                    <span class="ab4s-count" id="ab4sCountT10" data-count="0">0 / 4장</span>
+                  </div>
+                  <input type="file" id="ab4sT10Input" accept="image/*" multiple onchange="aib4sOnPhotoFile('t10', this)" hidden>
+                  <div class="ab4s-strip" id="ab4sStripT10" role="list" aria-label="단승식 배당판 사진 목록"></div>
+                  <div class="ab4s-hint" id="ab4sHintT10" data-n="0">아직 사진이 없습니다 — 최소 2장(최대 4장)을 권장합니다.</div>
+                  <div class="ab4s-meta" id="ab4sMetaT10" data-state="idle" role="status" aria-live="polite"></div>
+                  <div id="ab4sOcrHostT10" class="ab4s-ocr-host"></div>
+                </article>
+                <!-- 4. 복승식 배당판 (사진 최소 2장 · 최대 4장 · 선택) -->
+                <article class="ab4s-slot ab4s-photo" data-slot="quinella" data-kind="photo" id="ab4sSlotQ" aria-labelledby="ab4sT4">
+                  <div class="ab4s-head">
+                    <h4 class="ab4s-title" id="ab4sT4"><span class="ab4s-ico" aria-hidden="true">📷</span> <span class="ab4s-no">4.</span> 복승식 배당판 <span class="ab4s-opt">선택</span></h4>
+                    <span class="ab4s-chip">참고 판독 전용</span>
+                  </div>
+                  <p class="ab4s-desc">복승식 배당판도 <b>최소 2장 · 최대 4장</b>까지. <b>참고 판독</b>만 보여 주고 <b>단승 배당·마체중은 절대 건드리지 않습니다</b>.</p>
+                  <div class="ab4s-actions">
+                    <button type="button" class="btn btn-primary btn-sm ab4s-cam" id="ab4sCamQ" onclick="aibCamOpen('quinella')" data-cam-slot="quinella">📷 바로 촬영</button>
+                    <button type="button" class="btn btn-dark btn-sm" id="ab4sPickQ" onclick="document.getElementById('ab4sQInput').click()">📁 파일 고르기 (여러 장)</button>
+                    <span class="ab4s-count" id="ab4sCountQ" data-count="0">0 / 4장</span>
+                  </div>
+                  <input type="file" id="ab4sQInput" accept="image/*" multiple onchange="aib4sOnPhotoFile('quinella', this)" hidden>
+                  <div class="ab4s-strip" id="ab4sStripQ" role="list" aria-label="복승식 배당판 사진 목록"></div>
+                  <div class="ab4s-hint" id="ab4sHintQ" data-n="0">선택 항목 — 아직 사진이 없습니다 (최소 2장 · 최대 4장).</div>
+                  <div class="ab4s-meta" id="ab4sMetaQ" data-state="idle" role="status" aria-live="polite"></div>
+                  <div class="ab4s-ref" id="ab4sRefQ" data-state="idle" role="status" aria-live="polite" hidden></div>
+                </article>
+              </div>
+            </div>
+            <div class="panel-foot">※ 1·2번 영상은 최대 길이(<b>30초 · 60초</b>)가 되면 저절로 멈추고 <b>바로 비공개 Storage(ai-booster-media)에 저장</b>됩니다. 3번 <b>단승식 배당판</b>만 5마리 단승 배당·마체중을 채우고, 4번 <b>복승식 배당판</b>은 참고 판독만 하며 단승 배당을 절대 건드리지 않습니다. 사진은 칸마다 <b>최소 2장 · 최대 4장</b>까지 이어서 추가됩니다.</div>
           </div>
 <!-- ⏱ T-10 → 1~2초 재계산 → T-8 최종 픽 (5마리 현장 체크 · final_pick_at_t8) -->
           <div class="panel ab-tp-panel" id="abT10PipelinePanel">
@@ -7333,7 +7417,7 @@ body.sk-lock{overflow:hidden}
                   <span class="ab-ocr-title">🤖 사진 자동 판독 <small>GPT-4o-mini</small></span>
                   <span class="ab-ocr-state" id="abOcrState" data-state="idle">대기</span>
                 </div>
-                <div class="ab-ocr-status" id="abOcrStatus" role="status" aria-live="polite">📷 T-10 배당판 사진을 촬영해 저장하면 단승 배당 5마리(사진에 보이면 마체중까지)를 자동으로 읽어 채웁니다. 복승·삼복승 숫자는 단승으로 쓰지 않습니다.</div>
+                <div class="ab-ocr-status" id="abOcrStatus" role="status" aria-live="polite">📷 3번 단승식 배당판 사진(여러 장)을 촬영해 저장하면 사진을 합쳐 단승 배당 5마리(사진에 보이면 마체중까지)를 자동으로 읽어 채웁니다. 복승·삼복승 숫자는 단승으로 쓰지 않습니다.</div>
                 <div class="ab-ocr-detail" id="abOcrDetail" hidden></div>
                 <div class="ab-ocr-actions">
                   <button type="button" class="btn btn-gold btn-sm ab-ocr-run" id="abOcrRunBtn" onclick="aibOcrRunAll()" title="저장된 T-10·T-20 배당판 사진을 다시 판독해 5마리 카드를 채웁니다">🤖 사진 자동 판독</button>
@@ -7354,7 +7438,7 @@ body.sk-lock{overflow:hidden}
               <span class="badge b-pro" id="abQcSrcBadge">☁️ Supabase DB · 비공개 Storage 저장</span>
             </div>
             <div class="panel-body">
-              <div class="ab-qc-core-note">🎯 <b>하루 4경주만</b> — 현장 직원은 오늘의 핵심 4경주에 대해서만 <b>T-10 배당판 사진</b> + <b>10초 예시장 영상</b> + <b>3버튼 체크</b>를 올리면 됩니다. 예시장 촬영 대상은 경주마다 <b>총 5마리(픽 1~3순위 + 예비 4~5순위)</b>입니다.</div>
+              <div class="ab-qc-core-note">🎯 <b>하루 4경주만</b> — 현장 직원은 오늘의 핵심 4경주에 대해서만 위 <b>4칸 원스톱 촬영</b>(1 부담중량 영상 30초 · 2 예시장 영상 60초 · 3 단승식 배당판 2~4장 · 4 복승식 배당판 2~4장)과 아래 <b>3버튼 체크</b>를 올리면 됩니다. 예시장 촬영 대상은 경주마다 <b>총 5마리(픽 1~3순위 + 예비 4~5순위)</b>입니다.</div>
               <div class="ab-qc-race">
                 <label for="abQcRace">경주 선택</label>
                 <select id="abQcRace" class="mini-select" onchange="aibQcOnRaceChange()"></select>
@@ -14648,7 +14732,7 @@ function aibQcReset(){
       demoToast('🔐 DB 저장본은 관리자 로그인 후 지울 수 있습니다.');
       return;
     }
-    var drop = [e.video_path, e.odds_photo_t10_path, e.odds_photo_t20_path].filter(Boolean);
+    var drop = [e.video_path, e.weight_video_path, e.odds_photo_t10_path, e.odds_photo_t20_path, e.quinella_photo_path].concat(Array.isArray(e.odds_photo_t10_paths) ? e.odds_photo_t10_paths : []).concat(Array.isArray(e.quinella_photo_paths) ? e.quinella_photo_paths : []).filter(Boolean);
     sb.from('redma_ai_booster_field_checks').delete().eq('id', e.db_id).then(function(res){
       if(res && res.error){ demoToast('⚠️ DB 삭제 실패: ' + (res.error.message || '')); return; }
       if(drop.length) sb.storage.from(AIB_MEDIA_BUCKET).remove(drop).catch(function(){});
@@ -14673,8 +14757,9 @@ function aibQcReset(){
 function aibQcRenderVideoMeta(duration){
   var badge = aibEl('abQcVideoMeta'); if(!badge) return;
   if(!AIB.qcVideoUrl){
-    badge.className = 'ab-qc-badge';
-    badge.textContent = '동영상을 고르면 파일명·길이·용량을 표시합니다';
+    badge.className = 'ab4s-meta';
+    badge.setAttribute('data-state', 'idle');
+    badge.textContent = '아직 저장된 예시장 영상이 없습니다 · 최대 60초';
     return;
   }
   var f = AIB.qcVideoFile;
@@ -14683,9 +14768,10 @@ function aibQcRenderVideoMeta(duration){
   var hasDur = (duration !== null && duration !== undefined && isFinite(duration) && duration > 0);
   if(hasDur) parts.push(aibTrim(duration, 1) + '초');
   if(f && f.size) parts.push(f.size >= 1048576 ? (aibTrim(f.size / 1048576, 1) + 'MB') : (Math.max(1, Math.round(f.size / 1024)) + 'KB'));
-  var outOfRange = hasDur && (duration < 5 || duration > 10.5);
-  badge.className = 'ab-qc-badge ' + (outOfRange ? 'warn' : 'ok');
-  badge.textContent = parts.join(' · ') + (hasDur ? (outOfRange ? ' · 5~10초 권장 범위 밖' : ' · 5~10초 권장') : '');
+  var over = hasDur && (duration > 60.5);
+  badge.className = 'ab4s-meta';
+  badge.setAttribute('data-state', over ? 'err' : 'ok');
+  badge.textContent = parts.join(' · ') + (hasDur ? (over ? ' · ⚠ 60초 초과 — 저장할 수 없습니다' : ' · 최대 60초 이내 OK') : ' · 최대 60초');
 }
 function aibQcOnVideo(input){
   var file = input && input.files && input.files[0];
@@ -14730,7 +14816,7 @@ function aibQcClearVideo(showToast){
 }
 
 /* ----- T-10 / T-20 배당판 사진 첨부 (미리보기 · 브라우저 메모리 전용) ----- */
-AIB.qcImg = { t10: { url: null, file: null }, t20: { url: null, file: null } };
+AIB.qcImg = { t10: { url: null, file: null, pending: [] }, t20: { url: null, file: null }, quinella: { url: null, file: null, pending: [] } };
 function aibQcImgEls(slot){
   var suffix = (slot === 't20') ? 'T20' : 'T10';
   return { input: aibEl('abQcImg' + suffix + 'Input'), img: aibEl('abQcImg' + suffix + 'Preview'), meta: aibEl('abQcImg' + suffix + 'Meta') };
@@ -14777,7 +14863,7 @@ function aibQcClearImage(slot, showToast){
   aibQcRenderImageMeta(slot);
   if(showToast === true){
     var e = aibQcEntry();
-    var pk = (slot === 't20') ? 'odds_photo_t20_path' : 'odds_photo_t10_path';
+    var pk = (slot === 't20') ? 'odds_photo_t20_path' : (slot === 'quinella' ? 'quinella_photo_path' : 'odds_photo_t10_path');
     if(e && e[pk]){
       var old = e[pk]; e[pk] = null;
       e._drop_paths = (e._drop_paths || []).concat([old]);
@@ -14852,7 +14938,7 @@ async function aibDbApplyRemoteMedia(slot, path, key){
       var v = aibEl('abQcVideoPreview');
       if(v){ v.src = signed; v.hidden = false; try{ v.load(); }catch(_e){} }
       var vm = aibEl('abQcVideoMeta');
-      if(vm){ vm.className = 'ab-qc-badge ok'; vm.textContent = '☁️ 서버 저장본 · ' + name; }
+      if(vm){ vm.className = 'ab4s-meta'; vm.setAttribute('data-state', 'ok'); vm.textContent = '☁️ 저장됨 · 2. 예시장 영상 · ' + name + ' (최대 60초)'; }
     } else {
       if(AIB.qcImg[slot] && AIB.qcImg[slot].file) return;
       var els = aibQcImgEls(slot);
@@ -14894,8 +14980,12 @@ async function aibDbLoadChecks(){
       };
       item.db_id = row.id;
       item.video_path = row.video_path || null;
+      item.weight_video_path = row.weight_video_path || null;
       item.odds_photo_t10_path = row.odds_photo_t10_path || null;
+      item.odds_photo_t10_paths = Array.isArray(row.odds_photo_t10_paths) ? row.odds_photo_t10_paths : (row.odds_photo_t10_path ? [row.odds_photo_t10_path] : []);
       item.odds_photo_t20_path = row.odds_photo_t20_path || null;
+      item.quinella_photo_path = row.quinella_photo_path || null;
+      item.quinella_photo_paths = Array.isArray(row.quinella_photo_paths) ? row.quinella_photo_paths : (row.quinella_photo_path ? [row.quinella_photo_path] : []);
       item.db_updated_at = row.updated_at || null;
       item.updated_by_name = row.updated_by_name || null;
       item.horse_checks = Array.isArray(row.horse_checks) ? row.horse_checks : null;
@@ -14910,7 +15000,7 @@ async function aibDbLoadChecks(){
       var it = AIB.qc.items[k];
       if(it && it.db_id && !seen[k]){
         delete it.db_id; delete it.db_updated_at; delete it.updated_by_name; it.email_note = null;
-        it.video_path = null; it.odds_photo_t10_path = null; it.odds_photo_t20_path = null;
+        it.video_path = null; it.weight_video_path = null; it.odds_photo_t10_path = null; it.odds_photo_t10_paths = []; it.odds_photo_t20_path = null; it.quinella_photo_path = null; it.quinella_photo_paths = [];
         it.horse_checks = null; it.track_water_pct = null; it.track_note = null; it.final_pick_at_t8 = null; it.final_pick_computed_at = null;
       }
     });
@@ -14951,8 +15041,32 @@ async function aibQcSaveToDb(){
       if(up.error){ uploadErrs.push(slot + ' ' + (up.error.message || 'upload failed')); return existing || null; }
       return path;
     }
+    /* [REDMA_4SLOT] 사진 여러 장(최대 4장) — 대기 중인 새 파일을 차례로 올려 경로 배열에 이어 붙인다 */
+    var upSeq = 0;
+    async function uploadMany(slot, pending, existingPaths){
+      var out = (existingPaths || []).slice();
+      for(var pi = 0; pi < (pending || []).length; pi++){
+        var pend = pending[pi];
+        var pf = (pend && pend.file) ? pend.file : pend;
+        if(!pf) continue;
+        var ext = '.jpg';
+        var pn = String(pf.name || '');
+        if(pn.indexOf('.') >= 0) ext = pn.slice(pn.lastIndexOf('.')).toLowerCase();
+        upSeq += 1;
+        var p2 = folder + slot + '-' + ts + '-' + (out.length + 1) + '-' + upSeq + ext;
+        var up2 = await sb.storage.from(AIB_MEDIA_BUCKET).upload(p2, pf, { upsert: true, contentType: pf.type || undefined });
+        if(up2.error){ uploadErrs.push(slot + ' ' + (up2.error.message || 'upload failed')); continue; }
+        out.push(p2);
+      }
+      return out;
+    }
     var videoPath = await uploadSlot('video', AIB.qcVideoFile || null, e.video_path || null, '.mp4');
-    var t10Path = await uploadSlot('t10', (AIB.qcImg && AIB.qcImg.t10 && AIB.qcImg.t10.file) || null, e.odds_photo_t10_path || null, '.jpg');
+    var weightVideoPath = await uploadSlot('weight-video', AIB.qcWeightVideoFile || null, e.weight_video_path || null, '.webm');
+    var t10Pending = (AIB.qcImg && AIB.qcImg.t10 && Array.isArray(AIB.qcImg.t10.pending)) ? AIB.qcImg.t10.pending.slice() : [];
+    var qPending = (AIB.qcImg && AIB.qcImg.quinella && Array.isArray(AIB.qcImg.quinella.pending)) ? AIB.qcImg.quinella.pending.slice() : [];
+    var t10Paths = await uploadMany('t10', t10Pending, Array.isArray(e.odds_photo_t10_paths) ? e.odds_photo_t10_paths : (e.odds_photo_t10_path ? [e.odds_photo_t10_path] : []));
+    var qPaths = await uploadMany('quinella', qPending, Array.isArray(e.quinella_photo_paths) ? e.quinella_photo_paths : (e.quinella_photo_path ? [e.quinella_photo_path] : []));
+    var t10Path = t10Paths[0] || null;
     var t20Path = await uploadSlot('t20', (AIB.qcImg && AIB.qcImg.t20 && AIB.qcImg.t20.file) || null, e.odds_photo_t20_path || null, '.jpg');
 
     var pd = aibNum(e.paddock);
@@ -14968,29 +15082,55 @@ async function aibQcSaveToDb(){
       odds_alert: aibQcOddsToDb(e.odds),
       memo: e.memo ? String(e.memo).trim().slice(0, 80) : null,
       video_path: videoPath,
+      weight_video_path: weightVideoPath,
       odds_photo_t10_path: t10Path,
-      odds_photo_t20_path: t20Path
+      odds_photo_t10_paths: t10Paths.length ? t10Paths : null,
+      odds_photo_t20_path: t20Path,
+      quinella_photo_path: qPaths[0] || null,
+      quinella_photo_paths: qPaths.length ? qPaths : null
     };
     var res = await sb.from(AIB_CHECKS_TABLE).upsert(row, { onConflict: 'race_date,meet,rc_no' }).select('*').single();
+    var droppedNewCols = false;
+    if(res && res.error && /weight_video_path|quinella_photo_path|odds_photo_t10_paths|quinella_photo_paths|schema cache|PGRST204/i.test(String(res.error.message || '') + ' ' + String(res.error.code || ''))){
+      /* [REDMA_4SLOT] 새 컬럼 마이그레이션 전에도 기존 저장이 실패하지 않도록 — 새 컬럼만 빼고 한 번 더 저장 */
+      delete row.weight_video_path; delete row.odds_photo_t10_paths; delete row.quinella_photo_path; delete row.quinella_photo_paths;
+      droppedNewCols = true;
+      res = await sb.from(AIB_CHECKS_TABLE).upsert(row, { onConflict: 'race_date,meet,rc_no' }).select('*').single();
+    }
     if(res.error) throw res.error;
     var saved = res.data || {};
     e.db_id = saved.id || e.db_id || null;
     e.video_path = saved.video_path || null;
+    e.weight_video_path = saved.weight_video_path || null;
     e.odds_photo_t10_path = saved.odds_photo_t10_path || null;
+    e.odds_photo_t10_paths = Array.isArray(saved.odds_photo_t10_paths) ? saved.odds_photo_t10_paths : (saved.odds_photo_t10_path ? [saved.odds_photo_t10_path] : []);
     e.odds_photo_t20_path = saved.odds_photo_t20_path || null;
+    e.quinella_photo_path = saved.quinella_photo_path || null;
+    e.quinella_photo_paths = Array.isArray(saved.quinella_photo_paths) ? saved.quinella_photo_paths : (saved.quinella_photo_path ? [saved.quinella_photo_path] : []);
     e.db_updated_at = saved.updated_at || null;
     e.updated_by_name = saved.updated_by_name || null;
     e.saved_at = aibNowLocalISO();
     e.email_note = null;
     var dropList = (e._drop_paths || []).filter(Boolean);
     if(dropList.length){ e._drop_paths = []; sb.storage.from(AIB_MEDIA_BUCKET).remove(dropList).catch(function(){}); }
+    /* [REDMA_4SLOT] 올라간 대기 사진 큐 비우기 · 이미 올라간 영상 파일 참조 해제(다음 저장 때 재업로드 방지) */
+    try{
+      window.__aib4sUploadErrs = uploadErrs.slice();
+      if(AIB.qcImg && AIB.qcImg.t10 && Array.isArray(AIB.qcImg.t10.pending) && !uploadErrs.some(function(x){ return String(x).indexOf('t10 ') === 0; })) AIB.qcImg.t10.pending = [];
+      if(AIB.qcImg && AIB.qcImg.quinella && Array.isArray(AIB.qcImg.quinella.pending) && !uploadErrs.some(function(x){ return String(x).indexOf('quinella ') === 0; })) AIB.qcImg.quinella.pending = [];
+      if(AIB.qcVideoFile && !uploadErrs.some(function(x){ return String(x).indexOf('video ') === 0; })) AIB.qcVideoFile = null;
+      if(AIB.qcWeightVideoFile && !uploadErrs.some(function(x){ return String(x).indexOf('weight-video ') === 0; })) AIB.qcWeightVideoFile = null;
+    }catch(_e4){}
     aibQcPersist();
     aibQcStatusText();
     if(uploadErrs.length){
       demoToast('☁️ DB 저장 완료 (첨부 일부 업로드 실패: ' + uploadErrs.join(' / ') + ')');
+    } else if(droppedNewCols){
+      demoToast('☁️ DB 저장 완료 · ⚠ 새 컬럼(weight_video_path·odds_photo_t10_paths·quinella_photo_paths) 미적용 — 대표 1장만 저장됨 (SQL 마이그레이션 필요)');
     } else {
       demoToast('☁️ Supabase DB에 저장했습니다.');
     }
+    if(typeof aib4sAfterSave === 'function'){ try{ aib4sAfterSave(e); }catch(_e5){} }
     aibNotifyFieldCheck(meta, e);
   }catch(err){
     if(st) st.textContent = '⚠️ DB 저장 실패: ' + (err && err.message ? err.message : err);
@@ -19220,7 +19360,7 @@ body.ab-cam-lock{overflow:hidden}
         <div id="abCamFlash" class="ab-cam-flash" aria-hidden="true"></div>
         <div id="abCamRec" class="ab-cam-rec" hidden>
           <span class="ab-cam-recdot" aria-hidden="true"></span>
-          <span id="abCamRecTime" class="ab-cam-rec-time">REC 00:00 / 00:10</span>
+          <span id="abCamRecTime" class="ab-cam-rec-time">REC 00:00 / 00:30</span>
           <span class="ab-cam-recbar" aria-hidden="true"><i id="abCamRecBar"></i></span>
         </div>
       </div>
@@ -19232,14 +19372,15 @@ body.ab-cam-lock{overflow:hidden}
         <div class="ab-cam-field">
           <span class="ab-cam-lb" id="abCamSlotLb">촬영 대상</span>
           <div class="ab-cam-pills" id="abCamSlots" role="group" aria-labelledby="abCamSlotLb">
-            <button type="button" class="ab-cam-pill active" data-slot="t10" onclick="aibCamSetSlot('t10')" aria-pressed="true"><span class="ab-cam-pic" aria-hidden="true">📷</span>T-10 배당판 (사진)</button>
-            <button type="button" class="ab-cam-pill" data-slot="t20" onclick="aibCamSetSlot('t20')" aria-pressed="false"><span class="ab-cam-pic" aria-hidden="true">🕗</span>T-20 배당판 (사진)</button>
-            <button type="button" class="ab-cam-pill" data-slot="video" onclick="aibCamSetSlot('video')" aria-pressed="false"><span class="ab-cam-pic" aria-hidden="true">🎥</span>예시장 영상 (10초 녹화)</button>
+            <button type="button" class="ab-cam-pill" data-slot="weight" onclick="aibCamSetSlot('weight')" aria-pressed="false"><span class="ab-cam-pic" aria-hidden="true">🎥</span>1. 부담중량 영상 <small class="ab-cam-pill-sub">최대 30초</small></button>
+            <button type="button" class="ab-cam-pill" data-slot="video" onclick="aibCamSetSlot('video')" aria-pressed="false"><span class="ab-cam-pic" aria-hidden="true">🎥</span>2. 예시장 영상 <small class="ab-cam-pill-sub">최대 60초</small></button>
+            <button type="button" class="ab-cam-pill active" data-slot="t10" onclick="aibCamSetSlot('t10')" aria-pressed="true"><span class="ab-cam-pic" aria-hidden="true">📷</span>3. 단승식 배당판 <span class="ab-cam-pill-cnt" data-cnt="t10"></span></button>
+            <button type="button" class="ab-cam-pill" data-slot="quinella" onclick="aibCamSetSlot('quinella')" aria-pressed="false"><span class="ab-cam-pic" aria-hidden="true">📷</span>4. 복승식 배당판 <small class="ab-cam-pill-sub">선택</small> <span class="ab-cam-pill-cnt" data-cnt="quinella"></span></button>
           </div>
         </div>
         <button type="button" class="btn btn-primary ab-cam-action" id="abCamActionBtn" onclick="aibCamAction()">📷 T-10 배당판 촬영 → 바로 저장</button>
         <div class="ab-cam-status" id="abCamStatus" role="status" aria-live="polite" data-status="idle"></div>
-        <div class="ab-cam-note">촬영·녹화가 끝나면 <b>확인 버튼 없이 바로</b> 비공개 Storage(<b>ai-booster-media</b>)에 자동 저장되고, 지금 선택된 경주에 첨부됩니다. 닫거나 저장이 끝나면 카메라는 즉시 꺼집니다.</div>
+        <div class="ab-cam-note">촬영·녹화가 끝나면 <b>확인 버튼 없이 바로</b> 비공개 Storage(<b>ai-booster-media</b>)에 자동 저장되고, 지금 선택된 경주에 첨부됩니다. 배당판 사진(3·4번)은 누를 때마다 같은 칸에 <b>이어서 추가</b>됩니다(최대 4장). 닫거나 저장이 끝나면 카메라는 즉시 꺼집니다.</div>
       </div>
     </div>
   </div>
@@ -19256,9 +19397,14 @@ body.ab-cam-lock{overflow:hidden}
   'use strict';
   var CAM_LS_DEVICE = 'redma_cam_device_v1';
   var CAM_LS_SLOT = 'redma_cam_slot_v1';
-  var REC_MAX_MS = 10000;
+  var REC_MAX_MS = 10000; /* legacy fallback */
+  var REC_MAX_BY_SLOT = { weight: 30000, video: 60000 };
+  function recMaxMs(slot){ var m = REC_MAX_BY_SLOT[slot]; return m ? m : REC_MAX_MS; }
+  function fmtDur(sec){ sec = Math.max(0, Math.round(sec)); var mm = Math.floor(sec / 60), ss = sec % 60; return String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'); }
+  function isPhotoSlot(slot){ return slot === 't10' || slot === 't20' || slot === 'quinella'; }
+  function photoCnt(slot){ try{ return (typeof window.aib4sCount === 'function') ? window.aib4sCount(slot) : 0; }catch(e){ return 0; } }
   var S = window.AIB_CAM = {
-    open:false, session:0, startSeq:0, stream:null, deviceId:'', devices:[], slot:'t10',
+    open:false, session:0, startSeq:0, stream:null, deviceId:'', devices:[], slot:'t10', recSlot:'t10',
     rec:null, recToken:0, chunks:[], recTimer:null, recT0:0, recAuto:false, recording:false,
     busy:false, state:'closed', discard:false, mime:'', prevFocus:null, closeTimer:null
   };
@@ -19289,7 +19435,11 @@ body.ab-cam-lock{overflow:hidden}
     if(txt){ m.textContent = txt; m.hidden = false; } else { m.hidden = true; }
   }
   function slotLabel(slot){
-    return slot === 't20' ? 'T-20 배당판' : (slot === 'video' ? '예시장 영상 (10초)' : 'T-10 배당판');
+    if(slot === 't20') return 'T-20 배당판';
+    if(slot === 'video') return '2. 예시장 영상 (최대 60초)';
+    if(slot === 'weight') return '1. 부담중량 영상 (최대 30초)';
+    if(slot === 'quinella') return '4. 복승식 배당판';
+    return '3. 단승식 배당판';
   }
   function raceInfo(){
     try{
@@ -19312,10 +19462,16 @@ body.ab-cam-lock{overflow:hidden}
     if(S.busy){ b.textContent = '업로드 중...'; b.className = 'btn btn-primary ab-cam-action'; b.disabled = true; return; }
     if(S.state === 'saved'){ b.textContent = '✓ 저장 완료'; b.className = 'btn btn-gold ab-cam-action'; b.disabled = true; return; }
     if(S.state === 'error' || S.state === 'needstart'){ b.textContent = '↻ 카메라 다시 켜기'; b.className = 'btn btn-primary ab-cam-action'; b.disabled = false; return; }
+    if(isPhotoSlot(S.slot) && photoCnt(S.slot) >= 4){
+      b.textContent = '최대 4장 가득 참 — 사진을 빼고 다시 찍기';
+      b.className = 'btn btn-dark ab-cam-action'; b.disabled = true; return;
+    }
     b.className = 'btn btn-primary ab-cam-action'; b.disabled = false;
-    if(S.slot === 'video') b.textContent = '● 10초 녹화 시작';
+    if(S.slot === 'video') b.textContent = '● 60초 녹화 시작 (예시장 영상)';
+    else if(S.slot === 'weight') b.textContent = '● 30초 녹화 시작 (부담중량 영상)';
     else if(S.slot === 't20') b.textContent = '📷 T-20 배당판 촬영 → 바로 저장';
-    else b.textContent = '📷 T-10 배당판 촬영 → 바로 저장';
+    else if(S.slot === 'quinella') b.textContent = '📷 복승식 배당판 촬영 → 바로 저장' + (photoCnt('quinella') ? (' (' + (photoCnt('quinella') + 1) + '장으로 추가)') : '');
+    else b.textContent = '📷 단승식 배당판 촬영 → 바로 저장' + (photoCnt('t10') ? (' (' + (photoCnt('t10') + 1) + '장으로 추가)') : '');
   }
   function syncSlotUi(){
     var wrap = el('abCamSlots'); if(!wrap) return;
@@ -19324,6 +19480,9 @@ body.ab-cam-lock{overflow:hidden}
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.disabled = S.recording || S.busy || S.state === 'saved';
+      var sl = b.getAttribute('data-slot');
+      var cntEl = b.querySelector('.ab-cam-pill-cnt');
+      if(cntEl){ var cc = (sl === 't10' || sl === 'quinella') ? photoCnt(sl) : 0; cntEl.textContent = cc ? (cc + '/4장') : ''; }
     });
     var ds = el('abCamDevice');
     if(ds){
@@ -19334,8 +19493,12 @@ body.ab-cam-lock{overflow:hidden}
     if(card) card.classList.toggle('is-recording', !!S.recording);
   }
   function defaultHint(){
-    if(S.slot === 'video') return '녹화를 누르면 최대 10초 기록하고, 멈추는 즉시 비공개 Storage(ai-booster-media)에 자동 저장됩니다. 일찍 멈추려면 ■ 녹화 중지.';
-    return '셔터를 누르면 바로 비공개 Storage(ai-booster-media)에 자동 저장되고 지금 선택된 경주에 첨부됩니다.';
+    if(S.slot === 'weight') return '녹화를 누르면 최대 30초 기록하고, 멈추는 즉시 1번 부담중량 영상 칸에 자동 저장됩니다. 2번 예시장 영상은 덮어쓰지 않습니다. 일찍 멈추려면 ■ 녹화 중지.';
+    if(S.slot === 'video') return '녹화를 누르면 최대 60초 기록하고, 멈추는 즉시 2번 예시장 영상 칸에 자동 저장됩니다. 1번 부담중량 영상은 덮어쓰지 않습니다. 일찍 멈추려면 ■ 녹화 중지.';
+    var cnt = isPhotoSlot(S.slot) ? photoCnt(S.slot) : 0;
+    if(S.slot === 'quinella') return cnt ? ('복승식 배당판 ' + cnt + '장 저장됨 — 셔터를 누르면 ' + (cnt + 1) + '장으로 추가됩니다(최대 4장). 참고 판독만 하고 단승 배당은 건드리지 않습니다.') : '셔터를 누르면 복승식 배당판 1장이 바로 저장되고 참고 판독됩니다(최대 4장). 단승 배당은 건드리지 않습니다.';
+    if(S.slot === 't20') return '셔터를 누르면 T-20 배당판 1장이 바로 저장됩니다.';
+    return cnt ? ('단승식 배당판 ' + cnt + '장 저장됨 — 셔터를 누르면 ' + (cnt + 1) + '장으로 추가되고, 저장된 사진 전체를 합쳐 AI 판독합니다(최대 4장).') : '셔터를 누르면 바로 저장 + 🤖 GPT-4o-mini 판독이 단승 배당·마체중을 채웁니다. 화면이 안 들어가면 ＋ 사진 추가로 2장까지 더 찍으세요(최대 4장).';
   }
 
   /* ---------- 스트림 ---------- */
@@ -19474,13 +19637,14 @@ body.ab-cam-lock{overflow:hidden}
   }
 
   /* ---------- 모달 열기/닫기 ---------- */
-  function aibCamOpen(){
+  function aibCamOpen(openSlot){
     if(S.open) return;
     var m = el('abCamModal'); if(!m) return;
     S.open = true; S.session += 1; S.busy = false; S.recording = false; S.discard = false;
     S.prevFocus = document.activeElement;
     var lsSlot = ''; try{ lsSlot = localStorage.getItem(CAM_LS_SLOT) || ''; }catch(e){}
-    if(lsSlot === 't10' || lsSlot === 't20' || lsSlot === 'video') S.slot = lsSlot;
+    if(lsSlot === 't10' || lsSlot === 't20' || lsSlot === 'video' || lsSlot === 'weight' || lsSlot === 'quinella') S.slot = lsSlot;
+    if(openSlot === 't10' || openSlot === 't20' || openSlot === 'video' || openSlot === 'weight' || openSlot === 'quinella'){ S.slot = openSlot; try{ localStorage.setItem(CAM_LS_SLOT, S.slot); }catch(e){} }
     try{ S.deviceId = localStorage.getItem(CAM_LS_DEVICE) || ''; }catch(e){}
     var recBar = el('abCamRec'); if(recBar) recBar.hidden = true;
     var rb = el('abCamRecBar'); if(rb) rb.style.width = '0%';
@@ -19515,7 +19679,7 @@ body.ab-cam-lock{overflow:hidden}
     S.session += 1; /* 닫기 뒤 늦게 도착한 업로드 결과가 새 세션 UI를 덮지 않게 */
   }
   function aibCamSetSlot(slot){
-    if(slot !== 't10' && slot !== 't20' && slot !== 'video') slot = 't10';
+    if(slot !== 't10' && slot !== 't20' && slot !== 'video' && slot !== 'weight' && slot !== 'quinella') slot = 't10';
     if(S.recording || S.busy || S.state === 'saved') return;
     S.slot = slot;
     try{ localStorage.setItem(CAM_LS_SLOT, slot); }catch(e){}
@@ -19538,19 +19702,34 @@ body.ab-cam-lock{overflow:hidden}
       if(!meta) return { ok:false, error:'이 경주의 경마장 코드를 찾지 못해 저장할 수 없습니다.' };
       var raceLabel = meta.race_label || ((r.meet || '') + ' ' + r.rc_no + '경주');
       try{ if(typeof aibQcLoad === 'function') aibQcLoad(); }catch(e){}
-      /* 1) 기존 첨부 슬롯(미리보기 자리)에 촬영 파일을 넣는다 — 기존 업로드 핸들러가 읽는 자리 그대로 */
-      if(slot === 'video'){
+      var files4 = Array.isArray(file) ? file.slice() : [file];
+      var f0 = files4[0];
+      /* 1) 슬롯 자리에 파일을 넣는다 — 기존 업로드 핸들러(aibQcSaveToDb)가 읽는 자리 그대로 */
+      if(slot === 'weight'){
+        if(typeof window.aib4sStageWeightVideo === 'function') window.aib4sStageWeightVideo(f0);
+      } else if(slot === 'video'){
         if(typeof aibQcClearVideo === 'function') aibQcClearVideo(false);
-        AIB.qcVideoUrl = URL.createObjectURL(file);
-        AIB.qcVideoFile = file;
+        AIB.qcVideoUrl = URL.createObjectURL(f0);
+        AIB.qcVideoFile = f0;
         var vp = document.getElementById('abQcVideoPreview');
         if(vp){ vp.src = AIB.qcVideoUrl; vp.hidden = false; try{ vp.load(); }catch(e){} }
         if(typeof aibQcRenderVideoMeta === 'function') aibQcRenderVideoMeta(null);
+      } else if(slot === 't10' || slot === 'quinella'){
+        /* [REDMA_4SLOT] 배당판 사진은 덮어쓰지 않고 같은 칸에 이어 붙인다 (최대 4장) */
+        if(!AIB.qcImg[slot]) AIB.qcImg[slot] = { url: null, file: null, pending: [] };
+        if(!Array.isArray(AIB.qcImg[slot].pending)) AIB.qcImg[slot].pending = [];
+        if(photoCnt(slot) + files4.length > 4) return { ok:false, error:'사진은 한 칸에 최대 4장까지입니다. ✕ 로 한 장을 뺀 뒤 다시 추가해 주세요.' };
+        files4.forEach(function(f){
+          var item = (typeof window.aib4sMakePendingPhoto === 'function') ? window.aib4sMakePendingPhoto(slot, f) : { file: f, url: URL.createObjectURL(f) };
+          AIB.qcImg[slot].pending.push(item);
+        });
+        AIB.qcImg[slot].url = AIB.qcImg[slot].pending[0].url;
+        AIB.qcImg[slot].file = files4[files4.length - 1];
       } else {
         if(typeof aibQcClearImage === 'function') aibQcClearImage(slot, false);
         if(AIB.qcImg && AIB.qcImg[slot]){
-          AIB.qcImg[slot].url = URL.createObjectURL(file);
-          AIB.qcImg[slot].file = file;
+          AIB.qcImg[slot].url = URL.createObjectURL(f0);
+          AIB.qcImg[slot].file = f0;
         }
         var els = (typeof aibQcImgEls === 'function') ? aibQcImgEls(slot) : null;
         if(els && els.img && AIB.qcImg && AIB.qcImg[slot]){ els.img.src = AIB.qcImg[slot].url; els.img.hidden = false; }
@@ -19563,14 +19742,21 @@ body.ab-cam-lock{overflow:hidden}
       try{ await aibQcSaveToDb(); }
       finally{ if(origToast) window.demoToast = origToast; }
       var e = (typeof aibQcEntry === 'function') ? aibQcEntry() : null;
-      var newPath = e ? (slot === 'video' ? e.video_path : (slot === 't20' ? e.odds_photo_t20_path : e.odds_photo_t10_path)) : null;
+      var newPath = null, newCount = 0;
+      if(e){
+        if(slot === 'weight') newPath = e.weight_video_path || null;
+        else if(slot === 'video') newPath = e.video_path || null;
+        else if(slot === 'quinella'){ var qa = Array.isArray(e.quinella_photo_paths) ? e.quinella_photo_paths : []; newPath = qa[qa.length - 1] || e.quinella_photo_path || null; newCount = qa.length; }
+        else if(slot === 't10'){ var ta = Array.isArray(e.odds_photo_t10_paths) ? e.odds_photo_t10_paths : []; newPath = ta[ta.length - 1] || e.odds_photo_t10_path || null; newCount = ta.length; }
+        else if(slot === 't20') newPath = e.odds_photo_t20_path || null;
+      }
       var joined = msgs.join(' | ');
       var hardFail = msgs.some(function(m){ return m.indexOf('⚠️') === 0 || m.indexOf('🔐') === 0; });
       var partialFail = msgs.some(function(m){ return m.indexOf('첨부 일부 업로드 실패') >= 0; });
       if(hardFail) return { ok:false, error: joined.replace(/^⚠️\s*/, '') };
       if(partialFail) return { ok:false, error: '첨부 업로드에 실패했습니다. ' + joined };
       if(!newPath) return { ok:false, error:'업로드 주소가 저장되지 않았습니다.' };
-      return { ok:true, path:newPath, raceLabel:raceLabel };
+      return { ok:true, path:newPath, raceLabel:raceLabel, count:newCount || 1 };
     }catch(err){
       return { ok:false, error: (err && err.message) ? err.message : String(err) };
     }
@@ -19582,7 +19768,7 @@ body.ab-cam-lock{overflow:hidden}
     if(res && res.ok){
       setModalState('saved');
       showStageMsg('✓ 저장 완료');
-      setStatus('✓ 저장 완료 · ' + slotLabel(slot) + ' · ' + (info && info.desc ? info.desc + ' · ' : '') + (res.raceLabel ? res.raceLabel + ' · ' : '') + '자동 첨부', 'ok');
+      setStatus('✓ 저장 완료 · ' + slotLabel(slot) + (res.count > 1 ? (' · 총 ' + res.count + '장') : '') + ' · ' + (info && info.desc ? info.desc + ' · ' : '') + (res.raceLabel ? res.raceLabel + ' · ' : '') + '자동 첨부', 'ok');
       syncSlotUi(); syncActionBtn();
       S.closeTimer = setTimeout(function(){
         S.closeTimer = null;
@@ -19642,12 +19828,13 @@ body.ab-cam-lock{overflow:hidden}
   }
   function stopRecTick(){ if(S.recTimer){ clearTimeout(S.recTimer); S.recTimer = null; } }
   function updateRecTick(){
-    var ms = Math.min(REC_MAX_MS, Math.max(0, performance.now() - S.recT0));
-    var sec = Math.min(10, Math.floor(ms / 1000));
+    var maxMs = recMaxMs(S.recSlot || S.slot);
+    var ms = Math.min(maxMs, Math.max(0, performance.now() - S.recT0));
+    var sec = Math.min(Math.round(maxMs / 1000), Math.floor(ms / 1000));
     var txt = el('abCamRecTime');
-    if(txt) txt.textContent = 'REC 00:' + pad2(sec) + ' / 00:10';
+    if(txt) txt.textContent = 'REC ' + fmtDur(sec) + ' / ' + fmtDur(maxMs / 1000);
     var bar = el('abCamRecBar');
-    if(bar) bar.style.width = Math.max(0, Math.min(100, Math.round(ms / REC_MAX_MS * 100))) + '%';
+    if(bar) bar.style.width = Math.max(0, Math.min(100, Math.round(ms / maxMs * 100))) + '%';
     var m = el('abCamModal'); if(m) m.setAttribute('data-rec-sec', String(sec));
   }
   function startRec(){
@@ -19677,17 +19864,17 @@ body.ab-cam-lock{overflow:hidden}
     };
     try{ rec.start(200); }
     catch(e){ setStatus('⚠️ 녹화를 시작하지 못했습니다: ' + (e && e.message ? e.message : e), 'err'); return; }
-    S.recording = true; S.recT0 = performance.now(); S.recAuto = false;
+    S.recording = true; S.recT0 = performance.now(); S.recAuto = false; S.recSlot = S.slot;
     setModalState('recording');
     var rb = el('abCamRec'); if(rb) rb.hidden = false;
     updateRecTick();
-    setStatus('● 녹화 중 — 10초가 되면 저절로 멈추고 바로 저장됩니다. (일찍 멈추려면 ■ 녹화 중지)', 'rec');
+    setStatus('● 녹화 중 — 최대 ' + Math.round(recMaxMs(S.recSlot) / 1000) + '초가 되면 저절로 멈추고 바로 저장됩니다. (일찍 멈추려면 ■ 녹화 중지)', 'rec');
     syncSlotUi(); syncActionBtn();
     (function tick(){
       S.recTimer = null;
       if(!S.recording) return;
       updateRecTick();
-      if((performance.now() - S.recT0) >= REC_MAX_MS){ stopRec(true); return; }
+      if((performance.now() - S.recT0) >= recMaxMs(S.recSlot)){ stopRec(true); return; }
       S.recTimer = setTimeout(tick, 100);
     })();
   }
@@ -19719,13 +19906,14 @@ body.ab-cam-lock{overflow:hidden}
       return;
     }
     var isMp4 = /mp4/i.test(type);
-    var file = new File([blob], 'cam-video-' + stamp() + (isMp4 ? '.mp4' : '.webm'), { type: isMp4 ? 'video/mp4' : 'video/webm', lastModified: Date.now() });
+    var recSlot = S.recSlot || 'video';
+    var file = new File([blob], 'cam-' + recSlot + '-' + stamp() + (isMp4 ? '.mp4' : '.webm'), { type: isMp4 ? 'video/mp4' : 'video/webm', lastModified: Date.now() });
     var secTxt = (Math.round(durMs / 100) / 10).toFixed(1);
     stopStream(); /* 웹캠 LED 즉시 끄기 */
     S.busy = true; setModalState('uploading'); syncSlotUi(); syncActionBtn();
     showStageMsg('🎥 녹화 완료 — 저장 중…');
     setStatus('업로드 중...', 'busy');
-    finishUpload('video', file, { desc: secTxt + '초 ' + (isMp4 ? 'MP4' : 'WebM') + ' · ' + sizeTxt(file.size) }, token);
+    finishUpload(recSlot, file, { desc: secTxt + '초 ' + (isMp4 ? 'MP4' : 'WebM') + ' · ' + sizeTxt(file.size) }, token);
   }
 
   /* ---------- 메인 동작 버튼 ---------- */
@@ -19735,7 +19923,8 @@ body.ab-cam-lock{overflow:hidden}
     if(S.state === 'saved') return;
     if(S.state === 'error' || S.state === 'needstart' || !S.stream){ await startStream(); return; }
     if(S.state !== 'live') return;
-    if(S.slot === 'video') startRec();
+    if(S.slot === 'video' || S.slot === 'weight') startRec();
+    else if(isPhotoSlot(S.slot) && photoCnt(S.slot) >= 4){ setStatus('⚠ 이 칸은 사진이 이미 4장(최대)입니다 — 사진을 ✕ 로 빼고 다시 찍어 주세요.', 'err'); }
     else shootPhoto();
   }
 
@@ -19744,6 +19933,8 @@ body.ab-cam-lock{overflow:hidden}
   window.aibCamSetSlot = aibCamSetSlot;
   window.aibCamAction = onAction;
   window.aibCamOnDeviceChange = aibCamOnDeviceChange;
+  window.aibCamUploadFiles = uploadThroughExistingHandler;  /* [REDMA_4SLOT] 파일 선택 자동 저장에서 사용 */
+  window.aibCamRecMax = recMaxMs;
 
   document.addEventListener('keydown', function(e){
     if(!S.open) return;
@@ -19821,7 +20012,7 @@ body.ab-cam-lock{overflow:hidden}
   'use strict';
   var FN = 'analyze-field-media';
   var BUCKET = 'ai-booster-media';
-  var IDLE_TEXT = '📷 T-10 배당판 사진을 촬영해 저장하면 단승 배당 5마리(사진에 보이면 마체중까지)를 자동으로 읽어 채웁니다. 복승·삼복승 숫자는 단승으로 쓰지 않습니다.';
+  var IDLE_TEXT = '📷 3번 단승식 배당판 사진(여러 장)을 촬영해 저장하면 사진을 합쳐 단승 배당 5마리(사진에 보이면 마체중까지)를 자동으로 읽어 채웁니다. 복승·삼복승 숫자는 단승으로 쓰지 않습니다.';
   var S = window.AIB_OCR = window.AIB_OCR || {};
   S.fn = FN;
   S.runSeq = S.runSeq || 0;
@@ -20057,7 +20248,169 @@ body.ab-cam-lock{overflow:hidden}
     return data;
   }
 
-  /* 한 슬롯 재판독 — aibOcrRun('t10' | 't20') */
+  /* ----- [REDMA_4SLOT] 여러 장 합쳐 판독 — 단승식 배당판 사진 2~4장을 마번(chul_no) 기준으로 합친다 ----- */
+  function pathsForSlot(slot, e){
+    if(slot === 't10'){
+      if(e && Array.isArray(e.odds_photo_t10_paths) && e.odds_photo_t10_paths.length) return e.odds_photo_t10_paths.slice();
+      if(e && e.odds_photo_t10_path) return [e.odds_photo_t10_path];
+      return [];
+    }
+    if(slot === 't20') return (e && e.odds_photo_t20_path) ? [e.odds_photo_t20_path] : [];
+    return [];
+  }
+  function mergeResults(list, slot){
+    /* list: [{path, data}] — 1장 → 2장 → … 순서. 마번(chul_no) 기준으로 합친다.
+       · 겹치면 나중에 찍은 사진(최신)의 값이 이긴다 (서버가 low confidence 를 null 로 지워 주므로 non-null = high)
+       · 단승(win) 판정 사진의 숫자만 단승 배당으로 쓴다 — 복승·삼복승 숫자는 절대 쓰지 않는다 */
+    var out = { bet_type:'unknown', bet_type_label:'', track_condition:null, track_water_pct:null, horses:{}, notes:[], notice_code:'unreadable', notice:'', detected:{ odds_win:0, weight_kg:0, weight_diff:0, total:0 }, photos:[], notesJoined:'', filledBy:[] };
+    var anyOdds = false, anyWeights = false, anyQuin = false, anyTrio = false, total = 0;
+    for(var i = 0; i < list.length; i++){
+      var d = list[i] && list[i].data; if(!d) continue;
+      var det = d.detected || {};
+      total = Math.max(total, Number(det.total) || 0);
+      var bt = d.bet_type || 'unknown';
+      if(bt === 'quinella') anyQuin = true;
+      if(bt === 'trio') anyTrio = true;
+      out.photos.push({ index: i + 1, bet_type: bt, bet_type_label: d.bet_type_label || '', notice_code: d.notice_code || '', odds: Number(det.odds_win) || 0, weights: Number(det.weight_kg) || 0, notes: d.notes || '' });
+      out.filledBy[i + 1] = [];
+      var horses = d.horses || {};
+      Object.keys(horses).forEach(function(k){
+        var hr = horses[k] || {};
+        var cur = out.horses[k] || (out.horses[k] = { odds_win: null, weight_kg: null, weight_diff: null, confidence: 'low', _src: {} });
+        if(bt === 'win' && slot !== 'weights' && hr.odds_win !== null && hr.odds_win !== undefined && isFinite(Number(hr.odds_win))){
+          cur.odds_win = Math.round(Number(hr.odds_win) * 10) / 10;   /* 겹치면 최신 사진 값이 이긴다 */
+          cur.confidence = 'high'; cur._src.odds = i + 1; anyOdds = true;
+        }
+        if((bt === 'weights' || bt === 'win') && hr.weight_kg !== null && hr.weight_kg !== undefined && isFinite(Number(hr.weight_kg))){
+          cur.weight_kg = Number(hr.weight_kg); cur.confidence = 'high'; cur._src.weight = i + 1; anyWeights = true;
+          if(hr.weight_diff !== null && hr.weight_diff !== undefined && isFinite(Number(hr.weight_diff))) cur.weight_diff = Number(hr.weight_diff);
+        }
+      });
+      if(d.track_water_pct !== null && d.track_water_pct !== undefined && isFinite(Number(d.track_water_pct))) out.track_water_pct = Number(d.track_water_pct);
+      if(d.track_condition && !out.track_condition) out.track_condition = d.track_condition;
+      if(d.notes && out.notes.indexOf(d.notes) < 0) out.notes.push(d.notes);
+    }
+    var oddsCount = 0, kgCount = 0, dfCount = 0;
+    Object.keys(out.horses).forEach(function(k){
+      var h = out.horses[k];
+      if(h.odds_win !== null){ oddsCount++; var oi = h._src.odds || 1; if(out.filledBy[oi] && out.filledBy[oi].indexOf(k) < 0) out.filledBy[oi].push(k); }
+      if(h.weight_kg !== null){ kgCount++; var wi = h._src.weight || 1; if(out.filledBy[wi] && out.filledBy[wi].indexOf(k) < 0) out.filledBy[wi].push(k); }
+      if(h.weight_diff !== null) dfCount++;
+    });
+    out.detected = { odds_win: oddsCount, weight_kg: kgCount, weight_diff: dfCount, total: total };
+    if(anyOdds) out.bet_type = 'win';
+    else if(anyWeights) out.bet_type = 'weights';
+    else if(anyQuin) out.bet_type = 'quinella';
+    else if(anyTrio) out.bet_type = 'trio';
+    else out.bet_type = 'unknown';
+    out.bet_type_label = ({ win: '단승', quinella: '복승', trio: '삼복승', weights: '체중표', unknown: '판별 불가' })[out.bet_type];
+    if(out.bet_type === 'win') out.notice_code = (total > 0 && oddsCount === total) ? 'ok' : (oddsCount > 0 ? 'partial' : 'no_win_odds');
+    else if(out.bet_type === 'quinella' || out.bet_type === 'trio') out.notice_code = 'no_win_odds';
+    else if(out.bet_type === 'weights') out.notice_code = (total > 0 && kgCount === total) ? 'weights_ok' : 'weights_partial';
+    else out.notice_code = 'unreadable';
+    out.notesJoined = out.notes.join(' · ');
+    return out;
+  }
+  function describeMerged(m, slot, n){
+    var det = m.detected || {};
+    var total = Number(det.total) || 0, odds = Number(det.odds_win) || 0, wk = Number(det.weight_kg) || 0;
+    var state = 'warn', text = '', detail = '';
+    var nTxt = (n > 1) ? ('사진 ' + n + '장 합쳐 ') : '';
+    if(m.bet_type === 'win'){
+      if(m.notice_code === 'ok'){
+        state = 'ok';
+        text = '✓ ' + nTxt + odds + '마리 단승 배당 자동 입력 완료';
+        if(wk > 0) text += ' · 마체중 ' + wk + '마리';
+      } else if(m.notice_code === 'partial'){
+        state = 'warn';
+        text = '⚠ ' + nTxt + '단승 배당 ' + odds + '/' + total + '마리만 인식 — 나머지 ' + Math.max(0, total - odds) + '마리는 ＋ 사진 추가로 더 찍어 주세요';
+      } else {
+        state = 'warn';
+        text = '⚠ ' + nTxt + '단승 배당 미감지 — 단승식 배당판 화면을 다시 찍어 주세요';
+      }
+    } else if(m.notice_code === 'no_win_odds'){
+      state = 'warn';
+      text = '⚠ ' + nTxt + (m.bet_type === 'trio' ? '삼복승식' : '복승식') + ' 표 감지 · 단승 숫자 없음 (3번 칸에는 단승식 배당판을 올려 주세요)';
+    } else if(m.notice_code === 'weights_ok' || m.notice_code === 'weights_partial'){
+      state = (m.notice_code === 'weights_ok') ? 'ok' : 'warn';
+      text = '✓ ' + nTxt + '체중표 ' + wk + '마리 마체중 자동 입력 완료';
+    } else {
+      state = 'warn';
+      text = '⚠ ' + nTxt + '사진을 판독하지 못했습니다 · 다시 촬영해 주세요';
+    }
+    var per = [];
+    (m.photos || []).forEach(function(p){
+      var fb = (m.filledBy && m.filledBy[p.index]) || [];
+      if(fb.length) per.push(p.index + '장 → #' + fb.join(' #'));
+      else if(p.notice_code === 'no_win_odds') per.push(p.index + '장 → 복승·삼복승 표(단승 숫자 없음)');
+    });
+    if(n > 1 && per.length) detail = '사진별 반영: ' + per.join(' · ');
+    if(m.notesJoined) detail = (detail ? detail + ' · ' : '') + '🤖 ' + m.notesJoined;
+    return { state: state, text: text, detail: detail, code: m.notice_code, bet_type: m.bet_type, odds: odds, weights: wk, total: total };
+  }
+  async function invokeMany(slot, paths, opt){
+    opt = opt || {};
+    if(S.busy){ if(!opt.quiet) toast('🤖 이미 AI 숫자 판독 중입니다...'); return null; }
+    var c = ctx();
+    if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return null; }
+    if(!isAdmin()){ setPanel('err', '🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.', ''); toast('🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.'); return null; }
+    if(!c.top || !c.top.length){
+      setPanel('warn', '⚠ 이 경주는 촬영 대상 5마리(top5) 정보가 없어 사진 판독을 할 수 없습니다.', '');
+      if(!opt.quiet) toast('⚠️ 이 경주는 촬영 대상 5마리(top5) 정보가 없습니다.');
+      return null;
+    }
+    if(!paths || !paths.length){ setPanel('warn', '⚠ 판독할 사진이 아직 없습니다.', ''); return null; }
+    var seq = ++S.runSeq;
+    S.busy = true; S.current = { seq: seq, slot: slot, raceKey: c.key };
+    var list = [], errMsg = '';
+    for(var i = 0; i < paths.length; i++){
+      var busyText = '🤖 AI 숫자 판독 중...' + (paths.length > 1 ? (' (사진 ' + (i + 1) + '/' + paths.length + '장)') : '');
+      setPanel('busy', busyText, '사진을 GPT-4o-mini 로 읽고 있습니다. 사진마다 보통 3~8초 걸립니다. (창을 닫지 마세요)');
+      if(slot === 't10' || slot === 't20') setSlotLine(slot, 'busy', busyText);
+      var body = {
+        date: c.meta.race_date, meet: c.meta.meet, rc_no: c.meta.rc_no,
+        slot: slot, storage_path: paths[i],
+        horses: c.top.map(function(h){ return { hr_no: Number(h.chul_no), hr_name: h.hr_name || '' }; })
+      };
+      var data = null, em = '';
+      try{
+        var res = await sb.functions.invoke(FN, { body: body });
+        if(res && res.error){
+          try{ if(res.error.context && typeof res.error.context.json === 'function'){ var eb = await res.error.context.json(); em = (eb && (eb.error || eb.message)) || ''; } }catch(_e){}
+          if(!em) em = res.error.message || 'AI 판독 요청에 실패했습니다.';
+        } else if(res && res.data && res.data.ok === false){ em = res.data.error || 'AI 판독에 실패했습니다.'; }
+        else { data = res ? res.data : null; if(!data) em = 'AI 판독 응답이 비어 있습니다.'; }
+      }catch(err){ em = (err && err.message) ? err.message : String(err); }
+      if(S.current && S.current.seq !== seq) return null;   /* 더 새로운 판독이 이미 시작됨 */
+      if(em) errMsg = em; else if(data) list.push({ path: paths[i], data: data });
+    }
+    var stillCurrent = !!(S.current && S.current.seq === seq);
+    if(stillCurrent){ S.busy = false; S.current = null; }
+    if(!stillCurrent) return null;
+    var c2 = ctx();
+    if(!c2 || c2.key !== c.key){ refreshPanelForCurrent(); return null; }
+    if(!list.length){
+      var msg = String(errMsg || 'AI 판독에 실패했습니다.');
+      var isKey = /OPENAI_API_KEY/.test(msg);
+      setPanel('err', '⚠ ' + msg, isKey ? '관리자: Supabase Edge Function 시크릿에 OPENAI_API_KEY 를 등록하면 판독이 시작됩니다.' : '');
+      if(slot === 't10' || slot === 't20') setSlotLine(slot, 'err', '⚠ ' + msg);
+      S.last[c.key] = { state: 'err', text: msg, detail: '', slot: slot, at: Date.now() };
+      if(!opt.quiet) toast('⚠️ AI 판독 실패: ' + msg);
+      return null;
+    }
+    var merged = mergeResults(list, slot);
+    var desc = describeMerged(merged, slot, paths.length);
+    if(errMsg) desc.detail = (desc.detail ? desc.detail + ' · ' : '') + '⚠ 일부 사진 판독 실패: ' + errMsg;
+    applyResult(merged, slot, c.key);
+    setPanel(desc.state, desc.text, desc.detail || '');
+    if(slot === 't10' || slot === 't20') setSlotLine(slot, desc.state, desc.text);
+    S.last[c.key] = { state: desc.state, text: desc.text, detail: desc.detail || '', slot: slot, at: Date.now(), code: desc.code };
+    evaluateReady();
+    if(!opt.quiet) toast('🤖 ' + desc.text);
+    return merged;
+  }
+
+  /* 한 슬롯 재판독 — aibOcrRun('t10' | 't20') · [REDMA_4SLOT] t10 은 저장된 사진 전체(2~4장)를 합쳐 판독 */
   async function aibOcrRun(slot, opt){
     opt = opt || {};
     slot = (slot === 't20') ? 't20' : 't10';
@@ -20065,22 +20418,22 @@ body.ab-cam-lock{overflow:hidden}
     if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return null; }
     if(!isAdmin()){ setPanel('err', '🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.', ''); toast('🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.'); return null; }
     var e = c.e || {};
-    var path = slot === 't20' ? e.odds_photo_t20_path : e.odds_photo_t10_path;
-    var label = slot === 't20' ? 'T-20' : 'T-10';
-    if(!path){
-      var pend = false; try{ pend = !!(typeof AIB !== 'undefined' && AIB.qcImg && AIB.qcImg[slot] && AIB.qcImg[slot].file); }catch(_pe){}
+    var paths = pathsForSlot(slot, e);
+    var label = slot === 't20' ? 'T-20' : '단승식';
+    if(!paths.length){
+      var pend = false; try{ pend = !!(typeof AIB !== 'undefined' && AIB.qcImg && AIB.qcImg[slot] && ((AIB.qcImg[slot].pending && AIB.qcImg[slot].pending.length) || AIB.qcImg[slot].file)); }catch(_pe){}
       var msg = pend
-        ? ('⚠ ' + label + ' 사진이 아직 저장되지 않았습니다 — 💾 저장을 누르면 자동으로 판독합니다.')
-        : ('⚠ ' + label + ' 배당판 사진이 없습니다. 먼저 📷 바로 촬영이나 사진 고르기로 올려 주세요.');
+        ? ('⚠ ' + label + ' 배당판 사진이 아직 저장되지 않았습니다 — 잠시 뒤 자동으로 판독합니다.')
+        : ('⚠ ' + label + ' 배당판 사진이 없습니다. 3번 단승식 배당판 칸에서 📷 바로 촬영 또는 📁 파일 고르기로 올려 주세요.');
       setPanel('warn', msg, '');
       setSlotLine(slot, 'warn', msg);
       if(!opt.quiet) toast(msg);
       return null;
     }
-    return await invoke(slot, path, opt);
+    return await invokeMany(slot, paths, opt);
   }
 
-  /* 패널 버튼 — 저장된 T-20 → T-10 순서로 다시 판독(마지막에 T-10 상태가 패널에 남는다) */
+  /* 패널 버튼 — 저장된 T-20 → T-10(사진 전체 합쳐) 순서로 다시 판독 */
   async function aibOcrRunAll(){
     var c = ctx();
     if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return null; }
@@ -20088,9 +20441,9 @@ body.ab-cam-lock{overflow:hidden}
     var e = c.e || {};
     var did = 0, last = null;
     if(e.odds_photo_t20_path){ did++; last = await invoke('t20', e.odds_photo_t20_path, { quiet: true }); }
-    if(e.odds_photo_t10_path){ did++; last = await invoke('t10', e.odds_photo_t10_path, { quiet: true }); }
+    if(pathsForSlot('t10', e).length){ did++; last = await aibOcrRun('t10', { quiet: true }); }
     if(!did){
-      var msg = '⚠ 저장된 T-10 · T-20 배당판 사진이 없습니다. 먼저 📷 바로 촬영이나 사진 고르기로 올려 주세요.';
+      var msg = '⚠ 저장된 단승식 배당판 사진이 없습니다. 3번 단승식 배당판 칸에서 📷 바로 촬영 또는 📁 파일 고르기로 올려 주세요.';
       setPanel('warn', msg, '');
       toast(msg);
       return null;
@@ -20144,31 +20497,26 @@ body.ab-cam-lock{overflow:hidden}
     window[name] = w;
     return true;
   }
-  /* ① 저장 직후 자동 판독 — 새로 올라간 T-10/T-20 사진이 있으면 analyze-field-media 자동 호출 */
+  /* ① 저장 직후 자동 판독 — [REDMA_4SLOT] 단승식 배당판 사진(여러 장)이 바뀌면 analyze-field-media 로 전체를 합쳐 판독 */
   wrap('aibQcSaveToDb', function(orig){
     return async function(){
-      var b = { key: '', ts: '', t10: '', t20: '', f10: null, f20: null };
+      var b = { key: '', ts: '', t10s: '' };
       try{
         var c0 = ctx();
         b.key = c0 ? c0.key : '';
         b.ts = (c0 && c0.e) ? (c0.e.db_updated_at || '') : '';
-        b.t10 = (c0 && c0.e) ? (c0.e.odds_photo_t10_path || '') : '';
-        b.t20 = (c0 && c0.e) ? (c0.e.odds_photo_t20_path || '') : '';
-        b.f10 = (AIB.qcImg && AIB.qcImg.t10) ? AIB.qcImg.t10.file : null;
-        b.f20 = (AIB.qcImg && AIB.qcImg.t20) ? AIB.qcImg.t20.file : null;
+        b.t10s = JSON.stringify(pathsForSlot('t10', c0 && c0.e));
       }catch(_e){}
       var r = await orig.apply(this, arguments);
       try{
         var c1 = ctx();
         if(!c1 || !c1.e || !b.key || c1.key !== b.key) return r;
         if((c1.e.db_updated_at || '') === b.ts) return r;   /* 저장 실패(updated_at 그대로) → 판독 안 함 */
-        var runT10 = !!(b.f10 && b.f10 !== S.doneFile.t10 && c1.e.odds_photo_t10_path && c1.e.odds_photo_t10_path !== b.t10);
-        var runT20 = !!(b.f20 && b.f20 !== S.doneFile.t20 && c1.e.odds_photo_t20_path && c1.e.odds_photo_t20_path !== b.t20);
-        if(runT10) S.doneFile.t10 = b.f10;
-        if(runT20) S.doneFile.t20 = b.f20;
-        if(runT20 && runT10) aibOcrRun('t20', { auto: true, quiet: true }).then(function(){ return aibOcrRun('t10', { auto: true, quiet: true }); });
-        else if(runT20) aibOcrRun('t20', { auto: true, quiet: true });
-        else if(runT10) aibOcrRun('t10', { auto: true, quiet: true });
+        var arr = pathsForSlot('t10', c1.e);
+        if(JSON.stringify(arr) !== b.t10s){
+          if(arr.length) aibOcrRun('t10', { auto: true, quiet: true });
+          else { setSlotLine('t10', 'idle', ''); delete S.last[c1.key]; setPanel('idle', IDLE_TEXT, ''); evaluateReady(); }
+        }
       }catch(_e2){}
       return r;
     };
@@ -20234,6 +20582,677 @@ body.ab-cam-lock{overflow:hidden}
 
   setPanel('idle', IDLE_TEXT, '');
   evaluateReady();
+})();
+</script>
+<style id="redma4SlotStyle">
+/* ============ 🎬 현장 자료 4칸 원스톱 촬영 — REDMA_4SLOT (2026-12-26 · 로컬 미리보기) ============ */
+.ab4s-old{display:none!important}
+.ab4s-panel{margin-top:12px;border-color:rgba(245,185,66,.42)}
+.ab4s-body{display:flex;flex-direction:column;gap:11px;min-width:0}
+.ab4s-race{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:10px;font-size:14.5px;font-weight:900;line-height:1.45;border:1px solid var(--line);background:rgba(148,163,184,.08);color:var(--text);overflow-wrap:anywhere}
+[data-theme="light"] .ab4s-race{background:#F1F5F9;border-color:rgba(15,23,42,.14)}
+.ab4s-race.warn{border-color:rgba(245,185,66,.55);color:#FDE68A}
+[data-theme="light"] .ab4s-race.warn{color:#92400E}
+.ab4s-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ab4s-slot{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;border-radius:14px;padding:12px 13px 13px;border:1px solid var(--line-2);border-top:3px solid var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+[data-theme="light"] .ab4s-slot{background:linear-gradient(180deg,#FFFFFF,#F6F8FC);border-color:rgba(15,23,42,.14)}
+.ab4s-slot[data-slot="weight"]{border-top-color:#2DD4BF}
+.ab4s-slot[data-slot="video"]{border-top-color:#60A5FA}
+.ab4s-slot[data-slot="t10"]{border-top-color:#F5B942}
+.ab4s-slot[data-slot="quinella"]{border-top-color:#A78BFA}
+.ab4s-head{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;min-width:0}
+.ab4s-title{margin:0;font-size:18px;font-weight:900;line-height:1.3;color:var(--text);letter-spacing:-.01em;word-break:keep-all}
+.ab4s-no{display:inline-block;min-width:1.3em;font-variant-numeric:tabular-nums}
+.ab4s-ico{font-size:18px}
+.ab4s-opt{font-size:13px;font-weight:800;color:var(--dim);margin-left:2px}
+.ab4s-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap;border:1px solid var(--line-2);background:rgba(148,163,184,.14);color:var(--muted)}
+.ab4s-chip-max{border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.16);color:#BFDBFE}
+[data-theme="light"] .ab4s-chip-max{border-color:rgba(37,99,235,.3);background:#EFF6FF;color:#1E40AF}
+.ab4s-chip-go{border-color:rgba(245,185,66,.55);background:rgba(245,185,66,.16);color:#FDE68A}
+[data-theme="light"] .ab4s-chip-go{border-color:rgba(180,83,9,.4);background:#FEF3C7;color:#92400E}
+.ab4s-desc{margin:0;font-size:13.5px;font-weight:700;line-height:1.55;color:var(--muted);word-break:keep-all}
+.ab4s-desc b{color:var(--text)}
+.ab4s-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.ab4s-actions .btn{min-height:40px;font-weight:900}
+.ab4s-count{margin-left:auto;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:13.5px;font-weight:900;font-variant-numeric:tabular-nums;border:1px solid var(--line-2);background:rgba(148,163,184,.12);color:var(--muted);white-space:nowrap}
+.ab4s-count.is-ok{border-color:rgba(45,212,191,.55);background:rgba(45,212,191,.14);color:#5EEAD4}
+[data-theme="light"] .ab4s-count.is-ok{border-color:rgba(13,148,136,.35);background:#CCFBF1;color:#0F766E}
+.ab4s-count.is-full{border-color:rgba(245,185,66,.65);background:rgba(245,185,66,.18);color:#FDE68A}
+[data-theme="light"] .ab4s-count.is-full{background:#FEF3C7;color:#92400E}
+.ab4s-meta{min-height:34px;padding:7px 9px;border-radius:9px;font-size:13.5px;font-weight:800;line-height:1.45;border:1px solid var(--line);background:rgba(148,163,184,.10);color:var(--muted);overflow-wrap:anywhere}
+.ab4s-meta:empty{display:none}
+.ab4s-meta[data-state="busy"]{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#DBEAFE}
+[data-theme="light"] .ab4s-meta[data-state="busy"]{background:#EFF6FF;border-color:rgba(37,99,235,.26);color:#1E3A8A}
+.ab4s-meta[data-state="ok"]{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.42);color:#99F6E4}
+[data-theme="light"] .ab4s-meta[data-state="ok"]{background:#F0FDFA;border-color:rgba(13,148,136,.3);color:#0F766E}
+.ab4s-meta[data-state="err"]{background:rgba(225,29,72,.12);border-color:rgba(225,29,72,.45);color:#FDA4AF}
+[data-theme="light"] .ab4s-meta[data-state="err"]{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#9F1239}
+.ab4s-video-el{display:block;width:100%;max-height:240px;border-radius:10px;border:1px solid var(--line-2);background:#000}
+.ab4s-video-el[hidden]{display:none}
+.ab4s-video-host{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ab4s-video-host .ab-qc-video{max-width:100%;margin-top:0}
+.ab4s-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;min-width:0}
+.ab4s-strip:empty{display:none}
+.ab4s-thumb{position:relative;flex:0 0 auto;width:94px;height:94px;border-radius:11px;overflow:hidden;border:1px solid var(--line-2);background:#050810}
+[data-theme="light"] .ab4s-thumb{background:#E2E8F0}
+.ab4s-thumb-img{display:block;width:100%;height:100%;object-fit:cover}
+.ab4s-pagebadge{position:absolute;left:5px;top:5px;padding:2px 7px;border-radius:999px;font-size:13px;font-weight:900;line-height:1.3;background:rgba(7,10,18,.86);color:#FDE68A;border:1px solid rgba(245,185,66,.6)}
+[data-theme="light"] .ab4s-pagebadge{background:#1E293B;color:#FDE68A}
+.ab4s-thumb-state{position:absolute;left:5px;bottom:5px;font-size:13px;line-height:1;padding:3px 5px;border-radius:8px;background:rgba(7,10,18,.76)}
+.ab4s-thumb-x{position:absolute;right:0;top:0;width:36px;height:36px;border:none;border-left:1px solid rgba(225,29,72,.75);border-bottom:1px solid rgba(225,29,72,.75);border-radius:0 0 0 12px;background:rgba(7,10,18,.88);color:#FDA4AF;font-size:15px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ab4s-thumb-x:hover{background:rgba(225,29,72,.85);color:#FFFFFF}
+.ab4s-thumb-x:focus-visible,.ab4s-addtile:focus-visible,.ab4s-slot .btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.ab4s-addtile{flex:0 0 auto;width:94px;height:94px;border-radius:11px;border:2px dashed var(--line-2);background:rgba(255,255,255,.03);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;padding:4px}
+[data-theme="light"] .ab4s-addtile{background:#FFFFFF}
+.ab4s-addtile:hover{border-color:rgba(245,185,66,.75)}
+.ab4s-addplus{font-size:20px;font-weight:900;line-height:1;color:var(--gold-2)}
+[data-theme="light"] .ab4s-addplus{color:#B45309}
+.ab4s-addtxt{font-size:13.5px;font-weight:900;line-height:1.2}
+.ab4s-addsub{font-size:13px;font-weight:800;color:var(--dim);line-height:1.2}
+.ab4s-fulltile{flex:0 0 auto;width:94px;height:94px;border-radius:11px;border:1px solid rgba(245,185,66,.5);background:rgba(245,185,66,.12);color:#FDE68A;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:900;line-height:1.3;padding:6px}
+[data-theme="light"] .ab4s-fulltile{background:#FEF3C7;color:#92400E}
+.ab4s-hint{font-size:13.5px;font-weight:800;line-height:1.5;color:var(--muted)}
+.ab4s-hint[data-n="1"]{color:#FDE68A}
+[data-theme="light"] .ab4s-hint[data-n="1"]{color:#92400E}
+.ab4s-hint[data-n="2"],.ab4s-hint[data-n="3"],.ab4s-hint[data-n="4"]{color:#5EEAD4}
+[data-theme="light"] .ab4s-hint[data-n="2"],[data-theme="light"] .ab4s-hint[data-n="3"],[data-theme="light"] .ab4s-hint[data-n="4"]{color:#0F766E}
+.ab4s-ref{padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:800;line-height:1.5;border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.12);color:#DDD6FE;overflow-wrap:anywhere}
+[data-theme="light"] .ab4s-ref{border-color:rgba(109,40,217,.3);background:#F5F3FF;color:#4C1D95}
+.ab4s-ref[hidden]{display:none}
+.ab4s-ref[data-state="busy"]{border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.14);color:#DBEAFE}
+[data-theme="light"] .ab4s-ref[data-state="busy"]{background:#EFF6FF;color:#1E3A8A}
+.ab4s-ref[data-state="warn"],.ab4s-ref[data-state="err"]{border-color:rgba(245,185,66,.5);background:rgba(245,185,66,.12);color:#FDE68A}
+[data-theme="light"] .ab4s-ref[data-state="warn"],[data-theme="light"] .ab4s-ref[data-state="err"]{background:#FEF3C7;color:#92400E}
+.ab4s-ocr-host{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ab4s-ocr-host .ab-ocr-line{margin-top:0}
+.ab4s-ocr-host .ab-ocr-slot-btn{align-self:flex-start;min-height:40px;font-weight:900}
+.ab-cam-pill-cnt{margin-left:auto;flex:0 0 auto;font-size:13px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(245,185,66,.18);color:#FDE68A;border:1px solid rgba(245,185,66,.45);white-space:nowrap}
+.ab-cam-pill-cnt:empty{display:none}
+.ab-cam-pill.active .ab-cam-pill-cnt{background:rgba(27,19,3,.16);color:#1B1303;border-color:rgba(27,19,3,.3)}
+.ab-cam-pill-sub{font-size:13px;font-weight:800;opacity:.85;white-space:nowrap}
+@media (max-width:860px){
+  .ab4s-grid{grid-template-columns:1fr}
+  .ab4s-title{font-size:17.5px}
+  .ab4s-actions .btn{flex:1 1 auto}
+  .ab4s-count{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.ab4s-slot,.ab4s-thumb{transition:none}}
+</style>
+<script id="redma4SlotScript">
+/* ============================================================
+   🎬 현장 자료 4칸 원스톱 촬영 — REDMA_4SLOT (2026-12-26 · 로컬 미리보기 전용)
+   · 1. 부담중량 영상 (최대 30초)  → weight_video_path                          [신규 컬럼]
+   · 2. 예시장 영상   (최대 60초)  → video_path (기존 컬럼 그대로)
+   · 3. 단승식 배당판 (사진 2~4장) → odds_photo_t10_paths(jsonb) + odds_photo_t10_path(첫 장 · 기존 컬럼)
+   · 4. 복승식 배당판 (사진 2~4장) → quinella_photo_paths(jsonb) + quinella_photo_path(첫 장 · 신규 컬럼)  ※ 참고 판독만 · 단승 배당 불변
+   · 촬영·파일 선택 즉시 기존 저장 경로(aibCamUploadFiles → aibQcSaveToDb)로 자동 저장.
+   · 단승식 사진 여러 장 판독·병합은 기존 REDMA_FIELD_OCR 스크립트가 확장돼 처리한다(analyze-field-media).
+   ============================================================ */
+(function(){
+  'use strict';
+  var MAX_PHOTOS = 4;
+  var WEIGHT_MAX_SEC = 30;
+  var VIDEO_MAX_SEC = 60;
+  var R = window.AIB4S = { ready:false, qBusy:false, qSeq:0, lastQ:{}, meta:{ weight:null, video:null, t10:null, quinella:null } };
+  var signedCache = {};
+
+  function el(id){ return document.getElementById(id); }
+  function toast(m){ try{ if(typeof demoToast === 'function') demoToast(m); }catch(e){} }
+  function isAdmin(){ try{ return (typeof aibHasAdminSession === 'function') && aibHasAdminSession(); }catch(e){ return false; } }
+  function entry(){ try{ return (typeof aibQcEntry === 'function') ? aibQcEntry() : null; }catch(e){ return null; } }
+  function escAttr(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function slotName(slot){ return slot === 't10' ? '단승식 배당판' : (slot === 'quinella' ? '복승식 배당판' : (slot === 'weight' ? '부담중량 영상' : '예시장 영상')); }
+  function sizeTxt(bytes){ return bytes >= 1048576 ? (Math.round(bytes / 104857.6) / 10 + 'MB') : (Math.max(1, Math.round(bytes / 1024)) + 'KB'); }
+
+  function ensureState(){
+    try{
+      if(typeof AIB === 'undefined' || !AIB) return;
+      AIB.qcImg = AIB.qcImg || {};
+      if(!AIB.qcImg.t10) AIB.qcImg.t10 = { url: null, file: null, pending: [] };
+      if(!Array.isArray(AIB.qcImg.t10.pending)) AIB.qcImg.t10.pending = [];
+      if(!AIB.qcImg.quinella) AIB.qcImg.quinella = { url: null, file: null, pending: [] };
+      if(!Array.isArray(AIB.qcImg.quinella.pending)) AIB.qcImg.quinella.pending = [];
+    }catch(e){}
+  }
+  function slotPaths(slot){
+    var e = entry() || {};
+    if(slot === 't10'){
+      if(Array.isArray(e.odds_photo_t10_paths) && e.odds_photo_t10_paths.length) return e.odds_photo_t10_paths.slice();
+      return e.odds_photo_t10_path ? [e.odds_photo_t10_path] : [];
+    }
+    if(slot === 'quinella'){
+      if(Array.isArray(e.quinella_photo_paths) && e.quinella_photo_paths.length) return e.quinella_photo_paths.slice();
+      return e.quinella_photo_path ? [e.quinella_photo_path] : [];
+    }
+    return [];
+  }
+  function pendingOf(slot){
+    ensureState();
+    try{ var st = AIB.qcImg && AIB.qcImg[slot]; return (st && Array.isArray(st.pending)) ? st.pending : []; }catch(e){ return []; }
+  }
+  function count(slot){ return slotPaths(slot).length + pendingOf(slot).length; }
+  function makePendingPhoto(slot, file){ return { file: file, url: URL.createObjectURL(file), ts: Date.now() }; }
+
+  function curCtx(){
+    try{
+      if(typeof aibQcSelectedRace !== 'function') return null;
+      var r = aibQcSelectedRace(); if(!r) return null;
+      var meta = (typeof aibQcMetaFor === 'function') ? aibQcMetaFor(r) : null;
+      if(!meta) return null;
+      var key = (typeof aibQcRaceKey === 'function') ? aibQcRaceKey(r) : '';
+      var top = (typeof aibPipeTop5 === 'function') ? aibPipeTop5(r) : [];
+      if(!key) return null;
+      return { r: r, meta: meta, key: key, top: top || [], label: (r.meet || '') + ' ' + r.rc_no + '경주' };
+    }catch(e){ return null; }
+  }
+
+  /* ---------- 슬롯 1: 부담중량 영상 ---------- */
+  function stageWeightVideo(file){
+    try{
+      if(AIB.qcWeightVideoUrl){ try{ URL.revokeObjectURL(AIB.qcWeightVideoUrl); }catch(e){} }
+      AIB.qcWeightVideoUrl = URL.createObjectURL(file);
+      AIB.qcWeightVideoFile = file;
+    }catch(e){}
+    R.meta.weight = null;
+    renderAll();
+  }
+
+  /* ---------- 상태줄 ---------- */
+  function metaElOf(slot){
+    if(slot === 'weight') return el('ab4sMetaWeight');
+    if(slot === 'video') return el('abQcVideoMeta');
+    if(slot === 't10') return el('ab4sMetaT10');
+    if(slot === 'quinella') return el('ab4sMetaQ');
+    return null;
+  }
+  function setMeta(slot, state, text){
+    R.meta[slot] = { state: state || 'idle', text: text || '' };
+    paintMeta(slot);
+  }
+  function paintMeta(slot){
+    var m = metaElOf(slot); if(!m) return;
+    var mm = R.meta[slot];
+    if(mm && mm.text){
+      m.className = 'ab4s-meta';
+      m.setAttribute('data-state', mm.state || 'idle');
+      m.textContent = mm.text;
+    } else if(slot === 'weight'){
+      m.className = 'ab4s-meta'; m.setAttribute('data-state', 'idle');
+      m.textContent = '아직 저장된 부담중량 영상이 없습니다 · 최대 30초';
+    } else if(slot === 'video'){
+      m.className = 'ab4s-meta'; m.setAttribute('data-state', 'idle');
+      m.textContent = '아직 저장된 예시장 영상이 없습니다 · 최대 60초';
+    } else {
+      /* 사진 칸: 저장 상태에서 파생 */
+      var e = entry() || {};
+      var paths = slotPaths(slot); var pend = pendingOf(slot);
+      m.className = 'ab4s-meta';
+      if(pend.length){ m.setAttribute('data-state', 'busy'); m.textContent = '⏳ 업로드 대기 ' + pend.length + '장...'; }
+      else if(paths.length){ m.setAttribute('data-state', 'ok'); m.textContent = '☁️ 저장 완료 · ' + slotName(slot) + ' 총 ' + paths.length + '장 · 비공개 Storage(ai-booster-media)'; }
+      else { m.setAttribute('data-state', 'idle'); m.textContent = ''; }
+    }
+  }
+
+  /* ---------- 슬롯 1·2 영상 렌더 ---------- */
+  var weightSigning = {};
+  function renderWeightSlot(){
+    var e = entry() || {};
+    var v = el('ab4sWeightPreview'), clr = el('ab4sClearWeight');
+    if(!v) return;
+    var local = !!(AIB.qcWeightVideoFile || AIB.qcWeightVideoUrl);
+    var saved = e.weight_video_path || null;
+    if(local){
+      if(AIB.qcWeightVideoUrl && v.getAttribute('src') !== AIB.qcWeightVideoUrl){ v.src = AIB.qcWeightVideoUrl; v.hidden = false; try{ v.load(); }catch(err){} }
+      var f = AIB.qcWeightVideoFile;
+      if(!R.meta.weight){
+        R.meta.weight = { state: 'ok', text: '🎬 ' + ((f && f.name) ? f.name : '부담중량 영상') + ((f && f.size) ? (' · ' + sizeTxt(f.size)) : '') + ' · 최대 30초' };
+      }
+    } else if(saved){
+      if(!weightSigning[saved]){
+        weightSigning[saved] = true;
+        Promise.resolve(typeof aibDbSignedUrl === 'function' ? aibDbSignedUrl(saved) : null).then(function(u){
+          if(u && ((entry() || {}).weight_video_path === saved)){
+            v.src = u; v.hidden = false; try{ v.load(); }catch(err){}
+          }
+        }).catch(function(){});
+      }
+      if(!R.meta.weight){ R.meta.weight = { state: 'ok', text: '☁️ 저장됨 · 1. 부담중량 영상 · ' + String(saved).split('/').pop() + ' (최대 30초)' }; }
+    } else {
+      v.hidden = true; try{ v.removeAttribute('src'); }catch(err){}
+      R.meta.weight = null;
+    }
+    if(clr) clr.hidden = !(local || saved);
+    paintMeta('weight');
+  }
+  function renderVideoSlot(){
+    var e = entry() || {};
+    var clr = el('ab4sClearVideo');
+    var has = !!(AIB.qcVideoFile || AIB.qcVideoUrl || (e && e.video_path));
+    if(clr) clr.hidden = !has;
+    paintMeta('video');
+  }
+
+  /* ---------- 슬롯 3·4: 사진 여러 장 ---------- */
+  function signedFor(path){
+    if(signedCache[path] && signedCache[path] !== '__pending__') return signedCache[path];
+    if(signedCache[path] === '__pending__') return '';
+    signedCache[path] = '__pending__';
+    try{
+      Promise.resolve(typeof aibDbSignedUrl === 'function' ? aibDbSignedUrl(path) : null).then(function(u){
+        if(u) signedCache[path] = u; else delete signedCache[path];
+        if(u){
+          var imgs = document.querySelectorAll('.ab4s-thumb-img');
+          Array.prototype.forEach.call(imgs, function(im){ if(im.getAttribute('data-path') === path) im.src = u; });
+        }
+      }).catch(function(){ delete signedCache[path]; });
+    }catch(e){ delete signedCache[path]; }
+    return '';
+  }
+  function photoIds(slot){
+    return slot === 't10'
+      ? { strip:'ab4sStripT10', count:'ab4sCountT10', hint:'ab4sHintT10', cam:'ab4sCamT10' }
+      : { strip:'ab4sStripQ', count:'ab4sCountQ', hint:'ab4sHintQ', cam:'ab4sCamQ' };
+  }
+  function renderPhotoSlot(slot){
+    ensureState();
+    var ids = photoIds(slot);
+    var strip = el(ids.strip); if(!strip) return;
+    var paths = slotPaths(slot);
+    var pending = pendingOf(slot).slice();
+    var total = paths.length + pending.length;
+    var isT10 = slot === 't10';
+    var word = isT10 ? '단승식' : '복승식';
+
+    var cntEl = el(ids.count);
+    if(cntEl){
+      cntEl.textContent = total + ' / ' + MAX_PHOTOS + '장';
+      cntEl.setAttribute('data-count', String(total));
+      cntEl.classList.toggle('is-ok', total >= 2 && total < MAX_PHOTOS);
+      cntEl.classList.toggle('is-full', total >= MAX_PHOTOS);
+    }
+
+    var html = '';
+    for(var i = 0; i < paths.length; i++){
+      var p = paths[i];
+      var src = signedFor(p);
+      html += '<div class="ab4s-thumb" role="listitem" data-kind="saved" data-idx="' + i + '">' +
+        '<img class="ab4s-thumb-img" alt="' + word + ' 배당판 ' + (i + 1) + '장" src="' + escAttr(src) + '" data-path="' + escAttr(p) + '">' +
+        '<span class="ab4s-pagebadge">' + (i + 1) + '장</span>' +
+        '<span class="ab4s-thumb-state" aria-hidden="true">☁️</span>' +
+        '<button type="button" class="ab4s-thumb-x" aria-label="' + (i + 1) + '장 빼기" title="' + (i + 1) + '장 빼기" onclick="aib4sRemovePhoto(\'' + slot + '\',' + i + ')">✕</button>' +
+      '</div>';
+    }
+    for(var j = 0; j < pending.length; j++){
+      var q = pending[j]; var idx = paths.length + j;
+      html += '<div class="ab4s-thumb" role="listitem" data-kind="pending" data-idx="' + idx + '">' +
+        '<img class="ab4s-thumb-img" alt="' + word + ' 배당판 ' + (idx + 1) + '장 (저장 중)" src="' + escAttr(q.url || '') + '">' +
+        '<span class="ab4s-pagebadge">' + (idx + 1) + '장</span>' +
+        '<span class="ab4s-thumb-state" aria-hidden="true">⏳</span>' +
+        '<button type="button" class="ab4s-thumb-x" aria-label="' + (idx + 1) + '장 빼기" title="' + (idx + 1) + '장 빼기" onclick="aib4sRemovePhoto(\'' + slot + '\',' + idx + ')">✕</button>' +
+      '</div>';
+    }
+    if(total < MAX_PHOTOS){
+      html += '<button type="button" class="ab4s-addtile" id="' + ids.strip + 'Add" onclick="aibCamOpen(\'' + slot + '\')" aria-label="' + word + ' 배당판 사진 추가 — 카메라로 촬영"><span class="ab4s-addplus" aria-hidden="true">＋</span><span class="ab4s-addtxt">사진 추가</span><span class="ab4s-addsub">📷 촬영</span></button>';
+    } else {
+      html += '<div class="ab4s-fulltile" role="listitem">최대 4장<br>가득 참</div>';
+    }
+    strip.innerHTML = html;
+
+    var hint = el(ids.hint);
+    if(hint){
+      hint.setAttribute('data-n', String(total));
+      if(total === 0) hint.textContent = isT10 ? '아직 사진이 없습니다 — 한 화면에 다 안 들어가면 위·아래로 나눠 최소 2장(최대 4장)을 올려 주세요.' : '선택 항목 — 아직 사진이 없습니다 (최소 2장 · 최대 4장).';
+      else if(total === 1) hint.textContent = '1장 저장됨 — 화면이 잘렸다면 ＋ 사진 추가로 한 장 더! (최소 2장 권장 · 최대 4장)';
+      else if(total < MAX_PHOTOS) hint.textContent = '✓ ' + total + '장 — 🤖 AI 판독이 사진을 한 번에 합쳐서 읽습니다. 더 필요하면 ＋ 사진 추가 (최대 4장)';
+      else hint.textContent = '✓ 4장 가득 참 — 이제 판독 결과를 확인하세요.';
+    }
+    var cam = el(ids.cam);
+    if(cam){
+      cam.disabled = total >= MAX_PHOTOS;
+      cam.textContent = total >= MAX_PHOTOS ? '📷 사진 가득 참 (4장)' : (total ? '📷 + 사진 추가 · 촬영' : '📷 바로 촬영');
+    }
+    paintMeta(slot);
+  }
+
+  /* ---------- 슬롯 4: 복승식 참고 판독 결과 ---------- */
+  function renderQuinellaRef(){
+    var box = el('ab4sRefQ'); if(!box) return;
+    if(R.qBusy) return;
+    var c = curCtx();
+    var last = (c && R.lastQ[c.key]) ? R.lastQ[c.key] : null;
+    if(last && last.text){ box.hidden = false; box.setAttribute('data-state', last.state || 'ok'); box.textContent = last.text; }
+    else { box.hidden = true; box.textContent = ''; box.setAttribute('data-state', 'idle'); }
+  }
+
+  function renderRaceLine(){
+    var line = el('ab4sRaceLine'), badge = el('ab4sRaceBadge');
+    if(!line) return;
+    var c = curCtx();
+    if(c){
+      line.classList.remove('warn');
+      line.innerHTML = '🎯 저장 대상 경주: <b>' + escAttr(c.meta.race_label || c.label) + '</b> · 촬영 대상 <b>' + c.top.length + '마리</b> — 위 촬영 대상 카드나 아래 [경주 선택]에서 바꿉니다.';
+      if(badge) badge.textContent = c.label;
+    } else {
+      line.classList.add('warn');
+      line.textContent = '경주 선택 전 — 위 촬영 대상 카드나 아래 [경주 선택]에서 경주를 먼저 골라 주세요.';
+      if(badge) badge.textContent = '경주 선택 전';
+    }
+  }
+
+  function renderAll(){
+    ensureState();
+    renderRaceLine();
+    renderWeightSlot();
+    renderVideoSlot();
+    renderPhotoSlot('t10');
+    renderPhotoSlot('quinella');
+    renderQuinellaRef();
+  }
+
+  /* ---------- 슬롯 4: 복승식 배당판 참고 판독 (숫자를 절대 적용하지 않는다) ---------- */
+  function labelOfBet(bt){ return ({ win: '단승식', quinella: '복승식', trio: '삼복승식', weights: '체중표', unknown: '판별 불가' })[bt] || bt || '판별 불가'; }
+  async function runQuinellaOcr(opt){
+    opt = opt || {};
+    var box = el('ab4sRefQ'); if(!box) return null;
+    var c = curCtx(); if(!c) return null;
+    var paths = slotPaths('quinella');
+    if(!paths.length){ R.lastQ[c.key] = null; renderQuinellaRef(); return null; }
+    if(!isAdmin()){ box.hidden = false; box.setAttribute('data-state', 'err'); box.textContent = '🔐 관리자 로그인 후 복승식 배당판 참고 판독을 사용할 수 있습니다.'; return null; }
+    if(R.qBusy){ if(!opt.quiet) toast('🤖 복승식 배당판 참고 판독 중입니다...'); return null; }
+    R.qBusy = true; var seq = ++R.qSeq;
+    var out = [], ems = [];
+    try{
+      for(var i = 0; i < paths.length; i++){
+        box.hidden = false; box.setAttribute('data-state', 'busy');
+        box.textContent = '🤖 복승식 배당판 참고 판독 중...' + (paths.length > 1 ? (' (사진 ' + (i + 1) + '/' + paths.length + '장)') : '');
+        var body = { date: c.meta.race_date, meet: c.meta.meet, rc_no: c.meta.rc_no, slot: 'quinella', storage_path: paths[i], horses: c.top.map(function(h){ return { hr_no: Number(h.chul_no), hr_name: h.hr_name || '' }; }) };
+        var em = '', data = null;
+        try{
+          var res = await sb.functions.invoke('analyze-field-media', { body: body });
+          if(res && res.error){
+            try{ if(res.error.context && typeof res.error.context.json === 'function'){ var eb = await res.error.context.json(); em = (eb && (eb.error || eb.message)) || ''; } }catch(_e){}
+            if(!em) em = res.error.message || '참고 판독 요청에 실패했습니다.';
+          } else if(res && res.data && res.data.ok === false){ em = res.data.error || '참고 판독에 실패했습니다.'; }
+          else if(res && res.data){ data = res.data; }
+          else em = '참고 판독 응답이 비어 있습니다.';
+        }catch(err){ em = (err && err.message) ? err.message : String(err); }
+        if(seq !== R.qSeq) return null;
+        if(em) ems.push(em); else if(data) out.push({ index: i + 1, data: data });
+      }
+      var c2 = curCtx();
+      if(!c2 || c2.key !== c.key){ renderQuinellaRef(); return null; }
+      var state = 'ok', text = '';
+      if(!out.length){
+        var e0 = ems[0] || '참고 판독에 실패했습니다.';
+        if(/판독 대상\(slot\)|사진 경로\(storage_path\)|invalid_request/i.test(e0)){
+          state = 'warn';
+          text = '⚠ 복승식 배당판 참고 판독은 서버 함수(analyze-field-media)에 quinella 슬롯을 추가한 뒤 켜집니다 — 사진 ' + paths.length + '장은 저장됨 · 단승 배당은 그대로입니다.';
+        } else {
+          state = 'err';
+          text = '⚠ ' + e0;
+        }
+      } else {
+        var labels = {}, notes = [];
+        out.forEach(function(o){
+          var d = o.data || {};
+          var bt = d.bet_type || 'unknown';
+          labels[bt] = (labels[bt] || 0) + 1;
+          if(d.notes && notes.indexOf(d.notes) < 0) notes.push(d.notes);
+        });
+        var parts = [];
+        Object.keys(labels).forEach(function(k){ parts.push(labelOfBet(k) + ' 표 ' + labels[k] + '장'); });
+        var winCount = labels.win || 0;
+        if(winCount){
+          state = 'warn';
+          text = '⚠ 참고 판독 · 사진 ' + paths.length + '장 · ' + parts.join(' / ') + ' — 단승식 표 ' + winCount + '장이 섞여 있습니다. 3번 단승식 배당판 칸에 올리는 게 맞습니다 (이 칸은 참고용이라 아무 값도 넣지 않았습니다).';
+        } else {
+          state = 'ok';
+          text = '🤖 참고 판독 전용 · 사진 ' + paths.length + '장 · ' + parts.join(' / ') + (notes.length ? (' — "' + notes.join('" · "') + '"') : '') + ' · 단승 배당·마체중은 건드리지 않았습니다.';
+        }
+        if(ems.length) text += ' (⚠ ' + ems.length + '장 판독 실패)';
+      }
+      R.lastQ[c.key] = { state: state, text: text, at: Date.now() };
+      box.hidden = false; box.setAttribute('data-state', state); box.textContent = text;
+      if(!opt.quiet) toast('🤖 ' + text);
+      return out;
+    } finally {
+      if(seq === R.qSeq){ R.qBusy = false; }
+    }
+  }
+
+  /* ---------- 파일 선택 / 영상 길이 검사 / 자동 저장 ---------- */
+  function probeVideoDuration(file){
+    return new Promise(function(resolve){
+      var url = null, done = false;
+      function fin(v){ if(done) return; done = true; try{ if(url) URL.revokeObjectURL(url); }catch(e){} resolve(v); }
+      try{
+        url = URL.createObjectURL(file);
+        var v = document.createElement('video');
+        v.preload = 'metadata';
+        v.onloadedmetadata = function(){ var d = v.duration; fin(isFinite(d) && d > 0 ? d : null); };
+        v.onerror = function(){ fin(null); };
+        setTimeout(function(){ fin(null); }, 4000);
+        v.src = url;
+      }catch(e){ fin(null); }
+    });
+  }
+  async function uploadFileToSlot(slot, files){
+    var list = Array.isArray(files) ? files : [files];
+    if(!isAdmin()){ toast('🔐 관리자 로그인 후 저장할 수 있습니다.'); return { ok:false, error:'관리자 로그인 후 저장할 수 있습니다.' }; }
+    if(typeof window.aibCamUploadFiles !== 'function'){ toast('⚠ 업로드 기능을 찾지 못했습니다.'); return { ok:false, error:'업로드 기능을 찾지 못했습니다.' }; }
+    setMeta(slot, 'busy', '⏳ 비공개 Storage에 업로드·자동 저장 중...');
+    var res = await window.aibCamUploadFiles(slot, list);
+    if(res && res.ok){
+      var isPhoto = (slot === 't10' || slot === 'quinella');
+      var txt = '☁️ 저장 완료 · ' + slotName(slot) + (isPhoto ? (' · 총 ' + (res.count || count(slot)) + '장') : '') + (res.raceLabel ? (' · ' + res.raceLabel) : '') + ' · 바로 자동 저장됨';
+      setMeta(slot, 'ok', txt);
+      toast('☁️ ' + slotName(slot) + ' 자동 저장 완료' + (isPhoto && res.count ? (' · 총 ' + res.count + '장') : ''));
+    } else {
+      var em = (res && res.error) || '저장에 실패했습니다.';
+      setMeta(slot, 'err', '⚠ ' + em);
+      toast('⚠️ ' + em);
+    }
+    renderAll();
+    return res;
+  }
+
+  async function onVideoFile(slot, input){
+    var file = input && input.files && input.files[0];
+    try{ if(input) input.value = ''; }catch(e){}
+    if(!file) return null;
+    if(!/^video\//.test(file.type || '')){ toast('⚠️ 동영상 파일만 선택할 수 있습니다. (mp4 · mov · webm)'); return null; }
+    var maxSec = slot === 'weight' ? WEIGHT_MAX_SEC : VIDEO_MAX_SEC;
+    var dur = await probeVideoDuration(file);
+    if(dur !== null && dur > maxSec + 0.5){
+      var dTxt = (Math.round(dur * 10) / 10) + '초';
+      setMeta(slot, 'err', '⚠ ' + dTxt + ' 영상 — 최대 ' + maxSec + '초를 넘어 저장할 수 없습니다. 더 짧은 영상을 골라 주세요.');
+      toast('⚠️ ' + dTxt + ' 영상입니다 — 최대 ' + maxSec + '초까지만 저장할 수 있습니다.');
+      return null;
+    }
+    var res = await uploadFileToSlot(slot, file);
+    if(res && res.ok && dur !== null) setMeta(slot, 'ok', '☁️ 저장 완료 · ' + slotName(slot) + ' · ' + (Math.round(dur * 10) / 10) + '초 · 최대 ' + maxSec + '초 이내 OK');
+    return res;
+  }
+
+  async function onPhotoFiles(slot, input){
+    var files = (input && input.files) ? Array.prototype.slice.call(input.files) : [];
+    try{ if(input) input.value = ''; }catch(e){}
+    if(!files.length) return null;
+    var bad = files.filter(function(f){ return !/^image\//.test(f.type || ''); });
+    files = files.filter(function(f){ return /^image\//.test(f.type || ''); });
+    if(bad.length) toast('⚠️ 이미지 파일만 올릴 수 있습니다. (jpg · png)');
+    if(!files.length) return null;
+    if(!isAdmin()){ toast('🔐 관리자 로그인 후 저장할 수 있습니다.'); return null; }
+    var room = MAX_PHOTOS - count(slot);
+    if(room <= 0){ toast('⚠️ ' + slotName(slot) + ' 사진은 최대 4장입니다. 한 장을 ✕ 로 빼고 추가해 주세요.'); return null; }
+    if(files.length > room){ toast('⚠️ 최대 4장 — ' + room + '장만 추가합니다.'); files = files.slice(0, room); }
+    return await uploadFileToSlot(slot, files);
+  }
+
+  async function removePhoto(slot, idx){
+    ensureState();
+    var e = entry(); if(!e) return;
+    var key = slot === 't10' ? 'odds_photo_t10_paths' : 'quinella_photo_paths';
+    var keySingle = slot === 't10' ? 'odds_photo_t10_path' : 'quinella_photo_path';
+    var paths = slotPaths(slot);
+    var pending = pendingOf(slot);
+    var changedSaved = false;
+    if(idx < paths.length){
+      var p = paths.splice(idx, 1)[0];
+      e[key] = paths; e[keySingle] = paths[0] || null;
+      e._drop_paths = (e._drop_paths || []).concat([p]);
+      delete signedCache[p];
+      changedSaved = true;
+      toast('🗑 ' + slotName(slot) + ' ' + (idx + 1) + '장을 뺐습니다 — ☁️ 자동 저장합니다.');
+    } else {
+      var pi = idx - paths.length;
+      if(pending[pi]){ try{ URL.revokeObjectURL(pending[pi].url); }catch(err){} pending.splice(pi, 1); }
+    }
+    try{ aibQcPersist(); }catch(err){}
+    R.meta[slot] = null;
+    renderAll();
+    if(isAdmin()){
+      try{ await aibQcSaveToDb(); }catch(err){}
+      /* e 를 미리 고친 뒤 저장하므로 저장 전후 경로 스냅샷이 같다 → 남은 사진으로 직접 다시 판독 */
+      try{
+        if(slot === 't10'){
+          if(slotPaths('t10').length && typeof window.aibOcrRun === 'function') window.aibOcrRun('t10', { auto: true, quiet: true });
+        } else {
+          if(slotPaths('quinella').length) runQuinellaOcr({ auto: true, quiet: true });
+          else { var cc = curCtx(); if(cc) delete R.lastQ[cc.key]; renderQuinellaRef(); }
+        }
+      }catch(err){}
+    }
+    else if(changedSaved){ toast('🔐 관리자 로그인 후 DB에서 지워집니다.'); }
+    renderAll();
+  }
+
+  async function clearVideoSlot(slot){
+    var e = entry();
+    if(slot === 'weight'){
+      if(AIB.qcWeightVideoUrl){ try{ URL.revokeObjectURL(AIB.qcWeightVideoUrl); }catch(err){} }
+      AIB.qcWeightVideoUrl = null; AIB.qcWeightVideoFile = null;
+      var v = el('ab4sWeightPreview'); if(v){ try{ v.pause(); }catch(err){} try{ v.removeAttribute('src'); }catch(err){} v.hidden = true; }
+      if(e && e.weight_video_path){ e._drop_paths = (e._drop_paths || []).concat([e.weight_video_path]); e.weight_video_path = null; try{ aibQcPersist(); }catch(err){} }
+      R.meta.weight = null;
+      toast('🎥 부담중량 영상을 뺐습니다 — ☁️ 자동 저장합니다.');
+    } else {
+      if(typeof aibQcClearVideo === 'function') aibQcClearVideo(true);
+      R.meta.video = null;
+    }
+    renderAll();
+    if(isAdmin()){ try{ await aibQcSaveToDb(); }catch(err){} }
+    renderAll();
+  }
+
+  function clearLocalStaging(){
+    ensureState();
+    try{
+      AIB.qcImg.t10.pending.forEach(function(p){ try{ URL.revokeObjectURL(p.url); }catch(e){} });
+      AIB.qcImg.quinella.pending.forEach(function(p){ try{ URL.revokeObjectURL(p.url); }catch(e){} });
+      AIB.qcImg.t10.pending = []; AIB.qcImg.quinella.pending = [];
+    }catch(e){}
+    if(AIB.qcWeightVideoUrl){ try{ URL.revokeObjectURL(AIB.qcWeightVideoUrl); }catch(e){} }
+    AIB.qcWeightVideoUrl = null; AIB.qcWeightVideoFile = null;
+    var wv = el('ab4sWeightPreview'); if(wv){ try{ wv.pause(); }catch(e){} try{ wv.removeAttribute('src'); }catch(e){} wv.hidden = true; }
+  }
+
+  function afterSave(){
+    ensureState();
+    R.meta.t10 = R.meta.t10 && R.meta.t10.state === 'err' ? R.meta.t10 : null;
+    R.meta.quinella = R.meta.quinella && R.meta.quinella.state === 'err' ? R.meta.quinella : null;
+    try{ if(typeof aibQcRenderSavedMedia === 'function') aibQcRenderSavedMedia(); }catch(e){}
+    renderAll();
+  }
+
+  /* ---------- 기존 함수 감싸기 ---------- */
+  function wrapFn(name, make){
+    if(typeof window[name] !== 'function' || window[name].__r4Wrapped) return false;
+    var orig = window[name];
+    var w = make(orig);
+    w.__r4Wrapped = true;
+    window[name] = w;
+    return true;
+  }
+  wrapFn('aibQcSaveToDb', function(orig){
+    return async function(){
+      var beforeQ = ''; try{ beforeQ = JSON.stringify(slotPaths('quinella')); }catch(e){}
+      var r = await orig.apply(this, arguments);
+      try{
+        var afterQ = JSON.stringify(slotPaths('quinella'));
+        if(afterQ !== beforeQ){
+          if(slotPaths('quinella').length) runQuinellaOcr({ auto: true, quiet: true });
+          else { var c = curCtx(); if(c) delete R.lastQ[c.key]; renderQuinellaRef(); }
+        }
+      }catch(e){}
+      try{ afterSave(); }catch(e){}
+      return r;
+    };
+  });
+  wrapFn('aibQcOnRaceChange', function(orig){
+    return function(){
+      try{ clearLocalStaging(); }catch(e){}
+      var r = orig.apply(this, arguments);
+      try{ R.meta = { weight:null, video:null, t10:null, quinella:null }; renderAll(); }catch(e){}
+      return r;
+    };
+  });
+  wrapFn('aibQcFillForm', function(orig){
+    return function(){ var r = orig.apply(this, arguments); try{ ensureState(); renderAll(); }catch(e){} return r; };
+  });
+  wrapFn('aibQcReset', function(orig){
+    return function(){
+      var r = orig.apply(this, arguments);
+      try{ clearLocalStaging(); R.meta = { weight:null, video:null, t10:null, quinella:null }; renderAll(); }catch(e){}
+      return r;
+    };
+  });
+
+  /* ---------- 초기화: 옛 요소 정리 · 이동 ---------- */
+  function init(){
+    ensureState();
+    /* ① 기존 '2. 예시장 영상' 입력·미리보기·상태줄을 2번 칸으로 이동 */
+    var vhost = el('ab4sVideoHost');
+    if(vhost){
+      ['abQcVideoInput', 'abQcVideoMeta', 'abQcVideoPreview'].forEach(function(id){
+        var n = el(id); if(n && n.parentElement !== vhost) vhost.appendChild(n);
+      });
+      var vinp = el('abQcVideoInput');
+      if(vinp){ vinp.onchange = function(){ window.aib4sOnVideoFile('video', this); }; }
+      var vmeta = el('abQcVideoMeta');
+      if(vmeta){ vmeta.className = 'ab4s-meta'; vmeta.setAttribute('data-state', 'idle'); vmeta.textContent = '아직 저장된 예시장 영상이 없습니다 · 최대 60초'; }
+      var vprev = el('abQcVideoPreview'); if(vprev){ vprev.className = 'ab4s-video-el'; }
+    }
+    /* ② 기존 OCR 상태줄 · 다시 판독 버튼을 3번 칸으로 이동 */
+    var ohost = el('ab4sOcrHostT10');
+    if(ohost){
+      ['abOcrLineT10', 'abOcrBtnT10'].forEach(function(id){
+        var n = el(id); if(n && n.parentElement !== ohost) ohost.appendChild(n);
+      });
+      var ob = el('abOcrBtnT10'); if(ob) ob.textContent = '🤖 단승식 배당판 다시 판독 (사진 전체)';
+    }
+    /* ③ 옛 중복 버튼·옛 ⑤⑥ 카드 숨김 (DOM 은 그대로 — 기존 스크립트 호환) */
+    ['abCamOpenBtn'].forEach(function(id){ var n = el(id); if(n) n.classList.add('ab4s-old'); });
+    var oldCards = document.querySelectorAll('#abQcFormPanel .ab-qc-video-card');
+    Array.prototype.forEach.call(oldCards, function(c){ c.classList.add('ab4s-old'); });
+    renderAll();
+    R.ready = true;
+  }
+
+  window.aib4sCount = count;
+  window.aib4sMakePendingPhoto = makePendingPhoto;
+  window.aib4sStageWeightVideo = stageWeightVideo;
+  window.aib4sAfterSave = afterSave;
+  window.aib4sOnPhotoFile = onPhotoFiles;
+  window.aib4sOnVideoFile = onVideoFile;
+  window.aib4sClearVideoSlot = clearVideoSlot;
+  window.aib4sRemovePhoto = removePhoto;
+  window.aib4sRunQuinellaOcr = runQuinellaOcr;
+  window.aib4sRenderAll = renderAll;
+  window.aib4sSlotPaths = slotPaths;
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 </body>
