@@ -1,7 +1,7 @@
 {
   "schema": "redma_ai_booster_reviews_v1",
   "app": "레드마 AI",
-  "generated_at": "2026-12-26 13:02",
+  "generated_at": "2026-12-26 13:24",
   "bet_unit": 10000,
   "review_time": "18:31",
   "badge_rule": {
@@ -15,7 +15,7 @@
     "picks_csv": "work_redma_analyzer/redma_picks_20261225.csv",
     "results_cache": "work_redma_analyzer/cache/results/*.json (실제 1~3착 보강, 선택)",
     "confirmed_odds": "odds_cache/confirmed_odds.json — 한국마사회 공식 경주성적 상세(race.kra.co.kr) '배당률' 표의 확정 배당률(단승식·복승식·쌍승식·삼복승식)",
-    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 5/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 6/17경주 · 핵심 4경주 1/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
   },
   "cumulative": {
     "days": 60,
@@ -107,26 +107,26 @@
       "races_total": 17,
       "meets_summary": "서울 11경주 · 제주 6경주",
       "kpi": {
-        "races": 0,
+        "races": 1,
         "hits": 0,
-        "hit_rate_pct": null,
-        "top3_cover_hits": 0,
-        "top3_cover_pct": null,
-        "stake": 0,
+        "hit_rate_pct": 0.0,
+        "top3_cover_hits": 1,
+        "top3_cover_pct": 100.0,
+        "stake": 10000,
         "return": 0,
-        "roi_pct": null,
-        "net_profit": 0
+        "roi_pct": 0.0,
+        "net_profit": -10000
       },
       "all": {
-        "races": 5,
+        "races": 6,
         "hits": 2,
-        "hit_rate_pct": 40.0,
-        "top3_cover_hits": 3,
-        "top3_cover_pct": 60.0,
-        "stake": 50000,
+        "hit_rate_pct": 33.33,
+        "top3_cover_hits": 4,
+        "top3_cover_pct": 66.67,
+        "stake": 60000,
         "return": 59000,
-        "roi_pct": 118.0,
-        "net_profit": 9000
+        "roi_pct": 98.33,
+        "net_profit": -1000
       },
       "core4": [
         {
@@ -216,75 +216,137 @@
           "pick_no": 6,
           "pick_name": "미르황후",
           "pick_prob_pct": 36.21,
-          "second_no": 10,
-          "second_name": "전승자",
-          "second_prob_pct": 21.05,
-          "third_no": 8,
-          "third_name": "황해질주",
-          "third_prob_pct": 14.06,
-          "quinella": "6-10",
-          "trio": "6-10-8",
-          "margin_pp": 15.15,
+          "pick_odds": 2.4,
+          "pick_top3": [
+            {
+              "ord": 1,
+              "chul_no": 6,
+              "name": "미르황후"
+            },
+            {
+              "ord": 2,
+              "chul_no": 10,
+              "name": "전승자"
+            },
+            {
+              "ord": 3,
+              "chul_no": 8,
+              "name": "황해질주"
+            }
+          ],
+          "ord": 5,
+          "hit": 0,
+          "place_hit": 0,
+          "top3": [
+            6,
+            10,
+            8
+          ],
+          "top3_cover": 1,
+          "profit": -10000,
+          "stake": 10000,
+          "return": 0,
+          "winner_no": 10,
+          "winner_name": "전승자",
+          "winner_odds": 3.8,
+          "result_top3": [
+            {
+              "ord": 1,
+              "chul_no": 10,
+              "hr_name": "전승자",
+              "win_odds": 3.8,
+              "place_odds": 1.5
+            },
+            {
+              "ord": 2,
+              "chul_no": 4,
+              "hr_name": "태흥제일",
+              "win_odds": 9.7,
+              "place_odds": 2.3
+            },
+            {
+              "ord": 3,
+              "chul_no": 8,
+              "hr_name": "황해질주",
+              "win_odds": 8.8,
+              "place_odds": 2.2
+            }
+          ],
           "core_score": 67.68,
-          "warning": null,
-          "status": "pending"
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
+          "odds": {
+            "win_odds": 3.8,
+            "plc_odds": 1.5,
+            "exa_odds": 29.7,
+            "qnl_odds": 18.4,
+            "tla_odds": 34.2,
+            "odds_source": "한국마사회 공식 경주성적 상세(race.kra.co.kr) '배당률' 표 확정 배당률",
+            "odds_source_url": "https://race.kra.co.kr/raceScore/ScoretableDetailList.do?Act=04&Sub=1&meet=2&realRcDate=20261226&realRcNo=2"
+          },
+          "status": "done"
         }
       ],
-      "takeaway": "실시간 반영 중 — 확정 5/17경주 · 핵심 4경주 0/4 완료: 단승 픽 0/0 · 쌍승 픽 0/0 · 복승 픽 0/0 · 삼복승 픽 0/0 · 환수율 —",
+      "takeaway": "실시간 반영 중 — 확정 6/17경주 · 핵심 4경주 1/4 완료: 단승 픽 0/1 · 쌍승 픽 0/1 · 복승 픽 0/1 · 삼복승 픽 0/1 · 환수율 0%",
       "delta": {
-        "hit_rate_pp": null,
-        "roi_pp": null,
+        "hit_rate_pp": -33.33,
+        "roi_pp": -98.33,
         "badge_pp": {
-          "dan": null,
-          "ssang": null,
-          "bok": null,
-          "sam": null
+          "dan": -33.33,
+          "ssang": 0.0,
+          "bok": -16.67,
+          "sam": -16.67
         }
       },
       "badge_counts": {
         "races": 4,
-        "races_with_top3": 0,
+        "races_with_top3": 1,
         "dan": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         },
         "ssang": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         },
         "bok": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         },
         "sam": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         }
       },
       "all_badge_counts": {
         "races": 17,
-        "races_with_top3": 5,
+        "races_with_top3": 6,
         "dan": {
           "hits": 2,
-          "decided": 5
+          "decided": 6
         },
         "ssang": {
           "hits": 0,
-          "decided": 5
+          "decided": 6
         },
         "bok": {
           "hits": 1,
-          "decided": 5
+          "decided": 6
         },
         "sam": {
           "hits": 1,
-          "decided": 5
+          "decided": 6
         }
       },
-      "live_updated_at": "2026-12-26 13:02 KST",
-      "races_completed": 5,
-      "core4_completed": 0,
-      "note_tail": "2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 5/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+      "live_updated_at": "2026-12-26 13:24 KST",
+      "races_completed": 6,
+      "core4_completed": 1,
+      "note_tail": "2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 6/17경주 · 핵심 4경주 1/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
     },
     {
       "date": "20261225",
