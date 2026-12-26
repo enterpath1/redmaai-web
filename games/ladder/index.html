@@ -112,9 +112,8 @@
   .tool-btn:hover { background: var(--card-2); }
   .tool-btn.off { color: var(--ink-3); background: var(--card-2); border-style: dashed; }
 
-  /* ============ 레이아웃 ============ */
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 342px; gap: 16px; margin-top: 10px; align-items: start; }
-  @media (max-width: 1020px) { .layout { grid-template-columns: 1fr; } }
+  /* ============ 레이아웃 (모바일: 세로 1단 → PC ≥900px: 좌측 사다리 트랙 · 우측 컨트롤 2단) ============ */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 10px; align-items: start; }
 
   /* ============ 스테이지(왼쪽) ============ */
   .stage-card {
@@ -166,7 +165,7 @@
     position: relative; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--border);
     background: var(--canvas-bg); height: clamp(640px, calc(100vh - 260px), 720px); min-height: 640px;
   }
-  @media (max-width: 1020px) { .canvas-box { height: clamp(640px, 82vh, 700px); } }
+  @media (max-width: 899.98px) { .canvas-box { height: clamp(640px, 82vh, 700px); } }
   #raceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .finish-banner { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; padding: 8px 12px 82px; }
@@ -285,6 +284,80 @@
 
   .foot-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); font-weight: 600; }
 
+  /* ============ PC (≥900px) — 좌측: 사다리 트랙 전체 · 우측: 모든 조작 버튼(1 난이도 · 2 답 고르기 · 3 출발!) + 안내 카드 ============
+     한 화면 높이(100dvh) 안에 트랙과 버튼이 전부 들어오고 스크롤이 없다. (2026-12-27 사용자 지시) */
+  @media (min-width: 900px) {
+    .app { height: 100dvh; max-width: 1320px; padding: 6px 18px 10px; display: flex; flex-direction: column; }
+    .topbar { padding: 2px 2px 6px; }
+    .layout {
+      flex: 1 1 auto; min-height: 0; margin-top: 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(340px, 35vw, 430px);
+      grid-template-rows: auto auto auto minmax(0, 1fr);
+      grid-template-areas:
+        "hud   diff"
+        "track pick"
+        "track start"
+        "track info";
+      column-gap: 14px; row-gap: 8px;
+      align-items: stretch;
+    }
+    .stage-card { display: contents; }
+    .race-hud { grid-area: hud; align-self: center; padding: 0 2px; min-height: 30px; }
+    .canvas-box { grid-area: track; height: auto; min-height: 0; }
+    .diff-row { grid-area: diff; }
+    .pick-row { grid-area: pick; }
+    .cta-row { grid-area: start; }
+    .side-col { grid-area: info; min-height: 0; overflow-y: auto; align-content: start; gap: 5px; padding-right: 2px; scrollbar-width: thin; }
+    .side-col > .card { flex: 0 0 auto; }
+    .foot-note { display: none; }
+
+    /* 우측 조작 카드 — 단계 태그는 가로로 눕혀 폭을 아끼고 버튼은 크게 */
+    .diff-row, .pick-row {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 8px 10px; box-shadow: var(--shadow); align-items: center; gap: 6px 8px;
+    }
+    .diff-row .step-tag, .pick-row .step-tag, .cta-row .step-tag {
+      flex: 0 0 auto; flex-direction: row; gap: 5px; font-size: 12px; white-space: nowrap;
+    }
+    .step-tag .n { width: 19px; height: 19px; font-size: 11.5px; }
+    .cta-row { align-items: center; gap: 8px; }
+    .diff-seg { gap: 6px; }
+    .diff-btn { min-height: 46px; padding: 3px 4px; border-radius: 10px; }
+    .diff-btn .d-top { font-size: 15px; gap: 4px; }
+    .diff-btn .d-pt { font-size: 13px; }
+    .diff-btn .d-sub { font-size: 10px; letter-spacing: -0.03em; }
+    .pick-row .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .pick-btn { min-height: 48px; padding: 4px 6px; gap: 6px; border-radius: 11px; }
+    .pick-btn .p-main { font-size: 17px; }
+    .pick-btn .p-sub { font-size: 11px; letter-spacing: -0.03em; }
+    .pick-btn .p-ico { font-size: 17px; }
+    .pick-btn .p-dot { width: 27px; height: 27px; font-size: 14.5px; border-width: 2px; }
+    .pick-btn.sel::after { top: 3px; right: 4px; width: 18px; height: 18px; font-size: 11px; }
+    .start-btn { height: 54px; font-size: 25px; border-radius: 14px; box-shadow: 0 3px 0 #8A5A10; }
+    .start-btn .sb-pts { font-size: 13px; padding: 4px 10px; }
+
+    /* 우측 안내 카드 — 한 화면에 촘촘히 */
+    .card { padding: 7px 12px 8px; border-radius: 14px; }
+    .card h3 { margin-bottom: 3px; font-size: 13.5px; gap: 5px; }
+    .guide-line { margin-bottom: 4px; font-size: 12px; line-height: 1.34; }
+    .guide-line .tag { font-size: 10.5px; padding: 0 5px; margin-right: 4px; vertical-align: 1px; }
+    .how { gap: 3px; }
+    .how li { gap: 6px; font-size: 11.5px; line-height: 1.34; }
+    .how .num { flex: 0 0 18px; height: 18px; font-size: 11px; margin-top: 0; }
+    .pt-row { padding: 3px 8px; margin-bottom: 2px; border-radius: 8px; }
+    .pt-row .pt-name { font-size: 12px; }
+    .pt-row .pt-sub { display: none; }
+    .pt-row .pt-val { font-size: 13.5px; }
+    .pt-rule { margin-top: 4px; padding: 3px 8px; font-size: 11.5px; line-height: 1.36; border-radius: 8px; }
+    .pt-note { margin-top: 2px; font-size: 10.5px; }
+    .h-list { gap: 4px; }
+    .h-item { font-size: 12px; padding: 4px 7px; border-radius: 8px; }
+    .h-item .h-badge { font-size: 10.5px; padding: 1px 6px; }
+    .h-item .h-time { font-size: 10.5px; }
+    .h-empty { font-size: 12px; padding: 1px 2px 0; }
+  }
+
   /* ============ 모바일 ============ */
   @media (max-width: 700px) {
     .app { padding: 6px 10px 18px; }
@@ -318,8 +391,11 @@
     .fb-quit { height: 52px; min-width: 88px; padding: 0 12px; font-size: 16.5px; }
     .finish-banner { padding: 6px 8px 70px; }
   }
-  @media (max-height: 760px) and (min-width: 1021px) {
-    .card { padding: 11px 13px 12px; }
+  @media (max-height: 640px) and (min-width: 900px) {
+    .diff-btn { min-height: 42px; }
+    .pick-btn { min-height: 44px; }
+    .start-btn { height: 48px; font-size: 22px; }
+    .start-btn .sb-pts { font-size: 12px; padding: 3px 8px; }
   }
 </style>
 </head>
@@ -330,7 +406,7 @@
     <a class="back-btn" id="backBtn" href="../../index.html#redgame" aria-label="레드겜 목록으로 돌아가기">← 레드겜 목록</a>
     <div class="brand">
       <div class="brand-logo"><svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 3v22M18 3v22" stroke="#E2A33C" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M6 8.5h12M6 14.5h12M6 20.5h12" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg><span><span class="redma">레드마</span> <span class="ladder">사다리</span></span></div>
-      <span class="brand-tag">GAME 02 · 즉시 출발</span>
+      <span class="brand-tag">GAME 03 · 즉시 출발</span>
     </div>
     <div class="tb-right">
       <button type="button" class="tool-btn" id="soundBtn" aria-pressed="true" aria-label="효과음 켜기·끄기"><span id="soundIco">🔊</span><span id="soundTxt" class="t-label">소리 ON</span></button>
@@ -435,12 +511,12 @@
      설정
   ============================================================ */
   const CFG = {
-    N_ROWS_MIN: 9,      // 가로줄(행) 수 최소 — 4레인 공용 사다리 (9~10행, 행 간격 44px 이상 확보)
-    N_ROWS_MAX: 10,     // 가로줄(행) 수 최대
-    GAP_MIN: 2,         // 1↔2 · 2↔3 · 3↔4 세 구간 모두 최소 가로목 2개
-    GAP_MAX: 3,         // 구간마다 최대 가로목 3개
-    RUNGS_MIN: 7,       // 전체 가로목 최소 7개
-    RUNGS_MAX: 9,       // 전체 가로목 최대 9개
+    N_ROWS_MIN: 9,      // 3·3·3 균일 사다리 — 9행 고정 (각 행에 가로목 1개)
+    N_ROWS_MAX: 9,
+    GAP_MIN: 3,         // 1↔2 · 2↔3 · 3↔4 세 구간 모두 정확히 3개
+    GAP_MAX: 3,
+    RUNGS_MIN: 9,       // 전체 가로목 9개 (3+3+3)
+    RUNGS_MAX: 9,
     RUNG_TIME: 0.014,   // (공정성 모델) 가로줄 한 번 꺾는 시간 가중치 — 승률 3줄/4줄 균형 유지
     TURN_TIME: 0.055,   // (연출) 가로줄을 가로지르는 진행 비중 — 한 번 꺾을 때 약 0.7초, 또렷하게
     SPEED_VAR: 0.058,   // 말 컨디션(속도) 편차 ±5.8%
@@ -564,10 +640,6 @@
     };
   }
 
-  // 한 줄(행)에 놓을 수 있는 가로줄 조합: 없음 / 1-2 / 2-3 / 3-4 / (1-2 + 3-4)
-  // → 같은 줄에 이웃한 가로줄이 겹치지 않아 항상 1:1 순열이 보장됨
-  const PATTERNS = [[], [0], [1], [2], [0, 2]];
-
   // ── 구간별 가로목 개수 (1↔2 = gap0, 2↔3 = gap1, 3↔4 = gap2) ──
   function gapCountsOf(rows) {
     const g = [0, 0, 0];
@@ -592,87 +664,106 @@
     return false;
   }
 
-  // 🔒 정통 사다리타기 불변식:
+  // ── 3 · 3 · 3 균일 사다리 스케줄 ──────────────────────────────────────────
+  //  (2026-12-27 사용자 확정) "디딤목이 똑같아야 왔다 갔다 하지" · "좌측·우측 1,2,3,4번 다 사다리가 똑같이 돼 있어야지"
+  //   · 9행 고정, 각 행에 가로목 1개 — 1↔2(gap0) 3개 · 2↔3(gap1) 3개 · 3↔4(gap2) 3개 = 정확히 3·3·3 (총 9개, 9행에 균등 배치)
+  //   · 위/중간/아래 세 구간(0~2 · 3~5 · 6~8행)마다 gap0·gap1·gap2가 정확히 한 번씩 — 어느 구간도 몰리지 않는다
+  //   · 같은 구간 가로목은 이웃한 행에 붙지 않는다 (즉시 되돌아오는 ㄹ자 꺾임 금지)
+  //   · 네 마리 말 모두 최소 3개 레인(좌·중앙·우)을 지난다 — 모든 말이 좌우로 왔다 갔다
+  //   · 이 조건을 모두 만족하는 76가지 스케줄을 패턴 변형으로 무작위 사용 (도착 게이트·승부는 속도로 계속 무작위)
+  const RUNG_PER_GAP = 3;
+  const RUNG_ROWS = RUNG_PER_GAP * 3;   // 9행
+
+  // 한 말이 지나는 레인 수 (행만 보고 추적) — 좌우로 꺾이며 내려오는지 판정
+  function lanesVisitedOf(rows, s) {
+    let lane = s;
+    const vis = [false, false, false, false];
+    vis[lane] = true;
+    for (let r = 0; r < rows.length; r++) {
+      const pat = rows[r] || [];
+      if (lane > 0 && pat.indexOf(lane - 1) >= 0) lane--;
+      else if (lane < 3 && pat.indexOf(lane) >= 0) lane++;
+      vis[lane] = true;
+    }
+    let c = 0;
+    for (let j = 0; j < 4; j++) if (vis[j]) c++;
+    return c;
+  }
+
+  // 🔒 정통 사다리타기 불변식 (3·3·3):
   //  ① 1~4번 말(모든 레인)은 세로 레일 4개 + 같은 rows(가로줄)를 그대로 함께 쓴다 — 말마다 다른 코스 없음
-  //  ② 한 행에 이웃한 가로줄이 겹치면(4갈래 X자) 해석이 불가능하므로 절대 금지 — 허용 패턴은 [[], [0], [1], [2], [0,2]] 뿐
-  //  ③ 1↔2 · 2↔3 · 3↔4 세 구간에 가로목이 각각 2~3개씩(전체 7~9개, 9~10행) — 가운데 2↔3이 비는 사다리는 절대 만들지 않는다
+  //  ② 9행 · 각 행에 가로목 정확히 1개 (한 행에 이웃 가로줄이 겹치는 4갈래 X자 없음)
+  //  ③ 1↔2 · 2↔3 · 3↔4 세 구간에 정확히 3개씩 (총 9개) — 어느 구간도 2개·4개로 기울지 않는다
+  //  ④ 위/중간/아래 3행 묶음마다 세 구간이 한 번씩 — 균일·교대 배치
+  //  ⑤ 같은 구간 가로목은 이웃한 행에 오지 않는다
+  //  ⑥ 네 마리 말 모두 최소 3개 레인을 지난다 (좌↔우로 꺾이며 내려옴)
   function rowsValid(rows) {
     if (!rows) return false;
     const n = rows.length;
-    if (n < CFG.N_ROWS_MIN || n > CFG.N_ROWS_MAX) return false;
+    if (n !== RUNG_ROWS) return false;
     for (let r = 0; r < n; r++) {
       const pat = rows[r] || [];
-      const used = [0, 0, 0, 0];
-      for (let e = 0; e < pat.length; e++) {
-        const ei = pat[e];
-        if (ei < 0 || ei > 2) return false;
-        used[ei]++; used[ei + 1]++;
-      }
-      for (let j = 0; j < 4; j++) if (used[j] > 1) return false;
+      if (pat.length !== 1) return false;
+      const ei = pat[0];
+      if (ei < 0 || ei > 2) return false;
     }
     const g = gapCountsOf(rows);
-    for (let e = 0; e < 3; e++) if (g[e] < CFG.GAP_MIN || g[e] > CFG.GAP_MAX) return false;
-    const tot = g[0] + g[1] + g[2];
-    if (tot < CFG.RUNGS_MIN || tot > CFG.RUNGS_MAX) return false;
+    for (let e = 0; e < 3; e++) if (g[e] !== RUNG_PER_GAP) return false;
     if (sameGapAdjacent(rows)) return false;
+    for (let t = 0; t < 3; t++) {
+      const seen = [0, 0, 0];
+      for (let r = t * RUNG_PER_GAP; r < (t + 1) * RUNG_PER_GAP; r++) seen[rows[r][0]]++;
+      for (let e = 0; e < 3; e++) if (seen[e] !== 1) return false;
+    }
+    for (let s = 0; s < 4; s++) if (lanesVisitedOf(rows, s) < 3) return false;
     return true;
   }
 
-  // 같은 구간 가로목이 서로 이웃한 행에 오지 않도록 고른 '독립 집합' 목록 (행 9~10 · 개수 2~3 — 경우의 수가 적어 캐시)
-  const INDEP_CACHE = {};
-  function independentRowSets(n, k) {
-    const key = n + ':' + k;
-    if (INDEP_CACHE[key]) return INDEP_CACHE[key];
+  // 3·3·3 스케줄 풀 — 9행(0·1·2 각 3개) 중 위 불변식을 모두 만족하는 것만 모은다 (76가지)
+  const RUNG_POOL = (function buildRungPool() {
     const out = [];
-    (function rec(start, cur) {
-      if (cur.length === k) { out.push(cur.slice()); return; }
-      for (let i = start; i < n; i++) {
-        if (cur.length && i === cur[cur.length - 1] + 1) continue;
-        cur.push(i); rec(i + 1, cur); cur.pop();
+    const seq = new Array(RUNG_ROWS);
+    const cnt = [0, 0, 0];
+    (function rec(pos) {
+      if (pos === RUNG_ROWS) {
+        const rows = seq.map((e) => [e]);
+        if (rowsValid(rows)) out.push({ rows: rows, seq: seq.slice() });
+        return;
       }
-    })(0, []);
-    INDEP_CACHE[key] = out;
+      for (let e = 0; e < 3; e++) {
+        if (cnt[e] >= RUNG_PER_GAP) continue;
+        if (pos > 0 && seq[pos - 1] === e) continue;               // 같은 구간 연속 배치 금지
+        let dup = false;                                            // 3행 묶음마다 세 구간 한 번씩
+        for (let q = pos - (pos % 3); q < pos; q++) if (seq[q] === e) dup = true;
+        if (dup) continue;
+        cnt[e]++; seq[pos] = e; rec(pos + 1); cnt[e]--;
+      }
+    })(0);
     return out;
-  }
+  })();
 
-  // 구간별 가로목(2~3개)을 9~10행 위에 무작위로 배치 — 1↔2(gap0)와 3↔4(gap2)는 같은 행에 나란히([0,2]) 놓일 수 있고,
-  // 2↔3(gap1)은 이웃 구간과 같은 행에 겹칠 수 없다(4갈래 X자 금지).
-  function randomRows(rng) {
-    const n = rng() < 0.5 ? CFG.N_ROWS_MIN : CFG.N_ROWS_MAX;
-    let g;
-    do {
-      g = [CFG.GAP_MIN + Math.floor(rng() * 2), CFG.GAP_MIN + Math.floor(rng() * 2), CFG.GAP_MIN + Math.floor(rng() * 2)];
-    } while (g[0] + g[1] + g[2] < CFG.RUNGS_MIN || g[0] + g[1] + g[2] > CFG.RUNGS_MAX);
-    for (let attempt = 0; attempt < 120; attempt++) {
-      const order = [0, 1, 2];
-      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = order[i]; order[i] = order[j]; order[j] = t; }
-      const pick = [null, null, null];
-      const blocked = [[], [], []];   // blocked[e] = 이웃 구간 가로목이 차지한 행
-      let ok = true;
-      for (let oi = 0; oi < order.length; oi++) {
-        const e = order[oi];
-        const cand = independentRowSets(n, g[e]).filter((set) => {
-          for (let q = 0; q < set.length; q++) if (blocked[e].indexOf(set[q]) >= 0) return false;
-          return true;
-        });
-        if (!cand.length) { ok = false; break; }
-        const set = cand[Math.floor(rng() * cand.length)];
-        pick[e] = set;
-        for (let q = 0; q < set.length; q++) {
-          if (e > 0) blocked[e - 1].push(set[q]);
-          if (e < 2) blocked[e + 1].push(set[q]);
-        }
+  // 스케줄별 순열·꺾은 횟수·경로를 미리 계산하고, 목표(3줄/4줄 · 좌/우 · 말 번호)별 후보 목록을 만든다
+  const RUNG_CANDIDATES = (function buildRungCandidates() {
+    const map = {};
+    for (let i = 0; i < RUNG_POOL.length; i++) {
+      const en = RUNG_POOL[i];
+      const an = analyzeRows(en.rows);
+      en.perm = an.perm; en.ks = an.ks; en.paths = an.paths;
+      for (let w = 0; w < 4; w++) {
+        const k = an.ks[w];
+        if (k !== 3 && k !== 4) continue;
+        const key = k + ':' + (an.perm[w] >> 1) + ':' + w;
+        if (!map[key]) map[key] = [];
+        map[key].push(en);
       }
-      if (!ok) continue;
-      const rows = [];
-      for (let r = 0; r < n; r++) {
-        const pat = [];
-        for (let e = 0; e < 3; e++) if (pick[e].indexOf(r) >= 0) pat.push(e);
-        rows.push(pat);
-      }
-      return rows;
     }
-    return null;
+    return map;
+  })();
+
+  // 3·3·3 스케줄 풀에서 무작위 한 가지 선택
+  function randomRows(rng) {
+    const en = RUNG_POOL[Math.floor(rng() * RUNG_POOL.length)];
+    return en.rows.map((row) => row.slice());
   }
 
   // 좌측 출발(1·2번)이 우측(3·4번 게이트)으로, 우측 출발이 좌측으로 건너간 쌍의 수 (1~2)
@@ -741,60 +832,54 @@
     return changes;
   }
 
-  // 경주 하나 생성: 공정한 1:1 순열 + 3줄/4줄·좌/우·우승마 번호가 정확히 균형 잡히도록 목표값 검증
+  // 목표(좌/우 · 3줄/4줄 · 우승마 번호) 무작위 선택 — 실제 3·3·3 스케줄 풀에서 가능한 조합만 고르므로
+  //  좌/우 2택(쉬움) · 좌/우+3줄/4줄(보통) · 1~4번 말(도전) 선택지가 모두 똑같은 확률로 나온다.
+  function pickRaceTarget(rng) {
+    const side = rng() < 0.5 ? 0 : 1;
+    const k = rng() < 0.5 ? 3 : 4;
+    const horses = [];
+    for (let w = 0; w < 4; w++) if (RUNG_CANDIDATES[k + ':' + side + ':' + w]) horses.push(w);
+    const h = horses[Math.floor(rng() * horses.length)];
+    return { side: side, k: k, h: h };
+  }
+
+  // 경주 하나 생성: 3·3·3 균일 사다리 + 공정한 1:1 순열 + 3줄/4줄·좌/우·우승마 번호가 정확히 균형 잡히도록 목표값 검증
   function generateRace(seed) {
     const rng = makeRng(seed == null ? freshSeed() : seed);
-    let targetH = Math.floor(rng() * 4);
-    let targetK = rng() < 0.5 ? 3 : 4;
-    let targetSide = rng() < 0.5 ? 0 : 1;
+    let target = pickRaceTarget(rng);
     for (let attempt = 0; attempt < 60000; attempt++) {
-      if (attempt > 0 && attempt % 15000 === 0) {
-        targetH = Math.floor(rng() * 4);
-        targetK = rng() < 0.5 ? 3 : 4;
-        targetSide = rng() < 0.5 ? 0 : 1;
-      }
-      const rows = randomRows(rng);
-      if (!rowsValid(rows)) continue;
-      const an = analyzeRows(rows);
-      if (new Set(an.perm).size !== 4) continue;
-      if (crossMixOf(an.perm) < 1) continue;   // 좌↔우가 반드시 한 번 이상 엇갈려야 — 가운데 2↔3 가로목이 살아 있다는 증거
+      if (attempt > 0 && attempt % 4000 === 0) target = pickRaceTarget(rng);
+      const cand = RUNG_CANDIDATES[target.k + ':' + target.side + ':' + target.h];
+      if (!cand || !cand.length) continue;
+      const en = cand[Math.floor(rng() * cand.length)];
       const spd = [0, 0, 0, 0], wob = [0, 0, 0, 0], T = [0, 0, 0, 0];
       for (let i = 0; i < 4; i++) {
         spd[i] = 1 + (rng() * 2 - 1) * CFG.SPEED_VAR;
         wob[i] = (rng() * 2 - 1) * CFG.WOBBLE;
-        T[i] = (1 + CFG.RUNG_TIME * an.ks[i]) / spd[i];
+        T[i] = (1 + CFG.RUNG_TIME * en.ks[i]) / spd[i];
       }
       const order = [0, 1, 2, 3].sort((a, b) => T[a] - T[b]);
-      const w = order[0];
-      const strict = attempt < 30000;
-      if (strict) {
-        if (w !== targetH) continue;
-        if (an.ks[w] !== targetK) continue;
-        if ((an.perm[w] >> 1) !== targetSide) continue;
-      } else {
-        if (!(an.ks[w] === 3 || an.ks[w] === 4)) continue;
-      }
-      const tmin = T[w], tmax = T[order[3]];
+      if (order[0] !== target.h) continue;
+      const tmin = T[order[0]], tmax = T[order[3]];
       const fin = [0, 0, 0, 0];
       for (let i = 0; i < 4; i++) fin[i] = CFG.FIN_WIN + (tmax > tmin ? (T[i] - tmin) / (tmax - tmin) * CFG.SPREAD : 0);
       if (leadChangesOf(fin, wob) < 2) continue;
       return {
-        rows: rows, perm: an.perm, ks: an.ks, paths: an.paths,
-        spd: spd, wob: wob, T: T, fin: fin, order: order, winner: w,
+        rows: en.rows.map((row) => row.slice()), seq: en.seq.slice(), perm: en.perm, ks: en.ks, paths: en.paths,
+        spd: spd, wob: wob, T: T, fin: fin, order: order, winner: target.h,
       };
     }
-    // 안전망(사실상 도달하지 않음): 아무 유효 사다리나 사용
+    // 안전망(사실상 도달하지 않음): 목표에 맞는 3·3·3 스케줄 하나에 균등 속도만 얹어 사용
     for (let guard = 0; guard < 500; guard++) {
-      const rows = randomRows(rng);
-      if (!rowsValid(rows)) continue;
-      const an = analyzeRows(rows);
-      if (new Set(an.perm).size !== 4 || crossMixOf(an.perm) < 1) continue;
+      const cand = RUNG_CANDIDATES[target.k + ':' + target.side + ':' + target.h];
+      if (!cand || !cand.length) break;
+      const en = cand[Math.floor(rng() * cand.length)];
       const spd = [1, 1, 1, 1], wob = [0.02, -0.02, 0.02, -0.02], T = [0, 0, 0, 0], fin = [0, 0, 0, 0];
-      for (let i = 0; i < 4; i++) T[i] = 1 + CFG.RUNG_TIME * an.ks[i] + (i * 0.01);
+      for (let i = 0; i < 4; i++) T[i] = 1 + CFG.RUNG_TIME * en.ks[i] + (i * 0.01);
       const order = [0, 1, 2, 3].sort((a, b) => T[a] - T[b]);
       const w = order[0], tmin = T[w], tmax = T[order[3]];
       for (let i = 0; i < 4; i++) fin[i] = CFG.FIN_WIN + (tmax > tmin ? (T[i] - tmin) / (tmax - tmin) * CFG.SPREAD : 0);
-      return { rows: rows, perm: an.perm, ks: an.ks, paths: an.paths, spd: spd, wob: wob, T: T, fin: fin, order: order, winner: w };
+      return { rows: en.rows.map((row) => row.slice()), seq: en.seq.slice(), perm: en.perm, ks: en.ks, paths: en.paths, spd: spd, wob: wob, T: T, fin: fin, order: order, winner: w };
     }
     return null;
   }
@@ -1349,7 +1434,7 @@
     const xc = [0, 1, 2, 3].map((j) => padX + laneW * (j + 0.5));
     // 말 크기는 가로줄 간격을 가리지 않도록 절제 — 다음 가로줄/꺾임점이 늘 잘 보이게
     const sp = Math.max(0.76, Math.min(0.98, laneW / 138));
-    // ① 맨 위 번호 띠(1·2·3·4 — 말·발주기 박스 위에 또렷하게) → ② 발주기 박스 → ③ 9~10행 레일 → ④ 결승선 → ⑤ 도착 번호판
+    // ① 맨 위 번호 띠(1·2·3·4 — 말·발주기 박스 위에 또렷하게) → ② 발주기 박스 → ③ 9행 레일(가로목 9개) → ④ 결승선 → ⑤ 도착 번호판
     const numBandH = Math.max(24, Math.min(28, Math.round(H * 0.042)));
     const gateTop = numBandH + 4;
     const gateH = Math.max(46, Math.min(58, Math.round(H * 0.092)));
@@ -1361,7 +1446,7 @@
     const gateCenterY = gateTop + gateH * 0.5 + 2;
     const ay0 = gateCenterY + 6;
     const ay1 = yFinish - 30 * sp - 4;   // 마지막 행 아래로 말(다리·꼬리)이 서는 여유
-    // 행 간격 = (ay1 − ay0) / (행수 + 1) → 9행 약 49px · 10행 약 44px (PC·모바일 모두 ≥42px 보장)
+    // 행 간격 = (ay1 − ay0) / (행수 + 1) → 9행 고정, 화면 높이에 따라 약 42px 이상
 
     lay = {
       padX, laneW, xc, numBandH, gateTop, gateH, gateBottom, finH, yFinish, checkSq, checkH,
@@ -2529,17 +2614,17 @@
         const row = race.rows[r];
         if (row.length > 2 || (row.indexOf(0) >= 0 && row.indexOf(1) >= 0) || (row.indexOf(1) >= 0 && row.indexOf(2) >= 0)) out.errors.push('invalid row ' + r + ' ' + JSON.stringify(row));
       }
-      // 🔒 구간별 가로목(1↔2 · 2↔3 · 3↔4 각 2~3개, 총 7~9개, 9~10행) + 좌우 엇갈림
+      // 🔒 3·3·3 균일 사다리: 9행 · 각 행 가로목 1개 · 1↔2·2↔3·3↔4 각 정확히 3개(총 9) · 3행 묶음마다 세 구간 한 번씩 · 네 말 모두 ≥3레인
       if (!rowsValid(race.rows)) out.errors.push('rowsValid false');
       const gc = gapCountsOf(race.rows);
       for (let e = 0; e < 3; e++) {
-        if (gc[e] < CFG.GAP_MIN || gc[e] > CFG.GAP_MAX) out.errors.push('gap ' + e + ' count ' + gc[e]);
+        if (gc[e] !== CFG.GAP_MIN) out.errors.push('gap ' + e + ' count ' + gc[e]);
       }
-      const totR = gc[0] + gc[1] + gc[2];
-      if (totR < CFG.RUNGS_MIN || totR > CFG.RUNGS_MAX) out.errors.push('rungs total ' + totR);
-      if (race.rows.length < CFG.N_ROWS_MIN || race.rows.length > CFG.N_ROWS_MAX) out.errors.push('rows count ' + race.rows.length);
+      if (gc[0] + gc[1] + gc[2] !== 9) out.errors.push('rungs total ' + (gc[0] + gc[1] + gc[2]));
+      if (race.rows.length !== 9) out.errors.push('rows count ' + race.rows.length);
+      for (let r = 0; r < race.rows.length; r++) if (race.rows[r].length !== 1) out.errors.push('row ' + r + ' rungs ' + race.rows[r].length);
       if (sameGapAdjacent(race.rows)) out.errors.push('same-gap adjacent');
-      if (crossMixOf(race.perm) < 1) out.errors.push('no cross-side mix');
+      for (let s = 0; s < 4; s++) if (lanesVisitedOf(race.rows, s) < 3) out.errors.push('horse ' + s + ' lanes < 3');
       // 독립 추적(행만 보고 다시 계산)
       const perm2 = [], ks2 = [];
       for (let s = 0; s < 4; s++) {
@@ -2575,7 +2660,7 @@
 
   function sampleOutcomes(n) {
     n = n || 200;
-    const out = { n: n, k: { 3: 0, 4: 0 }, side: { L: 0, R: 0 }, horse: { 1: 0, 2: 0, 3: 0, 4: 0 }, gate: { 1: 0, 2: 0, 3: 0, 4: 0 }, cross: { 1: 0, 2: 0 }, gapsOk: 0, rungs: { 7: 0, 8: 0, 9: 0 }, rows: { 9: 0, 10: 0 }, changesMin: 99, changesSum: 0 };
+    const out = { n: n, k: { 3: 0, 4: 0 }, side: { L: 0, R: 0 }, horse: { 1: 0, 2: 0, 3: 0, 4: 0 }, gate: { 1: 0, 2: 0, 3: 0, 4: 0 }, cross: { 1: 0, 2: 0 }, gapsOk: 0, rungs: { 9: 0 }, rows: { 9: 0 }, changesMin: 99, changesSum: 0 };
     for (let i = 0; i < n; i++) {
       const r = generateRace();
       if (!r) continue;
@@ -2585,7 +2670,7 @@
       out.horse[w + 1]++;
       out.gate[g + 1]++;
       const gc = gapCountsOf(r.rows);
-      if (gc[0] >= CFG.GAP_MIN && gc[1] >= CFG.GAP_MIN && gc[2] >= CFG.GAP_MIN) out.gapsOk++;
+      if (gc[0] === CFG.GAP_MIN && gc[1] === CFG.GAP_MIN && gc[2] === CFG.GAP_MIN) out.gapsOk++;
       out.cross[crossMixOf(r.perm)]++;
       out.rungs[gc[0] + gc[1] + gc[2]]++;
       out.rows[r.rows.length]++;
@@ -2621,6 +2706,8 @@
     CFG: CFG, DIFFS: DIFFS, HORSES: HORSES,
     generateRace: generateRace, analyzeRows: analyzeRows, pathPos: pathPos, progressAt: progressAt,
     progressOfTau: progressOfTau, gapCountsOf: gapCountsOf, crossMixOf: crossMixOf, sameGapAdjacent: sameGapAdjacent,
+    lanesVisitedOf: lanesVisitedOf,
+    rungPool: function () { return RUNG_POOL.map(function (e) { return { seq: e.seq.slice(), perm: e.perm.slice(), ks: e.ks.slice() }; }); },
     gallopPhaseAt: gallopPhaseAt, runPowerAt: runPowerAt, trailSlotOffset: function (i) { return lay ? trailSlotOffset(i) : 0; },
     leadChangesOf: leadChangesOf, evaluateOutcome: evaluateOutcome,
     checkMath: checkMath, sampleOutcomes: sampleOutcomes,
