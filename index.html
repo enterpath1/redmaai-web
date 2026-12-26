@@ -6053,6 +6053,8 @@ body.sk-lock{overflow:hidden}
   .mega-game-item.is-open-game.is-locked .mega-glabel{opacity:.62}
   .mega-lock{font-size:12px;margin-left:auto;flex:0 0 auto}
   .mega-lock[hidden]{display:none}
+  .mega-new{font-size:10px;font-weight:900;letter-spacing:.05em;line-height:1.35;padding:1px 5px;border-radius:999px;background:#E11D48;color:#FFFFFF;flex:0 0 auto;margin-left:1px;white-space:nowrap}
+  [data-theme="light"] .mega-new{background:#BE123C;color:#FFFFFF}
 }
 /* 1024~1179px: 헤더가 두 줄로 접히는 폭 — 열 안쪽 여백·글씨를 살짝 줄여 7열이 겹치지 않게 */
 @media (min-width:1024px) and (max-width:1279px) and (hover:hover) and (pointer:fine){
@@ -6097,6 +6099,8 @@ body.sk-lock{overflow:hidden}
   .mob-nav-acc .mega-lock[hidden]{display:none}
   .mob-nav-acc .mega-num{font-size:12.5px;font-weight:900;color:#F5B942;font-variant-numeric:tabular-nums;min-width:19px;flex:0 0 auto}
   .mob-nav-acc .mega-lock{font-size:12px;margin-left:auto;flex:0 0 auto}
+  .mob-nav-acc .mega-new{font-size:10px;font-weight:900;letter-spacing:.05em;line-height:1.35;padding:1px 5px;border-radius:999px;background:#E11D48;color:#FFFFFF;flex:0 0 auto;white-space:nowrap}
+  [data-theme="light"] .mob-nav-acc .mega-new{background:#BE123C;color:#FFFFFF}
   .site-header .hdr-menu-pop .hdr-menu-item{min-height:46px}
   html.hdr-menu-open #rcaiRoot{visibility:hidden;pointer-events:none}
   [data-theme="light"] .mob-nav-acc .macc-head{color:#0F172A}
@@ -6816,14 +6820,29 @@ body.sk-lock{overflow:hidden}
             <h2 id="redgameTitle">레드겜</h2>
             <p class="rgh-sub">경주 사이 머리 식히는 편한 쉼터 · 가볍게 한 판 즐겨 보세요</p>
           </div>
-          <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span>2개 오픈 · 4개 준비중</span>
+          <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span>3개 오픈 · 3개 준비중</span>
         </header>
 
         <div class="rgh-grid" id="redgameGrid">
-          <!-- 01 · 지금 플레이 -->
-          <article class="rgh-card rgh-open" data-slot="01" data-game="crossword" aria-label="경마 가로세로 낱말퍼즐 — 지금 플레이">
+          <!-- 01 · 간판 (지금 플레이) -->
+          <article class="rgh-card rgh-open" data-slot="01" data-game="blind-race" aria-label="블라인드 레이스 — 대표 · 지금 플레이">
             <div class="rgh-top">
               <span class="rgh-no">01</span>
+              <span class="rgh-badge rgh-badge-open">대표 · 지금 플레이</span>
+            </div>
+            <h3 class="rgh-h3"><span class="rgh-ico" aria-hidden="true">🎬</span>블라인드 레이스</h3>
+            <p class="rgh-desc">날짜·이름·배당 ZERO · 공식 영상 + 부스터 자료 7종 + AI 힌트</p>
+            <div class="rgh-reward" aria-label="포인트 보상: +20P ~ +120P">
+              <span class="rgh-reward-lv"><b>+20P</b> ~ <b>+120P</b></span>
+            </div>
+            <p class="rgh-reward-note">하루 최대 150P · 차감 0</p>
+            <button type="button" class="rgh-play" id="redgamePlayBtn" onclick="openRedgameBlindRace()">플레이 하기 <span aria-hidden="true">→</span></button>
+          </article>
+
+          <!-- 02 · 지금 플레이 -->
+          <article class="rgh-card rgh-open" data-slot="02" data-game="crossword" aria-label="경마 가로세로 낱말퍼즐 — 지금 플레이">
+            <div class="rgh-top">
+              <span class="rgh-no">02</span>
               <span class="rgh-badge rgh-badge-open">지금 플레이</span>
             </div>
             <h3 class="rgh-h3"><span class="rgh-ico" aria-hidden="true">🧩</span>경마 가로세로 낱말퍼즐</h3>
@@ -6836,13 +6855,13 @@ body.sk-lock{overflow:hidden}
               <span class="rgh-reward-lv">3단계 <b>+120P</b></span>
             </div>
             <p class="rgh-reward-note">하루 최대 300P · 20초 이상 정상 클리어 시 지급</p>
-            <button type="button" class="rgh-play" id="redgamePlayBtn" onclick="openRedgameCrossword()">플레이 하기 <span aria-hidden="true">→</span></button>
+            <button type="button" class="rgh-play" id="redgamePlayBtn02" onclick="openRedgameCrossword()">플레이 하기 <span aria-hidden="true">→</span></button>
           </article>
 
-          <!-- 02 · 지금 플레이 -->
-          <article class="rgh-card rgh-open" data-slot="02" data-game="ladder" aria-label="레드마 사다리 — 지금 플레이">
+          <!-- 03 · 지금 플레이 -->
+          <article class="rgh-card rgh-open" data-slot="03" data-game="ladder" aria-label="레드마 사다리 — 지금 플레이">
             <div class="rgh-top">
-              <span class="rgh-no">02</span>
+              <span class="rgh-no">03</span>
               <span class="rgh-badge rgh-badge-open">지금 플레이</span>
             </div>
             <h3 class="rgh-h3"><span class="rgh-ico" aria-hidden="true">🪜</span>레드마 사다리</h3>
@@ -6855,15 +6874,8 @@ body.sk-lock{overflow:hidden}
               <span class="rgh-reward-lv">도전 <b>+50P</b></span>
             </div>
             <p class="rgh-reward-note">하루 최대 150P · 틀려도 차감 0</p>
-            <button type="button" class="rgh-play" id="redgamePlayBtn02" onclick="openRedgameLadder()">플레이 하기 <span aria-hidden="true">→</span></button>
+            <button type="button" class="rgh-play" id="redgamePlayBtn03" onclick="openRedgameLadder()">플레이 하기 <span aria-hidden="true">→</span></button>
           </article>
-
-          <!-- 03 · 기수·마명 스피드 퀴즈 -->
-          <button type="button" class="rgh-card rgh-soon" data-slot="03" data-game="quiz" onclick="demoToast('준비중인 게임입니다.')" aria-label="03 기수·마명 스피드 퀴즈 — 준비중">
-            <span class="rgh-top"><span class="rgh-no">03</span><span class="rgh-badge rgh-badge-soon">준비중</span></span>
-            <span class="rgh-h3 rgh-h3-soon"><span class="rgh-ico" aria-hidden="true">⚡</span>기수·마명 스피드 퀴즈</span>
-            <span class="rgh-desc rgh-desc-soon">난이도별 포인트 지급 예정</span>
-          </button>
 
           <!-- 04~06 · 빈칸 (준비중) -->
           <button type="button" class="rgh-card rgh-soon rgh-empty" data-slot="04" onclick="demoToast('준비중인 게임입니다.')" aria-label="04 · 준비중">
@@ -25844,15 +25856,16 @@ function opsOnOpen(){
 <!-- REDMA_POINTS_PHASE1_SCRIPT_END -->
 
 <script id="redgameHubScript">
-/* ===== 레드겜 3×2 허브 ↔ 게임 iframe 연결 (01 경마 가로세로 낱말퍼즐 · 02 레드마 사다리) ===== */
+/* ===== 레드겜 3×2 허브 ↔ 게임 iframe 연결 (01 🎬 블라인드 레이스 · 02 경마 가로세로 낱말퍼즐 · 03 레드마 사다리) ===== */
 (function () {
   var hub = document.getElementById('redgameHub');
   var stage = document.getElementById('redgameStage');
   var frame = document.getElementById('redgameFrame');
   if (!hub || !stage || !frame) return;
   var GAMES = {
-    crossword: { src: 'games/crossword/index.html', title: '경마 가로세로 낱말퍼즐', opener: 'redgamePlayBtn' },
-    ladder: { src: 'games/ladder/index.html', title: '레드마 사다리', opener: 'redgamePlayBtn02' }
+    'blind-race': { src: 'games/blind-race/index.html', title: '🎬 블라인드 레이스', opener: 'redgamePlayBtn' },
+    crossword: { src: 'games/crossword/index.html', title: '경마 가로세로 낱말퍼즐', opener: 'redgamePlayBtn02' },
+    ladder: { src: 'games/ladder/index.html', title: '레드마 사다리', opener: 'redgamePlayBtn03' }
   };
   var openerId = 'redgamePlayBtn';
 
@@ -25876,6 +25889,7 @@ function opsOnOpen(){
     window.scrollTo({ top: 0, behavior: 'instant' });
     try { frame.focus(); } catch (e) {}
   }
+  window.openRedgameBlindRace = function () { openRedgameGame('blind-race'); };
   window.openRedgameCrossword = function () { openRedgameGame('crossword'); };
   window.openRedgameLadder = function () { openRedgameGame('ladder'); };
   window.closeRedgameGame = function () {
@@ -25935,9 +25949,9 @@ function opsOnOpen(){
       { label:'통계 예상', act:'talk:stats' }
     ]},
     { view:'redgame', label:'레드겜', title:'레드겜', en:'RED GAME', game:true, items:[
-      { num:'01', label:'경마 낱말퍼즐', act:'game:crossword', open:true },
-      { num:'02', label:'레드마 사다리', act:'game:ladder', open:true },
-      { num:'03', label:'준비중', act:'game:soon' },
+      { num:'01', label:'블라인드 레이스', act:'game:blind-race', open:true, isNew:true },
+      { num:'02', label:'경마 낱말퍼즐', act:'game:crossword', open:true },
+      { num:'03', label:'레드마 사다리', act:'game:ladder', open:true },
       { num:'04', label:'준비중', act:'game:soon' },
       { num:'05', label:'준비중', act:'game:soon' },
       { num:'06', label:'준비중', act:'game:soon' }
@@ -25952,7 +25966,7 @@ function opsOnOpen(){
     var col = document.getElementById('megaColGame');
     if(col) col.classList.toggle('is-admin', adm);
     var st = document.getElementById('megaGameState');
-    if(st) st.textContent = adm ? '2개 오픈' : '오픈 준비 중';
+    if(st) st.textContent = adm ? '3개 오픈' : '오픈 준비 중';
     var note = document.getElementById('mobRedgameNote');
     if(note) note.hidden = adm;
     var locks = document.querySelectorAll('.mega-lock');
@@ -26023,11 +26037,15 @@ function opsOnOpen(){
     }
     if(kind === 'game'){
       if(!isAdmin()){ demoToast('레드겜은 오픈 준비 중입니다.'); return; }
-      if(arg === 'crossword' || arg === 'ladder'){
+      if(arg === 'blind-race' || arg === 'crossword' || arg === 'ladder'){
         goView('redgame');
         if(!activeView('redgame')) return;
         setTimeout(function(){
-          try{ if(arg === 'crossword') window.openRedgameCrossword(); else window.openRedgameLadder(); }catch(e){}
+          try{
+            if(arg === 'blind-race') window.openRedgameBlindRace();
+            else if(arg === 'crossword') window.openRedgameCrossword();
+            else window.openRedgameLadder();
+          }catch(e){}
         }, 40);
         return;
       }
@@ -26063,7 +26081,7 @@ function opsOnOpen(){
           b.className = 'mega-item mega-game-item ' + (it.open ? 'is-open-game' : 'is-soon');
           b.setAttribute('data-act', it.act);
           if(it.open) b.setAttribute('data-mega-open-game', '');
-          b.innerHTML = '<span class="mega-num">' + it.num + '</span><span class="mega-glabel">' + it.label + '</span>' + (it.open ? '<span class="mega-lock" aria-hidden="true" hidden>🔒</span>' : '');
+          b.innerHTML = '<span class="mega-num">' + it.num + '</span><span class="mega-glabel">' + it.label + '</span>' + (it.isNew ? '<span class="mega-new">NEW</span>' : '') + (it.open ? '<span class="mega-lock" aria-hidden="true" hidden>🔒</span>' : '');
           box.appendChild(b);
         });
         col.appendChild(box);
@@ -26267,7 +26285,7 @@ function opsOnOpen(){
         b.setAttribute('data-act', it.act);
         if(g.game){
           if(it.open) b.setAttribute('data-mega-open-game', '');
-          b.innerHTML = '<span class="mega-num">' + it.num + '</span><span class="macc-item-t">' + it.label + '</span>' + (it.open ? '<span class="mega-lock" aria-hidden="true" hidden>🔒</span>' : '');
+          b.innerHTML = '<span class="mega-num">' + it.num + '</span><span class="macc-item-t">' + it.label + '</span>' + (it.isNew ? '<span class="mega-new">NEW</span>' : '') + (it.open ? '<span class="mega-lock" aria-hidden="true" hidden>🔒</span>' : '');
         } else {
           b.innerHTML = '<span class="macc-item-t">' + it.label + '</span>';
         }
