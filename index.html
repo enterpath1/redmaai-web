@@ -4815,6 +4815,17 @@ body::before{
 @media (prefers-reduced-motion:reduce){.qa-hero-btn{animation:none}}
 .qa-hero-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.36);font-weight:800;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .qa-hero-ghost:hover{background:rgba(255,255,255,.20)}
+/* 퀀트 매니저 히어로 — 통계 4칸 바로 아래 대회 참여 버튼 (빛 번짐 0 · 다크/라이트 공통) */
+#view-quant .qh-cta-col{display:flex;flex-direction:column;gap:10px;align-items:stretch;position:relative;z-index:1;max-width:100%}
+#view-quant .qh-cta-col .ph-stats{z-index:auto}
+#view-quant .qh-apply-btn{width:100%;padding:11px 16px;border-radius:13px;font-size:15.5px;font-weight:900;letter-spacing:-.01em;line-height:1.25;white-space:normal;word-break:keep-all;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.40)}
+#view-quant .qh-apply-btn:active{transform:translateY(2px)}
+#view-quant .qh-apply-btn:focus-visible{outline:2px solid #F5B942;outline-offset:2px}
+[data-theme="light"] #view-quant .qh-apply-btn{text-shadow:none}
+@media (max-width:640px){
+  #view-quant .qh-cta-col{width:100%}
+  #view-quant .qh-apply-btn{padding:12px 14px;font-size:15.5px}
+}
 .qa-card{width:min(94vw,580px)}
 .qa-scroll{display:flex;flex-direction:column}
 .qa-head{padding:22px 64px 4px 22px;display:flex;flex-direction:column;gap:6px}
@@ -6272,11 +6283,14 @@ body.sk-lock{overflow:hidden}
           <h2>퀀트 매니저</h2>
           <p>배당 왜곡과 기댓값을 노리는 퀀트 매니저 픽. <b style="color:var(--gold-2)">시작금 100만원 동일 기준(레드마 AI와 동일)</b>의 운용금 · 적중 상금 · 환수율 순위표로 상위 10명을 먼저 보여드리고, 팔로우 구독은 4경주 기준입니다.</p>
         </div>
-        <div class="ph-stats">
-          <div class="ph-stat"><b>30</b><span>등록 매니저</span></div>
-          <div class="ph-stat"><b>10</b><span>🏆 프로</span></div>
-          <div class="ph-stat"><b>12</b><span>세미</span></div>
-          <div class="ph-stat"><b>8</b><span>🎙️ 전문위원</span></div>
+        <div class="qh-cta-col">
+          <div class="ph-stats">
+            <div class="ph-stat"><b>30</b><span>등록 매니저</span></div>
+            <div class="ph-stat"><b>10</b><span>🏆 프로</span></div>
+            <div class="ph-stat"><b>12</b><span>세미</span></div>
+            <div class="ph-stat"><b>8</b><span>🎙️ 전문위원</span></div>
+          </div>
+          <button type="button" class="btn btn-gold qh-apply-btn" id="quantHeroApplyBtn" onclick="openQuantApply()" aria-haspopup="dialog" aria-controls="quantApplyModal">🏆 퀀트 매니저 선발 대회 참여하기</button>
         </div>
       </div>
 
