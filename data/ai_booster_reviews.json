@@ -1,7 +1,7 @@
 {
   "schema": "redma_ai_booster_reviews_v1",
   "app": "레드마 AI",
-  "generated_at": "2026-12-26 11:25",
+  "generated_at": "2026-12-26 11:49",
   "bet_unit": 10000,
   "review_time": "18:31",
   "badge_rule": {
@@ -15,7 +15,7 @@
     "picks_csv": "work_redma_analyzer/redma_picks_20261225.csv",
     "results_cache": "work_redma_analyzer/cache/results/*.json (실제 1~3착 보강, 선택)",
     "confirmed_odds": "odds_cache/confirmed_odds.json — 한국마사회 공식 경주성적 상세(race.kra.co.kr) '배당률' 표의 확정 배당률(단승식·복승식·쌍승식·삼복승식)",
-    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 2/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 1경주 10,000원 고정 베팅 · 적중 시 확정 우승 배당(winOdds)으로 정산. 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 3/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
   },
   "cumulative": {
     "days": 60,
@@ -118,15 +118,15 @@
         "net_profit": 0
       },
       "all": {
-        "races": 2,
+        "races": 3,
         "hits": 1,
-        "hit_rate_pct": 50.0,
+        "hit_rate_pct": 33.33,
         "top3_cover_hits": 1,
-        "top3_cover_pct": 50.0,
-        "stake": 20000,
+        "top3_cover_pct": 33.33,
+        "stake": 30000,
         "return": 18000,
-        "roi_pct": 90.0,
-        "net_profit": -2000
+        "roi_pct": 60.0,
+        "net_profit": -12000
       },
       "core4": [
         {
@@ -230,7 +230,7 @@
           "status": "pending"
         }
       ],
-      "takeaway": "실시간 반영 중 — 확정 2/17경주 · 핵심 4경주 0/4 완료: 단승 픽 0/0 · 쌍승 픽 0/0 · 복승 픽 0/0 · 삼복승 픽 0/0 · 환수율 —",
+      "takeaway": "실시간 반영 중 — 확정 3/17경주 · 핵심 4경주 0/4 완료: 단승 픽 0/0 · 쌍승 픽 0/0 · 복승 픽 0/0 · 삼복승 픽 0/0 · 환수율 —",
       "delta": {
         "hit_rate_pp": null,
         "roi_pp": null,
@@ -263,28 +263,28 @@
       },
       "all_badge_counts": {
         "races": 17,
-        "races_with_top3": 2,
+        "races_with_top3": 3,
         "dan": {
           "hits": 1,
-          "decided": 2
+          "decided": 3
         },
         "ssang": {
           "hits": 0,
-          "decided": 2
+          "decided": 3
         },
         "bok": {
           "hits": 0,
-          "decided": 2
+          "decided": 3
         },
         "sam": {
           "hits": 0,
-          "decided": 2
+          "decided": 3
         }
       },
-      "live_updated_at": "2026-12-26 11:25 KST",
-      "races_completed": 2,
+      "live_updated_at": "2026-12-26 11:49 KST",
+      "races_completed": 3,
       "core4_completed": 0,
-      "note_tail": "2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 2/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+      "note_tail": "2026-12-26 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 3/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
     },
     {
       "date": "20261225",
