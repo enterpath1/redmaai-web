@@ -6187,6 +6187,10 @@ body.sk-lock{overflow:hidden}
               </table>
             </div>
             <div class="ls-foot"><span id="lsFoot"></span></div>
+            <div class="ls-navwrap" id="lsNavWrap">
+              <button type="button" class="ls-nav ls-prev" id="lsPrev" aria-label="이전 경주" title="이전 경주 (←)" disabled onclick="loungeStatsStep(-1)"><span class="ls-nav-ico" aria-hidden="true">◀</span><em class="ls-nav-t">이전 경주</em></button>
+              <button type="button" class="ls-nav ls-next" id="lsNext" aria-label="다음 경주" title="다음 경주 (→)" onclick="loungeStatsStep(1)"><em class="ls-nav-t">다음 경주</em><span class="ls-nav-ico" aria-hidden="true">▶</span></button>
+            </div>
           </div>
 <!-- LOUNGE_STATS_HTML_END -->
         </aside>
@@ -20365,6 +20369,7 @@ main.site-main{padding-top:8px}
   --ls-s1:#FCD34D; --ls-s2:#FF7A8F; --ls-s3:#F5B942; --ls-s4:#60A5FA; --ls-s5:#A78BFA;
   --ls-pz1:#FF6B81; --ls-pz2:#F5B942; --ls-pz3:#60A5FA;
   --ls-medal1:#F5B942; --ls-medal2:#CBD5E1; --ls-medal3:#D08A5B;
+  --ls-nav-line:rgba(148,163,184,.42);
   position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;min-width:0;
   background:linear-gradient(180deg,rgba(245,185,66,.05) 0%,rgba(245,185,66,0) 110px),var(--panel);
   color:var(--ls-ink);
@@ -20378,6 +20383,7 @@ main.site-main{padding-top:8px}
   --ls-s1:#B45309; --ls-s2:#BE123C; --ls-s3:#92400E; --ls-s4:#1D4ED8; --ls-s5:#6D28D9;
   --ls-pz1:#BE123C; --ls-pz2:#B45309; --ls-pz3:#1D4ED8;
   --ls-medal1:#B45309; --ls-medal2:#64748B; --ls-medal3:#C2410C;
+  --ls-nav-line:rgba(15,23,42,.28);
   background:linear-gradient(180deg,rgba(180,83,9,.05) 0%,rgba(180,83,9,0) 110px),var(--panel);
 }
 
@@ -20424,10 +20430,10 @@ main.site-main{padding-top:8px}
 .ls-pz-sep{font-style:normal;color:var(--ls-dim);opacity:.55;margin:0 7px}
 
 /* 표 */
-.ls-table-wrap{flex:1 1 auto;min-height:0;margin:8px 12px 0;border:1px solid var(--ls-line);border-radius:11px;overflow:auto;background:var(--ls-frame);-webkit-overflow-scrolling:touch}
+.ls-table-wrap{flex:1 1 auto;min-height:0;margin:8px 39px 0;border:1px solid var(--ls-line);border-radius:11px;overflow:auto;background:var(--ls-frame);-webkit-overflow-scrolling:touch}
 .ls-table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
-.ls-c-no{width:46px}.ls-c-name{width:auto}.ls-c-tr{width:46px}.ls-c-jk{width:92px}
-.ls-c-sym{width:34px}.ls-c-pop{width:150px}.ls-c-sc{width:58px}
+.ls-c-no{width:42px}.ls-c-name{width:auto}.ls-c-tr{width:46px}.ls-c-jk{width:92px}
+.ls-c-sym{width:32px}.ls-c-pop{width:132px}.ls-c-sc{width:52px}
 
 .ls-table thead th{padding:0 4px;text-align:center;vertical-align:middle;font-weight:800;color:var(--ls-muted);background:var(--ls-thead);border-bottom:1px solid var(--ls-line);font-size:12px;letter-spacing:.01em;white-space:nowrap}
 .ls-table thead tr.ls-hg th{height:26px;font-size:11.5px;font-weight:900;color:var(--ls-muted)}
@@ -20509,6 +20515,18 @@ tr.ls-cancel td{opacity:.55}
 .ls-foot{flex:0 0 auto;padding:7px 16px 9px;font-size:11px;line-height:1.4;color:var(--ls-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls-foot b{color:var(--ls-muted);font-weight:800}
 
+/* 좌우 경주 넘김 화살표 — 예상지(.psl-arrow)와 같은 ◀ ▶ 톤, 카드 좌우 가장자리 */
+.ls-navwrap{display:contents}
+.ls-nav{position:absolute;top:50%;z-index:4;transform:translateY(-50%);appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:30px;height:84px;padding:0;border:1px solid var(--ls-nav-line);border-radius:10px;background:var(--panel);color:var(--ls-ink);font-family:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;touch-action:manipulation;transition:background .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease}
+.ls-nav.ls-prev{left:5px}
+.ls-nav.ls-next{right:5px}
+.ls-nav:hover:not(:disabled){background:var(--ls-ink);color:var(--panel);border-color:var(--ls-ink)}
+.ls-nav:active:not(:disabled){transform:translateY(-50%) translateY(1px)}
+.ls-nav:disabled{opacity:.28;cursor:default}
+.ls-nav:focus-visible{outline:2px solid var(--ls-medal1);outline-offset:2px}
+.ls-nav-ico{display:block;line-height:1}
+.ls-nav-t{display:none;font-style:normal;line-height:1}
+
 /* 모바일(<768px): 통계 예상 열었을 때만 무대를 채팅 위에 표시 · 표는 가로 스크롤 */
 @media (max-width:767px){
   #view-talk.lounge-stats-on .talk-layout > .lounge-main-stage{display:block;min-height:0;position:relative}
@@ -20523,10 +20541,15 @@ tr.ls-cancel td{opacity:.55}
   .ls-prize{padding:7px 12px 0}
   .ls-table-wrap{margin:8px 8px 0;overflow-x:auto;overflow-y:hidden}
   .ls-table{min-width:836px}
-  .ls-foot{padding:6px 12px 9px}
+  .ls-foot{padding:6px 12px 7px}
+  .ls-navwrap{display:flex;align-items:center;gap:8px;padding:0 12px 11px;flex:0 0 auto}
+  .ls-nav{position:static;top:auto;transform:none;flex:1 1 0;width:auto;height:42px;border-radius:10px;background:var(--ls-chip);font-size:14px}
+  .ls-nav:hover:not(:disabled){background:var(--ls-chip);color:var(--ls-ink);border-color:var(--ls-nav-line)}
+  .ls-nav:active:not(:disabled){transform:translateY(1px);background:var(--ls-chip);color:var(--ls-ink)}
+  .ls-nav-t{display:inline}
 }
 @media (prefers-reduced-motion:reduce){
-  .lounge-stats-btn,.ls-chip,.ls-close{transition:none}
+  .lounge-stats-btn,.ls-chip,.ls-close,.ls-nav{transition:none}
 }
 </style>
 <!-- LOUNGE_STATS_STYLE_END -->
@@ -20852,10 +20875,46 @@ function toggleLoungeMax(ev){
       out.push('<button type="button" role="tab" class="ls-chip' + (on ? ' is-active' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '" data-k="' + esc(r.key) + '" title="' + esc(r.meet + ' ' + r.rc + 'R · ' + (r.time || '') + ' · ' + ((r.conds && r.conds[0]) || '')) + '" onclick="loungeStatsSelect(\'' + esc(r.key) + '\')">' + r.rc + 'R</button>');
     });
     host.innerHTML = out.join('');
-    var act = host.querySelector('.ls-chip.is-active');
-    if(act && host.scrollWidth > host.clientWidth){
-      try{ act.scrollIntoView({block:'nearest', inline:'nearest'}); }catch(e){}
+    syncChipScroll();
+  }
+
+  /* 활성 칩이 칩 줄 밖이면 칩 줄만 가로로 스크롤 (창 세로 스크롤은 절대 건드리지 않음) */
+  function syncChipScroll(){
+    var host = $('lsChips'); if(!host) return;
+    var act = host.querySelector('.ls-chip.is-active'); if(!act) return;
+    if(host.scrollWidth <= host.clientWidth + 1) return;
+    var ar = act.getBoundingClientRect(), hr = host.getBoundingClientRect(), pad = 10;
+    if(ar.left < hr.left + pad){ host.scrollLeft += (ar.left - hr.left - pad); }
+    else if(ar.right > hr.right - pad){ host.scrollLeft += (ar.right - hr.right + pad); }
+  }
+
+  /* ---- 경주 순서(서울 1R → … → 서울 10R → 부경 1R → … → 부경 7R) 좌우 넘김 ---- */
+  function curIdx(){
+    for(var i = 0; i < DATA.races.length; i++){ if(DATA.races[i].key === state.key) return i; }
+    return 0;
+  }
+  function updateNav(){
+    var i = curIdx(), n = DATA.races.length;
+    var prev = $('lsPrev'), next = $('lsNext');
+    if(prev){
+      var p = DATA.races[i - 1];
+      prev.disabled = (i <= 0);
+      prev.setAttribute('aria-disabled', (i <= 0) ? 'true' : 'false');
+      prev.title = p ? ('이전 경주 · ' + p.meet + ' ' + p.rc + 'R (←)') : '첫 경주';
     }
+    if(next){
+      var nx = DATA.races[i + 1];
+      next.disabled = (i >= n - 1);
+      next.setAttribute('aria-disabled', (i >= n - 1) ? 'true' : 'false');
+      next.title = nx ? ('다음 경주 · ' + nx.meet + ' ' + nx.rc + 'R (→)') : '마지막 경주';
+    }
+  }
+  function step(d){
+    var i = curIdx(), n = DATA.races.length, j = i + d;
+    if(j < 0 || j >= n) return false;
+    state.key = DATA.races[j].key;
+    render();
+    return true;
   }
 
   function theadHtml(){
@@ -20989,6 +21048,7 @@ function toggleLoungeMax(ev){
       : '<b>자료</b> · 레드마 컨센서스 2026.12.27 실데이터(집계 ' + esc(r.m || '—') + '곳) · 경감원전문위원·예상지종합 원본 수치 없음(—) · 인기도 칸은 합의율(상위 5두 포함 비율) · 점수는 컨센서스 점수';
 
     renderChips();
+    updateNav();
   }
 
   /* ---- 열기 / 닫기 ---- */
@@ -21017,9 +21077,27 @@ function toggleLoungeMax(ev){
   }
 
   window.loungeStatsSelect = function(k){ if(!BYKEY[k]) return; state.key = k; render(); };
+  window.loungeStatsStep = function(d){ if(!state.open) return; step(Number(d) < 0 ? -1 : 1); };
   window.toggleLoungeStats = function(ev){ if(ev && ev.stopPropagation) ev.stopPropagation(); setOpen(!state.open); };
   window.openLoungeStats = function(){ setOpen(true); };
   window.closeLoungeStats = function(){ setOpen(false); };
+
+  /* 키보드 ← → — 통계 예상이 열려 있고 입력칸·팝업이 없을 때만 경주 넘김 (예상지와 같은 규칙) */
+  document.addEventListener('keydown', function(e){
+    if(!state.open) return;
+    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var v = $('view-talk');
+    if(!v || !v.classList.contains('active')) return;
+    var t = e.target;
+    if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if(document.body && document.body.style.overflow === 'hidden') return;
+    if(document.querySelector('.modal.open, .promo-modal.open')) return;
+    var wrap = (t && t.closest) ? t.closest('.ls-table-wrap') : null;
+    if(wrap && wrap.scrollWidth > wrap.clientWidth + 4) return;   /* 표 가로 스크롤에 양보 */
+    e.preventDefault();
+    step(e.key === 'ArrowLeft' ? -1 : 1);
+  });
 
   /* 다른 탭으로 가면 통계 예상 닫기 · 라운지 탭을 새로 열면 기본(RA 로고 인트로)으로 */
   if(typeof window.goView === 'function'){
