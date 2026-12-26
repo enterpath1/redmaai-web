@@ -5581,6 +5581,39 @@ body.sk-lock{overflow:hidden}
   .sk-actions .btn{flex:1 1 auto}
 }
 </style>
+<style id="redgameStyle">
+/* ===== 레드겜 (GAME ZONE) — 7번째 대메뉴 (2026-12-27) ===== */
+.rg-hero{align-items:center}
+.rg-hero-side{position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rg-status{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 8px;border-radius:999px;border:1px solid rgba(245,185,66,.42);background:rgba(245,185,66,.12);color:var(--gold-2);font-size:14.5px;font-weight:800;letter-spacing:.01em;line-height:1.2;white-space:nowrap}
+[data-theme="light"] .rg-status{border-color:rgba(146,64,14,.42);background:#FEF3C7;color:#7C4A00}
+.rg-status-dot{width:8px;height:8px;border-radius:50%;background:var(--gold-2);flex:0 0 auto}
+[data-theme="light"] .rg-status-dot{background:#B45309}
+.rg-sec-sub{font-size:14.5px;font-weight:700;color:var(--dim);letter-spacing:.01em;white-space:nowrap}
+.rg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:0}
+.rg-card{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:stretch;width:100%;min-height:236px;padding:22px 22px 20px;border-radius:16px;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;background:linear-gradient(180deg,#172136 0%,#111A2C 100%);border:1px solid rgba(148,163,184,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40);transition:transform .15s ease,border-color .15s ease}
+.rg-card:hover{transform:translateY(-2px);border-color:rgba(148,163,184,.58)}
+.rg-card:active{transform:translateY(0)}
+.rg-card:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+[data-theme="light"] .rg-card{background:linear-gradient(180deg,#FFFFFF 0%,#F2F5FA 100%);border-color:rgba(15,23,42,.20);box-shadow:inset 0 1px 0 #FFFFFF, inset 0 -2px 0 rgba(15,23,42,.08), 0 3px 0 rgba(15,23,42,.15), 0 5px 8px rgba(15,23,42,.10)}
+[data-theme="light"] .rg-card:hover{border-color:rgba(15,23,42,.42)}
+.rg-card-top{display:flex;align-items:flex-start;justify-content:space-between;width:100%;gap:10px}
+.rg-ico{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:15px;font-size:28px;line-height:1;background:#0B1220;border:1px solid rgba(148,163,184,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 2px 0 rgba(3,6,12,.85)}
+[data-theme="light"] .rg-ico{background:#EEF2F7;border-color:rgba(15,23,42,.18);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.14)}
+.rg-soon{display:inline-flex;align-items:center;padding:4px 11px 5px;border-radius:999px;font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap;letter-spacing:0;border:1px solid rgba(148,163,184,.34);background:rgba(148,163,184,.12);color:var(--muted)}
+[data-theme="light"] .rg-soon{background:#EEF2F7;border-color:rgba(15,23,42,.18);color:#475569}
+.rg-card h3{margin:16px 0 0;font-size:21px;font-weight:900;letter-spacing:-.01em;line-height:1.3;color:var(--text);word-break:keep-all}
+.rg-card p{margin:7px 0 0;font-size:15px;font-weight:600;line-height:1.55;color:var(--muted);word-break:keep-all}
+.rg-card-foot{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:16px;font-size:14px;font-weight:800;color:var(--dim);letter-spacing:.01em}
+[data-theme="light"] .rg-card-foot{color:#5C6B80}
+.rg-card:hover .rg-card-foot{color:var(--gold-2)}
+.rg-grid + .rules-note{margin-top:14px}
+@media (max-width:760px){
+  .rg-grid{grid-template-columns:1fr;gap:12px}
+  .rg-card{min-height:0;padding:18px 18px 16px}
+  .rg-card h3{font-size:19.5px}
+}
+</style>
 </head>
 <body>
 
@@ -5607,6 +5640,7 @@ body.sk-lock{overflow:hidden}
         <button class="nav-btn" data-view="live" onclick="goView('live')">예상지</button>
         <button class="nav-btn" data-view="ranking" onclick="goView('ranking')">분석 랭킹</button>
         <button class="nav-btn" data-view="talk" onclick="goView('talk')">레드마 라운지</button>
+        <button class="nav-btn" data-view="redgame" onclick="goView('redgame')">레드겜</button>
       </nav>
       <div class="header-right">
         <button type="button" class="admin-btn auth-btn" id="authBtn" onclick="openAuth()">👤 로그인 / 회원가입</button>
@@ -6269,6 +6303,48 @@ body.sk-lock{overflow:hidden}
       </div>
       <div class="lounge-max-backdrop" id="loungeMaxBackdrop" hidden></div>
     </section>
+
+    <!-- ============ VIEW: 레드겜 (GAME ZONE · 7번째 대메뉴) ============ -->
+    <section class="view" id="view-redgame" aria-labelledby="redgameTitle">
+      <div class="page-hero rg-hero">
+        <div style="position:relative;z-index:1">
+          <div class="eyebrow">GAME ZONE</div>
+          <h2 id="redgameTitle">레드겜</h2>
+          <p>경주 사이 쉬는 시간, 가볍게 즐기는 레드마 미니게임</p>
+        </div>
+        <div class="rg-hero-side">
+          <span class="rg-status"><span class="rg-status-dot" aria-hidden="true"></span>오픈 준비 중</span>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">🎮 레드마 미니게임</div>
+        <span class="rg-sec-sub">세 가지 게임 순차 오픈 예정</span>
+      </div>
+
+      <div class="rg-grid" id="redgameGrid">
+        <button type="button" class="rg-card" data-game="puzzle" onclick="demoToast('곧 오픈 예정입니다.')" aria-label="경마 낱말 퍼즐 — 준비 중">
+          <span class="rg-card-top"><span class="rg-ico" aria-hidden="true">🧩</span><span class="rg-soon">준비 중</span></span>
+          <h3>경마 낱말 퍼즐</h3>
+          <p>경마 용어와 마명을 가로세로 칸에 채워 넣는 한글 낱말 퍼즐입니다.</p>
+          <span class="rg-card-foot">곧 오픈 예정 <span aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="rg-card" data-game="challenge" onclick="demoToast('곧 오픈 예정입니다.')" aria-label="단승 예측 챌린지 — 준비 중">
+          <span class="rg-card-top"><span class="rg-ico" aria-hidden="true">🎯</span><span class="rg-soon">준비 중</span></span>
+          <h3>단승 예측 챌린지</h3>
+          <p>경주마다 우승할 말 한 마리를 골라 맞혀 보는 가벼운 예측 챌린지입니다.</p>
+          <span class="rg-card-foot">곧 오픈 예정 <span aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="rg-card" data-game="quiz" onclick="demoToast('곧 오픈 예정입니다.')" aria-label="기수·마명 스피드 퀴즈 — 준비 중">
+          <span class="rg-card-top"><span class="rg-ico" aria-hidden="true">⚡</span><span class="rg-soon">준비 중</span></span>
+          <h3>기수·마명 스피드 퀴즈</h3>
+          <p>주어진 힌트만 보고 기수와 마명을 얼마나 빨리 떠올리는지 겨루는 퀴즈입니다.</p>
+          <span class="rg-card-foot">곧 오픈 예정 <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+
+      <div class="rules-note">※ 레드겜은 경주 사이 쉬는 시간에 가볍게 즐기는 레드마 미니게임 공간입니다. 게임 점수는 경주 픽·순위·구독과 무관한 오락용이며, 지금은 모든 게임이 오픈 준비 중입니다.</div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -6281,7 +6357,7 @@ body.sk-lock{overflow:hidden}
             <span class="brand-sub">레이스픽 전문</span>
           </span>
         </button>
-        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · JRA AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지.</p>
+        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · JRA AI · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지 · 레드겜.</p>
         <div class="f-tags"><span class="badge b-data">⚡ AI 전개 분석</span><span class="badge b-gray">4경주 기준</span></div>
       </div>
       <div class="f-col">
@@ -6292,6 +6368,7 @@ body.sk-lock{overflow:hidden}
         <button class="f-link" onclick="goView('live')">예상지</button>
         <button class="f-link" onclick="goView('ranking')">분석 랭킹</button>
         <button class="f-link" onclick="goView('talk')">레드마 라운지</button>
+        <button class="f-link" onclick="goView('redgame')">레드겜</button>
       </div>
       <div class="f-col">
         <h5>이용 안내</h5>
@@ -8554,7 +8631,7 @@ function demoToast(msg){
 }
 
 /* ---------- global view routing ---------- */
-const VIEWS = ['redma','quant','expert','japan','live','ranking','talk'];
+const VIEWS = ['redma','quant','expert','japan','live','ranking','talk','redgame'];
 let currentView = 'redma';
 
 function refreshSite(){ try{ sessionStorage.setItem('redma_intro_replay','1'); }catch(e){} window.location.href = location.pathname + location.search; }
@@ -18076,7 +18153,7 @@ async function quantApplySubmit(ev){
   } catch (e) {}
 
   /* ---------- 위임 클릭 수집: 상단 메뉴 6개 · 구독/무료체험 버튼 ---------- */
-  var VIEW_MENU = { redma: 'menu.redma', quant: 'menu.quant', japan: 'menu.jp', live: 'menu.paper', talk: 'menu.talk', ranking: 'menu.rank' };
+  var VIEW_MENU = { redma: 'menu.redma', quant: 'menu.quant', japan: 'menu.jp', live: 'menu.paper', talk: 'menu.talk', ranking: 'menu.rank', redgame: 'menu.redgame' };
   document.addEventListener('click', function (e) {
     try {
       var t = e.target;
