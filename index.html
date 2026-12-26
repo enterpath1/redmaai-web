@@ -5986,6 +5986,128 @@ body.sk-lock{overflow:hidden}
 @media (max-width:540px){.ops-pts-grid,.ops-pts-ledger{padding:12px}.ops-pts-sel-bal strong{font-size:24px}}
 </style>
 <!-- REDMA_POINTS_PHASE1_STYLE_END -->
+<style id="megaNavStyle">
+/* ===== 🧭 전 사이트 전체 가로 메가메뉴 바(PC) + 썸넘 편한 모바일 아코디언 드로어 (2026-12-27) =====
+   · PC(≥1024px · hover:hover · pointer:fine): #siteNav 7개 탭 호버 → 7탭 바로 아래 전체 가로 바가 내려온다.
+     각 열은 위 탭과 1:1 정렬, 실제 하위 항목이 있는 탭만 채우고 나머지는 깔끔히 비운다.
+   · 모바일(<1024px 또는 hover:none): 바 없이 ☰ 메뉴(#hdrMenuPop) 안 아코디언(탭 영역 ≥44px).
+   · 빛 번짐(glow) 없음 — 아래 끝선만 다크 #D4AF37 / 라이트 슬레이트 헤어라인. */
+.mega-bar{display:none}
+.mob-nav-acc{display:flex;flex-direction:column;gap:1px}
+.mob-nav-sep{display:none}
+
+@keyframes megaBarDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  .mob-nav-acc,.mob-nav-sep{display:none !important}
+  .site-nav .nav-btn{position:relative}
+  .site-nav .nav-btn.mega-hot::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:#D4AF37;pointer-events:none}
+  [data-theme="light"] .site-nav .nav-btn.mega-hot::after{background:#B45309}
+  .mega-bar{
+    display:block;position:fixed;left:0;right:0;top:0;z-index:59;
+    visibility:hidden;opacity:0;pointer-events:none;
+    --mg-bg1:#0E1626;--mg-bg2:#0A101C;--mg-line:rgba(148,163,184,.16);--mg-ink:#C7D2E2;--mg-hi:#FFFFFF;
+    --mg-muted:#8291A8;--mg-gold:#D4AF37;--mg-gold-2:#FCD34D;--mg-hover:rgba(212,175,55,.13);
+    background:linear-gradient(180deg,var(--mg-bg1) 0%,var(--mg-bg2) 100%);
+    border-top:1px solid rgba(148,163,184,.14);
+    border-bottom:2px solid #D4AF37;
+    box-shadow:0 12px 26px rgba(0,0,0,.42);
+    box-sizing:border-box;
+  }
+  .mega-bar.open{visibility:visible;opacity:1;pointer-events:auto;animation:megaBarDrop .16s ease-out}
+  [data-theme="light"] .mega-bar{
+    --mg-bg1:#FFFFFF;--mg-bg2:#F8FAFC;--mg-line:#E2E8F0;--mg-ink:#334155;--mg-hi:#0F172A;
+    --mg-muted:#64748B;--mg-gold:#B45309;--mg-gold-2:#92400E;--mg-hover:#FEF3C7;
+    border-top:1px solid rgba(15,23,42,.12);
+    border-bottom:1px solid #CBD5E1;
+    box-shadow:0 12px 24px rgba(15,23,42,.14);
+  }
+  .mega-inner{max-width:var(--hdr-inner-max,1320px);margin:0 auto;padding:0 24px;box-sizing:border-box}
+  .mega-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;min-height:158px}
+  .mega-col{padding:15px 16px 17px 18px;border-left:1px solid var(--mg-line);min-width:0;display:flex;flex-direction:column;box-sizing:border-box}
+  .mega-col:first-child{border-left:none;padding-left:4px}
+  .mega-col-blank{pointer-events:none}
+  .mega-col-head{display:flex;align-items:baseline;gap:7px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--mg-line);white-space:nowrap;overflow:hidden}
+  .mega-col-t{font-size:16px;font-weight:900;color:var(--mg-hi);letter-spacing:.01em}
+  .mega-col.is-hot .mega-col-t{color:var(--mg-gold-2)}
+  .mega-col-body{display:flex;flex-direction:column;gap:2px}
+  .mega-item{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--mg-ink);font-family:inherit;font-size:15.5px;font-weight:700;line-height:1.25;letter-spacing:0;text-align:left;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .12s ease,color .12s ease}
+  .mega-item:hover,.mega-item:focus-visible{background:var(--mg-hover);color:var(--mg-gold-2)}
+  .mega-item:focus-visible{outline:2px solid var(--mg-gold);outline-offset:-2px}
+  /* 레드겜 — 모형과 같은 골드 테두리 강조 열 */
+  .mega-col-game{padding:13px 12px 13px 16px}
+  .mega-game-box{border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:11px 10px 8px;background:rgba(212,175,55,.045);display:flex;flex-direction:column;gap:1px;min-height:130px;box-sizing:border-box}
+  [data-theme="light"] .mega-game-box{border-color:rgba(180,83,9,.42);background:#FFFBEB}
+  .mega-col.is-hot .mega-game-box{border-color:rgba(252,211,77,.85)}
+  [data-theme="light"] .mega-col.is-hot .mega-game-box{border-color:#B45309}
+  .mega-game-head{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;padding:0 2px 7px;border-bottom:1px solid rgba(212,175,55,.28);white-space:nowrap;overflow:hidden}
+  .mega-game-en{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--mg-gold)}
+  .mega-game-state{margin-left:auto;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid rgba(212,175,55,.45);color:var(--mg-gold-2);white-space:nowrap}
+  [data-theme="light"] .mega-game-state{color:#92400E;border-color:rgba(180,83,9,.35);background:#FEF3C7}
+  .mega-col-game.is-admin .mega-game-state{color:#4ADE80;border-color:rgba(74,222,128,.5)}
+  [data-theme="light"] .mega-col-game.is-admin .mega-game-state{color:#15803D;border-color:rgba(21,128,61,.4);background:#DCFCE7}
+  .mega-game-item{min-height:34px;padding:5px 8px;font-size:15px}
+  .mega-num{font-size:12.5px;font-weight:900;color:var(--mg-gold);font-variant-numeric:tabular-nums;letter-spacing:.02em;flex:0 0 auto;min-width:19px}
+  .mega-game-item.is-soon{color:var(--mg-muted)}
+  .mega-game-item.is-soon .mega-glabel{font-weight:600}
+  .mega-game-item.is-open-game.is-locked .mega-glabel{opacity:.62}
+  .mega-lock{font-size:12px;margin-left:auto;flex:0 0 auto}
+  .mega-lock[hidden]{display:none}
+}
+/* 1024~1179px: 헤더가 두 줄로 접히는 폭 — 열 안쪽 여백·글씨를 살짝 줄여 7열이 겹치지 않게 */
+@media (min-width:1024px) and (max-width:1279px) and (hover:hover) and (pointer:fine){
+  .mega-col{padding:14px 12px 15px 13px}
+  .mega-col:first-child{padding-left:2px}
+  .mega-col-t{font-size:15px}
+  .mega-item{font-size:14.5px;padding:8px 8px;min-height:36px}
+  .mega-col-game{padding:12px 10px 12px 12px}
+  .mega-game-box{padding:10px 8px 8px}
+  .mega-game-head{gap:5px}
+  .mega-game-en{font-size:9px;letter-spacing:.08em}
+  .mega-game-state{font-size:10.5px;padding:1px 6px}
+  .mega-game-item{font-size:14px;padding:5px 6px}
+  .mega-num{font-size:12px;min-width:17px}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
+  .mega-bar.open{animation:none}
+}
+
+/* ---------- 모바일(또는 터치 기기): ☰ 메뉴 안 아코디언 ---------- */
+@media (max-width:1023px), (hover:none){
+  .site-header .hdr-menu-pop#hdrMenuPop{
+    width:min(360px,calc(100vw - 16px));
+    max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding:6px;box-sizing:border-box;
+  }
+  .hdr-menu-pop .mob-nav-sep{display:block}
+  .mob-nav-acc .macc{display:flex;flex-direction:column}
+  .mob-nav-acc .macc-head{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#EAF0FA;font-family:inherit;font-size:16px;font-weight:800;line-height:1.25;letter-spacing:.01em;text-align:left;cursor:pointer;box-shadow:none;transition:background-color .12s ease,border-color .12s ease}
+  .mob-nav-acc .macc-head:active{background:rgba(245,185,66,.14)}
+  .mob-nav-acc .macc-head[aria-expanded="true"]{background:rgba(245,185,66,.14);border-color:rgba(245,185,66,.42);color:#FCD34D}
+  .mob-nav-acc .macc-chev{font-size:13px;line-height:1;opacity:.85;transition:transform .15s ease;flex:0 0 auto}
+  .mob-nav-acc .macc-head[aria-expanded="true"] .macc-chev{transform:rotate(180deg)}
+  .mob-nav-acc .macc-arrow{font-size:19px;line-height:1;opacity:.55;flex:0 0 auto}
+  .mob-nav-acc .macc-panel{display:flex;flex-direction:column;gap:1px;padding:1px 2px 6px 10px;margin-left:6px;border-left:2px solid rgba(245,185,66,.28)}
+  .mob-nav-acc .macc-panel[hidden]{display:none}
+  .mob-nav-acc .macc-item{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#CBD5E1;font-family:inherit;font-size:15.5px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer;box-shadow:none}
+  .mob-nav-acc .macc-item:active{background:rgba(245,185,66,.14);color:#FCD34D}
+  .mob-nav-acc .macc-game-note{padding:8px 12px 4px;font-size:13px;font-weight:800;color:#FCA5A5}
+  .mob-nav-acc .macc-game-note[hidden]{display:none}
+  .mob-nav-acc .mega-lock[hidden]{display:none}
+  .mob-nav-acc .mega-num{font-size:12.5px;font-weight:900;color:#F5B942;font-variant-numeric:tabular-nums;min-width:19px;flex:0 0 auto}
+  .mob-nav-acc .mega-lock{font-size:12px;margin-left:auto;flex:0 0 auto}
+  .site-header .hdr-menu-pop .hdr-menu-item{min-height:46px}
+  html.hdr-menu-open #rcaiRoot{visibility:hidden;pointer-events:none}
+  [data-theme="light"] .mob-nav-acc .macc-head{color:#0F172A}
+  [data-theme="light"] .mob-nav-acc .macc-head[aria-expanded="true"]{background:#FEF3C7;border-color:rgba(180,83,9,.3);color:#92400E}
+  [data-theme="light"] .mob-nav-acc .macc-panel{border-left-color:rgba(180,83,9,.25)}
+  [data-theme="light"] .mob-nav-acc .macc-item{color:#334155}
+  [data-theme="light"] .mob-nav-acc .macc-item:active{background:#FEF3C7;color:#92400E}
+  [data-theme="light"] .mob-nav-acc .macc-game-note{color:#B91C1C}
+  [data-theme="light"] .mob-nav-acc .mega-num{color:#B45309}
+}
+</style>
 </head>
 <body>
 
@@ -6020,6 +6142,9 @@ body.sk-lock{overflow:hidden}
         <div class="hdr-menu-wrap">
           <button type="button" class="hdr-menu-btn" id="hdrMenuBtn" onclick="toggleHdrMenu(event)" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="hdrMenuPop" title="메뉴"><span aria-hidden="true">☰</span></button>
           <div class="hdr-menu-pop" id="hdrMenuPop" role="menu" aria-label="사이트 메뉴" hidden>
+            <!-- 📱 모바일 아코디언 메뉴 (megaNavScript 가 채운다 · PC에서는 숨김) -->
+            <div class="mob-nav-acc" id="mobNavAcc"></div>
+            <div class="hdr-menu-sep mob-nav-sep" role="separator"></div>
             <!-- 👤 마이페이지(2026-12-25): 로그인 상태일 때만 맨 위에 표시 (supaUpdateHeaderBtn 에서 hidden 토글) -->
             <button type="button" class="hdr-menu-item" id="hdrMyPageItem" role="menuitem" onclick="hdrMenuMyPage()" hidden><span class="hm-ico" aria-hidden="true">👤</span><span>마이페이지</span></button>
             <div class="hdr-menu-sep" id="hdrMyPageSep" role="separator" hidden></div>
@@ -6031,6 +6156,9 @@ body.sk-lock{overflow:hidden}
         <!-- 상단 ADMIN 버튼 제거(2026-12-23 요청) — 하단 푸터의 '⚙ ADMIN 콘솔 열기' 사용 -->
       </div>
     </div>
+
+    <!-- 🧭 전체 가로 메가메뉴 바(PC) — JS(megaNavScript)가 7개 탭 열을 만든다 -->
+    <div class="mega-bar" id="megaBar" aria-label="전체 메뉴" aria-hidden="true"></div>
 
     <!-- 🌇 연말 배지: 아듀 2026 (고정 · 은은한 노을빛 반짝임 · 지우면 원상복구) -->
     <div id="adieu-2026-badge" class="adieu-2026-badge" role="img" aria-label="아듀 2026">
@@ -25773,5 +25901,424 @@ function opsOnOpen(){
 })();
 </script>
 
+<script id="megaNavScript">
+/* ===== 🧭 전 사이트 전체 가로 메가메뉴 바(PC) + 모바일 아코디언 (2026-12-27) =====
+   · PC(≥1024px · hover:hover · pointer:fine): #siteNav 탭에 마우스를 올리면 바로 아래 전체 가로 바가 내려온다.
+     200ms 유예 닫힘 · 호버 직후 탭 클릭은 그대로 이동(깜빡임 없음).
+   · 모바일: ☰ 메뉴 안 아코디언(≥44px 탭 영역).
+   · 실제 있는 하위 항목만 연결한다. 레드겜은 관리자만 열리고 그 외에는 "레드겜은 오픈 준비 중입니다." 안내. */
+(function(){
+  var NAV = [
+    { view:'redma', label:'레드마AI', title:'레드마 AI', en:'REDMA AI', items:[
+      { label:'오늘의 핵심 4경주', act:'core4' },
+      { label:'1일 무료 체험', act:'trial' }
+    ]},
+    { view:'japan', label:'JRA AI', title:'JRA AI', en:'JAPAN RACING', items:[] },
+    { view:'quant', label:'퀀트매니저', title:'퀀트매니저', en:'QUANT MANAGER', items:[
+      { label:'전체 매니저 랭킹', act:'quantAll' },
+      { label:'대회 참가 신청', act:'quantApply' }
+    ]},
+    { view:'live', label:'예상지', title:'예상지', en:'REDMA PAPER', items:[
+      { label:'교차경주', act:'paper:cross' },
+      { label:'서울', act:'paper:서울' },
+      { label:'부경', act:'paper:부경' },
+      { label:'전체', act:'paper:all' }
+    ]},
+    { view:'ranking', label:'분석 랭킹', title:'분석 랭킹', en:'ANALYSIS RANKING', items:[
+      { label:'전문위원 순', act:'rk:expert' },
+      { label:'정보 사이트 순', act:'rk:info' },
+      { label:'퀀트 매니저 순', act:'rk:quant' }
+    ]},
+    { view:'talk', label:'레드마 라운지', title:'레드마 라운지', en:'LIVE LOUNGE', items:[
+      { label:'KRA 룸', act:'talk:kra' },
+      { label:'JRA 룸', act:'talk:jra' },
+      { label:'통계 예상', act:'talk:stats' }
+    ]},
+    { view:'redgame', label:'레드겜', title:'레드겜', en:'RED GAME', game:true, items:[
+      { num:'01', label:'경마 낱말퍼즐', act:'game:crossword', open:true },
+      { num:'02', label:'레드마 사다리', act:'game:ladder', open:true },
+      { num:'03', label:'준비중', act:'game:soon' },
+      { num:'04', label:'준비중', act:'game:soon' },
+      { num:'05', label:'준비중', act:'game:soon' },
+      { num:'06', label:'준비중', act:'game:soon' }
+    ]}
+  ];
+
+  function isAdmin(){
+    try{ return !!(typeof SUPA !== 'undefined' && SUPA && SUPA.session && (SUPA.isAdmin === true || (SUPA.profile && SUPA.profile.role === 'admin'))); }catch(e){ return false; }
+  }
+  function syncAdminUi(){
+    var adm = isAdmin();
+    var col = document.getElementById('megaColGame');
+    if(col) col.classList.toggle('is-admin', adm);
+    var st = document.getElementById('megaGameState');
+    if(st) st.textContent = adm ? '2개 오픈' : '오픈 준비 중';
+    var note = document.getElementById('mobRedgameNote');
+    if(note) note.hidden = adm;
+    var locks = document.querySelectorAll('.mega-lock');
+    for(var i = 0; i < locks.length; i++) locks[i].hidden = adm;
+    var opens = document.querySelectorAll('[data-mega-open-game]');
+    for(var j = 0; j < opens.length; j++) opens[j].classList.toggle('is-locked', !adm);
+  }
+  window.megaSyncAdmin = syncAdminUi;
+
+  /* ---------- 실행 ---------- */
+  function activeView(v){ var el = document.getElementById('view-' + v); return !!(el && el.classList.contains('active')); }
+  function scrollToEl(el){
+    if(!el) return;
+    var hdr = document.querySelector('.site-header');
+    var off = (hdr ? hdr.getBoundingClientRect().height : 0) + 12;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function visibleRankCol(key){
+    var list = document.querySelectorAll('#view-ranking .rk-col[id^="rk-col-' + key + '"]');
+    for(var i = 0; i < list.length; i++){ if(list[i].offsetParent !== null) return list[i]; }
+    return list[0] || null;
+  }
+  function runAction(act){
+    if(!act) return;
+    var parts = String(act).split(':'), kind = parts[0], arg = parts[1] || '';
+    if(act === 'core4'){
+      goView('redma');
+      if(!activeView('redma')) return;
+      try{ if(typeof setTrack === 'function') setTrack('교차경주'); }catch(e){}
+      setTimeout(function(){ scrollToEl(document.getElementById('raceSecTitle') || document.getElementById('raceGrid')); }, 60);
+      return;
+    }
+    if(act === 'trial'){
+      goView('redma');
+      setTimeout(function(){ try{ startDailyFreeTrial('kr'); }catch(e){} }, 40);
+      return;
+    }
+    if(act === 'quantAll'){
+      goView('quant');
+      if(!activeView('quant')) return;
+      try{ if(typeof setQuantFilter === 'function') setQuantFilter('all'); }catch(e){}
+      setTimeout(function(){ scrollToEl(document.getElementById('quantSecTitle')); }, 60);
+      return;
+    }
+    if(act === 'quantApply'){ try{ openQuantApply(); }catch(e){} return; }
+    if(kind === 'paper'){
+      goView('live');
+      if(!activeView('live')) return;
+      setTimeout(function(){ try{ if(typeof window.paperMeet === 'function') window.paperMeet(arg); }catch(e){} }, 40);
+      return;
+    }
+    if(kind === 'rk'){
+      goView('ranking');
+      if(!activeView('ranking')) return;
+      setTimeout(function(){ scrollToEl(visibleRankCol(arg)); }, 60);
+      return;
+    }
+    if(kind === 'talk'){
+      goView('talk');
+      if(!activeView('talk')) return;
+      if(arg === 'kra' || arg === 'jra'){
+        setTimeout(function(){ try{ window.loungeSetRoom(arg); }catch(e){} }, 40);
+      } else if(arg === 'stats'){
+        setTimeout(function(){ try{ window.toggleLoungeStats(); }catch(e){} }, 220);
+      }
+      return;
+    }
+    if(kind === 'game'){
+      if(!isAdmin()){ demoToast('레드겜은 오픈 준비 중입니다.'); return; }
+      if(arg === 'crossword' || arg === 'ladder'){
+        goView('redgame');
+        if(!activeView('redgame')) return;
+        setTimeout(function(){
+          try{ if(arg === 'crossword') window.openRedgameCrossword(); else window.openRedgameLadder(); }catch(e){}
+        }, 40);
+        return;
+      }
+      demoToast('준비중인 게임입니다.');
+      return;
+    }
+  }
+
+  /* ---------- PC: 전체 가로 메가메뉴 바 ---------- */
+  var megaBar = document.getElementById('megaBar');
+  var navBtns = Array.prototype.slice.call(document.querySelectorAll('#siteNav .nav-btn'));
+  var hoverMq = (window.matchMedia) ? window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)') : null;
+  function canHoverMega(){ return !!(hoverMq && hoverMq.matches); }
+  var megaIsOpen = false, megaCloseTimer = null;
+
+  function buildMega(){
+    if(!megaBar) return;
+    var wrap = document.createElement('div'); wrap.className = 'mega-inner';
+    var grid = document.createElement('div'); grid.className = 'mega-grid'; grid.id = 'megaGrid';
+    NAV.forEach(function(g, i){
+      var col = document.createElement('div');
+      col.className = 'mega-col' + (g.game ? ' mega-col-game' : '') + (g.items.length ? '' : ' mega-col-blank');
+      col.setAttribute('data-col', String(i));
+      if(!g.items.length){ grid.appendChild(col); return; }
+      if(g.game){
+        col.id = 'megaColGame';
+        var box = document.createElement('div'); box.className = 'mega-game-box';
+        var bh = document.createElement('div'); bh.className = 'mega-game-head';
+        bh.innerHTML = '<span class="mega-col-t mega-game-t">' + g.label + '</span><span class="mega-game-en">' + g.en + '</span><span class="mega-game-state" id="megaGameState">오픈 준비 중</span>';
+        box.appendChild(bh);
+        g.items.forEach(function(it){
+          var b = document.createElement('button'); b.type = 'button';
+          b.className = 'mega-item mega-game-item ' + (it.open ? 'is-open-game' : 'is-soon');
+          b.setAttribute('data-act', it.act);
+          if(it.open) b.setAttribute('data-mega-open-game', '');
+          b.innerHTML = '<span class="mega-num">' + it.num + '</span><span class="mega-glabel">' + it.label + '</span>' + (it.open ? '<span class="mega-lock" aria-hidden="true" hidden>🔒</span>' : '');
+          box.appendChild(b);
+        });
+        col.appendChild(box);
+        grid.appendChild(col);
+        return;
+      }
+      var head = document.createElement('div'); head.className = 'mega-col-head';
+      head.innerHTML = '<span class="mega-col-t">' + g.title + '</span>';
+      col.appendChild(head);
+      var body = document.createElement('div'); body.className = 'mega-col-body';
+      g.items.forEach(function(it){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'mega-item';
+        b.setAttribute('data-act', it.act);
+        b.innerHTML = '<span class="mega-item-t">' + it.label + '</span>';
+        body.appendChild(b);
+      });
+      col.appendChild(body);
+      grid.appendChild(col);
+    });
+    wrap.appendChild(grid);
+    megaBar.appendChild(wrap);
+  }
+
+  function setHot(i){
+    if(!megaBar) return;
+    var cols = megaBar.querySelectorAll('.mega-col');
+    for(var k = 0; k < cols.length; k++) cols[k].classList.toggle('is-hot', Number(cols[k].getAttribute('data-col')) === i);
+    for(var b = 0; b < navBtns.length; b++) navBtns[b].classList.toggle('mega-hot', b === i);
+  }
+  function colNeed(col){
+    var cs, pad = 0;
+    try{ cs = getComputedStyle(col); pad = parseFloat(cs.paddingLeft || 0) + parseFloat(cs.paddingRight || 0); }catch(e){}
+    var best = 0;
+    (function walk(el, extra){
+      var kids = el.children || [];
+      for(var i = 0; i < kids.length; i++){
+        var ch = kids[i], cls = (typeof ch.className === 'string') ? ch.className : '';
+        if(cls.indexOf('mega-col-head') >= 0 || cls.indexOf('mega-game-head') >= 0 || cls.indexOf('mega-item') >= 0){
+          if(ch.scrollWidth + extra > best) best = ch.scrollWidth + extra;
+        } else {
+          var c2 = getComputedStyle(ch);
+          var add = (parseFloat(c2.paddingLeft || 0) + parseFloat(c2.paddingRight || 0) + parseFloat(c2.borderLeftWidth || 0) + parseFloat(c2.borderRightWidth || 0));
+          walk(ch, extra + add);
+        }
+      }
+    })(col, 0);
+    return Math.ceil(pad + best) + 2;
+  }
+  function layoutMega(){
+    if(!megaBar) return;
+    var inner = document.querySelector('.header-inner');
+    var grid = document.getElementById('megaGrid');
+    if(!inner || !grid) return;
+    megaBar.style.top = Math.max(0, Math.round(inner.getBoundingClientRect().bottom)) + 'px';
+    var cols = Array.prototype.slice.call(grid.children);
+    if(cols.length !== 7) return;
+    var gr = grid.getBoundingClientRect();
+    var L = gr.left, R = gr.right, W = R - L;
+    if(W < 420) return;
+    var centers = navBtns.map(function(b){ var r = b.getBoundingClientRect(); return r.left + r.width / 2; });
+    if(centers.length !== 7) return;
+    /* 1) 열을 1px 로 눌러 놓고 각 열의 '실제 내용 폭'을 잰다 (넓을 때 scrollWidth 는 열 폭을 따라가므로) */
+    grid.style.gridTemplateColumns = 'repeat(7, 1px)';
+    var need = cols.map(colNeed);
+    /* 2) 경계 b[k] 는 탭 중심 사이(centers[k-1] ~ centers[k]) 안에서 움직이되, 열 폭이 내용보다 좁지 않게 */
+    function solve(tol){
+      var lo = [L], hi = [L];
+      for(var k = 1; k < 7; k++){ lo.push(centers[k-1] - tol); hi.push(centers[k] + tol); }
+      lo.push(R); hi.push(R);
+      var b = [L], want = [L];
+      for(var m = 1; m < 7; m++){ var mid = (centers[m-1] + centers[m]) / 2; b.push(mid); want.push(mid); }
+      b.push(R); want.push(R);
+      for(var it = 0; it < 80; it++){
+        var moved = false;
+        for(var k2 = 1; k2 < 7; k2++){
+          var lower = Math.max(lo[k2], b[k2-1] + need[k2-1]);
+          var upper = Math.min(hi[k2], b[k2+1] - need[k2]);
+          var v = (lower > upper) ? (lower + upper) / 2 : Math.min(Math.max(want[k2], lower), upper);
+          if(Math.abs(v - b[k2]) > 0.01){ b[k2] = v; moved = true; }
+        }
+        if(!moved) break;
+      }
+      var viol = 0;
+      for(var j = 0; j < 7; j++){ var d = need[j] - (b[j+1] - b[j]); if(d > viol) viol = d; }
+      return { b: b, viol: viol };
+    }
+    var solved = null;
+    var tols = [0, 6, 12, 20, 32, 48];
+    for(var t = 0; t < tols.length; t++){
+      var r = solve(tols[t]);
+      if(!solved || r.viol < solved.viol) solved = r;
+      if(r.viol <= 0.5) break;
+    }
+    var b = solved.b;
+    /* 3) 픽셀 반올림 — 경계마다 허용 범위 안으로 다시 맞춘다 */
+    var bounds = [0];
+    var tolUsed = 10;
+    for(var k3 = 1; k3 < 7; k3++){
+      var rel = Math.round(b[k3] - L);
+      var loR = Math.ceil(centers[k3-1] - L - 40), hiR = Math.floor(centers[k3] - L + 40);
+      if(rel < 0) rel = 0; if(rel > Math.round(W)) rel = Math.round(W);
+      if(rel < loR) rel = loR; if(rel > hiR) rel = hiR;
+      bounds.push(rel);
+    }
+    bounds.push(Math.round(W));
+    var widths = [];
+    for(var m2 = 0; m2 < 7; m2++) widths.push(bounds[m2+1] - bounds[m2]);
+    grid.style.gridTemplateColumns = widths.map(function(w){ return w + 'px'; }).join(' ');
+  }
+  function clearMegaTimer(){ if(megaCloseTimer){ clearTimeout(megaCloseTimer); megaCloseTimer = null; } }
+  function openMega(i){
+    if(!canHoverMega() || !megaBar) return;
+    clearMegaTimer();
+    if(!megaIsOpen){
+      megaIsOpen = true;
+      syncAdminUi();
+      setHot(i);
+      layoutMega();
+      megaBar.classList.remove('open'); void megaBar.offsetWidth; megaBar.classList.add('open');
+      megaBar.setAttribute('aria-hidden', 'false');
+    } else {
+      setHot(i);
+    }
+  }
+  function closeMega(){
+    clearMegaTimer();
+    if(!megaIsOpen || !megaBar) return;
+    megaIsOpen = false;
+    megaBar.classList.remove('open');
+    megaBar.setAttribute('aria-hidden', 'true');
+    for(var b = 0; b < navBtns.length; b++) navBtns[b].classList.remove('mega-hot');
+  }
+  function scheduleMegaClose(){
+    if(!canHoverMega()) return;
+    clearMegaTimer();
+    megaCloseTimer = setTimeout(function(){ megaCloseTimer = null; closeMega(); }, 200);
+  }
+
+  buildMega();
+
+  if(megaBar && canHoverMega()){
+    navBtns.forEach(function(btn, i){
+      btn.addEventListener('mouseenter', function(){ openMega(i); });
+      btn.addEventListener('mouseleave', function(){ scheduleMegaClose(); });
+      /* 호버로 바가 열린 상태에서도 탭 클릭은 곧바로 화면 이동 — 바만 즉시 닫는다(깜빡임 없음) */
+      btn.addEventListener('click', function(){ if(megaIsOpen) closeMega(); }, true);
+    });
+    megaBar.addEventListener('mouseenter', function(){ clearMegaTimer(); });
+    megaBar.addEventListener('mouseleave', function(){ scheduleMegaClose(); });
+    megaBar.addEventListener('mouseover', function(e){
+      var col = e.target && e.target.closest ? e.target.closest('.mega-col') : null;
+      if(col) setHot(Number(col.getAttribute('data-col')));
+    });
+    megaBar.addEventListener('click', function(e){
+      var it = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if(!it) return;
+      var act = it.getAttribute('data-act');
+      closeMega();
+      runAction(act);
+    });
+  }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && megaIsOpen) closeMega(); });
+  window.addEventListener('resize', function(){
+    if(!canHoverMega()){ closeMega(); return; }
+    if(megaIsOpen) layoutMega();
+  });
+  if(hoverMq){
+    var onMq = function(){ if(!canHoverMega()) closeMega(); };
+    if(hoverMq.addEventListener) hoverMq.addEventListener('change', onMq);
+    else if(hoverMq.addListener) hoverMq.addListener(onMq);
+  }
+  window.addEventListener('scroll', function(){ if(megaIsOpen && canHoverMega()) layoutMega(); }, { passive: true });
+
+  /* ---------- 모바일: ☰ 메뉴 안 아코디언 ---------- */
+  function buildMobile(){
+    var host = document.getElementById('mobNavAcc');
+    if(!host) return;
+    NAV.forEach(function(g, i){
+      var sec = document.createElement('div'); sec.className = 'macc' + (g.game ? ' macc-game' : '');
+      if(!g.items.length){
+        var link = document.createElement('button');
+        link.type = 'button'; link.className = 'macc-head macc-link';
+        link.innerHTML = '<span class="macc-label">' + g.label + '</span><span class="macc-arrow" aria-hidden="true">›</span>';
+        link.addEventListener('click', function(){ closeHdrMenu(); goView(g.view); });
+        sec.appendChild(link);
+        host.appendChild(sec);
+        return;
+      }
+      var head = document.createElement('button');
+      head.type = 'button'; head.className = 'macc-head';
+      head.setAttribute('aria-expanded', 'false'); head.setAttribute('aria-controls', 'maccPanel' + i);
+      head.innerHTML = '<span class="macc-label">' + g.label + '</span><span class="macc-chev" aria-hidden="true">▾</span>';
+      var panel = document.createElement('div'); panel.className = 'macc-panel'; panel.id = 'maccPanel' + i; panel.hidden = true;
+      if(g.game){
+        var note = document.createElement('div'); note.className = 'macc-game-note'; note.id = 'mobRedgameNote'; note.textContent = '🔒 레드겜은 오픈 준비 중입니다.';
+        panel.appendChild(note);
+      }
+      g.items.forEach(function(it){
+        var b = document.createElement('button'); b.type = 'button';
+        b.className = 'macc-item' + (g.game ? ' macc-game-item' : '');
+        b.setAttribute('data-act', it.act);
+        if(g.game){
+          if(it.open) b.setAttribute('data-mega-open-game', '');
+          b.innerHTML = '<span class="mega-num">' + it.num + '</span><span class="macc-item-t">' + it.label + '</span>' + (it.open ? '<span class="mega-lock" aria-hidden="true" hidden>🔒</span>' : '');
+        } else {
+          b.innerHTML = '<span class="macc-item-t">' + it.label + '</span>';
+        }
+        panel.appendChild(b);
+      });
+      head.addEventListener('click', function(){
+        var open = head.getAttribute('aria-expanded') === 'true';
+        var hs = host.querySelectorAll('.macc-head[aria-expanded="true"]');
+        for(var k = 0; k < hs.length; k++){
+          if(hs[k] === head) continue;
+          hs[k].setAttribute('aria-expanded', 'false');
+          var p = document.getElementById(hs[k].getAttribute('aria-controls'));
+          if(p) p.hidden = true;
+        }
+        head.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+        if(!open) syncAdminUi();
+      });
+      sec.appendChild(head); sec.appendChild(panel);
+      host.appendChild(sec);
+    });
+    host.addEventListener('click', function(e){
+      var it = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if(!it) return;
+      e.stopPropagation();
+      closeHdrMenu();
+      runAction(it.getAttribute('data-act'));
+    });
+  }
+  buildMobile();
+  syncAdminUi();
+
+  /* ☰ 메뉴가 열릴 때(클릭·호버 어느 쪽이든) 관리자 상태를 다시 읽는다 */
+  var pop = document.getElementById('hdrMenuPop');
+  if(pop && window.MutationObserver){
+    try{
+      new MutationObserver(function(){
+        document.documentElement.classList.toggle('hdr-menu-open', !pop.hidden);
+        if(!pop.hidden) syncAdminUi();
+      }).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
+    }catch(e){}
+  }
+  /* 로그인/로그아웃으로 헤더가 다시 그려질 때도 맞춘다 */
+  if(typeof window.supaUpdateHeaderBtn === 'function'){
+    var _origHdrBtn = window.supaUpdateHeaderBtn;
+    /* 주의: 함수 선언은 전역 — 덮어쓰지 않고 호출 뒤 한 번 더 sync 하도록 래핑 */
+    try{
+      window.supaUpdateHeaderBtn = function(){ var r = _origHdrBtn.apply(this, arguments); try{ syncAdminUi(); }catch(e){} return r; };
+    }catch(e){}
+  }
+})();
+</script>
 </body>
 </html>
