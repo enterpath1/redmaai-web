@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261226,
  "date_label": "2026년 12월 26일 (토)",
- "generated_at_kst": "2026-12-26 12:10:06",
- "updated_label": "12:10 KST",
- "result_fetched_at_kst": "2026-12-26 12:09:51",
+ "generated_at_kst": "2026-12-26 12:20:16",
+ "updated_label": "12:20 KST",
+ "result_fetched_at_kst": "2026-12-26 12:20:00",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-26 09:12 수집",
  "summary": {
@@ -479,7 +479,7 @@
      "chul_no": 2,
      "hr_name": "비상신화",
      "jk_name": "이성민",
-     "rc_time": 0.0,
+     "rc_time": 75.0,
      "win_odds": 4.8
     },
     {
@@ -487,7 +487,7 @@
      "chul_no": 9,
      "hr_name": "세기강타",
      "jk_name": "박성광",
-     "rc_time": 0.0,
+     "rc_time": 75.3,
      "win_odds": 7.2
     },
     {
@@ -495,7 +495,7 @@
      "chul_no": 4,
      "hr_name": "해강",
      "jk_name": "김동규",
-     "rc_time": 0.0,
+     "rc_time": 75.6,
      "win_odds": 2.1
     }
    ],
