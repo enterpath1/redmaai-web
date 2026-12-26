@@ -2,13 +2,13 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261226",
  "date_label": "2026년 12월 26일 (토)",
- "collected_at_kst": "2026-12-26 12:10:22",
- "collected_label": "12:10 KST",
+ "collected_at_kst": "2026-12-26 12:20:37",
+ "collected_label": "12:20 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261226.json",
-  "generated_at_kst": "2026-12-26 12:10:06",
-  "updated_label": "12:10 KST",
+  "generated_at_kst": "2026-12-26 12:20:16",
+  "updated_label": "12:20 KST",
   "races_total": 17,
   "races_finished": 4,
   "same_md_races": [
@@ -145,7 +145,7 @@
     {
      "meet": "서울",
      "rc_no": 4,
-     "pick_name": "비트코드"
+     "pick_name": "런투윈"
     },
     {
      "meet": "제주",
@@ -205,9 +205,9 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "12:10 KST",
+   "collected_at_kst": "12:20 KST",
    "source": "live",
-   "source_html_sha256": "9ffb502f7144612701818eae17ee22c5c2166545d023068c6a3f8a48564bb58a",
+   "source_html_sha256": "7cb2dffb28ce9fe6991f6dca26ba5a8bc81af9fd1f5687fec0f7a84aa47804c6",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.7
    },
@@ -328,8 +328,8 @@
        "chul_no": 4,
        "hr_name": "해강",
        "win_prob": 42.9,
-       "final_rank": null,
-       "win_odds": null
+       "final_rank": 3,
+       "win_odds": 2.1
       },
       {
        "rank_pred": 2,
@@ -337,15 +337,15 @@
        "hr_name": "용담건아",
        "win_prob": 20.1,
        "final_rank": null,
-       "win_odds": null
+       "win_odds": 3.3
       },
       {
        "rank_pred": 3,
        "chul_no": 9,
        "hr_name": "세기강타",
        "win_prob": 17.2,
-       "final_rank": null,
-       "win_odds": null
+       "final_rank": 2,
+       "win_odds": 7.2
       },
       {
        "rank_pred": 4,
@@ -353,15 +353,15 @@
        "hr_name": "제왕성",
        "win_prob": 5.9,
        "final_rank": null,
-       "win_odds": null
+       "win_odds": 29.4
       },
       {
        "rank_pred": 5,
        "chul_no": 2,
        "hr_name": "비상신화",
        "win_prob": 5.5,
-       "final_rank": null,
-       "win_odds": null
+       "final_rank": 1,
+       "win_odds": 4.8
       },
       {
        "rank_pred": 6,
@@ -369,7 +369,7 @@
        "hr_name": "천명여제",
        "win_prob": 4.9,
        "final_rank": null,
-       "win_odds": null
+       "win_odds": 35.3
       },
       {
        "rank_pred": 7,
@@ -377,7 +377,7 @@
        "hr_name": "사라호",
        "win_prob": 1.3,
        "final_rank": null,
-       "win_odds": null
+       "win_odds": 70.6
       },
       {
        "rank_pred": 8,
@@ -385,7 +385,7 @@
        "hr_name": "부캉이",
        "win_prob": 0.9,
        "final_rank": null,
-       "win_odds": null
+       "win_odds": 46.6
       },
       {
        "rank_pred": 9,
@@ -393,7 +393,7 @@
        "hr_name": "무패여장",
        "win_prob": 0.7,
        "final_rank": null,
-       "win_odds": null
+       "win_odds": 101.3
       },
       {
        "rank_pred": 10,
@@ -401,7 +401,7 @@
        "hr_name": "일품걸작",
        "win_prob": 0.6,
        "final_rank": null,
-       "win_odds": null
+       "win_odds": 74.4
       }
      ]
     }
@@ -434,10 +434,10 @@
      "hr_name": "해강",
      "win_prob": 42.9,
      "full_public": true,
-     "site_final_rank": null,
+     "site_final_rank": 3,
      "site_top1_hit": null,
      "site_top3_hit": null,
-     "site_win_odds": null
+     "site_win_odds": 2.1
     },
     {
      "race_id": 28463,
@@ -500,8 +500,8 @@
      "meet_raw": "서울",
      "meet": "서울",
      "rc_no": 4,
-     "chul_no": 11,
-     "hr_name": "비트코드",
+     "chul_no": 4,
+     "hr_name": "런투윈",
      "win_prob": null,
      "full_public": false,
      "site_final_rank": null,
@@ -842,9 +842,9 @@
     "제주"
    ],
    "sample_note": "",
-   "collected_at_kst": "12:10 KST",
+   "collected_at_kst": "12:20 KST",
    "source": "live",
-   "source_html_sha256": "faee50905498bd47ae1b8692525ac74638194ee8c9ffeb0844245606e941668e",
+   "source_html_sha256": "01a8312e442579fc4a90a177614a75e819ca099842d7953802d2afa155ca02da",
    "site_claim_ignored": {
     "place3_rate_pct": 54.3,
     "win_rate_pct": 24.9
@@ -1202,15 +1202,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "9ffb502f7144612701818eae17ee22c5c2166545d023068c6a3f8a48564bb58a",
-   "html_bytes": 119728
+   "html_sha256": "7cb2dffb28ce9fe6991f6dca26ba5a8bc81af9fd1f5687fec0f7a84aa47804c6",
+   "html_bytes": 119703
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "faee50905498bd47ae1b8692525ac74638194ee8c9ffeb0844245606e941668e",
-   "html_bytes": 301102
+   "html_sha256": "01a8312e442579fc4a90a177614a75e819ca099842d7953802d2afa155ca02da",
+   "html_bytes": 301103
   }
  }
 }
