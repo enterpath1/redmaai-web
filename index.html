@@ -6512,8 +6512,8 @@ body.sk-lock{overflow:hidden}
           <div class="eyebrow">LIVE TALK</div>
           <h2>레드마 라운지</h2>
 <!-- LOUNGE_STATS_BTN_START -->
-<!-- 통계 예상 알약 버튼 — LIVE TALK 레드마 라운지 제목 바로 오른쪽(검은 박스 자리) -->
-          <button type="button" class="lounge-stats-btn" id="loungeStatsBtn" aria-pressed="false" aria-controls="loungeStats" aria-label="통계 예상 열기" title="오늘의 경주 통계 예상(미니 예상지)을 왼쪽 무대에 띄웁니다" onclick="toggleLoungeStats(event)"><svg class="lsb-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="1.5" y="8.5" width="3.2" height="6" rx="1" fill="currentColor" opacity=".45"/><rect x="6.4" y="5.5" width="3.2" height="9" rx="1" fill="currentColor" opacity=".72"/><rect x="11.3" y="1.5" width="3.2" height="13" rx="1" fill="currentColor"/></svg><span>통계 예상</span></button>
+<!-- 통계 예상 붙박이 표시 — LIVE TALK 레드마 라운지 제목 오른쪽 (인트로 도중에 누르면 바로 통계 예상으로 · 닫기 없음) -->
+          <button type="button" class="lounge-stats-btn is-on" id="loungeStatsBtn" aria-pressed="true" aria-controls="loungeStats" aria-label="통계 예상" title="오늘의 경주 통계 예상 (붙박이 표시)" onclick="toggleLoungeStats(event)"><svg class="lsb-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="1.5" y="8.5" width="3.2" height="6" rx="1" fill="currentColor" opacity=".45"/><rect x="6.4" y="5.5" width="3.2" height="9" rx="1" fill="currentColor" opacity=".72"/><rect x="11.3" y="1.5" width="3.2" height="13" rx="1" fill="currentColor"/></svg><span>통계 예상</span></button>
 <!-- LOUNGE_STATS_BTN_END -->
           <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다.</p>
         </div>
@@ -6561,7 +6561,6 @@ body.sk-lock{overflow:hidden}
               </div>
               <div class="ls-head-r">
                 <span class="ls-src" id="lsSrc">원본 · 미니 예상지</span>
-                <button type="button" class="ls-close" id="lsClose" aria-label="통계 예상 닫기" title="닫기 (RA 로고 화면으로)" onclick="toggleLoungeStats(event)">✕</button>
               </div>
             </div>
             <div class="ls-chips" id="lsChips" role="tablist" aria-label="경주 선택"></div>
@@ -6569,7 +6568,7 @@ body.sk-lock{overflow:hidden}
             <div class="ls-prize" id="lsPrize" hidden></div>
             <div class="ls-table-wrap" id="lsTableWrap" role="region" aria-label="통계 예상 표" tabindex="0">
               <table class="ls-table" id="lsTable">
-                <colgroup>
+                <colgroup id="lsCols">
                   <col class="ls-c-no"><col class="ls-c-name"><col class="ls-c-tr"><col class="ls-c-jk">
                   <col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym">
                   <col class="ls-c-pop">
@@ -20838,6 +20837,10 @@ main.site-main{padding-top:8px}
   box-shadow:inset 0 0 46px rgba(184,134,11,.06);
 }
 
+/* 모바일(<768px): RA 로고 인트로가 도는 2.4초 동안에도 왼쪽 무대를 보여 주고, 인트로가 끝나면 통계 예상이 그 자리를 채운다 */
+@media (max-width:767px){
+  #view-talk.lounge-stage-on .talk-layout > .lounge-main-stage{display:block;min-height:320px;position:relative}
+}
 @media (prefers-reduced-motion:reduce){
   .lounge-stage-intro{display:none}
 }
@@ -21061,10 +21064,7 @@ main.site-main{padding-top:8px}
 .ls-title{margin:0;font-size:17px;font-weight:900;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .ls-head-r{display:flex;align-items:center;gap:7px;flex:0 0 auto}
 .ls-src{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:6px;border:1px solid var(--ls-line);background:var(--ls-chip);color:var(--ls-muted);white-space:nowrap}
-.ls-close{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;padding:0;border-radius:8px;border:1px solid var(--ls-line);background:var(--ls-chip);color:var(--ls-muted);font-size:12.5px;font-weight:900;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
-.ls-close:hover{background:rgba(225,29,72,.16);border-color:rgba(225,29,72,.5);color:#FF8FA3}
 [data-theme="light"] .ls-kicker{background:#B45309;color:#FFFFFF}
-[data-theme="light"] .ls-close:hover{background:#FFE4E6;border-color:rgba(190,18,60,.45);color:#BE123C}
 
 /* 경주 선택 칩 */
 .ls-chips{display:flex;align-items:center;gap:4px;padding:8px 16px 6px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto;min-width:0}
@@ -21216,10 +21216,66 @@ tr.ls-cancel td{opacity:.55}
   .ls-nav-t{display:inline}
 }
 @media (prefers-reduced-motion:reduce){
-  .lounge-stats-btn,.ls-chip,.ls-close,.ls-nav{transition:none}
+  .lounge-stats-btn,.ls-chip,.ls-nav{transition:none}
 }
 </style>
 <!-- LOUNGE_STATS_STYLE_END -->
+<!-- LOUNGE_CHAT_DENSITY_STYLE_START -->
+<style id="loungeChatDensityStyle">
+/* ============ 레드마 라운지 · 채팅 밀도 개선 (2026-12-27) ============
+   사용자 요청: "채팅방 글자 사이사이에 간격이 넘 커 … 글자도 좀 줄여야 더 많은 채팅을 볼 수 있을 듯해. 조금 작게 줄이자"
+   · 카드 폭(376px) · #chatList 높이(520px)는 그대로 두고, 메시지 한 줄 높이만 줄여 한 화면에 ~40~50% 더 표시
+   · 본문 16px → 12px (line-height 1.35) · 닉네임/배지/시간/좋아요/신고 줄 → 10.5~11px · 행 간격·패딩 축소
+   · #chatList 스코프(id)로 다른 화면의 .chat-* 규칙에는 영향 없음 · 다크/라이트 공통 */
+#chatList{gap:0}
+#chatList .chat-msg{padding:4px 6px}
+#chatList .chat-msg-top{gap:2px 5px}
+#chatList .chat-user{font-size:12px;line-height:1.25;font-weight:800}
+#chatList .chat-msg-top .badge{font-size:10px;line-height:1.25;padding:1px 6px;gap:2px}
+#chatList .chat-heart-btn{height:19px;padding:0 7px 0 6px;gap:2px;font-size:10.5px}
+#chatList .chat-heart-ico{font-size:11px}
+#chatList .chat-heart-n{min-width:6px}
+#chatList .chat-time{font-size:10.5px;line-height:1.25}
+#chatList .chat-text{font-size:12px;line-height:1.35;margin-top:1px}
+#chatList .chat-text.chat-text-quote{margin-top:1px}
+#chatList .chat-mention{font-size:10.5px;line-height:1.3;padding:0 6px 1px;margin-right:2px}
+#chatList .chat-quote{margin-top:2px}
+#chatList .chat-quote-src{font-size:11px;line-height:1.3;padding:3px 8px 4px;gap:5px;border-left-width:2px;border-radius:0 6px 6px 0}
+#chatList .chat-quote-answer{padding:3px 2px 0 4px;gap:5px}
+#chatList .chat-quote-arrow{font-size:13px;line-height:1.3}
+#chatList .chat-quote-body{font-size:12px;line-height:1.35}
+#chatList .chat-likes{margin-top:1px;gap:8px;row-gap:2px;font-size:11px;line-height:1.25}
+#chatList .chat-like-btn{font-size:11px;line-height:1.25}
+#chatList .chat-report-btn,#chatList .chat-reported-tag{height:19px;padding:0 7px 0 6px;gap:3px;font-size:10px}
+#chatList .chat-report-btn .crb-ico{font-size:10px}
+#chatList .chat-reply{margin-top:3px;margin-left:6px;padding:3px 8px;font-size:11px;line-height:1.35;border-radius:0 6px 6px 0}
+#chatList .chat-selected-tag{font-size:10.5px;line-height:1.3;padding:0 6px}
+
+/* ==== 컨센서스 실데이터 표 (서울 2R ~ 부경 7R) — 빈 '—' 칸 대신 실제 수집 필드만 ==== */
+.ls-c-cscore{width:90px}.ls-c-rank{width:84px}.ls-c-agree{width:152px}.ls-c-recent{width:108px}.ls-c-rating{width:70px}
+.ls-table thead tr.ls-hg-cons th{height:30px}
+.ls-rkcell{white-space:nowrap}
+.ls-mkl-out{color:var(--ls-dim);font-weight:900;opacity:.8}
+.ls-agreec .ls-pop{gap:6px}
+.ls-agreec .ls-popn.ls-agree-n{flex:0 0 auto;min-width:0;font-size:12px;white-space:nowrap}
+.ls-recent{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ls-ro{display:inline-block;min-width:13px;font-size:12.5px;font-weight:800;color:var(--ls-muted);text-align:center}
+.ls-ro.is-top{color:var(--ls-ink);font-weight:900}
+.ls-ro.is-win{color:#F5B942;font-weight:900}
+[data-theme="light"] .ls-ro.is-win{color:#B45309}
+.ls-ro-sep{font-style:normal;color:var(--ls-dim);opacity:.55;margin:0 1px;font-size:11px}
+.ls-rookie{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;border:1px solid rgba(96,165,250,.34);background:rgba(96,165,250,.12);color:#93C5FD;font-size:11px;font-weight:900;line-height:1;white-space:nowrap}
+[data-theme="light"] .ls-rookie{border-color:rgba(29,78,216,.30);background:#DBEAFE;color:#1D4ED8}
+.ls-unrated{font-size:11px;font-weight:800;color:var(--ls-dim);white-space:nowrap}
+.ls-ratingcell{white-space:nowrap}
+.ls-rt{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:24px;padding:0 6px;border-radius:8px;border:1px solid var(--ls-line);background:var(--ls-chip);font-size:13px;font-weight:900;color:var(--ls-ink);font-variant-numeric:tabular-nums}
+.ls-rd{font-style:normal;margin-left:3px;font-size:10.5px;font-weight:900}
+.ls-rd.up{color:#4ADE80}
+.ls-rd.down{color:#FB7185}
+[data-theme="light"] .ls-rd.up{color:#15803D}
+[data-theme="light"] .ls-rd.down{color:#BE123C}
+</style>
+<!-- LOUNGE_CHAT_DENSITY_STYLE_END -->
 <script id="loungeMaxScript">
 /* ============ 레드마 라운지 · ⛶ 화면 최대화 팝업 (2026-12-26) ============ */
 var loungeMaxScrollY = 0;
@@ -21364,7 +21420,8 @@ function toggleLoungeMax(ev){
 <script id="loungeStageLogoScript">
 /* ============ 레드마 라운지 · 좌측 주제 무대 RA 로고 인트로 (2026-12-27) ============
    팝업 인트로(#loungeIntroScript)와 같은 시간: OUT_AT=2000, END_AT=2400.
-   '레드마 라운지' 탭을 열 때마다(goView('talk')) 처음부터 다시 재생하고 2.4초 뒤 숨긴다. */
+   '레드마 라운지' 탭을 열 때마다(goView('talk')) 처음부터 다시 재생하고 2.4초 뒤 숨기며,
+   끝나는 순간 '통계 예상'을 자동으로 붙박이 표시한다(닫기 없음). */
 (function(){
   var STAGE = document.getElementById('loungeStageIntro');
   if(!STAGE) return;
@@ -21379,25 +21436,54 @@ function toggleLoungeMax(ev){
     try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
     catch(e){ return false; }
   }
-  function isDesktop(){
-    try{ return !window.matchMedia || window.matchMedia('(min-width: 768px)').matches; }
-    catch(e){ return true; }
+  var entryArmed = false;   /* 이번 라운지 진입에서 이미 인트로(또는 통계 예상)를 시작했는지 — 같은 화면에서 goView('talk')가 다시 불려도 처음부터 다시 재생하지 않는다 */
+  /* 2026-12-27 — 인트로 시작/끝을 '통계 예상' 스크립트에 알린다:
+     시작 → #loungeStats 숨김(로고가 무대를 온전히 차지) · 끝(2.4초) → #loungeStats 자동 붙박이 표시 */
+  function setStageClass(on){
+    var t = document.getElementById('view-talk');
+    if(t) t.classList.toggle('lounge-stage-on', !!on);
+  }
+  function notifyIntroStart(){
+    setStageClass(true);
+    try{ if(typeof window.loungeStageIntroStarted === 'function') window.loungeStageIntroStarted(); }catch(e){}
+  }
+  function notifyIntroEnd(){
+    setStageClass(false);
+    try{ if(typeof window.loungeStageIntroEnded === 'function') window.loungeStageIntroEnded(); }catch(e){}
   }
   function finishLoungeStageIntro(){
     clearStageTimers();
     resetStageClasses();
     STAGE.hidden = true;
+    setStageClass(false);
+  }
+  /* 라운지 화면을 떠날 때(다른 탭 · 최대화 열기) — 인트로 정리 + 다음 진입 때 다시 재생하도록 무장 해제 */
+  function leaveLoungeStageEntry(){
+    entryArmed = false;
+    finishLoungeStageIntro();
   }
   function playLoungeStageIntro(){
+    if(entryArmed) return;                    /* 같은 진입 안의 중복 호출은 무시 */
+    if(document.documentElement.classList.contains('lounge-max-lock')) return;   /* 최대화 팝업 중에는 무대가 잠겨 있음 */
+    entryArmed = true;
     clearStageTimers();
     resetStageClasses();
-    if(prefersReduced() || !isDesktop()){ STAGE.hidden = true; return; }
+    notifyIntroStart();
+    /* 모션 최소화 선호: 로고 없이 통계 예상을 바로 표시 */
+    if(prefersReduced()){ STAGE.hidden = true; notifyIntroEnd(); return; }
     STAGE.hidden = false;
     void STAGE.offsetWidth;                   /* 리플로우 강제 — 열 때마다 0초부터 다시 재생 */
     STAGE.classList.add('is-playing');
     tOut = setTimeout(function(){ tOut = null; if(!STAGE.hidden) STAGE.classList.add('is-leaving'); }, OUT_AT);
-    tEnd = setTimeout(finishLoungeStageIntro, END_AT);
+    tEnd = setTimeout(function(){ finishLoungeStageIntro(); notifyIntroEnd(); }, END_AT);
   }
+  /* '통계 예상' 알약을 인트로 도중에 누르면 로고를 건너뛰고 바로 통계 예상으로 */
+  window.skipLoungeStageIntro = function(){
+    if(STAGE.hidden) return false;
+    finishLoungeStageIntro();
+    notifyIntroEnd();
+    return true;
+  };
   window.playLoungeStageIntro = playLoungeStageIntro;
   window.finishLoungeStageIntro = finishLoungeStageIntro;
 
@@ -21409,7 +21495,7 @@ function toggleLoungeMax(ev){
       try{
         var talk = document.getElementById('view-talk');
         if(v === 'talk' && talk && talk.classList.contains('active')) playLoungeStageIntro();
-        else finishLoungeStageIntro();
+        else leaveLoungeStageEntry();
       }catch(e){}
       return r;
     };
@@ -21421,7 +21507,7 @@ function toggleLoungeMax(ev){
       var was = (typeof window.loungeIsMax === 'function') ? window.loungeIsMax() : false;
       var r = _origSetLoungeMax2.apply(this, arguments);
       var now = (typeof window.loungeIsMax === 'function') ? window.loungeIsMax() : false;
-      if(now && !was) finishLoungeStageIntro();
+      if(now && !was) leaveLoungeStageEntry();
       else if(!now && was){
         var talk = document.getElementById('view-talk');
         if(talk && talk.classList.contains('active')) playLoungeStageIntro();
@@ -21513,9 +21599,10 @@ function toggleLoungeMax(ev){
 /* ============ 레드마 라운지 · 통계 예상 (미니 예상지 업그레이드, 2026-12-27) ============
    · 서울 1R: 첨부 미니 예상지 원본 수치를 그대로 옮긴 표
    · 그 외 경주: redma_consensus_20261227.json 실데이터만 표시(원본에 없는 값은 —)
-   · 열기/닫기: 히어로 `통계 예상` 버튼 / 카드 ✕ · 닫으면 RA 로고 인트로가 다시 재생된다. */
+   · 붙박이 고정(2026-12-27): RA 로고 인트로(2.4초)가 끝나면 자동으로 표시되고 닫기 버튼(✕)은 없다.
+     다른 탭으로 나갈 때만 숨고, 다시 라운지로 오면 로고 → 통계 예상 순서로 다시 나온다. */
 (function(){
-  var DATA = {"dateLabel":"2026년 12월 27일 (일)","defaultKey":"sl-1","races":[{"key":"sl-1","meet":"서울","rc":1,"time":"10:35","title":"2026년 12월 27일(일) 제1경주 서울 제101일","conds":["혼4등급 1200M 별정A","일반","R0~50","남3/북2 성별오픈"],"prize":[["1등","41,250,000"],["2등","16,500,000"],["3등","10,500,000"],["4등","3,750,000"],["5등","3,000,000"]],"mode":"source","m":15,"horses":[{"no":1,"name":"서니티아라","tr":"0","jk":"김효정(프)","gg":[null,1,1,3,null],"pop":23,"ye":[null,1,null,2,2],"score":38},{"no":2,"name":"눈부신미래","tr":"0","jk":"코지(프)","gg":[null,null,null,null,1],"pop":7,"ye":[null,1,null,null,2],"score":38},{"no":3,"name":"트웬티플랫","tr":"0","jk":"안드레(프)","gg":[null,null,1,null,1],"pop":21,"ye":[1,1,2,null,2],"score":38},{"no":4,"name":"파라오의딸","tr":"0","jk":"유승완(프)","gg":[null,null,null,null,2],"pop":5,"ye":[null,null,null,1,1],"score":38},{"no":5,"name":"히어로조커","tr":"0","jk":"이혁(프)","gg":[2,1,1,1,1],"pop":27,"ye":[null,1,1,null,null],"score":38},{"no":6,"name":"모닝마루","tr":"0","jk":"김태훈(프)","gg":[null,null,null,null,null],"pop":0,"ye":[null,null,null,null,null],"score":38},{"no":7,"name":"홀리척","tr":"0","jk":"김용근(프)","gg":[null,null,null,1,null],"pop":7,"ye":[null,1,null,null,1],"score":38},{"no":8,"name":"서래봉","tr":"0","jk":"김철호(프)","gg":[null,null,3,2,2],"pop":45,"ye":[2,3,1,2,1],"score":38},{"no":9,"name":"클러치챔프","tr":"0","jk":"조재로(프)","gg":[6,3,null,1,null],"pop":79,"ye":[6,null,1,1,null],"score":38},{"no":10,"name":"나르샤글로리","tr":"0","jk":"임다빈(프)","gg":[2,3,null,1,2],"pop":47,"ye":[null,1,4,2,1],"score":39},{"no":11,"name":"샤이닝선데이","tr":"0","jk":"이동하(프)","gg":[null,2,4,1,1],"pop":54,"ye":[2,2,2,3,1],"score":40}]},{"key":"sl-2","meet":"서울","rc":2,"time":"11:00","title":"2026년 12월 27일(일) 제2경주 서울","conds":["국6등급 1200M 별정A","일반","R0~0","2세 성별오픈 루키"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"크레이지볼트","tr":"서인석","jk":"김태훈","rating":null,"rank":7,"an":2,"am":15,"apct":13.3,"score":3.5,"canceled":false},{"no":2,"name":"타임라이프","tr":"조현수","jk":"이용호","rating":null,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":3,"name":"자카이","tr":"이관호","jk":"조재로","rating":null,"rank":3,"an":15,"am":15,"apct":100.0,"score":46.5,"canceled":false},{"no":4,"name":"클러치코어","tr":"최용건","jk":"코지","rating":null,"rank":6,"an":5,"am":15,"apct":33.3,"score":7.0,"canceled":false},{"no":5,"name":"리슨투런던","tr":"토니","jk":"임다빈","rating":null,"rank":4,"an":12,"am":15,"apct":80.0,"score":33.0,"canceled":false},{"no":6,"name":"모닝벨","tr":"박재우","jk":"마이아","rating":null,"rank":1,"an":15,"am":15,"apct":100.0,"score":75.5,"canceled":false},{"no":7,"name":"챔피언코드","tr":"문세영","jk":"최범현","rating":null,"rank":8,"an":2,"am":15,"apct":13.3,"score":2.0,"canceled":false},{"no":8,"name":"키스더모닝","tr":"정하백","jk":"이동하","rating":null,"rank":9,"an":2,"am":15,"apct":13.3,"score":2.0,"canceled":false},{"no":9,"name":"스터닝태온","tr":"김동균","jk":"우인철","rating":null,"rank":5,"an":7,"am":15,"apct":46.7,"score":9.0,"canceled":false},{"no":10,"name":"왁스","tr":"강환민","jk":"장추열","rating":null,"rank":2,"an":15,"am":15,"apct":100.0,"score":54.0,"canceled":false},{"no":11,"name":"한마음빛","tr":"김동철","jk":"조한별","rating":null,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false}]},{"key":"sl-3","meet":"서울","rc":3,"time":"12:05","title":"2026년 12월 27일(일) 제3경주 서울","conds":["국6등급 1200M 별정A","일반","R0~0","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"글로벌캐넌","tr":"전승규","jk":"김태훈","rating":null,"rank":4,"an":9,"am":15,"apct":60.0,"score":29.5,"canceled":false},{"no":2,"name":"플라잉우노","tr":"송문길","jk":"이동하","rating":null,"rank":1,"an":15,"am":15,"apct":100.0,"score":76.5,"canceled":false},{"no":3,"name":"대용마","tr":"임채덕","jk":"임다빈","rating":null,"rank":10,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false},{"no":4,"name":"럭키은파","tr":"서인석","jk":"정정희","rating":null,"rank":2,"an":14,"am":15,"apct":93.3,"score":42.0,"canceled":false},{"no":5,"name":"아트피처","tr":"문세영","jk":"최범현","rating":null,"rank":7,"an":5,"am":15,"apct":33.3,"score":16.0,"canceled":false},{"no":6,"name":"오거스트","tr":"강성오","jk":"김용근","rating":null,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":7,"name":"마이웨이퀸","tr":"박지헌","jk":"조한별","rating":null,"rank":5,"an":7,"am":15,"apct":46.7,"score":14.0,"canceled":false},{"no":8,"name":"퍼플리버","tr":"이동국","jk":"오수철","rating":null,"rank":6,"an":6,"am":15,"apct":40.0,"score":10.5,"canceled":false},{"no":9,"name":"에이블스토리","tr":"강환민","jk":"송재철","rating":null,"rank":3,"an":13,"am":15,"apct":86.7,"score":35.0,"canceled":false},{"no":10,"name":"가리라","tr":"최영주","jk":"이혁","rating":null,"rank":9,"an":2,"am":15,"apct":13.3,"score":5.0,"canceled":false},{"no":11,"name":"세븐이글","tr":"정하백","jk":"권중석","rating":null,"rank":8,"an":3,"am":15,"apct":20.0,"score":3.0,"canceled":false}]},{"key":"sl-4","meet":"서울","rc":4,"time":"13:10","title":"2026년 12월 27일(일) 제4경주 서울","conds":["국5등급 1400M 핸디캡","일반","R1~35","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"위너남촌","tr":"박지헌","jk":"우인철","rating":26.0,"rank":4,"an":14,"am":15,"apct":93.3,"score":31.5,"canceled":false},{"no":2,"name":"그레이고","tr":"박재우","jk":"김태현","rating":31.0,"rank":7,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false},{"no":3,"name":"찬란한함성","tr":"이관호","jk":"푸르칸","rating":28.0,"rank":5,"an":12,"am":15,"apct":80.0,"score":24.0,"canceled":false},{"no":4,"name":"루움축제","tr":"안병기","jk":"정정희","rating":29.0,"rank":1,"an":15,"am":15,"apct":100.0,"score":67.0,"canceled":false},{"no":5,"name":"비상데이","tr":"문세영","jk":"조성환","rating":34.0,"rank":6,"an":3,"am":15,"apct":20.0,"score":3.5,"canceled":false},{"no":6,"name":"서부킹","tr":"서인석","jk":"조재로","rating":28.0,"rank":3,"an":15,"am":15,"apct":100.0,"score":49.5,"canceled":false},{"no":7,"name":"용비킹","tr":"조현수","jk":"조한별","rating":23.0,"rank":8,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":8,"name":"베스트라지","tr":"송문길","jk":"이용호","rating":23.0,"rank":9,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":9,"name":"이클립스에지","tr":"서홍수","jk":"권중석","rating":24.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":10,"name":"글로벌카드","tr":"이준철","jk":"유승완","rating":31.0,"rank":2,"an":15,"am":15,"apct":100.0,"score":56.0,"canceled":false},{"no":11,"name":"서브미션","tr":"차우호","jk":"김태훈","rating":26.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false}]},{"key":"sl-5","meet":"서울","rc":5,"time":"14:00","title":"2026년 12월 27일(일) 제5경주 서울","conds":["국5등급 1300M 핸디캡","일반","R1~35","연령오픈 암"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"더퀸로즈","tr":"리카디","jk":"김효정","rating":29.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":59.5,"canceled":false},{"no":2,"name":"퀸즈플라잉","tr":"이준철","jk":"김용근","rating":26.0,"rank":5,"an":8,"am":15,"apct":53.3,"score":14.0,"canceled":false},{"no":3,"name":"스터닝볼트","tr":"김동균","jk":"조상범","rating":29.0,"rank":4,"an":9,"am":15,"apct":60.0,"score":26.0,"canceled":false},{"no":4,"name":"내맘의열정","tr":"문병기","jk":"우인철","rating":31.0,"rank":3,"an":10,"am":15,"apct":66.7,"score":34.5,"canceled":false},{"no":5,"name":"빅토리시크릿","tr":"강환민","jk":"김태현","rating":28.0,"rank":9,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false},{"no":6,"name":"그레이팬텀","tr":"이동국","jk":"오수철","rating":25.0,"rank":8,"an":4,"am":15,"apct":26.7,"score":9.5,"canceled":false},{"no":7,"name":"스페셜포스","tr":"임채덕","jk":"김성현","rating":23.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":8,"name":"운주클리어","tr":"김동철","jk":"이혁","rating":27.0,"rank":7,"an":6,"am":15,"apct":40.0,"score":14.0,"canceled":false},{"no":9,"name":"나르샤노바","tr":"정호익","jk":"임다빈","rating":23.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":10,"name":"원더그레이스","tr":"안병기","jk":"유승완","rating":29.0,"rank":2,"an":10,"am":15,"apct":66.7,"score":37.0,"canceled":false},{"no":11,"name":"뷰티풀리","tr":"박천서","jk":"정우주","rating":28.0,"rank":6,"an":7,"am":15,"apct":46.7,"score":21.0,"canceled":false}]},{"key":"sl-6","meet":"서울","rc":6,"time":"14:50","title":"2026년 12월 27일(일) 제6경주 서울","conds":["국5등급 1400M 핸디캡","일반","R1~35","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"스위트송","tr":"강성오","jk":"조재로","rating":35.0,"rank":2,"an":14,"am":15,"apct":93.3,"score":52.5,"canceled":false},{"no":2,"name":"고스트선더","tr":"안병기","jk":"유승완","rating":28.0,"rank":8,"an":3,"am":15,"apct":20.0,"score":6.5,"canceled":false},{"no":3,"name":"마이티크리스","tr":"서홍수","jk":"안드레","rating":27.0,"rank":9,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false},{"no":4,"name":"파이널축제","tr":"임채덕","jk":"조성환","rating":32.0,"rank":7,"an":3,"am":15,"apct":20.0,"score":7.0,"canceled":false},{"no":5,"name":"빅토리퀸","tr":"차우호","jk":"정정희","rating":35.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":6,"name":"포인트윈드","tr":"김동철","jk":"이혁","rating":30.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":66.0,"canceled":false},{"no":7,"name":"빈센트알렉스","tr":"정하백","jk":"김효정","rating":27.0,"rank":5,"an":5,"am":15,"apct":33.3,"score":11.0,"canceled":false},{"no":8,"name":"클레어프리덤","tr":"문병기","jk":"조상범","rating":24.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":9,"name":"천마의함성","tr":"이관호","jk":"우인철","rating":28.0,"rank":4,"an":11,"am":15,"apct":73.3,"score":27.0,"canceled":false},{"no":10,"name":"천지탱크","tr":"김동균","jk":"장추열","rating":31.0,"rank":3,"an":13,"am":15,"apct":86.7,"score":37.5,"canceled":false},{"no":11,"name":"비카델라","tr":"서인석","jk":"정우주","rating":25.0,"rank":6,"an":5,"am":15,"apct":33.3,"score":8.0,"canceled":false}]},{"key":"sl-7","meet":"서울","rc":7,"time":"15:40","title":"2026년 12월 27일(일) 제7경주 서울","conds":["혼4등급 1800M 핸디캡","일반","R0~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"태권브이","tr":"김동균","jk":"우인철","rating":40.0,"rank":6,"an":6,"am":15,"apct":40.0,"score":20.0,"canceled":false},{"no":2,"name":"신한에이스","tr":"서인석","jk":"정우주","rating":43.0,"rank":1,"an":13,"am":15,"apct":86.7,"score":45.5,"canceled":false},{"no":3,"name":"럭키붐","tr":"이관호","jk":"임다빈","rating":48.0,"rank":8,"an":5,"am":15,"apct":33.3,"score":10.0,"canceled":false},{"no":4,"name":"플래시볼트","tr":"문병기","jk":"김성현","rating":37.0,"rank":10,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false},{"no":5,"name":"홀리데이참","tr":"임채덕","jk":"최범현","rating":47.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":6,"name":"마스터플랜","tr":"김동균","jk":"루이스","rating":36.0,"rank":4,"an":8,"am":15,"apct":53.3,"score":24.0,"canceled":false},{"no":7,"name":"벌교낙성","tr":"강성오","jk":"조재로","rating":44.0,"rank":5,"an":7,"am":15,"apct":46.7,"score":13.0,"canceled":false},{"no":8,"name":"명진불패","tr":"문병기","jk":"푸르칸","rating":50.0,"rank":7,"an":5,"am":15,"apct":33.3,"score":13.0,"canceled":false},{"no":9,"name":"송당스카이","tr":"백종수","jk":"유승완","rating":48.0,"rank":2,"an":12,"am":15,"apct":80.0,"score":51.5,"canceled":false},{"no":10,"name":"글로벌파로아","tr":"정호익","jk":"마이아","rating":37.0,"rank":3,"an":10,"am":15,"apct":66.7,"score":34.5,"canceled":false},{"no":11,"name":"한우리","tr":"김동철","jk":"오수철","rating":46.0,"rank":9,"an":2,"am":15,"apct":13.3,"score":4.0,"canceled":false}]},{"key":"sl-8","meet":"서울","rc":8,"time":"16:30","title":"2026년 12월 27일(일) 제8경주 서울","conds":["혼3등급 1800M 핸디캡","일반","R1~65","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"고주일척","tr":"함완식","jk":"안드레","rating":54.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":54.0,"canceled":false},{"no":2,"name":"월드섀넌스","tr":"이신우","jk":"김정준","rating":59.0,"rank":9,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":3,"name":"타이거로어","tr":"정호익","jk":"마이아","rating":55.0,"rank":2,"an":13,"am":15,"apct":86.7,"score":46.5,"canceled":false},{"no":4,"name":"슈퍼블루문","tr":"심승태","jk":"송재철","rating":60.0,"rank":6,"an":4,"am":15,"apct":26.7,"score":8.0,"canceled":false},{"no":5,"name":"블랙시대","tr":"강성오","jk":"이동하","rating":55.0,"rank":7,"an":4,"am":15,"apct":26.7,"score":7.0,"canceled":false},{"no":6,"name":"에펠탑","tr":"한만달","jk":"임기원","rating":51.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":7,"name":"청룡의칼","tr":"박지헌","jk":"우인철","rating":63.0,"rank":8,"an":3,"am":15,"apct":20.0,"score":4.0,"canceled":false},{"no":8,"name":"관악산레오","tr":"리카디","jk":"정정희","rating":57.0,"rank":5,"an":7,"am":15,"apct":46.7,"score":20.0,"canceled":false},{"no":9,"name":"나비드","tr":"전승규","jk":"김태훈","rating":50.0,"rank":3,"an":13,"am":15,"apct":86.7,"score":27.5,"canceled":false},{"no":10,"name":"퍼지스텝","tr":"안병기","jk":"유승완","rating":65.0,"rank":4,"an":12,"am":15,"apct":80.0,"score":50.5,"canceled":false},{"no":11,"name":"베스트토르","tr":"박천서","jk":"권중석","rating":51.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false}]},{"key":"sl-9","meet":"서울","rc":9,"time":"17:25","title":"2026년 12월 27일(일) 제9경주 서울","conds":["국4등급 1300M 핸디캡","일반","R1~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"스터닝레이디","tr":"서인석","jk":"루이스","rating":41.0,"rank":9,"an":2,"am":15,"apct":13.3,"score":8.0,"canceled":false},{"no":2,"name":"참빠른말","tr":"심승태","jk":"임기원","rating":36.0,"rank":5,"an":9,"am":15,"apct":60.0,"score":21.5,"canceled":false},{"no":3,"name":"컴플리트브로","tr":"강성오","jk":"이혁","rating":40.0,"rank":10,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false},{"no":4,"name":"리플렉트","tr":"김동철","jk":"조재로","rating":44.0,"rank":3,"an":11,"am":15,"apct":73.3,"score":37.0,"canceled":false},{"no":5,"name":"타이거케이","tr":"송문길","jk":"김정준","rating":38.0,"rank":7,"an":5,"am":15,"apct":33.3,"score":14.0,"canceled":false},{"no":6,"name":"베스트선","tr":"박천서","jk":"권중석","rating":49.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":7,"name":"최고골드","tr":"리카디","jk":"김효정","rating":46.0,"rank":2,"an":13,"am":15,"apct":86.7,"score":58.5,"canceled":false},{"no":8,"name":"파이널고","tr":"김동균","jk":"장추열","rating":44.0,"rank":4,"an":9,"am":15,"apct":60.0,"score":27.0,"canceled":false},{"no":9,"name":"플라잉선더","tr":"이강서","jk":"송재철","rating":44.0,"rank":8,"an":5,"am":15,"apct":33.3,"score":11.0,"canceled":false},{"no":10,"name":"금아온포인트","tr":"이관호","jk":"코지","rating":43.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":47.5,"canceled":false},{"no":11,"name":"거센대로","tr":"이신우","jk":"임다빈","rating":42.0,"rank":6,"an":6,"am":15,"apct":40.0,"score":7.0,"canceled":false}]},{"key":"sl-10","meet":"서울","rc":10,"time":"17:55","title":"2026년 12월 27일(일) 제10경주 서울","conds":["2등급 1400M 핸디캡","일반","R1~80","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"정상히어로","tr":"강환민","jk":"김정준","rating":67.0,"rank":4,"an":9,"am":15,"apct":60.0,"score":21.0,"canceled":false},{"no":2,"name":"스파크선더","tr":"이신우","jk":"송재철","rating":71.0,"rank":9,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":3,"name":"엘도라도놀부","tr":"정호익","jk":"장추열","rating":79.0,"rank":1,"an":15,"am":15,"apct":100.0,"score":56.5,"canceled":false},{"no":4,"name":"나노마신","tr":"강환민","jk":"푸르칸","rating":76.0,"rank":7,"an":5,"am":15,"apct":33.3,"score":9.0,"canceled":false},{"no":5,"name":"페어스카이즈","tr":"김동균","jk":"권중석","rating":73.0,"rank":8,"an":2,"am":15,"apct":13.3,"score":6.0,"canceled":false},{"no":6,"name":"블루레몬","tr":"문병기","jk":"우인철","rating":78.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false},{"no":7,"name":"스마일링프린스","tr":"박병일","jk":"안드레","rating":77.0,"rank":3,"an":13,"am":15,"apct":86.7,"score":44.0,"canceled":false},{"no":8,"name":"그대만있다면","tr":"최용건","jk":"코지","rating":80.0,"rank":2,"an":14,"am":15,"apct":93.3,"score":54.5,"canceled":false},{"no":9,"name":"마이티에버","tr":"서홍수","jk":"마이아","rating":69.0,"rank":5,"an":9,"am":15,"apct":60.0,"score":20.0,"canceled":false},{"no":10,"name":"문학축제","tr":"박재우","jk":"이동하","rating":65.0,"rank":6,"an":8,"am":15,"apct":53.3,"score":21.5,"canceled":false},{"no":11,"name":"히어로삭스","tr":"이관호","jk":"이혁","rating":62.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false}]},{"key":"bk-1","meet":"부경","rc":1,"time":"11:25","title":"2026년 12월 27일(일) 제1경주 부경","conds":["혼4등급 1200M 별정A","일반","R0~50","남3/북2 성별오픈 루키"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"글로벌칸","tr":"라이스","jk":"다나카","rating":42.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":17.0,"canceled":false},{"no":2,"name":"대풍별","tr":"구민성","jk":"채상현","rating":37.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":3,"name":"아이돌스타","tr":"이상영","jk":"최은경","rating":38.0,"rank":5,"an":3,"am":5,"apct":60.0,"score":5.5,"canceled":false},{"no":4,"name":"올데이롱","tr":"안우성","jk":"전진구","rating":38.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":5,"name":"나에게오라","tr":"이상영","jk":"서강주","rating":38.0,"rank":6,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":6,"name":"게인더서밋","tr":"임금만","jk":"모준호","rating":37.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":7,"name":"올클리어","tr":"김도현","jk":"이효식","rating":37.0,"rank":4,"an":3,"am":5,"apct":60.0,"score":8.0,"canceled":false},{"no":8,"name":"익스플로러","tr":"손병철","jk":"서승운","rating":38.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":19.0,"canceled":false},{"no":9,"name":"그레이트머닝","tr":"안우성","jk":"진겸","rating":38.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":10.5,"canceled":false}]},{"key":"bk-2","meet":"부경","rc":2,"time":"12:45","title":"2026년 12월 27일(일) 제2경주 부경","conds":["국6등급 1200M 별정A","일반","R0~0","2세 성별오픈 루키"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"최강드라이브","tr":"강형곤","jk":"조인권","rating":null,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false},{"no":2,"name":"마이럭키데이","tr":"구영준","jk":"서승운","rating":null,"rank":1,"an":3,"am":5,"apct":60.0,"score":20.0,"canceled":false},{"no":3,"name":"헤이미르","tr":"하무선","jk":"채상현","rating":null,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":4,"name":"비케이보너스","tr":"강형곤","jk":"홍환웅","rating":null,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":5,"name":"파워드림","tr":"구민성","jk":"최시대","rating":null,"rank":3,"an":3,"am":5,"apct":60.0,"score":12.0,"canceled":false},{"no":6,"name":"클러치윙","tr":"안우성","jk":"진겸","rating":null,"rank":2,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false},{"no":7,"name":"대영웅","tr":"이정표","jk":"김어수","rating":null,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":8,"name":"미스터북극성","tr":"유현명","jk":"서강주","rating":null,"rank":7,"an":1,"am":5,"apct":20.0,"score":1.0,"canceled":false},{"no":9,"name":"랩소디길","tr":"김혜선","jk":"최은경","rating":null,"rank":5,"an":2,"am":5,"apct":40.0,"score":3.5,"canceled":false},{"no":10,"name":"세종미러클","tr":"방동석","jk":"모준호","rating":null,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":11,"name":"노바나인","tr":"문현철","jk":"박재이","rating":null,"rank":4,"an":2,"am":5,"apct":40.0,"score":7.5,"canceled":false}]},{"key":"bk-3","meet":"부경","rc":3,"time":"13:35","title":"2026년 12월 27일(일) 제3경주 부경","conds":["국6등급 1400M 별정A","일반","R0~0","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"희망봄","tr":"김혜선","jk":"전진구","rating":null,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":2,"name":"록뮤직","tr":"라이스","jk":"서승운","rating":null,"rank":1,"an":3,"am":5,"apct":60.0,"score":20.0,"canceled":false},{"no":3,"name":"미스코코","tr":"임성실","jk":"신윤섭","rating":null,"rank":3,"an":3,"am":5,"apct":60.0,"score":10.0,"canceled":false},{"no":4,"name":"파워풀위너","tr":"임금만","jk":"최시대","rating":null,"rank":5,"an":2,"am":5,"apct":40.0,"score":5.0,"canceled":false},{"no":5,"name":"유니언플래시","tr":"권승주","jk":"홍환웅","rating":null,"rank":7,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false},{"no":6,"name":"희망가을","tr":"구민성","jk":"최은경","rating":null,"rank":2,"an":3,"am":5,"apct":60.0,"score":13.5,"canceled":false},{"no":7,"name":"매직블루","tr":"박재호","jk":"신형철","rating":null,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":8,"name":"글로벌루나","tr":"손병직","jk":"박재이","rating":null,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":9,"name":"글로벌서귀","tr":"강형곤","jk":"김동영","rating":null,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false},{"no":10,"name":"나린아토","tr":"안우성","jk":"이효식","rating":null,"rank":4,"an":2,"am":5,"apct":40.0,"score":8.5,"canceled":false},{"no":11,"name":"블루튤립","tr":"양영남","jk":"윤형석","rating":null,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false}]},{"key":"bk-4","meet":"부경","rc":4,"time":"14:25","title":"2026년 12월 27일(일) 제4경주 부경","conds":["국5등급 1400M 핸디캡","일반","R1~35","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"골든코드","tr":"구민성","jk":"조인권","rating":35.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":17.0,"canceled":false},{"no":2,"name":"벌마위너","tr":"민장기","jk":"유광희","rating":26.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":3,"name":"데이모스","tr":"권승주","jk":"다나카","rating":32.0,"rank":8,"an":1,"am":5,"apct":20.0,"score":1.0,"canceled":false},{"no":4,"name":"미스터선샤인","tr":"이상영","jk":"서승운","rating":30.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":16.5,"canceled":false},{"no":5,"name":"넘버원플레이","tr":"구영준","jk":"채상현","rating":29.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false},{"no":6,"name":"프라임록","tr":"강은석","jk":"홍환웅","rating":33.0,"rank":5,"an":1,"am":5,"apct":20.0,"score":2.0,"canceled":false},{"no":7,"name":"히트더러닝","tr":"방동석","jk":"박재이","rating":29.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false},{"no":8,"name":"그랜드히어로","tr":"구민성","jk":"최은경","rating":30.0,"rank":4,"an":2,"am":5,"apct":40.0,"score":6.0,"canceled":false},{"no":9,"name":"브라보퀸","tr":"민장기","jk":"최시대","rating":27.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":10,"name":"오버레인보우","tr":"조용배","jk":"윤형석","rating":26.0,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":11,"name":"골드로저","tr":"이정표","jk":"이효식","rating":28.0,"rank":7,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false}]},{"key":"bk-5","meet":"부경","rc":5,"time":"15:15","title":"2026년 12월 27일(일) 제5경주 부경","conds":["국4등급 1600M 핸디캡","일반","R1~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"레이스마린","tr":"강은석","jk":"최은경","rating":42.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":2,"name":"돌핀킥","tr":"권승주","jk":"진겸","rating":43.0,"rank":4,"an":3,"am":5,"apct":60.0,"score":10.0,"canceled":false},{"no":3,"name":"포트모어","tr":"구민성","jk":"모준호","rating":44.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":4,"name":"토함산드래곤","tr":"백광열","jk":"윤형석","rating":40.0,"rank":5,"an":2,"am":5,"apct":40.0,"score":3.5,"canceled":false},{"no":5,"name":"라벤더크라운","tr":"김혜선","jk":"박재이","rating":37.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":16.5,"canceled":false},{"no":6,"name":"석세스카우","tr":"민장기","jk":"최시대","rating":49.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":7,"name":"국대히어로","tr":"권승주","jk":"전진구","rating":43.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":8,"name":"파워풀메니피","tr":"문현철","jk":"홍환웅","rating":50.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false},{"no":9,"name":"내편","tr":"임성실","jk":"김어수","rating":41.0,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":10,"name":"나인틴나인원","tr":"토마스","jk":"서승운","rating":42.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":14.0,"canceled":false},{"no":11,"name":"라온바이브맨","tr":"안우성","jk":"이효식","rating":50.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false}]},{"key":"bk-6","meet":"부경","rc":6,"time":"16:05","title":"2026년 12월 27일(일) 제6경주 부경","conds":["혼4등급 1800M 핸디캡","일반","R0~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"리먼트","tr":"안우성","jk":"김어수","rating":23.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":2,"name":"커넥트마린","tr":"최기홍","jk":"이현종","rating":38.0,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":3,"name":"토함산닌자","tr":"백광열","jk":"진겸","rating":48.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":18.5,"canceled":false},{"no":4,"name":"플라잉더럭키","tr":"안우성","jk":"서승운","rating":45.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false},{"no":5,"name":"필승여제","tr":"강은석","jk":"이효식","rating":49.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":6,"name":"메이크잇베터","tr":"양영남","jk":"김동영","rating":43.0,"rank":4,"an":3,"am":5,"apct":60.0,"score":7.5,"canceled":false},{"no":7,"name":"선라이트","tr":"강은석","jk":"최은경","rating":42.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":2.0,"canceled":false},{"no":8,"name":"메가머신","tr":"강형곤","jk":"조인권","rating":43.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":8.5,"canceled":false},{"no":9,"name":"굿대디","tr":"백광열","jk":"윤형석","rating":38.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":10,"name":"바벨모모","tr":"김도현","jk":"홍환웅","rating":48.0,"rank":5,"an":2,"am":5,"apct":40.0,"score":9.0,"canceled":false},{"no":11,"name":"판타스틱이글","tr":"토마스","jk":"최시대","rating":48.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false}]},{"key":"bk-7","meet":"부경","rc":7,"time":"16:55","title":"2026년 12월 27일(일) 제7경주 부경","conds":["2등급 1200M 핸디캡","일반","R1~80","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"윈드위너","tr":"이상영","jk":"모준호","rating":77.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":3.0,"canceled":false},{"no":2,"name":"모멘텀","tr":"하무선","jk":"신형철","rating":72.0,"rank":3,"an":2,"am":5,"apct":40.0,"score":12.0,"canceled":false},{"no":3,"name":"월드리스트캣","tr":"방동석","jk":"최은경","rating":69.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":4,"name":"클러치위너","tr":"문현철","jk":"서승운","rating":76.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":20.0,"canceled":false},{"no":5,"name":"파차마마","tr":"임성실","jk":"최시대","rating":78.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":4.0,"canceled":false},{"no":6,"name":"밴지","tr":"라이스","jk":"다나카","rating":78.0,"rank":null,"an":2,"am":5,"apct":40.0,"score":6.0,"canceled":true},{"no":7,"name":"용비패왕","tr":"김도현","jk":"서강주","rating":75.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":8,"name":"트윈레인보우","tr":"라이스","jk":"진겸","rating":69.0,"rank":4,"an":2,"am":5,"apct":40.0,"score":8.5,"canceled":false},{"no":9,"name":"아리온킹카","tr":"조용배","jk":"김어수","rating":55.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":10,"name":"오픈스카이","tr":"구영준","jk":"조인권","rating":68.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false},{"no":11,"name":"새내헌터","tr":"강형곤","jk":"박재이","rating":69.0,"rank":5,"an":2,"am":5,"apct":40.0,"score":6.5,"canceled":false}]}]};
+  var DATA = {"dateLabel":"2026년 12월 27일 (일)","defaultKey":"sl-1","races":[{"key":"sl-1","meet":"서울","rc":1,"time":"10:35","title":"2026년 12월 27일(일) 제1경주 서울 제101일","conds":["혼4등급 1200M 별정A","일반","R0~50","남3/북2 성별오픈"],"prize":[["1등","41,250,000"],["2등","16,500,000"],["3등","10,500,000"],["4등","3,750,000"],["5등","3,000,000"]],"mode":"source","m":15,"horses":[{"no":1,"name":"서니티아라","tr":"0","jk":"김효정(프)","gg":[null,1,1,3,null],"pop":23,"ye":[null,1,null,2,2],"score":38},{"no":2,"name":"눈부신미래","tr":"0","jk":"코지(프)","gg":[null,null,null,null,1],"pop":7,"ye":[null,1,null,null,2],"score":38},{"no":3,"name":"트웬티플랫","tr":"0","jk":"안드레(프)","gg":[null,null,1,null,1],"pop":21,"ye":[1,1,2,null,2],"score":38},{"no":4,"name":"파라오의딸","tr":"0","jk":"유승완(프)","gg":[null,null,null,null,2],"pop":5,"ye":[null,null,null,1,1],"score":38},{"no":5,"name":"히어로조커","tr":"0","jk":"이혁(프)","gg":[2,1,1,1,1],"pop":27,"ye":[null,1,1,null,null],"score":38},{"no":6,"name":"모닝마루","tr":"0","jk":"김태훈(프)","gg":[null,null,null,null,null],"pop":0,"ye":[null,null,null,null,null],"score":38},{"no":7,"name":"홀리척","tr":"0","jk":"김용근(프)","gg":[null,null,null,1,null],"pop":7,"ye":[null,1,null,null,1],"score":38},{"no":8,"name":"서래봉","tr":"0","jk":"김철호(프)","gg":[null,null,3,2,2],"pop":45,"ye":[2,3,1,2,1],"score":38},{"no":9,"name":"클러치챔프","tr":"0","jk":"조재로(프)","gg":[6,3,null,1,null],"pop":79,"ye":[6,null,1,1,null],"score":38},{"no":10,"name":"나르샤글로리","tr":"0","jk":"임다빈(프)","gg":[2,3,null,1,2],"pop":47,"ye":[null,1,4,2,1],"score":39},{"no":11,"name":"샤이닝선데이","tr":"0","jk":"이동하(프)","gg":[null,2,4,1,1],"pop":54,"ye":[2,2,2,3,1],"score":40}]},{"key":"sl-2","meet":"서울","rc":2,"time":"11:00","title":"2026년 12월 27일(일) 제2경주 서울","conds":["국6등급 1200M 별정A","일반","R0~0","2세 성별오픈 루키"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"크레이지볼트","tr":"서인석","jk":"김태훈","rating":null,"rank":7,"an":2,"am":15,"apct":13.3,"score":3.5,"canceled":false,"ro":[],"rd":null},{"no":2,"name":"타임라이프","tr":"조현수","jk":"이용호","rating":null,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null},{"no":3,"name":"자카이","tr":"이관호","jk":"조재로","rating":null,"rank":3,"an":15,"am":15,"apct":100.0,"score":46.5,"canceled":false,"ro":[],"rd":null},{"no":4,"name":"클러치코어","tr":"최용건","jk":"코지","rating":null,"rank":6,"an":5,"am":15,"apct":33.3,"score":7.0,"canceled":false,"ro":[],"rd":null},{"no":5,"name":"리슨투런던","tr":"토니","jk":"임다빈","rating":null,"rank":4,"an":12,"am":15,"apct":80.0,"score":33.0,"canceled":false,"ro":[3],"rd":null},{"no":6,"name":"모닝벨","tr":"박재우","jk":"마이아","rating":null,"rank":1,"an":15,"am":15,"apct":100.0,"score":75.5,"canceled":false,"ro":[2],"rd":null},{"no":7,"name":"챔피언코드","tr":"문세영","jk":"최범현","rating":null,"rank":8,"an":2,"am":15,"apct":13.3,"score":2.0,"canceled":false,"ro":[],"rd":null},{"no":8,"name":"키스더모닝","tr":"정하백","jk":"이동하","rating":null,"rank":9,"an":2,"am":15,"apct":13.3,"score":2.0,"canceled":false,"ro":[],"rd":null},{"no":9,"name":"스터닝태온","tr":"김동균","jk":"우인철","rating":null,"rank":5,"an":7,"am":15,"apct":46.7,"score":9.0,"canceled":false,"ro":[],"rd":null},{"no":10,"name":"왁스","tr":"강환민","jk":"장추열","rating":null,"rank":2,"an":15,"am":15,"apct":100.0,"score":54.0,"canceled":false,"ro":[],"rd":null},{"no":11,"name":"한마음빛","tr":"김동철","jk":"조한별","rating":null,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null}]},{"key":"sl-3","meet":"서울","rc":3,"time":"12:05","title":"2026년 12월 27일(일) 제3경주 서울","conds":["국6등급 1200M 별정A","일반","R0~0","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"글로벌캐넌","tr":"전승규","jk":"김태훈","rating":null,"rank":4,"an":9,"am":15,"apct":60.0,"score":29.5,"canceled":false,"ro":[],"rd":null},{"no":2,"name":"플라잉우노","tr":"송문길","jk":"이동하","rating":null,"rank":1,"an":15,"am":15,"apct":100.0,"score":76.5,"canceled":false,"ro":[2,6],"rd":null},{"no":3,"name":"대용마","tr":"임채덕","jk":"임다빈","rating":null,"rank":10,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false,"ro":[5,8],"rd":null},{"no":4,"name":"럭키은파","tr":"서인석","jk":"정정희","rating":null,"rank":2,"an":14,"am":15,"apct":93.3,"score":42.0,"canceled":false,"ro":[5,7],"rd":null},{"no":5,"name":"아트피처","tr":"문세영","jk":"최범현","rating":null,"rank":7,"an":5,"am":15,"apct":33.3,"score":16.0,"canceled":false,"ro":[9],"rd":null},{"no":6,"name":"오거스트","tr":"강성오","jk":"김용근","rating":null,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[9],"rd":null},{"no":7,"name":"마이웨이퀸","tr":"박지헌","jk":"조한별","rating":null,"rank":5,"an":7,"am":15,"apct":46.7,"score":14.0,"canceled":false,"ro":[],"rd":null},{"no":8,"name":"퍼플리버","tr":"이동국","jk":"오수철","rating":null,"rank":6,"an":6,"am":15,"apct":40.0,"score":10.5,"canceled":false,"ro":[10],"rd":null},{"no":9,"name":"에이블스토리","tr":"강환민","jk":"송재철","rating":null,"rank":3,"an":13,"am":15,"apct":86.7,"score":35.0,"canceled":false,"ro":[5],"rd":null},{"no":10,"name":"가리라","tr":"최영주","jk":"이혁","rating":null,"rank":9,"an":2,"am":15,"apct":13.3,"score":5.0,"canceled":false,"ro":[10],"rd":null},{"no":11,"name":"세븐이글","tr":"정하백","jk":"권중석","rating":null,"rank":8,"an":3,"am":15,"apct":20.0,"score":3.0,"canceled":false,"ro":[7],"rd":null}]},{"key":"sl-4","meet":"서울","rc":4,"time":"13:10","title":"2026년 12월 27일(일) 제4경주 서울","conds":["국5등급 1400M 핸디캡","일반","R1~35","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"위너남촌","tr":"박지헌","jk":"우인철","rating":26.0,"rank":4,"an":14,"am":15,"apct":93.3,"score":31.5,"canceled":false,"ro":[4,9,2,2,8],"rd":0},{"no":2,"name":"그레이고","tr":"박재우","jk":"김태현","rating":31.0,"rank":7,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false,"ro":[7,6,11,9,5],"rd":-1},{"no":3,"name":"찬란한함성","tr":"이관호","jk":"푸르칸","rating":28.0,"rank":5,"an":12,"am":15,"apct":80.0,"score":24.0,"canceled":false,"ro":[5,1,7,5,2],"rd":0},{"no":4,"name":"루움축제","tr":"안병기","jk":"정정희","rating":29.0,"rank":1,"an":15,"am":15,"apct":100.0,"score":67.0,"canceled":false,"ro":[1,2,6,5,9],"rd":null},{"no":5,"name":"비상데이","tr":"문세영","jk":"조성환","rating":34.0,"rank":6,"an":3,"am":15,"apct":20.0,"score":3.5,"canceled":false,"ro":[7,10,8,10,9],"rd":-1},{"no":6,"name":"서부킹","tr":"서인석","jk":"조재로","rating":28.0,"rank":3,"an":15,"am":15,"apct":100.0,"score":49.5,"canceled":false,"ro":[1,2,5,7,8],"rd":0},{"no":7,"name":"용비킹","tr":"조현수","jk":"조한별","rating":23.0,"rank":8,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[9,6,7,7,8],"rd":0},{"no":8,"name":"베스트라지","tr":"송문길","jk":"이용호","rating":23.0,"rank":9,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[11,11,8,4,7],"rd":0},{"no":9,"name":"이클립스에지","tr":"서홍수","jk":"권중석","rating":24.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[9,5,7,7,8],"rd":-1},{"no":10,"name":"글로벌카드","tr":"이준철","jk":"유승완","rating":31.0,"rank":2,"an":15,"am":15,"apct":100.0,"score":56.0,"canceled":false,"ro":[4,1,3,5,8],"rd":0},{"no":11,"name":"서브미션","tr":"차우호","jk":"김태훈","rating":26.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[8,7,10,9,6],"rd":-1}]},{"key":"sl-5","meet":"서울","rc":5,"time":"14:00","title":"2026년 12월 27일(일) 제5경주 서울","conds":["국5등급 1300M 핸디캡","일반","R1~35","연령오픈 암"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"더퀸로즈","tr":"리카디","jk":"김효정","rating":29.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":59.5,"canceled":false,"ro":[8,1,3,3,5],"rd":0},{"no":2,"name":"퀸즈플라잉","tr":"이준철","jk":"김용근","rating":26.0,"rank":5,"an":8,"am":15,"apct":53.3,"score":14.0,"canceled":false,"ro":[9,6,4,8,1],"rd":-1},{"no":3,"name":"스터닝볼트","tr":"김동균","jk":"조상범","rating":29.0,"rank":4,"an":9,"am":15,"apct":60.0,"score":26.0,"canceled":false,"ro":[3,10,4,1,4],"rd":1},{"no":4,"name":"내맘의열정","tr":"문병기","jk":"우인철","rating":31.0,"rank":3,"an":10,"am":15,"apct":66.7,"score":34.5,"canceled":false,"ro":[3,8,6,8,7],"rd":1},{"no":5,"name":"빅토리시크릿","tr":"강환민","jk":"김태현","rating":28.0,"rank":9,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false,"ro":[9,10,1,7,9],"rd":0},{"no":6,"name":"그레이팬텀","tr":"이동국","jk":"오수철","rating":25.0,"rank":8,"an":4,"am":15,"apct":26.7,"score":9.5,"canceled":false,"ro":[7,4,5,5,3],"rd":-1},{"no":7,"name":"스페셜포스","tr":"임채덕","jk":"김성현","rating":23.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[8,10,4,11,11],"rd":0},{"no":8,"name":"운주클리어","tr":"김동철","jk":"이혁","rating":27.0,"rank":7,"an":6,"am":15,"apct":40.0,"score":14.0,"canceled":false,"ro":[7,5,9,1,2],"rd":-1},{"no":9,"name":"나르샤노바","tr":"정호익","jk":"임다빈","rating":23.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[7,10,11,6,11],"rd":0},{"no":10,"name":"원더그레이스","tr":"안병기","jk":"유승완","rating":29.0,"rank":2,"an":10,"am":15,"apct":66.7,"score":37.0,"canceled":false,"ro":[9,8,1,2,6],"rd":0},{"no":11,"name":"뷰티풀리","tr":"박천서","jk":"정우주","rating":28.0,"rank":6,"an":7,"am":15,"apct":46.7,"score":21.0,"canceled":false,"ro":[10,1,3],"rd":0}]},{"key":"sl-6","meet":"서울","rc":6,"time":"14:50","title":"2026년 12월 27일(일) 제6경주 서울","conds":["국5등급 1400M 핸디캡","일반","R1~35","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"스위트송","tr":"강성오","jk":"조재로","rating":35.0,"rank":2,"an":14,"am":15,"apct":93.3,"score":52.5,"canceled":false,"ro":[6,3,4,3,11],"rd":0},{"no":2,"name":"고스트선더","tr":"안병기","jk":"유승완","rating":28.0,"rank":8,"an":3,"am":15,"apct":20.0,"score":6.5,"canceled":false,"ro":[9,1,4,6],"rd":0},{"no":3,"name":"마이티크리스","tr":"서홍수","jk":"안드레","rating":27.0,"rank":9,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false,"ro":[9,9,7,9,7],"rd":-1},{"no":4,"name":"파이널축제","tr":"임채덕","jk":"조성환","rating":32.0,"rank":7,"an":3,"am":15,"apct":20.0,"score":7.0,"canceled":false,"ro":[5,8,8,8,5],"rd":0},{"no":5,"name":"빅토리퀸","tr":"차우호","jk":"정정희","rating":35.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[8,6,4,8,7],"rd":-1},{"no":6,"name":"포인트윈드","tr":"김동철","jk":"이혁","rating":30.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":66.0,"canceled":false,"ro":[1,6],"rd":null},{"no":7,"name":"빈센트알렉스","tr":"정하백","jk":"김효정","rating":27.0,"rank":5,"an":5,"am":15,"apct":33.3,"score":11.0,"canceled":false,"ro":[6,4,9,1,8],"rd":-1},{"no":8,"name":"클레어프리덤","tr":"문병기","jk":"조상범","rating":24.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[8,10,11,2,4],"rd":-1},{"no":9,"name":"천마의함성","tr":"이관호","jk":"우인철","rating":28.0,"rank":4,"an":11,"am":15,"apct":73.3,"score":27.0,"canceled":false,"ro":[1,3,7,2,8],"rd":null},{"no":10,"name":"천지탱크","tr":"김동균","jk":"장추열","rating":31.0,"rank":3,"an":13,"am":15,"apct":86.7,"score":37.5,"canceled":false,"ro":[6,3,3,1,3],"rd":0},{"no":11,"name":"비카델라","tr":"서인석","jk":"정우주","rating":25.0,"rank":6,"an":5,"am":15,"apct":33.3,"score":8.0,"canceled":false,"ro":[5,9,9,3,7],"rd":0}]},{"key":"sl-7","meet":"서울","rc":7,"time":"15:40","title":"2026년 12월 27일(일) 제7경주 서울","conds":["혼4등급 1800M 핸디캡","일반","R0~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"태권브이","tr":"김동균","jk":"우인철","rating":40.0,"rank":6,"an":6,"am":15,"apct":40.0,"score":20.0,"canceled":false,"ro":[10,3,2,11,9],"rd":0},{"no":2,"name":"신한에이스","tr":"서인석","jk":"정우주","rating":43.0,"rank":1,"an":13,"am":15,"apct":86.7,"score":45.5,"canceled":false,"ro":[1,3,1,8,3],"rd":8},{"no":3,"name":"럭키붐","tr":"이관호","jk":"임다빈","rating":48.0,"rank":8,"an":5,"am":15,"apct":33.3,"score":10.0,"canceled":false,"ro":[4,6,4,7,3],"rd":0},{"no":4,"name":"플래시볼트","tr":"문병기","jk":"김성현","rating":37.0,"rank":10,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false,"ro":[9,9,4,4],"rd":0},{"no":5,"name":"홀리데이참","tr":"임채덕","jk":"최범현","rating":47.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[4,3,11,7,10],"rd":0},{"no":6,"name":"마스터플랜","tr":"김동균","jk":"루이스","rating":36.0,"rank":4,"an":8,"am":15,"apct":53.3,"score":24.0,"canceled":false,"ro":[4,9,8,2,2],"rd":0},{"no":7,"name":"벌교낙성","tr":"강성오","jk":"조재로","rating":44.0,"rank":5,"an":7,"am":15,"apct":46.7,"score":13.0,"canceled":false,"ro":[5,3,6,6,3],"rd":0},{"no":8,"name":"명진불패","tr":"문병기","jk":"푸르칸","rating":50.0,"rank":7,"an":5,"am":15,"apct":33.3,"score":13.0,"canceled":false,"ro":[3,9,5,4,5],"rd":2},{"no":9,"name":"송당스카이","tr":"백종수","jk":"유승완","rating":48.0,"rank":2,"an":12,"am":15,"apct":80.0,"score":51.5,"canceled":false,"ro":[6,1,2,1,3],"rd":0},{"no":10,"name":"글로벌파로아","tr":"정호익","jk":"마이아","rating":37.0,"rank":3,"an":10,"am":15,"apct":66.7,"score":34.5,"canceled":false,"ro":[6,3,7,7,5],"rd":0},{"no":11,"name":"한우리","tr":"김동철","jk":"오수철","rating":46.0,"rank":9,"an":2,"am":15,"apct":13.3,"score":4.0,"canceled":false,"ro":[3,5,10,5,3],"rd":0}]},{"key":"sl-8","meet":"서울","rc":8,"time":"16:30","title":"2026년 12월 27일(일) 제8경주 서울","conds":["혼3등급 1800M 핸디캡","일반","R1~65","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"고주일척","tr":"함완식","jk":"안드레","rating":54.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":54.0,"canceled":false,"ro":[1,5,4,1,2],"rd":12},{"no":2,"name":"월드섀넌스","tr":"이신우","jk":"김정준","rating":59.0,"rank":9,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[10,5,9,6,4],"rd":-1},{"no":3,"name":"타이거로어","tr":"정호익","jk":"마이아","rating":55.0,"rank":2,"an":13,"am":15,"apct":86.7,"score":46.5,"canceled":false,"ro":[11,6,7,3,2],"rd":0},{"no":4,"name":"슈퍼블루문","tr":"심승태","jk":"송재철","rating":60.0,"rank":6,"an":4,"am":15,"apct":26.7,"score":8.0,"canceled":false,"ro":[5,8,7,3,2],"rd":0},{"no":5,"name":"블랙시대","tr":"강성오","jk":"이동하","rating":55.0,"rank":7,"an":4,"am":15,"apct":26.7,"score":7.0,"canceled":false,"ro":[4,8,9,3,1],"rd":0},{"no":6,"name":"에펠탑","tr":"한만달","jk":"임기원","rating":51.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[9,4,11,3,2],"rd":0},{"no":7,"name":"청룡의칼","tr":"박지헌","jk":"우인철","rating":63.0,"rank":8,"an":3,"am":15,"apct":20.0,"score":4.0,"canceled":false,"ro":[6,6,7,2,5],"rd":0},{"no":8,"name":"관악산레오","tr":"리카디","jk":"정정희","rating":57.0,"rank":5,"an":7,"am":15,"apct":46.7,"score":20.0,"canceled":false,"ro":[4,8,10,2,7],"rd":0},{"no":9,"name":"나비드","tr":"전승규","jk":"김태훈","rating":50.0,"rank":3,"an":13,"am":15,"apct":86.7,"score":27.5,"canceled":false,"ro":[3,4,2,2,5],"rd":1},{"no":10,"name":"퍼지스텝","tr":"안병기","jk":"유승완","rating":65.0,"rank":4,"an":12,"am":15,"apct":80.0,"score":50.5,"canceled":false,"ro":[4,10,5,1,6],"rd":2},{"no":11,"name":"베스트토르","tr":"박천서","jk":"권중석","rating":51.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[6,9,5,6,1],"rd":-1}]},{"key":"sl-9","meet":"서울","rc":9,"time":"17:25","title":"2026년 12월 27일(일) 제9경주 서울","conds":["국4등급 1300M 핸디캡","일반","R1~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"스터닝레이디","tr":"서인석","jk":"루이스","rating":41.0,"rank":9,"an":2,"am":15,"apct":13.3,"score":8.0,"canceled":false,"ro":[5,7,2,4,8],"rd":0},{"no":2,"name":"참빠른말","tr":"심승태","jk":"임기원","rating":36.0,"rank":5,"an":9,"am":15,"apct":60.0,"score":21.5,"canceled":false,"ro":[3,8,10,2,1],"rd":0},{"no":3,"name":"컴플리트브로","tr":"강성오","jk":"이혁","rating":40.0,"rank":10,"an":1,"am":15,"apct":6.7,"score":1.0,"canceled":false,"ro":[10,8,3,6,5],"rd":-1},{"no":4,"name":"리플렉트","tr":"김동철","jk":"조재로","rating":44.0,"rank":3,"an":11,"am":15,"apct":73.3,"score":37.0,"canceled":false,"ro":[11,5,3,3,1],"rd":-1},{"no":5,"name":"타이거케이","tr":"송문길","jk":"김정준","rating":38.0,"rank":7,"an":5,"am":15,"apct":33.3,"score":14.0,"canceled":false,"ro":[8,2,4,3,4],"rd":0},{"no":6,"name":"베스트선","tr":"박천서","jk":"권중석","rating":49.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[7,5,3,9,8],"rd":-1},{"no":7,"name":"최고골드","tr":"리카디","jk":"김효정","rating":46.0,"rank":2,"an":13,"am":15,"apct":86.7,"score":58.5,"canceled":false,"ro":[2,4,2,1,2],"rd":2},{"no":8,"name":"파이널고","tr":"김동균","jk":"장추열","rating":44.0,"rank":4,"an":9,"am":15,"apct":60.0,"score":27.0,"canceled":false,"ro":[10,2,6,4,3],"rd":0},{"no":9,"name":"플라잉선더","tr":"이강서","jk":"송재철","rating":44.0,"rank":8,"an":5,"am":15,"apct":33.3,"score":11.0,"canceled":false,"ro":[8,3,1,1,6],"rd":0},{"no":10,"name":"금아온포인트","tr":"이관호","jk":"코지","rating":43.0,"rank":1,"an":14,"am":15,"apct":93.3,"score":47.5,"canceled":false,"ro":[1,5,1,7,6],"rd":10},{"no":11,"name":"거센대로","tr":"이신우","jk":"임다빈","rating":42.0,"rank":6,"an":6,"am":15,"apct":40.0,"score":7.0,"canceled":false,"ro":[6,3,10,6,3],"rd":0}]},{"key":"sl-10","meet":"서울","rc":10,"time":"17:55","title":"2026년 12월 27일(일) 제10경주 서울","conds":["2등급 1400M 핸디캡","일반","R1~80","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":15,"horses":[{"no":1,"name":"정상히어로","tr":"강환민","jk":"김정준","rating":67.0,"rank":4,"an":9,"am":15,"apct":60.0,"score":21.0,"canceled":false,"ro":[9,1,4,1,3],"rd":0},{"no":2,"name":"스파크선더","tr":"이신우","jk":"송재철","rating":71.0,"rank":9,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[9,8,3,1,3],"rd":-1},{"no":3,"name":"엘도라도놀부","tr":"정호익","jk":"장추열","rating":79.0,"rank":1,"an":15,"am":15,"apct":100.0,"score":56.5,"canceled":false,"ro":[3,3,2,5,2],"rd":1},{"no":4,"name":"나노마신","tr":"강환민","jk":"푸르칸","rating":76.0,"rank":7,"an":5,"am":15,"apct":33.3,"score":9.0,"canceled":false,"ro":[1,3,4,7,2],"rd":6},{"no":5,"name":"페어스카이즈","tr":"김동균","jk":"권중석","rating":73.0,"rank":8,"an":2,"am":15,"apct":13.3,"score":6.0,"canceled":false,"ro":[1,11,9,11,8],"rd":6},{"no":6,"name":"블루레몬","tr":"문병기","jk":"우인철","rating":78.0,"rank":10,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[4,9,7,4,5],"rd":0},{"no":7,"name":"스마일링프린스","tr":"박병일","jk":"안드레","rating":77.0,"rank":3,"an":13,"am":15,"apct":86.7,"score":44.0,"canceled":false,"ro":[7,1,2,1,2],"rd":0},{"no":8,"name":"그대만있다면","tr":"최용건","jk":"코지","rating":80.0,"rank":2,"an":14,"am":15,"apct":93.3,"score":54.5,"canceled":false,"ro":[1,1,1,1,2],"rd":8},{"no":9,"name":"마이티에버","tr":"서홍수","jk":"마이아","rating":69.0,"rank":5,"an":9,"am":15,"apct":60.0,"score":20.0,"canceled":false,"ro":[3,8,9,5,2],"rd":1},{"no":10,"name":"문학축제","tr":"박재우","jk":"이동하","rating":65.0,"rank":6,"an":8,"am":15,"apct":53.3,"score":21.5,"canceled":false,"ro":[5,1,1,1,7],"rd":0},{"no":11,"name":"히어로삭스","tr":"이관호","jk":"이혁","rating":62.0,"rank":11,"an":0,"am":15,"apct":0.0,"score":0.0,"canceled":false,"ro":[9,3,7,8,6],"rd":0}]},{"key":"bk-1","meet":"부경","rc":1,"time":"11:25","title":"2026년 12월 27일(일) 제1경주 부경","conds":["혼4등급 1200M 별정A","일반","R0~50","남3/북2 성별오픈 루키"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"글로벌칸","tr":"라이스","jk":"다나카","rating":42.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":17.0,"canceled":false,"ro":[2],"rd":4},{"no":2,"name":"대풍별","tr":"구민성","jk":"채상현","rating":37.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[8,7],"rd":-1},{"no":3,"name":"아이돌스타","tr":"이상영","jk":"최은경","rating":38.0,"rank":5,"an":3,"am":5,"apct":60.0,"score":5.5,"canceled":false,"ro":[8,3],"rd":0},{"no":4,"name":"올데이롱","tr":"안우성","jk":"전진구","rating":38.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null},{"no":5,"name":"나에게오라","tr":"이상영","jk":"서강주","rating":38.0,"rank":6,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null},{"no":6,"name":"게인더서밋","tr":"임금만","jk":"모준호","rating":37.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[10,8],"rd":-1},{"no":7,"name":"올클리어","tr":"김도현","jk":"이효식","rating":37.0,"rank":4,"an":3,"am":5,"apct":60.0,"score":8.0,"canceled":false,"ro":[6,4],"rd":-1},{"no":8,"name":"익스플로러","tr":"손병철","jk":"서승운","rating":38.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":19.0,"canceled":false,"ro":[],"rd":null},{"no":9,"name":"그레이트머닝","tr":"안우성","jk":"진겸","rating":38.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":10.5,"canceled":false,"ro":[],"rd":null}]},{"key":"bk-2","meet":"부경","rc":2,"time":"12:45","title":"2026년 12월 27일(일) 제2경주 부경","conds":["국6등급 1200M 별정A","일반","R0~0","2세 성별오픈 루키"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"최강드라이브","tr":"강형곤","jk":"조인권","rating":null,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false,"ro":[],"rd":null},{"no":2,"name":"마이럭키데이","tr":"구영준","jk":"서승운","rating":null,"rank":1,"an":3,"am":5,"apct":60.0,"score":20.0,"canceled":false,"ro":[],"rd":null},{"no":3,"name":"헤이미르","tr":"하무선","jk":"채상현","rating":null,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null},{"no":4,"name":"비케이보너스","tr":"강형곤","jk":"홍환웅","rating":null,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null},{"no":5,"name":"파워드림","tr":"구민성","jk":"최시대","rating":null,"rank":3,"an":3,"am":5,"apct":60.0,"score":12.0,"canceled":false,"ro":[4],"rd":null},{"no":6,"name":"클러치윙","tr":"안우성","jk":"진겸","rating":null,"rank":2,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false,"ro":[],"rd":null},{"no":7,"name":"대영웅","tr":"이정표","jk":"김어수","rating":null,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null},{"no":8,"name":"미스터북극성","tr":"유현명","jk":"서강주","rating":null,"rank":7,"an":1,"am":5,"apct":20.0,"score":1.0,"canceled":false,"ro":[],"rd":null},{"no":9,"name":"랩소디길","tr":"김혜선","jk":"최은경","rating":null,"rank":5,"an":2,"am":5,"apct":40.0,"score":3.5,"canceled":false,"ro":[],"rd":null},{"no":10,"name":"세종미러클","tr":"방동석","jk":"모준호","rating":null,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[],"rd":null},{"no":11,"name":"노바나인","tr":"문현철","jk":"박재이","rating":null,"rank":4,"an":2,"am":5,"apct":40.0,"score":7.5,"canceled":false,"ro":[],"rd":null}]},{"key":"bk-3","meet":"부경","rc":3,"time":"13:35","title":"2026년 12월 27일(일) 제3경주 부경","conds":["국6등급 1400M 별정A","일반","R0~0","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"희망봄","tr":"김혜선","jk":"전진구","rating":null,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[11,11,9,11],"rd":null},{"no":2,"name":"록뮤직","tr":"라이스","jk":"서승운","rating":null,"rank":1,"an":3,"am":5,"apct":60.0,"score":20.0,"canceled":false,"ro":[5,3],"rd":null},{"no":3,"name":"미스코코","tr":"임성실","jk":"신윤섭","rating":null,"rank":3,"an":3,"am":5,"apct":60.0,"score":10.0,"canceled":false,"ro":[4,10,2,4,5],"rd":null},{"no":4,"name":"파워풀위너","tr":"임금만","jk":"최시대","rating":null,"rank":5,"an":2,"am":5,"apct":40.0,"score":5.0,"canceled":false,"ro":[6,6,3,4],"rd":null},{"no":5,"name":"유니언플래시","tr":"권승주","jk":"홍환웅","rating":null,"rank":7,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false,"ro":[7,9,8,2],"rd":null},{"no":6,"name":"희망가을","tr":"구민성","jk":"최은경","rating":null,"rank":2,"an":3,"am":5,"apct":60.0,"score":13.5,"canceled":false,"ro":[3,5,7,9],"rd":null},{"no":7,"name":"매직블루","tr":"박재호","jk":"신형철","rating":null,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[10,10,8,5,8],"rd":null},{"no":8,"name":"글로벌루나","tr":"손병직","jk":"박재이","rating":null,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[6,5,5],"rd":null},{"no":9,"name":"글로벌서귀","tr":"강형곤","jk":"김동영","rating":null,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false,"ro":[5,9],"rd":null},{"no":10,"name":"나린아토","tr":"안우성","jk":"이효식","rating":null,"rank":4,"an":2,"am":5,"apct":40.0,"score":8.5,"canceled":false,"ro":[7,2],"rd":null},{"no":11,"name":"블루튤립","tr":"양영남","jk":"윤형석","rating":null,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[8],"rd":null}]},{"key":"bk-4","meet":"부경","rc":4,"time":"14:25","title":"2026년 12월 27일(일) 제4경주 부경","conds":["국5등급 1400M 핸디캡","일반","R1~35","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"골든코드","tr":"구민성","jk":"조인권","rating":35.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":17.0,"canceled":false,"ro":[1,2,1,7,6],"rd":6},{"no":2,"name":"벌마위너","tr":"민장기","jk":"유광희","rating":26.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[4,8,8,6,10],"rd":0},{"no":3,"name":"데이모스","tr":"권승주","jk":"다나카","rating":32.0,"rank":8,"an":1,"am":5,"apct":20.0,"score":1.0,"canceled":false,"ro":[10,11,5,3,2],"rd":-1},{"no":4,"name":"미스터선샤인","tr":"이상영","jk":"서승운","rating":30.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":16.5,"canceled":false,"ro":[1,3,6,5],"rd":null},{"no":5,"name":"넘버원플레이","tr":"구영준","jk":"채상현","rating":29.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false,"ro":[1,7,5],"rd":null},{"no":6,"name":"프라임록","tr":"강은석","jk":"홍환웅","rating":33.0,"rank":5,"an":1,"am":5,"apct":20.0,"score":2.0,"canceled":false,"ro":[8,8,5,6,3],"rd":-1},{"no":7,"name":"히트더러닝","tr":"방동석","jk":"박재이","rating":29.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false,"ro":[5,1,4,4],"rd":0},{"no":8,"name":"그랜드히어로","tr":"구민성","jk":"최은경","rating":30.0,"rank":4,"an":2,"am":5,"apct":40.0,"score":6.0,"canceled":false,"ro":[7,7,2,5,7],"rd":0},{"no":9,"name":"브라보퀸","tr":"민장기","jk":"최시대","rating":27.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[2,2,6,9],"rd":null},{"no":10,"name":"오버레인보우","tr":"조용배","jk":"윤형석","rating":26.0,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[11,9,7,5,1],"rd":-1},{"no":11,"name":"골드로저","tr":"이정표","jk":"이효식","rating":28.0,"rank":7,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false,"ro":[2,8,5,2,4],"rd":1}]},{"key":"bk-5","meet":"부경","rc":5,"time":"15:15","title":"2026년 12월 27일(일) 제5경주 부경","conds":["국4등급 1600M 핸디캡","일반","R1~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"레이스마린","tr":"강은석","jk":"최은경","rating":42.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[11,3,8,3,8],"rd":0},{"no":2,"name":"돌핀킥","tr":"권승주","jk":"진겸","rating":43.0,"rank":4,"an":3,"am":5,"apct":60.0,"score":10.0,"canceled":false,"ro":[10,3,7,1,7],"rd":0},{"no":3,"name":"포트모어","tr":"구민성","jk":"모준호","rating":44.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[11,9,2,1,1],"rd":-1},{"no":4,"name":"토함산드래곤","tr":"백광열","jk":"윤형석","rating":40.0,"rank":5,"an":2,"am":5,"apct":40.0,"score":3.5,"canceled":false,"ro":[1,7,3,10,3],"rd":7},{"no":5,"name":"라벤더크라운","tr":"김혜선","jk":"박재이","rating":37.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":16.5,"canceled":false,"ro":[4,8,1,1],"rd":0},{"no":6,"name":"석세스카우","tr":"민장기","jk":"최시대","rating":49.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[8,3,3,1,6],"rd":0},{"no":7,"name":"국대히어로","tr":"권승주","jk":"전진구","rating":43.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[5,5,8,8,8],"rd":0},{"no":8,"name":"파워풀메니피","tr":"문현철","jk":"홍환웅","rating":50.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false,"ro":[6,1,1,3,1],"rd":0},{"no":9,"name":"내편","tr":"임성실","jk":"김어수","rating":41.0,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[7,6,11,7,4],"rd":-1},{"no":10,"name":"나인틴나인원","tr":"토마스","jk":"서승운","rating":42.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":14.0,"canceled":false,"ro":[3,1,7,2,2],"rd":2},{"no":11,"name":"라온바이브맨","tr":"안우성","jk":"이효식","rating":50.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":1.5,"canceled":false,"ro":[3,6,7,5,7],"rd":0}]},{"key":"bk-6","meet":"부경","rc":6,"time":"16:05","title":"2026년 12월 27일(일) 제6경주 부경","conds":["혼4등급 1800M 핸디캡","일반","R0~50","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"리먼트","tr":"안우성","jk":"김어수","rating":23.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[7,5,7,8,9],"rd":0},{"no":2,"name":"커넥트마린","tr":"최기홍","jk":"이현종","rating":38.0,"rank":11,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[10,10,10,6,8],"rd":0},{"no":3,"name":"토함산닌자","tr":"백광열","jk":"진겸","rating":48.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":18.5,"canceled":false,"ro":[7,1,2,4,10],"rd":0},{"no":4,"name":"플라잉더럭키","tr":"안우성","jk":"서승운","rating":45.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":14.5,"canceled":false,"ro":[2,2,6,1,3],"rd":2},{"no":5,"name":"필승여제","tr":"강은석","jk":"이효식","rating":49.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[7,1,11,7,2],"rd":0},{"no":6,"name":"메이크잇베터","tr":"양영남","jk":"김동영","rating":43.0,"rank":4,"an":3,"am":5,"apct":60.0,"score":7.5,"canceled":false,"ro":[2,4,4,8,4],"rd":1},{"no":7,"name":"선라이트","tr":"강은석","jk":"최은경","rating":42.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":2.0,"canceled":false,"ro":[7,5,6,3,9],"rd":-1},{"no":8,"name":"메가머신","tr":"강형곤","jk":"조인권","rating":43.0,"rank":3,"an":3,"am":5,"apct":60.0,"score":8.5,"canceled":false,"ro":[3,3,6,9,9],"rd":2},{"no":9,"name":"굿대디","tr":"백광열","jk":"윤형석","rating":38.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[6,4,6,7,6],"rd":-1},{"no":10,"name":"바벨모모","tr":"김도현","jk":"홍환웅","rating":48.0,"rank":5,"an":2,"am":5,"apct":40.0,"score":9.0,"canceled":false,"ro":[3,8,6,3,6],"rd":1},{"no":11,"name":"판타스틱이글","tr":"토마스","jk":"최시대","rating":48.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[5,5,9,6,1],"rd":0}]},{"key":"bk-7","meet":"부경","rc":7,"time":"16:55","title":"2026년 12월 27일(일) 제7경주 부경","conds":["2등급 1200M 핸디캡","일반","R1~80","연령오픈 성별오픈"],"prize":[],"mode":"cons","m":5,"horses":[{"no":1,"name":"윈드위너","tr":"이상영","jk":"모준호","rating":77.0,"rank":6,"an":1,"am":5,"apct":20.0,"score":3.0,"canceled":false,"ro":[8,4,1,6,8],"rd":0},{"no":2,"name":"모멘텀","tr":"하무선","jk":"신형철","rating":72.0,"rank":3,"an":2,"am":5,"apct":40.0,"score":12.0,"canceled":false,"ro":[14,1,1,3,1],"rd":0},{"no":3,"name":"월드리스트캣","tr":"방동석","jk":"최은경","rating":69.0,"rank":7,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[7,11,7,5,2],"rd":-1},{"no":4,"name":"클러치위너","tr":"문현철","jk":"서승운","rating":76.0,"rank":1,"an":3,"am":5,"apct":60.0,"score":20.0,"canceled":false,"ro":[4,2,8,1,5],"rd":0},{"no":5,"name":"파차마마","tr":"임성실","jk":"최시대","rating":78.0,"rank":2,"an":3,"am":5,"apct":60.0,"score":4.0,"canceled":false,"ro":[4,3,9,2,1],"rd":0},{"no":6,"name":"밴지","tr":"라이스","jk":"다나카","rating":78.0,"rank":null,"an":2,"am":5,"apct":40.0,"score":6.0,"canceled":true,"ro":[3,3,10,9,7],"rd":0},{"no":7,"name":"용비패왕","tr":"김도현","jk":"서강주","rating":75.0,"rank":9,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[9,7,1,11,9],"rd":0},{"no":8,"name":"트윈레인보우","tr":"라이스","jk":"진겸","rating":69.0,"rank":4,"an":2,"am":5,"apct":40.0,"score":8.5,"canceled":false,"ro":[6,7,3,4,1],"rd":-1},{"no":9,"name":"아리온킹카","tr":"조용배","jk":"김어수","rating":55.0,"rank":10,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[10,10,7,11,5],"rd":-1},{"no":10,"name":"오픈스카이","tr":"구영준","jk":"조인권","rating":68.0,"rank":8,"an":0,"am":5,"apct":0.0,"score":0.0,"canceled":false,"ro":[7,5,6,4,1],"rd":-1},{"no":11,"name":"새내헌터","tr":"강형곤","jk":"박재이","rating":69.0,"rank":5,"an":2,"am":5,"apct":40.0,"score":6.5,"canceled":false,"ro":[11,4,1,11,1],"rd":0}]}]};
   var ROOT = document.getElementById('loungeStats');
   if(!ROOT || !DATA || !DATA.races || !DATA.races.length) return;
   var BYKEY = {};
@@ -21584,7 +21671,26 @@ function toggleLoungeMax(ev){
     return true;
   }
 
-  function theadHtml(){
+  /* 원본(서울 1R 미니 예상지) / 컨센서스 실데이터(서울 2R~부경 7R) 두 가지 표 머리 — 2026-12-27 */
+  var COLGROUP_SOURCE = '<col class="ls-c-no"><col class="ls-c-name"><col class="ls-c-tr"><col class="ls-c-jk">' +
+    '<col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym">' +
+    '<col class="ls-c-pop">' +
+    '<col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym"><col class="ls-c-sym">' +
+    '<col class="ls-c-sc">';
+  var COLGROUP_CONS = '<col class="ls-c-no"><col class="ls-c-name"><col class="ls-c-tr"><col class="ls-c-jk">' +
+    '<col class="ls-c-rank"><col class="ls-c-agree"><col class="ls-c-cscore"><col class="ls-c-recent"><col class="ls-c-rating">';
+
+  function theadHtml(cons){
+    if(cons){
+      return '<tr class="ls-hg ls-hg-cons">' +
+        '<th>말번</th><th class="ls-th-l">마명</th><th>조</th><th>기수</th>' +
+        '<th class="ls-th-g" title="컨센서스 합의 순위 (수집 목록 전체 기준)">합의 순위</th>' +
+        '<th class="ls-th-g" title="합의율 — 겹침 N / 전체 집계 목록 M곳">합의율</th>' +
+        '<th class="ls-th-g" title="컨센서스 점수 (순위별 가중 합산)">컨센서스 점수</th>' +
+        '<th class="ls-th-g" title="최근 성적 (최신 경주부터 최대 5경주)">최근 성적</th>' +
+        '<th class="ls-th-g" title="공식 레이팅">레이팅</th>' +
+      '</tr>';
+    }
     var a = '', b = '';
     for(var i = 0; i < 5; i++){
       a += '<th class="ls-c-s' + (i + 1) + '" title="' + SYMS[i] + '">' + SYMS[i] + '</th>';
@@ -21624,12 +21730,19 @@ function toggleLoungeMax(ev){
 
   /* ---- 한 경주 표 그리기 ---- */
   function renderTable(r){
-    $('lsThead').innerHTML = theadHtml();
+    var consMode = (r.mode !== 'source');
+    var cg = $('lsCols');
+    if(cg) cg.innerHTML = consMode ? COLGROUP_CONS : COLGROUP_SOURCE;
+    $('lsThead').innerHTML = theadHtml(consMode);
     var hs = r.horses.slice();
     var i, h, out = '';
 
-    /* 인기(합의) 상위 3두 — 금·은·동 표시 계산 */
+    /* 인기(합의) 상위 3두 — 금·은·동 표시 계산 (컨센서스 표는 '합의 순위' 1~3위 기준) */
     var ranked = hs.slice().sort(function(x, y){
+      if(r.mode !== 'source'){
+        var xr = (x.rank == null ? 999 : Number(x.rank)), yr = (y.rank == null ? 999 : Number(y.rank));
+        if(xr !== yr) return xr - yr;
+      }
       var xp = (r.mode === 'source') ? Number(x.pop) : Number(x.apct || 0);
       var yp = (r.mode === 'source') ? Number(y.pop) : Number(y.apct || 0);
       if(yp !== xp) return yp - xp;
@@ -21663,25 +21776,40 @@ function toggleLoungeMax(ev){
           '</tr>';
       }
     } else {
+      /* 2026-12-27 — 컨센서스 실데이터 전용 표 (빈 '—' 칸 없음 · data/redma_consensus_20261227.json 원문 그대로):
+         말번 · 마명 · 조교사 · 기수 · 합의 순위 · 합의율(겹침 N/전체 M곳 bar) · 컨센서스 점수 · 최근 성적 · 레이팅 */
       for(i = 0; i < hs.length; i++){
         h = hs[i];
         var cls2 = topCls[String(h.no)] || '';
         if(h.canceled) cls2 += ' ls-cancel';
         if(Number(h.score) === maxScore) cls2 += ' ls-maxscore';
-        var rk = h.rank, mk = '';
-        if(rk != null && rk >= 1 && rk <= 5){ mk = '<span class="ls-mk ls-mk' + rk + '">' + RANK_MARK[rk - 1] + '</span><span class="ls-mkl">' + rk + '순위</span>'; }
-        else if(rk != null){ mk = '<span class="ls-mkl">컨센서스 ' + rk + '위</span>'; }
-        else { mk = '<span class="ls-na">—</span>'; }
-        var an = (h.an == null ? '—' : h.an), am = (h.am == null ? '—' : h.am), ap = (h.apct == null ? 0 : h.apct);
+        var rk = h.rank, mk;
+        if(h.canceled || rk == null){ mk = '<span class="ls-mkl ls-mkl-out">제외</span>'; }
+        else if(rk >= 1 && rk <= 4){ mk = '<span class="ls-mk ls-mk' + rk + '">' + RANK_MARK[rk - 1] + '</span><span class="ls-mkl">' + rk + '순위</span>'; }
+        else { mk = '<span class="ls-mkl">' + rk + '위</span>'; }
+        var an = (h.an == null ? 0 : h.an), am = (h.am == null ? 0 : h.am), ap = (h.apct == null ? 0 : h.apct);
+        var aw = Math.round(Number(ap) || 0); if(aw > 0 && aw < 7) aw = 7; if(aw > 100) aw = 100;
+        var ro = (h.ro && h.ro.length) ? h.ro.slice(0, 5) : [];
+        var roHtml = ro.length
+          ? ro.map(function(o){ var n = Number(o); return '<b class="ls-ro' + (n === 1 ? ' is-win' : (n <= 3 ? ' is-top' : '')) + '">' + esc(o) + '</b>'; }).join('<i class="ls-ro-sep" aria-hidden="true">·</i>')
+          : '<span class="ls-rookie">신마</span>';
+        var rtd = (h.rd != null && Number(h.rd) !== 0)
+          ? '<em class="ls-rd ' + (Number(h.rd) > 0 ? 'up' : 'down') + '" title="전회 대비 ' + (Number(h.rd) > 0 ? '+' : '') + esc(h.rd) + '">' + (Number(h.rd) > 0 ? '▲' : '▼') + Math.abs(Number(h.rd)) + '</em>'
+          : '';
+        var rtHtml;
+        if(h.rating != null){ rtHtml = '<span class="ls-rt">' + esc(fmtNum(h.rating)) + '</span>' + rtd; }
+        else if(ro.length){ rtHtml = '<span class="ls-unrated" title="공식 레이팅 미부여">미부여</span>'; }
+        else { rtHtml = '<span class="ls-rookie">신마</span>'; }
         out += '<tr class="' + cls2.trim() + '">' +
           '<td><span class="ls-gate">' + h.no + '</span></td>' +
           '<td class="ls-name" title="' + esc(h.name) + '">' + esc(h.name) + (h.canceled ? '<em class="ls-cancel-tag">말취소</em>' : '') + '</td>' +
           '<td class="ls-tr" title="조교사">' + esc(h.tr) + '</td>' +
-          '<td class="ls-jk" title="' + esc(h.jk) + '">' + esc(h.jk) + '</td>' +
-          '<td colspan="5" class="ls-na" title="경감원전문위원 원본 자료 없음">—</td>' +
-          popCell(ap, 100, '합의율 ' + ap + '% (' + an + '/' + am + '곳)') +
-          '<td colspan="5" title="' + esc('컨센서스 ' + (rk || '—') + '순위 · 합의 ' + an + '/' + am + '곳 · 합의율 ' + ap + '% · 컨센서스 점수 ' + h.score) + '">' + mk + '</td>' +
-          '<td><span class="ls-score" title="' + esc('컨센서스 점수 ' + h.score + (h.rating == null ? ' · 레이팅 없음(신마)' : ' · 레이팅 ' + h.rating)) + '">' + esc(fmtNum(h.score)) + '</span></td>' +
+          '<td class="ls-jk" title="기수">' + esc(h.jk) + '</td>' +
+          '<td class="ls-rkcell" title="' + esc((h.canceled || rk == null) ? '말취소로 합의 순위 없음' : ('컨센서스 합의 ' + rk + '순위 · 합의율 ' + fmtNum(ap) + '% (' + an + '/' + am + '곳) · 컨센서스 점수 ' + h.score)) + '">' + mk + '</td>' +
+          '<td class="ls-popc ls-agreec" title="' + esc('합의율 ' + fmtNum(ap) + '% · 겹침 ' + an + '/' + am + '곳') + '"><div class="ls-pop"><span class="ls-bar"><i style="width:' + aw + '%"></i></span><b class="ls-popn ls-agree-n">' + an + '/' + am + '곳</b></div></td>' +
+          '<td><span class="ls-score" title="' + esc('컨센서스 점수 ' + fmtNum(h.score)) + '">' + esc(fmtNum(h.score)) + '</span></td>' +
+          '<td class="ls-recent" title="' + esc('최근 성적(최신순) ' + (ro.length ? ro.join('·') : '신마')) + '">' + roHtml + '</td>' +
+          '<td class="ls-ratingcell">' + rtHtml + '</td>' +
           '</tr>';
       }
     }
@@ -21712,13 +21840,14 @@ function toggleLoungeMax(ev){
 
     $('lsFoot').innerHTML = (r.mode === 'source')
       ? '<b>자료</b> · 미니 예상지 원본(2026.12.27 서울 1R · 첨부 이미지 전사) · 컨센서스 집계 15곳 · 조건·상금·기호별 집계·인기도·점수 원문 그대로'
-      : '<b>자료</b> · 레드마 컨센서스 2026.12.27 실데이터(집계 ' + esc(r.m || '—') + '곳) · 경감원전문위원·예상지종합 원본 수치 없음(—) · 인기도 칸은 합의율(상위 5두 포함 비율) · 점수는 컨센서스 점수';
+      : '<b>자료</b> · 레드마 컨센서스 2026.12.27 실데이터(집계 ' + esc(r.m || '—') + '곳) · 합의 순위·합의율(겹침 N/전체 M곳)·컨센서스 점수·최근 성적·레이팅 수집 원문 그대로';
 
     renderChips();
     updateNav();
   }
 
-  /* ---- 열기 / 닫기 ---- */
+  /* ---- 표시 (붙박이 — 닫기 없음) ----
+     2026-12-27: ✕ 닫기 버튼 제거. RA 로고 인트로가 끝나면(2.4초) 자동으로 켜지고, 다른 탭으로 나갈 때만 조용히 숨는다. */
   function setOpen(on, silent){
     on = !!on;
     if(on === state.open){ if(on) render(); return; }
@@ -21729,25 +21858,33 @@ function toggleLoungeMax(ev){
     if(talk) talk.classList.toggle('lounge-stats-on', on);
     var btn = $('loungeStatsBtn');
     if(btn){
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.classList.toggle('is-on', on);
-      btn.setAttribute('aria-label', on ? '통계 예상 닫기' : '통계 예상 열기');
+      /* 알약은 항상 '활성 표시' 상태 — 여닫는 버튼이 아니라 붙박이 라벨 */
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('is-on');
+      btn.setAttribute('aria-label', '통계 예상');
+      btn.title = '오늘의 경주 통계 예상 (붙박이 표시)';
     }
-    if(on){
-      render();
-      try{ if(typeof window.finishLoungeStageIntro === 'function') window.finishLoungeStageIntro(); }catch(e){}
-    } else if(!silent){
-      try{
-        if(talk && talk.classList.contains('active') && typeof window.playLoungeStageIntro === 'function') window.playLoungeStageIntro();
-      }catch(e){}
-    }
+    if(on) render();
   }
+
+  /* RA 로고 인트로 시작 → 통계 예상 숨김 · 인트로 끝(2.4초) → 통계 예상 자동 표시 */
+  window.loungeStageIntroStarted = function(){ if(state.open) setOpen(false, true); };
+  window.loungeStageIntroEnded = function(){
+    var talk = $('view-talk');
+    if(!talk || !talk.classList.contains('active')) return;
+    setOpen(true);
+  };
 
   window.loungeStatsSelect = function(k){ if(!BYKEY[k]) return; state.key = k; render(); };
   window.loungeStatsStep = function(d){ if(!state.open) return; step(Number(d) < 0 ? -1 : 1); };
-  window.toggleLoungeStats = function(ev){ if(ev && ev.stopPropagation) ev.stopPropagation(); setOpen(!state.open); };
+  window.toggleLoungeStats = function(ev){
+    if(ev && ev.stopPropagation) ev.stopPropagation();
+    /* 닫지 않는다 — 인트로 도중이면 로고를 건너뛰고 바로 통계 예상으로, 이미 열려 있으면 그대로 유지 */
+    if(typeof window.skipLoungeStageIntro === 'function' && window.skipLoungeStageIntro()) return;
+    setOpen(true);
+  };
   window.openLoungeStats = function(){ setOpen(true); };
-  window.closeLoungeStats = function(){ setOpen(false); };
+  window.closeLoungeStats = function(){ setOpen(false, true); };
 
   /* 키보드 ← → — 통계 예상이 열려 있고 입력칸·팝업이 없을 때만 경주 넘김 (예상지와 같은 규칙) */
   document.addEventListener('keydown', function(e){
@@ -21766,14 +21903,13 @@ function toggleLoungeMax(ev){
     step(e.key === 'ArrowLeft' ? -1 : 1);
   });
 
-  /* 다른 탭으로 가면 통계 예상 닫기 · 라운지 탭을 새로 열면 기본(RA 로고 인트로)으로 */
+  /* 다른 탭으로 나갈 때만 통계 예상을 조용히 숨긴다 · 라운지로 돌아오면 RA 로고 인트로(2.4초) 뒤 자동으로 다시 표시 */
   if(typeof window.goView === 'function'){
     var _gv = window.goView;
     window.goView = function(v){
       var r = _gv.apply(this, arguments);
       try{
-        if(v === 'talk'){ if(state.open) setOpen(false, true); }
-        else if(state.open){ setOpen(false, true); }
+        if(v !== 'talk' && state.open){ setOpen(false, true); }
       }catch(e){}
       return r;
     };
