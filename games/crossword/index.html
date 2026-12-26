@@ -139,6 +139,13 @@
     font-size: 16px; line-height: 1; cursor: pointer; padding: 0;
     display: inline-flex; align-items: center; justify-content: center;
   }
+  .snd-btn { width: auto; padding: 0 9px; gap: 4px; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); }
+  .snd-btn .snd-label { line-height: 1; white-space: nowrap; }
+  .snd-btn.off { background: var(--surface-2); border-style: dashed; color: var(--ink-muted); }
+  @media (max-width: 400px) {
+    .snd-btn .snd-label { display: none; }
+    .snd-btn { width: 34px; padding: 0; }
+  }
 
   /* 난이도 선택 + 포인트 보상 */
   .diff-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
@@ -313,6 +320,7 @@
     <div class="tb-main">
       <button type="button" class="back-btn" id="backBtn" aria-label="레드겜 목록으로 돌아가기">← 레드겜 목록</button>
       <div class="brand"><div class="brand-logo"><span class="accent-word">경마</span> <span class="main-word">낱말퍼즐</span></div></div>
+      <button type="button" class="icon-btn snd-btn" id="soundBtn" aria-pressed="true" aria-label="효과음 끄기" title="효과음 켜기·끄기"><span id="soundIco">🔊</span><span class="snd-label" id="soundTxt">소리 ON</span></button>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="다크·라이트 모드 전환" title="다크·라이트 모드 전환">🌙</button>
     </div>
 
@@ -860,6 +868,397 @@
     }
   }
 
+  /* ============================================================
+     사운드 (Web Audio API — 외부 MP3 없음, 카운트다운 째깍 텐션 덕킹)
+     - sfxGain  : 보통 효과음 버스 · 남은 시간 30초 이하부터 1.0 → 0.35로 서서히 줄어듦(덕킹)
+     - tickGain : 째깍째깍 시계 버스 · 30초 초과 0 → 1초에 0.95까지 점점 커짐
+     - master → DynamicsCompressor → 소프트 리미터(WaveShaper) → destination (피크 < 1.0)
+  ============================================================ */
+  const SND_STORE_KEY = "redma_crossword_sound";
+  const TENSION_START_SEC = 30;
+  const SFX_CALM = 1.0, SFX_DUCK = 0.35;
+  const TICK_MIN = 0.12, TICK_MAX = 0.95;
+  const MASTER_VOL = 0.88;
+
+  // 남은 시간 → 목표 게인 곡선 (35s: sfx 1.0 · tick 0 / 30s: 1.0 · 0.12 / 1s: 0.35 · 0.95)
+  function computeTensionGains(remaining) {
+    if (!(remaining <= TENSION_START_SEC)) return { sfx: SFX_CALM, tick: 0, progress: 0 };
+    const p = Math.min(1, Math.max(0, (TENSION_START_SEC - remaining) / (TENSION_START_SEC - 1)));
+    return {
+      sfx: +(SFX_CALM - (SFX_CALM - SFX_DUCK) * p).toFixed(4),
+      tick: +(TICK_MIN + (TICK_MAX - TICK_MIN) * p).toFixed(4),
+      progress: +p.toFixed(4)
+    };
+  }
+
+  function createSoundEngine(opts = {}) {
+    let ctx = null, master = null, sfxBus = null, tickBus = null, noiseBuf = null, failed = false;
+    let soundOn = true;
+    if (!opts.forceOn) {
+      try { soundOn = localStorage.getItem(SND_STORE_KEY) !== "off"; } catch (e) {}
+    }
+    let tension = computeTensionGains(999);
+    let tickFlip = 0;
+
+    // 주어진 AudioContext에 그래프 연결 (실시간 · 오프라인 분석 공용)
+    function wire(c) {
+      ctx = c;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.knee.value = 20; comp.ratio.value = 3.5; comp.attack.value = 0.004; comp.release.value = 0.2;
+      master = ctx.createGain();
+      master.gain.value = soundOn ? MASTER_VOL : 0;
+      const limiter = ctx.createWaveShaper();
+      const ln = 2049, lcurve = new Float32Array(ln);
+      for (let i = 0; i < ln; i++) {
+        const x = (i / (ln - 1)) * 2 - 1;
+        const ax = Math.abs(x);
+        let y;
+        if (ax <= 0.7) y = x;
+        else { const t = Math.min(1, (ax - 0.7) / 0.3); y = (x < 0 ? -1 : 1) * (0.7 + 0.23 * (1 - Math.pow(1 - t, 2))); }
+        lcurve[i] = y;
+      }
+      limiter.curve = lcurve;
+      try { limiter.oversample = "2x"; } catch (e) {}
+      master.connect(comp); comp.connect(limiter); limiter.connect(ctx.destination);
+      sfxBus = ctx.createGain(); sfxBus.gain.value = tension.sfx; sfxBus.connect(master);
+      tickBus = ctx.createGain(); tickBus.gain.value = tension.tick; tickBus.connect(master);
+      const len = Math.floor(ctx.sampleRate * 2);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+
+    function init() {
+      if (ctx) return true;
+      if (failed) return false;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { failed = true; return false; }
+        wire(new AC());
+        return true;
+      } catch (e) { failed = true; ctx = null; return false; }
+    }
+    function isOffline() { return !!(ctx && typeof ctx.startRendering === "function"); }
+    function resume() { if (ctx && ctx.state === "suspended" && !isOffline()) { try { ctx.resume().catch(() => {}); } catch (e) {} } }
+    function gesture() { if (init() && !isOffline()) resume(); }
+    function ready() {
+      if (!soundOn) return false;
+      if (!init()) return false;
+      resume();
+      return true;
+    }
+
+    function rampParam(param, target, dur) {
+      if (!param) return;
+      const now = ctx.currentTime;
+      try {
+        if (typeof param.cancelAndHoldAtTime === "function") param.cancelAndHoldAtTime(now);
+        else { const cur = param.value; param.cancelScheduledValues(now); param.setValueAtTime(cur, now); }
+        param.linearRampToValueAtTime(target, now + dur);
+      } catch (e) { try { param.value = target; } catch (e2) {} }
+    }
+
+    // remaining에 따른 목표 게인을 부드럽게 반영 (오프라인·검증용으로 즉시 설정도 지원)
+    function applyTension(remaining, dur = 0.2, immediate = false) {
+      const g = computeTensionGains(remaining);
+      tension = g;
+      if (ctx) {
+        if (immediate) {
+          try { sfxBus.gain.cancelScheduledValues(ctx.currentTime); tickBus.gain.cancelScheduledValues(ctx.currentTime); } catch (e) {}
+          sfxBus.gain.value = g.sfx; tickBus.gain.value = g.tick;
+        } else {
+          rampParam(sfxBus.gain, g.sfx, dur);
+          rampParam(tickBus.gain, g.tick, dur);
+        }
+      }
+      return g;
+    }
+    function resetTension() { return applyTension(999); }
+
+    function setOn(v) {
+      soundOn = !!v;
+      if (!opts.forceOn) { try { localStorage.setItem(SND_STORE_KEY, soundOn ? "on" : "off"); } catch (e) {} }
+      if (master && ctx) {
+        const now = ctx.currentTime;
+        try {
+          if (typeof master.gain.cancelAndHoldAtTime === "function") master.gain.cancelAndHoldAtTime(now);
+          else { const cur = master.gain.value; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(cur, now); }
+          master.gain.linearRampToValueAtTime(soundOn ? MASTER_VOL : 0, now + 0.06);
+        } catch (e) { try { master.gain.value = soundOn ? MASTER_VOL : 0; } catch (e2) {} }
+      }
+      return soundOn;
+    }
+
+    function tone(t, o) {
+      if (!ctx) return;
+      const target = o.bus === "tick" ? tickBus : sfxBus;
+      if (!target) return;
+      const osc = ctx.createOscillator();
+      osc.type = o.type || "sine";
+      osc.frequency.setValueAtTime(o.f, t);
+      if (o.f2) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.f2), t + o.dur);
+      if (o.det) osc.detune.value = o.det;
+      let node = osc;
+      if (o.lp) {
+        const flt = ctx.createBiquadFilter();
+        flt.type = "lowpass";
+        flt.frequency.setValueAtTime(o.lp, t);
+        if (o.lp2) flt.frequency.exponentialRampToValueAtTime(o.lp2, t + o.dur);
+        flt.Q.value = o.q == null ? 0.8 : o.q;
+        osc.connect(flt); node = flt;
+      }
+      const g = ctx.createGain();
+      const vol = Math.max(0.0002, o.vol);
+      const atk = Math.max(0.001, o.atk == null ? 0.006 : o.atk);
+      const rel = Math.max(0.008, o.rel == null ? Math.min(0.08, o.dur * 0.35) : o.rel);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + atk);
+      const holdEnd = Math.max(t + atk + 0.004, t + o.dur - rel);
+      g.gain.setValueAtTime(vol, holdEnd);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      node.connect(g); g.connect(target);
+      osc.start(t); osc.stop(t + o.dur + 0.05);
+    }
+
+    function noiz(t, o) {
+      if (!ctx) return;
+      const target = o.bus === "tick" ? tickBus : sfxBus;
+      if (!target) return;
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      const flt = ctx.createBiquadFilter(); flt.type = o.type || "bandpass";
+      flt.frequency.setValueAtTime(o.f || 1200, t);
+      if (o.f2) flt.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur);
+      flt.Q.value = o.q == null ? 1 : o.q;
+      const g = ctx.createGain();
+      const atk = o.atk == null ? 0.003 : o.atk;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.vol), t + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      src.connect(flt); flt.connect(g); g.connect(target);
+      src.start(t, Math.random() * 1.2); src.stop(t + o.dur + 0.06);
+    }
+
+    /* ---------- 평소 효과음 (sfxGain 버스) ---------- */
+    // 키 입력: 부드러운 촉감 '톡'
+    function keyTap() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.004;
+      noiz(t, { type: "bandpass", f: 1900, q: 0.9, dur: 0.022, vol: 0.05, atk: 0.002 });
+      tone(t, { f: 430, f2: 250, type: "sine", dur: 0.035, vol: 0.055, atk: 0.002, rel: 0.02 });
+    }
+    // 정답 글자: 따뜻하고 맑은 '딩동' (D6 → A6 상승)
+    function correct() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.004;
+      tone(t, { f: 1174.66, type: "triangle", dur: 0.13, vol: 0.13, atk: 0.004, rel: 0.05, lp: 4200, q: 0.6 });
+      tone(t, { f: 1174.66, type: "sine", dur: 0.13, vol: 0.06, atk: 0.004, rel: 0.05 });
+      tone(t + 0.085, { f: 1760, type: "triangle", dur: 0.26, vol: 0.14, atk: 0.004, rel: 0.12, lp: 5200, q: 0.6 });
+      tone(t + 0.085, { f: 1760, type: "sine", dur: 0.26, vol: 0.07, atk: 0.004, rel: 0.12 });
+      tone(t + 0.085, { f: 3520, type: "sine", dur: 0.16, vol: 0.024, atk: 0.003, rel: 0.1 });
+    }
+    // 오답 글자: 짧고 낮은 '띡' (거슬리지 않게 먹먹한 범프)
+    function wrong() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.004;
+      tone(t, { f: 205, f2: 128, type: "sine", dur: 0.11, vol: 0.13, atk: 0.003, rel: 0.05, lp: 520, q: 0.7 });
+      tone(t, { f: 410, f2: 256, type: "triangle", dur: 0.05, vol: 0.045, atk: 0.002, rel: 0.025 });
+      noiz(t, { type: "lowpass", f: 420, q: 0.6, dur: 0.035, vol: 0.05, atk: 0.002 });
+    }
+    // 힌트 공개: 반짝이는 '뾰롱' 벨
+    function hint() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.004;
+      const notes = [1318.51, 1760, 2217.46, 2637.02];
+      notes.forEach((f, i) => {
+        const tt = t + i * 0.055;
+        tone(tt, { f, type: "sine", dur: 0.34, vol: 0.105 - i * 0.012, atk: 0.003, rel: 0.24 });
+        tone(tt, { f: f * 2.01, type: "sine", dur: 0.2, vol: 0.028, atk: 0.002, rel: 0.14 });
+        tone(tt, { f: f * 3.0, type: "sine", dur: 0.12, vol: 0.013, atk: 0.002, rel: 0.09 });
+      });
+      noiz(t + 0.05, { type: "highpass", f: 6500, q: 0.5, dur: 0.35, vol: 0.022, atk: 0.05 });
+    }
+    // 단어 완성: 불꽃과 함께 터지는 '팡!' 화음 팝
+    function wordComplete() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.004;
+      noiz(t, { type: "bandpass", f: 900, f2: 4200, q: 0.8, dur: 0.16, vol: 0.11, atk: 0.004 });
+      noiz(t, { type: "lowpass", f: 300, q: 0.7, dur: 0.09, vol: 0.07, atk: 0.002 });
+      [523.25, 659.25, 783.99, 1046.5].forEach((f) => {
+        tone(t + 0.01, { f, type: "triangle", dur: 0.34, vol: 0.1, atk: 0.004, rel: 0.2, lp: 3600, q: 0.5 });
+        tone(t + 0.01, { f: f * 2, type: "sine", dur: 0.24, vol: 0.033, atk: 0.003, rel: 0.14 });
+      });
+      tone(t + 0.09, { f: 2093, type: "sine", dur: 0.22, vol: 0.05, atk: 0.003, rel: 0.14 });
+    }
+    // 판 전체 완성: 밝고 신나는 승리 팡파레
+    function victory() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.2;
+      const seq = [[523.25, 0, 0.12], [659.25, 0.11, 0.12], [783.99, 0.22, 0.12], [1046.5, 0.33, 0.17]];
+      seq.forEach(([f, dt, d]) => {
+        tone(t + dt, { f, type: "triangle", dur: d + 0.06, vol: 0.15, atk: 0.008, rel: 0.05, lp: 4200, q: 0.5 });
+        tone(t + dt, { f, type: "sawtooth", dur: d, vol: 0.03, atk: 0.01, rel: 0.04, lp: 2200, q: 0.5 });
+        tone(t + dt, { f: f * 2, type: "sine", dur: d, vol: 0.04, atk: 0.006, rel: 0.05 });
+      });
+      const tf = t + 0.52;
+      [1046.5, 1318.51, 1567.98, 2093].forEach((f) => {
+        tone(tf, { f, type: "triangle", dur: 0.72, vol: 0.11, atk: 0.008, rel: 0.4, lp: 4600, q: 0.5 });
+        tone(tf, { f: f / 2, type: "sawtooth", dur: 0.6, vol: 0.028, atk: 0.012, rel: 0.3, lp: 1800, q: 0.5 });
+      });
+      tone(tf, { f: 523.25, type: "sine", dur: 0.72, vol: 0.07, atk: 0.01, rel: 0.4 });
+      [2093, 2637.02, 3135.96, 4186].forEach((f, i) => {
+        tone(tf + 0.05 + i * 0.07, { f, type: "sine", dur: 0.28, vol: 0.045, atk: 0.003, rel: 0.2 });
+      });
+      noiz(tf, { type: "highpass", f: 6000, q: 0.5, dur: 0.55, vol: 0.03, atk: 0.03 });
+    }
+    // 시간 종료: 차분하지만 단호한 마무리 징 + 호른
+    function timeOver() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.01;
+      [[98, 0.16, 2.2], [146.83, 0.12, 1.9], [196, 0.07, 1.6], [261.63, 0.04, 1.3], [392, 0.02, 1.0]].forEach(([f, v, d]) => {
+        tone(t, { f, f2: f * 0.985, type: "sine", dur: d, vol: v, atk: 0.012, rel: d * 0.75 });
+        tone(t, { f: f * 2.005, type: "sine", dur: d * 0.7, vol: v * 0.32, atk: 0.008, rel: d * 0.5 });
+      });
+      noiz(t, { type: "lowpass", f: 900, q: 0.5, dur: 0.4, vol: 0.05, atk: 0.01 });
+      tone(t + 0.05, { f: 174.61, type: "triangle", dur: 0.55, vol: 0.11, lp: 900, q: 0.6, atk: 0.05, rel: 0.25 });
+      tone(t + 0.5, { f: 146.83, type: "triangle", dur: 0.9, vol: 0.11, lp: 800, q: 0.6, atk: 0.06, rel: 0.4 });
+      tone(t + 0.5, { f: 73.42, type: "sine", dur: 0.9, vol: 0.08, atk: 0.06, rel: 0.4 });
+    }
+
+    /* ---------- 째깍째깍 시계 (tickGain 버스) ---------- */
+    function tickImpulse(t, kind) {
+      if (kind === "tock") {
+        tone(t, { f: 1245, f2: 1120, type: "triangle", dur: 0.055, vol: 0.72, atk: 0.001, rel: 0.035, bus: "tick" });
+        tone(t, { f: 622, type: "sine", dur: 0.07, vol: 0.34, atk: 0.001, rel: 0.05, bus: "tick" });
+        noiz(t, { type: "bandpass", f: 1500, q: 2.2, dur: 0.014, vol: 0.3, atk: 0.001, bus: "tick" });
+      } else {
+        const base = kind === "sharp" ? 2050 : 1680;
+        tone(t, { f: base, f2: base * 0.92, type: "triangle", dur: 0.05, vol: 0.72, atk: 0.001, rel: 0.03, bus: "tick" });
+        tone(t, { f: base / 2, type: "sine", dur: 0.06, vol: 0.3, atk: 0.001, rel: 0.045, bus: "tick" });
+        noiz(t, { type: "bandpass", f: 2300, q: 2.6, dur: 0.012, vol: 0.34, atk: 0.001, bus: "tick" });
+        if (kind === "sharp") tone(t, { f: base * 1.5, type: "sine", dur: 0.04, vol: 0.18, atk: 0.001, rel: 0.03, bus: "tick" });
+      }
+    }
+    function playTick(remaining) {
+      if (!soundOn) return;
+      if (!init()) return;
+      resume();
+      const t = ctx.currentTime + 0.006;
+      if (remaining <= 10) {
+        // 마지막 10초: 더 날카롭고 빠른 두 번 째깍 + 가슴 두근거리는 저음 박동
+        tickImpulse(t, "sharp");
+        tickImpulse(t + 0.115, "sharp");
+        tone(t, { f: 70, f2: 48, type: "sine", dur: 0.16, vol: 0.5, atk: 0.004, rel: 0.1, bus: "tick" });
+        tone(t + 0.115, { f: 62, f2: 44, type: "sine", dur: 0.13, vol: 0.34, atk: 0.004, rel: 0.08, bus: "tick" });
+      } else {
+        tickFlip = (tickFlip + 1) % 2;
+        tickImpulse(t, tickFlip ? "tick" : "tock");
+      }
+    }
+    // 타이머 1초마다 호출: 30초 이하부터 게인 이동 + 째깍 재생
+    function onSecond(remaining) {
+      if (remaining > TENSION_START_SEC || remaining <= 0) { applyTension(999); return; }
+      applyTension(remaining);
+      playTick(remaining);
+    }
+    // 시간 종료: 텐션 원복 후 마무리 징
+    function onTimeOver() {
+      applyTension(999, 0.08);
+      timeOver();
+    }
+    // 판 완성/중단: 텐션 원복 (째깍 정지)
+    function calm(dur = 0.1) { applyTension(999, dur); }
+
+    function blip() {
+      if (!ready()) return;
+      const t = ctx.currentTime + 0.004;
+      tone(t, { f: 880, type: "triangle", dur: 0.08, vol: 0.08, atk: 0.003, rel: 0.04 });
+      tone(t + 0.06, { f: 1318.5, type: "triangle", dur: 0.12, vol: 0.08, atk: 0.003, rel: 0.07 });
+    }
+    function toggle() {
+      const on = setOn(!soundOn);
+      if (on) { if (init()) { resume(); blip(); } }
+      return on;
+    }
+
+    // 오프라인 렌더: 남은 시간별로 효과음(딩동)·째깍 RMS를 재어 덕킹/스웰 곡선을 수치로 확인
+    async function analyzeOffline() {
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!OAC) return null;
+      const sr = 44100, dur = 0.8;
+      const renderOne = async (rem, kind) => {
+        const off = new OAC(1, Math.ceil(sr * dur), sr);
+        const eng = createSoundEngine({ forceOn: true });
+        eng.wire(off);
+        eng.setTensionImmediate(rem);
+        if (kind === "sfx") eng.correct();
+        else eng.playTick(rem);
+        const buf = await off.startRendering();
+        const d = buf.getChannelData(0);
+        let sum = 0, peak = 0;
+        for (let i = 0; i < d.length; i++) { sum += d[i] * d[i]; if (Math.abs(d[i]) > peak) peak = Math.abs(d[i]); }
+        return { rms: +Math.sqrt(sum / d.length).toFixed(4), peak: +peak.toFixed(4) };
+      };
+      const rows = [];
+      for (const rem of [35, 30, 15, 5, 1]) {
+        const g = computeTensionGains(rem);
+        const a = await renderOne(rem, "sfx");
+        const b = await renderOne(rem, "tick");
+        rows.push({ remaining: rem, sfxGain: g.sfx, tickGain: g.tick, sfxRms: a.rms, tickRms: b.rms, sfxPeak: a.peak, tickPeak: b.peak });
+      }
+      return rows;
+    }
+
+    function setTensionImmediate(rem) {
+      const g = computeTensionGains(rem);
+      tension = g;
+      if (ctx) { sfxBus.gain.value = g.sfx; tickBus.gain.value = g.tick; }
+      return g;
+    }
+    function getGains() {
+      return {
+        sfx: sfxBus ? +sfxBus.gain.value.toFixed(4) : tension.sfx,
+        tick: tickBus ? +tickBus.gain.value.toFixed(4) : tension.tick,
+        target: tension,
+        ctxState: ctx ? ctx.state : "none",
+        soundOn: soundOn
+      };
+    }
+
+    return {
+      wire, init, resume, gesture, ready, tone, noiz,
+      keyTap, correct, wrong, hint, wordComplete, victory, timeOver,
+      tickImpulse, playTick, onSecond, onTimeOver, calm, resetTension,
+      applyTension, setTensionImmediate, computeTensionGains: computeTensionGains,
+      toggle, setOn, isOn: () => soundOn, blip, getGains, analyzeOffline
+    };
+  }
+  const Sound = createSoundEngine();
+  // 브라우저 자동재생 정책: 첫 사용자 제스처에서 AudioContext 생성·재개
+  ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, () => Sound.gesture(), { capture: true, passive: true });
+  });
+
+  /* ===== 🔊 소리 ON/OFF 토글 (레드마 사다리 스타일 · localStorage 저장) ===== */
+  const soundBtnEl = document.getElementById("soundBtn");
+  function updateSoundUI() {
+    if (!soundBtnEl) return;
+    const on = Sound.isOn();
+    soundBtnEl.setAttribute("aria-pressed", on ? "true" : "false");
+    soundBtnEl.classList.toggle("off", !on);
+    const ico = document.getElementById("soundIco");
+    const txt = document.getElementById("soundTxt");
+    if (ico) ico.textContent = on ? "🔊" : "🔇";
+    if (txt) txt.textContent = on ? "소리 ON" : "소리 OFF";
+    const lb = on ? "효과음 끄기 (소리 ON)" : "효과음 켜기 (소리 OFF)";
+    soundBtnEl.setAttribute("aria-label", lb);
+    soundBtnEl.setAttribute("title", lb);
+  }
+  if (soundBtnEl) soundBtnEl.addEventListener("click", () => {
+    Sound.toggle();
+    updateSoundUI();
+  });
+  updateSoundUI();
+
   function resetComp() {
     comp = { active: false, cho: "", jung: "", jong: "", lastConKey: "" };
     pcResetComp();
@@ -1261,13 +1660,18 @@
         isTimeOver = true;
         stopTimer();
         resetComp();
+        Sound.onTimeOver();
         showResultPopup(true);
+      } else {
+        // 30초 이하부터: 효과음 덕킹 + 째깍째깍 점점 커짐
+        Sound.onSecond(remainingSec);
       }
     }, 1000);
   }
 
   function showResultPopup(byTimeout = false) {
     stopTimer();
+    Sound.calm();
     const stage = getStage(currentCat, stageIdx);
     const solvedWords = stage.words.filter(isWordSolved).length;
     const baseScore = Math.round((solvedWords / stage.words.length) * 100);
@@ -1332,6 +1736,10 @@
     if (newly.length > 0) {
       resetComp();
       if (!allSolved) setSeqStatus("단어 완성! 🎉 다음 열쇠로", "ok", 1600);
+      // 단어 완성 '팡!' 화음(불꽃과 동시) · 판 전체 완성은 텐션 원복 후 승리 팡파레
+      if (allSolved) Sound.calm(0.05);
+      Sound.wordComplete();
+      if (allSolved) Sound.victory();
       const rect = gridEl.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
@@ -1378,6 +1786,10 @@
     const correct = !!(cell && !cell.preview && cell.user && cell.user === cell.answer);
     saveStageProgress();
     if (correct) triggerCellFlash(tr, tc);
+    // 사운드: 정답 '딩동' / 오답 '띡' / 조합 중 키 입력 '톡'
+    if (correct) Sound.correct();
+    else if (currentCellHasWrongSyllableAt(tr, tc)) Sound.wrong();
+    else Sound.keyTap();
     checkNewlySolved();
     if (correct) {
       if (activeWord === prevWord && boardData[tr][tc] && boardData[tr][tc].user === boardData[tr][tc].answer) {
@@ -1511,6 +1923,7 @@
 
   function pressBackspace() {
     if (!activeWord || isTimeOver) return;
+    Sound.keyTap();
     wrongCellKey = "";
     pcResetComp();
     if (isCellLocked(cursor.r, cursor.c)) {
@@ -1582,6 +1995,7 @@
     const cells = getWordCells(activeWord);
     const target = cells.find(p => !isCellLocked(p.r, p.c) && boardData[p.r][p.c].user !== boardData[p.r][p.c].answer);
     if (!target) return;
+    Sound.hint();
     const targetKey = `${target.r},${target.c}`;
     boardData[target.r][target.c].user = boardData[target.r][target.c].answer;
     boardData[target.r][target.c].preview = false;
@@ -1644,6 +2058,7 @@
     totalTimeSec = Math.max(minSec, Math.round(whiteCount * secPerCell));
     remainingSec = totalTimeSec;
     isTimeOver = false;
+    Sound.resetTension();
     startTimer();
     render();
   }
@@ -2403,6 +2818,7 @@
             boardData[cursor.r][cursor.c].user = "";
             wrongCellKey = "";
             resetComp();
+            Sound.keyTap();
             saveStageProgress();
             render();
           }
@@ -2552,6 +2968,21 @@
     });
   });
   syncDiffButtons();
+
+  /* ===== 사운드 검증용 훅 (실시간 게인 곡선 · 남은 시간 시뮬레이션) ===== */
+  window.RGCrosswordAudio = Sound;
+  window.__rgCrosswordTest = {
+    pause() { stopTimer(); return true; },
+    simulateRemaining(n) {
+      remainingSec = Math.max(0, Math.min(totalTimeSec, Math.round(Number(n) || 0)));
+      updateTimerUI();
+      Sound.onSecond(remainingSec);
+      return remainingSec;
+    },
+    getRemaining: () => remainingSec,
+    getTotal: () => totalTimeSec,
+    getState: () => ({ remainingSec, totalTimeSec, isTimeOver, stageIdx, currentCat, currentDiff })
+  };
 
   buildCheonjiinKeyboard();
   loadStage(stageIdx);
