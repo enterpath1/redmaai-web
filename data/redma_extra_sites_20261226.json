@@ -2,13 +2,13 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261226",
  "date_label": "2026년 12월 26일 (토)",
- "collected_at_kst": "2026-12-26 13:02:47",
- "collected_label": "13:02 KST",
+ "collected_at_kst": "2026-12-26 13:10:11",
+ "collected_label": "13:10 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261226.json",
-  "generated_at_kst": "2026-12-26 13:02:36",
-  "updated_label": "13:02 KST",
+  "generated_at_kst": "2026-12-26 13:10:00",
+  "updated_label": "13:10 KST",
   "races_total": 17,
   "races_finished": 5,
   "same_md_races": [
@@ -222,16 +222,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "13:02 KST",
+   "collected_at_kst": "13:10 KST",
    "source": "live",
-   "source_html_sha256": "b0fc6f97fc5f47dc59c05ebf9d4cd9a47acc4c21845cc31891a1d02f1a390ab5",
+   "source_html_sha256": "56a59f67d324566d5aebffd4111bfcee6b31a8b76272152b48e71b951af73e12",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.7
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16632,
+    "races": 16633,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -521,9 +521,9 @@
      "hr_name": "런투윈",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
+     "site_final_rank": 8,
+     "site_top1_hit": false,
+     "site_top3_hit": false,
      "site_win_odds": 6.2
     },
     {
@@ -670,7 +670,7 @@
    "site_flag_check": {
     "agree": 2,
     "disagree": 0,
-    "site_unfinished": 13
+    "site_unfinished": 12
    }
   },
   {
@@ -876,9 +876,9 @@
     "제주"
    ],
    "sample_note": "",
-   "collected_at_kst": "13:02 KST",
+   "collected_at_kst": "13:10 KST",
    "source": "live",
-   "source_html_sha256": "f2434d7a2b098545e19fbe1140e26112afbeed8145cd3a9a7935e3c39688cdbf",
+   "source_html_sha256": "6b31375088b14244b84b50e6f57c96056b23b5b6dcadc696a7dddd611f8a005b",
    "site_claim_ignored": {
     "place3_rate_pct": 54.3,
     "win_rate_pct": 24.8
@@ -1053,11 +1053,11 @@
      "rc_dist": 1400,
      "chul_no": 4,
      "hr_name": "볼스터",
-     "win_prob": 27.0,
-     "reason": "종합 1위(37.5점). 최근 폼 89.9 (출주마 중 상위), 기수 점수 86.1 (출주마 중 상위). R하위29, 최근1위→2위→3위→4위→10위, 등급↑불리.",
+     "win_prob": 36.0,
+     "reason": "종합 1위(58.6점). 최근 폼 89.9 (출주마 중 상위), 기수 점수 86.1 (출주마 중 상위). R하위29, 최근1위→2위→3위→4위→10위, 등급↑불리.",
      "second": {
-      "chul_no": 6,
-      "hr_name": "세븐포스"
+      "chul_no": 8,
+      "hr_name": "눈이올까요"
      },
      "list_vs_payload_same": true,
      "payload_pick_chul_no": 4,
@@ -1236,15 +1236,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "b0fc6f97fc5f47dc59c05ebf9d4cd9a47acc4c21845cc31891a1d02f1a390ab5",
-   "html_bytes": 119682
+   "html_sha256": "56a59f67d324566d5aebffd4111bfcee6b31a8b76272152b48e71b951af73e12",
+   "html_bytes": 119805
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "f2434d7a2b098545e19fbe1140e26112afbeed8145cd3a9a7935e3c39688cdbf",
-   "html_bytes": 299184
+   "html_sha256": "6b31375088b14244b84b50e6f57c96056b23b5b6dcadc696a7dddd611f8a005b",
+   "html_bytes": 299409
   }
  }
 }
