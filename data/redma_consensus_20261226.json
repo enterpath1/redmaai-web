@@ -11,7 +11,7 @@
  ],
  "sources": {
   "chulma_checked_at": "2026-12-25 19:55",
-  "consensus_collected": "2026-12-25 20:11 수집",
+  "consensus_collected": "2026-12-26 09:12 수집",
   "consensus_sources_kr": "공개 예상·인기도 컨센서스 집계(전문가 의견·참가자 인기도·공개 예상 목록·관전 포인트)",
   "entries_source": "한국마사회 출전표·경주성적 공공데이터",
   "weather_source": "Open-Meteo 발주 시각 예보",
@@ -30,7 +30,7 @@
    "agree_pct": "겹침 N / 전체 집계 목록 M"
   }
  },
- "lead": "오늘 서울 11경주(모두 120두), 제주 6경주(모두 60두) — 총 17경주 180두. 기온 -12.1~1.7℃, 일부 경주에 비 최대 0.2mm가 예보됐습니다. 최대 풍속 10.8m/s의 강한 바람이 예보됐습니다. 말취소 없음. 공개 예상·인기도 컨센서스 최다 합의 주목마: 서울 5R 4번 볼스터(합의 100%·15/15곳) · 서울 10R 2번 싱싱내쉬(합의 100%·15/15곳) · 서울 2R 10번 샤인로드(합의 100%·15/15곳) · 서울 6R 9번 파워풀슬루(합의 100%·15/15곳).",
+ "lead": "오늘 서울 11경주(모두 120두), 제주 6경주(모두 60두) — 총 17경주 180두. 기온 -12.1~1.7℃, 일부 경주에 비 최대 0.2mm가 예보됐습니다. 최대 풍속 10.8m/s의 강한 바람이 예보됐습니다. 말취소 없음. 공개 예상·인기도 컨센서스 최다 합의 주목마: 서울 10R 2번 싱싱내쉬(합의 100%·15/15곳) · 서울 5R 4번 볼스터(합의 100%·15/15곳) · 서울 2R 10번 샤인로드(합의 100%·15/15곳) · 서울 6R 9번 파워풀슬루(합의 100%·15/15곳).",
  "totals": {
   "races": 17,
   "entries": 180,
@@ -126,6 +126,24 @@
  "star_horses": [
   {
    "meet": "서울",
+   "rc_no": 10,
+   "chul_no": 2,
+   "hr_name": "싱싱내쉬",
+   "jk_name": "조재로",
+   "agree_n": 15,
+   "agree_m": 15,
+   "agree_pct": 100.0,
+   "cons_rank": 1,
+   "starts": 3,
+   "wins": 2,
+   "recent_ord": [
+    3,
+    1,
+    1
+   ]
+  },
+  {
+   "meet": "서울",
    "rc_no": 5,
    "chul_no": 4,
    "hr_name": "볼스터",
@@ -142,24 +160,6 @@
     3,
     4,
     10
-   ]
-  },
-  {
-   "meet": "서울",
-   "rc_no": 10,
-   "chul_no": 2,
-   "hr_name": "싱싱내쉬",
-   "jk_name": "조재로",
-   "agree_n": 15,
-   "agree_m": 15,
-   "agree_pct": 100.0,
-   "cons_rank": 1,
-   "starts": 3,
-   "wins": 2,
-   "recent_ord": [
-    3,
-    1,
-    1
    ]
   },
   {
@@ -373,7 +373,7 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 15,
-     "cons_rank": 8,
+     "cons_rank": 7,
      "agree_n": 5,
      "agree_m": 15,
      "agree_pct": 33.3,
@@ -453,11 +453,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 7,
-     "cons_rank": 7,
-     "agree_n": 5,
+     "cons_rank": 8,
+     "agree_n": 4,
      "agree_m": 15,
-     "agree_pct": 33.3,
-     "cons_score": 13.0,
+     "agree_pct": 26.7,
+     "cons_score": 10.0,
      "watch": []
     },
     {
@@ -496,10 +496,10 @@
      "spn": "",
      "trng_tcnt": 8,
      "cons_rank": 4,
-     "agree_n": 8,
+     "agree_n": 9,
      "agree_m": 15,
-     "agree_pct": 53.3,
-     "cons_score": 20.0,
+     "agree_pct": 60.0,
+     "cons_score": 23.0,
      "watch": []
     },
     {
@@ -580,10 +580,10 @@
      "spn": "",
      "trng_tcnt": 5,
      "cons_rank": 6,
-     "agree_n": 6,
+     "agree_n": 7,
      "agree_m": 15,
-     "agree_pct": 40.0,
-     "cons_score": 14.0,
+     "agree_pct": 46.7,
+     "cons_score": 15.5,
      "watch": []
     },
     {
@@ -708,10 +708,10 @@
      "spn": "",
      "trng_tcnt": 17,
      "cons_rank": 3,
-     "agree_n": 12,
+     "agree_n": 11,
      "agree_m": 15,
-     "agree_pct": 80.0,
-     "cons_score": 37.5,
+     "agree_pct": 73.3,
+     "cons_score": 33.0,
      "watch": []
     },
     {
@@ -750,10 +750,10 @@
      "spn": "",
      "trng_tcnt": 14,
      "cons_rank": 5,
-     "agree_n": 6,
+     "agree_n": 7,
      "agree_m": 15,
-     "agree_pct": 40.0,
-     "cons_score": 15.0,
+     "agree_pct": 46.7,
+     "cons_score": 19.5,
      "watch": []
     },
     {
@@ -790,10 +790,10 @@
      "spn": "",
      "trng_tcnt": 11,
      "cons_rank": 9,
-     "agree_n": 5,
+     "agree_n": 4,
      "agree_m": 15,
-     "agree_pct": 33.3,
-     "cons_score": 8.5,
+     "agree_pct": 26.7,
+     "cons_score": 7.0,
      "watch": []
     }
    ],
@@ -823,30 +823,30 @@
      "chul_no": 9,
      "hr_name": "코코블랙",
      "jk_name": "이동하",
-     "agree_n": 12,
+     "agree_n": 11,
      "agree_m": 15,
-     "agree_pct": 80.0,
-     "cons_score": 37.5
+     "agree_pct": 73.3,
+     "cons_score": 33.0
     },
     {
      "rank": 4,
      "chul_no": 4,
      "hr_name": "연화정토",
      "jk_name": "우인철",
-     "agree_n": 8,
+     "agree_n": 9,
      "agree_m": 15,
-     "agree_pct": 53.3,
-     "cons_score": 20.0
+     "agree_pct": 60.0,
+     "cons_score": 23.0
     },
     {
      "rank": 5,
      "chul_no": 10,
      "hr_name": "아이언마고",
      "jk_name": "이용호",
-     "agree_n": 6,
+     "agree_n": 7,
      "agree_m": 15,
-     "agree_pct": 40.0,
-     "cons_score": 15.0
+     "agree_pct": 46.7,
+     "cons_score": 19.5
     }
    ],
    "consensus": {
@@ -992,7 +992,7 @@
      "agree_n": 14,
      "agree_m": 15,
      "agree_pct": 93.3,
-     "cons_score": 37.5,
+     "cons_score": 36.0,
      "watch": []
     },
     {
@@ -1481,7 +1481,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 46.0,
+     "cons_score": 47.5,
      "watch": []
     }
    ],
@@ -1504,7 +1504,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 46.0
+     "cons_score": 47.5
     },
     {
      "rank": 3,
@@ -1514,7 +1514,7 @@
      "agree_n": 14,
      "agree_m": 15,
      "agree_pct": 93.3,
-     "cons_score": 37.5
+     "cons_score": 36.0
     },
     {
      "rank": 4,
@@ -1605,7 +1605,7 @@
     "watch_count": 0,
     "agree_gap_n": 0,
     "agree_gap_pct": 0.0,
-    "score_gap": 22.5
+    "score_gap": 21.0
    }
   },
   {
@@ -1712,7 +1712,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 62.0,
+     "cons_score": 59.5,
      "watch": []
     },
     {
@@ -1791,10 +1791,10 @@
      "spn": "",
      "trng_tcnt": 8,
      "cons_rank": 4,
-     "agree_n": 15,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 41.5,
+     "agree_pct": 93.3,
+     "cons_score": 41.0,
      "watch": []
     },
     {
@@ -1875,7 +1875,7 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 11,
-     "cons_rank": 7,
+     "cons_rank": 9,
      "agree_n": 0,
      "agree_m": 15,
      "agree_pct": 0.0,
@@ -1958,11 +1958,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 16,
-     "cons_rank": 8,
-     "agree_n": 0,
+     "cons_rank": 6,
+     "agree_n": 2,
      "agree_m": 15,
-     "agree_pct": 0.0,
-     "cons_score": 0.0,
+     "agree_pct": 13.3,
+     "cons_score": 4.5,
      "watch": []
     },
     {
@@ -2034,10 +2034,10 @@
      "spn": "",
      "trng_tcnt": 10,
      "cons_rank": 5,
-     "agree_n": 15,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 26.5,
+     "agree_pct": 93.3,
+     "cons_score": 24.0,
      "watch": []
     },
     {
@@ -2115,7 +2115,7 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 12,
-     "cons_rank": 9,
+     "cons_rank": 10,
      "agree_n": 0,
      "agree_m": 15,
      "agree_pct": 0.0,
@@ -2198,7 +2198,7 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 16,
-     "cons_rank": 10,
+     "cons_rank": 11,
      "agree_n": 0,
      "agree_m": 15,
      "agree_pct": 0.0,
@@ -2281,11 +2281,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 10,
-     "cons_rank": 2,
-     "agree_n": 15,
+     "cons_rank": 3,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 51.5,
+     "agree_pct": 93.3,
+     "cons_score": 47.0,
      "watch": []
     },
     {
@@ -2364,11 +2364,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 9,
-     "cons_rank": 3,
-     "agree_n": 15,
+     "cons_rank": 2,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 51.0,
+     "agree_pct": 93.3,
+     "cons_score": 50.5,
      "watch": []
     },
     {
@@ -2433,11 +2433,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 9,
-     "cons_rank": 6,
-     "agree_n": 0,
+     "cons_rank": 7,
+     "agree_n": 1,
      "agree_m": 15,
-     "agree_pct": 0.0,
-     "cons_score": 0.0,
+     "agree_pct": 6.7,
+     "cons_score": 4.0,
      "watch": []
     },
     {
@@ -2516,11 +2516,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 9,
-     "cons_rank": 11,
-     "agree_n": 0,
+     "cons_rank": 8,
+     "agree_n": 1,
      "agree_m": 15,
-     "agree_pct": 0.0,
-     "cons_score": 0.0,
+     "agree_pct": 6.7,
+     "cons_score": 2.0,
      "watch": []
     }
    ],
@@ -2533,47 +2533,47 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 62.0
+     "cons_score": 59.5
     },
     {
      "rank": 2,
-     "chul_no": 8,
-     "hr_name": "빅윈드",
-     "jk_name": "서승운",
-     "agree_n": 15,
-     "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 51.5
-    },
-    {
-     "rank": 3,
      "chul_no": 9,
      "hr_name": "리더스파트너",
      "jk_name": "푸르칸",
-     "agree_n": 15,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 51.0
+     "agree_pct": 93.3,
+     "cons_score": 50.5
+    },
+    {
+     "rank": 3,
+     "chul_no": 8,
+     "hr_name": "빅윈드",
+     "jk_name": "서승운",
+     "agree_n": 14,
+     "agree_m": 15,
+     "agree_pct": 93.3,
+     "cons_score": 47.0
     },
     {
      "rank": 4,
      "chul_no": 2,
      "hr_name": "시티오브드림",
      "jk_name": "김태현",
-     "agree_n": 15,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 41.5
+     "agree_pct": 93.3,
+     "cons_score": 41.0
     },
     {
      "rank": 5,
      "chul_no": 5,
      "hr_name": "플라잉치프",
      "jk_name": "김용근",
-     "agree_n": 15,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 100.0,
-     "cons_score": 26.5
+     "agree_pct": 93.3,
+     "cons_score": 24.0
     }
    ],
    "consensus": {
@@ -2642,9 +2642,9 @@
     ],
     "public_d_used": false,
     "watch_count": 0,
-    "agree_gap_n": 0,
-    "agree_gap_pct": 0.0,
-    "score_gap": 10.5
+    "agree_gap_n": 1,
+    "agree_gap_pct": 6.7,
+    "score_gap": 9.0
    }
   },
   {
@@ -2747,10 +2747,10 @@
      "spn": "",
      "trng_tcnt": 18,
      "cons_rank": 5,
-     "agree_n": 11,
+     "agree_n": 10,
      "agree_m": 15,
-     "agree_pct": 73.3,
-     "cons_score": 27.5,
+     "agree_pct": 66.7,
+     "cons_score": 26.0,
      "watch": []
     },
     {
@@ -2832,7 +2832,7 @@
      "agree_n": 14,
      "agree_m": 15,
      "agree_pct": 93.3,
-     "cons_score": 55.5,
+     "cons_score": 52.5,
      "watch": []
     },
     {
@@ -2888,7 +2888,7 @@
      "agree_n": 11,
      "agree_m": 15,
      "agree_pct": 73.3,
-     "cons_score": 37.5,
+     "cons_score": 39.0,
      "watch": []
     },
     {
@@ -3442,10 +3442,10 @@
      "spn": "",
      "trng_tcnt": 8,
      "cons_rank": 7,
-     "agree_n": 3,
+     "agree_n": 4,
      "agree_m": 15,
-     "agree_pct": 20.0,
-     "cons_score": 7.0,
+     "agree_pct": 26.7,
+     "cons_score": 8.5,
      "watch": []
     },
     {
@@ -3530,7 +3530,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 54.0,
+     "cons_score": 55.5,
      "watch": []
     }
    ],
@@ -3543,7 +3543,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 54.0
+     "cons_score": 55.5
     },
     {
      "rank": 2,
@@ -3553,7 +3553,7 @@
      "agree_n": 14,
      "agree_m": 15,
      "agree_pct": 93.3,
-     "cons_score": 55.5
+     "cons_score": 52.5
     },
     {
      "rank": 3,
@@ -3573,17 +3573,17 @@
      "agree_n": 11,
      "agree_m": 15,
      "agree_pct": 73.3,
-     "cons_score": 37.5
+     "cons_score": 39.0
     },
     {
      "rank": 5,
      "chul_no": 1,
      "hr_name": "영광의스카이",
      "jk_name": "서승운",
-     "agree_n": 11,
+     "agree_n": 10,
      "agree_m": 15,
-     "agree_pct": 73.3,
-     "cons_score": 27.5
+     "agree_pct": 66.7,
+     "cons_score": 26.0
     }
    ],
    "consensus": {
@@ -3654,7 +3654,7 @@
     "watch_count": 0,
     "agree_gap_n": 1,
     "agree_gap_pct": 6.7,
-    "score_gap": -1.5
+    "score_gap": 3.0
    }
   },
   {
@@ -3841,10 +3841,10 @@
      "spn": "",
      "trng_tcnt": 9,
      "cons_rank": 4,
-     "agree_n": 13,
+     "agree_n": 12,
      "agree_m": 15,
-     "agree_pct": 86.7,
-     "cons_score": 23.5,
+     "agree_pct": 80.0,
+     "cons_score": 22.0,
      "watch": []
     },
     {
@@ -4010,7 +4010,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 73.5,
+     "cons_score": 72.0,
      "watch": []
     },
     {
@@ -4334,7 +4334,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 53.0,
+     "cons_score": 54.5,
      "watch": []
     },
     {
@@ -4496,10 +4496,10 @@
      "spn": "",
      "trng_tcnt": 13,
      "cons_rank": 7,
-     "agree_n": 2,
+     "agree_n": 3,
      "agree_m": 15,
-     "agree_pct": 13.3,
-     "cons_score": 5.0,
+     "agree_pct": 20.0,
+     "cons_score": 6.5,
      "watch": []
     },
     {
@@ -4595,7 +4595,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 73.5
+     "cons_score": 72.0
     },
     {
      "rank": 2,
@@ -4605,7 +4605,7 @@
      "agree_n": 15,
      "agree_m": 15,
      "agree_pct": 100.0,
-     "cons_score": 53.0
+     "cons_score": 54.5
     },
     {
      "rank": 3,
@@ -4622,10 +4622,10 @@
      "chul_no": 2,
      "hr_name": "스마트해성",
      "jk_name": "김태훈",
-     "agree_n": 13,
+     "agree_n": 12,
      "agree_m": 15,
-     "agree_pct": 86.7,
-     "cons_score": 23.5
+     "agree_pct": 80.0,
+     "cons_score": 22.0
     },
     {
      "rank": 5,
@@ -4706,7 +4706,7 @@
     "watch_count": 0,
     "agree_gap_n": 0,
     "agree_gap_pct": 0.0,
-    "score_gap": 20.5
+    "score_gap": 17.5
    }
   },
   {
@@ -5999,7 +5999,7 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 10,
-     "cons_rank": 6,
+     "cons_rank": 5,
      "agree_n": 8,
      "agree_m": 15,
      "agree_pct": 53.3,
@@ -6073,11 +6073,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 11,
-     "cons_rank": 5,
-     "agree_n": 9,
+     "cons_rank": 6,
+     "agree_n": 8,
      "agree_m": 15,
-     "agree_pct": 60.0,
-     "cons_score": 16.0,
+     "agree_pct": 53.3,
+     "cons_score": 13.0,
      "watch": []
     },
     {
@@ -6225,10 +6225,10 @@
      "spn": "",
      "trng_tcnt": 9,
      "cons_rank": 3,
-     "agree_n": 12,
+     "agree_n": 13,
      "agree_m": 15,
-     "agree_pct": 80.0,
-     "cons_score": 36.0,
+     "agree_pct": 86.7,
+     "cons_score": 39.0,
      "watch": []
     },
     {
@@ -6303,7 +6303,7 @@
      "agree_n": 9,
      "agree_m": 15,
      "agree_pct": 60.0,
-     "cons_score": 36.0,
+     "cons_score": 34.5,
      "watch": []
     },
     {
@@ -6453,7 +6453,7 @@
      "agree_n": 14,
      "agree_m": 15,
      "agree_pct": 93.3,
-     "cons_score": 49.5,
+     "cons_score": 51.0,
      "watch": []
     },
     {
@@ -6645,17 +6645,17 @@
      "agree_n": 14,
      "agree_m": 15,
      "agree_pct": 93.3,
-     "cons_score": 49.5
+     "cons_score": 51.0
     },
     {
      "rank": 3,
      "chul_no": 6,
      "hr_name": "나르샤고트",
      "jk_name": "마이아",
-     "agree_n": 12,
+     "agree_n": 13,
      "agree_m": 15,
-     "agree_pct": 80.0,
-     "cons_score": 36.0
+     "agree_pct": 86.7,
+     "cons_score": 39.0
     },
     {
      "rank": 4,
@@ -6665,17 +6665,17 @@
      "agree_n": 9,
      "agree_m": 15,
      "agree_pct": 60.0,
-     "cons_score": 36.0
+     "cons_score": 34.5
     },
     {
      "rank": 5,
-     "chul_no": 4,
-     "hr_name": "브리도피닉스",
-     "jk_name": "임기원",
-     "agree_n": 9,
+     "chul_no": 3,
+     "hr_name": "슈퍼땅콩",
+     "jk_name": "서승운",
+     "agree_n": 8,
      "agree_m": 15,
-     "agree_pct": 60.0,
-     "cons_score": 16.0
+     "agree_pct": 53.3,
+     "cons_score": 17.5
     }
    ],
    "consensus": {
@@ -6746,7 +6746,7 @@
     "watch_count": 0,
     "agree_gap_n": 1,
     "agree_gap_pct": 6.7,
-    "score_gap": 14.0
+    "score_gap": 12.5
    }
   },
   {
@@ -7267,10 +7267,10 @@
      "spn": "",
      "trng_tcnt": 15,
      "cons_rank": 7,
-     "agree_n": 4,
+     "agree_n": 5,
      "agree_m": 15,
-     "agree_pct": 26.7,
-     "cons_score": 14.0,
+     "agree_pct": 33.3,
+     "cons_score": 15.5,
      "watch": []
     },
     {
@@ -7350,10 +7350,10 @@
      "spn": "",
      "trng_tcnt": 11,
      "cons_rank": 5,
-     "agree_n": 9,
+     "agree_n": 8,
      "agree_m": 15,
-     "agree_pct": 60.0,
-     "cons_score": 20.5,
+     "agree_pct": 53.3,
+     "cons_score": 19.0,
      "watch": []
     },
     {
@@ -7721,10 +7721,10 @@
      "chul_no": 7,
      "hr_name": "베스트천하",
      "jk_name": "우인철",
-     "agree_n": 9,
+     "agree_n": 8,
      "agree_m": 15,
-     "agree_pct": 60.0,
-     "cons_score": 20.5
+     "agree_pct": 53.3,
+     "cons_score": 19.0
     }
    ],
    "consensus": {
@@ -7898,7 +7898,7 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 15,
-     "cons_rank": 7,
+     "cons_rank": 8,
      "agree_n": 4,
      "agree_m": 15,
      "agree_pct": 26.7,
@@ -8308,11 +8308,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 12,
-     "cons_rank": 8,
-     "agree_n": 3,
+     "cons_rank": 7,
+     "agree_n": 4,
      "agree_m": 15,
-     "agree_pct": 20.0,
-     "cons_score": 8.0,
+     "agree_pct": 26.7,
+     "cons_score": 9.5,
      "watch": []
     },
     {
@@ -8560,10 +8560,10 @@
      "spn": "",
      "trng_tcnt": 11,
      "cons_rank": 3,
-     "agree_n": 12,
+     "agree_n": 11,
      "agree_m": 15,
-     "agree_pct": 80.0,
-     "cons_score": 36.5,
+     "agree_pct": 73.3,
+     "cons_score": 35.0,
      "watch": []
     },
     {
@@ -8675,10 +8675,10 @@
      "chul_no": 9,
      "hr_name": "혁무상",
      "jk_name": "루이스",
-     "agree_n": 12,
+     "agree_n": 11,
      "agree_m": 15,
-     "agree_pct": 80.0,
-     "cons_score": 36.5
+     "agree_pct": 73.3,
+     "cons_score": 35.0
     },
     {
      "rank": 4,
@@ -8875,7 +8875,7 @@
      "agree_n": 4,
      "agree_m": 15,
      "agree_pct": 26.7,
-     "cons_score": 9.0,
+     "cons_score": 7.5,
      "watch": []
     },
     {
@@ -9021,10 +9021,10 @@
      "spn": "",
      "trng_tcnt": 17,
      "cons_rank": 7,
-     "agree_n": 4,
+     "agree_n": 3,
      "agree_m": 15,
-     "agree_pct": 26.7,
-     "cons_score": 6.5,
+     "agree_pct": 20.0,
+     "cons_score": 5.0,
      "watch": []
     },
     {
@@ -9687,10 +9687,10 @@
      "spn": "",
      "trng_tcnt": 15,
      "cons_rank": 4,
-     "agree_n": 13,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 86.7,
-     "cons_score": 25.0,
+     "agree_pct": 93.3,
+     "cons_score": 28.0,
      "watch": []
     }
    ],
@@ -9730,10 +9730,10 @@
      "chul_no": 11,
      "hr_name": "스톰크라운",
      "jk_name": "코지",
-     "agree_n": 13,
+     "agree_n": 14,
      "agree_m": 15,
-     "agree_pct": 86.7,
-     "cons_score": 25.0
+     "agree_pct": 93.3,
+     "cons_score": 28.0
     },
     {
      "rank": 5,
@@ -10168,11 +10168,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 16,
-     "cons_rank": 3,
+     "cons_rank": 4,
      "agree_n": 13,
      "agree_m": 15,
      "agree_pct": 86.7,
-     "cons_score": 38.5,
+     "cons_score": 37.0,
      "watch": []
     },
     {
@@ -10663,11 +10663,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 10,
-     "cons_rank": 4,
+     "cons_rank": 3,
      "agree_n": 13,
      "agree_m": 15,
      "agree_pct": 86.7,
-     "cons_score": 36.0,
+     "cons_score": 37.5,
      "watch": []
     },
     {
@@ -10779,23 +10779,23 @@
     },
     {
      "rank": 3,
-     "chul_no": 4,
-     "hr_name": "루프톱",
-     "jk_name": "이동하",
-     "agree_n": 13,
-     "agree_m": 15,
-     "agree_pct": 86.7,
-     "cons_score": 38.5
-    },
-    {
-     "rank": 4,
      "chul_no": 10,
      "hr_name": "스타트렉",
      "jk_name": "푸르칸",
      "agree_n": 13,
      "agree_m": 15,
      "agree_pct": 86.7,
-     "cons_score": 36.0
+     "cons_score": 37.5
+    },
+    {
+     "rank": 4,
+     "chul_no": 4,
+     "hr_name": "루프톱",
+     "jk_name": "이동하",
+     "agree_n": 13,
+     "agree_m": 15,
+     "agree_pct": 86.7,
+     "cons_score": 37.0
     },
     {
      "rank": 5,
@@ -10972,7 +10972,7 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 11,
-     "cons_rank": 4,
+     "cons_rank": 3,
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
@@ -11238,10 +11238,10 @@
      "spn": "",
      "trng_tcnt": 7,
      "cons_rank": 5,
-     "agree_n": 3,
+     "agree_n": 4,
      "agree_m": 5,
-     "agree_pct": 60.0,
-     "cons_score": 4.0,
+     "agree_pct": 80.0,
+     "cons_score": 7.0,
      "watch": []
     },
     {
@@ -11327,11 +11327,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 11,
-     "cons_rank": 3,
-     "agree_n": 5,
+     "cons_rank": 4,
+     "agree_n": 4,
      "agree_m": 5,
-     "agree_pct": 100.0,
-     "cons_score": 15.0,
+     "agree_pct": 80.0,
+     "cons_score": 12.0,
      "watch": []
     },
     {
@@ -11396,16 +11396,6 @@
     },
     {
      "rank": 3,
-     "chul_no": 9,
-     "hr_name": "세기강타",
-     "jk_name": "박성광",
-     "agree_n": 5,
-     "agree_m": 5,
-     "agree_pct": 100.0,
-     "cons_score": 15.0
-    },
-    {
-     "rank": 4,
      "chul_no": 2,
      "hr_name": "비상신화",
      "jk_name": "이성민",
@@ -11415,14 +11405,24 @@
      "cons_score": 14.0
     },
     {
+     "rank": 4,
+     "chul_no": 9,
+     "hr_name": "세기강타",
+     "jk_name": "박성광",
+     "agree_n": 4,
+     "agree_m": 5,
+     "agree_pct": 80.0,
+     "cons_score": 12.0
+    },
+    {
      "rank": 5,
      "chul_no": 7,
      "hr_name": "천명여제",
      "jk_name": "장우성",
-     "agree_n": 3,
+     "agree_n": 4,
      "agree_m": 5,
-     "agree_pct": 60.0,
-     "cons_score": 4.0
+     "agree_pct": 80.0,
+     "cons_score": 7.0
     }
    ],
    "consensus": {
@@ -11637,7 +11637,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 9.0,
+     "cons_score": 12.0,
      "watch": []
     },
     {
@@ -11799,7 +11799,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 13.5,
+     "cons_score": 12.0,
      "watch": []
     },
     {
@@ -11939,7 +11939,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 27.5,
+     "cons_score": 26.0,
      "watch": []
     },
     {
@@ -12082,7 +12082,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 7.5,
+     "cons_score": 9.0,
      "watch": []
     },
     {
@@ -12234,7 +12234,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 26.5,
+     "cons_score": 25.0,
      "watch": []
     }
    ],
@@ -12247,7 +12247,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 27.5
+     "cons_score": 26.0
     },
     {
      "rank": 2,
@@ -12257,7 +12257,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 26.5
+     "cons_score": 25.0
     },
     {
      "rank": 3,
@@ -12267,7 +12267,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 13.5
+     "cons_score": 12.0
     },
     {
      "rank": 4,
@@ -12277,7 +12277,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 9.0
+     "cons_score": 12.0
     },
     {
      "rank": 5,
@@ -12287,7 +12287,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 7.5
+     "cons_score": 9.0
     }
    ],
    "consensus": {
@@ -12420,11 +12420,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 8,
-     "cons_rank": 4,
+     "cons_rank": 3,
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
-     "cons_score": 18.0,
+     "cons_score": 19.5,
      "watch": []
     },
     {
@@ -12503,11 +12503,11 @@
      "canceled": false,
      "spn": "",
      "trng_tcnt": 7,
-     "cons_rank": 3,
+     "cons_rank": 4,
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
-     "cons_score": 19.0,
+     "cons_score": 17.5,
      "watch": []
     },
     {
@@ -13189,23 +13189,23 @@
     },
     {
      "rank": 3,
-     "chul_no": 2,
-     "hr_name": "서부검객",
-     "jk_name": "김용섭",
-     "agree_n": 4,
-     "agree_m": 5,
-     "agree_pct": 80.0,
-     "cons_score": 19.0
-    },
-    {
-     "rank": 4,
      "chul_no": 1,
      "hr_name": "비상천하",
      "jk_name": "강수한",
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
-     "cons_score": 18.0
+     "cons_score": 19.5
+    },
+    {
+     "rank": 4,
+     "chul_no": 2,
+     "hr_name": "서부검객",
+     "jk_name": "김용섭",
+     "agree_n": 4,
+     "agree_m": 5,
+     "agree_pct": 80.0,
+     "cons_score": 17.5
     },
     {
      "rank": 5,
@@ -13355,7 +13355,7 @@
      "agree_n": 1,
      "agree_m": 5,
      "agree_pct": 20.0,
-     "cons_score": 6.0,
+     "cons_score": 1.5,
      "watch": []
     },
     {
@@ -13599,7 +13599,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 16.0,
+     "cons_score": 17.5,
      "watch": []
     },
     {
@@ -13845,7 +13845,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 19.0,
+     "cons_score": 20.5,
      "watch": []
     },
     {
@@ -14097,7 +14097,7 @@
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
-     "cons_score": 12.5,
+     "cons_score": 14.0,
      "watch": []
     }
    ],
@@ -14120,7 +14120,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 19.0
+     "cons_score": 20.5
     },
     {
      "rank": 3,
@@ -14130,7 +14130,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 16.0
+     "cons_score": 17.5
     },
     {
      "rank": 4,
@@ -14140,7 +14140,7 @@
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
-     "cons_score": 12.5
+     "cons_score": 14.0
     },
     {
      "rank": 5,
@@ -14181,7 +14181,7 @@
     "watch_count": 0,
     "agree_gap_n": 0,
     "agree_gap_pct": 0.0,
-    "score_gap": 8.0
+    "score_gap": 6.5
    }
   },
   {
@@ -14851,7 +14851,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 6.0,
+     "cons_score": 7.5,
      "watch": []
     },
     {
@@ -15015,7 +15015,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 6.0,
+     "cons_score": 4.5,
      "watch": []
     }
    ],
@@ -15058,7 +15058,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 6.0
+     "cons_score": 7.5
     },
     {
      "rank": 5,
@@ -15367,7 +15367,7 @@
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
-     "cons_score": 11.5,
+     "cons_score": 13.0,
      "watch": []
     },
     {
@@ -15529,7 +15529,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 8.5,
+     "cons_score": 10.0,
      "watch": []
     },
     {
@@ -15611,7 +15611,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 23.0,
+     "cons_score": 20.0,
      "watch": []
     },
     {
@@ -15963,7 +15963,7 @@
      "agree_n": 5,
      "agree_m": 5,
      "agree_pct": 100.0,
-     "cons_score": 23.0
+     "cons_score": 20.0
     },
     {
      "rank": 3,
@@ -15973,7 +15973,7 @@
      "agree_n": 4,
      "agree_m": 5,
      "agree_pct": 80.0,
-     "cons_score": 11.5
+     "cons_score": 13.0
     },
     {
      "rank": 4,
@@ -15993,7 +15993,7 @@
      "agree_n": 3,
      "agree_m": 5,
      "agree_pct": 60.0,
-     "cons_score": 8.5
+     "cons_score": 10.0
     }
    ],
    "consensus": {
@@ -16024,7 +16024,7 @@
     "watch_count": 0,
     "agree_gap_n": 0,
     "agree_gap_pct": 0.0,
-    "score_gap": 5.0
+    "score_gap": 8.0
    }
   }
  ]
