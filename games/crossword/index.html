@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>경마 가로세로 낱말퍼즐 · 레드겜</title>
+<link rel="icon" type="image/png" href="../../assets/favicon-256.png">
 <script>
 /* 첫 화면 깜빡임 방지: 부모(redmaai.com) 테마 → 저장값 → 기기 설정 순으로 먼저 맞춘다 */
 (function(){
@@ -40,6 +41,9 @@
     --blue-bg: #E1EAF8;
     --green: #1F6B3B;
     --green-bg: #DCEFE0;
+    --wrong-bg: #FBE3D6;
+    --wrong-text: #A3340F;
+    --wrong-ring: #DC2626;
     --kbd-bg: #E7E0D0;
     --key-bg: #FFFDF8;
     --key-fn: #D8CFBB;
@@ -75,6 +79,9 @@
     --blue-bg: rgba(143,182,232,.16);
     --green: #7CC79C;
     --green-bg: #16362A;
+    --wrong-bg: #3A1E1A;
+    --wrong-text: #FFB59E;
+    --wrong-ring: #F87171;
     --kbd-bg: #0F141E;
     --key-bg: #1E2634;
     --key-fn: #2B3546;
@@ -190,6 +197,10 @@
     100% { transform: scale(1); }
   }
   .cell.white.done.cursor { background: var(--cell-done); box-shadow: inset 0 0 0 3px var(--green); }
+  .cell.white.wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+  .cell.white.cursor.wrong { background: var(--wrong-bg); color: var(--wrong-text); box-shadow: inset 0 0 0 3px var(--wrong-ring); }
+  .cell.white.shake { animation: cellShake 0.42s ease-in-out; }
+  @keyframes cellShake { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-4px); } 36% { transform: translateX(4px); } 54% { transform: translateX(-3px); } 72% { transform: translateX(2px); } 86% { transform: translateX(-1px); } }
   .cell-num { position: absolute; top: calc(var(--cell) * 0.035); left: calc(var(--cell) * 0.06); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: calc(var(--cell) * 0.24); font-weight: 800; line-height: 1; color: var(--ink-muted); }
 
   /* ============ 지금 푸는 열쇠 ============ */
@@ -208,6 +219,9 @@
   .clue-step-btns { display: flex; align-items: center; gap: 4px; }
   .mini-btn { height: 26px; padding: 0 8px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
   .clue-body { font-size: 18px; font-weight: 800; line-height: 1.32; word-break: keep-all; min-height: 25px; display: flex; align-items: center; }
+  .seq-status { flex-shrink: 0; min-height: 17px; display: flex; align-items: center; justify-content: center; padding: 0 4px; font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: -0.2px; color: var(--ink-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seq-status.warn { color: var(--wrong-text); }
+  .seq-status.ok { color: var(--green); }
 
   /* ============ 천지인 키보드 (큰 터치 영역) ============ */
   .keyboard { background: var(--kbd-bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; flex-shrink: 0; }
@@ -282,6 +296,7 @@
     .nav-btn.sq { width: 30px; }
     .active-clue-box { padding: 5px 9px; }
     .clue-body { font-size: 17px; min-height: 22px; }
+    .seq-status { min-height: 14px; font-size: 11px; }
     .keyboard { padding: 4px; gap: 4px; }
     .k-btn { height: 38px; font-size: 18px; }
     .k-btn.fn { font-size: 12.5px; }
@@ -355,6 +370,8 @@
     </div>
     <div class="clue-body" id="activeClueText">열쇠를 눌러 시작하세요.</div>
   </div>
+
+  <div class="seq-status" id="seqStatus" role="status" aria-live="polite">한 글자씩 순서대로! 맞는 글자만 잠기고 다음 칸으로 넘어가요</div>
 
   <div class="keyboard" id="keyboardEl"></div>
   <div class="pc-hint" id="pcHint" aria-hidden="true">PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift 힌트</div>
@@ -772,6 +789,15 @@
   let hintCount = 0;
   let flashCellKey = "";
   let flashTimer = null;
+  // ===== 순서대로 풀기(오답 시 이동 잠금) 상태 =====
+  const SEQ_MSG_DEFAULT = "한 글자씩 순서대로! 맞는 글자만 잠기고 다음 칸으로 넘어가요";
+  const SEQ_MSG_WRONG = "다시 입력하거나 💡 힌트를 눌러 보세요";
+  const SEQ_MSG_BLOCK = "현재 칸을 먼저 맞히거나 💡 힌트를 사용하세요.";
+  const SEQ_MSG_OK = "정답! 다음 칸으로 ▶";
+  let wrongCellKey = "";
+  let wrongTimer = null;
+  let seqStatusTimer = null;
+  const seqStatusEl = document.getElementById("seqStatus");
   let totalTimeSec = 180;
   let remainingSec = 180;
   let timerInterval = null;
@@ -1087,9 +1113,86 @@
   }
 
   function isCellLocked(r, c) {
-    const cell = boardData[r][c];
+    const cell = boardData[r] && boardData[r][c];
     if (!cell) return false;
-    return cell.words.some(w => isWordSolved(w));
+    if (cell.words.some(w => isWordSolved(w))) return true;
+    // 정답으로 확정된 칸은 초록 잠금(조합 중 미리보기는 제외)
+    return !cell.preview && !!cell.user && cell.user === cell.answer;
+  }
+
+  // ===== 순서대로 풀기: 오답 칸에 갇히게 하는 공용 도우미 =====
+  function setSeqStatus(text, kind, holdMs) {
+    if (!seqStatusEl) return;
+    seqStatusEl.textContent = text;
+    seqStatusEl.className = "seq-status" + (kind ? " " + kind : "");
+    clearTimeout(seqStatusTimer);
+    if (holdMs > 0) {
+      seqStatusTimer = setTimeout(() => {
+        if (!seqStatusEl) return;
+        seqStatusEl.textContent = SEQ_MSG_DEFAULT;
+        seqStatusEl.className = "seq-status";
+      }, holdMs);
+    }
+  }
+
+  function flashWrongCell(r, c, msg) {
+    wrongCellKey = `${r},${c}`;
+    clearTimeout(wrongTimer);
+    wrongTimer = setTimeout(() => {
+      wrongCellKey = "";
+      render();
+    }, 460);
+    setSeqStatus(msg || SEQ_MSG_WRONG, "warn", 2400);
+  }
+
+  // 다음 칸·다음 ▶·화살표·Tab·Enter 등으로 건너뛰려 할 때: 이동 없이 현재 칸에 머물며 안내
+  function nudgeBlocked(r, c) {
+    const rr = (r === undefined) ? cursor.r : r;
+    const cc = (c === undefined) ? cursor.c : c;
+    flashWrongCell(rr, cc, SEQ_MSG_BLOCK);
+    render();
+  }
+
+  // 다시 입력을 시작하면 직전 흔들림·경고 안내를 거둠
+  function clearTransientWrong() {
+    if (wrongCellKey) wrongCellKey = "";
+    if (seqStatusEl && seqStatusEl.classList.contains("warn")) setSeqStatus(SEQ_MSG_DEFAULT, "", 0);
+  }
+
+  function splitSyllable(ch) {
+    if (typeof ch !== "string" || [...ch].length !== 1) return null;
+    const code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return null;
+    const idx = code - 0xAC00;
+    return { cho: CHO[Math.floor(idx / 588)], jung: JUNG[Math.floor((idx % 588) / 28)], jong: JONG[idx % 28] };
+  }
+
+  // 지금 글자가 정답으로 이어질 수 있는 조합 중 상태인가? (받침 추가·겹받침·종성 순환만 남은 경우)
+  function syllableReachableToAnswer(cur, answer) {
+    const s = splitSyllable(cur);
+    const a = splitSyllable(answer);
+    if (!s || !a) return false;
+    if (s.cho !== a.cho || s.jung !== a.jung) return false;
+    if (s.jong === a.jong) return true;
+    if (!s.jong) return !!a.jong;
+    if (!a.jong) return false;
+    for (const k in COMBINE_JONG) {
+      if (k[0] === s.jong && COMBINE_JONG[k] === a.jong) return true;
+    }
+    for (const g in CON_JONG_GROUPS) {
+      const arr = CON_JONG_GROUPS[g];
+      if (arr.includes(s.jong) && arr.includes(a.jong)) return true;
+    }
+    return false;
+  }
+
+  // 이 칸에 '정답으로 이어질 수 없는 완성 음절'이 확정돼 있는가? (조합 중 낱자·미리보기는 제외)
+  function currentCellHasWrongSyllableAt(r, c) {
+    const cell = boardData[r] && boardData[r][c];
+    if (!cell || cell.preview || !cell.user) return false;
+    if (cell.user === cell.answer) return false;
+    if (!splitSyllable(cell.user)) return false; // 초성/중성만 있는 조합 중 상태
+    return !syllableReachableToAnswer(cell.user, cell.answer);
   }
 
   const MSGS_HIGH = [
@@ -1228,6 +1331,7 @@
     const allSolved = stage.words.every(isWordSolved);
     if (newly.length > 0) {
       resetComp();
+      if (!allSolved) setSeqStatus("단어 완성! 🎉 다음 열쇠로", "ok", 1600);
       const rect = gridEl.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
@@ -1267,14 +1371,35 @@
     return false;
   }
 
+  // 한 글자를 칸에 기록한 뒤 공통 마무리:
+  // 정답이면 초록 잠금 + 다음 칸으로 / 오답이 확정되면 같은 칸에 머물며 흔들림 + 안내
+  function finalizeCellWrite(prevWord, tr, tc) {
+    const cell = boardData[tr] && boardData[tr][tc];
+    const correct = !!(cell && !cell.preview && cell.user && cell.user === cell.answer);
+    saveStageProgress();
+    if (correct) triggerCellFlash(tr, tc);
+    checkNewlySolved();
+    if (correct) {
+      if (activeWord === prevWord && boardData[tr][tc] && boardData[tr][tc].user === boardData[tr][tc].answer) {
+        resetComp();
+        moveToNextEditableCell();
+        setSeqStatus(SEQ_MSG_OK, "ok", 1200);
+      }
+    } else if (currentCellHasWrongSyllableAt(tr, tc)) {
+      flashWrongCell(tr, tc, SEQ_MSG_WRONG);
+    }
+  }
+
   function applyCompToCell() {
     const cell = boardData[cursor.r][cursor.c];
     if (!cell || isCellLocked(cursor.r, cursor.c)) return;
+    cell.preview = false;
     cell.user = composeChar(comp.cho, comp.jung, comp.jong);
   }
 
   function pressCheonjiinConsonant(groupKey) {
     if (!activeWord || isTimeOver) return;
+    clearTransientWrong();
     pcResetComp();
     if (isCellLocked(cursor.r, cursor.c)) {
       const next = getWordCells(activeWord).find(p => !isCellLocked(p.r, p.c));
@@ -1282,6 +1407,8 @@
       cursor = { r: next.r, c: next.c };
       resetComp();
     }
+    // 오답으로 확정된 칸이면 같은 칸에서 새 글자로 다시 시작(다른 칸으로 넘어가지 않음)
+    if (currentCellHasWrongSyllableAt(cursor.r, cursor.c)) resetComp();
 
     const cycle = CON_GROUPS[groupKey];
     const jongCycle = CON_JONG_GROUPS[groupKey];
@@ -1298,14 +1425,12 @@
         comp.cho = cycle[nextIdx];
         applyCompToCell();
       } else {
-        // 다른 자음 키 -> 다음 칸에서 새 초성 시작
-        if (moveToNextEditableCell()) {
-          comp = { active: true, cho: cycle[0], jung: "", jong: "", lastConKey: groupKey };
-          applyCompToCell();
-        }
+        // 다른 자음 키 -> 다음 칸이 아니라 같은 칸에서 초성 교체
+        comp = { active: true, cho: cycle[0], jung: "", jong: "", lastConKey: groupKey };
+        applyCompToCell();
       }
     }
-    // 3) 초성 + 중성(완전 모음) 상태 -> 받침 추가
+    // 3) 초성 + 중성(완전 모음) 상태 -> 받침 추가 (같은 칸)
     else if (comp.cho && JUNG.includes(comp.jung) && !comp.jong) {
       comp.jong = jongCycle[0];
       comp.lastConKey = groupKey;
@@ -1322,33 +1447,24 @@
         comp.lastConKey = "";
         applyCompToCell();
       } else {
-        // 다음 칸으로 넘어가서 새 글자 초성
-        if (moveToNextEditableCell()) {
-          comp = { active: true, cho: cycle[0], jung: "", jong: "", lastConKey: groupKey };
-          applyCompToCell();
-        }
-      }
-    } else {
-      if (moveToNextEditableCell()) {
+        // 더 붙일 수 없는 자음 -> 다음 칸이 아니라 같은 칸에서 새 글자 시작
         comp = { active: true, cho: cycle[0], jung: "", jong: "", lastConKey: groupKey };
         applyCompToCell();
       }
+    } else {
+      comp = { active: true, cho: cycle[0], jung: "", jong: "", lastConKey: groupKey };
+      applyCompToCell();
     }
 
     const prevWord = activeWord;
     const typedR = cursor.r, typedC = cursor.c;
-    saveStageProgress();
-    triggerCellFlash(typedR, typedC);
-    checkNewlySolved();
-    if (activeWord === prevWord && boardData[typedR][typedC] && boardData[typedR][typedC].user === boardData[typedR][typedC].answer) {
-      resetComp();
-      moveToNextEditableCell();
-    }
+    finalizeCellWrite(prevWord, typedR, typedC);
     render();
   }
 
   function pressCheonjiinVowel(vKey) {
     if (!activeWord || isTimeOver) return;
+    clearTransientWrong();
     pcResetComp();
     if (isCellLocked(cursor.r, cursor.c)) {
       const next = getWordCells(activeWord).find(p => !isCellLocked(p.r, p.c));
@@ -1356,20 +1472,20 @@
       cursor = { r: next.r, c: next.c };
       resetComp();
     }
+    // 오답으로 확정된 칸이면 같은 칸에서 새 글자로 다시 시작
+    if (currentCellHasWrongSyllableAt(cursor.r, cursor.c)) resetComp();
 
-    // 종성이 있는 상태에서 모음을 누르면 도깨비불 현상: 종성을 다음 칸 초성으로 보냄
+    // 종성이 있는 상태에서 모음을 누르면 도깨비불 현상: 종성을 새 음절 초성으로
+    // → 다음 칸이 아니라 같은 칸에서 새 음절로 이어 감(이동 잠금)
     if (comp.active && comp.cho && JUNG.includes(comp.jung) && comp.jong) {
       const split = SPLIT_JONG[comp.jong];
       const movedCho = split ? split[1] : comp.jong;
-      comp.jong = split ? split[0] : "";
+      const nextV = VOWEL_NEXT[""][vKey] || vKey;
+      comp = { active: true, cho: movedCho, jung: nextV, jong: "", lastConKey: "" };
       applyCompToCell();
-      if (moveToNextEditableCell()) {
-        const nextV = VOWEL_NEXT[""][vKey] || vKey;
-        comp = { active: true, cho: movedCho, jung: nextV, jong: "", lastConKey: "" };
-        applyCompToCell();
-      }
-      saveStageProgress();
-      checkNewlySolved();
+      const prevWord = activeWord;
+      const typedR = cursor.r, typedC = cursor.c;
+      finalizeCellWrite(prevWord, typedR, typedC);
       render();
       return;
     }
@@ -1389,18 +1505,13 @@
 
     const prevWord = activeWord;
     const typedR = cursor.r, typedC = cursor.c;
-    saveStageProgress();
-    triggerCellFlash(typedR, typedC);
-    checkNewlySolved();
-    if (activeWord === prevWord && boardData[typedR][typedC] && boardData[typedR][typedC].user === boardData[typedR][typedC].answer) {
-      resetComp();
-      moveToNextEditableCell();
-    }
+    finalizeCellWrite(prevWord, typedR, typedC);
     render();
   }
 
   function pressBackspace() {
     if (!activeWord || isTimeOver) return;
+    wrongCellKey = "";
     pcResetComp();
     if (isCellLocked(cursor.r, cursor.c)) {
       const cells = getWordCells(activeWord);
@@ -1451,7 +1562,13 @@
   }
 
   function pressNextCell() {
+    if (!activeWord || isTimeOver) return;
     resetComp();
+    // 순서 잠금: 현재 칸이 아직 정답이 아니면 다음 칸으로 넘어가지 못함
+    if (!isCellLocked(cursor.r, cursor.c)) {
+      nudgeBlocked(cursor.r, cursor.c);
+      return;
+    }
     if (!moveToNextEditableCell() && activeWord) {
       const first = getWordCells(activeWord).find(p => !isCellLocked(p.r, p.c));
       if (first) cursor = { r: first.r, c: first.c };
@@ -1465,13 +1582,23 @@
     const cells = getWordCells(activeWord);
     const target = cells.find(p => !isCellLocked(p.r, p.c) && boardData[p.r][p.c].user !== boardData[p.r][p.c].answer);
     if (!target) return;
+    const targetKey = `${target.r},${target.c}`;
     boardData[target.r][target.c].user = boardData[target.r][target.c].answer;
+    boardData[target.r][target.c].preview = false;
     cursor = { r: target.r, c: target.c };
     hintCount++;
     localStorage.setItem(`rg_hints_${currentCat}${diffSuffix()}_${stageIdx}`, String(hintCount));
     saveStageProgress();
     triggerCellFlash(cursor.r, cursor.c);
+    if (wrongCellKey === targetKey) wrongCellKey = "";
+    const prevWord = activeWord;
     checkNewlySolved();
+    // 힌트로 칸을 채웠으면 같은 단어의 다음 칸(또는 다음 열쇠의 첫 칸)으로 이동
+    if (activeWord === prevWord) {
+      const next = getWordCells(activeWord).find(p => !isCellLocked(p.r, p.c));
+      if (next) cursor = { r: next.r, c: next.c };
+      setSeqStatus("힌트로 칸을 채웠어요 · 다음 칸으로 ▶", "ok", 1400);
+    }
     render();
   }
 
@@ -1507,7 +1634,9 @@
     activeWord = stage.words.find(w => !isWordSolved(w)) || stage.words[0];
     const firstEditable = getWordCells(activeWord).find(p => !isCellLocked(p.r, p.c)) || { r: activeWord.r, c: activeWord.c };
     cursor = firstEditable;
+    wrongCellKey = "";
     resetComp();
+    setSeqStatus(SEQ_MSG_DEFAULT, "", 0);
     let whiteCount = 0;
     for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) if (boardData[r][c]) whiteCount++;
     const secPerCell = currentDiff === 3 ? 4.0 : currentDiff === 2 ? 5.5 : 7.5;
@@ -1521,11 +1650,22 @@
 
   function selectWord(w, targetR, targetC) {
     activeWord = w;
+    clearTransientWrong();
     resetComp();
+    const cells = getWordCells(w);
+    const fIdx = cells.findIndex(p => !isCellLocked(p.r, p.c));
     if (targetR !== undefined && targetC !== undefined) {
-      cursor = { r: targetR, c: targetC };
+      const tIdx = cells.findIndex(p => p.r === targetR && p.c === targetC);
+      if (tIdx >= 0 && (fIdx < 0 || tIdx <= fIdx)) {
+        cursor = { r: targetR, c: targetC };
+      } else if (fIdx >= 0) {
+        // 아직 안 맞힌 앞 칸을 건너뛰고 뒤 칸으로 갈 수는 없음 → 이 단어의 첫 미해결 칸으로
+        cursor = { r: cells[fIdx].r, c: cells[fIdx].c };
+      } else {
+        cursor = { r: targetR, c: targetC };
+      }
     } else {
-      const editable = getWordCells(w).find(p => !isCellLocked(p.r, p.c)) || { r: w.r, c: w.c };
+      const editable = fIdx >= 0 ? { r: cells[fIdx].r, c: cells[fIdx].c } : { r: w.r, c: w.c };
       cursor = editable;
     }
     render();
@@ -1550,6 +1690,14 @@
       }
     }
     if (activeWord && cell.words.includes(activeWord)) {
+      // 순서 잠금: 현재 단어에서 아직 안 맞힌 앞 칸을 건너뛰어 뒤 칸을 누르면 이동하지 않음
+      const cells = getWordCells(activeWord);
+      const fIdx = cells.findIndex(p => !isCellLocked(p.r, p.c));
+      const tIdx = cells.findIndex(p => p.r === r && p.c === c);
+      if (fIdx >= 0 && tIdx > fIdx) {
+        nudgeBlocked(cursor.r, cursor.c);
+        return;
+      }
       cursor = { r, c };
       render();
     } else {
@@ -1600,7 +1748,9 @@
     const prev = pcImePrevCell;
     pcImePrevCell = null;
     if (restorePreview && prev && boardData[prev.r] && boardData[prev.r][prev.c]) {
-      boardData[prev.r][prev.c].user = prev.user;
+      const prevCell = boardData[prev.r][prev.c];
+      prevCell.preview = false;
+      prevCell.user = prev.user;
       render();
     }
   }
@@ -1625,8 +1775,14 @@
       try { pcImeInput.value = ""; } catch (e) {}
     }
     const consumed = pcImeConsumed;
+    const prev = pcImePrevCell;
     pcReleaseImeState(false, false);
     if (text) pcCommitOnce(text, consumed);
+    else if (prev && boardData[prev.r] && boardData[prev.r][prev.c]) {
+      boardData[prev.r][prev.c].user = prev.user;
+      boardData[prev.r][prev.c].preview = false;
+      render();
+    }
   }
 
   function pcClearCheonjiinState() {
@@ -1699,13 +1855,7 @@
   }
 
   function pcAfterWrite(prevWord, tr, tc) {
-    saveStageProgress();
-    triggerCellFlash(tr, tc);
-    checkNewlySolved();
-    if (activeWord === prevWord && boardData[tr] && boardData[tr][tc] && boardData[tr][tc].user === boardData[tr][tc].answer) {
-      resetComp();
-      moveToNextEditableCell();
-    }
+    finalizeCellWrite(prevWord, tr, tc);
     render();
   }
 
@@ -1713,6 +1863,9 @@
     if (!activeWord || isTimeOver) return;
     if (!pcEnsureEditableCell()) return;
     pcClearCheonjiinState();
+    clearTransientWrong();
+    // 오답으로 확정된 칸이면 같은 칸에서 새 글자로 다시 시작
+    if (currentCellHasWrongSyllableAt(cursor.r, cursor.c)) pcResetComp();
 
     const prevWord = activeWord;
 
@@ -1721,25 +1874,22 @@
     } else if (pcComp.cho && !pcComp.jung) {
       const dbl = PC_DOUBLE_CON[pcComp.cho + c];
       if (dbl) pcComp.cho = dbl;
-      else if (moveToNextEditableCell()) pcComp = { cho: c, jung: "", jong: "" };
-      else return;
+      else pcComp = { cho: c, jung: "", jong: "" }; // 다음 칸이 아니라 같은 칸에서 새 초성
     } else if (pcComp.cho && pcComp.jung && !pcComp.jong) {
       if (JONG.includes(c)) pcComp.jong = c;
-      else if (moveToNextEditableCell()) pcComp = { cho: c, jung: "", jong: "" };
-      else return;
+      else pcComp = { cho: c, jung: "", jong: "" };
     } else if (pcComp.cho && pcComp.jung && pcComp.jong) {
       const comb = COMBINE_JONG[pcComp.jong + c];
       if (comb) pcComp.jong = comb;
-      else if (moveToNextEditableCell()) pcComp = { cho: c, jung: "", jong: "" };
-      else return;
+      else pcComp = { cho: c, jung: "", jong: "" };
     } else {
-      if (moveToNextEditableCell()) pcComp = { cho: c, jung: "", jong: "" };
-      else return;
+      pcComp = { cho: c, jung: "", jong: "" };
     }
 
     const tr = cursor.r, tc = cursor.c;
     const cell = boardData[tr] && boardData[tr][tc];
     if (!cell || isCellLocked(tr, tc)) return;
+    cell.preview = false;
     cell.user = pcCurrentChar();
     pcAfterWrite(prevWord, tr, tc);
   }
@@ -1748,6 +1898,9 @@
     if (!activeWord || isTimeOver) return;
     if (!pcEnsureEditableCell()) return;
     pcClearCheonjiinState();
+    clearTransientWrong();
+    // 오답으로 확정된 칸이면 같은 칸에서 새 글자로 다시 시작
+    if (currentCellHasWrongSyllableAt(cursor.r, cursor.c)) pcResetComp();
 
     const prevWord = activeWord;
 
@@ -1758,33 +1911,23 @@
     } else if (pcComp.cho && pcComp.jung && !pcComp.jong) {
       const comb = PC_COMBINE_VOW[pcComp.jung + v];
       if (comb) pcComp.jung = comb;
-      else if (moveToNextEditableCell()) pcComp = { cho: "", jung: v, jong: "" };
-      else return;
+      else pcComp = { cho: "", jung: v, jong: "" };
     } else if (!pcComp.cho && pcComp.jung) {
       const comb = PC_COMBINE_VOW[pcComp.jung + v];
       if (comb) pcComp.jung = comb;
-      else if (moveToNextEditableCell()) pcComp = { cho: "", jung: v, jong: "" };
-      else return;
+      else pcComp = { cho: "", jung: v, jong: "" };
     } else if (pcComp.cho && pcComp.jung && pcComp.jong) {
+      // 도깨비불: 받침을 떼어 새 음절로 → 다음 칸이 아니라 같은 칸에서 새 음절
       const oldJong = pcComp.jong;
       const split = SPLIT_JONG[oldJong];
       const movedCho = split ? split[1] : oldJong;
-      pcComp.jong = split ? split[0] : "";
-      const prevR = cursor.r, prevC = cursor.c;
-      const prevCell = boardData[prevR] && boardData[prevR][prevC];
-      if (prevCell) prevCell.user = pcCurrentChar();
-      if (!moveToNextEditableCell()) {
-        pcComp.jong = oldJong;
-        if (prevCell) prevCell.user = pcCurrentChar();
-        render();
-        return;
-      }
       pcComp = { cho: movedCho, jung: v, jong: "" };
     }
 
     const tr = cursor.r, tc = cursor.c;
     const cell = boardData[tr] && boardData[tr][tc];
     if (!cell || isCellLocked(tr, tc)) return;
+    cell.preview = false;
     cell.user = pcCurrentChar();
     pcAfterWrite(prevWord, tr, tc);
   }
@@ -1822,11 +1965,13 @@
       pcImePrevCell = { r, c, user: cell.user || "" };
     }
     const prevWord = activeWord;
+    cell.preview = true; // 아직 조합 중 미리보기 → 오답 판정·잠금 보류
     cell.user = ch;
     triggerCellFlash(r, c);
     checkNewlySolved();
-    if (isCellLocked(r, c)) {
+    if (isWordSolved(prevWord)) {
       // 정답 단어 완성 → 이 글자도 확정으로 소비(펑 연출은 checkNewlySolved 안에서 이미 발생)
+      cell.preview = false;
       pcImePrevCell = null;
       saveStageProgress();
       if (activeWord === prevWord && boardData[r][c] && boardData[r][c].user === boardData[r][c].answer) {
@@ -1841,6 +1986,7 @@
   }
 
   // 확정된 한 글자를 현재 칸에 기록하고 정답 판정까지 진행(천지인·2벌식 입력과 동일한 경로)
+  // 정답이면 true(다음 글자 계속), 오답이 확정이면 false(그 자리에서 멈춤)
   function pcCommitImeChar(ch) {
     if (!ch) return true;
     if (!activeWord || isTimeOver) return false;
@@ -1852,16 +1998,12 @@
     if (!cell || isCellLocked(tr, tc)) return false;
     if (pcImePrevCell && pcImePrevCell.r === tr && pcImePrevCell.c === tc) pcImePrevCell = null;
     const prevWord = activeWord;
+    const correct = ch === cell.answer;
+    cell.preview = false;
     cell.user = ch;
-    saveStageProgress();
-    triggerCellFlash(tr, tc);
-    checkNewlySolved();
-    if (activeWord === prevWord && boardData[tr][tc] && boardData[tr][tc].user === boardData[tr][tc].answer) {
-      resetComp();
-      moveToNextEditableCell();
-    }
+    finalizeCellWrite(prevWord, tr, tc);
     render();
-    return true;
+    return correct;
   }
 
   function pcCommitText(text, startIndex = 0) {
@@ -1912,9 +2054,41 @@
     } else {
       w = cell.words.find(x => x.dir === prefDir) || cell.words.find(x => x === activeWord) || cell.words[0];
     }
+    // 순서 잠금: 현재 단어의 안 맞힌 칸을 건너뛰어 앞 칸으로 이동할 수 없음
+    const activeCells = getWordCells(activeWord);
+    const activeFrontier = activeCells.findIndex(p => !isCellLocked(p.r, p.c));
+    const targetInActive = activeCells.findIndex(p => p.r === r && p.c === c);
+    const sameAxis = (dr !== 0 && activeWord.dir === "down") || (dc !== 0 && activeWord.dir === "across");
+    if (sameAxis && targetInActive >= 0 && activeFrontier >= 0 && targetInActive > activeFrontier) {
+      nudgeBlocked(cursor.r, cursor.c);
+      return;
+    }
     activeWord = w;
-    cursor = { r, c };
+    // 단어가 바뀐 경우: 그 단어의 첫 미해결 칸(앞 칸)으로만 커서를 둠
+    const wCells = getWordCells(w);
+    const wFrontier = wCells.findIndex(p => !isCellLocked(p.r, p.c));
+    const wTarget = wCells.findIndex(p => p.r === r && p.c === c);
+    if (wTarget >= 0 && wFrontier >= 0 && wTarget > wFrontier) {
+      cursor = { r: wCells[wFrontier].r, c: wCells[wFrontier].c };
+    } else {
+      cursor = { r, c };
+    }
     render();
+  }
+
+  // Shift+Tab: 같은 단어 안에서 뒤로만 이동(앞 칸으로 건너뛰기 없음)
+  function pcMovePrevCell() {
+    if (!activeWord || isTimeOver) return;
+    const cells = getWordCells(activeWord);
+    const curIdx = cells.findIndex(p => p.r === cursor.r && p.c === cursor.c);
+    for (let i = curIdx - 1; i >= 0; i--) {
+      if (!isCellLocked(cells[i].r, cells[i].c)) {
+        cursor = { r: cells[i].r, c: cells[i].c };
+        resetComp();
+        render();
+        return;
+      }
+    }
   }
 
   // IME / 직접 입력(insertText 등) 처리
@@ -1922,6 +2096,7 @@
     pcImeInput.addEventListener("compositionstart", () => {
       pcImeComposing = true;
       pcImeConsumed = 0;
+      clearTransientWrong();
       pcTouchImeActivity();
       pcPositionImeInput();
     });
@@ -1942,11 +2117,18 @@
         // 조합이 취소/비워짐 → 미리보기로 덮었던 칸 복원
         if (prev && boardData[prev.r] && boardData[prev.r][prev.c]) {
           boardData[prev.r][prev.c].user = prev.user;
+          boardData[prev.r][prev.c].preview = false;
           render();
         }
         return;
       }
       pcCommitOnce(text, consumed);
+      // 확정 처리되지 않고 미리보기로만 남은 칸이 있으면 원래 글자로 되돌림
+      if (prev && boardData[prev.r] && boardData[prev.r][prev.c] && boardData[prev.r][prev.c].preview) {
+        boardData[prev.r][prev.c].preview = false;
+        boardData[prev.r][prev.c].user = prev.user;
+        render();
+      }
     });
     pcImeInput.addEventListener("input", (e) => {
       if (e.isComposing || pcImeComposing) return;
@@ -2043,6 +2225,25 @@
 
     const altOrCtrl = e.ctrlKey || e.metaKey || e.altKey;
     const composingNow = imeEvent && (pcImeComposing || !!(pcImeInput && pcImeInput.value));
+
+    // Tab = 다음 칸(현재 칸이 정답이 아니면 잠금으로 막힘) / Shift+Tab = 뒤로만 이동
+    // 버튼 등에 포커스가 있을 때는 기본 포커스 이동을 막지 않음
+    if (navKey === "Tab") {
+      if (!e.shiftKey) {
+        const ae = document.activeElement;
+        if (ae && ae !== pcImeInput && ae !== document.body && ae !== document.documentElement) return;
+        e.preventDefault();
+        if (composingNow) pcFlushImeComposition();
+        pcFocusImeInput();
+        pressNextCell();
+        return;
+      }
+      e.preventDefault();
+      if (composingNow) pcFlushImeComposition();
+      pcFocusImeInput();
+      pcMovePrevCell();
+      return;
+    }
 
     // 내비게이션/제어 키는 조합 중 여부와 무관하게 처리
     if (navKey === "ArrowUp" || navKey === "ArrowDown" || navKey === "ArrowLeft" || navKey === "ArrowRight") {
@@ -2200,6 +2401,7 @@
         else if (item.type === "clear") {
           if (!isCellLocked(cursor.r, cursor.c) && boardData[cursor.r][cursor.c]) {
             boardData[cursor.r][cursor.c].user = "";
+            wrongCellKey = "";
             resetComp();
             saveStageProgress();
             render();
@@ -2246,7 +2448,9 @@
         } else {
           div.className = "cell white";
           if (activeSet.has(`${r},${c}`)) div.classList.add("in-word");
-          if (solvedCellSet.has(`${r},${c}`)) div.classList.add("done");
+          const cellLocked = isCellLocked(r, c);
+          if (cellLocked || solvedCellSet.has(`${r},${c}`)) div.classList.add("done");
+          if (!cellLocked && wrongCellKey === `${r},${c}`) div.classList.add("wrong", "shake");
           if (cursor.r === r && cursor.c === c) {
             div.classList.add("cursor");
             if (flashCellKey === `${r},${c}`) div.classList.add("typing-flash");
@@ -2301,7 +2505,15 @@
   });
 
   document.getElementById("prevClueBtn").addEventListener("click", () => stepClue(-1));
-  document.getElementById("nextClueBtn").addEventListener("click", () => stepClue(1));
+  document.getElementById("nextClueBtn").addEventListener("click", () => {
+    // 순서 잠금: 현재 칸이 아직 정답이 아니면 다음 열쇠로 건너뛰지 못하고 안내만
+    if (!isCellLocked(cursor.r, cursor.c)) {
+      resetComp();
+      nudgeBlocked(cursor.r, cursor.c);
+      return;
+    }
+    stepClue(1);
+  });
   document.getElementById("prevStageBtn").addEventListener("click", () => loadStage(stageIdx - 1));
   document.getElementById("nextStageBtn").addEventListener("click", () => loadStage(stageIdx + 1));
   document.getElementById("bannerScoreBtn").addEventListener("click", () => showResultPopup(false));
