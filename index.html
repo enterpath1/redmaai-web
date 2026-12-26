@@ -19947,10 +19947,14 @@ main.site-main{padding-top:8px}
 /* 4) 히어로↔2단 간격 축소 (16px → 10px) */
 #view-talk .talk-layout{margin-top:10px}
 
+/* 5) 채팅 카드 헤더 부제 — '채팅방 입장하기' 버튼 빛 번짐과 글자가 겹쳐 보이지 않게 아래로 간격 확보 (2px → 10px) */
+#view-talk .talk-layout > .lounge-card:not(.lounge-max) .panel-sub{margin-top:10px}
+
 @media (min-width:768px){
   /* 본문 2단: 왼쪽 넓은 빈 주제 무대(약 66%) | 오른쪽 좁은 통합 라운지 채팅(약 34%) */
   #view-talk .talk-layout{
-    grid-template-columns:minmax(0,1.94fr) minmax(330px,1fr);
+    /* 좌(빈 무대) : 우(채팅) ≈ 70 : 30 — 1440px 기준 채팅 카드 428px → 376px */
+    grid-template-columns:minmax(0,1fr) minmax(330px,376px);
     gap:14px;align-items:stretch;
   }
   /* 빈 무대는 .panel 클래스 그대로 — 채팅 카드와 같은 테마 배경·테두리·그림자·모서리를 쓴다 */
@@ -19964,7 +19968,7 @@ main.site-main{padding-top:8px}
   #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .panel-head{padding:10px 12px;gap:6px}
   #view-talk .talk-layout > .lounge-card:not(.lounge-max) .talk-head-row{gap:8px;flex-wrap:wrap;row-gap:6px}
   #view-talk .talk-layout > .lounge-card:not(.lounge-max) .talk-head .panel-title{font-size:16px;gap:5px}
-  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .panel-sub{font-size:12.5px;margin-top:2px;line-height:1.35}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .panel-sub{font-size:12.5px;margin-top:10px;line-height:1.35}
   #view-talk .talk-layout > .lounge-card:not(.lounge-max) .lounge-head-actions{gap:5px}
   #view-talk .talk-layout > .lounge-card:not(.lounge-max) .lounge-max-btn{font-size:13px;height:28px;padding:0 9px 0 8px;gap:4px}
   #view-talk .talk-layout > .lounge-card:not(.lounge-max) .lounge-max-btn .lmb-ico{font-size:13px}
