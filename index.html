@@ -5927,6 +5927,22 @@ body.sk-lock{overflow:hidden}
             <button type="button" class="btn btn-primary btn-sm" id="chatSendBtn" onclick="sendChat()">전송</button>
             <button type="button" class="btn btn-reply btn-sm" id="chatReplyBtn" onclick="sendReplyChat()" title="선택한 글에 답글 달기">답글</button>
           </div>
+<!-- LOUNGE_INTRO_HTML_START -->
+          <div class="lounge-frame" id="loungeFrame" aria-hidden="true">
+            <i class="lf-lip"></i>
+            <i class="lf-orn lf-tl"></i><i class="lf-orn lf-tr"></i><i class="lf-orn lf-bl"></i><i class="lf-orn lf-br"></i>
+          </div>
+          <div class="lounge-intro-overlay" id="loungeIntroOverlay" hidden aria-hidden="true" onclick="skipLoungeIntro(event)">
+            <div class="li-stage">
+              <svg class="li-outline" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <path class="li-track" d="M26.5 1.5 H73.5 A25 25 0 0 1 98.5 26.5 V73.5 A25 25 0 0 1 73.5 98.5 H26.5 A25 25 0 0 1 1.5 73.5 V26.5 A25 25 0 0 1 26.5 1.5 Z"/>
+                <path class="li-trace" pathLength="100" d="M26.5 1.5 H73.5 A25 25 0 0 1 98.5 26.5 V73.5 A25 25 0 0 1 73.5 98.5 H26.5 A25 25 0 0 1 1.5 73.5 V26.5 A25 25 0 0 1 26.5 1.5 Z"/>
+              </svg>
+              <img class="li-logo" src="assets/ra-logo.png" alt="레드마 AI RA 로고" draggable="false">
+            </div>
+            <div class="li-sub"><span class="li-sub-brand">레드마 AI</span> · 통합 라운지</div>
+          </div>
+          <!-- LOUNGE_INTRO_HTML_END -->
         </div>
         <aside class="talk-aside">
           <div class="panel">
@@ -18625,6 +18641,177 @@ html.lounge-max-lock body{position:fixed;left:0;right:0;top:var(--lounge-lock-to
   .lounge-max-backdrop,.lounge-card.lounge-max{animation:none}
 }
 </style>
+<style id="loungeIntroStyle">
+/* ============ 레드마 라운지 · 최대화 3D 골드 액자 + RA 로고 인트로 (2026-12-26) ============ */
+
+/* ---- 1) 입체 조각 골드 액자 프레임 (다크: champagne / burnished gold) ---- */
+.lounge-card.lounge-max{
+  --lf-w:9px;            /* 액자 두께 (데스크톱) */
+  --lf-r:22px;           /* 바깥 모서리 반지름 */
+  --lf-ri:13px;          /* 안쪽 개구부 모서리 반지름 */
+  --lf-lip:2.5px;        /* 안쪽 립 베벨 두께 */
+  --lf-groove:2px;       /* 안쪽 홈(분리선) 두께 */
+  padding:var(--lf-w);
+  border:0;
+  border-radius:var(--lf-r);
+  box-shadow:0 32px 84px rgba(0,0,0,.64),0 10px 28px rgba(0,0,0,.5),0 0 0 1px rgba(92,67,14,.95),0 0 22px rgba(212,175,55,.30),0 0 68px rgba(212,175,55,.18);
+}
+.lounge-frame{display:none;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:56}
+.lounge-card.lounge-max .lounge-frame{display:block}
+/* 액자 본체: 메탈릭 골드 + 기욜셰 다이아몬드 무늬 + 바깥 베벨 */
+.lounge-frame::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--lf-w);
+  background:
+    linear-gradient(118deg,rgba(255,255,255,0) 22%,rgba(255,250,225,.34) 40%,rgba(255,255,255,0) 56%),
+    repeating-linear-gradient(45deg,rgba(255,250,225,.30) 0 1px,rgba(255,250,225,0) 1px 5px),
+    repeating-linear-gradient(-45deg,rgba(74,50,8,.32) 0 1px,rgba(74,50,8,0) 1px 5px),
+    linear-gradient(135deg,#F7DC7D 0%,#DBB84A 16%,#D4AF37 30%,#8C6A1A 46%,#B8932D 58%,#D4AF37 70%,#F7DC7D 84%,#8C6A1A 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,252,235,.78),
+    inset -1px -1px 0 rgba(40,26,0,.85),
+    inset 2px 2px 4px -1px rgba(255,250,225,.32),
+    inset -2px -2px 5px -1px rgba(30,18,0,.42);
+}
+/* 안쪽 립(베벨) — 안쪽으로 꺾여 들어가는 두 번째 금면 */
+.lounge-frame .lf-lip{
+  position:absolute;display:block;pointer-events:none;
+  inset:calc(var(--lf-w) - var(--lf-groove) - var(--lf-lip));
+  border-radius:calc(var(--lf-ri) + var(--lf-groove) + var(--lf-lip));
+  padding:var(--lf-lip);
+  background:linear-gradient(315deg,#F7DC7D 0%,#D4AF37 28%,#9A751B 52%,#E4C564 76%,#8C6A1A 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,252,235,.85),
+    inset -1px -1px 0 rgba(34,22,0,.9);
+}
+/* 안쪽 홈(리세스) — 액자와 채팅 내용 사이의 선명한 분리선 */
+.lounge-frame::after{
+  content:"";position:absolute;pointer-events:none;
+  inset:calc(var(--lf-w) - var(--lf-groove));
+  border-radius:calc(var(--lf-ri) + var(--lf-groove));
+  border:var(--lf-groove) solid rgba(26,16,0,.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,246,215,.14),
+    inset 0 3px 8px -2px rgba(0,0,0,.42),
+    0 0 0 1px rgba(255,246,215,.26);
+}
+/* 모서리 장식 — 액자 안쪽 네 모서리의 작은 골드 L 필리그리(클릭 방해 없음) */
+.lounge-frame .lf-orn{
+  position:absolute;display:block;width:16px;height:16px;pointer-events:none;
+  border-top:2px solid #E7C65A;border-left:2px solid #E7C65A;border-top-left-radius:5px;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.45)) drop-shadow(0 0 4px rgba(212,175,55,.35));
+}
+.lounge-frame .lf-orn::after{
+  content:"";position:absolute;left:3px;top:3px;width:4px;height:4px;border-radius:.5px;
+  background:#F3D470;transform:rotate(45deg);box-shadow:0 0 4px rgba(212,175,55,.6);
+}
+.lounge-frame .lf-tl{top:calc(var(--lf-w) + 3px);left:calc(var(--lf-w) + 3px)}
+.lounge-frame .lf-tr{top:calc(var(--lf-w) + 3px);right:calc(var(--lf-w) + 3px);transform:scaleX(-1)}
+.lounge-frame .lf-bl{bottom:calc(var(--lf-w) + 3px);left:calc(var(--lf-w) + 3px);transform:scaleY(-1)}
+.lounge-frame .lf-br{bottom:calc(var(--lf-w) + 3px);right:calc(var(--lf-w) + 3px);transform:scale(-1)}
+
+/* 화이트(라이트) 모드 — deep antique museum gold */
+[data-theme="light"] .lounge-card.lounge-max{
+  border:0;
+  box-shadow:0 26px 64px rgba(15,23,42,.26),0 8px 20px rgba(15,23,42,.14),0 0 0 1px rgba(94,66,8,.9),0 0 22px rgba(184,134,11,.22);
+}
+[data-theme="light"] .lounge-frame::before{
+  background:
+    linear-gradient(118deg,rgba(255,255,255,0) 22%,rgba(255,252,238,.42) 40%,rgba(255,255,255,0) 56%),
+    repeating-linear-gradient(45deg,rgba(255,250,232,.34) 0 1px,rgba(255,250,232,0) 1px 5px),
+    repeating-linear-gradient(-45deg,rgba(70,46,4,.30) 0 1px,rgba(70,46,4,0) 1px 5px),
+    linear-gradient(135deg,#E6C56B 0%,#D2A83C 16%,#C29524 30%,#8F6812 46%,#B48B20 58%,#C29524 70%,#E6C56B 84%,#8F6812 100%);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,250,232,.65),
+    inset -1px -1px 0 rgba(58,38,2,.8),
+    inset 2px 2px 4px -1px rgba(255,250,232,.28),
+    inset -2px -2px 5px -1px rgba(58,38,2,.36);
+}
+[data-theme="light"] .lounge-frame .lf-lip{
+  background:linear-gradient(315deg,#E6C56B 0%,#C29524 28%,#946C13 52%,#D4AE45 76%,#8F6812 100%);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,250,232,.6),
+    inset -1px -1px 0 rgba(58,38,2,.72);
+}
+[data-theme="light"] .lounge-frame::after{
+  border-color:rgba(94,66,8,.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,250,232,.25),
+    inset 0 3px 8px -2px rgba(58,38,2,.18),
+    0 0 0 1px rgba(255,250,232,.55);
+}
+[data-theme="light"] .lounge-frame .lf-orn{
+  border-color:#C29524;
+  filter:drop-shadow(0 1px 1px rgba(15,23,42,.22)) drop-shadow(0 0 3px rgba(184,134,11,.25));
+}
+[data-theme="light"] .lounge-frame .lf-orn::after{background:#D4AE45;box-shadow:0 0 3px rgba(184,134,11,.4)}
+
+/* ---- 2) 최대화 인트로 오프닝 — 원본 RA 로고 + 금색 네모 윤곽 드로잉 ---- */
+.lounge-intro-overlay{
+  position:absolute;
+  inset:var(--lf-w,9px);
+  z-index:62;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:var(--lf-ri,13px);
+  background:#0B1220;
+  overflow:hidden;
+  cursor:pointer;
+  opacity:1;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.lounge-intro-overlay[hidden]{display:none}
+.lounge-intro-overlay::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 54% at 50% 46%,rgba(212,175,55,.13) 0%,rgba(212,175,55,0) 68%);
+}
+.li-stage{position:relative;width:136px;height:136px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.li-outline{position:absolute;left:-16px;top:-16px;width:calc(100% + 32px);height:calc(100% + 32px);display:block;overflow:visible;pointer-events:none}
+.li-track{fill:none;stroke:rgba(212,175,55,.18);stroke-width:1}
+.li-trace{fill:none;stroke:#D4AF37;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 2px rgba(212,175,55,.5))}
+.li-logo{position:relative;display:block;width:136px;height:136px;object-fit:cover;border-radius:28px;opacity:0;transform:scale(.90);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(245,197,66,.14)}
+.li-sub{margin-top:32px;font-size:15.5px;font-weight:800;letter-spacing:.06em;line-height:1.2;color:#DCE6F5;white-space:nowrap;opacity:0;transform:translateY(6px)}
+.li-sub-brand{color:#F5C542;font-weight:900}
+
+.lounge-intro-overlay.is-playing .li-trace{animation:liTrace .7s cubic-bezier(.55,.06,.32,1) both}
+.lounge-intro-overlay.is-playing .li-logo{animation:liLogoIn .62s cubic-bezier(.3,.25,.35,1) .06s both,liLogoGlow .5s ease-out .65s both}
+.lounge-intro-overlay.is-playing .li-sub{animation:liSubIn .34s ease .62s both}
+.lounge-intro-overlay.is-leaving{pointer-events:none;animation:loungeIntroOut .35s ease forwards}
+@keyframes liTrace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes liLogoIn{from{opacity:0;transform:scale(.90)}to{opacity:1;transform:scale(1)}}
+@keyframes liLogoGlow{from{filter:drop-shadow(0 0 0 rgba(212,175,55,0))}to{filter:drop-shadow(0 0 12px rgba(212,175,55,.5)) drop-shadow(0 0 3px rgba(245,197,66,.4))}}
+@keyframes liSubIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes loungeIntroOut{from{opacity:1}to{opacity:0}}
+
+[data-theme="light"] .lounge-intro-overlay{background:#FFFFFF}
+[data-theme="light"] .lounge-intro-overlay::before{background:radial-gradient(ellipse 46% 54% at 50% 46%,rgba(184,134,11,.10) 0%,rgba(184,134,11,0) 68%)}
+[data-theme="light"] .li-track{stroke:rgba(184,134,11,.22)}
+[data-theme="light"] .li-trace{stroke:#B8860B;filter:drop-shadow(0 0 2px rgba(184,134,11,.35))}
+[data-theme="light"] .li-logo{box-shadow:0 14px 30px rgba(15,23,42,.22),0 0 0 1px rgba(184,134,11,.22)}
+[data-theme="light"] .li-sub{color:#1E293B}
+[data-theme="light"] .li-sub-brand{color:#B8860B}
+
+/* 좁은 화면 */
+@media (max-width:640px){
+  .lounge-card.lounge-max{--lf-w:6px;--lf-r:18px;--lf-ri:12px;--lf-lip:2px;--lf-groove:1px}
+  .lounge-frame .lf-orn{width:12px;height:12px;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:4px}
+  .lounge-frame .lf-orn::after{left:2.5px;top:2.5px;width:3px;height:3px}
+  .li-stage{width:104px;height:104px}
+  .li-outline{left:-13px;top:-13px;width:calc(100% + 26px);height:calc(100% + 26px)}
+  .li-logo{width:104px;height:104px;border-radius:21px}
+  .li-sub{margin-top:26px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lounge-intro-overlay{display:none}
+  .lounge-intro-overlay.is-leaving{animation:none}
+}
+</style>
 <script id="loungeMaxScript">
 /* ============ 레드마 라운지 · ⛶ 화면 최대화 팝업 (2026-12-26) ============ */
 var loungeMaxScrollY = 0;
@@ -18712,6 +18899,57 @@ function toggleLoungeMax(ev){
     };
   }
   window.addEventListener('pagehide', function(){ if(loungeIsMax()) setLoungeMax(false); });
+})();
+</script>
+<script id="loungeIntroScript">
+/* ============ 레드마 라운지 · 최대화 인트로 오프닝 (원본 RA 로고, 2026-12-26) ============ */
+(function(){
+  var OVERLAY = document.getElementById('loungeIntroOverlay');
+  if(!OVERLAY) return;
+  var OUT_AT = 1300, END_AT = 1650;   /* 0.0~0.7 윤곽 드로잉+로고 등장 · 0.7~1.3 선명 + 부제 · 1.3~1.65 페이드아웃 */
+  var tOut = null, tEnd = null;
+  function clearIntroTimers(){
+    if(tOut){ clearTimeout(tOut); tOut = null; }
+    if(tEnd){ clearTimeout(tEnd); tEnd = null; }
+  }
+  function resetIntroClasses(){ OVERLAY.classList.remove('is-playing', 'is-leaving'); }
+  function prefersReduced(){
+    try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch(e){ return false; }
+  }
+  function finishLoungeIntro(){
+    clearIntroTimers();
+    resetIntroClasses();
+    OVERLAY.hidden = true;
+  }
+  function playLoungeIntro(){
+    clearIntroTimers();
+    resetIntroClasses();
+    if(prefersReduced()){ OVERLAY.hidden = true; return; }
+    OVERLAY.hidden = false;
+    void OVERLAY.offsetWidth;                   /* 리플로우 강제 — 열 때마다 0초부터 다시 재생 */
+    OVERLAY.classList.add('is-playing');
+    tOut = setTimeout(function(){ tOut = null; if(!OVERLAY.hidden) OVERLAY.classList.add('is-leaving'); }, OUT_AT);
+    tEnd = setTimeout(function(){ finishLoungeIntro(); }, END_AT);
+  }
+  window.playLoungeIntro = playLoungeIntro;
+  window.finishLoungeIntro = finishLoungeIntro;
+  window.skipLoungeIntro = function(ev){
+    if(ev && ev.stopPropagation) ev.stopPropagation();
+    if(!OVERLAY.hidden) finishLoungeIntro();     /* 오버레이 클릭 = 바로 채팅으로 */
+  };
+  /* 기존 setLoungeMax(열기/닫기)를 감싸서: 열면 인트로 재생, 닫으면 타이머까지 깨끗이 취소 */
+  if(typeof window.setLoungeMax === 'function'){
+    var _origSetLoungeMax = window.setLoungeMax;
+    window.setLoungeMax = function(on){
+      var was = (typeof window.loungeIsMax === 'function') ? window.loungeIsMax() : false;
+      var r = _origSetLoungeMax.apply(this, arguments);
+      var now = (typeof window.loungeIsMax === 'function') ? window.loungeIsMax() : false;
+      if(now && !was) playLoungeIntro();
+      else if(!now && was) finishLoungeIntro();
+      return r;
+    };
+  }
 })();
 </script>
 </body>
