@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>레드마 사다리 · 레드겜</title>
+<script>
+/* 첫 화면 깜빡임 방지: 저장값(redmaai.com과 공유) → 조회값 → 기본(사이트와 동일한 라이트) */
+(function(){
+  var t = null;
+  try { var q = new URLSearchParams(location.search).get('theme'); if (q === 'dark' || q === 'light') t = q; } catch(e){}
+  if (!t) { try { t = localStorage.getItem('redmaai-theme') === 'dark' ? 'dark' : 'light'; } catch(e){ t = 'light'; } }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+  @font-face{font-family:'Pretendard Variable';font-style:normal;font-weight:45 920;font-display:swap;src:url('../../assets/fonts/PretendardVariable.woff2') format('woff2');}
+
+  /* ============ 따뜻한 종이 라이트 · 눈 부신 빛 없는 차분한 다크 (제로 글로우) ============ */
+  :root, html[data-theme="light"] {
+    --font: 'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;
+    --bg: #F3EEE3;
+    --card: #FFFCF4;
+    --card-2: #F4EDDD;
+    --ink: #1B1815;
+    --ink-2: #5E574C;
+    --ink-3: #8A8070;
+    --border: #C9BFA8;
+    --border-soft: #DFD6C2;
+    --accent: #9A5B12;
+    --accent-strong: #7A4307;
+    --accent-bg: #FBEFD3;
+    --accent-border: #D9A441;
+    --on-accent: #FFFFFF;
+    --red: #C81E45;
+    --red-b: #BE123C;
+    --red-bg: #FBE3E8;
+    --red-border: #E08FA1;
+    --green: #1F6B3B;
+    --green-bg: #DCEFE0;
+    --green-border: #8CC39D;
+    --shadow: 0 3px 0 rgba(27,24,21,.10);
+    --overlay: rgba(28,22,12,.46);
+    --canvas-bg: #F6EFDF;
+  }
+  html[data-theme="dark"] {
+    --bg: #0C0F16;
+    --card: #141924;
+    --card-2: #1B2230;
+    --ink: #EEF1F6;
+    --ink-2: #A6B1C2;
+    --ink-3: #76839A;
+    --border: #303A4C;
+    --border-soft: #242D3D;
+    --accent: #E0A84E;
+    --accent-strong: #F3C677;
+    --accent-bg: rgba(224,168,78,.14);
+    --accent-border: rgba(224,168,78,.6);
+    --on-accent: #1B1815;
+    --red: #FB7185;
+    --red-b: #E11D48;
+    --red-bg: rgba(225,29,72,.16);
+    --red-border: rgba(225,29,72,.55);
+    --green: #7CC79C;
+    --green-bg: #16362A;
+    --green-border: #2E6B4D;
+    --shadow: 0 3px 0 rgba(0,0,0,.35);
+    --overlay: rgba(4,7,12,.56);
+    --canvas-bg: #0B111C;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; color: inherit; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .app { max-width: 1220px; margin: 0 auto; padding: 8px 20px 20px; }
+
+  /* ============ 상단 바 ============ */
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 6px 2px 10px; border-bottom: 1.5px solid var(--border); }
+  .back-btn {
+    height: 44px; padding: 0 15px; border-radius: 12px; flex: 0 0 auto;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
+    font-size: 15px; font-weight: 800; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .back-btn:hover { background: var(--card-2); }
+  .brand { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .brand-mark { width: 21px; height: 25px; flex: 0 0 auto; display: block; }
+  .brand-logo { font-size: 25px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+  .brand-logo .redma { color: var(--red-b); }
+  .brand-logo .ladder { color: var(--ink); }
+  .brand-tag {
+    font-size: 11.5px; font-weight: 900; letter-spacing: .06em; color: var(--accent);
+    border: 1.5px solid var(--accent-border); background: var(--accent-bg);
+    border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+  }
+  .tb-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .tool-btn {
+    height: 44px; padding: 0 14px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
+    font-size: 15.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tool-btn:hover { background: var(--card-2); }
+  .tool-btn.off { color: var(--ink-3); background: var(--card-2); border-style: dashed; }
+
+  /* ============ 레이아웃 ============ */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 342px; gap: 16px; margin-top: 14px; align-items: start; }
+  @media (max-width: 1020px) { .layout { grid-template-columns: 1fr; } }
+
+  /* ============ 스테이지(왼쪽) ============ */
+  .stage-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 12px; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow);
+  }
+  .diff-row, .pick-row, .cta-row { display: flex; align-items: stretch; gap: 8px; }
+  .step-tag {
+    flex: 0 0 58px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); text-align: center; line-height: 1.15;
+  }
+  .step-tag .n {
+    width: 23px; height: 23px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+    font-size: 13.5px; font-weight: 900; display: grid; place-items: center;
+  }
+
+  .diff-seg { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .diff-btn {
+    min-height: 58px; padding: 5px 6px; border-radius: 12px; cursor: pointer;
+    border: 2px solid var(--border); background: var(--card-2); color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.12;
+  }
+  .diff-btn .d-top { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 900; letter-spacing: -0.01em; }
+  .diff-btn .d-pt { font-size: 15px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .diff-btn .d-sub { font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; letter-spacing: -0.02em; }
+  .diff-btn.active { border-color: var(--accent-border); background: var(--accent-bg); }
+  .diff-btn.active .d-pt { color: var(--accent-strong); }
+  .diff-btn:disabled, .pick-btn:disabled { opacity: .5; cursor: default; }
+
+  /* HUD */
+  .race-hud { display: flex; align-items: center; gap: 10px; padding: 1px 2px 0; min-height: 34px; }
+  .hud-status {
+    font-size: 15px; font-weight: 900; padding: 5px 13px; border-radius: 999px; white-space: nowrap;
+    background: var(--card-2); border: 1.5px solid var(--border); color: var(--ink);
+  }
+  .hud-status.racing { border-color: var(--accent-border); color: var(--accent-strong); background: var(--accent-bg); }
+  .hud-status.spurt { border-color: var(--red-border); color: var(--red); background: var(--red-bg); }
+  .hud-status.finish { border-color: var(--green-border); color: var(--green); background: var(--green-bg); }
+  .hud-status.warn { border-color: var(--red-border); color: var(--red); background: var(--red-bg); }
+  .hud-bar { flex: 1 1 auto; height: 10px; border-radius: 999px; background: var(--card-2); border: 1.5px solid var(--border); overflow: hidden; }
+  .hud-fill { height: 100%; width: 100%; background: var(--accent); border-radius: 999px; }
+  .hud-fill.spurt { background: var(--red-b); }
+  .hud-time { font-size: 18px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hud-time b { font-weight: 900; }
+
+  /* 캔버스 + 결승 배너 */
+  .canvas-box {
+    position: relative; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--border);
+    background: var(--canvas-bg); height: clamp(340px, calc(100vh - 436px), 520px); min-height: 340px;
+  }
+  @media (max-width: 1020px) { .canvas-box { height: clamp(360px, 52vh, 480px); } }
+  #raceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .finish-banner { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; padding: 8px 12px 82px; }
+  .finish-banner.show { display: flex; }
+  .finish-banner::before { content: ''; position: absolute; inset: 0; background: var(--overlay); opacity: 0; animation: fbVeil .16s ease-out forwards; }
+  @keyframes fbVeil { to { opacity: 1; } }
+  .fb-card {
+    position: relative; width: min(440px, 96%); background: var(--card); border: 2.5px solid var(--accent-border);
+    border-radius: 18px; padding: 13px 16px 14px; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,.42);
+    animation: fbSlam .30s cubic-bezier(.2,1.45,.4,1) both;
+  }
+  @keyframes fbSlam {
+    0% { opacity: 0; transform: scale(1.3) translateY(-8px); }
+    62% { opacity: 1; transform: scale(.955) translateY(0); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .fb-eyebrow { font-size: 13px; font-weight: 900; color: var(--accent); letter-spacing: .04em; }
+  .fb-winner { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 3px 0 1px; font-size: 34px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.12; }
+  .fb-hnum { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 23px; font-weight: 900; border: 2.5px solid rgba(0,0,0,.25); flex: 0 0 auto; }
+  .fb-sub { font-size: 15.5px; font-weight: 800; color: var(--ink-2); }
+  .fb-sub b { color: var(--ink); font-weight: 900; }
+  .fb-verdict { margin: 9px 0 5px; padding: 8px 10px; border-radius: 12px; font-size: 24px; font-weight: 900; letter-spacing: -0.015em; border: 2px solid transparent; line-height: 1.15; }
+  .fb-verdict.hit { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .fb-verdict.miss { background: var(--accent-bg); color: var(--accent-strong); border-color: var(--accent-border); }
+  .fb-verdict small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 700; letter-spacing: 0; }
+  .fb-order { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin: 5px 0 8px; }
+  .fb-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; padding: 3px 8px 3px 4px; border-radius: 999px; background: var(--card-2); border: 1.5px solid var(--border-soft); color: var(--ink-2); }
+  .fb-chip b { color: var(--ink); font-weight: 900; }
+  .fb-dot { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 900; border: 1.5px solid rgba(0,0,0,.22); }
+  .fb-pick { font-size: 13.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 9px; }
+  .fb-pick b { color: var(--ink); font-weight: 900; }
+  .fb-again {
+    width: 100%; height: 56px; border-radius: 13px; cursor: pointer;
+    border: 2px solid #8A5A10; background: linear-gradient(180deg, #FCD34D, #EFA92B); color: #1B1815;
+    font-size: 21px; font-weight: 900; letter-spacing: -0.01em; box-shadow: 0 3px 0 #8A5A10;
+  }
+  .fb-again:hover { filter: brightness(1.04); }
+  .fb-again:active { transform: translateY(2px); box-shadow: 0 1px 0 #8A5A10; }
+
+  /* 답 고르기 */
+  .pick-row .pick-grid { flex: 1 1 auto; display: grid; gap: 8px; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
+  .pick-row.locked { opacity: .5; pointer-events: none; }
+  .pick-grid.shake { animation: shakeX .34s ease; }
+  @keyframes shakeX { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+  .pick-btn {
+    position: relative; min-height: 72px; padding: 6px 8px; border-radius: 13px; cursor: pointer;
+    border: 2px solid var(--border); background: var(--card-2); color: var(--ink);
+    display: flex; align-items: center; justify-content: center; gap: 9px; text-align: left;
+  }
+  .pick-btn:hover { border-color: var(--accent-border); }
+  .pick-btn .p-txt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.12; }
+  .pick-btn .p-main { font-size: 21px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+  .pick-btn .p-sub { font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; letter-spacing: -0.02em; }
+  .pick-btn .p-ico { font-size: 21px; font-weight: 900; color: var(--accent); line-height: 1; }
+  .pick-btn .p-dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 900; border: 2.5px solid rgba(0,0,0,.22); flex: 0 0 auto; }
+  .pick-btn.sel { border-color: var(--accent-border); background: var(--accent-bg); box-shadow: inset 0 0 0 2px var(--accent-border); }
+  .pick-btn.sel::after {
+    content: '✓'; position: absolute; top: 5px; right: 7px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 900; display: grid; place-items: center;
+  }
+
+  /* 출발 버튼 */
+  .start-btn {
+    flex: 1 1 auto; height: 66px; border-radius: 15px; cursor: pointer; padding: 0 18px;
+    border: 2px solid #8A5A10; background: linear-gradient(180deg, #FCD34D, #EFA92B); color: #1B1815;
+    font-size: 28px; font-weight: 900; letter-spacing: -0.02em; box-shadow: 0 4px 0 #8A5A10;
+    display: flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap;
+  }
+  .start-btn:hover { filter: brightness(1.04); }
+  .start-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8A5A10; }
+  .start-btn .sb-pts { font-size: 15px; font-weight: 900; padding: 5px 11px; border-radius: 999px; background: rgba(27,24,21,.14); color: #1B1815; }
+  .start-btn:disabled { cursor: default; border-color: var(--border); background: var(--card-2); color: var(--ink-2); box-shadow: none; filter: none; transform: none; }
+  .start-btn:disabled .sb-pts { background: var(--card); color: var(--ink-2); }
+  .start-btn.hurry { animation: ctaPulse 1s ease-in-out infinite; }
+  @keyframes ctaPulse { 0%,100% { box-shadow: 0 4px 0 #8A5A10, 0 0 0 0 rgba(224,168,78,.0); } 50% { box-shadow: 0 4px 0 #8A5A10, 0 0 0 5px rgba(224,168,78,.35); } }
+
+  /* ============ 사이드 카드 ============ */
+  .side-col { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 13px 15px 14px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 9px; font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 7px; letter-spacing: -0.01em; }
+  .guide-line { margin: 0 0 10px; font-size: 15px; line-height: 1.5; font-weight: 700; }
+  .guide-line .tag { display: inline-block; font-size: 11.5px; font-weight: 900; color: var(--accent-strong); border: 1.5px solid var(--accent-border); background: var(--accent-bg); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .how { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .how li { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--ink-2); font-weight: 600; }
+  .how li b { color: var(--ink); font-weight: 800; }
+  .how .num { flex: 0 0 23px; height: 23px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 13px; display: grid; place-items: center; margin-top: 1px; }
+
+  .pt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--border-soft); margin-bottom: 6px; background: var(--card); }
+  .pt-row .pt-name { font-weight: 900; font-size: 14.5px; }
+  .pt-row .pt-sub { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .pt-row .pt-val { font-weight: 900; font-size: 17px; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pt-row.active { border-color: var(--accent-border); background: var(--accent-bg); }
+  .pt-rule { margin-top: 8px; padding: 8px 11px; border-radius: 10px; background: var(--card-2); font-size: 13.5px; font-weight: 800; line-height: 1.5; }
+  .pt-rule b { color: var(--accent-strong); }
+  .pt-note { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+
+  .h-list { display: flex; flex-direction: column; gap: 6px; }
+  .h-empty { font-size: 13px; color: var(--ink-3); font-weight: 600; padding: 4px 2px 2px; }
+  .h-item { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; padding: 7px 9px; border-radius: 10px; background: var(--card-2); border: 1.5px solid var(--border-soft); }
+  .h-item .h-badge { font-size: 11.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: var(--card); color: var(--ink-2); border: 1px solid var(--border); white-space: nowrap; }
+  .h-item.hit .h-badge { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .h-item .h-main { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .h-item.hit .h-main { color: var(--green); }
+  .h-item.miss .h-main { color: var(--ink-2); }
+  .h-item .h-time { font-size: 11.5px; color: var(--ink-3); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .foot-note { margin: 12px 2px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); font-weight: 600; }
+
+  /* ============ 모바일 ============ */
+  @media (max-width: 700px) {
+    .app { padding: 6px 10px 18px; }
+    .topbar { gap: 6px; padding-bottom: 8px; }
+    .back-btn { height: 40px; padding: 0 10px; font-size: 13.5px; }
+    .brand { justify-content: flex-start; }
+    .brand-logo { font-size: 19px; }
+    .brand-tag { display: none; }
+    .tool-btn { height: 40px; padding: 0 10px; font-size: 14px; }
+    .tool-btn .t-label { display: none; }
+    .step-tag { flex: 0 0 42px; font-size: 11px; }
+    .step-tag .n { width: 21px; height: 21px; font-size: 12.5px; }
+    .diff-seg { gap: 6px; }
+    .diff-btn { min-height: 56px; padding: 4px 3px; }
+    .diff-btn .d-top { font-size: 16px; gap: 4px; }
+    .diff-btn .d-pt { font-size: 13.5px; }
+    .diff-btn .d-sub { font-size: 10.5px; }
+    .pick-row .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .pick-btn { min-height: 64px; }
+    .pick-btn .p-main { font-size: 18px; }
+    .pick-btn .p-sub { font-size: 11.5px; }
+    .start-btn { height: 60px; font-size: 24px; gap: 8px; }
+    .start-btn .sb-pts { font-size: 13px; padding: 4px 9px; }
+    .hud-time { font-size: 16px; }
+    .hud-status { font-size: 13.5px; padding: 4px 10px; }
+    .fb-card { padding: 11px 12px 12px; }
+    .fb-winner { font-size: 28px; }
+    .fb-hnum { width: 36px; height: 36px; font-size: 20px; }
+    .fb-verdict { font-size: 21px; }
+    .fb-again { height: 52px; font-size: 19px; }
+    .finish-banner { padding: 6px 8px 70px; }
+  }
+  @media (max-height: 760px) and (min-width: 1021px) {
+    .canvas-box { height: clamp(320px, calc(100vh - 380px), 460px); }
+    .card { padding: 11px 13px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <a class="back-btn" id="backBtn" href="../../index.html#redgame" aria-label="레드겜 목록으로 돌아가기">← 레드겜 목록</a>
+    <div class="brand">
+      <div class="brand-logo"><svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 3v22M18 3v22" stroke="#E2A33C" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M6 8.5h12M6 14.5h12M6 20.5h12" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg><span><span class="redma">레드마</span> <span class="ladder">사다리</span></span></div>
+      <span class="brand-tag">GAME 02 · 즉시 출발</span>
+    </div>
+    <div class="tb-right">
+      <button type="button" class="tool-btn" id="soundBtn" aria-pressed="true" aria-label="효과음 켜기·끄기"><span id="soundIco">🔊</span><span id="soundTxt" class="t-label">소리 ON</span></button>
+      <button type="button" class="tool-btn" id="themeBtn" aria-pressed="false" aria-label="다크·라이트 모드 전환"><span id="themeIco">🌙</span><span id="themeTxt" class="t-label">다크</span></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-card" id="stageCard" aria-label="레드마 사다리 경주">
+
+      <div class="diff-row">
+        <div class="step-tag"><span class="n">1</span><span>난이도</span></div>
+        <div class="diff-seg" id="diffSeg" role="group" aria-label="난이도 선택">
+          <button type="button" class="diff-btn active" data-diff="easy" aria-pressed="true" title="쉬움 · 좌/우 2택 · 정답 시 +15P">
+            <span class="d-top"><span>쉬움</span><span class="d-pt">+15P</span></span>
+            <span class="d-sub">좌 / 우 2택</span>
+          </button>
+          <button type="button" class="diff-btn" data-diff="normal" aria-pressed="false" title="보통 · 좌/우 + 3줄/4줄 조합 · 정답 시 +30P">
+            <span class="d-top"><span>보통</span><span class="d-pt">+30P</span></span>
+            <span class="d-sub">좌/우 + 3줄/4줄</span>
+          </button>
+          <button type="button" class="diff-btn" data-diff="hard" aria-pressed="false" title="도전 · 1~4번 말 정확히 · 정답 시 +50P">
+            <span class="d-top"><span>도전</span><span class="d-pt">+50P</span></span>
+            <span class="d-sub">1~4번 말 정확히</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="race-hud">
+        <span class="hud-status" id="hudStatus" aria-live="polite">출발 대기</span>
+        <div class="hud-bar" aria-hidden="true"><div class="hud-fill" id="hudFill"></div></div>
+        <span class="hud-time">⏱ <b id="hudTime">10.0초</b></span>
+      </div>
+
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="raceCanvas" aria-label="사다리 경주 트랙"></canvas>
+        <div class="finish-banner" id="finishBanner" hidden>
+          <div class="fb-card" role="status" aria-live="assertive">
+            <div class="fb-eyebrow">🏁 결승! — 먼저 도착한 말</div>
+            <div class="fb-winner"><span class="fb-hnum" id="fbNum">1</span><span id="fbTitle">1번 말 도착!</span></div>
+            <div class="fb-sub" id="fbSub">도착 <b>1번 게이트</b> (좌) · <b>3줄</b></div>
+            <div class="fb-verdict hit" id="fbVerdict">🎯 적중! +15P<small></small></div>
+            <div class="fb-order" id="fbOrder"></div>
+            <div class="fb-pick" id="fbPick">내 선택: <b>좌</b></div>
+            <button type="button" class="fb-again" id="fbAgain">🔄 다시 출발!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pick-row" id="pickRow">
+        <div class="step-tag"><span class="n">2</span><span>답 고르기</span></div>
+        <div class="pick-grid" id="pickGrid" role="group" aria-label="답 고르기"></div>
+      </div>
+
+      <div class="cta-row">
+        <div class="step-tag"><span class="n">3</span><span>출발!</span></div>
+        <button type="button" class="start-btn" id="startBtn">
+          <span id="startBtnTxt">🏁 출발!</span>
+          <span class="sb-pts" id="startBtnPts">적중 시 +15P</span>
+        </button>
+      </div>
+    </section>
+
+    <aside class="side-col">
+      <section class="card" aria-label="게임 방법">
+        <h3>📖 게임 방법</h3>
+        <p class="guide-line"><span class="tag">한 줄 요약</span>사다리를 타고 내려오는 ①~④번 말! 결승선에 먼저 닿는 말의 도착을 맞히면 돼요. 딱 10초면 끝나요.</p>
+        <ol class="how">
+          <li><span class="num">1</span><div><b>난이도와 답을 골라요.</b> 쉬움(좌/우) · 보통(좌/우 + 3줄/4줄) · 도전(1~4번 말) — 3줄/4줄은 우승마가 꺾은 가로줄 수예요.</div></li>
+          <li><span class="num">2</span><div><b>🏁 출발!을 누르면 10초 질주.</b> 말들이 사다리 가로줄을 만날 때마다 꺾어 타고 내려와요.</div></li>
+          <li><span class="num">3</span><div><b>맞히면 +P 적립!</b> 틀려도 차감은 0이에요. 부담 없이 신나게 즐겨요.</div></li>
+        </ol>
+      </section>
+
+      <section class="card" aria-label="포인트 안내">
+        <h3>💎 포인트 안내</h3>
+        <div class="pt-row" data-pt="easy"><div><div class="pt-name">쉬움</div><div class="pt-sub">좌 / 우 2택</div></div><div class="pt-val">+15P</div></div>
+        <div class="pt-row" data-pt="normal"><div><div class="pt-name">보통</div><div class="pt-sub">좌/우 + 3줄/4줄 조합</div></div><div class="pt-val">+30P</div></div>
+        <div class="pt-row" data-pt="hard"><div><div class="pt-name">도전</div><div class="pt-sub">1~4번 말 정확한 도착</div></div><div class="pt-val">+50P</div></div>
+        <div class="pt-rule">하루 최대 <b>150P</b> · 틀려도 차감 <b>0</b><br>현금 구매/환전 불가 · 적립 전용</div>
+        <div class="pt-note">※ 포인트 자동 적립은 2단계 연동 예정입니다.</div>
+      </section>
+
+      <section class="card" aria-label="최근 5판 기록">
+        <h3>🕒 최근 5판</h3>
+        <div class="h-list" id="historyList"></div>
+      </section>
+    </aside>
+  </main>
+
+  <p class="foot-note">※ 레드겜은 경주 사이 쉬는 시간에 가볍게 즐기는 무료 오락용 게임입니다. 게임에서 잃는 포인트는 0이며, 포인트는 현금 구매·환전 불가(적립 전용)입니다.</p>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     설정
+  ============================================================ */
+  const CFG = {
+    N_ROWS: 8,          // 사다리 가로줄 후보 줄 수
+    RUNG_TIME: 0.014,   // 가로줄 한 번 꺾는 데 드는 시간 비율 (세로 1 기준)
+    SPEED_VAR: 0.058,   // 말 컨디션(속도) 편차 ±5.8%
+    WOBBLE: 0.055,      // 중반 엎치락뒤치락 흔들림
+    SPREAD: 0.62,       // 1위~4위 결승 시간 차(초)
+    T_START: 1.0,       // 발주기 오픈 = 질주 시작
+    FIN_WIN: 9.30,      // 1위 결승선 통과 시각 (초)
+    RACE_END: 10.0,     // 카운트다운 끝 (초)
+    BANNER_AT: 9.60,    // 결승 배너 등장 (초)
+    DAILY_CAP: 150,
+  };
+
+  const DIFFS = {
+    easy: {
+      key: 'easy', name: '쉬움', sub: '좌 / 우 2택', pts: 15, cols: 2,
+      picks: [
+        { id: 'L', label: '좌', sub: '1·2번 게이트로 도착', icon: '◀' },
+        { id: 'R', label: '우', sub: '3·4번 게이트로 도착', icon: '▶' },
+      ],
+    },
+    normal: {
+      key: 'normal', name: '보통', sub: '좌/우 + 3줄/4줄', pts: 30, cols: 4,
+      picks: [
+        { id: 'L3', label: '좌 · 3줄', sub: '좌측 도착 · 3줄' },
+        { id: 'L4', label: '좌 · 4줄', sub: '좌측 도착 · 4줄' },
+        { id: 'R3', label: '우 · 3줄', sub: '우측 도착 · 3줄' },
+        { id: 'R4', label: '우 · 4줄', sub: '우측 도착 · 4줄' },
+      ],
+    },
+    hard: {
+      key: 'hard', name: '도전', sub: '1~4번 말 정확히', pts: 50, cols: 4,
+      picks: [
+        { id: 'H0', label: '1번 말', sub: '먼저 도착!', horse: 0 },
+        { id: 'H1', label: '2번 말', sub: '먼저 도착!', horse: 1 },
+        { id: 'H2', label: '3번 말', sub: '먼저 도착!', horse: 2 },
+        { id: 'H3', label: '4번 말', sub: '먼저 도착!', horse: 3 },
+      ],
+    },
+  };
+
+  // ① 화이트/다크 · ② 레드 · ③ 블루 · ④ 골드
+  const HORSES = [
+    { n: 1, silk: '#F8FAFC', silkText: '#1E3A8A', sleeve: '#1E3A8A', jacketLine: '#1E3A8A', helmet: '#1E3A8A', stripe: '#F8FAFC', badgeBg: '#1E3A8A', badgeFg: '#FFFFFF', gateBorder: { dark: '#F8FAFC', light: '#1E3A8A' }, trail: { dark: '#F1F5F9', light: '#1E3A8A' } },
+    { n: 2, silk: '#E11D48', silkText: '#FFFFFF', sleeve: '#9F1239', jacketLine: '#9F1239', helmet: '#E11D48', stripe: '#FFFFFF', badgeBg: '#FFFFFF', badgeFg: '#9F1239', gateBorder: { dark: '#FB7185', light: '#BE123C' }, trail: { dark: '#FB7185', light: '#BE123C' } },
+    { n: 3, silk: '#2563EB', silkText: '#FFFFFF', sleeve: '#1E3A8A', jacketLine: '#1E3A8A', helmet: '#2563EB', stripe: '#FFFFFF', badgeBg: '#FFFFFF', badgeFg: '#1D4ED8', gateBorder: { dark: '#60A5FA', light: '#1D4ED8' }, trail: { dark: '#60A5FA', light: '#1D4ED8' } },
+    { n: 4, silk: '#F5B942', silkText: '#1B1815', sleeve: '#B45309', jacketLine: '#B45309', helmet: '#F5B942', stripe: '#1B1815', badgeBg: '#1B1815', badgeFg: '#FCD34D', gateBorder: { dark: '#FCD34D', light: '#B45309' }, trail: { dark: '#FCD34D', light: '#B45309' } },
+  ];
+
+  const TAU = Math.PI * 2;
+  const PAL = {
+    dark: {
+      bgTop: '#141C2C', bgBot: '#0A0F18',
+      laneA: 'rgba(255,255,255,.022)', laneB: 'rgba(255,255,255,.055)',
+      laneLine: 'rgba(148,163,184,.15)',
+      railEdge: '#202B3D', rail: '#3D4C66', railHi: '#5F7395',
+      rungTop: '#F2C05C', rungMid: '#C98F2C', rungBot: '#87601A', rungCap: '#FCE3A8', rungShadow: 'rgba(0,0,0,.45)',
+      checkLight: '#F1F5F9', checkDark: '#0B0F17', checkEdge: 'rgba(245,185,66,.75)',
+      plateBg: '#182134', plateBorder: '#47556D', plateTxt: '#C2CEE0',
+      gateBg: 'rgba(255,255,255,.045)', gateFrame: '#3D4C66',
+      dust: 'rgba(228,216,192,.5)', dust2: 'rgba(228,216,192,.26)',
+      tape: '#E11D48', tapeHi: '#FFD5DC',
+      trailAlpha: 0.82,
+      rankBg: '#F5B942', rankTxt: '#1B1815', rankOtherBg: '#1D2739', rankOtherTxt: '#A9B7CC', rankOtherBorder: '#3B485E',
+      spurtLine: 'rgba(252,211,77,.55)',
+      winnerWash: 'rgba(245,185,66,.10)',
+      coat: '#8E5B36', coatHi: '#B67C4F', coatLine: '#281809', mane: '#2B1E15', hoof: '#17110D',
+      leaderGlow: 'rgba(0,0,0,.35)',
+    },
+    light: {
+      bgTop: '#FDFAF2', bgBot: '#F0E7D4',
+      laneA: 'rgba(27,24,21,.025)', laneB: 'rgba(27,24,21,.062)',
+      laneLine: 'rgba(27,24,21,.15)',
+      railEdge: '#A8976F', rail: '#CDBD98', railHi: '#E9DDC2',
+      rungTop: '#EFB64A', rungMid: '#CE8F27', rungBot: '#95610E', rungCap: '#F9DFA6', rungShadow: 'rgba(70,46,10,.25)',
+      checkLight: '#FFFDF8', checkDark: '#1B1815', checkEdge: 'rgba(180,83,9,.6)',
+      plateBg: '#FFFDF8', plateBorder: '#B9AC90', plateTxt: '#4A4338',
+      gateBg: 'rgba(27,24,21,.04)', gateFrame: '#B9AC90',
+      dust: 'rgba(120,95,60,.38)', dust2: 'rgba(120,95,60,.2)',
+      tape: '#BE123C', tapeHi: '#FFE4E8',
+      trailAlpha: 0.88,
+      rankBg: '#B45309', rankTxt: '#FFFFFF', rankOtherBg: '#FFFDF8', rankOtherTxt: '#5E574C', rankOtherBorder: '#C9BFA8',
+      spurtLine: 'rgba(190,18,60,.45)',
+      winnerWash: 'rgba(245,185,66,.18)',
+      coat: '#9B6A43', coatHi: '#C08A5C', coatLine: '#3F2817', mane: '#33241A', hoof: '#1E1712',
+      leaderGlow: 'rgba(60,40,10,.25)',
+    },
+  };
+
+  /* ============================================================
+     상태
+  ============================================================ */
+  const G = {
+    state: 'ready',      // ready | racing | result
+    diff: 'easy',
+    pick: null,
+    race: null,
+    raceStartMs: 0,
+    lastResult: null,
+    soundOn: true,
+    history: [],
+    confetti: null,
+    hintTimer: null,
+  };
+
+  /* ============================================================
+     난수 · 사다리 생성 · 경주 계산 (공정/결정적)
+  ============================================================ */
+  function freshSeed() {
+    try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] >>> 0; }
+    catch (e) { return (Math.random() * 0xFFFFFFFF) >>> 0; }
+  }
+  function makeRng(seed) {
+    let s = (seed >>> 0) || 0x9E3779B9;
+    return function () {
+      s = (s + 0x6D2B79F5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // 한 줄(행)에 놓을 수 있는 가로줄 조합: 없음 / 1-2 / 2-3 / 3-4 / (1-2 + 3-4)
+  // → 같은 줄에 이웃한 가로줄이 겹치지 않아 항상 1:1 순열이 보장됨
+  const PATTERNS = [[], [0], [1], [2], [0, 2]];
+  const WEIGHTS = [0.36, 0.17, 0.17, 0.17, 0.13];
+
+  function randomRows(rng) {
+    const rows = [];
+    for (let r = 0; r < CFG.N_ROWS; r++) {
+      const x = rng();
+      let acc = 0, chosen = PATTERNS[0];
+      for (let p = 0; p < PATTERNS.length; p++) {
+        acc += WEIGHTS[p];
+        if (x <= acc) { chosen = PATTERNS[p]; break; }
+      }
+      rows.push(chosen.slice());
+    }
+    return rows;
+  }
+
+  // 가로줄을 수학적으로 따라가 각 말의 도착 게이트(순열)와 꺾은 횟수(줄 수)를 계산
+  function analyzeRows(rows) {
+    const perm = [], ks = [], paths = [];
+    const n = rows.length;
+    for (let s = 0; s < 4; s++) {
+      let lane = s, k = 0, prevF = 0;
+      const segs = [];
+      for (let r = 0; r < n; r++) {
+        const pat = rows[r];
+        const f = (r + 1) / (n + 1);
+        let to = -1;
+        if (lane > 0 && pat.indexOf(lane - 1) >= 0) to = lane - 1;
+        else if (lane < 3 && pat.indexOf(lane) >= 0) to = lane + 1;
+        if (to >= 0) {
+          segs.push({ k: 'v', lane: lane, f0: prevF, f1: f });
+          segs.push({ k: 'r', r: r, from: lane, to: to, f: f });
+          lane = to; k++; prevF = f;
+        }
+      }
+      segs.push({ k: 'v', lane: lane, f0: prevF, f1: 1 });
+      perm.push(lane); ks.push(k); paths.push({ segs: segs });
+    }
+    return { perm: perm, ks: ks, paths: paths };
+  }
+
+  function progressAt(race, i, t) {
+    if (t <= CFG.T_START) return 0;
+    const dur = race.fin[i] - CFG.T_START;
+    const tau = (t - CFG.T_START) / dur;
+    if (tau >= 1) return 1;
+    if (tau <= 0) return 0;
+    return tau + race.wob[i] * Math.sin(Math.PI * tau);
+  }
+
+  function leadChangesOf(fin, wob) {
+    let leader = -1, changes = 0;
+    const steps = 72;
+    for (let s = 1; s < steps; s++) {
+      const t = 1.05 + (CFG.FIN_WIN - 0.03 - 1.05) * (s / steps);
+      let best = 0, bu = -1;
+      for (let i = 0; i < 4; i++) {
+        const tau = Math.min(1, Math.max(0, (t - CFG.T_START) / (fin[i] - CFG.T_START)));
+        const u = tau + wob[i] * Math.sin(Math.PI * tau);
+        if (u > bu) { bu = u; best = i; }
+      }
+      if (leader >= 0 && best !== leader) changes++;
+      leader = best;
+    }
+    return changes;
+  }
+
+  // 경주 하나 생성: 공정한 1:1 순열 + 3줄/4줄·좌/우·우승마 번호가 정확히 균형 잡히도록 목표값 검증
+  function generateRace(seed) {
+    const rng = makeRng(seed == null ? freshSeed() : seed);
+    let targetH = Math.floor(rng() * 4);
+    let targetK = rng() < 0.5 ? 3 : 4;
+    let targetSide = rng() < 0.5 ? 0 : 1;
+    for (let attempt = 0; attempt < 60000; attempt++) {
+      if (attempt > 0 && attempt % 15000 === 0) {
+        targetH = Math.floor(rng() * 4);
+        targetK = rng() < 0.5 ? 3 : 4;
+        targetSide = rng() < 0.5 ? 0 : 1;
+      }
+      const rows = randomRows(rng);
+      const an = analyzeRows(rows);
+      const tot = an.ks[0] + an.ks[1] + an.ks[2] + an.ks[3];
+      if (tot < 6 || tot > 13) continue;
+      const spd = [0, 0, 0, 0], wob = [0, 0, 0, 0], T = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) {
+        spd[i] = 1 + (rng() * 2 - 1) * CFG.SPEED_VAR;
+        wob[i] = (rng() * 2 - 1) * CFG.WOBBLE;
+        T[i] = (1 + CFG.RUNG_TIME * an.ks[i]) / spd[i];
+      }
+      const order = [0, 1, 2, 3].sort((a, b) => T[a] - T[b]);
+      const w = order[0];
+      const strict = attempt < 30000;
+      if (strict) {
+        if (w !== targetH) continue;
+        if (an.ks[w] !== targetK) continue;
+        if ((an.perm[w] >> 1) !== targetSide) continue;
+      } else {
+        if (!(an.ks[w] === 3 || an.ks[w] === 4)) continue;
+      }
+      const tmin = T[w], tmax = T[order[3]];
+      const fin = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) fin[i] = CFG.FIN_WIN + (tmax > tmin ? (T[i] - tmin) / (tmax - tmin) * CFG.SPREAD : 0);
+      if (leadChangesOf(fin, wob) < 2) continue;
+      return {
+        rows: rows, perm: an.perm, ks: an.ks, paths: an.paths,
+        spd: spd, wob: wob, T: T, fin: fin, order: order, winner: w,
+      };
+    }
+    // 안전망(사실상 도달하지 않음): 아무 유효 사다리나 사용
+    for (let guard = 0; guard < 500; guard++) {
+      const rows = randomRows(rng);
+      const an = analyzeRows(rows);
+      const tot = an.ks[0] + an.ks[1] + an.ks[2] + an.ks[3];
+      if (tot < 6 || tot > 13) continue;
+      const spd = [1, 1, 1, 1], wob = [0.02, -0.02, 0.02, -0.02], T = [0, 0, 0, 0], fin = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) T[i] = 1 + CFG.RUNG_TIME * an.ks[i] + (i * 0.01);
+      const order = [0, 1, 2, 3].sort((a, b) => T[a] - T[b]);
+      const w = order[0], tmin = T[w], tmax = T[order[3]];
+      for (let i = 0; i < 4; i++) fin[i] = CFG.FIN_WIN + (tmax > tmin ? (T[i] - tmin) / (tmax - tmin) * CFG.SPREAD : 0);
+      return { rows: rows, perm: an.perm, ks: an.ks, paths: an.paths, spd: spd, wob: wob, T: T, fin: fin, order: order, winner: w };
+    }
+    return null;
+  }
+
+  // 경로 위 위치 (u: 0~1 시간비례 진행률). x는 레인 좌표(0~3, 소수 가능), y는 세로 비율(0~1)
+  function pathPos(race, i, u) {
+    const segs = race.paths[i].segs;
+    const L = 1 + CFG.RUNG_TIME * race.ks[i];
+    let m = Math.max(0, Math.min(1, u)) * L;
+    for (let si = 0; si < segs.length; si++) {
+      const s = segs[si];
+      const len = s.k === 'v' ? (s.f1 - s.f0) : CFG.RUNG_TIME;
+      const last = si === segs.length - 1;
+      if (m <= len + 1e-12 || last) {
+        const f = len > 0 ? Math.max(0, Math.min(1, m / len)) : 1;
+        if (s.k === 'v') return { x: s.lane, y: s.f0 + (s.f1 - s.f0) * f, rung: 0, dir: 0, f: f };
+        return { x: s.from + (s.to - s.from) * f, y: s.f, rung: (f > 0.001 && f < 0.999) ? 1 : 0, dir: s.to > s.from ? 1 : -1, f: f };
+      }
+      m -= len;
+    }
+    return { x: race.perm[i], y: 1, rung: 0, dir: 0, f: 1 };
+  }
+
+  /* ============================================================
+     사운드 (Web Audio API — 외부 MP3 없음, 0~10초 크레센도)
+  ============================================================ */
+  function createAudioEngine() {
+    let ctx = null, master = null, scoreGain = null, noiseBuf = null, failed = false;
+    const MASTER_VOL = 0.88;
+
+    // 주어진 AudioContext에 그래프 연결 (실시간 · 오프라인 분석 공용)
+    function wire(c, masterVol) {
+      ctx = c;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -12; comp.knee.value = 18; comp.ratio.value = 3.5; comp.attack.value = 0.004; comp.release.value = 0.2;
+      master = ctx.createGain();
+      master.gain.value = masterVol;
+      // 소프트 리미터: 아주 큰 순간 피크만 부드럽게 눌러 찢어짐(클리핑) 원천 차단
+      const limiter = ctx.createWaveShaper();
+      const ln = 2049, lcurve = new Float32Array(ln);
+      for (let i = 0; i < ln; i++) {
+        const x = (i / (ln - 1)) * 2 - 1;
+        const ax = Math.abs(x);
+        let y;
+        if (ax <= 0.7) y = x;
+        else { const t = Math.min(1, (ax - 0.7) / 0.3); y = (x < 0 ? -1 : 1) * (0.7 + 0.23 * (1 - Math.pow(1 - t, 2))); }
+        lcurve[i] = y;
+      }
+      limiter.curve = lcurve;
+      try { limiter.oversample = '2x'; } catch (e) {}
+      master.connect(comp); comp.connect(limiter); limiter.connect(ctx.destination);
+      const len = Math.floor(ctx.sampleRate * 2);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    function init() {
+      if (ctx) return true;
+      if (failed) return false;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { failed = true; return false; }
+        wire(new AC(), G.soundOn ? MASTER_VOL : 0);
+        return true;
+      } catch (e) { failed = true; ctx = null; return false; }
+    }
+    function resume() { if (ctx && ctx.state === 'suspended') { try { ctx.resume().catch(() => {}); } catch (e) {} } }
+    function setOn(v) {
+      if (!master) return;
+      const t = ctx.currentTime;
+      try { master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(v ? MASTER_VOL : 0, t, 0.015); } catch (e) {}
+    }
+    function bus(pan) {
+      const target = scoreGain || master;
+      if (!target) return null;
+      if (pan && ctx.createStereoPanner) {
+        const p = ctx.createStereoPanner(); p.pan.value = pan; p.connect(target); return p;
+      }
+      return target;
+    }
+    function tone(t, o) {
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      osc.type = o.type || 'sawtooth';
+      osc.frequency.setValueAtTime(o.f, t);
+      if (o.f2) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.f2), t + o.dur);
+      if (o.det) osc.detune.value = o.det;
+      let node = osc;
+      if (o.lp) {
+        const flt = ctx.createBiquadFilter(); flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(o.lp, t);
+        if (o.lp2) flt.frequency.exponentialRampToValueAtTime(o.lp2, t + o.dur);
+        flt.Q.value = o.q == null ? 0.9 : o.q;
+        osc.connect(flt); node = flt;
+      }
+      const g = ctx.createGain();
+      const vol = Math.max(0.0002, o.vol);
+      const atk = Math.max(0.002, o.atk == null ? 0.008 : o.atk);
+      const rel = Math.max(0.01, o.rel == null ? Math.min(0.08, o.dur * 0.4) : o.rel);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + atk);
+      const holdEnd = Math.max(t + atk + 0.004, t + o.dur - rel);
+      g.gain.setValueAtTime(vol, holdEnd);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      node.connect(g);
+      const b = bus(o.pan); if (b) g.connect(b);
+      osc.start(t); osc.stop(t + o.dur + 0.05);
+    }
+    function noiz(t, o) {
+      if (!ctx) return;
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      const flt = ctx.createBiquadFilter(); flt.type = o.type || 'bandpass';
+      flt.frequency.setValueAtTime(o.f || 1200, t);
+      if (o.f2) flt.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur);
+      flt.Q.value = o.q == null ? 1 : o.q;
+      const g = ctx.createGain();
+      const atk = o.atk == null ? 0.004 : o.atk;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.vol), t + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      src.connect(flt); flt.connect(g);
+      const b = bus(o.pan); if (b) g.connect(b);
+      src.start(t, Math.random() * 1.2); src.stop(t + o.dur + 0.06);
+    }
+
+    function blip() {
+      if (!init()) return;
+      resume();
+      const t = ctx.currentTime + 0.01;
+      tone(t, { f: 880, type: 'triangle', dur: 0.09, vol: 0.11, atk: 0.004, rel: 0.05 });
+      tone(t + 0.07, { f: 1318.5, type: 'triangle', dur: 0.14, vol: 0.1, atk: 0.004, rel: 0.08 });
+    }
+
+    function playRace(hit) {
+      if (!init()) return;
+      resume();
+      const t0 = ctx.currentTime + 0.04;
+      // 이전 경주 테일은 부드럽게 끊는다
+      if (scoreGain) {
+        try { scoreGain.gain.cancelScheduledValues(ctx.currentTime); scoreGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.025); } catch (e) {}
+      }
+      scoreGain = ctx.createGain(); scoreGain.gain.value = 1; scoreGain.connect(master);
+      scheduleScore(t0, hit);
+    }
+
+    // 0~10초 전체 악보를 한 번에 예약 (시각 t0 기준 상대 시각)
+    function scheduleScore(t0, hit) {
+      const A = (t) => t0 + t;
+
+      const N = {
+        D2: 73.42, G2: 98.0, A2: 110.0, B2: 123.47,
+        D3: 146.83, E3: 164.81, Fs3: 185.0, G3: 196.0, A3: 220.0, B3: 246.94,
+        Cs4: 277.18, D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.0, A4: 440.0, B4: 493.88,
+        Cs5: 554.37, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.0, B5: 987.77,
+        Cs6: 1108.73, D6: 1174.66, E6: 1318.51, Fs6: 1479.98, G6: 1567.98, A6: 1760.0,
+        D7: 2349.32, Fs7: 2959.96, A7: 3520.0,
+      };
+      const CH = {
+        D:  { root: N.D2, tones: [N.D4, N.Fs4, N.A4], arp: [N.D4, N.Fs4, N.A4, N.D5] },
+        Bm: { root: N.B2, tones: [N.B3, N.D4, N.Fs4], arp: [N.B3, N.D4, N.Fs4, N.B4] },
+        G:  { root: N.G2, tones: [N.G3, N.B3, N.D4], arp: [N.G3, N.B3, N.D4, N.G4] },
+        A:  { root: N.A2, tones: [N.A3, N.Cs4, N.E4], arp: [N.A3, N.Cs4, N.E4, N.A4] },
+      };
+      const clop = (t, f, vol) => {
+        tone(A(t), { f: f, f2: f * 0.55, type: 'triangle', dur: 0.05, vol: vol, atk: 0.002, rel: 0.03 });
+        tone(A(t), { f: f * 2.02, f2: f * 1.1, type: 'square', dur: 0.022, vol: vol * 0.32, atk: 0.001, rel: 0.015, lp: 2600 });
+      };
+      const brass = (t, f, dur, vol, lp) => {
+        tone(A(t), { f: f, type: 'sawtooth', dur: dur, vol: vol, lp: lp || 2100, q: 1.2, atk: 0.014, rel: 0.05, det: -5 });
+        tone(A(t), { f: f / 2, type: 'sawtooth', dur: dur, vol: vol * 0.55, lp: 1250, q: 1.0, atk: 0.018, rel: 0.05, det: 5 });
+      };
+
+      /* ---------- 0.0 ~ 1.0s : 발주기 찰칵 → 팡파르 → 탕! ---------- */
+      noiz(0.00, { dur: 0.03, vol: 0.26, type: 'highpass', f: 2300, q: 0.8 });
+      noiz(0.06, { dur: 0.035, vol: 0.3, type: 'highpass', f: 1900, q: 0.8 });
+      tone(A(0.02), { f: 1568, f2: 1480, type: 'triangle', dur: 0.09, vol: 0.09 });
+      brass(0.14, N.A4, 0.14, 0.15);
+      brass(0.31, N.A4, 0.10, 0.15);
+      brass(0.44, N.D5, 0.24, 0.17);
+      brass(0.44, N.Fs4, 0.24, 0.075);
+      noiz(A(0.50), { dur: 0.42, vol: 0.11, type: 'bandpass', f: 150, f2: 230, q: 0.9, atk: 0.24 });
+      // 발주기 오픈 "탕!"
+      noiz(A(0.96), { dur: 0.30, vol: 0.46, type: 'bandpass', f: 950, f2: 300, q: 0.6 });
+      tone(A(0.96), { f: 165, f2: 42, type: 'sine', dur: 0.42, vol: 0.5, atk: 0.004, rel: 0.22 });
+      noiz(A(0.95), { dur: 0.5, vol: 0.12, type: 'highpass', f: 5000, q: 0.5, atk: 0.01 });
+
+      /* ---------- 1.0 ~ 7.0s : 질주 그루브 (140 BPM, 점점 고조) ---------- */
+      const B1 = 6 / 14; // 140 BPM
+      const prog1 = ['D', 'D', 'Bm', 'G', 'D', 'A', 'A'];
+      for (let bar = 0; bar < 7; bar++) {
+        const cb = CH[prog1[bar]];
+        for (let bi = 0; bi < 2; bi++) {
+          const bt = 1.0 + (bar * 2 + bi) * B1;
+          if (bt >= 6.999) break;
+          const inten = 0.8 + 0.34 * ((bt - 1) / 6);
+          // 말발굽 "타닥-타닥"
+          clop(bt, 185 * (0.94 + 0.1 * ((bt - 1) / 6)), 0.1 * inten);
+          clop(bt + 0.085, 170, 0.065 * inten);
+          clop(bt + 0.17, 165, 0.08 * inten);
+          // 펌핑 베이스
+          tone(A(bt), { f: cb.root, type: 'sawtooth', dur: B1 * 0.46, vol: 0.15 * inten, lp: 420, q: 1.6, atk: 0.006, rel: 0.05 });
+          tone(A(bt + 0.5 * B1), { f: cb.root * 1.5, type: 'sawtooth', dur: B1 * 0.42, vol: 0.095 * inten, lp: 430, q: 1.6, atk: 0.006, rel: 0.04 });
+          // 오프비트 브라스 스탭
+          for (let k = 0; k < 3; k++) tone(A(bt + 0.5 * B1), { f: cb.tones[k], type: 'sawtooth', dur: 0.09, vol: 0.05 * inten, lp: 2400, q: 0.9, atk: 0.005, rel: 0.04, det: (k - 1) * 6 });
+          // 셰이커 · 스네어
+          noiz(A(bt), { dur: 0.025, vol: 0.03 * inten, type: 'highpass', f: 7000, q: 0.6 });
+          noiz(A(bt + 0.5 * B1), { dur: 0.03, vol: 0.05 * inten, type: 'highpass', f: 6500, q: 0.6 });
+          if (bi === 1) noiz(A(bt), { dur: 0.085, vol: 0.145 * inten, type: 'bandpass', f: 1900, q: 0.7 });
+          // 3초부터 아르페지오 층 추가
+          if (bt >= 3.0) {
+            for (let q = 0; q < 4; q++) {
+              const at = bt + q * 0.25 * B1;
+              if (at >= 7.0) break;
+              tone(A(at), { f: cb.arp[q % 4], type: 'triangle', dur: 0.25 * B1 * 0.9, vol: 0.042 * inten, lp: 3200, atk: 0.003, rel: 0.03 });
+            }
+          }
+        }
+        // 3.5초 이후 멜로디 훅 (점점 올라가는 4음)
+        const hookAt = 1.0 + bar * 2 * B1;
+        const hooks = {
+          3: [[N.A4, 0.30], [N.Fs4, 0.18]],
+          4: [[N.A4, 0.20], [N.B4, 0.24]],
+          5: [[N.Cs5, 0.28], [N.A4, 0.20]],
+          6: [[N.B4, 0.20], [N.Cs5, 0.26]],
+        };
+        if (hooks[bar] && hookAt < 7.0) {
+          const hInten = 0.8 + 0.34 * ((hookAt - 1) / 6);
+          hooks[bar].forEach((hf, hi) => brass(hookAt + (hi ? 1.5 : 0) * B1, hf[0], hf[1], 0.075 * hInten, 2700));
+        }
+      }
+
+      /* ---------- 7.0 ~ 9.3s : 막판 스퍼트! (156.5 BPM · 상승 진행 · 스네어 롤) ---------- */
+      const B2 = 2.30 / 6; // 6박 = 2.30초 → 9.30초 정확히 도착
+      const prog2 = ['G', 'A', 'A'];
+      for (let bar = 0; bar < 3; bar++) {
+        const cb = CH[prog2[bar]];
+        for (let bi = 0; bi < 2; bi++) {
+          const bt = 7.0 + (bar * 2 + bi) * B2;
+          if (bt >= 9.299) break;
+          clop(bt, 238, 0.145);
+          clop(bt + 0.08, 220, 0.1);
+          clop(bt + 0.16, 212, 0.12);
+          tone(A(bt), { f: cb.root * 2, type: 'sawtooth', dur: B2 * 0.46, vol: 0.2, lp: 520, q: 1.6, atk: 0.005, rel: 0.04 });
+          tone(A(bt + 0.5 * B2), { f: cb.root * 2, type: 'sawtooth', dur: B2 * 0.42, vol: 0.155, lp: 520, q: 1.6, atk: 0.005, rel: 0.04 });
+          for (let k = 0; k < 3; k++) tone(A(bt + 0.5 * B2), { f: cb.tones[k] * 2, type: 'sawtooth', dur: 0.085, vol: 0.07, lp: 2900, q: 0.9, atk: 0.004, rel: 0.03, det: (k - 1) * 6 });
+          for (let h = 0; h < 4; h++) noiz(A(bt + h * 0.25 * B2), { dur: 0.022, vol: h % 2 ? 0.06 : 0.04, type: 'highpass', f: 7000, q: 0.6 });
+          if (bi === 1) noiz(A(bt), { dur: 0.08, vol: 0.2, type: 'bandpass', f: 2000, q: 0.7 });
+          for (let q = 0; q < 4; q++) {
+            const at = bt + q * 0.25 * B2;
+            if (at < 9.28) tone(A(at), { f: cb.arp[q % 4] * 2, type: 'triangle', dur: 0.25 * B2 * 0.85, vol: 0.066, lp: 3600, atk: 0.003, rel: 0.02 });
+          }
+        }
+      }
+      // 스퍼트 상승 멜로디
+      const m2 = [
+        [7.00, N.G4, 0.15], [7.19, N.B4, 0.15], [7.38, N.D5, 0.15], [7.57, N.G5, 0.20],
+        [7.77, N.A4, 0.12], [7.87, N.Cs5, 0.12], [7.97, N.E5, 0.12], [8.06, N.A5, 0.22],
+        [8.30, N.A5, 0.12], [8.42, N.Cs6, 0.12],
+      ];
+      m2.forEach((m) => brass(m[0], m[1], m[2], 0.13, 3000));
+      // 스네어 롤 (점점 촘촘·커지게)
+      for (let t = 8.15, gap = 0.115; t < 9.28; ) {
+        const p = (t - 8.15) / (9.30 - 8.15);
+        noiz(A(t), { dur: 0.05, vol: 0.065 + 0.27 * p, type: 'bandpass', f: 2300 + 700 * p, q: 0.7 });
+        gap = 0.115 - 0.062 * p;
+        t += gap;
+      }
+      // 심벌 스웰
+      noiz(A(8.30), { dur: 1.0, vol: 0.22, type: 'highpass', f: 5200, q: 0.5, atk: 0.85 });
+      // 마지막 상승 런
+      [N.A4, N.Cs5, N.E5, N.A5, N.Cs6, N.E6].forEach((f, i) => {
+        tone(A(8.72 + i * 0.095), { f: f, type: 'sawtooth', dur: 0.10, vol: 0.1 + i * 0.014, lp: 3200, q: 1.1, atk: 0.006, rel: 0.03 });
+      });
+
+      /* ---------- 9.30s : 팡! 결승 + 결과 팡파르 ---------- */
+      const TF = CFG.FIN_WIN;
+      noiz(A(TF), { dur: 1.5, vol: 0.26, type: 'highpass', f: 4200, q: 0.5, atk: 0.004 });
+      noiz(A(TF), { dur: 0.16, vol: 0.18, type: 'bandpass', f: 2600, q: 0.6 });
+      tone(A(TF), { f: 150, f2: 42, type: 'sine', dur: 0.5, vol: 0.42, atk: 0.004, rel: 0.3 });
+      [N.D6, N.A6, N.D7, N.Fs7].forEach((f, i) => tone(A(TF + i * 0.015), { f: f, type: 'triangle', dur: 1.1 - i * 0.18, vol: 0.07 - i * 0.012, atk: 0.002, rel: 0.4 }));
+      [N.D4, N.Fs4, N.A4, N.D5].forEach((f) => tone(A(TF), { f: f, type: 'sawtooth', dur: 0.5, vol: 0.06, lp: 2800, q: 1.0, atk: 0.008, rel: 0.25 }));
+
+      if (hit) {
+        // WIN 팡파르 — 밝은 장조 브라스 + 반짝임
+        const fan = (t, f, d, v) => {
+          tone(A(t), { f: f, type: 'sawtooth', dur: d, vol: v, lp: 3200, q: 1.1, atk: 0.012, rel: 0.05 });
+          tone(A(t), { f: f / 2, type: 'sawtooth', dur: d, vol: v * 0.5, lp: 1800, q: 1.0, atk: 0.012, rel: 0.05 });
+        };
+        fan(9.44, N.D5, 0.12, 0.17); fan(9.56, N.D5, 0.085, 0.16); fan(9.65, N.Fs5, 0.12, 0.175);
+        fan(9.77, N.A5, 0.12, 0.185); fan(9.89, N.A5, 0.085, 0.17);
+        fan(9.98, N.D6, 0.62, 0.195); fan(9.98, N.Fs5, 0.62, 0.075); fan(9.98, N.A5, 0.62, 0.075);
+        [N.D6, N.Fs6, N.A6, N.D7, N.Fs7, N.A7].forEach((f, i) => tone(A(9.98 + i * 0.07), { f: f, type: 'sine', dur: 0.38, vol: 0.07, atk: 0.002, rel: 0.2 }));
+        for (let i = 0; i < 8; i++) noiz(A(10.0 + i * 0.07), { dur: 0.03, vol: 0.045, type: 'highpass', f: 7500, q: 0.6 });
+      } else {
+        // 아쉬움 — 자극 없이 따뜻한 호른 두 음 + 은은한 차임
+        const horn = (t, f, d, v) => {
+          tone(A(t), { f: f, type: 'triangle', dur: d, vol: v, lp: 1000, q: 0.6, atk: 0.07, rel: 0.26 });
+          tone(A(t), { f: f, type: 'sine', dur: d, vol: v * 0.6, atk: 0.06, rel: 0.26 });
+        };
+        horn(9.42, N.Fs4, 0.42, 0.12); horn(9.88, N.A4, 0.74, 0.12);
+        tone(A(9.88), { f: N.A3, type: 'sine', dur: 0.74, vol: 0.07, atk: 0.06, rel: 0.3 });
+        tone(A(10.25), { f: N.D6, type: 'sine', dur: 0.5, vol: 0.045, atk: 0.003, rel: 0.3 });
+        tone(A(10.42), { f: N.A6, type: 'sine', dur: 0.5, vol: 0.035, atk: 0.003, rel: 0.3 });
+        noiz(A(9.30), { dur: 0.9, vol: 0.04, type: 'highpass', f: 5000, q: 0.5 });
+      }
+    }
+
+    return {
+      init, resume, setOn, blip, playRace, scheduleScore, wire, isOn: () => G.soundOn,
+      info: () => (ctx ? { state: ctx.state, master: master ? master.gain.value : null, time: ctx.currentTime, hasScore: !!scoreGain } : null),
+    };
+  }
+  const Sound = createAudioEngine();
+
+  // 오프라인 렌더로 0~10초 음악 전개(초당 RMS·피크)를 수치로 확인하는 검증 도구
+  async function analyzeScoreOffline(hit) {
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) return null;
+    const sr = 44100, dur = 12.5;
+    const off = new OAC(2, Math.ceil(sr * dur), sr);
+    const eng = createAudioEngine();
+    eng.wire(off, 0.88);
+    eng.scheduleScore(0.05, !!hit);
+    const buf = await off.startRendering();
+    const L = buf.getChannelData(0), R2 = buf.getChannelData(1);
+    const perSec = [];
+    let peak = 0, peakAt = 0;
+    for (let i = 0; i < L.length; i++) {
+      const m = Math.max(Math.abs(L[i]), Math.abs(R2[i]));
+      if (m > peak) { peak = m; peakAt = i / sr; }
+    }
+    for (let s = 0; s < Math.floor(dur); s++) {
+      let sum = 0, n = 0;
+      for (let i = s * sr; i < (s + 1) * sr; i++) {
+        const a = L[i], b = R2[i];
+        sum += a * a + b * b; n += 2;
+      }
+      perSec.push(+Math.sqrt(sum / n).toFixed(4));
+    }
+    return { hit: !!hit, peak: +peak.toFixed(3), peakAt: +peakAt.toFixed(2), perSec: perSec };
+  }
+
+  /* ============================================================
+     DOM
+  ============================================================ */
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('raceCanvas');
+  const ctx = canvas.getContext('2d');
+  const stageCard = $('stageCard');
+  const diffSeg = $('diffSeg');
+  const pickRow = $('pickRow');
+  const pickGrid = $('pickGrid');
+  const hudStatus = $('hudStatus');
+  const hudFill = $('hudFill');
+  const hudTime = $('hudTime');
+  const startBtn = $('startBtn');
+  const startBtnTxt = $('startBtnTxt');
+  const startBtnPts = $('startBtnPts');
+  const finishBanner = $('finishBanner');
+  const fbNum = $('fbNum');
+  const fbTitle = $('fbTitle');
+  const fbSub = $('fbSub');
+  const fbVerdict = $('fbVerdict');
+  const fbOrder = $('fbOrder');
+  const fbPick = $('fbPick');
+  const fbAgain = $('fbAgain');
+  const soundBtn = $('soundBtn');
+  const soundIco = $('soundIco');
+  const soundTxt = $('soundTxt');
+  const themeBtn = $('themeBtn');
+  const themeIco = $('themeIco');
+  const themeTxt = $('themeTxt');
+  const historyList = $('historyList');
+  const canvasBox = $('canvasBox');
+
+  function themeName() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  /* ============================================================
+     캔버스 레이아웃
+  ============================================================ */
+  let W = 0, H = 0, dpr = 1, lay = null;
+
+  function computeLayout() {
+    const rect = canvas.getBoundingClientRect();
+    W = Math.max(280, Math.round(rect.width));
+    H = Math.max(300, Math.round(rect.height));
+    dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+
+    const padX = Math.max(12, Math.round(W * 0.045));
+    const laneW = (W - padX * 2) / 4;
+    const xc = [0, 1, 2, 3].map((j) => padX + laneW * (j + 0.5));
+    const sp = Math.max(0.84, Math.min(1.28, laneW / 104));
+    const gateTop = 4;
+    const gateH = Math.max(56, Math.min(76, Math.round(H * 0.155)));
+    const gateBottom = gateTop + gateH;
+    const finH = Math.max(46, Math.min(60, Math.round(H * 0.115)));
+    const yFinish = H - finH;
+    const checkSq = Math.max(6, Math.round(Math.min(10, finH * 0.19)));
+    const checkH = checkSq * 2;
+    const gateCenterY = gateTop + gateH * 0.5 + 3;
+    const ay0 = gateCenterY + 6;
+    const ay1 = yFinish - 36 * sp - 2;
+    const rowY = [];
+    for (let r = 0; r < CFG.N_ROWS; r++) rowY.push(ay0 + (ay1 - ay0) * ((r + 1) / (CFG.N_ROWS + 1)));
+
+    lay = {
+      padX, laneW, xc, gateTop, gateH, gateBottom, finH, yFinish, checkSq, checkH,
+      gateCenterY, ay0, ay1, rowY, sp,
+      plateY: yFinish + checkH + (H - (yFinish + checkH)) / 2 - 1,
+      plateR: Math.max(11, Math.min(17, Math.min((H - (yFinish + checkH)) / 2 - 2, laneW * 0.17))),
+    };
+  }
+  const xOf = (laneF) => lay.xc[0] + laneF * lay.laneW;
+  const yOf = (frac) => lay.ay0 + frac * (lay.ay1 - lay.ay0);
+
+  /* ============================================================
+     캔버스 그리기
+  ============================================================ */
+  function rr(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function hash01(n) {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function drawRungs(P, race, t) {
+    const h = Math.max(8, Math.min(12, lay.laneW * 0.085));
+    for (let r = 0; r < race.rows.length; r++) {
+      const edges = race.rows[r];
+      const y = lay.rowY[r];
+      for (let e = 0; e < edges.length; e++) {
+        const ei = edges[e];
+        const x = lay.xc[ei];
+        const w = lay.laneW;
+        // 그림자
+        ctx.fillStyle = P.rungShadow;
+        rr(x - h * 0.2 + 1, y - h / 2 + 3, w + h * 0.4, h, h / 2); ctx.fill();
+        // 몸통 그라데이션
+        const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2);
+        g.addColorStop(0, P.rungTop); g.addColorStop(0.55, P.rungMid); g.addColorStop(1, P.rungBot);
+        ctx.fillStyle = g;
+        rr(x - h * 0.2, y - h / 2, w + h * 0.4, h, h / 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,.30)'; ctx.lineWidth = 1.2;
+        rr(x - h * 0.2, y - h / 2, w + h * 0.4, h, h / 2); ctx.stroke();
+        // 윗면 하이라이트
+        ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(x + h * 0.6, y - h / 2 + 2.2); ctx.lineTo(x + w - h * 0.6, y - h / 2 + 2.2); ctx.stroke();
+        // 양끝 볼트
+        ctx.fillStyle = P.rungCap;
+        ctx.beginPath(); ctx.arc(x + h * 0.42, y, h * 0.2, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + w - h * 0.42, y, h * 0.2, 0, TAU); ctx.fill();
+      }
+    }
+  }
+
+  function drawGates(P, race, t) {
+    const sp = lay.sp;
+    for (let j = 0; j < 4; j++) {
+      const H0 = HORSES[j];
+      const bx = lay.xc[j] - lay.laneW / 2 + 6;
+      const bw = lay.laneW - 12;
+      const by = lay.gateTop + 2;
+      const bh = lay.gateBottom - lay.gateTop - 2;
+      const border = H0.gateBorder[themeName()];
+      // 박스
+      ctx.fillStyle = P.gateBg;
+      rr(bx, by, bw, bh, 10); ctx.fill();
+      ctx.strokeStyle = border; ctx.lineWidth = 2.5;
+      rr(bx, by, bw, bh, 10); ctx.stroke();
+      // 번호 워터마크
+      ctx.save();
+      ctx.globalAlpha = 0.26;
+      ctx.fillStyle = border;
+      ctx.font = '900 ' + Math.round(bh * 0.84) + 'px "Pretendard Variable", Pretendard, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(H0.n), lay.xc[j], layerGateTextY(by, bh));
+      ctx.restore();
+      // 문짝 (발주기)
+      let doorOpen = 0;
+      if (t != null) doorOpen = Math.max(0, Math.min(1, (t - 0.93) / 0.16));
+      if (doorOpen < 1) {
+        const dy = lay.gateBottom - 10 - doorOpen * 30;
+        ctx.save();
+        ctx.globalAlpha = 1 - doorOpen * 0.9;
+        ctx.fillStyle = border;
+        rr(bx + 4, dy, bw - 8, 8, 4); ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,.25)';
+        rr(bx + 4, dy + 5, bw - 8, 3, 1.5); ctx.fill();
+        ctx.restore();
+      }
+      // 문 열림 번쩍임
+      if (t != null && t > 0.95 && t < 1.22) {
+        const f = 1 - (t - 0.95) / 0.27;
+        ctx.save();
+        ctx.globalAlpha = f * 0.5;
+        ctx.fillStyle = '#FFFFFF';
+        rr(bx + 2, lay.gateBottom - 12, bw - 4, 9, 4); ctx.fill();
+        ctx.restore();
+      }
+    }
+    // 발주기 상단 기둥
+    ctx.fillStyle = P.gateFrame;
+    rr(lay.padX + 2, 1, W - lay.padX * 2 - 4, 5, 2.5); ctx.fill();
+  }
+  function layerGateTextY(by, bh) { return by + bh * 0.46; }
+
+  function drawFinish(P, race, t) {
+    // 체커무늬 결승선
+    const sq = lay.checkSq;
+    const y0 = lay.yFinish;
+    const cols = Math.ceil(W / sq);
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < cols; c++) {
+        const dark = ((r + c) & 1) === 0;
+        ctx.fillStyle = dark ? P.checkDark : P.checkLight;
+        ctx.fillRect(c * sq, y0 + r * sq, sq, sq);
+      }
+    }
+    // 결승선 윗 테두리
+    ctx.fillStyle = P.checkEdge;
+    ctx.fillRect(0, y0 - 2, W, 2);
+
+    // 도착 게이트 번호판
+    const py = lay.plateY, pr = lay.plateR;
+    let arrived = null;
+    const done = t != null && t >= CFG.FIN_WIN;
+    if (done) {
+      arrived = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) arrived[race.perm[i]] = i;
+    }
+    for (let g = 0; g < 4; g++) {
+      const gx = lay.xc[g];
+      if (done) {
+        const hi = arrived[g];
+        const HG = HORSES[hi];
+        const isWin = hi === race.winner;
+        ctx.beginPath(); ctx.arc(gx, py, pr, 0, TAU);
+        ctx.fillStyle = isWin ? P.rankBg : P.plateBg; ctx.fill();
+        ctx.strokeStyle = isWin ? P.rankBg : HG.gateBorder[themeName()];
+        ctx.lineWidth = isWin ? 2.6 : 3;
+        ctx.stroke();
+        ctx.fillStyle = isWin ? P.rankTxt : HG.gateBorder[themeName()];
+        ctx.font = '900 ' + Math.round(pr * 1.05) + 'px "Pretendard Variable", Pretendard, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(HG.n), gx, py + 1);
+      } else {
+        ctx.beginPath(); ctx.arc(gx, py, pr, 0, TAU);
+        ctx.fillStyle = P.plateBg; ctx.fill();
+        ctx.strokeStyle = P.plateBorder; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.fillStyle = P.plateTxt;
+        ctx.font = '900 ' + Math.round(pr * 1.02) + 'px "Pretendard Variable", Pretendard, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(g + 1), gx, py + 1);
+      }
+    }
+
+    // 결승 테이프
+    const tapeY = lay.yFinish - 3;
+    const xL = lay.padX + 1, xR = W - lay.padX - 1;
+    const snapDt = t != null ? t - CFG.FIN_WIN : -1;
+    if (snapDt < 0) {
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = P.tape; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(xL, tapeY); ctx.lineTo(xR, tapeY); ctx.stroke();
+      ctx.strokeStyle = P.tapeHi; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(xL, tapeY); ctx.lineTo(xR, tapeY); ctx.stroke();
+      // 양끝 기둥
+      ctx.fillStyle = P.rungMid;
+      ctx.beginPath(); ctx.arc(xL, tapeY, 4.2, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(xR, tapeY, 4.2, 0, TAU); ctx.fill();
+    } else {
+      const e = 1 - Math.pow(1 - Math.min(1, snapDt / 0.55), 3);
+      const xw = lay.xc[race.perm[race.winner]];
+      const droop = 30 * e, tipOut = 14 * e;
+      ctx.lineCap = 'round';
+      // 왼쪽 반쪽
+      ctx.strokeStyle = P.tape; ctx.lineWidth = 5.5;
+      ctx.beginPath(); ctx.moveTo(xL, tapeY);
+      ctx.quadraticCurveTo((xL + xw) / 2, tapeY + droop * 0.35, xw - tipOut, tapeY + droop); ctx.stroke();
+      // 오른쪽 반쪽
+      ctx.beginPath(); ctx.moveTo(xR, tapeY);
+      ctx.quadraticCurveTo((xR + xw) / 2, tapeY + droop * 0.35, xw + tipOut, tapeY + droop); ctx.stroke();
+      ctx.strokeStyle = P.tapeHi; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(xL, tapeY);
+      ctx.quadraticCurveTo((xL + xw) / 2, tapeY + droop * 0.35, xw - tipOut, tapeY + droop); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xR, tapeY);
+      ctx.quadraticCurveTo((xR + xw) / 2, tapeY + droop * 0.35, xw + tipOut, tapeY + droop); ctx.stroke();
+      // 기둥
+      ctx.fillStyle = P.rungMid;
+      ctx.beginPath(); ctx.arc(xL, tapeY, 4.2, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(xR, tapeY, 4.2, 0, TAU); ctx.fill();
+      // 끊긴 순간의 작은 파편
+      if (snapDt < 0.4) {
+        ctx.fillStyle = P.tape;
+        for (let k = 0; k < 4; k++) {
+          const h = hash01(k * 31 + 7);
+          const dx = (h - 0.5) * 120 * snapDt;
+          const dy = -70 * snapDt + 260 * snapDt * snapDt + (k - 1.5) * 4;
+          ctx.save(); ctx.globalAlpha = Math.max(0, 1 - snapDt / 0.4);
+          ctx.translate(xw + dx, tapeY + dy); ctx.rotate(h * 6 + snapDt * 9);
+          ctx.fillRect(-4, -2, 8, 4); ctx.restore();
+        }
+      }
+    }
+  }
+
+  function drawTrail(P, race, i, u) {
+    if (u <= 0.001) return;
+    const segs = race.paths[i].segs;
+    const L = 1 + CFG.RUNG_TIME * race.ks[i];
+    let m = Math.max(0, Math.min(1, u)) * L;
+    const pts = [[lay.xc[i], lay.ay0]];
+    for (let si = 0; si < segs.length; si++) {
+      if (m <= 0) break;
+      const s = segs[si];
+      const len = s.k === 'v' ? (s.f1 - s.f0) : CFG.RUNG_TIME;
+      const f = Math.min(1, m / len);
+      if (s.k === 'v') pts.push([lay.xc[s.lane], yOf(s.f0 + (s.f1 - s.f0) * f)]);
+      else pts.push([xOf(s.from + (s.to - s.from) * f), yOf(s.f)]);
+      if (m < len) break;
+      m -= len;
+    }
+    if (pts.length < 2) return;
+    const th = themeName();
+    ctx.save();
+    ctx.globalAlpha = P.trailAlpha;
+    ctx.strokeStyle = HORSES[i].trail[th];
+    ctx.lineWidth = Math.max(3.2, lay.laneW * 0.028);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHorse(cx, cy, i, sp, tilt, phase, moving) {
+    const th = themeName();
+    const P = PAL[th];
+    const HO = HORSES[i];
+    const p = ((phase % 1) + 1) % 1;
+    const s1 = moving ? Math.sin(TAU * p) : 0;
+    const s2 = moving ? Math.sin(TAU * p + Math.PI) : 0;
+    const s3 = moving ? Math.sin(TAU * p + Math.PI * 0.5) : 0;
+    const s4 = moving ? Math.sin(TAU * p + Math.PI * 1.5) : 0;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(sp, sp);
+    if (tilt) ctx.rotate(tilt);
+
+    // 바닥 그림자
+    ctx.fillStyle = P.leaderGlow;
+    ctx.beginPath(); ctx.ellipse(0, 29, 18, 5, 0, 0, TAU); ctx.fill();
+
+    const leg = (hx, hy, fx, fy, w) => {
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = P.coatLine; ctx.lineWidth = w + 2.2;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(fx, fy); ctx.stroke();
+      ctx.strokeStyle = P.coat; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(fx, fy); ctx.stroke();
+      ctx.fillStyle = P.hoof;
+      ctx.beginPath(); ctx.arc(fx, fy, w * 0.62, 0, TAU); ctx.fill();
+    };
+    // 뒷다리 (엉덩이 뒤)
+    leg(-10.5, 9, -13.5 - 2.2 * s1, 22.5 + 4.2 * s1, 5.2);
+    leg(10.5, 9, 13.5 + 2.2 * s2, 22.5 + 4.2 * s2, 5.2);
+    // 앞다리 (앞으로 뻗으며 질주)
+    leg(-9.5, 18, -11.5 - 1.8 * s3, 31.5 + 4.6 * s3, 4.8);
+    leg(9.5, 18, 11.5 + 1.8 * s4, 31.5 + 4.6 * s4, 4.8);
+
+    // 꼬리
+    const sway = Math.sin(TAU * (p * 0.8) + i) * (moving ? 4.5 : 1.5);
+    ctx.strokeStyle = P.mane; ctx.lineCap = 'round';
+    for (let k = -1; k <= 1; k++) {
+      ctx.lineWidth = k === 0 ? 4 : 3;
+      ctx.beginPath();
+      ctx.moveTo(k * 2.4, -8);
+      ctx.quadraticCurveTo(k * 5 + sway * 0.5, -20, k * 3.5 + sway, -31 + Math.abs(k) * 2);
+      ctx.stroke();
+    }
+
+    // 엉덩이 + 어깨
+    ctx.strokeStyle = P.coatLine; ctx.lineWidth = 1.8;
+    ctx.fillStyle = P.coat;
+    ctx.beginPath(); ctx.ellipse(0, 3.5, 15.5, 13.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 13.5, 12.5, 9.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.save();
+    ctx.globalAlpha = 0.5; ctx.fillStyle = P.coatHi;
+    ctx.beginPath(); ctx.ellipse(-4.5, -1.5, 6.5, 4.5, -0.5, 0, TAU); ctx.fill();
+    ctx.restore();
+
+    // 안장천 (말 색 띠)
+    ctx.fillStyle = HO.silk;
+    rr(-12.5, 3, 25, 12, 4); ctx.fill();
+    ctx.strokeStyle = HO.stripe; ctx.lineWidth = 1.4;
+    rr(-12.5, 3, 25, 12, 4); ctx.stroke();
+
+    // 목 + 머리 (아래쪽 = 앞)
+    ctx.fillStyle = P.coat; ctx.strokeStyle = P.coatLine; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(0, 19.5, 6.6, 8.6, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-5.6, 22); ctx.lineTo(-4.6, 16.6); ctx.lineTo(-1.6, 20.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(5.6, 22); ctx.lineTo(4.6, 16.6); ctx.lineTo(1.6, 20.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 28, 5.4, 7.4, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.beginPath(); ctx.ellipse(0, 27.5, 1.5, 5.4, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = P.mane;
+    ctx.beginPath(); ctx.ellipse(0, 17.2, 4.2, 2.2, 0, 0, TAU); ctx.fill();
+
+    // 기수 몸통
+    ctx.fillStyle = HO.silk; ctx.strokeStyle = HO.jacketLine; ctx.lineWidth = 1.8;
+    rr(-9.5, -8.5, 19, 20, 6); ctx.fill(); ctx.stroke();
+    // 양팔
+    ctx.strokeStyle = HO.sleeve; ctx.lineWidth = 4.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-8, -1); ctx.lineTo(-6.2, 10.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(8, -1); ctx.lineTo(6.2, 10.5); ctx.stroke();
+    // 등번호
+    ctx.fillStyle = HO.badgeBg; rr(-7.6, -5.8, 15.2, 15.2, 3.5); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1; rr(-7.6, -5.8, 15.2, 15.2, 3.5); ctx.stroke();
+    ctx.fillStyle = HO.badgeFg;
+    ctx.font = '900 11.5px "Pretendard Variable", Pretendard, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(HO.n), 0, 2.0);
+    // 헬멧
+    ctx.fillStyle = HO.helmet; ctx.strokeStyle = HO.jacketLine; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, -12, 7.4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = HO.stripe; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(-3.6, -16.8); ctx.lineTo(3.6, -7.2); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawChip(cx, cy, text, isGold, P) {
+    ctx.save();
+    ctx.font = '900 12px "Pretendard Variable", Pretendard, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(text).width + 16, h = 21;
+    ctx.fillStyle = isGold ? P.rankBg : P.rankOtherBg;
+    rr(cx - w / 2, cy - h / 2, w, h, 10.5); ctx.fill();
+    ctx.strokeStyle = isGold ? 'rgba(0,0,0,.25)' : P.rankOtherBorder; ctx.lineWidth = isGold ? 1.5 : 1.5;
+    rr(cx - w / 2, cy - h / 2, w, h, 10.5); ctx.stroke();
+    ctx.fillStyle = isGold ? P.rankTxt : P.rankOtherTxt;
+    ctx.fillText(text, cx, cy + 0.5);
+    ctx.restore();
+  }
+
+  function drawConfetti(P, race, t) {
+    if (!G.confetti || t == null) return;
+    for (let k = 0; k < G.confetti.length; k++) {
+      const c = G.confetti[k];
+      const tt = t - c.delay;
+      if (tt < 0 || tt > c.life) continue;
+      const x = c.x0 + c.vx * tt;
+      const y = c.y0 + c.vy * tt + 0.5 * c.g * tt * tt;
+      const a = tt > c.life - 0.3 ? Math.max(0, (c.life - tt) / 0.3) : 1;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.translate(x, y);
+      ctx.rotate(c.rot0 + c.vr * tt);
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h * (0.55 + 0.45 * Math.abs(Math.sin(tt * 9 + c.rot0))));
+      ctx.restore();
+    }
+  }
+
+  function drawCallout(P, text, t, t0, dur, bg, fg) {
+    const dt = t - t0;
+    if (dt < 0 || dt > dur) return;
+    let sc;
+    if (dt < 0.17) sc = 0.68 + 0.42 * (dt / 0.17);
+    else if (dt < 0.25) sc = 1.10 - 0.10 * ((dt - 0.17) / 0.08);
+    else sc = 1;
+    const alpha = dt > dur - 0.2 ? Math.max(0, (dur - dt) / 0.2) : 1;
+    const cy = lay.gateBottom + (lay.yFinish - lay.gateBottom) * 0.4;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(W / 2, cy);
+    ctx.scale(sc, sc);
+    ctx.font = '900 ' + Math.round(Math.min(34, lay.laneW * 0.24)) + 'px "Pretendard Variable", Pretendard, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 46, ph = 52;
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    rr(-pw / 2 + 1, -ph / 2 + 4, pw, ph, 14); ctx.fill();
+    ctx.fillStyle = bg;
+    rr(-pw / 2, -ph / 2, pw, ph, 14); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = 2;
+    rr(-pw / 2, -ph / 2, pw, ph, 14); ctx.stroke();
+    ctx.fillStyle = fg;
+    ctx.fillText(text, 0, 2);
+    ctx.restore();
+  }
+
+  function gallopPhase(i, t) {
+    const f0 = 2.9, f1 = 3.55; // Hz: 보통 질주 → 스퍼트
+    const t1 = 7.0;
+    if (t < t1) return (t - CFG.T_START) * f0 + i * 0.23;
+    return (t1 - CFG.T_START) * f0 + (t - t1) * f1 + i * 0.23;
+  }
+
+  function render(now) {
+    if (!lay) return;
+    const th = themeName();
+    const P = PAL[th];
+    const race = G.race;
+    if (!race) return;
+    const racing = G.state === 'racing' || G.state === 'result';
+    let t = racing ? (now - G.raceStartMs) / 1000 : null;
+    if (t != null) { t = Math.max(0, t); if (t > 13.5) t = 13.5; }
+    const sp = lay.sp;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // 1) 배경
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, P.bgTop); bg.addColorStop(1, P.bgBot);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // 2) 레인 밴드
+    for (let j = 0; j < 4; j++) {
+      ctx.fillStyle = j % 2 ? P.laneA : P.laneB;
+      ctx.fillRect(lay.xc[j] - lay.laneW / 2, lay.gateBottom, lay.laneW, lay.yFinish - lay.gateBottom);
+    }
+    // 우승 레인 강조 (결승 후)
+    if (t != null && t >= CFG.FIN_WIN) {
+      const wg = race.perm[race.winner];
+      ctx.fillStyle = P.winnerWash;
+      ctx.fillRect(lay.xc[wg] - lay.laneW / 2, lay.gateBottom, lay.laneW, lay.yFinish - lay.gateBottom);
+    }
+    // 레인 구분선
+    ctx.strokeStyle = P.laneLine; ctx.lineWidth = 1.5;
+    for (let k = 1; k < 4; k++) {
+      const x = lay.padX + lay.laneW * k;
+      ctx.beginPath(); ctx.moveTo(x, lay.gateBottom); ctx.lineTo(x, lay.yFinish); ctx.stroke();
+    }
+
+    // 3) 세로 레일
+    ctx.lineCap = 'round';
+    for (let j = 0; j < 4; j++) {
+      ctx.strokeStyle = P.railEdge; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(lay.xc[j], lay.gateBottom + 2); ctx.lineTo(lay.xc[j], lay.yFinish - 1); ctx.stroke();
+      ctx.strokeStyle = P.rail; ctx.lineWidth = 4.2;
+      ctx.beginPath(); ctx.moveTo(lay.xc[j], lay.gateBottom + 2); ctx.lineTo(lay.xc[j], lay.yFinish - 1); ctx.stroke();
+      ctx.strokeStyle = P.railHi; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(lay.xc[j] - 1.1, lay.gateBottom + 3); ctx.lineTo(lay.xc[j] - 1.1, lay.yFinish - 2); ctx.stroke();
+    }
+
+    // 4) 가로줄(사다리 발판)
+    drawRungs(P, race, t);
+
+    // 5) 결승선 · 게이트 번호판 · 테이프
+    drawFinish(P, race, t);
+
+    // 6) 발주기 게이트 박스
+    drawGates(P, race, t);
+
+    // 7) 진행 경로(궤적)
+    if (t != null) {
+      for (let i = 0; i < 4; i++) drawTrail(P, race, i, progressAt(race, i, t));
+    }
+
+    // 8) 위치 계산
+    const hpos = [];
+    const gallopOn = t != null && t > CFG.T_START;
+    for (let i = 0; i < 4; i++) {
+      let px, py, tilt = 0, u = 0, running = false, finished = false, rung = 0, spHere = sp;
+      if (t == null || t < CFG.T_START) {
+        px = lay.xc[i];
+        py = lay.gateCenterY + Math.sin(now / 520 + i * 1.7) * 1.2;
+        spHere = sp * 0.8;
+      } else {
+        u = progressAt(race, i, t);
+        const pp = pathPos(race, i, u);
+        px = xOf(pp.x); py = yOf(pp.y);
+        running = t < race.fin[i];
+        finished = u >= 1;
+        if (pp.rung) { tilt = pp.dir * 0.3 * Math.sin(Math.PI * pp.f); py -= 5 * Math.sin(Math.PI * pp.f); rung = 1; }
+        if (running) py += Math.sin(TAU * (gallopPhase(i, t) * 2)) * 0.9;
+      }
+      hpos.push({ px, py, tilt, u, running, finished, rung, spHere });
+    }
+
+    // 9) 먼지 (질주 중)
+    if (t != null && t > CFG.T_START) {
+      ctx.save();
+      for (let i = 0; i < 4; i++) {
+        const hp = hpos[i];
+        if (!hp.running) continue;
+        const spurt = t >= 7.0;
+        for (let k = 0; k < 4; k++) {
+          const tp = t - 0.06 - k * 0.09;
+          if (tp <= CFG.T_START) continue;
+          const pp = pathPos(race, i, progressAt(race, i, tp));
+          const dxx = xOf(pp.x), dyy = yOf(pp.y) + 20 * sp;
+          const hh = hash01(i * 17 + k * 31 + Math.floor(tp * 12));
+          ctx.globalAlpha = (0.42 - k * 0.09) * (spurt ? 0.85 : 0.62);
+          ctx.fillStyle = k % 2 ? P.dust : P.dust2;
+          ctx.beginPath(); ctx.arc(dxx + (hh - 0.5) * 12, dyy - k * 3.5, (3 + k * 1.7) * sp, 0, TAU); ctx.fill();
+        }
+        if (hp.rung) {
+          ctx.globalAlpha = 0.5; ctx.fillStyle = P.dust;
+          for (let k = 0; k < 3; k++) {
+            const hh = hash01(k * 19 + i * 7 + Math.floor(t * 20));
+            ctx.beginPath(); ctx.arc(hp.px + (hh - 0.5) * 26, hp.py + (14 + k * 3) * sp, (3.5 + k * 1.6) * sp, 0, TAU); ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    // 10) 말들 (앞선 말이 위로)
+    const orderDraw = [0, 1, 2, 3].sort((a, b) => hpos[a].py - hpos[b].py);
+    for (let k = 0; k < orderDraw.length; k++) {
+      const i = orderDraw[k];
+      const hp = hpos[i];
+      const phase = gallopOn && hp.running ? gallopPhase(i, t) : (now / 1400 + i * 0.31);
+      // 스퍼트 속도선
+      if (hp.running && t >= 7.0) {
+        ctx.save();
+        ctx.strokeStyle = P.spurtLine; ctx.lineCap = 'round';
+        for (let s = 0; s < 3; s++) {
+          const hh = hash01(i * 13 + s * 7 + Math.floor(t * 14));
+          const sx = hp.px + (s - 1) * 13 * sp + (hh - 0.5) * 6;
+          const sy = hp.py - (34 + s * 2) * sp;
+          ctx.globalAlpha = 0.45 + 0.35 * hh;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - (10 + hh * 12)); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      drawHorse(hp.px, hp.py, i, hp.spHere, hp.tilt, phase, hp.running);
+    }
+
+    // 11) 1위 · 순위 칩
+    if (t != null && t > CFG.T_START + 0.15) {
+      if (t < CFG.FIN_WIN) {
+        let lead = 0;
+        for (let i = 1; i < 4; i++) if (hpos[i].u > hpos[lead].u) lead = i;
+        drawChip(hpos[lead].px, hpos[lead].py - 47 * sp, '1위', true, P);
+      } else {
+        for (let rank = 0; rank < 4; rank++) {
+          const i = race.order[rank];
+          drawChip(hpos[i].px, hpos[i].py - 47 * sp, (rank + 1) + '위', rank === 0, P);
+        }
+      }
+    }
+
+    // 12) 색종이
+    if (t != null) drawConfetti(P, race, t);
+
+    // 12.5) 출발 · 스퍼트 콜아웃 (짧고 선명하게 콕!)
+    if (t != null) {
+      drawCallout(P, '출발!', t, 0.97, 0.62, P.rankBg, P.rankTxt);
+      drawCallout(P, '스퍼트!', t, 7.0, 0.82, P.tape, '#FFFFFF');
+    }
+
+    // 13) 결승 플래시 (120ms)
+    if (t != null && t >= CFG.FIN_WIN && t < CFG.FIN_WIN + 0.13) {
+      const f = 1 - (t - CFG.FIN_WIN) / 0.13;
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.62 * f).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* ============================================================
+     UI 렌더 · 상태 전환
+  ============================================================ */
+  function pickLabel(diffKey, pickId) {
+    const d = DIFFS[diffKey];
+    if (!d) return '';
+    const f = d.picks.filter((x) => x.id === pickId)[0];
+    return f ? f.label : '';
+  }
+
+  function evaluateOutcome(race, diffKey, pickId) {
+    const w = race.winner;
+    const gate = race.perm[w];
+    const side = gate < 2 ? 0 : 1;
+    const k = race.ks[w];
+    let hit = false;
+    if (diffKey === 'easy') hit = pickId === (side === 0 ? 'L' : 'R');
+    else if (diffKey === 'normal') hit = pickId === ((side === 0 ? 'L' : 'R') + k);
+    else if (diffKey === 'hard') hit = pickId === ('H' + w);
+    return {
+      diff: diffKey, pickId: pickId, pickLabel: pickLabel(diffKey, pickId),
+      winner: w, gate: gate, side: side, sideLabel: side === 0 ? '좌' : '우', k: k,
+      hit: hit, pts: DIFFS[diffKey].pts, order: race.order.slice(),
+      ts: Date.now(),
+    };
+  }
+
+  function updateDiffUI() {
+    const btns = diffSeg.querySelectorAll('.diff-btn');
+    for (let i = 0; i < btns.length; i++) {
+      const on = btns[i].dataset.diff === G.diff;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[i].disabled = G.state === 'racing';
+    }
+    const rows = document.querySelectorAll('.pt-row');
+    for (let i = 0; i < rows.length; i++) rows[i].classList.toggle('active', rows[i].dataset.pt === G.diff);
+  }
+
+  function renderPickGrid() {
+    const D = DIFFS[G.diff];
+    pickGrid.style.setProperty('--cols', String(D.cols));
+    pickGrid.innerHTML = '';
+    D.picks.forEach((pk) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pick-btn' + (G.pick === pk.id ? ' sel' : '');
+      b.dataset.pick = pk.id;
+      b.setAttribute('aria-pressed', G.pick === pk.id ? 'true' : 'false');
+      if (G.diff === 'hard') {
+        const H0 = HORSES[pk.horse];
+        b.innerHTML = '<span class="p-dot" style="background:' + H0.silk + ';color:' + H0.silkText + ';border-color:' + (H0.stripe === '#FFFFFF' ? 'rgba(0,0,0,.25)' : H0.stripe) + '">' + H0.n + '</span>' +
+          '<span class="p-txt"><span class="p-main">' + pk.label + '</span><span class="p-sub">' + pk.sub + '</span></span>';
+      } else if (G.diff === 'easy') {
+        b.innerHTML = '<span class="p-ico" aria-hidden="true">' + pk.icon + '</span>' +
+          '<span class="p-txt"><span class="p-main">' + pk.label + '</span><span class="p-sub">' + pk.sub + '</span></span>';
+      } else {
+        b.innerHTML = '<span class="p-txt"><span class="p-main">' + pk.label + '</span><span class="p-sub">' + pk.sub + '</span></span>';
+      }
+      b.disabled = G.state === 'racing';
+      pickGrid.appendChild(b);
+    });
+  }
+
+  function updatePickSelection() {
+    const btns = pickGrid.querySelectorAll('.pick-btn');
+    for (let i = 0; i < btns.length; i++) {
+      const on = btns[i].dataset.pick === G.pick;
+      btns[i].classList.toggle('sel', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[i].disabled = G.state === 'racing';
+    }
+  }
+
+  function updateCTA() {
+    const D = DIFFS[G.diff];
+    if (G.state === 'racing') {
+      startBtn.disabled = true;
+      startBtn.classList.remove('hurry');
+      startBtnTxt.textContent = '🏇 질주 중...';
+      startBtnPts.textContent = '잠시만요!';
+    } else if (G.state === 'result') {
+      startBtn.disabled = false;
+      startBtn.classList.remove('hurry');
+      startBtnTxt.textContent = '🔄 다시 출발!';
+      startBtnPts.textContent = '새 사다리';
+    } else {
+      startBtn.disabled = false;
+      startBtnTxt.textContent = '🏁 출발!';
+      startBtnPts.textContent = '적중 시 +' + D.pts + 'P';
+      startBtn.classList.toggle('hurry', !!G.pick);
+    }
+  }
+
+  function setHud(text, cls) {
+    hudStatus.textContent = text;
+    hudStatus.className = 'hud-status' + (cls ? ' ' + cls : '');
+  }
+
+  function updateHudIdle() {
+    setHud('출발 대기', '');
+    hudFill.style.width = '100%';
+    hudFill.classList.remove('spurt');
+    hudTime.textContent = '10.0초';
+  }
+
+  let lastHudStr = '';
+  function updateHudForTime(t) {
+    let text = '출발 대기', cls = '';
+    if (t < CFG.T_START) { text = '출발 준비...'; cls = 'racing'; }
+    else if (t < 7.0) { text = '🏇 질주 중!'; cls = 'racing'; }
+    else if (t < CFG.FIN_WIN) { text = '🔥 스퍼트!'; cls = 'spurt'; }
+    else { text = '🏁 결승!'; cls = 'finish'; }
+    const remain = Math.max(0, CFG.RACE_END - t);
+    const str = text + '|' + cls + '|' + remain.toFixed(1);
+    if (str === lastHudStr) return;
+    lastHudStr = str;
+    setHud(text, cls);
+    hudFill.style.width = (Math.max(0, 1 - t / CFG.RACE_END) * 100).toFixed(1) + '%';
+    hudFill.classList.toggle('spurt', t >= 7.0 && t < CFG.FIN_WIN);
+    hudTime.textContent = remain.toFixed(1) + '초';
+  }
+
+  function updateSoundUI() {
+    soundBtn.setAttribute('aria-pressed', G.soundOn ? 'true' : 'false');
+    soundBtn.classList.toggle('off', !G.soundOn);
+    soundIco.textContent = G.soundOn ? '🔊' : '🔇';
+    soundTxt.textContent = G.soundOn ? '소리 ON' : '소리 OFF';
+  }
+
+  function updateThemeUI() {
+    const dark = themeName() === 'dark';
+    themeIco.textContent = dark ? '☀️' : '🌙';
+    themeTxt.textContent = dark ? '라이트' : '다크';
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    try { localStorage.setItem('redmaai-theme', t === 'dark' ? 'dark' : 'light'); } catch (e) {}
+    updateThemeUI();
+  }
+
+  function renderHistory() {
+    if (!G.history.length) {
+      historyList.innerHTML = '<div class="h-empty">아직 기록이 없어요. 첫 질주를 시작해 보세요!</div>';
+      return;
+    }
+    let html = '';
+    G.history.slice(0, 5).forEach((h) => {
+      const d = DIFFS[h.d];
+      const dt = new Date(h.ts);
+      const hh = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+      const main = h.hit ? ('🎯 적중 +' + h.pts + 'P') : '아쉬움 · 차감 0';
+      html += '<div class="h-item ' + (h.hit ? 'hit' : 'miss') + '"><span class="h-badge">' + (d ? d.name : '') + '</span><span class="h-main">' + pickLabel(h.d, h.p) + ' → ' + main + '</span><span class="h-time">' + hh + '</span></div>';
+    });
+    historyList.innerHTML = html;
+  }
+  function saveHistory() {
+    try { localStorage.setItem('redma_ladder_history_v1', JSON.stringify(G.history.slice(0, 5))); } catch (e) {}
+  }
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem('redma_ladder_history_v1');
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) G.history = arr.slice(0, 5);
+      }
+    } catch (e) {}
+  }
+
+  function showBanner(r) {
+    const HW = HORSES[r.winner];
+    fbNum.textContent = String(HW.n);
+    fbNum.style.background = HW.silk;
+    fbNum.style.color = HW.silkText;
+    fbTitle.textContent = HW.n + '번 말 도착!';
+    fbSub.innerHTML = '도착 <b>' + (r.gate + 1) + '번 게이트</b> (' + r.sideLabel + ') · <b>' + r.k + '줄</b>';
+    if (r.hit) {
+      fbVerdict.className = 'fb-verdict hit';
+      fbVerdict.innerHTML = '🎯 적중! +' + r.pts + 'P<small>자동 적립은 2단계 연동 예정 · 하루 최대 150P</small>';
+    } else {
+      fbVerdict.className = 'fb-verdict miss';
+      fbVerdict.innerHTML = '아쉽네요! 차감 0P<small>틀려도 잃는 포인트는 없어요 — 다음 질주도 힘차게!</small>';
+    }
+    let ord = '';
+    for (let i = 0; i < 4; i++) {
+      const hi = r.order[i];
+      const HH = HORSES[hi];
+      ord += '<span class="fb-chip"><span class="fb-dot" style="background:' + HH.silk + ';color:' + HH.silkText + '">' + HH.n + '</span><b>' + (i + 1) + '위</b></span>';
+    }
+    fbOrder.innerHTML = ord;
+    fbPick.innerHTML = '내 선택: <b>' + r.pickLabel + '</b> (' + DIFFS[r.diff].name + ' +' + r.pts + 'P)';
+    finishBanner.hidden = false;
+    finishBanner.classList.remove('show');
+    void finishBanner.offsetWidth;
+    finishBanner.classList.add('show');
+  }
+  function hideBanner() {
+    finishBanner.classList.remove('show');
+    finishBanner.hidden = true;
+  }
+
+  /* ---------- 상태 전환 ---------- */
+  function prepareRace(keepPick) {
+    G.race = generateRace();
+    G.result = null;
+    G.confetti = null;
+    G.state = 'ready';
+    if (!keepPick) G.pick = null;
+    G.raceStartMs = 0;
+    lastHudStr = '';
+    hideBanner();
+    updateDiffUI();
+    renderPickGrid();
+    updatePickSelection();
+    updateCTA();
+    updateHudIdle();
+    if (keepPick && G.pick) setHud('새 사다리 준비! 출발!을 누르세요', '');
+  }
+
+  function setDifficulty(key) {
+    if (!DIFFS[key] || G.state === 'racing') return;
+    if (key === G.diff && G.state === 'ready') return;
+    G.diff = key;
+    prepareRace(false);
+  }
+
+  function nudgePick() {
+    pickGrid.classList.remove('shake');
+    void pickGrid.offsetWidth;
+    pickGrid.classList.add('shake');
+    setHud('먼저 답을 골라 주세요!', 'warn');
+    if (G.hintTimer) clearTimeout(G.hintTimer);
+    G.hintTimer = setTimeout(() => {
+      G.hintTimer = null;
+      if (G.state === 'ready') updateHudIdle();
+    }, 1700);
+  }
+
+  function spawnConfetti(race, hit) {
+    const rng = makeRng(freshSeed());
+    const colors = ['#F5B942', '#FCD34D', '#E11D48', '#60A5FA', '#FFFFFF', '#34D399', '#FB923C'];
+    const list = [];
+    const xw = lay ? lay.xc[race.perm[race.winner]] : W / 2;
+    const yF = lay ? lay.yFinish : H - 60;
+    const n = hit ? 92 : 28;
+    for (let i = 0; i < n; i++) {
+      const ang = -Math.PI / 2 + (rng() - 0.5) * (hit ? 2.5 : 1.7);
+      const spd = (hit ? 300 : 190) * (0.4 + rng() * 0.8);
+      list.push({
+        x0: xw + (rng() - 0.5) * 34, y0: yF - 10,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, g: 640,
+        w: 6 + rng() * 6, h: 4 + rng() * 4, rot0: rng() * TAU, vr: (rng() - 0.5) * 16,
+        color: colors[Math.floor(rng() * colors.length)],
+        life: 1.05 + rng() * 0.75, delay: CFG.FIN_WIN + 0.01 + rng() * (hit ? 0.28 : 0.12),
+      });
+    }
+    if (hit) {
+      for (let i = 0; i < 44; i++) {
+        list.push({
+          x0: rng() * W, y0: -14, vx: (rng() - 0.5) * 44, vy: 50 + rng() * 90, g: 170,
+          w: 5 + rng() * 5, h: 4 + rng() * 4, rot0: rng() * TAU, vr: (rng() - 0.5) * 10,
+          color: i % 3 ? '#FCD34D' : '#F5B942',
+          life: 1.5 + rng() * 0.6, delay: CFG.FIN_WIN + 0.06 + rng() * 0.55,
+        });
+      }
+    }
+    return list;
+  }
+
+  function beginRace() {
+    if (G.state === 'racing') return;
+    if (G.state === 'result') { prepareRace(true); return; }
+    if (!G.pick) { nudgePick(); return; }
+    const race = G.race;
+    const res = evaluateOutcome(race, G.diff, G.pick);
+    G.result = res;
+    G.state = 'racing';
+    G.raceStartMs = performance.now();
+    G.confetti = spawnConfetti(race, res.hit);
+    lastHudStr = '';
+    if (G.hintTimer) { clearTimeout(G.hintTimer); G.hintTimer = null; }
+    updateDiffUI();
+    updatePickSelection();
+    updateCTA();
+    if (G.soundOn) Sound.playRace(res.hit);
+  }
+
+  function finishRace() {
+    const res = G.result;
+    G.lastResult = res;
+    G.state = 'result';
+    G.history.unshift({ d: res.diff, p: res.pickId, hit: res.hit, pts: res.pts, w: res.winner, g: res.gate, k: res.k, ts: Date.now() });
+    G.history = G.history.slice(0, 5);
+    saveHistory();
+    renderHistory();
+    showBanner(res);
+    setHud('🏁 결승!', 'finish');
+    hudFill.style.width = '0%';
+    hudFill.classList.remove('spurt');
+    hudTime.textContent = '0.0초';
+    lastHudStr = '';
+    updateDiffUI();
+    updatePickSelection();
+    updateCTA();
+  }
+
+  function resetAfterResult() {
+    // 새 사다리로 바로 다음 판 준비 (같은 난이도·같은 답 유지 → 한 번 더 누르면 출발)
+    prepareRace(true);
+  }
+
+  /* ============================================================
+     이벤트
+  ============================================================ */
+  diffSeg.addEventListener('click', (e) => {
+    const b = e.target.closest('.diff-btn');
+    if (!b) return;
+    setDifficulty(b.dataset.diff);
+  });
+
+  pickGrid.addEventListener('click', (e) => {
+    const b = e.target.closest('.pick-btn');
+    if (!b || G.state === 'racing') return;
+    if (G.state === 'result') {
+      // 결과 화면에서 새 답을 고르면 새 사다리로 다음 판 준비
+      G.pick = b.dataset.pick;
+      prepareRace(true);
+      return;
+    }
+    G.pick = b.dataset.pick;
+    updatePickSelection();
+    updateCTA();
+    if (G.hintTimer) { clearTimeout(G.hintTimer); G.hintTimer = null; updateHudIdle(); }
+  });
+
+  startBtn.addEventListener('click', () => {
+    if (G.state === 'result') { resetAfterResult(); return; }
+    beginRace();
+  });
+
+  fbAgain.addEventListener('click', () => {
+    resetAfterResult();
+  });
+
+  soundBtn.addEventListener('click', () => {
+    G.soundOn = !G.soundOn;
+    try { localStorage.setItem('redma_ladder_sound', G.soundOn ? 'on' : 'off'); } catch (e) {}
+    updateSoundUI();
+    if (G.soundOn) { Sound.init(); Sound.resume(); Sound.setOn(true); Sound.blip(); }
+    else Sound.setOn(false);
+  });
+
+  /* ===== 레드겜 허브(iframe) 연결: 테마 동기화 · ← 레드겜 목록 복귀 (crossword와 동일 패턴) ===== */
+  const IS_EMBED = (function () { try { return window.parent !== window; } catch (e) { return false; } })();
+  themeBtn.addEventListener('click', () => {
+    if (IS_EMBED) {
+      try { window.parent.postMessage({ source: 'redgame-ladder', type: 'rg-toggle-theme' }, '*'); } catch (e) {}
+    } else {
+      applyTheme(themeName() === 'dark' ? 'light' : 'dark');
+    }
+  });
+  const backBtnEl = document.getElementById('backBtn');
+  if (backBtnEl) backBtnEl.addEventListener('click', (ev) => {
+    if (IS_EMBED) {
+      ev.preventDefault();
+      try { window.parent.postMessage({ source: 'redgame-ladder', type: 'rg-back' }, '*'); } catch (e) {}
+    }
+  });
+  window.addEventListener('message', (ev) => {
+    const d = ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'rg-theme' && (d.theme === 'dark' || d.theme === 'light')) applyTheme(d.theme);
+  });
+
+  window.addEventListener('resize', () => {
+    computeLayout();
+  });
+
+  /* ============================================================
+     메인 루프
+  ============================================================ */
+  function tick(now) {
+    if (G.state === 'racing') {
+      const t = (now - G.raceStartMs) / 1000;
+      updateHudForTime(t);
+      if (t >= CFG.BANNER_AT) finishRace();
+    }
+    render(now);
+    requestAnimationFrame(tick);
+  }
+
+  /* ============================================================
+     검증 도구 (수학 · 분포)
+  ============================================================ */
+  function checkMath(n) {
+    n = n || 100;
+    const out = { n: n, ok: true, errors: [], sampled: 0 };
+    for (let k = 0; k < n; k++) {
+      const race = generateRace();
+      if (!race) { out.errors.push('generateRace null'); continue; }
+      out.sampled++;
+      for (let r = 0; r < race.rows.length; r++) {
+        const row = race.rows[r];
+        if (row.length > 2 || (row.indexOf(0) >= 0 && row.indexOf(1) >= 0) || (row.indexOf(1) >= 0 && row.indexOf(2) >= 0)) out.errors.push('invalid row ' + r + ' ' + JSON.stringify(row));
+      }
+      // 독립 추적(행만 보고 다시 계산)
+      const perm2 = [], ks2 = [];
+      for (let s = 0; s < 4; s++) {
+        let lane = s, kk = 0;
+        for (let r = 0; r < race.rows.length; r++) {
+          const row = race.rows[r];
+          if (lane > 0 && row.indexOf(lane - 1) >= 0) { lane--; kk++; }
+          else if (lane < 3 && row.indexOf(lane) >= 0) { lane++; kk++; }
+        }
+        perm2.push(lane); ks2.push(kk);
+      }
+      if (new Set(perm2).size !== 4) out.errors.push('not 1:1 permutation');
+      if (JSON.stringify(perm2) !== JSON.stringify(race.perm)) out.errors.push('perm mismatch');
+      if (JSON.stringify(ks2) !== JSON.stringify(race.ks)) out.errors.push('ks mismatch');
+      // 애니메이션 종점(u=1) = 도착 게이트
+      for (let i = 0; i < 4; i++) {
+        const p = pathPos(race, i, 1);
+        if (Math.abs(p.x - race.perm[i]) > 1e-9) out.errors.push('anim endpoint mismatch horse ' + i);
+        const p0 = pathPos(race, i, 0);
+        if (Math.abs(p0.x - i) > 1e-9 || Math.abs(p0.y) > 1e-9) out.errors.push('anim start mismatch horse ' + i);
+      }
+      // 우승마 = 가장 먼저 결승선 통과
+      let wi = 0;
+      for (let i = 1; i < 4; i++) if (race.fin[i] < race.fin[wi]) wi = i;
+      if (wi !== race.winner) out.errors.push('winner mismatch');
+      if (Math.abs(race.fin[race.winner] - CFG.FIN_WIN) > 1e-9) out.errors.push('winner finish time');
+      if (!(race.ks[race.winner] === 3 || race.ks[race.winner] === 4)) out.errors.push('winner k not 3/4');
+      if (out.errors.length > 20) break;
+    }
+    out.ok = out.errors.length === 0;
+    return out;
+  }
+
+  function sampleOutcomes(n) {
+    n = n || 200;
+    const out = { n: n, k: { 3: 0, 4: 0 }, side: { L: 0, R: 0 }, horse: { 1: 0, 2: 0, 3: 0, 4: 0 }, gate: { 1: 0, 2: 0, 3: 0, 4: 0 }, changesMin: 99, changesSum: 0 };
+    for (let i = 0; i < n; i++) {
+      const r = generateRace();
+      if (!r) continue;
+      const w = r.winner, g = r.perm[w];
+      out.k[r.ks[w]]++;
+      out.side[g < 2 ? 'L' : 'R']++;
+      out.horse[w + 1]++;
+      out.gate[g + 1]++;
+      const ch = leadChangesOf(r.fin, r.wob);
+      out.changesMin = Math.min(out.changesMin, ch);
+      out.changesSum += ch;
+    }
+    return out;
+  }
+
+  /* ============================================================
+     초기화
+  ============================================================ */
+  function init() {
+    try { if (localStorage.getItem('redma_ladder_sound') === 'off') G.soundOn = false; } catch (e) {}
+    loadHistory();
+    computeLayout();
+    G.diff = 'easy';
+    G.pick = null;
+    G.race = generateRace();
+    renderHistory();
+    updateSoundUI();
+    updateThemeUI();
+    updateDiffUI();
+    renderPickGrid();
+    updatePickSelection();
+    updateCTA();
+    updateHudIdle();
+    requestAnimationFrame(tick);
+  }
+
+  window.__ladderGame = {
+    CFG: CFG, DIFFS: DIFFS, HORSES: HORSES,
+    generateRace: generateRace, analyzeRows: analyzeRows, pathPos: pathPos, progressAt: progressAt,
+    leadChangesOf: leadChangesOf, evaluateOutcome: evaluateOutcome,
+    checkMath: checkMath, sampleOutcomes: sampleOutcomes,
+    audioInfo: function () { return Sound.info(); },
+    analyzeScoreOffline: analyzeScoreOffline,
+    setDifficulty: setDifficulty, prepareRace: prepareRace,
+    getState: function () {
+      const racingNow = G.state === 'racing' || G.state === 'result';
+      return {
+        state: G.state, diff: G.diff, pick: G.pick, soundOn: G.soundOn, theme: themeName(),
+        t: racingNow ? (performance.now() - G.raceStartMs) / 1000 : 0,
+        race: G.race, lastResult: G.lastResult, history: G.history.slice(),
+        bannerVisible: finishBanner.classList.contains('show'),
+      };
+    },
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
