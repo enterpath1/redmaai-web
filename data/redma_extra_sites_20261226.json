@@ -2,13 +2,13 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261226",
  "date_label": "2026년 12월 26일 (토)",
- "collected_at_kst": "2026-12-26 13:20:20",
- "collected_label": "13:20 KST",
+ "collected_at_kst": "2026-12-26 13:35:07",
+ "collected_label": "13:35 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261226.json",
-  "generated_at_kst": "2026-12-26 13:20:03",
-  "updated_label": "13:20 KST",
+  "generated_at_kst": "2026-12-26 13:35:00",
+  "updated_label": "13:35 KST",
   "races_total": 17,
   "races_finished": 6,
   "same_md_races": [
@@ -20,8 +20,8 @@
    "제주 2R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2026-12-26 13:02:36",
-  "qnl_races": 5
+  "odds_fetched_at_kst": "2026-12-26 13:24:55",
+  "qnl_races": 6
  },
  "sites": [
   {
@@ -239,16 +239,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "13:20 KST",
+   "collected_at_kst": "13:35 KST",
    "source": "live",
-   "source_html_sha256": "56a59f67d324566d5aebffd4111bfcee6b31a8b76272152b48e71b951af73e12",
+   "source_html_sha256": "712e780f79e5563b9bd94774fad69140296a493d912c93e73dcb2c87d6ae853b",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.7
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16633,
+    "races": 16634,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -496,10 +496,10 @@
      "hr_name": "미르황후",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
-     "site_win_odds": null
+     "site_final_rank": 5,
+     "site_top1_hit": false,
+     "site_top3_hit": false,
+     "site_win_odds": 2.4
     },
     {
      "race_id": 28464,
@@ -685,9 +685,9 @@
     }
    ],
    "site_flag_check": {
-    "agree": 2,
+    "agree": 3,
     "disagree": 1,
-    "site_unfinished": 12
+    "site_unfinished": 11
    }
   },
   {
@@ -851,7 +851,7 @@
     {
      "meet": "제주",
      "rc_no": 3,
-     "pick_name": "비상천하"
+     "pick_name": "우아우아"
     },
     {
      "meet": "제주",
@@ -910,12 +910,12 @@
     "제주"
    ],
    "sample_note": "",
-   "collected_at_kst": "13:20 KST",
+   "collected_at_kst": "13:35 KST",
    "source": "live",
-   "source_html_sha256": "88cabc20cc05d14734e4d2382f96362e73b6e7c568e85ef55df385fa946f71fe",
+   "source_html_sha256": "0554efc8dbeee7149104f0aab07518ce554ce943517feefa2ec8253935da1abf",
    "site_claim_ignored": {
     "place3_rate_pct": 54.3,
-    "win_rate_pct": 24.8
+    "win_rate_pct": 24.9
    },
    "picks_raw": [
     {
@@ -1025,17 +1025,17 @@
      "rc_no": 3,
      "st_time": "14:00",
      "rc_dist": 1110,
-     "chul_no": 1,
-     "hr_name": "비상천하",
-     "win_prob": 15.0,
-     "reason": "종합 1위(25.6점). 거리 적성 90.0 (출주마 중 상위), 트랙 적성 70.6 (출주마 중 상위). R하위16, 최근9위→3위→1위→1위→2위, 거리적합◎.",
+     "chul_no": 6,
+     "hr_name": "우아우아",
+     "win_prob": 20.0,
+     "reason": "컨디션 82로 출전마 최고 수준이고 폼 57로 나쁘지 않아 3착권 변수다.",
      "second": {
-      "chul_no": 6,
-      "hr_name": "우아우아"
+      "chul_no": 5,
+      "hr_name": "천왕봉"
      },
      "list_vs_payload_same": true,
-     "payload_pick_chul_no": 1,
-     "payload_pick_name": "비상천하",
+     "payload_pick_chul_no": 6,
+     "payload_pick_name": "우아우아",
      "predicted_before_race": true
     },
     {
@@ -1270,15 +1270,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "56a59f67d324566d5aebffd4111bfcee6b31a8b76272152b48e71b951af73e12",
-   "html_bytes": 119805
+   "html_sha256": "712e780f79e5563b9bd94774fad69140296a493d912c93e73dcb2c87d6ae853b",
+   "html_bytes": 119802
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "88cabc20cc05d14734e4d2382f96362e73b6e7c568e85ef55df385fa946f71fe",
-   "html_bytes": 299409
+   "html_sha256": "0554efc8dbeee7149104f0aab07518ce554ce943517feefa2ec8253935da1abf",
+   "html_bytes": 295994
   }
  }
 }
