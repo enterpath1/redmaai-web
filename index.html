@@ -16204,7 +16204,7 @@ async function supaLoadPublicData(){
 }
 async function supaLoadLounge(){
   if(!sb) return;
-  const { data, error } = await sb.from('redma_lounge_messages').select('*').eq('state', 'normal').in('room', ['KRA', 'JRA']).order('posted_at', { ascending: true }).order('id', { ascending: true });
+  const { data, error } = await sb.from('redma_lounge_messages').select('*').eq('state', 'normal').order('posted_at', { ascending: true }).order('id', { ascending: true });
   if(error){ console.warn(error); return; }
   SUPA.loungeRows = (data || []).map(supaMapLounge);
   renderChat();
