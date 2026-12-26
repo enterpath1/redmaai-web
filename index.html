@@ -7280,6 +7280,20 @@ body.sk-lock{overflow:hidden}
                 </span>
               </div>
               <div class="ab-t8-box" id="abT8Summary" aria-live="polite"></div>
+              <div class="ab-ocr-panel" id="abOcrPanel" data-state="idle" data-ready="0" role="region" aria-label="사진 자동 판독">
+                <div class="ab-ocr-head">
+                  <span class="ab-ocr-title">🤖 사진 자동 판독 <small>GPT-4o-mini</small></span>
+                  <span class="ab-ocr-state" id="abOcrState" data-state="idle">대기</span>
+                </div>
+                <div class="ab-ocr-status" id="abOcrStatus" role="status" aria-live="polite">📷 T-10 배당판 사진을 촬영해 저장하면 단승 배당 5마리(사진에 보이면 마체중까지)를 자동으로 읽어 채웁니다. 복승·삼복승 숫자는 단승으로 쓰지 않습니다.</div>
+                <div class="ab-ocr-detail" id="abOcrDetail" hidden></div>
+                <div class="ab-ocr-actions">
+                  <button type="button" class="btn btn-gold btn-sm ab-ocr-run" id="abOcrRunBtn" onclick="aibOcrRunAll()" title="저장된 T-10·T-20 배당판 사진을 다시 판독해 5마리 카드를 채웁니다">🤖 사진 자동 판독</button>
+                  <button type="button" class="btn btn-dark btn-sm" id="abOcrWeightsBtn" onclick="aibOcrPickWeights()" title="당일 마체중(체중표) 사진을 골라 5마리 마체중을 판독합니다">⚖️ 체중표 사진 판독</button>
+                  <input type="file" id="abOcrWeightsInput" accept="image/*" capture="environment" onchange="aibOcrOnWeightsFile(this)" hidden>
+                  <span class="ab-ocr-ready-note" id="abOcrReadyNote" role="status" aria-live="polite"></span>
+                </div>
+              </div>
             </div>
             <div class="panel-foot">※ <b>💾 저장 후 자동 재계산</b>을 누르면 관리자 Supabase <b>redma_ai_booster_field_checks</b>에 5마리 <b>horse_checks</b>가 기록되고 Edge Function <b>recalc-final-pick</b>이 1~2초 안에 <b>final_pick_at_t8</b>(유지/교체 · 10,000원 / 🔥 20,000원 강승부 · 하드 차단 사유 · 100점 내역)를 저장합니다. 현장 자료가 없으면 추측 없이 <b>현장 자료 미제공</b> 배지와 함께 기본 픽 · 10,000원으로 발신합니다. 픽 교체는 픽 1~3순위 + 예비 4~5순위 <b>5마리 안에서 최대 2두</b>입니다.</div>
           </div>
@@ -7356,8 +7370,10 @@ body.sk-lock{overflow:hidden}
                       <div class="ab-qc-img-actions">
                         <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('abQcImgT10Input').click()">📷 찍기 / 사진 고르기</button>
                         <button type="button" class="btn btn-dark btn-sm" onclick="aibQcClearImage('t10', true)">✕ 해제</button>
+                        <button type="button" class="btn btn-gold btn-sm ab-ocr-slot-btn" id="abOcrBtnT10" onclick="aibOcrRun('t10')" title="저장된 T-10 배당판 사진을 GPT-4o-mini 로 다시 판독해 단승 배당·마체중을 채웁니다">🤖 사진 자동 판독</button>
                       </div>
                       <div class="ab-qc-badge" id="abQcImgT10Meta">사진을 고르면 파일명·용량을 표시합니다</div>
+                      <div class="ab-ocr-line" id="abOcrLineT10" data-state="idle" role="status" aria-live="polite"></div>
                       <img id="abQcImgT10Preview" class="ab-qc-img" alt="T-10 배당판 미리보기" hidden>
                     </div>
                     <div class="ab-qc-img-slot">
@@ -7366,12 +7382,14 @@ body.sk-lock{overflow:hidden}
                       <div class="ab-qc-img-actions">
                         <button type="button" class="btn btn-dark btn-sm" onclick="document.getElementById('abQcImgT20Input').click()">🕗 T-20 사진 고르기 (선택)</button>
                         <button type="button" class="btn btn-dark btn-sm" onclick="aibQcClearImage('t20', true)">✕ 해제</button>
+                        <button type="button" class="btn btn-gold btn-sm ab-ocr-slot-btn" id="abOcrBtnT20" onclick="aibOcrRun('t20')" title="저장된 T-20 배당판 사진을 GPT-4o-mini 로 다시 판독해 T-20 단승 배당·마체중을 채웁니다">🤖 사진 자동 판독</button>
                       </div>
                       <div class="ab-qc-badge" id="abQcImgT20Meta">사진을 고르면 파일명·용량을 표시합니다</div>
+                      <div class="ab-ocr-line" id="abOcrLineT20" data-state="idle" role="status" aria-live="polite"></div>
                       <img id="abQcImgT20Preview" class="ab-qc-img" alt="T-20 비교용 배당판 미리보기" hidden>
                     </div>
                   </div>
-                  <div class="ab-disabled-note" style="margin-top:6px">☁️ <b>저장</b>을 누르면 비공개 Storage(ai-booster-media)에 업로드됩니다. OCR 자동 배당 판독·밸류 비교는 다음 단계입니다.</div>
+                  <div class="ab-disabled-note" style="margin-top:6px">☁️ <b>저장</b>을 누르면 비공개 Storage(ai-booster-media)에 업로드되고, 저장 직후 <b>🤖 AI 숫자 판독(GPT-4o-mini)</b>이 사진에서 단승 배당·마체중을 자동으로 채웁니다.</div>
                 </div>
               </div>
               <div class="ab-qc-foot">
@@ -19590,6 +19608,488 @@ body.ab-cam-lock{overflow:hidden}
       aibCamClose();
     }
   }, true);
+})();
+</script>
+<style id="redmaFieldOcrStyle">
+/* ============ 🤖 현장 사진 AI 자동 판독(GPT-4o-mini) — REDMA_FIELD_OCR (2026-12-26) ============ */
+.ab-ocr-panel{margin-top:12px;border-radius:14px;padding:11px 12px 12px;border:1px solid rgba(96,165,250,.42);background:linear-gradient(180deg,rgba(96,165,250,.13) 0%,rgba(17,26,44,.65) 100%);min-width:0}
+[data-theme="light"] .ab-ocr-panel{background:linear-gradient(180deg,#EFF6FF 0%,#FFFFFF 100%);border-color:rgba(37,99,235,.28)}
+.ab-ocr-head{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;min-width:0}
+.ab-ocr-title{font-size:15.5px;font-weight:900;color:var(--text);white-space:nowrap}
+.ab-ocr-title small{font-size:13px;font-weight:800;color:var(--dim);margin-left:4px}
+.ab-ocr-state{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:13.5px;font-weight:900;white-space:nowrap;border:1px solid var(--line-2);background:rgba(148,163,184,.14);color:var(--muted)}
+.ab-ocr-panel[data-state="busy"] .ab-ocr-state{background:rgba(96,165,250,.18);border-color:rgba(96,165,250,.55);color:#BFDBFE}
+[data-theme="light"] .ab-ocr-panel[data-state="busy"] .ab-ocr-state{background:#EFF6FF;border-color:rgba(37,99,235,.32);color:#1E40AF}
+.ab-ocr-panel[data-state="ok"] .ab-ocr-state{background:rgba(45,212,191,.16);border-color:rgba(45,212,191,.5);color:#5EEAD4}
+[data-theme="light"] .ab-ocr-panel[data-state="ok"] .ab-ocr-state{background:#CCFBF1;border-color:rgba(13,148,136,.35);color:#0F766E}
+.ab-ocr-panel[data-state="warn"] .ab-ocr-state{background:rgba(245,185,66,.18);border-color:rgba(245,185,66,.6);color:#FDE68A}
+[data-theme="light"] .ab-ocr-panel[data-state="warn"] .ab-ocr-state{background:#FEF3C7;border-color:rgba(180,83,9,.4);color:#92400E}
+.ab-ocr-panel[data-state="err"] .ab-ocr-state{background:rgba(225,29,72,.16);border-color:rgba(225,29,72,.55);color:#FDA4AF}
+[data-theme="light"] .ab-ocr-panel[data-state="err"] .ab-ocr-state{background:#FFE4E6;border-color:rgba(225,29,72,.35);color:#9F1239}
+.ab-ocr-status{margin-top:8px;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:800;line-height:1.5;background:rgba(148,163,184,.10);border:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}
+.ab-ocr-panel[data-state="busy"] .ab-ocr-status{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#DBEAFE}
+[data-theme="light"] .ab-ocr-panel[data-state="busy"] .ab-ocr-status{background:#EFF6FF;border-color:rgba(37,99,235,.26);color:#1E3A8A}
+.ab-ocr-panel[data-state="ok"] .ab-ocr-status{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.42);color:#99F6E4}
+[data-theme="light"] .ab-ocr-panel[data-state="ok"] .ab-ocr-status{background:#F0FDFA;border-color:rgba(13,148,136,.3);color:#0F766E}
+.ab-ocr-panel[data-state="warn"] .ab-ocr-status{background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.45);color:#FDE68A}
+[data-theme="light"] .ab-ocr-panel[data-state="warn"] .ab-ocr-status{background:#FFF8E6;border-color:rgba(180,83,9,.35);color:#7C2D12}
+.ab-ocr-panel[data-state="err"] .ab-ocr-status{background:rgba(225,29,72,.12);border-color:rgba(225,29,72,.45);color:#FDA4AF}
+[data-theme="light"] .ab-ocr-panel[data-state="err"] .ab-ocr-status{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#9F1239}
+.ab-ocr-detail{margin-top:6px;font-size:13px;font-weight:700;line-height:1.5;color:var(--dim);overflow-wrap:anywhere}
+.ab-ocr-detail[hidden]{display:none}
+.ab-ocr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.ab-ocr-actions .btn{min-height:40px;font-weight:900}
+.ab-ocr-ready-note{flex:1 1 240px;min-width:0;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--dim);overflow-wrap:anywhere}
+.ab-ocr-panel[data-ready="1"] .ab-ocr-ready-note{color:#5EEAD4;font-weight:900}
+[data-theme="light"] .ab-ocr-panel[data-ready="1"] .ab-ocr-ready-note{color:#0F766E}
+.ab-ocr-panel[data-ready="1"]{border-color:rgba(45,212,191,.7);box-shadow:0 0 0 2px rgba(45,212,191,.22)}
+/* 사진 슬롯 옆 상태줄 */
+.ab-ocr-line{margin-top:7px;padding:7px 9px;border-radius:9px;font-size:13.5px;font-weight:800;line-height:1.45;background:rgba(148,163,184,.10);border:1px solid var(--line);color:var(--muted);overflow-wrap:anywhere}
+.ab-ocr-line:empty{display:none}
+.ab-ocr-line[data-state="busy"]{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#DBEAFE}
+[data-theme="light"] .ab-ocr-line[data-state="busy"]{background:#EFF6FF;border-color:rgba(37,99,235,.26);color:#1E3A8A}
+.ab-ocr-line[data-state="ok"]{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.42);color:#99F6E4}
+[data-theme="light"] .ab-ocr-line[data-state="ok"]{background:#F0FDFA;border-color:rgba(13,148,136,.3);color:#0F766E}
+.ab-ocr-line[data-state="warn"]{background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.45);color:#FDE68A}
+[data-theme="light"] .ab-ocr-line[data-state="warn"]{background:#FFF8E6;border-color:rgba(180,83,9,.35);color:#7C2D12}
+.ab-ocr-line[data-state="err"]{background:rgba(225,29,72,.12);border-color:rgba(225,29,72,.45);color:#FDA4AF}
+[data-theme="light"] .ab-ocr-line[data-state="err"]{background:#FFE4E6;border-color:rgba(225,29,72,.3);color:#9F1239}
+/* 준비 완료 — 저장 후 자동 재계산 버튼 강조 */
+#abTpSaveBtn.ab-ocr-ready{animation:abOcrPulse 1.6s ease-out infinite}
+@keyframes abOcrPulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.68)}70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+.ab-ocr-slot-btn{font-weight:900}
+@media (max-width:640px){
+  .ab-ocr-actions .btn{flex:1 1 auto}
+  .ab-ocr-ready-note{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){#abTpSaveBtn.ab-ocr-ready{animation:none;box-shadow:0 0 0 3px rgba(45,212,191,.55)}}
+</style>
+<script id="redmaFieldOcrScript">
+/* ============================================================
+   🤖 현장 사진 AI 자동 판독(GPT-4o-mini) — REDMA_FIELD_OCR (2026-12-26)
+   · 사진이 비공개 Storage(ai-booster-media)에 저장되면 Edge Function analyze-field-media 를 불러
+     사진에 실제로 보이는 단승 배당(odds_win) · 당일 마체중(weight_kg ± diff) · 함수율만 자동 입력한다.
+   · 숫자를 지어내지 않는다 — 복승/삼복승 표만 있거나 흐리면 null → 경고만 표시.
+   · 기존 함수(aibQcSaveToDb · aibPipeRefresh · aibQcOnRaceChange · aibQcOnImage · aibQcClearImage · aibQcReset)를
+     감싸기만 한다(기존 코드 수정 0 · 원래 함수는 그대로 호출).
+   ============================================================ */
+(function(){
+  'use strict';
+  var FN = 'analyze-field-media';
+  var BUCKET = 'ai-booster-media';
+  var IDLE_TEXT = '📷 T-10 배당판 사진을 촬영해 저장하면 단승 배당 5마리(사진에 보이면 마체중까지)를 자동으로 읽어 채웁니다. 복승·삼복승 숫자는 단승으로 쓰지 않습니다.';
+  var S = window.AIB_OCR = window.AIB_OCR || {};
+  S.fn = FN;
+  S.runSeq = S.runSeq || 0;
+  S.busy = false;
+  S.current = null;                              /* { seq, slot, raceKey } */
+  S.last = S.last || {};                         /* raceKey → { state, text, detail, slot, at } */
+  S.doneFile = S.doneFile || { t10: null, t20: null };  /* 이미 자동 판독을 돌린 File(같은 파일 재저장 중복 방지) */
+  S.weightsPath = S.weightsPath || {};           /* raceKey → 체중표 사진 경로 */
+
+  function el(id){ return document.getElementById(id); }
+  function toast(msg){ try{ if(typeof demoToast === 'function') demoToast(msg); }catch(e){} }
+  function isAdmin(){ try{ return (typeof aibHasAdminSession === 'function') && aibHasAdminSession(); }catch(e){ return false; } }
+  function raceKeyOf(r){ try{ return (typeof aibQcRaceKey === 'function') ? aibQcRaceKey(r) : ''; }catch(e){ return ''; } }
+  function ctx(){
+    try{
+      var r = (typeof aibQcSelectedRace === 'function') ? aibQcSelectedRace() : null;
+      if(!r) return null;
+      var meta = (typeof aibQcMetaFor === 'function') ? aibQcMetaFor(r) : null;
+      if(!meta) return null;
+      var top = (typeof aibPipeTop5 === 'function') ? aibPipeTop5(r) : [];
+      var e = (typeof aibQcEntry === 'function') ? aibQcEntry() : null;
+      var key = raceKeyOf(r);
+      if(!key) return null;
+      return { r: r, meta: meta, top: top || [], e: e, key: key, label: (r.meet || '') + ' ' + r.rc_no + '경주' };
+    }catch(err){ return null; }
+  }
+  function setSlotLine(slot, state, text){
+    if(slot !== 't10' && slot !== 't20') return;
+    var n = el(slot === 't20' ? 'abOcrLineT20' : 'abOcrLineT10'); if(!n) return;
+    n.setAttribute('data-state', state || 'idle');
+    n.textContent = text || '';
+  }
+  var STATE_LABEL = { idle: '대기', busy: '판독 중', ok: '완료', warn: '확인 필요', err: '오류' };
+  function setPanel(state, text, detail){
+    var p = el('abOcrPanel'); if(!p) return;
+    state = state || 'idle';
+    p.setAttribute('data-state', state);
+    var st = el('abOcrState'); if(st){ st.textContent = STATE_LABEL[state] || '대기'; st.setAttribute('data-state', state); }
+    var ms = el('abOcrStatus'); if(ms) ms.textContent = text || '';
+    var dt = el('abOcrDetail');
+    if(dt){ if(detail){ dt.hidden = false; dt.textContent = detail; } else { dt.hidden = true; dt.textContent = ''; } }
+  }
+
+  /* 응답(analyze-field-media JSON) → 화면 문구 */
+  function describeResult(d, slot){
+    var det = (d && d.detected) || {};
+    var total = Number(det.total) || 0;
+    var odds = Number(det.odds_win) || 0;
+    var wk = Number(det.weight_kg) || 0;
+    var code = (d && d.notice_code) || 'unreadable';
+    var bt = (d && d.bet_type) || 'unknown';
+    var state = 'warn', text = '', detail = '';
+    if(code === 'ok'){
+      state = 'ok';
+      text = '✓ ' + odds + '마리 단승 배당 자동 입력 완료';
+      if(wk > 0) text += ' · 마체중 ' + wk + '마리';
+    } else if(code === 'no_win_odds'){
+      state = 'warn';
+      text = (bt === 'trio' ? '⚠ 삼복승식 표 감지 · 단승 숫자 없음' : '⚠ 복승식 표 감지 · 단승 숫자 없음') + ' (단승 배당 미감지 · 단승식 화면 필요)';
+    } else if(code === 'partial'){
+      state = 'warn';
+      text = '⚠ 일부 숫자 확인 필요 · 단승 배당 ' + odds + '/' + total + '마리만 인식';
+    } else if(code === 'weights_ok'){
+      state = 'ok';
+      text = '✓ 체중표 ' + wk + '마리 마체중 자동 입력 완료';
+    } else if(code === 'weights_partial'){
+      state = 'warn';
+      text = '⚠ 일부 숫자 확인 필요 · 체중표 ' + wk + '/' + total + '마리만 인식';
+    } else if(bt === 'win'){
+      state = 'warn';
+      text = '⚠ 단승 배당 미감지 — 단승식 화면 필요';
+    } else {
+      state = 'warn';
+      text = '⚠ 사진을 판독하지 못했습니다 · 다시 촬영해 주세요';
+    }
+    if(d && d.notes && d.notes !== d.notice) detail = '🤖 ' + d.notes;
+    if(bt && bt !== 'win' && bt !== 'weights' && bt !== 'unknown' && code === 'no_win_odds'){
+      detail = (detail ? detail + ' · ' : '') + '사진 종류: ' + (d.bet_type_label || bt) + '식 표';
+    }
+    return { state: state, text: text, detail: detail, code: code, bet_type: bt, odds: odds, weights: wk, total: total };
+  }
+
+  /* 응답 → 현재 경주의 5마리 카드에 자동 입력(값이 null 인 항목은 절대 건드리지 않는다) */
+  function applyResult(d, slot, key){
+    var c = ctx();
+    if(!c || c.key !== key) return { applied: false, stale: true };
+    var e = c.e; if(!e) return { applied: false, stale: false };
+    if(!c.top || !c.top.length) return { applied: false, stale: false };
+    try{ var ee = aibPipeEntries(c.r, true); if(ee) e = ee; }catch(_e){}
+    var byRank = {};
+    for(var i = 0; i < c.top.length; i++) byRank[Number(c.top[i].rank) || (i + 1)] = Number(c.top[i].chul_no);
+    var oddsField = (slot === 't20') ? 'odds_t20' : (slot === 't10' ? 'odds_t10' : null);
+    /* 이중 방어: 단승(win) 판정일 때만 단승 배당 칸을 채운다 — 복승/삼복승 숫자가 와도 절대 쓰지 않는다 */
+    var allowOdds = !!(d && d.bet_type === 'win' && slot !== 'weights');
+    var allowWeight = !!(d && (d.bet_type === 'weights' || d.bet_type === 'win'));
+    var counts = { odds: 0, wcur: 0, wprev: 0, water: 0 };
+    var horses = (d && d.horses) || {};
+    Object.keys(horses).forEach(function(k){
+      var hr = horses[k] || {};
+      var no = Number(k);
+      var rank = null;
+      Object.keys(byRank).forEach(function(rk){ if(byRank[rk] === no) rank = Number(rk); });
+      if(rank === null) return;
+      var chk = aibPipeCheck(e, rank); if(!chk) return;
+      if(allowOdds && oddsField && hr.odds_win !== null && hr.odds_win !== undefined && isFinite(Number(hr.odds_win))){
+        chk[oddsField] = Math.round(Number(hr.odds_win) * 10) / 10;
+        counts.odds++;
+      }
+      if(allowWeight && hr.weight_kg !== null && hr.weight_kg !== undefined && isFinite(Number(hr.weight_kg))){
+        var wv = Number(hr.weight_kg);
+        chk.weight_cur_kg = wv;
+        counts.wcur++;
+        if(hr.weight_diff !== null && hr.weight_diff !== undefined && isFinite(Number(hr.weight_diff))){
+          chk.weight_prev_kg = Math.round((wv - Number(hr.weight_diff)) * 10) / 10;
+          counts.wprev++;
+        }
+      }
+      chk.weight_delta_kg = aibPipeDelta(chk);
+    });
+    if(d && d.track_water_pct !== null && d.track_water_pct !== undefined && isFinite(Number(d.track_water_pct))){
+      e.track_water_pct = Number(d.track_water_pct);
+      counts.water++;
+    }
+    if(d && d.track_condition && !e.track_note){
+      e.track_note = String(d.track_condition).slice(0, 40);
+    }
+    e.saved_at = (typeof aibNowLocalISO === 'function') ? aibNowLocalISO() : e.saved_at;
+    if(typeof aibQcPersist === 'function') aibQcPersist();
+    if(typeof aibPipeRefresh === 'function') aibPipeRefresh();
+    return { applied: true, counts: counts, stale: false };
+  }
+
+  /* 5마리 전부 T-10 배당 + 마체중이 채워지면 '준비 완료' 강조 */
+  function evaluateReady(){
+    var p = el('abOcrPanel'); if(!p) return false;
+    var c = ctx();
+    var total = 0, haveOdds = 0, haveW = 0, ready = false;
+    if(c && c.e && c.top && c.top.length){
+      total = c.top.length;
+      for(var i = 0; i < c.top.length; i++){
+        var rk = Number(c.top[i].rank) || (i + 1);
+        var chk = aibPipeCheck(c.e, rk); if(!chk) continue;
+        var hasO = (chk.odds_t10 !== null && chk.odds_t10 !== undefined && chk.odds_t10 !== '');
+        var hasW = (chk.weight_cur_kg !== null && chk.weight_cur_kg !== undefined && chk.weight_cur_kg !== '');
+        if(hasO) haveOdds++;
+        if(hasW) haveW++;
+      }
+      ready = total > 0 && haveOdds === total && haveW === total;
+    }
+    p.setAttribute('data-ready', ready ? '1' : '0');
+    p.setAttribute('data-filled', haveOdds + '/' + haveW + '/' + total);
+    var note = el('abOcrReadyNote');
+    if(note){
+      if(ready) note.textContent = '✅ ' + total + '마리 단승 배당 · 마체중 입력 완료 — 💾 저장 후 자동 재계산을 1번 누르면 확정됩니다.';
+      else if(total > 0) note.textContent = '입력 현황 · T-10 배당 ' + haveOdds + '/' + total + ' · 마체중 ' + haveW + '/' + total;
+      else note.textContent = '';
+    }
+    var sb = el('abTpSaveBtn'); if(sb) sb.classList.toggle('ab-ocr-ready', !!ready);
+    return ready;
+  }
+
+  /* 현재 경주 기준으로 패널·슬롯 상태줄 다시 그리기(경주 전환 · 늦게 온 이전 경주 응답 폐기 뒤) */
+  function refreshPanelForCurrent(){
+    if(S.busy) return;
+    var c = ctx();
+    var last = c ? S.last[c.key] : null;
+    setSlotLine('t10', 'idle', ''); setSlotLine('t20', 'idle', '');
+    if(last){ setPanel(last.state, last.text, last.detail || ''); setSlotLine(last.slot, last.state, last.text); }
+    else setPanel('idle', IDLE_TEXT, '');
+    evaluateReady();
+  }
+
+  /* analyze-field-media 호출 → 결과 적용 */
+  async function invoke(slot, path, opt){
+    opt = opt || {};
+    if(S.busy){ if(!opt.quiet) toast('🤖 이미 AI 숫자 판독 중입니다...'); return null; }
+    var c = ctx();
+    if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return null; }
+    if(!isAdmin()){ setPanel('err', '🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.', ''); toast('🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.'); return null; }
+    if(!c.top || !c.top.length){
+      setPanel('warn', '⚠ 이 경주는 촬영 대상 5마리(top5) 정보가 없어 사진 판독을 할 수 없습니다.', '');
+      if(!opt.quiet) toast('⚠️ 이 경주는 촬영 대상 5마리(top5) 정보가 없습니다.');
+      return null;
+    }
+    if(!path){ setPanel('warn', '⚠ 판독할 사진이 아직 없습니다.', ''); return null; }
+    var seq = ++S.runSeq;
+    S.busy = true; S.current = { seq: seq, slot: slot, raceKey: c.key };
+    var busyText = '🤖 AI 숫자 판독 중...';
+    setPanel('busy', busyText, '사진을 GPT-4o-mini 로 읽고 있습니다. 보통 3~8초 걸립니다. (창을 닫지 마세요)');
+    if(slot === 't10' || slot === 't20') setSlotLine(slot, 'busy', busyText);
+    var body = {
+      date: c.meta.race_date, meet: c.meta.meet, rc_no: c.meta.rc_no,
+      slot: slot, storage_path: path,
+      horses: c.top.map(function(h){ return { hr_no: Number(h.chul_no), hr_name: h.hr_name || '' }; })
+    };
+    var data = null, errMsg = '';
+    try{
+      var res = await sb.functions.invoke(FN, { body: body });
+      if(res && res.error){
+        try{ if(res.error.context && typeof res.error.context.json === 'function'){ var eb = await res.error.context.json(); errMsg = (eb && (eb.error || eb.message)) || ''; } }catch(_e){}
+        if(!errMsg) errMsg = res.error.message || 'AI 판독 요청에 실패했습니다.';
+      } else if(res && res.data && res.data.ok === false){
+        errMsg = res.data.error || 'AI 판독에 실패했습니다.';
+      } else {
+        data = res ? res.data : null;
+        if(!data) errMsg = 'AI 판독 응답이 비어 있습니다.';
+      }
+    }catch(err){ errMsg = (err && err.message) ? err.message : String(err); }
+    var stillCurrent = !!(S.current && S.current.seq === seq);
+    if(stillCurrent){ S.busy = false; S.current = null; }
+    if(!stillCurrent) return null;             /* 더 새로운 판독이 이미 시작됨 */
+    var c2 = ctx();
+    if(!c2 || c2.key !== c.key){               /* 경주가 바뀌었으면 늦게 온 결과를 버리고 새 경주 화면으로 되돌린다 */
+      refreshPanelForCurrent();
+      return null;
+    }
+    if(errMsg || !data || data.ok === false){
+      var em = String(errMsg || 'AI 판독에 실패했습니다.');
+      var isKey = /OPENAI_API_KEY/.test(em);
+      setPanel('err', '⚠ ' + em, isKey ? '관리자: Supabase Edge Function 시크릿에 OPENAI_API_KEY 를 등록하면 판독이 시작됩니다.' : '');
+      if(slot === 't10' || slot === 't20') setSlotLine(slot, 'err', '⚠ ' + em);
+      S.last[c.key] = { state: 'err', text: em, detail: '', slot: slot, at: Date.now() };
+      if(!opt.quiet) toast('⚠️ AI 판독 실패: ' + em);
+      return null;
+    }
+    var desc = describeResult(data, slot);
+    applyResult(data, slot, c.key);
+    setPanel(desc.state, desc.text, desc.detail || '');
+    if(slot === 't10' || slot === 't20') setSlotLine(slot, desc.state, desc.text);
+    S.last[c.key] = { state: desc.state, text: desc.text, detail: desc.detail || '', slot: slot, at: Date.now(), code: desc.code };
+    evaluateReady();
+    if(!opt.quiet) toast('🤖 ' + desc.text);
+    return data;
+  }
+
+  /* 한 슬롯 재판독 — aibOcrRun('t10' | 't20') */
+  async function aibOcrRun(slot, opt){
+    opt = opt || {};
+    slot = (slot === 't20') ? 't20' : 't10';
+    var c = ctx();
+    if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return null; }
+    if(!isAdmin()){ setPanel('err', '🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.', ''); toast('🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.'); return null; }
+    var e = c.e || {};
+    var path = slot === 't20' ? e.odds_photo_t20_path : e.odds_photo_t10_path;
+    var label = slot === 't20' ? 'T-20' : 'T-10';
+    if(!path){
+      var pend = false; try{ pend = !!(typeof AIB !== 'undefined' && AIB.qcImg && AIB.qcImg[slot] && AIB.qcImg[slot].file); }catch(_pe){}
+      var msg = pend
+        ? ('⚠ ' + label + ' 사진이 아직 저장되지 않았습니다 — 💾 저장을 누르면 자동으로 판독합니다.')
+        : ('⚠ ' + label + ' 배당판 사진이 없습니다. 먼저 📷 바로 촬영이나 사진 고르기로 올려 주세요.');
+      setPanel('warn', msg, '');
+      setSlotLine(slot, 'warn', msg);
+      if(!opt.quiet) toast(msg);
+      return null;
+    }
+    return await invoke(slot, path, opt);
+  }
+
+  /* 패널 버튼 — 저장된 T-20 → T-10 순서로 다시 판독(마지막에 T-10 상태가 패널에 남는다) */
+  async function aibOcrRunAll(){
+    var c = ctx();
+    if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return null; }
+    if(!isAdmin()){ setPanel('err', '🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.', ''); toast('🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.'); return null; }
+    var e = c.e || {};
+    var did = 0, last = null;
+    if(e.odds_photo_t20_path){ did++; last = await invoke('t20', e.odds_photo_t20_path, { quiet: true }); }
+    if(e.odds_photo_t10_path){ did++; last = await invoke('t10', e.odds_photo_t10_path, { quiet: true }); }
+    if(!did){
+      var msg = '⚠ 저장된 T-10 · T-20 배당판 사진이 없습니다. 먼저 📷 바로 촬영이나 사진 고르기로 올려 주세요.';
+      setPanel('warn', msg, '');
+      toast(msg);
+      return null;
+    }
+    return last;
+  }
+
+  /* ⚖️ 체중표 사진 — 비공개 버킷에 올린 뒤 weights 슬롯으로 판독(DB 컬럼 추가 없음) */
+  function aibOcrPickWeights(){
+    var c = ctx();
+    if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return; }
+    if(!isAdmin()){ setPanel('err', '🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.', ''); toast('🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.'); return; }
+    var inp = el('abOcrWeightsInput'); if(!inp) return;
+    try{ inp.value = ''; }catch(_e){}
+    inp.click();
+  }
+  async function aibOcrOnWeightsFile(input){
+    var file = input && input.files && input.files[0];
+    try{ if(input) input.value = ''; }catch(_e){}
+    if(!file) return null;
+    if(!/^image\//.test(file.type || '')){ toast('⚠️ 이미지 파일만 판독할 수 있습니다. (jpg · png)'); return null; }
+    var c = ctx();
+    if(!c){ toast('⚠️ 판독할 경주를 먼저 선택해 주세요.'); return null; }
+    if(!isAdmin()){ setPanel('err', '🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.', ''); toast('🔐 관리자 로그인 후 AI 사진 판독을 사용할 수 있습니다.'); return null; }
+    if(!c.top || !c.top.length){ setPanel('warn', '⚠ 이 경주는 촬영 대상 5마리(top5) 정보가 없어 사진 판독을 할 수 없습니다.', ''); return null; }
+    var ext = '.jpg';
+    var nm = String(file.name || '');
+    if(nm.indexOf('.') >= 0) ext = nm.slice(nm.lastIndexOf('.')).toLowerCase();
+    if(!/^\.(jpe?g|png|webp|gif|heic|heif)$/.test(ext)) ext = '.jpg';
+    var path = 'field-checks/' + c.meta.race_date + '/' + c.meta.meet + '-' + c.meta.rc_no + '/weights-' + Date.now() + ext;
+    setPanel('busy', '🤖 체중표 사진 올리는 중...', '');
+    try{
+      var up = await sb.storage.from(BUCKET).upload(path, file, { upsert: true, contentType: file.type || undefined });
+      if(up && up.error){
+        var em = '체중표 사진 업로드 실패: ' + (up.error.message || 'upload failed');
+        setPanel('err', '⚠ ' + em, ''); toast('⚠️ ' + em); return null;
+      }
+    }catch(err){
+      var em2 = (err && err.message) ? err.message : String(err);
+      setPanel('err', '⚠ 체중표 사진 업로드 실패: ' + em2, ''); toast('⚠️ 체중표 사진 업로드 실패: ' + em2); return null;
+    }
+    S.weightsPath[c.key] = path;
+    return await invoke('weights', path, {});
+  }
+
+  /* ----- 기존 함수 감싸기(원래 함수는 그대로 호출) -------------------------- */
+  function wrap(name, make){
+    if(typeof window[name] !== 'function' || window[name].__ocrWrapped) return false;
+    var w = make(window[name]);
+    w.__ocrWrapped = true;
+    window[name] = w;
+    return true;
+  }
+  /* ① 저장 직후 자동 판독 — 새로 올라간 T-10/T-20 사진이 있으면 analyze-field-media 자동 호출 */
+  wrap('aibQcSaveToDb', function(orig){
+    return async function(){
+      var b = { key: '', ts: '', t10: '', t20: '', f10: null, f20: null };
+      try{
+        var c0 = ctx();
+        b.key = c0 ? c0.key : '';
+        b.ts = (c0 && c0.e) ? (c0.e.db_updated_at || '') : '';
+        b.t10 = (c0 && c0.e) ? (c0.e.odds_photo_t10_path || '') : '';
+        b.t20 = (c0 && c0.e) ? (c0.e.odds_photo_t20_path || '') : '';
+        b.f10 = (AIB.qcImg && AIB.qcImg.t10) ? AIB.qcImg.t10.file : null;
+        b.f20 = (AIB.qcImg && AIB.qcImg.t20) ? AIB.qcImg.t20.file : null;
+      }catch(_e){}
+      var r = await orig.apply(this, arguments);
+      try{
+        var c1 = ctx();
+        if(!c1 || !c1.e || !b.key || c1.key !== b.key) return r;
+        if((c1.e.db_updated_at || '') === b.ts) return r;   /* 저장 실패(updated_at 그대로) → 판독 안 함 */
+        var runT10 = !!(b.f10 && b.f10 !== S.doneFile.t10 && c1.e.odds_photo_t10_path && c1.e.odds_photo_t10_path !== b.t10);
+        var runT20 = !!(b.f20 && b.f20 !== S.doneFile.t20 && c1.e.odds_photo_t20_path && c1.e.odds_photo_t20_path !== b.t20);
+        if(runT10) S.doneFile.t10 = b.f10;
+        if(runT20) S.doneFile.t20 = b.f20;
+        if(runT20 && runT10) aibOcrRun('t20', { auto: true, quiet: true }).then(function(){ return aibOcrRun('t10', { auto: true, quiet: true }); });
+        else if(runT20) aibOcrRun('t20', { auto: true, quiet: true });
+        else if(runT10) aibOcrRun('t10', { auto: true, quiet: true });
+      }catch(_e2){}
+      return r;
+    };
+  });
+  /* ② aibPipeRefresh 가 끝날 때마다 '준비 완료' 상태 갱신 */
+  wrap('aibPipeRefresh', function(orig){
+    return function(){ var r = orig.apply(this, arguments); try{ evaluateReady(); }catch(_e){} return r; };
+  });
+  /* ③ 경주 전환 — 패널·슬롯 상태줄을 새 경주 기준으로 */
+  wrap('aibQcOnRaceChange', function(orig){
+    return function(){
+      var r = orig.apply(this, arguments);
+      try{
+        setSlotLine('t10', 'idle', ''); setSlotLine('t20', 'idle', '');
+        if(S.busy) setPanel('busy', '🤖 이전 경주 사진 판독 마무리 중... (결과는 이전 경주에만 반영됩니다)', '');
+        else refreshPanelForCurrent();
+      }catch(_e){}
+      return r;
+    };
+  });
+  /* ④ 사진 선택(아직 저장 전) → 안내 / 해제 → 상태줄 비움 */
+  wrap('aibQcOnImage', function(orig){
+    return function(slot, input){
+      var r = orig.apply(this, arguments);
+      try{
+        if((slot === 't10' || slot === 't20') && AIB.qcImg && AIB.qcImg[slot] && AIB.qcImg[slot].file){
+          S.doneFile[slot] = null;
+          var msg = '📷 ' + (slot === 't20' ? 'T-20' : 'T-10') + ' 사진 선택됨 — 💾 저장을 누르면 🤖 AI 숫자 판독이 자동으로 시작됩니다.';
+          setSlotLine(slot, 'idle', msg);
+          setPanel('idle', msg, '');
+        }
+      }catch(_e){}
+      return r;
+    };
+  });
+  wrap('aibQcClearImage', function(orig){
+    return function(slot){
+      var r = orig.apply(this, arguments);
+      try{ if(slot === 't10' || slot === 't20'){ setSlotLine(slot, 'idle', ''); S.doneFile[slot] = null; } }catch(_e){}
+      return r;
+    };
+  });
+  wrap('aibQcReset', function(orig){
+    return function(){
+      var r = orig.apply(this, arguments);
+      try{ var c = ctx(); if(c) delete S.last[c.key]; setSlotLine('t10', 'idle', ''); setSlotLine('t20', 'idle', ''); setPanel('idle', IDLE_TEXT, ''); evaluateReady(); }catch(_e){}
+      return r;
+    };
+  });
+  /* ↺ 입력 초기화(aibPipeReset) — 카드 값은 지워지지만 저장된 사진 경로는 남으므로 패널만 대기로 */
+  wrap('aibPipeReset', function(orig){
+    return function(){
+      var r = orig.apply(this, arguments);
+      try{ var c = ctx(); if(c) delete S.last[c.key]; setSlotLine('t10', 'idle', ''); setSlotLine('t20', 'idle', ''); setPanel('idle', IDLE_TEXT, ''); evaluateReady(); }catch(_e){}
+      return r;
+    };
+  });
+
+  window.aibOcrRun = aibOcrRun;
+  window.aibOcrRunAll = aibOcrRunAll;
+  window.aibOcrPickWeights = aibOcrPickWeights;
+  window.aibOcrOnWeightsFile = aibOcrOnWeightsFile;
+
+  setPanel('idle', IDLE_TEXT, '');
+  evaluateReady();
 })();
 </script>
 </body>
