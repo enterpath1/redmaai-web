@@ -6085,6 +6085,7 @@ body.sk-lock{overflow:hidden}
       </div>
 
       <div class="talk-layout">
+        <aside class="panel lounge-main-stage" id="loungeMainStage" aria-label="라운지 주제 무대"></aside>
         <div class="lounge-placeholder" id="loungePlaceholder" aria-hidden="true" hidden></div>
         <div class="panel lounge-card" id="loungeCard">
           <div class="panel-head talk-head">
@@ -6116,7 +6117,7 @@ body.sk-lock{overflow:hidden}
             </div>
           </div>
           <div class="chat-input-row">
-            <input class="chat-input" id="chatInput" maxlength="200" placeholder="메시지를 입력해 보세요 — 로그인 후 작성됩니다" onkeydown="if(event.key==='Enter') sendChat()">
+            <input class="chat-input" id="chatInput" maxlength="200" placeholder="메시지 입력 (로그인 필요)" onkeydown="if(event.key==='Enter') sendChat()">
             <button type="button" class="btn btn-primary btn-sm" id="chatSendBtn" onclick="sendChat()">전송</button>
             <button type="button" class="btn btn-reply btn-sm" id="chatReplyBtn" onclick="sendReplyChat()" title="선택한 글에 답글 달기">답글</button>
           </div>
@@ -6137,7 +6138,7 @@ body.sk-lock{overflow:hidden}
           </div>
           <!-- LOUNGE_INTRO_HTML_END -->
         </div>
-        <aside class="talk-aside">
+        <aside class="talk-aside" hidden aria-hidden="true">
           <div class="panel">
             <div class="panel-head"><div class="panel-title">🔥 지금 뜨는 경주</div></div>
             <div class="hot-list">
@@ -19908,6 +19909,95 @@ html.lounge-max-lock body{position:fixed;left:0;right:0;top:var(--lounge-lock-to
 }
 </style>
 <!-- LOUNGE_SPLIT_STYLE_END -->
+<!-- LOUNGE_PAGE_STYLE_START -->
+<style id="loungePageStyle">
+/* ============ 레드마 라운지 · 본 페이지 좌(빈 무대)·우(통합 라운지 채팅) 재배치 + 히어로 슬림화 (2026-12-27) ============ */
+
+/* 1) 🔥 지금 뜨는 경주 · 📌 토론 규칙(우측 aside) 완전 숨김 */
+#view-talk .talk-aside,
+#view-talk .talk-aside[hidden]{display:none !important}
+
+/* 2) 본 페이지 왼쪽 빈 주제 무대 — 기본(모바일) 숨김, PC(>=768px)에서만 표시 */
+#view-talk .lounge-main-stage{display:none}
+
+/* 3) 상단 히어로(LIVE TALK · 레드마 라운지) 슬림 스트립 — 기본(PC) */
+#view-talk .page-hero{
+  margin-top:-14px;                 /* main padding-top 22px → 티커↔히어로 8px */
+  padding:8px 16px;border-radius:14px;
+  gap:8px 14px;
+}
+#view-talk .page-hero > div:first-child{
+  display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;min-width:0;
+}
+#view-talk .page-hero .eyebrow{font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+#view-talk .page-hero h2{font-size:24px;line-height:1.15;margin:0;white-space:nowrap}
+#view-talk .page-hero p{font-size:14px;line-height:1.45;margin:0;max-width:none}
+#view-talk .page-hero .ph-stats{gap:6px;flex-wrap:nowrap}
+#view-talk .page-hero .ph-stat{
+  display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap;
+  padding:5px 10px;border-radius:10px;
+}
+#view-talk .page-hero .ph-stat b{display:inline;font-size:17px;line-height:1.1}
+#view-talk .page-hero .ph-stat span{display:inline;font-size:12.5px;line-height:1.1;margin-top:0}
+
+/* 4) 히어로↔2단 간격 축소 (16px → 10px) */
+#view-talk .talk-layout{margin-top:10px}
+
+@media (min-width:768px){
+  /* 본문 2단: 왼쪽 넓은 빈 주제 무대(약 66%) | 오른쪽 좁은 통합 라운지 채팅(약 34%) */
+  #view-talk .talk-layout{
+    grid-template-columns:minmax(0,1.94fr) minmax(330px,1fr);
+    gap:14px;align-items:stretch;
+  }
+  /* 빈 무대는 .panel 클래스 그대로 — 채팅 카드와 같은 테마 배경·테두리·그림자·모서리를 쓴다 */
+  #view-talk .talk-layout > .lounge-main-stage{display:block;grid-column:1;grid-row:1;min-width:0;min-height:520px}
+  #view-talk .talk-layout > .lounge-placeholder{grid-column:1;grid-row:1}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max){grid-column:2;grid-row:1;align-self:stretch}
+  /* 최대화 팝업 중(배경 고정)에는 빈 무대를 잠시 숨겨 자리표시자(placeholder)가 높이를 그대로 유지 */
+  html.lounge-max-lock #view-talk #loungeMainStage{display:none !important}
+
+  /* 오른쪽 좁은 채팅 카드 — 헤더(제목 + 채팅방 입장하기 + 인기글 랭킹)를 좁은 폭에 맞게 컴팩트 */
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .panel-head{padding:10px 12px;gap:6px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .talk-head-row{gap:8px;flex-wrap:wrap;row-gap:6px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .talk-head .panel-title{font-size:16px;gap:5px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .panel-sub{font-size:12.5px;margin-top:2px;line-height:1.35}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .lounge-head-actions{gap:5px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .lounge-max-btn{font-size:13px;height:28px;padding:0 9px 0 8px;gap:4px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .lounge-max-btn .lmb-ico{font-size:13px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-rank-btn{font-size:13px;height:28px;padding:0 8px 0 7px;gap:4px}
+
+  /* 좁은 칸에서도 채팅 목록·줄바꿈이 가로로 넘치지 않게 */
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .chat-list{padding:4px 10px 6px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-msg{min-width:0}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-msg-top{min-width:0}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-user{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-text,
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-quote-body,
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-reply{overflow-wrap:anywhere}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-likes{flex-wrap:wrap;row-gap:4px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) .chat-quote-src{min-width:0}
+
+  /* 0a16535에서 데스크톱 일반 화면에 숨겼던 입력줄(입력칸 + 전송 + 답글)·답글 바를 본 페이지 오른쪽 채팅 칸에서 다시 표시 */
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .chat-input-row{display:flex;padding:9px 10px;gap:6px;align-items:center}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .chat-reply-bar:not([hidden]){display:block;padding:6px 10px 0}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .chat-reply-bar:not([hidden]) + .chat-input-row{border-top:none;padding:6px 10px 9px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .chat-input-row .chat-input{padding:8px 10px;font-size:15px;min-width:0}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max) > .chat-input-row .btn-sm{padding:8px 9px;font-size:13.5px;flex:0 0 auto;white-space:nowrap}
+}
+
+@media (max-width:767px){
+  #view-talk .page-hero{margin-top:-6px;padding:8px 12px;border-radius:14px;gap:6px}
+  #view-talk .page-hero .eyebrow{font-size:11.5px}
+  #view-talk .page-hero h2{font-size:22px;line-height:1.15;margin:2px 0 0}
+  #view-talk .page-hero p{font-size:13px;line-height:1.45;margin:3px 0 0}
+  #view-talk .page-hero .ph-stats{gap:6px}
+  #view-talk .page-hero .ph-stat{display:flex;align-items:baseline;gap:5px;min-width:0;padding:4px 9px;border-radius:9px}
+  #view-talk .page-hero .ph-stat b{display:inline;font-size:15px;line-height:1.1}
+  #view-talk .page-hero .ph-stat span{display:inline;font-size:11.5px;line-height:1.1;margin-top:0}
+  #view-talk .talk-layout{margin-top:10px}
+}
+</style>
+<!-- LOUNGE_PAGE_STYLE_END -->
 <script id="loungeMaxScript">
 /* ============ 레드마 라운지 · ⛶ 화면 최대화 팝업 (2026-12-26) ============ */
 var loungeMaxScrollY = 0;
