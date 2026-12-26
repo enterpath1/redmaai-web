@@ -6310,7 +6310,7 @@ body.sk-lock{overflow:hidden}
           <div class="notice-add">
             <select class="mini-select" id="noticeType"><option>공지</option><option>속보</option><option>이벤트</option></select>
             <input class="mini-input" id="noticeTitle" placeholder="새 공지 제목을 입력하세요 (DB에 저장됩니다)" style="flex:1;min-width:200px">
-            <input class="mini-input" id="noticeBody" placeholder="상세 내용 (선택 — 티커를 누르면 표시)" style="flex:1;min-width:200px">
+            <input class="mini-input" id="noticeBodyIn" placeholder="상세 내용 (선택 — 티커를 누르면 표시)" style="flex:1;min-width:200px">
             <select class="mini-select" id="noticeLink" title="상세 패널의 바로가기 화면 (선택)"><option value="">바로가기 없음</option><option value="redma">레드마AI</option><option value="expert">전문위원</option><option value="japan">일경 AI</option><option value="quant">퀀트매니저</option><option value="live">예상지</option><option value="ranking">분석 랭킹</option><option value="talk">레드마 라운지</option><option value="guide">이용 안내 열기</option></select>
             <button class="btn btn-primary btn-sm" onclick="addNotice()">+ 공지 추가</button>
           </div>
@@ -11254,8 +11254,8 @@ async function addNotice(){
   const title = titleEl.value.trim();
   if(!title){ demoToast('공지 제목을 입력해 주세요.'); titleEl.focus(); return; }
   const type = ($('#noticeType') || {}).value || '공지';
-  const bodyEl = $('#noticeBody'), linkEl = $('#noticeLink');
-  const body = bodyEl ? bodyEl.value.trim() : '';
+  const bodyEl = $('#noticeBodyIn'), linkEl = $('#noticeLink');
+  const body = (bodyEl && bodyEl.value != null) ? String(bodyEl.value).trim() : '';
   const link = linkEl ? linkEl.value : '';
   const d = new Date();
   const date = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
