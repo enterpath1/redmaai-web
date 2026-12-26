@@ -5715,6 +5715,7 @@ body.sk-lock{overflow:hidden}
 /* 🪜 레드마 사다리 — PC(≥1024px)는 좌측 트랙 + 우측 컨트롤 2단이 들어가게 스테이지를 넓게(최대 1120px) */
 @media (min-width: 1024px) {
   .rgh-stage.is-ladder .rgh-frame-wrap { max-width: 1120px; }
+  .rgh-stage.is-blind .rgh-frame-wrap { max-width: 1220px; }
 }
 
 @media (max-width: 1024px) {
@@ -25896,6 +25897,7 @@ function opsOnOpen(){
     hub.hidden = true; hub.style.display = 'none';
     stage.hidden = false; stage.style.display = 'block';
     stage.classList.toggle('is-ladder', key === 'ladder');
+    stage.classList.toggle('is-blind', key === 'blind-race');
     openerId = g.opener;
     frame.title = g.title;
     if (frame.dataset.game !== key) {
@@ -25913,6 +25915,7 @@ function opsOnOpen(){
   window.closeRedgameGame = function () {
     stage.hidden = true; stage.style.display = 'none';
     stage.classList.remove('is-ladder');
+    stage.classList.remove('is-blind');
     hub.hidden = false; hub.style.display = '';
     window.scrollTo({ top: 0, behavior: 'instant' });
     var b = document.getElementById(openerId);
