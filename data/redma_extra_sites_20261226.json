@@ -2,22 +2,23 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20261226",
  "date_label": "2026년 12월 26일 (토)",
- "collected_at_kst": "2026-12-26 11:25:42",
- "collected_label": "11:25 KST",
+ "collected_at_kst": "2026-12-26 11:50:12",
+ "collected_label": "11:50 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20261226.json",
-  "generated_at_kst": "2026-12-26 11:25:37",
-  "updated_label": "11:25 KST",
+  "generated_at_kst": "2026-12-26 11:49:55",
+  "updated_label": "11:49 KST",
   "races_total": 17,
-  "races_finished": 2,
+  "races_finished": 3,
   "same_md_races": [
    "서울 1R",
-   "서울 2R"
+   "서울 2R",
+   "서울 3R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2026-12-26 11:25:37",
-  "qnl_races": 2
+  "odds_fetched_at_kst": "2026-12-26 11:49:55",
+  "qnl_races": 3
  },
  "sites": [
   {
@@ -26,7 +27,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 2,
+   "n": 3,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -36,12 +37,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 50.0,
-   "place_hits": 1,
-   "place_pct": 50.0,
+   "win_pct": 33.3,
+   "place_hits": 2,
+   "place_pct": 66.7,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 90.0,
+   "return_pct": 60.0,
    "return_sum": 1.8,
    "races": [
     {
@@ -85,6 +86,27 @@
       "chul_no": 10,
       "hr_name": "샤인로드"
      }
+    },
+    {
+     "key": "sl-3",
+     "meet": "서울",
+     "rc_no": 3,
+     "st_time": "11:25",
+     "picks": [
+      1
+     ],
+     "pick_name": "러블리잭팟",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": true,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 9,
+      "hr_name": "리더스파트너"
+     }
     }
    ],
    "pending_races": [
@@ -97,11 +119,6 @@
      "meet": "제주",
      "rc_no": 2,
      "pick_name": "미르황후"
-    },
-    {
-     "meet": "서울",
-     "rc_no": 3,
-     "pick_name": "러블리잭팟"
     },
     {
      "meet": "제주",
@@ -170,9 +187,9 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "11:25 KST",
+   "collected_at_kst": "11:50 KST",
    "source": "live",
-   "source_html_sha256": "59d0575d4c36771e4278732e033aba3ff6ecc01dab0fb4e6045358ae321f47a1",
+   "source_html_sha256": "fd7d93aebda23bf1b0fb4988b3986f86e38919c0b29ab8ec9bc6a6e6276ac059",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.7
    },
@@ -441,10 +458,10 @@
      "hr_name": "러블리잭팟",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
+     "site_final_rank": 3,
      "site_top1_hit": null,
      "site_top3_hit": null,
-     "site_win_odds": null
+     "site_win_odds": 3.7
     },
     {
      "race_id": 28451,
@@ -627,22 +644,22 @@
    "url": "https://oddscast.bet/",
    "desc": "오늘의 AI 마스터 픽 축마 + AI 컨센서스 2순위 (상위 2두 · 17경주 전체)",
    "status": "ok",
-   "n": 2,
+   "n": 3,
    "quinella_eligible": true,
    "combo_hits": 0,
-   "combo_n": 2,
+   "combo_n": 3,
    "combo_pct": 0.0,
    "combo_pct_over_combo_n": 0.0,
    "combo_return_pct": 0.0,
    "combo_return_sum": 0,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 50.0,
-   "place_hits": 1,
-   "place_pct": 50.0,
+   "win_pct": 33.3,
+   "place_hits": 2,
+   "place_pct": 66.7,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 90.0,
+   "return_pct": 60.0,
    "return_sum": 1.8,
    "races": [
     {
@@ -688,6 +705,28 @@
       "chul_no": 10,
       "hr_name": "샤인로드"
      }
+    },
+    {
+     "key": "sl-3",
+     "meet": "서울",
+     "rc_no": 3,
+     "st_time": "11:25",
+     "picks": [
+      1,
+      8
+     ],
+     "pick_name": "러블리잭팟",
+     "pick_prob": 17.0,
+     "identity_ok": true,
+     "win": false,
+     "combo": false,
+     "place": true,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 9,
+      "hr_name": "리더스파트너"
+     }
     }
    ],
    "pending_races": [
@@ -700,11 +739,6 @@
      "meet": "제주",
      "rc_no": 2,
      "pick_name": "전승자"
-    },
-    {
-     "meet": "서울",
-     "rc_no": 3,
-     "pick_name": "러블리잭팟"
     },
     {
      "meet": "제주",
@@ -772,9 +806,9 @@
     "서울"
    ],
    "sample_note": "",
-   "collected_at_kst": "11:25 KST",
+   "collected_at_kst": "11:50 KST",
    "source": "live",
-   "source_html_sha256": "3700f82a92d27b612d4b3790e19faed6515eaf438218199cacf0f308ee9f43dc",
+   "source_html_sha256": "f9977cc960f6033508891c08c55b0c8cdb980f5c60165732e7e2662817eb3ea8",
    "site_claim_ignored": {
     "place3_rate_pct": 54.2,
     "win_rate_pct": 24.9
@@ -809,8 +843,8 @@
      "rc_dist": 900,
      "chul_no": 4,
      "hr_name": "해강",
-     "win_prob": 14.0,
-     "reason": "종합 1위(18.8점). 최근 폼 85.0 (출주마 중 상위). 최근2위, 낙마위험30.",
+     "win_prob": 22.0,
+     "reason": "직전 2착의 폼 85와 말 점수 최고로 이 판에서 가장 믿을 만한 실전형이라 우승 후보로 지목한다.",
      "second": {
       "chul_no": 2,
       "hr_name": "비상신화"
@@ -865,7 +899,7 @@
      "meet_raw": "서울",
      "meet": "서울",
      "rc_no": 3,
-     "st_time": "11:25",
+     "st_time": "11:30",
      "rc_dist": 1700,
      "chul_no": 1,
      "hr_name": "러블리잭팟",
@@ -1132,15 +1166,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "59d0575d4c36771e4278732e033aba3ff6ecc01dab0fb4e6045358ae321f47a1",
-   "html_bytes": 119593
+   "html_sha256": "fd7d93aebda23bf1b0fb4988b3986f86e38919c0b29ab8ec9bc6a6e6276ac059",
+   "html_bytes": 119727
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": null,
-   "html_sha256": "3700f82a92d27b612d4b3790e19faed6515eaf438218199cacf0f308ee9f43dc",
-   "html_bytes": 303901
+   "html_sha256": "f9977cc960f6033508891c08c55b0c8cdb980f5c60165732e7e2662817eb3ea8",
+   "html_bytes": 300932
   }
  }
 }
