@@ -3319,6 +3319,10 @@ body::before{
 .aisec#aisec-cfg > .ab-sec-head:first-child,
 .aisec#aisec-rv > .ab-sec-head:first-child{margin-top:8px}
 .ai-sub[hidden]{display:none!important}
+/* 🖱️ [🤖 레드마 AI 분석] 좌측 트리 호버 미리보기 등장(2026-12-27) — ☰ 메뉴와 같은 톤 */
+@keyframes aiTreeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.ai-sub-tree.ai-tree-in{animation:aiTreeIn .15s ease-out}
+@media (prefers-reduced-motion:reduce){.ai-sub-tree.ai-tree-in{animation:none}}
 /* 좌측 '🤖 레드마 AI 분석' 버튼 안 접기·펴기 화살표 (오른쪽 정렬) */
 .side-btn .ai-tree-chev{margin-left:auto;font-size:12px;line-height:1;color:var(--dim);flex:0 0 auto;opacity:.9}
 .side-btn:hover .ai-tree-chev,.side-btn.active .ai-tree-chev{color:inherit}
@@ -9266,15 +9270,68 @@ function setAiTreeOpen(open){
   if(chev) chev.textContent = open ? '▾' : '▸';
   return open;
 }
+/* 🖱️ [🤖 레드마 AI 분석] 좌측 트리 호버 미리보기(2026-12-27) — ☰ 메뉴와 같은 방식. 마우스 포인터 기기에서만 */
+let aiTreeHoverCloseTimer = null, aiTreeHoverPinned = false, aiTreeHoverOpenedByHover = false;
+function aiTreeHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
+function aiTreeIsOpen(){ var t = document.getElementById('aiSubNav'); return !!(t && !t.hidden); }
+function aiTreeHoverClearTimer(){ if(aiTreeHoverCloseTimer){ clearTimeout(aiTreeHoverCloseTimer); aiTreeHoverCloseTimer = null; } }
+function aiTreeHoverPin(){ aiTreeHoverClearTimer(); aiTreeHoverPinned = true; aiTreeHoverOpenedByHover = false; }
 function adminAiBtnClick(){
   var sec = document.getElementById('atab-9');
   var onTab9 = !!(sec && sec.classList.contains('active'));
   if(onTab9){
     var tree = document.getElementById('aiSubNav');
-    if(tree){ setAiTreeOpen(!!tree.hidden); return; }
+    if(tree){
+      /* 호버로 펼쳐진 트리의 첫 클릭은 접지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 */
+      if(aiTreeHoverCapable() && aiTreeHoverOpenedByHover && !aiTreeHoverPinned){ aiTreeHoverPin(); return; }
+      aiTreeHoverClearTimer(); aiTreeHoverPinned = false; aiTreeHoverOpenedByHover = false;
+      setAiTreeOpen(!!tree.hidden); return;
+    }
   }
+  aiTreeHoverPin();   /* 탭 이동으로 연 트리는 명시적으로 연 것이므로 마우스가 벗어나도 유지 */
   switchAdminTab(9);
 }
+/* 🖱️ 호버 이벤트: '🤖 레드마 AI 분석' 버튼/트리에 들어오면 펼침, 둘 다 벗어나면 200ms 유예 뒤 접힘 */
+(function(){
+  var wrap = document.getElementById('sideNav');
+  if(!wrap) return;
+  var btn = wrap.querySelector('.side-btn[data-atab="9"]'), tree = document.getElementById('aiSubNav');
+  if(!btn || !tree) return;
+  function enter(){
+    if(!aiTreeHoverCapable()) return;
+    aiTreeHoverClearTimer();
+    if(!aiTreeIsOpen()){
+      setAiTreeOpen(true);
+      tree.classList.remove('ai-tree-in'); void tree.offsetWidth; tree.classList.add('ai-tree-in');
+      aiTreeHoverOpenedByHover = true; aiTreeHoverPinned = false;
+    } else if(!aiTreeHoverOpenedByHover){
+      aiTreeHoverPinned = true;   /* 클릭·탭 이동으로 이미 열린 트리는 벗어나도 닫지 않는다 */
+    }
+  }
+  function leave(){
+    if(!aiTreeHoverCapable() || aiTreeHoverPinned) return;
+    aiTreeHoverClearTimer();
+    aiTreeHoverCloseTimer = setTimeout(function(){
+      aiTreeHoverCloseTimer = null;
+      if(aiTreeHoverPinned) return;
+      aiTreeHoverOpenedByHover = false;
+      if(aiTreeIsOpen()) setAiTreeOpen(false);
+    }, 200);
+  }
+  [btn, tree].forEach(function(el){
+    el.addEventListener('mouseenter', enter);
+    el.addEventListener('mouseleave', leave);
+  });
+  /* 다른 탭을 보다가 호버로 미리 펼친 트리의 하위 메뉴를 누르면 그 섹션으로 이동(탭 9 활성화) */
+  tree.addEventListener('click', function(e){
+    var sub = e.target && e.target.closest ? e.target.closest('.side-sub-btn') : null;
+    if(!sub) return;
+    var sec = document.getElementById('atab-9');
+    if(sec && !sec.classList.contains('active')) switchAdminTab(9, true);
+  }, true);
+})();
 
 function openAdmin(tab){
   tab = Math.min(11, Math.max(1, Number(tab) || 1));
@@ -9312,6 +9369,7 @@ function switchAdminTab(n, skipAutoLoad){
   var _aiChips = document.getElementById('aiSubChips');
   if(_aiChips) _aiChips.hidden = (n !== 9);
   setAiTreeOpen(n === 9);
+  if(typeof aiTreeHoverClearTimer === 'function'){ aiTreeHoverClearTimer(); aiTreeHoverPinned = (n === 9); aiTreeHoverOpenedByHover = false; }
   try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
@@ -11477,20 +11535,73 @@ function renderChatRank(){
     '</button>';
   }).join('');
 }
+/* 🖱️ [🔥 인기글 랭킹] 드롭다운 호버 미리보기(2026-12-27) — ☰ 메뉴와 같은 방식. 마우스 포인터 기기에서만 */
+let chatRankHoverCloseTimer = null, chatRankHoverPinned = false, chatRankHoverOpenedByHover = false;
+function chatRankHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
+function chatRankIsOpen(){ var p = document.getElementById('chatRankPop'); return !!(p && !p.hasAttribute('hidden')); }
+function chatRankHoverClearTimer(){ if(chatRankHoverCloseTimer){ clearTimeout(chatRankHoverCloseTimer); chatRankHoverCloseTimer = null; } }
+function openChatRank(){
+  var pop = document.getElementById('chatRankPop'), btn = document.getElementById('chatRankBtn');
+  if(!pop || !btn) return;
+  renderChatRank();
+  pop.removeAttribute('hidden');
+  btn.setAttribute('aria-expanded', 'true');
+}
 function toggleChatRank(ev){
   if(ev && ev.stopPropagation) ev.stopPropagation();
   var pop = document.getElementById('chatRankPop');
   var btn = document.getElementById('chatRankBtn');
   if(!pop || !btn) return;
-  var open = pop.hasAttribute('hidden');
-  if(open){ renderChatRank(); pop.removeAttribute('hidden'); } else { pop.setAttribute('hidden', ''); }
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(chatRankIsOpen()){
+    /* 호버로 펼쳐진 랭킹의 첫 클릭은 닫지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 */
+    if(chatRankHoverCapable() && chatRankHoverOpenedByHover && !chatRankHoverPinned){
+      chatRankHoverClearTimer(); chatRankHoverPinned = true; chatRankHoverOpenedByHover = false;
+      return;
+    }
+    closeChatRank(); return;
+  }
+  chatRankHoverClearTimer(); chatRankHoverOpenedByHover = false; chatRankHoverPinned = true;
+  openChatRank();
 }
 function closeChatRank(){
+  chatRankHoverClearTimer(); chatRankHoverOpenedByHover = false; chatRankHoverPinned = false;
   var pop = document.getElementById('chatRankPop');
   var btn = document.getElementById('chatRankBtn');
   if(pop && !pop.hasAttribute('hidden')){ pop.setAttribute('hidden', ''); if(btn) btn.setAttribute('aria-expanded', 'false'); }
 }
+/* 🖱️ 호버 이벤트: '🔥 인기글 랭킹' 버튼/랭킹판에 들어오면 즉시 펼침, 둘 다 벗어나면 200ms 유예 뒤 닫힘 */
+(function(){
+  var wrap = document.getElementById('chatRankWrap');
+  if(!wrap) return;
+  var btn = document.getElementById('chatRankBtn'), pop = document.getElementById('chatRankPop');
+  if(!btn || !pop) return;
+  function enter(){
+    if(!chatRankHoverCapable()) return;
+    chatRankHoverClearTimer();
+    if(!chatRankIsOpen()){
+      openChatRank();
+      chatRankHoverOpenedByHover = true; chatRankHoverPinned = false;
+    } else if(!chatRankHoverOpenedByHover){
+      chatRankHoverPinned = true;   /* 클릭 등으로 이미 열린 랭킹은 벗어나도 닫지 않는다 */
+    }
+  }
+  function leave(){
+    if(!chatRankHoverCapable() || chatRankHoverPinned) return;
+    chatRankHoverClearTimer();
+    chatRankHoverCloseTimer = setTimeout(function(){
+      chatRankHoverCloseTimer = null;
+      if(chatRankHoverPinned) return;
+      chatRankHoverOpenedByHover = false;
+      if(chatRankIsOpen()) closeChatRank();
+    }, 200);
+  }
+  [btn, pop].forEach(function(el){
+    el.addEventListener('mouseenter', enter);
+    el.addEventListener('mouseleave', leave);
+  });
+})();
 function jumpChatRank(id){
   closeChatRank();
   var list = document.getElementById('chatList');
@@ -25034,9 +25145,9 @@ var OPS_POLICIES = [
     summary: '1P = 1원 · 적립일로부터 1년 유효 · 유료 회원 레드 / 무료 회원 블루',
     blocks: [
       { type: 'golden', title: '📌 포인트 황금 규칙 (반드시 먼저 확인)', items: [
-        '포인트는 <b>현금 구매 · 환전 불가</b> (오로지 적립 전용)',
+        '포인트는 <b>현금 구매 · 환전 불가</b> · <b>물건 구매 불가</b> (오로지 적립 전용)',
         '모든 <b>레드겜 게임은 잃는 포인트 0</b> (맞히거나 클리어 시 +P만 지급)',
-        '모은 포인트는 <b>유료 경주 결제 할인 · 교환에만 사용</b>'
+        '모은 포인트는 <b>유료 경주 결제 할인 · 교환에만 사용</b> — 적립일로부터 <b>1년 유효</b>'
       ]},
       { type: 'tiers', title: '회원 등급 · 상단 표기', items: [
         { tone: 'paid', l1: '슈퍼마스터님', l2: '유료 · P 35,000', name: '유료 회원 = 레드', cap: '유효한 유료 구독(단일 경주 · 4경주 패스)을 이용 중인 회원. 헤더 닉네임 아래 2줄 배지 <b>유료 · P 잔액</b>' },
@@ -25053,6 +25164,12 @@ var OPS_POLICIES = [
         ['레드겜 클리어 보상', '2단계', '+80P', '2단계 예정'],
         ['레드겜 클리어 보상', '3단계', '+120P', '2단계 예정'],
         ['레드겜 클리어 보상', '일일 상한', '하루 최대 300P · 최소 20초 이상 정상 완료 시만 지급', '2단계 예정'],
+        ['적중 보너스 (2단계 예정)', '단승 적중', '+300P', '2단계 예정'],
+        ['적중 보너스 (2단계 예정)', '복승 적중', '+500P', '2단계 예정'],
+        ['적중 보너스 (2단계 예정)', '쌍승 적중', '+800P', '2단계 예정'],
+        ['적중 보너스 (2단계 예정)', '삼복승 적중', '+1,000P', '2단계 예정'],
+        ['적중 보너스 (2단계 예정)', '4경주 패스 3경주↑ 적중 추가', '+1,000P', '2단계 예정'],
+        ['적중 보너스 (2단계 예정)', '1일 상한 · 중복 방지', '단일 최대 1,000P / 4경주 최대 3,500P · 경주당 최고 적중 1종만 지급', '2단계 예정'],
         ['포인트 사용 (1P = 1원)', '단일 경주 1회 교환', '9,900P', '2단계 예정'],
         ['포인트 사용 (1P = 1원)', '패스 결제 할인', '1,000P 단위 (최대 30%)', '2단계 예정'],
         ['유효기간', '적립 포인트', '적립일로부터 1년', '1단계 적용'],
