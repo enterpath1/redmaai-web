@@ -6036,7 +6036,7 @@ body.sk-lock{overflow:hidden}
               <div class="talk-head-row">
                 <div class="panel-title">💬 통합 라운지</div>
                 <div class="lounge-head-actions">
-                  <button type="button" class="lounge-max-btn" id="chatMaxBtn" aria-pressed="false" aria-controls="loungeCard" aria-label="⛶ 화면 최대화" title="통합 라운지를 큰 팝업으로 봅니다" onclick="toggleLoungeMax(event)"><span class="lmb-ico" id="chatMaxIco" aria-hidden="true">⛶</span><span class="lmb-label" id="chatMaxLabel">화면 최대화</span></button>
+                  <button type="button" class="lounge-max-btn" id="chatMaxBtn" aria-pressed="false" aria-controls="loungeCard" aria-label="💬 채팅방 입장하기" title="통합 라운지를 큰 팝업으로 봅니다" onclick="toggleLoungeMax(event)"><span class="lmb-ico" id="chatMaxIco" aria-hidden="true">💬</span><span class="lmb-label" id="chatMaxLabel">채팅방 입장하기</span></button>
                   <div class="chat-rank-wrap" id="chatRankWrap">
                   <button type="button" class="chat-rank-btn" id="chatRankBtn" aria-expanded="false" aria-controls="chatRankPop" aria-haspopup="true" onclick="toggleChatRank(event)"><span class="crb-fire" aria-hidden="true">🔥</span><span class="crb-label">인기글 랭킹</span><span class="crb-caret" aria-hidden="true">▾</span></button>
                   <div class="chat-rank-pop" id="chatRankPop" role="dialog" aria-label="인기글 랭킹" hidden></div>
@@ -6047,6 +6047,7 @@ body.sk-lock{overflow:hidden}
               <div class="panel-sub">실시간 채팅 · 광고·욕설 메시지는 자동 숨김 처리됩니다</div>
             </div>
           </div>
+          <div class="lounge-topic-stage" id="loungeTopicStage" data-lounge-topic-stage aria-hidden="true"></div>
           <div class="chat-list" id="chatList"></div>
           <div class="chat-reply-bar" id="chatReplyBar" hidden>
             <div class="chat-reply-chip" id="chatReplyChip">
@@ -19449,6 +19450,108 @@ html.lounge-max-lock body{position:fixed;left:0;right:0;top:var(--lounge-lock-to
   .lounge-intro-overlay.is-leaving{animation:none}
 }
 </style>
+<!-- LOUNGE_SPLIT_STYLE_START -->
+<style id="loungeSplitStyle">
+/* ============ 레드마 라운지 · 최대화 2분할: 좌 주제 무대 / 우 채팅 (2026-12-27) ============ */
+/* 평소(비최대화)·모바일: 주제 무대는 완전히 숨김 — 기존 레이아웃 그대로 */
+.lounge-topic-stage{display:none}
+
+/* 💬 채팅방 입장하기 버튼(최대화 전 상태) — 화려한 크림슨→앰버골드 그라데이션 필
+   · 흰 글씨 대비 4.3~8.0 : 골드 테두리·글로우·셔머로 화려하게, 글자는 선명하게
+   · 최대화 중 '↙ 이전으로'(aria-pressed="true")에는 적용하지 않는다 */
+.lounge-max-btn:not([aria-pressed="true"]){
+  position:relative;overflow:hidden;
+  border:1px solid #F9DC7A;
+  background:linear-gradient(112deg,#9F1239 0%,#BE123C 22%,#E11D48 44%,#D9480F 64%,#C2410C 82%,#B45309 100%);
+  background-size:220% 100%;
+  color:#FFFFFF;
+  text-shadow:0 1px 1px rgba(60,8,18,.75),0 0 2px rgba(60,8,18,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,14,32,.5),0 2px 0 #6D1428,0 5px 14px rgba(225,29,72,.42),0 0 14px rgba(245,185,66,.36);
+  animation:loungeEnterShimmer 2.8s ease-in-out infinite;
+}
+.lounge-max-btn:not([aria-pressed="true"]):hover{
+  border-color:#FFF3C4;filter:brightness(1.07) saturate(1.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -2px 0 rgba(110,14,32,.5),0 2px 0 #6D1428,0 7px 18px rgba(225,29,72,.5),0 0 20px rgba(245,185,66,.52);
+}
+.lounge-max-btn:not([aria-pressed="true"]):focus-visible{outline:2px solid #FFF3C4;outline-offset:2px}
+.lounge-max-btn > .lmb-ico,.lounge-max-btn > .lmb-label{position:relative;z-index:1}
+.lounge-max-btn:not([aria-pressed="true"])::after{
+  content:"";position:absolute;top:-1px;bottom:-1px;left:-60%;width:36%;pointer-events:none;z-index:0;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,246,214,.46) 50%,rgba(255,255,255,0) 100%);
+  transform:skewX(-18deg);animation:loungeEnterSheen 3.4s ease-in-out infinite;
+}
+@keyframes loungeEnterShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes loungeEnterSheen{0%,58%{left:-60%}86%,100%{left:128%}}
+[data-theme="light"] .lounge-max-btn:not([aria-pressed="true"]){
+  border-color:#B45309;
+  background:linear-gradient(112deg,#9F1239 0%,#BE123C 22%,#E11D48 44%,#D9480F 64%,#C2410C 82%,#B45309 100%);
+  background-size:220% 100%;
+  color:#FFFFFF;text-shadow:0 1px 1px rgba(60,8,18,.7),0 0 2px rgba(60,8,18,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -2px 0 rgba(110,14,32,.46),0 2px 0 #7C2D12,0 4px 12px rgba(225,29,72,.34),0 0 12px rgba(217,119,6,.32);
+}
+[data-theme="light"] .lounge-max-btn:not([aria-pressed="true"]):hover{
+  border-color:#92400E;
+  background:linear-gradient(112deg,#9F1239 0%,#BE123C 22%,#E11D48 44%,#D9480F 64%,#C2410C 82%,#B45309 100%);
+  background-size:220% 100%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -2px 0 rgba(110,14,32,.46),0 2px 0 #7C2D12,0 6px 16px rgba(225,29,72,.42),0 0 16px rgba(217,119,6,.42);
+}
+@media (prefers-reduced-motion:reduce){
+  .lounge-max-btn:not([aria-pressed="true"]){animation:none}
+  .lounge-max-btn:not([aria-pressed="true"])::after{display:none;animation:none}
+}
+
+/* 데스크톱 일반(비최대화) 화면: 하단 채팅 입력줄(입력칸+전송+답글)과 답글 바를 숨김
+   — DOM은 그대로 두고 CSS로만 숨겨 JS 핸들러/ID는 100% 유지(최대화 팝업에서 사용).
+   모바일(<768px)은 이 규칙 밖이라 입력줄이 그대로 보인다. */
+@media (min-width:768px){
+  .lounge-card:not(.lounge-max) > .chat-input-row,
+  .lounge-card:not(.lounge-max) > .chat-reply-bar{display:none}
+}
+
+/* 데스크톱(>=768px) 최대화: 헤더는 양쪽 전체 폭, 그 아래 본문을 좌 67% / 우 33% 두 칸으로 */
+@media (min-width:768px){
+  .lounge-card.lounge-max{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(320px,33%);
+    grid-template-rows:auto minmax(0,1fr) auto auto;
+  }
+  .lounge-card.lounge-max > .panel-head{grid-column:1 / -1;grid-row:1;min-width:0}
+  .lounge-card.lounge-max > .lounge-topic-stage{
+    display:block;
+    grid-column:1;grid-row:2 / -1;
+    position:relative;min-width:0;min-height:0;
+    background:transparent;
+  }
+  /* 주제 무대와 채팅 칸 사이 — 헤더 아래부터 프레임 안쪽 바닥까지 이어지는 세로 구분선 */
+  .lounge-card.lounge-max > .lounge-topic-stage::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:1px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(245,185,66,.10) 0%,rgba(245,185,66,.44) 7%,rgba(245,185,66,.44) 93%,rgba(245,185,66,.10) 100%);
+    box-shadow:0 0 10px rgba(212,175,55,.16);
+  }
+  .lounge-card.lounge-max > .chat-list{grid-column:2;grid-row:2;min-width:0;min-height:0;max-height:none;padding-left:12px;padding-right:12px}
+  .lounge-card.lounge-max > .chat-reply-bar{grid-column:2;grid-row:3;min-width:0;padding-left:12px;padding-right:12px}
+  .lounge-card.lounge-max > .chat-input-row{grid-column:2;grid-row:4;min-width:0;padding-left:12px;padding-right:12px;gap:7px}
+  /* 채팅 칸이 좁아도 입력칸·전송·답글 버튼이 찌그러지거나 줄바꿈되지 않게 */
+  .lounge-card.lounge-max > .chat-input-row .chat-input{padding:9px 11px;font-size:15.5px;min-width:0}
+  .lounge-card.lounge-max > .chat-input-row .btn-sm{padding:8px 10px;font-size:14.5px;flex:0 0 auto;white-space:nowrap}
+  /* 좁은 칸 폭에 맞춘 줄바꿈 — 가로 넘침 방지 */
+  .lounge-card.lounge-max .chat-msg{min-width:0}
+  .lounge-card.lounge-max .chat-msg-top{min-width:0;row-gap:3px}
+  .lounge-card.lounge-max .chat-user{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .lounge-card.lounge-max .chat-text,
+  .lounge-card.lounge-max .chat-quote-body,
+  .lounge-card.lounge-max .chat-reply{overflow-wrap:anywhere}
+  .lounge-card.lounge-max .chat-likes{flex-wrap:wrap;row-gap:4px}
+  .lounge-card.lounge-max .chat-quote-src{min-width:0}
+
+  /* 화이트(라이트) 모드 — 앤티크 골드 구분선 */
+  [data-theme="light"] .lounge-card.lounge-max > .lounge-topic-stage::after{
+    background:linear-gradient(180deg,rgba(184,134,11,.10) 0%,rgba(184,134,11,.42) 7%,rgba(184,134,11,.42) 93%,rgba(184,134,11,.10) 100%);
+    box-shadow:0 0 8px rgba(184,134,11,.12);
+  }
+}
+</style>
+<!-- LOUNGE_SPLIT_STYLE_END -->
 <script id="loungeMaxScript">
 /* ============ 레드마 라운지 · ⛶ 화면 최대화 팝업 (2026-12-26) ============ */
 var loungeMaxScrollY = 0;
@@ -19502,10 +19605,10 @@ function setLoungeMax(on){
     try{ window.scrollTo(0, loungeMaxScrollY || 0); }catch(e){}
     if(ph){ ph.hidden = true; ph.style.height = ''; }
     btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('aria-label', '⛶ 화면 최대화');
+    btn.setAttribute('aria-label', '💬 채팅방 입장하기');
     btn.setAttribute('title', '통합 라운지를 큰 팝업으로 봅니다');
-    if(ico) ico.textContent = '⛶';
-    if(lab) lab.textContent = '화면 최대화';
+    if(ico) ico.textContent = '💬';
+    if(lab) lab.textContent = '채팅방 입장하기';
     if(cls) cls.hidden = true;
     try{ btn.focus({preventScroll:true}); }catch(e){}
   }
