@@ -14236,7 +14236,7 @@ function aibT10Top5Pick(key){
     aibQcOnRaceChange();
   }
   aibT10Top5Active();
-  var f = aibEl('abQcFormPanel');
+  var f = aibEl('ab4sPanel') || aibEl('abQcFormPanel');
   if(f && f.scrollIntoView){ try{ f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
 }
 /* ----- ⑩ T-10 → 1~2초 재계산 → T-8 최종 픽 (5마리 현장 체크 · recalc-final-pick) -----
