@@ -17755,7 +17755,8 @@ async function quantApplySubmit(ev){
     var prevId = prevEl ? prevEl.id : null;
 
     if(opts.reset){
-      state.index = -1;                      /* 초기·탭/필터 전환 → 표지(첫 화면)부터 */
+      /* 첫 진입(opts.cover)만 표지(첫 화면)부터 — 탭 전환은 그 경마장의 첫 경주(남은 경주만 보기면 첫 남은 경주)로 바로 */
+      state.index = opts.cover ? -1 : 0;
     } else if(prevId){
       var keep = -1;
       for(var k = 0; k < list.length; k++){ if(list[k].id === prevId){ keep = k; break; } }
@@ -17768,11 +17769,11 @@ async function quantApplySubmit(ev){
     state.active = cur ? cur.id : null;
     setTransform(true);
     updateSlideState();
-    fitViewport(true);
 
     var tabInfo = updateTabs();
     renderQuick();
     updateControls();
+    fitViewport(true);                     /* 표지 → 경주 페이지 전환은 is-cover가 풀린 뒤에 높이를 재야 함 */
 
     if(meet === 'cross') updateCrossMeta(visibleFor('cross'));
 
@@ -17807,7 +17808,7 @@ async function quantApplySubmit(ev){
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    paperApply({ reset: true });
+    paperApply({ reset: true, cover: !!(opts && opts.initial) });
     var body = $('paperBody');
     if(state.index >= 0 && body && body.getBoundingClientRect().top < headerH() + navH()){
       scrollToViewTop('smooth');
@@ -17820,7 +17821,7 @@ async function quantApplySubmit(ev){
     if(state.remainingOnly === next){ paperApply({}); return; }
     state.remainingOnly = next;
     try{ if(typeof trackRedmaClick === 'function') trackRedmaClick(next ? 'tab.paper.remaining' : 'tab.paper.allraces', 'hotspot'); }catch(e){}
-    paperApply({ reset: true });
+    paperApply({});                        /* 보고 있던 경주는 그대로 유지(사라졌으면 첫 경주로) — 표지로 돌아가지 않음 */
   };
   /* 시간이 흘러 남은 경주가 바뀌면 자동 반영 (테스트에서도 이 함수로 즉시 재계산) */
   function remSig(){ return remainingAll().map(function(el){ return el.id; }).join(','); }
@@ -17953,8 +17954,8 @@ async function quantApplySubmit(ev){
     bindKeys();
     paperMeasure();
     /* 기본 선택 탭 = 교차경주 (교차경주가 있는 날만 — 없으면 전체) */
-    if(document.querySelector('#paperBody .prace[data-cross="1"]')) window.paperMeet('cross', {silent:true});
-    else window.paperMeet('all', {silent:true});
+    if(document.querySelector('#paperBody .prace[data-cross="1"]')) window.paperMeet('cross', {silent:true, initial:true});
+    else window.paperMeet('all', {silent:true, initial:true});
     lastTickSig = remSig();
   }
   window.addEventListener('resize', function(){
