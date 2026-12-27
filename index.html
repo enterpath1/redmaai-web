@@ -2845,6 +2845,34 @@ body::before{
   .ab-tp-delta{font-size:13px}
   .ab-t8-pick{font-size:16px}
 }
+/* ===== 2026-12-27 · 실시간 경마장 날씨 · KRA 함수율 · 마감 직전 변수 ===== */
+.ab-tp-cond{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;padding:8px 12px;border-radius:10px;margin-bottom:10px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.32);font-size:14px;font-weight:800;color:var(--text);line-height:1.45}
+[data-theme="light"] .ab-tp-cond{background:#EFF6FF;border-color:rgba(37,99,235,.30)}
+.ab-tp-cond .ab-cond-lbl{font-size:13px;font-weight:900;color:var(--muted);white-space:nowrap}
+.ab-tp-cond .ab-cond-w,.ab-tp-cond .ab-cond-t{white-space:nowrap}
+.ab-tp-cond small{font-size:12.5px;font-weight:700;color:var(--dim)}
+.ab-tp-cond .ab-cond-t.is-warn{color:#FDA4AF}
+[data-theme="light"] .ab-tp-cond .ab-cond-t.is-warn{color:#BE123C}
+.ab-tp-scr{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:12.5px;font-weight:900;background:rgba(225,29,72,.22);border:1px solid rgba(225,29,72,.6);color:#FECDD3;white-space:nowrap}
+[data-theme="light"] .ab-tp-scr{background:#FFE4E6;border-color:rgba(190,18,60,.4);color:#BE123C}
+.ab-tp-jk{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:12.5px;font-weight:900;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.55);color:#FCD34D;white-space:nowrap}
+[data-theme="light"] .ab-tp-jk{background:#FEF3C7;border-color:rgba(180,83,9,.4);color:#92400E}
+.ab-rc-cond{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;margin:6px 0 2px;padding:6px 9px;border-radius:8px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.28);font-size:13.5px;font-weight:800;color:var(--text);line-height:1.4}
+[data-theme="light"] .ab-rc-cond{background:#EFF6FF;border-color:rgba(37,99,235,.28)}
+.ab-rc-cond .ab-cond-t.is-warn{color:#FDA4AF}
+[data-theme="light"] .ab-rc-cond .ab-cond-t.is-warn{color:#BE123C}
+.ab-rc-late{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px;padding:7px 9px;border-radius:8px;background:rgba(225,29,72,.10);border:1px solid rgba(225,29,72,.45)}
+.ab-late-h{font-size:13px;font-weight:900;color:#FDA4AF;letter-spacing:.01em}
+[data-theme="light"] .ab-late-h{color:#BE123C}
+.ab-late-item{font-size:13.5px;font-weight:800;color:var(--text);line-height:1.4;display:flex;gap:6px}
+.ab-late-item .ab-late-dot{flex:0 0 auto;color:#FB7185}
+.ab-late-mini{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:2px 7px;border-radius:999px;font-size:12.5px;font-weight:900;background:rgba(225,29,72,.16);border:1px solid rgba(225,29,72,.45);color:#FDA4AF;white-space:nowrap;cursor:help;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+[data-theme="light"] .ab-late-mini{background:#FFE4E6;border-color:rgba(190,18,60,.35);color:#BE123C}
+.ab-t8-late{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(225,29,72,.10);border:1px solid rgba(225,29,72,.42);list-style:none}
+.ab-t8-late li{font-size:13.5px;font-weight:800;color:var(--text);line-height:1.45}
+.ab-t8-late li b{color:#FDA4AF}
+[data-theme="light"] .ab-t8-late li b{color:#BE123C}
+@media (max-width:640px){ .ab-tp-cond{gap:3px 10px;font-size:13.5px;padding:7px 9px} .ab-tp-cond .ab-cond-w,.ab-tp-cond .ab-cond-t{white-space:normal} }
 /* ----- ⑥ 일별 결과 브리핑 (자동 복기) ----- */
 .ab-rv-body{padding:14px 16px 16px}
 #rvPanel .panel-title{flex-wrap:wrap;row-gap:4px}
@@ -8692,12 +8720,13 @@ body.sk-lock{overflow:hidden}
             <div class="panel-head">
               <div>
                 <div class="panel-title">⏱ T-10 → 재계산 → T-8 최종 픽</div>
-                <div class="panel-sub">5마리 현장 체크를 저장하면 <b>1~2초 안에 다시 계산</b>해 <b>T-8 전화</b>에 쓸 최종 픽을 확정합니다.</div>
+                <div class="panel-sub">5마리 현장 체크를 저장하면 <b>1~2초 안에 다시 계산</b>해 <b>T-8 전화</b>에 쓸 최종 픽을 확정합니다. <b>예시장 점수는 선택</b>(비워 두어도 배당·마체중만으로 확정)입니다.</div>
               </div>
               <span class="badge b-pro" id="abTpRaceBadge">경주 선택 전</span>
             </div>
             <div class="panel-body ab-tp-body">
               <div class="ab-tp-race" id="abTpRaceLine">—</div>
+              <div class="ab-tp-cond" id="abTpCondLine" hidden></div>
               <div class="ab-tp-horses" id="abTpHorseCards"></div>
               <div class="ab-tp-track">
                 <label class="ab-tp-track-f">현장 함수율(%)<input id="abTpTrackWater" class="mini-input" type="number" inputmode="decimal" min="0" max="50" step="0.5" placeholder="예: 7" oninput="aibPipeOnTrackInput()"></label>
@@ -10044,25 +10073,25 @@ const PUB_KR_SCHEDULE_BY_DATE = {
   },
   '2026-12-27': {
     '서울': [
-      {r:1, time:'10:35', dist:'1200m', grade:'혼4등급', title:'일반 · 혼4등급 별정A', n:11, status:'done', result:'8-4-10', result:null},
-      {r:2, time:'11:00', dist:'1200m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'10-6-5', result:null},
-      {r:3, time:'12:05', dist:'1200m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'2-5-9', result:null},
-      {r:4, time:'13:10', dist:'1400m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'10-6-3', result:null},
-      {r:5, time:'14:00', dist:'1300m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'soon', result:null},
-      {r:6, time:'14:50', dist:'1400m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'soon', result:null},
-      {r:7, time:'15:40', dist:'1800m', grade:'혼4등급', title:'일반 · 혼4등급 핸디캡', n:11, status:'soon', result:null},
-      {r:8, time:'16:30', dist:'1800m', grade:'혼3등급', title:'일반 · 혼3등급 핸디캡', n:11, status:'soon', result:null},
-      {r:9, time:'17:25', dist:'1300m', grade:'국4등급', title:'일반 · 국4등급 핸디캡', n:11, status:'soon', result:null},
-      {r:10, time:'17:55', dist:'1400m', grade:'2등급', title:'일반 · 2등급 핸디캡', n:11, status:'soon', result:null},
+      {r:1, time:'10:35', dist:'1200m', grade:'혼4등급', title:'일반 · 혼4등급 별정A', n:11, status:'done', result:'8-4-10'},
+      {r:2, time:'11:00', dist:'1200m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'10-6-5'},
+      {r:3, time:'12:05', dist:'1200m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'2-5-9'},
+      {r:4, time:'13:10', dist:'1400m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'10-6-3'},
+      {r:5, time:'14:00', dist:'1300m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'11-10-3'},
+      {r:6, time:'14:50', dist:'1400m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'6-9-11'},
+      {r:7, time:'15:40', dist:'1800m', grade:'혼4등급', title:'일반 · 혼4등급 핸디캡', n:11, status:'done', result:'6-9-1'},
+      {r:8, time:'16:30', dist:'1800m', grade:'혼3등급', title:'일반 · 혼3등급 핸디캡', n:11, status:'done', result:'3-8-10'},
+      {r:9, time:'17:25', dist:'1300m', grade:'국4등급', title:'일반 · 국4등급 핸디캡', n:11, status:'done', result:'10-9-11'},
+      {r:10, time:'17:55', dist:'1400m', grade:'2등급', title:'일반 · 2등급 핸디캡', n:11, status:'done', result:'3-8-9'},
     ],
     '부경': [
-      {r:1, time:'11:25', dist:'1200m', grade:'혼4등급', title:'일반 · 혼4등급 별정A', n:9, status:'done', result:'8-1-6', result:null},
-      {r:2, time:'12:45', dist:'1200m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'2-11-6', result:null},
-      {r:3, time:'13:35', dist:'1400m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'6-9-8', result:null},
-      {r:4, time:'14:25', dist:'1400m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'soon', result:null},
-      {r:5, time:'15:15', dist:'1600m', grade:'국4등급', title:'일반 · 국4등급 핸디캡', n:11, status:'soon', result:null},
-      {r:6, time:'16:05', dist:'1800m', grade:'혼4등급', title:'일반 · 혼4등급 핸디캡', n:11, status:'soon', result:null},
-      {r:7, time:'16:55', dist:'1200m', grade:'2등급', title:'일반 · 2등급 핸디캡', n:11, status:'soon', result:null},
+      {r:1, time:'11:25', dist:'1200m', grade:'혼4등급', title:'일반 · 혼4등급 별정A', n:9, status:'done', result:'8-1-6'},
+      {r:2, time:'12:45', dist:'1200m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'2-11-6'},
+      {r:3, time:'13:35', dist:'1400m', grade:'국6등급', title:'일반 · 국6등급 별정A', n:11, status:'done', result:'6-9-8'},
+      {r:4, time:'14:25', dist:'1400m', grade:'국5등급', title:'일반 · 국5등급 핸디캡', n:11, status:'done', result:'9-8-7'},
+      {r:5, time:'15:15', dist:'1600m', grade:'국4등급', title:'일반 · 국4등급 핸디캡', n:11, status:'done', result:'5-8-9'},
+      {r:6, time:'16:05', dist:'1800m', grade:'혼4등급', title:'일반 · 혼4등급 핸디캡', n:11, status:'done', result:'3-7-6'},
+      {r:7, time:'16:55', dist:'1200m', grade:'2등급', title:'일반 · 2등급 핸디캡', n:11, status:'done', result:'10-4-8'},
     ],
     '제주': [],
     '영천': [],
@@ -12640,7 +12669,7 @@ function renderAdminPicks(){
       '<td><span class="row-idx">' + String(race.r).padStart(2,'0') + '</span></td>' +
       '<td class="round-cell">' + (isCross
         ? '<span class="cross-trk ct-' + trkCls + '" title="경마장">' + escHTML(rowTrack) + '</span><b>' + race.r + 'R</b><i class="cross-tag" title="교차(중계)경주">교차</i>'
-        : '<b>' + rowTrack + ' ' + race.r + 'R</b>') + '</td>' +
+        : '<b>' + rowTrack + ' ' + race.r + 'R</b>') + (isJapan ? '' : pickLateChipHTML(rowTrack, race)) + '</td>' +
       '<td class="num' + (isCross ? ' cross-time' : '') + '">' + escHTML(rowTime) + '</td>' +
       '<td>' + escHTML(race.dist || '') + ' <span style="color:var(--dim)">·</span> ' + escHTML(race.grade || '') + '</td>' +
       '<td style="min-width:170px"><input class="mini-input" id="pick-title-' + idx + '" value="' + escHTML(race.title || '') + '" onchange="onPickTitle(this, ' + idx + ')" style="width:100%" aria-label="경주명"></td>' +
@@ -12655,6 +12684,7 @@ function renderAdminPicks(){
   tbody.dataset.openCount = races.filter(r => r.open).length;
   tbody.dataset.total = races.length;
   pickReasonSyncAllBtn();
+  if(!isJapan && typeof pickReasonEnsureLoaded === 'function') pickReasonEnsureLoaded();
 }
 
 /* ---------- 💡 픽 이유 아코디언 (2026-12-27) ----------
@@ -12662,7 +12692,7 @@ function renderAdminPicks(){
    · 경주 줄의 💡 이유 버튼 → 바로 아래 <tr class="pick-reason-row"> 한 칸이 펼쳐지고, 다시 누르면 접힌다.
    · 상단 💡 전체 이유 펴기/접기 → 지금 보이는 경주 줄 전체를 한 번에 펴거나 접는다. */
 let pickReasonOpen = {};   // key(track:r) → true
-let pickReasonDoc = { loading: false, rows: null, error: null };
+let pickReasonDoc = { loading: false, rows: null, error: null, meta: null };
 let pickReasonConsCache = {};   // dateKey(YYYYMMDD) → { loading, data, error } (redma_consensus_YYYYMMDD.json)
 
 function pickReasonKey(track, race){ return String(track) + ':' + String(race ? race.r : ''); }
@@ -12716,18 +12746,22 @@ function pickReasonRows(){
 function pickReasonEnsureLoaded(){
   if(pickReasonDoc.loading || pickReasonDoc.rows) return;
   if(typeof sb === 'undefined' || !sb){ pickReasonDoc.error = 'DB 연결 없음'; return; }
+  /* 2026-12-27 — 관리자 로그인 전에는 부르지 않는다(비로그인 401 콘솔 오류 방지 · RLS 상 문서 읽기도 관리자 전용) */
+  if(typeof SUPA === 'undefined' || !SUPA.session || SUPA.isAdmin !== true) return;
   pickReasonDoc.loading = true;
   pickReasonDoc.error = null;
   sb.from(AIB_DOC_TABLE).select('payload').eq('doc_key', AIB_DOC_KEY).maybeSingle().then(function(res){
     if(res && res.error) throw res.error;
     var payload = res && res.data && res.data.payload;
     pickReasonDoc.rows = (payload && Array.isArray(payload.live_predictions)) ? payload.live_predictions : [];
+    pickReasonDoc.meta = { venue_conditions: (payload && payload.venue_conditions) || null, late_variables: (payload && payload.late_variables) || null };
   }).catch(function(err){
     pickReasonDoc.rows = null;
     pickReasonDoc.error = (err && err.message) ? err.message : String(err);
   }).then(function(){
     pickReasonDoc.loading = false;
     pickReasonRefreshOpen();
+    try{ if(document.getElementById('pickTbody') && typeof renderAdminPicks === 'function') renderAdminPicks(); }catch(_e){}
   });
 }
 function pickReasonFindRow(race, track, rows){
@@ -12750,6 +12784,31 @@ function pickReasonDateKey(race){
   var m = raw.match(/(\d{4})\D?(\d{2})\D?(\d{2})/);
   if(m) return m[1] + m[2] + m[3];
   return String(pickTodayKey()).replace(/-/g, '');
+}
+/* ----- 2026-12-27 · 마감 직전 변수 (관리자 ② 픽 관리 줄 표시) ----- */
+function pickLateListFor(track, race){
+  var dateKey = pickReasonDateKey(race);
+  var iso = dateKey ? (dateKey.slice(0, 4) + '-' + dateKey.slice(4, 6) + '-' + dateKey.slice(6, 8)) : '';
+  var key = String(track) + ':' + String(race ? race.r : '');
+  var out = [];
+  function addFrom(lv){
+    if(!lv || !lv.races) return;
+    if(lv.date && iso && lv.date !== iso) return;
+    var hit = lv.races[key];
+    if(hit && Array.isArray(hit.items)) out = out.concat(hit.items);
+  }
+  try{ if(pickReasonDoc && pickReasonDoc.meta) addFrom(pickReasonDoc.meta.late_variables); }catch(_e){}
+  try{ if(typeof AIB !== 'undefined' && AIB && AIB.data) addFrom(AIB.data.late_variables); }catch(_e2){}
+  var seen = {}, res = [];
+  out.forEach(function(x){ if(x && x.text && !seen[x.text]){ seen[x.text] = 1; res.push(x); } });
+  return res;
+}
+function pickLateChipHTML(track, race){
+  var list = pickLateListFor(track, race);
+  if(!list.length) return '';
+  var full = list.map(function(x){ return x.text; }).join(' / ');
+  var sum = (typeof aibLateSummaryText === 'function') ? aibLateSummaryText(list) : '변수';
+  return '<br><span class="ab-late-mini" title="' + escHTML(full) + '">🚨 마감 직전 변수 · ' + escHTML(sum) + ' ' + list.length + '건</span>';
 }
 function pickReasonConsState(dateKey){
   if(!dateKey) return null;
@@ -15443,6 +15502,8 @@ function aibRaceCardHTML(r, isCore, coreMeta){
       (t10 ? '<span class="ab-rc-t10">⏱ T-10 분석·표출 ' + escHTML(t10) + '</span>' : '') +
       ((histGap !== null && histGap > 0) ? '<span class="ab-warn">⚠ 신마(이력 부족) ' + escHTML(histGap) + '두</span>' : '') +
     '</div>' +
+    (function(){ var _c = aibVenueCondLineHTML(r); return _c ? '<div class="ab-rc-cond">' + _c + '</div>' : ''; })() +
+    aibLateBoxHTML(r) +
     '<div class="ab-rc-body">' +
       '<div class="ab-rc-picks">' +
         '<div class="ab-pick-main"><span>1착</span><div><b>' + ((r.win_pick !== null && r.win_pick !== undefined) ? escHTML(r.win_pick) : '—') + '</b><em>번</em></div></div>' +
@@ -16439,6 +16500,71 @@ function aibPipeTop5(r){
   top.sort(function(a, b){ return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
   return top;
 }
+/* ----- 2026-12-27 · 실시간 경마장 날씨 · KRA 함수율 · 마감 직전 변수 helpers ----- */
+function aibVcMeetCode(r){
+  if(!r) return '';
+  var mc = (r.meet_code !== undefined && r.meet_code !== null) ? r.meet_code : null;
+  if(mc === null || mc === ''){ var m = { '서울':1, '제주':2, '부경':3, '영천':4 }; mc = m[r.meet] || null; }
+  return (mc === null || mc === undefined) ? '' : String(mc);
+}
+function aibVenueCondData(r){
+  var d = (typeof AIB !== 'undefined' && AIB && AIB.data) ? AIB.data : null;
+  var vc = d && d.venue_conditions && d.venue_conditions.venues;
+  if(!vc) return null;
+  var mc = aibVcMeetCode(r);
+  return mc ? (vc[mc] || null) : null;
+}
+function aibVenueCondLineHTML(r){
+  var v = aibVenueCondData(r);
+  if(!v) return '';
+  var w = v.weather || {}, t = v.track || {};
+  var out = [];
+  if(w.line){
+    var hm = w.observed_at ? String(w.observed_at).slice(11, 16) : '';
+    out.push('<span class="ab-cond-lbl">🌦 실시간 날씨</span><span class="ab-cond-w">' + escHTML(w.line) + (hm ? ' <small>(' + escHTML(hm) + ' 기준)</small>' : '') + '</span>');
+  }
+  if(t.line){
+    out.push('<span class="ab-cond-lbl">🏁 주로 · 함수율</span><span class="ab-cond-t' + (Number(t.water_pct) >= 15 ? ' is-warn' : '') + '">' + escHTML(t.line) + '</span>');
+  }
+  return out.join('');
+}
+function aibLateVarListFor(r){
+  var out = [];
+  try{
+    var d = (typeof AIB !== 'undefined' && AIB) ? AIB.data : null;
+    var lv = d && d.late_variables && d.late_variables.races;
+    var track = (r && r.meet) || '';
+    var rc = (r && r.rc_no !== undefined && r.rc_no !== null) ? r.rc_no : (r && r.r);
+    if(lv){
+      var hit = lv[track + ':' + rc];
+      if(hit && Array.isArray(hit.items)) out = out.concat(hit.items);
+    }
+    if(AIB && AIB.qc && AIB.qc.items && typeof aibQcRaceKey === 'function'){
+      var e = AIB.qc.items[aibQcRaceKey(r)];
+      var fp = e && e.final_pick_at_t8;
+      if(fp && Array.isArray(fp.late_variables)) out = out.concat(fp.late_variables);
+    }
+  }catch(_e){}
+  var seen = {}, res = [];
+  out.forEach(function(x){ if(x && x.text && !seen[x.text]){ seen[x.text] = 1; res.push(x); } });
+  return res;
+}
+function aibLateSummaryText(list){
+  var types = [];
+  (list || []).forEach(function(x){ var t = x && x.type; if(t && types.indexOf(t) < 0) types.push(t); });
+  return types.slice(0, 3).join(' · ');
+}
+function aibLateBoxHTML(r, opts){
+  var list = aibLateVarListFor(r);
+  if(!list.length) return '';
+  opts = opts || {};
+  var max = opts.max || 4;
+  var items = list.slice(0, max).map(function(x){
+    return '<div class="ab-late-item"><span class="ab-late-dot" aria-hidden="true">🚨</span><span>' + escHTML(x.text) + '</span></div>';
+  }).join('');
+  var more = list.length > max ? '<div class="ab-late-item"><span class="ab-late-dot" aria-hidden="true">…</span><span>외 ' + (list.length - max) + '건</span></div>' : '';
+  return '<div class="ab-rc-late" role="note" aria-label="마감 직전 변수"><div class="ab-late-h">🚨 마감 직전 변수</div>' + items + more + '</div>';
+}
 function aibPipeBlankCheck(h, i){
   return { slot: i + 1, chul_no: Number(h.chul_no), hr_name: h.hr_name || '', base_rank: Number(h.rank) || (i + 1), base_prob_pct: (h.prob_pct === null || h.prob_pct === undefined) ? null : Number(h.prob_pct), paddock_score: null, weight_prev_kg: null, weight_cur_kg: null, weight_delta_kg: null, odds_t10: null, odds_t20: null, odds_alert: 'none', note: '' };
 }
@@ -16489,6 +16615,11 @@ function aibPipeT8(st){
   if(total < 0) total += 24 * 60;
   return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
 }
+function aibPipeCheckJkChanged(c){
+  try{
+    return !!(c && Array.isArray(c.breaking_notices) && c.breaking_notices.some(function(n){ return n && n.type === '기수변경' && Number(n.chul_no) === Number(c.chul_no); }));
+  }catch(_e){ return false; }
+}
 function aibPipeCardHTML(c){
   var rk = Number(c.base_rank) || 1;
   var isRes = rk >= 4;
@@ -16503,8 +16634,10 @@ function aibPipeCardHTML(c){
       '<span class="ab-tp-rank ' + (isRes ? 'res' : 'pick') + '">' + rankTxt + '</span>' +
       '<b class="ab-tp-no">#' + escHTML(c.chul_no) + '</b>' +
       '<span class="ab-tp-name">' + escHTML(c.hr_name || '') + '</span>' + prob +
+      (c.scratched ? '<span class="ab-tp-scr" title="출전제외 — 뛰지 못하므로 예비로 교체됩니다">출전제외</span>' : '') +
+      (aibPipeCheckJkChanged(c) ? '<span class="ab-tp-jk" title="기수 변경 속보">기수 교체</span>' : '') +
     '</div>' +
-    '<div class="ab-tp-r"><span class="ab-tp-lb">예시장</span><span class="ab-tp-pad" role="group" aria-label="' + rk + '순위 예시장 1~5점">' + pad + '</span></div>' +
+    '<div class="ab-tp-r"><span class="ab-tp-lb">예시장</span><span class="ab-tp-pad" role="group" aria-label="' + rk + '순위 예시장 1~5점 (선택 입력)" title="예시장 점수는 선택 입력입니다 — 비워 두어도 배당·마체중만으로 확정됩니다">' + pad + '</span></div>' +
     '<div class="ab-tp-r"><span class="ab-tp-lb">마체중</span>' +
       '<label class="ab-tp-io">직전<input id="abTpPrev' + rk + '" class="mini-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" oninput="aibPipeOnHorseInput(' + rk + ')"></label>' +
       '<label class="ab-tp-io">당일<input id="abTpCur' + rk + '" class="mini-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" oninput="aibPipeOnHorseInput(' + rk + ')"></label>' +
@@ -16561,6 +16694,10 @@ function aibPipeSummaryHTML(r, e){
       h += '<ul class="ab-t8-changes" aria-label="픽 교체 사유">' + view.change_reason.map(function(t){ return '<li class="ab-t8-change">🔄 ' + escHTML(t) + '</li>'; }).join('') + '</ul>';
     }
   }
+  var lvList = (view && Array.isArray(view.late_variables)) ? view.late_variables : [];
+  if(lvList.length){
+    h += '<ul class="ab-t8-late" aria-label="마감 직전 변수">' + lvList.map(function(x){ return '<li><b>🚨 ' + escHTML(x.type || '변수') + '</b> · ' + escHTML(x.text || '') + '</li>'; }).join('') + '</ul>';
+  }
   var speech = (view.changed ? '현장 반영으로 픽이 조정되었습니다. ' : '') + '1착 ' + aibPipeSpk(pk.win) + ', 2착 ' + aibPipeSpk(pk.second) + ', 3착 ' + aibPipeSpk(pk.third);
   h += '<div class="ab-t8-speech"><span class="ab-t8-source">T-8 전화 발화</span> ' + escHTML(speech) + '</div>';
   if(view.score_parts && !missing){
@@ -16614,7 +16751,7 @@ function aibPipeRefresh(){
       else if(op <= -5){ od.className = 'ab-tp-delta ok'; od.textContent = '강세 ' + aibPipeSigned(op) + '%'; }
       else { od.className = 'ab-tp-delta'; od.textContent = aibPipeSigned(op) + '%'; }
     }
-    if(card) card.classList.toggle('is-bad', !!(c.paddock_score !== null && c.paddock_score <= 2) || (dv !== null && Math.abs(dv) >= 10) || (op !== null && op >= 30) || c.odds_alert === 'spike');
+    if(card) card.classList.toggle('is-bad', !!(c.paddock_score !== null && c.paddock_score <= 2) || (dv !== null && Math.abs(dv) >= 10) || (op !== null && op >= 30) || c.odds_alert === 'spike' || !!c.scratched);
   });
   aibPipeSetVal('abTpTrackWater', e.track_water_pct);
   aibPipeSetVal('abTpTrackNote', e.track_note || '');
@@ -16644,6 +16781,11 @@ function aibPipeRender(){
       (t10 ? '<span class="ab-tp-flow">⏱ T-10 ' + escHTML(t10) + ' 저장</span>' : '') +
       (t8 ? '<span class="ab-tp-flow">→ ⏱ T-8 ' + escHTML(t8) + ' 전화</span>' : '') +
       '<span>현장 체크 대상 <b>총 ' + top.length + '마리</b>(픽 1~3순위 + 예비 4~5순위)</span>';
+  }
+  var condLine = aibEl('abTpCondLine');
+  if(condLine){
+    var condHtml = aibVenueCondLineHTML(r);
+    if(condHtml){ condLine.innerHTML = condHtml; condLine.hidden = false; } else { condLine.innerHTML = ''; condLine.hidden = true; }
   }
   var fpNow = (e && e.final_pick_at_t8 && e.final_pick_at_t8.field_status && e.final_pick_at_t8.field_status !== 'missing') ? e.final_pick_at_t8 : null;
   var bd = aibEl('abTpRaceBadge');
