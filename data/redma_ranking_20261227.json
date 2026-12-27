@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261227,
  "date_label": "2026년 12월 27일 (일)",
- "generated_at_kst": "2026-12-27 14:42:48",
- "updated_label": "14:42 KST",
- "result_fetched_at_kst": "2026-12-27 14:42:31",
+ "generated_at_kst": "2026-12-27 14:52:41",
+ "updated_label": "14:52 KST",
+ "result_fetched_at_kst": "2026-12-27 14:52:27",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-27 08:56 수집",
  "summary": {
@@ -1320,7 +1320,7 @@
    "rc_dist": 1400,
    "n_entries": 11,
    "rc_name": "일반",
-   "status": "발주 전"
+   "status": "결과 대기"
   },
   {
    "key": "bk-5",
