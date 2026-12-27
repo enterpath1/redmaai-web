@@ -1429,30 +1429,158 @@
   }
 
   const stageCache = {};
-  function getSeenWords(cat) {
+
+  /* ===== 한번 나온 낱말 기록 (rg_cw_used_words_v1 · 범주별 + 전체 공유) =====
+     - 판을 완성하거나 다음 호로 넘어갈 때 그 판의 낱말을 '사용됨'으로 저장
+     - 새 판은 사용되지 않은 낱말만 우선 출제 → 남은 낱말이 판을 채우기에 모자라면
+       그 범주의 사용 이력만 비우고 새 바퀴(사이클)를 시작한다 (직전 판 낱말은 계속 제외) */
+  const CW_USED_KEY = "rg_cw_used_words_v1";
+  const CW_PRESET_FLAG_KEY = (cat) => `rg_cw_preset_done_${cat}`;
+  const CW_LAST_WORDS_KEY = (cat) => `rg_cw_last_${cat}`;
+  const CW_CATS = ["bet", "horse", "race"];
+
+  function loadUsedStore() {
     try {
-      const raw = localStorage.getItem(`rg_seen_${cat}`);
-      if (raw) return new Set(JSON.parse(raw));
+      const raw = JSON.parse(localStorage.getItem(CW_USED_KEY) || "{}");
+      if (raw && typeof raw === "object" && !Array.isArray(raw)) return raw;
     } catch (e) {}
-    const init = new Set();
-    (CATEGORIES[cat] || []).forEach(st => st.words.forEach(w => init.add(w.word)));
-    return init;
+    return {};
   }
 
-  function saveSeenWords(cat, set) {
+  function saveUsedStore(store) {
+    try { localStorage.setItem(CW_USED_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  function getUsedWords(cat) {
+    const store = loadUsedStore();
+    if (Array.isArray(store[cat])) return new Set(store[cat].filter(w => typeof w === "string"));
+    // 이전 버전(rg_seen_<범주>)에서 한 번만 이관
+    let migrated = [];
     try {
-      localStorage.setItem(`rg_seen_${cat}`, JSON.stringify([...set]));
+      const oldRaw = localStorage.getItem(`rg_seen_${cat}`);
+      if (oldRaw) {
+        const arr = JSON.parse(oldRaw);
+        if (Array.isArray(arr)) migrated = arr.filter(w => typeof w === "string");
+      }
     } catch (e) {}
+    const set = new Set(migrated);
+    store[cat] = [...set];
+    saveUsedStore(store);
+    return set;
+  }
+
+  function saveUsedWords(cat, set) {
+    const store = loadUsedStore();
+    store[cat] = [...set];
+    store.updatedAt = Date.now();
+    saveUsedStore(store);
+  }
+
+  // 전체(범주 합산) 사용 낱말 수 — 현황 파악·검증용
+  function getUsedWordsAll() {
+    const store = loadUsedStore();
+    const all = [];
+    CW_CATS.forEach(c => {
+      if (Array.isArray(store[c])) store[c].forEach(w => { if (typeof w === "string") all.push(`${c}:${w}`); });
+    });
+    return all;
+  }
+
+  function getLastWordsSet(cat) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CW_LAST_WORDS_KEY(cat)) || "[]");
+      if (Array.isArray(raw)) return new Set(raw.filter(w => typeof w === "string"));
+    } catch (e) {}
+    return new Set();
+  }
+
+  // 그 판의 낱말 전부를 '사용됨'으로 기록 (판 완성 · 다음 호 이동 시 호출)
+  function markStageWordsUsed(cat, stage) {
+    if (!stage || !Array.isArray(stage.words) || !stage.words.length) return false;
+    const texts = stage.words.map(w => w && w.word).filter(Boolean);
+    if (!texts.length) return false;
+    const set = getUsedWords(cat);
+    texts.forEach(w => set.add(w));
+    saveUsedWords(cat, set);
+    try { localStorage.setItem(CW_LAST_WORDS_KEY(cat), JSON.stringify(texts)); } catch (e) {}
+    try { localStorage.setItem(CW_PRESET_FLAG_KEY(cat), "1"); } catch (e) {}
+    return true;
+  }
+
+  // 다른 난이도·범주·이전 호로 옮겨 갈 때: 지금까지 나온 판의 낱말도 다시 나오지 않게 기록.
+  // 단, 새 사용자의 아직 안 푼 초급 1호 프리셋은 완성/다음 호 전까지 기록하지 않는다.
+  function markCurrentBoardOnLeave() {
+    const stage = getStage(currentCat, stageIdx);
+    const preset = CATEGORIES[currentCat] || [];
+    const isPinnedPreset = currentDiff === 1 && stageIdx === 0 && preset.length > 0 && stage === preset[0];
+    if (isPinnedPreset && isPresetAvailable(currentCat)) return;
+    markStageWordsUsed(currentCat, stage);
+  }
+
+  // 무작위 씨앗: crypto 우선, 없으면 Math.random (호·새로고침마다 다른 배치)
+  function randomSeed32() {
+    try {
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        const u = new Uint32Array(1);
+        window.crypto.getRandomValues(u);
+        return u[0] >>> 0;
+      }
+    } catch (e) {}
+    return Math.floor(Math.random() * 0x100000000) >>> 0;
+  }
+
+  // 그 범주의 초급 1호 프리셋을 아직 한 번도 안 풀었는가 (난이도와 무관하게 판정)
+  function isPresetUnplayed(cat) {
+    const preset = CATEGORIES[cat];
+    if (!preset || !preset.length) return false;
+    try { if (localStorage.getItem(CW_PRESET_FLAG_KEY(cat)) === "1") return false; } catch (e) {}
+    try { if (Number(localStorage.getItem(`rg_stage_${cat}`) || "0") > 0) return false; } catch (e) {}
+    return getUsedWords(cat).size === 0;
+  }
+
+  // 새 사용자의 아직 안 푼 첫 판(초급 1호)에만 프리셋을 보여 준다
+  function isPresetAvailable(cat) {
+    return currentDiff === 1 && isPresetUnplayed(cat);
+  }
+
+  // 바로 반복되지 않게 함께 제외할 판: 같은 호의 다른 난이도 판 + 전·후 호 판 + 아직 안 푼 초급 1호 프리셋
+  function getRelatedWords(cat, idx) {
+    const out = new Set();
+    const readGen = (d, i) => {
+      const tag = `${cat}${d === 1 ? "" : `_t${d}`}_${i}`;
+      let raw = stageCache[tag];
+      if (!raw) {
+        try {
+          const ls = localStorage.getItem(`rg_gen_${tag}`);
+          if (ls) raw = JSON.parse(ls);
+        } catch (e) {}
+      }
+      if (raw && Array.isArray(raw.words)) raw.words.forEach(w => { if (w && w.word) out.add(w.word); });
+    };
+    [1, 2, 3, 4].forEach(d => { if (d !== currentDiff) readGen(d, idx); });
+    if (idx > 0) readGen(currentDiff, idx - 1);
+    readGen(currentDiff, idx + 1);
+    try {
+      if (currentDiff !== 1 && idx === 0 && isPresetUnplayed(cat)) {
+        (CATEGORIES[cat][0].words || []).forEach(w => { if (w && w.word) out.add(w.word); });
+      }
+    } catch (e) {}
+    return out;
   }
 
   function getStage(cat, idx) {
-    const preset = CATEGORIES[cat];
-    if (currentDiff === 1 && idx < preset.length) return preset[idx];
+    const preset = CATEGORIES[cat] || [];
     const dTag = diffSuffix();
     const cacheKey = `${cat}${dTag}_${idx}`;
     if (stageCache[cacheKey]) return stageCache[cacheKey];
 
-    // 이미 생성해 저장된 판이 있으면 그대로 반환
+    // 초급 1호: 새 사용자의 아직 안 푼 첫 판에서만 프리셋. 이 화면 세션 동안에는 같은 판으로 고정한다
+    if (idx === 0 && isPresetAvailable(cat)) {
+      stageCache[cacheKey] = preset[0];
+      return preset[0];
+    }
+
+    // 이미 생성해 저장된 판이 있으면 그대로 반환 (진행 중인 판 이어하기)
     try {
       const savedStage = localStorage.getItem(`rg_gen_${cat}${dTag}_${idx}`);
       if (savedStage) {
@@ -1464,155 +1592,180 @@
       }
     } catch (e) {}
 
+    // 프리셋을 지나온 뒤 같은 0호를 새로 만들 때: 프리셋 시절 저장된 판·힌트 칸이 섞이지 않게 정리
+    if (idx === 0 && currentDiff === 1) {
+      try {
+        localStorage.removeItem(`rg_board_${cat}_0`);
+        localStorage.removeItem(`rg_hints_${cat}_0`);
+      } catch (e) {}
+    }
+
     const pool = WORD_POOLS[cat] || WORD_POOLS.bet;
     const tier = tierOf(currentDiff);
     const N = tier.grid;
     const minWords = tier.minWords;
     const maxWords = tier.maxWords;
 
-    let seenSet = getSeenWords(cat);
-    let freshPool = pool.filter(w => !seenSet.has(w.word));
-    let usedPool = pool.filter(w => seenSet.has(w.word));
+    const usedSet = getUsedWords(cat);
+    const lastSet = getLastWordsSet(cat);
+    const relatedSet = getRelatedWords(cat, idx);
 
-    // 새 단어가 부족해지면 직전 판 단어만 남기고 풀을 리셋
-    if (freshPool.length < Math.ceil(maxWords * 0.8)) {
-      const prevStage = stageCache[`${cat}${dTag}_${idx - 1}`];
-      const keepSet = new Set(prevStage ? prevStage.words.map(w => w.word) : []);
-      seenSet = keepSet;
-      freshPool = pool.filter(w => !seenSet.has(w.word));
-      usedPool = pool.filter(w => seenSet.has(w.word));
+    // 1순위: 사용되지 않은 낱말만 (직전 판·같은 호 다른 난이도 판 낱말도 제외)
+    let excluded = new Set([...usedSet, ...lastSet, ...relatedSet]);
+    let candPool = pool.filter(w => !excluded.has(w.word));
+    let cycleReset = false;
+
+    // 남은 새 낱말이 판을 채우기에 모자라면 → 이 범주의 사용 이력을 비우고 새 바퀴 시작
+    if (candPool.length < minWords) {
+      cycleReset = true;
+      saveUsedWords(cat, new Set());
+      excluded = new Set([...lastSet, ...relatedSet]);
+      candPool = pool.filter(w => !excluded.has(w.word));
+      // 그래도 부족하면 같은 호·전후 호 제외를 풀고 (직전 판은 계속 제외)
+      if (candPool.length < minWords) {
+        excluded = new Set([...lastSet]);
+        candPool = pool.filter(w => !excluded.has(w.word));
+      }
+      // 최악의 경우 직전 판 제외까지 풀어 전체 풀에서 (빈 판이 나오지 않게)
+      if (candPool.length < minWords) {
+        excluded = new Set();
+        candPool = pool.slice();
+      }
     }
 
-    const maxUsedAllowed = Math.max(1, Math.floor(maxWords * 0.2)); // 기출 최대 20%
+    const genSeed = randomSeed32();
     let bestWords = null;
 
-    const runAttempts = (fPool, uPool, seedTag, allowIsland) => {
-    let best = null;
-    for (let attempt = 0; attempt < 120; attempt++) {
-      const rng = seededRandom(hashStr(`${cat}:${idx}:${seedTag}:${attempt}:${Date.now() % 100000}`));
-      const shuffleWeighted = (arr) => {
-        const minLong = 3;
-        const longs = arr.filter(w => [...w.word].length >= minLong).sort((a, b) => currentDiff >= 3 ? ([...b.word].length - [...a.word].length || rng() - 0.5) : (rng() - 0.5));
-        const shorts = arr.filter(w => [...w.word].length < minLong).sort(() => rng() - 0.5);
-        const out = [];
-        let li = 0, si = 0;
-        while (li < longs.length || si < shorts.length) {
-          if (li < longs.length) out.push(longs[li++]);
-          if (li < longs.length) out.push(longs[li++]);
-          if (si < shorts.length) out.push(shorts[si++]);
-        }
-        return out;
-      };
+    const runAttempts = (wordPool, seedTag, allowIsland) => {
+      let best = null;
+      const targetStop = Math.min(maxWords, minWords + 1);
+      for (let attempt = 0; attempt < 120; attempt++) {
+        const rng = seededRandom(hashStr(`${cat}:${currentDiff}:${idx}:${seedTag}:${attempt}:${genSeed}`));
+        const shuffle = (arr) => {
+          const a = arr.slice();
+          for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            const t = a[i]; a[i] = a[j]; a[j] = t;
+          }
+          return a;
+        };
+        const shuffleWeighted = (arr) => {
+          const minLong = 3;
+          const longs = shuffle(arr.filter(w => [...w.word].length >= minLong));
+          const shorts = shuffle(arr.filter(w => [...w.word].length < minLong));
+          if (currentDiff >= 3) longs.sort((a, b) => [...b.word].length - [...a.word].length);
+          const out = [];
+          let li = 0, si = 0;
+          while (li < longs.length || si < shorts.length) {
+            if (li < longs.length) out.push(longs[li++]);
+            if (li < longs.length) out.push(longs[li++]);
+            if (si < shorts.length) out.push(shorts[si++]);
+          }
+          return out;
+        };
 
-      const freshShuffled = shuffleWeighted(fPool);
-      const usedShuffled = shuffleWeighted(uPool);
-      // 새 문제(80%+)를 우선 배치하고, 기출 문제는 최대 20%까지만 섞음
-      const shuffled = [...freshShuffled, ...usedShuffled.slice(0, maxUsedAllowed)];
+        const shuffled = shuffleWeighted(wordPool);
+        if (!shuffled.length) continue;
 
-      const grid = Array.from({ length: N }, () => Array(N).fill(""));
-      const gdir = Array.from({ length: N }, () => Array(N).fill(""));
-      const placed = [];
+        const grid = Array.from({ length: N }, () => Array(N).fill(""));
+        const gdir = Array.from({ length: N }, () => Array(N).fill(""));
+        const placed = [];
 
-      const first = freshShuffled[0] || shuffled[0];
-      const fLen = [...first.word].length;
-      const fDir = rng() < 0.5 ? "across" : "down";
-      const fr = fDir === "across" ? Math.floor(rng() * Math.max(1, N - 2)) + 1 : Math.floor(rng() * Math.max(1, N - fLen));
-      const fc = fDir === "across" ? Math.floor(rng() * Math.max(1, N - fLen)) : Math.floor(rng() * Math.max(1, N - 2)) + 1;
-      const fChars = [...first.word];
-      fChars.forEach((ch, i) => {
-        const gr0 = fDir === "across" ? fr : fr + i;
-        const gc0 = fDir === "across" ? fc + i : fc;
-        grid[gr0][gc0] = ch; gdir[gr0][gc0] = fDir;
-      });
-      placed.push({ dir: fDir, r: fr, c: fc, word: first.word, clue: first.clue });
+        const first = shuffled[0];
+        const fLen = [...first.word].length;
+        const fDir = rng() < 0.5 ? "across" : "down";
+        const fr = fDir === "across" ? Math.floor(rng() * Math.max(1, N - 2)) + 1 : Math.floor(rng() * Math.max(1, N - fLen));
+        const fc = fDir === "across" ? Math.floor(rng() * Math.max(1, N - fLen)) : Math.floor(rng() * Math.max(1, N - 2)) + 1;
+        const fChars = [...first.word];
+        fChars.forEach((ch, i) => {
+          const gr0 = fDir === "across" ? fr : fr + i;
+          const gc0 = fDir === "across" ? fc + i : fc;
+          if (gr0 < N && gc0 < N) { grid[gr0][gc0] = ch; gdir[gr0][gc0] = fDir; }
+        });
+        placed.push({ dir: fDir, r: fr, c: fc, word: first.word, clue: first.clue });
 
-      const usedWords = new Set([first.word]);
-      let usedFromSeenCount = seenSet.has(first.word) ? 1 : 0;
+        const usedWords = new Set([first.word]);
 
-      for (let pass = 0; pass < 3 && placed.length < maxWords; pass++) {
-        for (const item of shuffled) {
-          if (placed.length >= maxWords) break;
-          if (usedWords.has(item.word)) continue;
-          const isOld = seenSet.has(item.word);
-          if (isOld && usedFromSeenCount >= maxUsedAllowed) continue;
+        for (let pass = 0; pass < 3 && placed.length < maxWords; pass++) {
+          for (const item of shuffled) {
+            if (placed.length >= maxWords) break;
+            if (usedWords.has(item.word)) continue;
 
-          const chars = [...item.word];
-          const len = chars.length;
-          let foundSpot = null;
+            const chars = [...item.word];
+            const len = chars.length;
+            let foundSpot = null;
 
-          const candidates = [];
-          const islandCands = [];
-          for (let r = 0; r < N; r++) {
-            for (let c = 0; c < N; c++) {
-              for (const dir of ["across", "down"]) {
-                const er = dir === "across" ? r : r + len - 1;
-                const ec = dir === "across" ? c + len - 1 : c;
-                if (er >= N || ec >= N) continue;
+            const cands = [];
+            const islandCands = [];
+            for (let r = 0; r < N; r++) {
+              for (let c = 0; c < N; c++) {
+                for (const dir of ["across", "down"]) {
+                  const er = dir === "across" ? r : r + len - 1;
+                  const ec = dir === "across" ? c + len - 1 : c;
+                  if (er >= N || ec >= N) continue;
 
-                const br = dir === "across" ? r : r - 1;
-                const bc = dir === "across" ? c - 1 : c;
-                if (br >= 0 && bc >= 0 && grid[br][bc]) continue;
-                const ar = dir === "across" ? r : er + 1;
-                const ac = dir === "across" ? ec + 1 : c;
-                if (ar < N && ac < N && grid[ar][ac]) continue;
+                  const br = dir === "across" ? r : r - 1;
+                  const bc = dir === "across" ? c - 1 : c;
+                  if (br >= 0 && bc >= 0 && grid[br][bc]) continue;
+                  const ar = dir === "across" ? r : er + 1;
+                  const ac = dir === "across" ? ec + 1 : c;
+                  if (ar < N && ac < N && grid[ar][ac]) continue;
 
-                let hits = 0;
-                let ok = true;
-                for (let i = 0; i < len; i++) {
-                  const rr = dir === "across" ? r : r + i;
-                  const cc = dir === "across" ? c + i : c;
-                  const cur = grid[rr][cc];
-                  if (cur) {
-                    if (cur !== chars[i] || gdir[rr][cc] === dir) { ok = false; break; }
-                    hits++;
-                  } else {
-                    if (dir === "across") {
-                      if ((rr > 0 && grid[rr - 1][cc]) || (rr < N - 1 && grid[rr + 1][cc])) { ok = false; break; }
+                  let hits = 0;
+                  let ok = true;
+                  for (let i = 0; i < len; i++) {
+                    const rr = dir === "across" ? r : r + i;
+                    const cc = dir === "across" ? c + i : c;
+                    const cur = grid[rr][cc];
+                    if (cur) {
+                      if (cur !== chars[i] || gdir[rr][cc] === dir) { ok = false; break; }
+                      hits++;
                     } else {
-                      if ((cc > 0 && grid[rr][cc - 1]) || (cc < N - 1 && grid[rr][cc + 1])) { ok = false; break; }
+                      if (dir === "across") {
+                        if ((rr > 0 && grid[rr - 1][cc]) || (rr < N - 1 && grid[rr + 1][cc])) { ok = false; break; }
+                      } else {
+                        if ((cc > 0 && grid[rr][cc - 1]) || (cc < N - 1 && grid[rr][cc + 1])) { ok = false; break; }
+                      }
                     }
                   }
-                }
-                if (ok && hits < len) {
-                  if (hits >= 1) candidates.push({ r, c, dir });
-                  else if (allowIsland) islandCands.push({ r, c, dir });
+                  if (ok && hits < len) {
+                    if (hits >= 1) cands.push({ r, c, dir });
+                    else if (allowIsland) islandCands.push({ r, c, dir });
+                  }
                 }
               }
             }
-          }
-          // 교차 자리가 없으면(허용한 경우) 다른 낱말과 떨어진 자리도 새 낱말 칸으로 쓴다
-          const spots = candidates.length > 0 ? candidates : islandCands;
-          if (spots.length > 0) {
-            foundSpot = spots[Math.floor(rng() * spots.length)];
-            chars.forEach((ch, i) => {
-              const gr1 = foundSpot.dir === "across" ? foundSpot.r : foundSpot.r + i;
-              const gc1 = foundSpot.dir === "across" ? foundSpot.c + i : foundSpot.c;
-              grid[gr1][gc1] = ch; gdir[gr1][gc1] = foundSpot.dir;
-            });
-            placed.push({ dir: foundSpot.dir, r: foundSpot.r, c: foundSpot.c, word: item.word, clue: item.clue });
-            usedWords.add(item.word);
-            if (isOld) usedFromSeenCount++;
+            // 교차 자리가 없으면(허용한 경우) 다른 낱말과 떨어진 자리도 새 낱말 칸으로 쓴다
+            const spots = cands.length > 0 ? cands : islandCands;
+            if (spots.length > 0) {
+              foundSpot = spots[Math.floor(rng() * spots.length)];
+              chars.forEach((ch, i) => {
+                const gr1 = foundSpot.dir === "across" ? foundSpot.r : foundSpot.r + i;
+                const gc1 = foundSpot.dir === "across" ? foundSpot.c + i : foundSpot.c;
+                grid[gr1][gc1] = ch; gdir[gr1][gc1] = foundSpot.dir;
+              });
+              placed.push({ dir: foundSpot.dir, r: foundSpot.r, c: foundSpot.c, word: item.word, clue: item.clue });
+              usedWords.add(item.word);
+            }
           }
         }
-      }
 
-      if (!best || placed.length > best.length) {
-        best = placed;
+        if (!best || placed.length > best.length) best = placed;
+        if (placed.length >= targetStop) break;
       }
-      if (placed.length >= Math.min(maxWords, minWords + 1)) break;
-    }
-    return best;
+      return best;
     };
-    bestWords = runAttempts(freshPool, usedPool, "a", false);
-    if (bestWords && bestWords.length < minWords) {
-      // 단어가 적게 채워졌으면 기출 제한을 풀고(직전 호 단어만 제외), 교차가 안 되는 자리도 허용해 다시 시도
-      const prevSt2 = stageCache[`${cat}${dTag}_${idx - 1}`];
-      const keep2 = new Set(prevSt2 ? prevSt2.words.map(w => w.word) : []);
-      seenSet = keep2;
-      const wideFresh = pool.filter(w => !seenSet.has(w.word));
-      const wideUsed = pool.filter(w => seenSet.has(w.word));
-      const retryBest = runAttempts(wideFresh, wideUsed, "b", true);
-      if (retryBest && retryBest.length > bestWords.length) bestWords = retryBest;
+
+    // 새 낱말만으로 교차 배치 → 모자라면 떨어진 자리까지 허용해 다시
+    bestWords = runAttempts(candPool, "cross", false);
+    if (!bestWords || bestWords.length < minWords) {
+      const islandBest = runAttempts(candPool, "island", true);
+      if (islandBest && (!bestWords || islandBest.length > bestWords.length)) bestWords = islandBest;
+    }
+    // 그래도 모자란 아주 드문 경우에만 전체 풀에서 한 번 더 (빈 판 방지)
+    if (!bestWords || bestWords.length < minWords) {
+      const retry = runAttempts(pool.slice(), "full", true);
+      if (retry && (!bestWords || retry.length > bestWords.length)) bestWords = retry;
     }
 
     // 시작 좌표 기준 번호 매기기
@@ -1625,10 +1778,8 @@
       w.id = numMap.get(k);
     });
 
-    bestWords.forEach(w => seenSet.add(w.word));
-    saveSeenWords(cat, seenSet);
-
     const generated = { title: `제${idx + 1}호`, words: bestWords };
+    if (cycleReset) generated.cycleReset = true;
     stageCache[cacheKey] = generated;
     try { localStorage.setItem(`rg_gen_${cat}${dTag}_${idx}`, JSON.stringify(generated)); } catch (e) {}
     return generated;
@@ -1914,6 +2065,8 @@
       }
     });
     const allSolved = stage.words.every(isWordSolved);
+    // 판을 완성하면 이 판의 낱말 전부를 '사용됨'으로 기록 (다음 판부터 새 낱말 우선 출제)
+    if (allSolved) markStageWordsUsed(currentCat, stage);
     if (newly.length > 0) {
       resetComp();
       if (!allSolved) setSeqStatus("단어 완성! 🎉 다음 열쇠로", "ok", 1600);
@@ -2201,6 +2354,9 @@
     stageIdx = Math.max(0, idx);
     localStorage.setItem(`rg_stage_${currentCat}`, String(stageIdx));
     SIZE = tierOf(currentDiff).grid;
+    // 초급 1호 프리셋 고정 해제: 0호를 떠났거나 이미 다 푼 뒤 다시 부르면 새 판을 출제한다
+    const pinKey = `${currentCat}_0`;
+    if (stageCache[pinKey] && !(stageIdx === 0 && currentDiff === 1 && isPresetAvailable(currentCat))) delete stageCache[pinKey];
     const stage = getStage(currentCat, stageIdx);
     boardData = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
 
@@ -3167,6 +3323,8 @@
   catTabs.addEventListener("click", (e) => {
     const btn = e.target.closest(".cat-tab");
     if (!btn) return;
+    if (btn.dataset.cat === currentCat) return;
+    markCurrentBoardOnLeave();
     currentCat = btn.dataset.cat;
     localStorage.setItem("rg_cat", currentCat);
     stageIdx = Number(localStorage.getItem(`rg_stage_${currentCat}`) || "0");
@@ -3183,8 +3341,15 @@
     }
     stepClue(1);
   });
-  document.getElementById("prevStageBtn").addEventListener("click", () => loadStage(stageIdx - 1));
-  document.getElementById("nextStageBtn").addEventListener("click", () => loadStage(stageIdx + 1));
+  document.getElementById("prevStageBtn").addEventListener("click", () => {
+    markCurrentBoardOnLeave();
+    loadStage(stageIdx - 1);
+  });
+  document.getElementById("nextStageBtn").addEventListener("click", () => {
+    // 다음 호로 넘어가면 지금 판의 낱말은 다시 나오지 않게 '사용됨'으로 기록
+    markStageWordsUsed(currentCat, getStage(currentCat, stageIdx));
+    loadStage(stageIdx + 1);
+  });
   document.getElementById("scoreBtn").addEventListener("click", () => {
     if (resultModal.classList.contains("open")) return;
     showResultPopup(false, { peek: true });
@@ -3206,9 +3371,11 @@
       const stageNow = getStage(currentCat, stageIdx);
       if (!stageNow.words.every(isWordSolved)) { resultModal.classList.remove("open"); resultPeekMode = false; return; }
     }
+    markStageWordsUsed(currentCat, getStage(currentCat, stageIdx));
     loadStage(stageIdx + 1);
   });
   document.getElementById("resQuitBtn").addEventListener("click", () => {
+    markCurrentBoardOnLeave();
     resultModal.classList.remove("open");
     stopTimer();
     Sound.calm(40);
@@ -3235,6 +3402,7 @@
     btn.addEventListener("click", () => {
       const nextDiff = Number(btn.dataset.diff) || 1;
       if (nextDiff === currentDiff) return;
+      markCurrentBoardOnLeave();
       currentDiff = nextDiff;
       localStorage.setItem("rg_diff", String(currentDiff));
       syncDiffButtons();
@@ -3255,7 +3423,13 @@
     },
     getRemaining: () => remainingSec,
     getTotal: () => totalTimeSec,
-    getState: () => ({ remainingSec, totalTimeSec, isTimeOver, stageIdx, currentCat, currentDiff, tier: tierOf(currentDiff).name, grid: SIZE, points: DIFF_POINTS[currentDiff] || 0 })
+    getState: () => ({ remainingSec, totalTimeSec, isTimeOver, stageIdx, currentCat, currentDiff, tier: tierOf(currentDiff).name, grid: SIZE, points: DIFF_POINTS[currentDiff] || 0 }),
+    getStageWords: () => getStage(currentCat, stageIdx).words.map(w => w.word),
+    getUsedList: () => [...getUsedWords(currentCat)],
+    getAllUsedList: () => getUsedWordsAll(),
+    getLastWords: () => [...getLastWordsSet(currentCat)],
+    isPresetFirst: () => stageIdx === 0 && isPresetAvailable(currentCat),
+    getRelated: () => [...getRelatedWords(currentCat, stageIdx)]
   };
 
   buildCheonjiinKeyboard();
