@@ -28891,14 +28891,19 @@ function opsOnOpen(){
 <!-- MOBILE_MOB_BAR_SCRIPT_END -->
 <!-- SPORTS_INTRO_STYLE_START -->
 <style id="sportsIntroStyle">
-/* ============ 06 · 레드마 스포츠 진입 인트로 — RS 로고 2.5초 (2026-12-27) ============
-   승인 시안(downloads/redma-sports-intro-mockup.png) 재현 —
-   딥 미드나잇 네이비(#0B111E) + 좌 크림슨·우 에메랄드 방사 글로우 + 스타디움 레이더 링
-   + 원본 sports/rs-logo.webp(무수정·왜곡 0) + REDMA SPORTS + AI QUANT · PROBABILITY · EV.
-   총 2.5초(2500ms): 0~2.0 등장·유지 → 2.0~2.5 페이드아웃 → sports/ 이동. 건너뛰기 없음. */
+/* ============ 06 · 레드마 스포츠 진입 인트로 — RS 3D 홀로그램 3.0초 (2026-12-27) ============
+   승인 시안(downloads/redma-sports-intro-mockup.png)을 잇는 업그레이드 —
+   딥 미드나잇 네이비(#0B111E) + 좌 크림슨·우 에메랄드 방사 글로우 + 평면 스타디움 레이더 링(심층 배경)
+   + 3D 원근 궤도 자이로 링 3겹: A 에메랄드(rotateX(68deg) rotateY(-18deg) · 정방향) /
+     B 크림슨(rotateX(70deg) rotateY(22deg) · 역방향) / C 시안(rotateX(52deg)) + 혜성 꼬리·궤도 입자
+   + 로고 뒤→앞 깊이 레이어(뒤쪽 반고리 흐리게 · 앞쪽 반고리 선명하게) + 원본 sports/rs-logo.webp(무수정)
+   + 홀로그램 라이트 스윕 1회 + 부유 호흡 + 깊이 펄스 링 + REDMA SPORTS + AI QUANT · PROBABILITY · EV.
+   총 3.0초(3000ms): 0~2.45 등장·유지 → 2.45~3.0 페이드아웃 → sports/ 이동. 건너뛰기 없음. */
 .redma-sports-intro{
   --rsi-logo:clamp(156px, 20vmin, 190px);
   --rsi-wm:calc(var(--rsi-logo) * .164); --rsi-sub:calc(var(--rsi-logo) * .07);
+  --rsi-orb:calc(var(--rsi-logo) * 3.0);      /* 3D 궤도 컨테이너 한 변 (모바일 390 에서도 화면 안에 들어오는 정사각형) */
+  --rsi-persp:900px;                          /* 3D 원근 깊이 perspective: 900px */
   position:fixed; inset:0; z-index:999999;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   background:#0B111E; overflow:hidden;
@@ -28922,6 +28927,8 @@ function opsOnOpen(){
 .redma-sports-intro.is-playing::before{animation:rsiBgIn .55s ease-out both}
 
 .rsi-stage{position:relative; width:var(--rsi-logo); height:var(--rsi-logo); flex:0 0 auto}
+
+/* 1) 심층 배경 — 기존 평면 스타디움 레이더 링 (살짝 낮춰 3D 자이로 링이 주인공) */
 .rsi-rings{
   position:absolute; z-index:1;
   left:calc(50% - var(--rsi-logo) * 1.6); top:calc(50% - var(--rsi-logo) * 1.6);
@@ -28929,17 +28936,142 @@ function opsOnOpen(){
   pointer-events:none; opacity:0;
 }
 .rsi-svg{display:block; width:100%; height:100%; overflow:visible; transform-origin:50% 50%}
+.redma-sports-intro.is-playing .rsi-rings{animation:rsiRingIn .78s cubic-bezier(.2,.75,.25,1) both}
+.redma-sports-intro.is-playing .rsi-svg{animation:rsiSpin 64s linear infinite}
+.redma-sports-intro.is-playing .rsi-pulse{animation:rsiPulse 1.35s ease-in-out .55s infinite both}
+
+/* 2) 로고 뒤에서 바깥으로 번지는 깊이 펄스 링 (transform·opacity만) */
+.rsi-pulses{position:absolute; z-index:2; left:50%; top:50%; width:0; height:0; pointer-events:none}
+.rsi-pulses i{
+  position:absolute; left:0; top:0;
+  width:calc(var(--rsi-logo) * 1.22); height:calc(var(--rsi-logo) * 1.22);
+  margin:calc(var(--rsi-logo) * -.61) 0 0 calc(var(--rsi-logo) * -.61);
+  border-radius:50%; border:2px solid rgba(0,229,155,.58);
+  box-shadow:0 0 18px rgba(0,229,155,.28), inset 0 0 14px rgba(0,229,155,.16);
+  opacity:0; will-change:transform,opacity;
+}
+.rsi-pulses i:nth-child(2){border-color:rgba(255,42,58,.46); box-shadow:0 0 16px rgba(255,42,58,.2), inset 0 0 12px rgba(255,42,58,.12)}
+.rsi-pulses i:nth-child(3){border-color:rgba(190,232,255,.42); box-shadow:0 0 14px rgba(140,220,255,.18), inset 0 0 12px rgba(140,220,255,.1)}
+
+/* 3) 3D 자이로 궤도 — 원근 900px + preserve-3d 틸트 평면.
+   뒤 레이어(.rsi-orb-back, z 3)는 로고 뒤 · 앞 레이어(.rsi-orb-front, z 6)는 로고 앞.
+   각 궤도 평면과 로고 평면(z=0)의 교차선은 스크린에서 기울기 m = tanB / sinA 인 직선 →
+   그 선 아래(z>0, 앞쪽 반고리)만 앞 레이어에, 위(뒤쪽 반고리)만 뒤 레이어에 잘라 그린다. (회전해도 선은 고정) */
+.rsi-orb{
+  position:absolute; z-index:3;
+  left:calc(50% - var(--rsi-orb) / 2); top:calc(50% - var(--rsi-orb) / 2);
+  width:var(--rsi-orb); height:var(--rsi-orb);
+  pointer-events:none; opacity:0;
+}
+.rsi-orb-back{z-index:3}
+.rsi-orb-front{z-index:6}
+.rsi-clip{position:absolute; inset:0; pointer-events:none}
+/* A: A=68° B=-18° → m=-0.350 → 왼 67.5% · 오른 32.5% */
+.rsi-clip-a-back{clip-path:polygon(0% 0%, 100% 0%, 100% 32.5%, 0% 67.5%)}
+.rsi-clip-a-front{clip-path:polygon(0% 67.5%, 100% 32.5%, 100% 100%, 0% 100%)}
+/* B: A=70° B=22° → m=+0.430 → 왼 28.5% · 오른 71.5% */
+.rsi-clip-b-back{clip-path:polygon(0% 0%, 100% 0%, 100% 71.5%, 0% 28.5%)}
+.rsi-clip-b-front{clip-path:polygon(0% 28.5%, 100% 71.5%, 100% 100%, 0% 100%)}
+/* C: A=52° B=0° → m=0 → 정확히 상/하 반 */
+.rsi-clip-c-back{clip-path:polygon(0% 0%, 100% 0%, 100% 50%, 0% 50%)}
+.rsi-clip-c-front{clip-path:polygon(0% 50%, 100% 50%, 100% 100%, 0% 100%)}
+.rsi-persp{position:absolute; inset:0; perspective:var(--rsi-persp); perspective-origin:50% 50%}
+.rsi-scene{position:absolute; inset:0; transform-style:preserve-3d}
+
+.rsi-orbit{position:absolute; left:50%; top:50%; border-radius:50%; box-sizing:border-box}
+.rsi-orbit-a{
+  width:calc(var(--rsi-logo) * 2.08); height:calc(var(--rsi-logo) * 2.08);
+  transform:translate(-50%,-50%) rotateX(68deg) rotateY(-18deg);
+  border:2px solid rgba(0,229,155,.44);
+  box-shadow:0 0 14px rgba(0,229,155,.3), inset 0 0 14px rgba(0,229,155,.22);
+}
+.rsi-orbit-b{
+  width:calc(var(--rsi-logo) * 1.86); height:calc(var(--rsi-logo) * 1.86);
+  transform:translate(-50%,-50%) rotateX(70deg) rotateY(22deg);
+  border:2px solid rgba(255,42,58,.44);
+  box-shadow:0 0 14px rgba(255,42,58,.3), inset 0 0 14px rgba(255,42,58,.2);
+}
+.rsi-orbit-c{
+  width:calc(var(--rsi-logo) * 1.42); height:calc(var(--rsi-logo) * 1.42);
+  transform:translate(-50%,-50%) rotateX(52deg);
+  border:1.5px solid rgba(150,232,255,.42);
+  box-shadow:0 0 12px rgba(120,220,255,.3), inset 0 0 12px rgba(120,220,255,.18);
+}
+.rsi-spin{position:absolute; inset:-2px; border-radius:50%; will-change:transform}
+.rsi-spin-a{--nr:calc(var(--rsi-logo) * 1.04 + 2px)}
+.rsi-spin-b{--nr:calc(var(--rsi-logo) * .93 + 2px)}
+.rsi-spin-c{inset:-1.5px}
+
+/* 혜성 꼬리(원호): 가장자리 3px 밴드만 남기는 방사형 마스크 + 원뿔 그라디언트 */
+.rsi-comet{
+  position:absolute; inset:0; border-radius:50%;
+  -webkit-mask:radial-gradient(circle closest-side, transparent calc(100% - 3.4px), #000 calc(100% - 2.7px));
+          mask:radial-gradient(circle closest-side, transparent calc(100% - 3.4px), #000 calc(100% - 2.7px));
+}
+.rsi-comet-a{background:conic-gradient(from 0deg, rgba(0,229,155,0) 0deg 232deg, rgba(0,229,155,.1) 258deg, rgba(0,229,155,.5) 314deg, rgba(111,243,207,.92) 346deg, #EFFFFA 358deg, rgba(255,255,255,0) 360deg)}
+.rsi-comet-b{background:conic-gradient(from 0deg, rgba(255,255,255,0) 0deg, #FFF1F2 2deg, rgba(255,107,120,.92) 14deg, rgba(255,42,58,.5) 46deg, rgba(255,42,58,.1) 102deg, rgba(255,42,58,0) 128deg 360deg)}
+.rsi-comet-c{
+  background:conic-gradient(from 0deg, rgba(160,235,255,0) 0deg 276deg, rgba(160,235,255,.28) 330deg, rgba(210,246,255,.8) 354deg, #F4FCFF 359deg, rgba(255,255,255,0) 360deg);
+  -webkit-mask:radial-gradient(circle closest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+          mask:radial-gradient(circle closest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+}
+
+/* 궤도 위 발광 입자(데이터 노드) — --ang 위치에서 궤도 반지름 --nr 만큼 떠서 회전 */
+.rsi-node{
+  position:absolute; left:50%; top:50%;
+  width:calc(var(--rsi-logo) * .05); height:calc(var(--rsi-logo) * .05);
+  margin:calc(var(--rsi-logo) * -.025) 0 0 calc(var(--rsi-logo) * -.025);
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #fff 0 26%, var(--node-core) 48%, rgba(0,0,0,0) 74%);
+  box-shadow:0 0 calc(var(--rsi-logo) * .075) calc(var(--rsi-logo) * .012) var(--node-glow);
+  transform:rotate(var(--ang,0deg)) translateY(calc(-1 * var(--nr)));
+}
+.rsi-node-head{width:calc(var(--rsi-logo) * .072); height:calc(var(--rsi-logo) * .072); margin:calc(var(--rsi-logo) * -.036) 0 0 calc(var(--rsi-logo) * -.036)}
+.rsi-spin-a .rsi-node{--node-core:#6FF3CF; --node-glow:rgba(0,229,155,.82)}
+.rsi-spin-b .rsi-node{--node-core:#FF8A94; --node-glow:rgba(255,42,58,.82)}
+
+.redma-sports-intro.is-playing .rsi-orb-back{animation:rsiOrbBackIn .62s ease-out .04s both}
+.redma-sports-intro.is-playing .rsi-orb-front{animation:rsiOrbFrontIn .62s ease-out .04s both}
+.redma-sports-intro.is-playing .rsi-spin-a{animation:rsiSpinCW 2.9s linear 0s infinite}
+.redma-sports-intro.is-playing .rsi-spin-b{animation:rsiSpinCCW 3.3s linear 0s infinite}
+.redma-sports-intro.is-playing .rsi-spin-c{animation:rsiSpinCW 4.8s linear 0s infinite}
+
+/* 4) 로고 묶음(글로우·로고·스윕) — 3D 부유 호흡 */
+.rsi-logo-wrap{position:absolute; inset:0; z-index:5; pointer-events:none}
 .rsi-logo-glow{
-  position:absolute; z-index:2; left:-7%; top:-7%; width:114%; height:114%;
+  position:absolute; z-index:1; left:-7%; top:-7%; width:114%; height:114%;
   pointer-events:none; opacity:0; filter:blur(22px) saturate(1.35);
   mix-blend-mode:screen;
 }
 .rsi-logo-glow img{display:block; width:100%; height:100%; object-fit:contain; border-radius:22%}
 .rsi-logo{
-  position:relative; z-index:3; display:block; width:100%; height:100%; object-fit:contain;
+  position:absolute; z-index:2; inset:0; display:block; width:100%; height:100%; object-fit:contain;
   border-radius:22%; opacity:0; transform:scale(.74);
   box-shadow:0 0 0 1px rgba(220,230,245,.05), 0 18px 44px rgba(0,0,0,.55);
+  will-change:transform,opacity;
 }
+/* 홀로그램 라이트 스윕(로고 1회 통과) — 대각선 광택 + 세로 스캔 라인, 로고 둥근 모서리로 클립 */
+.rsi-sheen{position:absolute; z-index:3; inset:0; border-radius:22%; overflow:hidden; pointer-events:none; opacity:0}
+.rsi-sheen-bar{
+  position:absolute; top:-25%; left:-55%; width:52%; height:150%;
+  background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(210,255,244,.03) 26%, rgba(225,255,248,.2) 47%, rgba(255,255,255,.42) 54%, rgba(210,255,244,.03) 74%, rgba(255,255,255,0) 100%);
+  transform:translateX(0) skewX(-14deg); will-change:transform;
+}
+.rsi-scan-line{
+  position:absolute; left:-10%; right:-10%; top:0; height:16%;
+  background:linear-gradient(180deg, rgba(111,243,207,0) 0%, rgba(111,243,207,.06) 45%, rgba(150,248,224,.42) 86%, rgba(240,255,251,.92) 100%);
+  mix-blend-mode:screen; opacity:0; will-change:transform,opacity;
+}
+.redma-sports-intro.is-playing .rsi-logo-wrap{animation:rsiFloat 2.6s ease-in-out .55s infinite both}
+.redma-sports-intro.is-playing .rsi-logo{animation:rsiLogoIn .58s cubic-bezier(.16,.84,.28,1) .05s both}
+.redma-sports-intro.is-playing .rsi-logo-glow{animation:rsiGlowIn .85s ease-out .08s both, rsiGlowPulse 1.4s ease-in-out .95s infinite alternate}
+.redma-sports-intro.is-playing .rsi-sheen{animation:rsiSheenVis .98s linear 1.02s both}
+.redma-sports-intro.is-playing .rsi-sheen-bar{animation:rsiSheenSweep .98s cubic-bezier(.3,.15,.3,1) 1.04s both}
+.redma-sports-intro.is-playing .rsi-scan-line{animation:rsiScanSweep .86s cubic-bezier(.35,.1,.45,.9) 1.22s both}
+.redma-sports-intro.is-playing .rsi-pulses i{animation:rsiDepthPulse 1.75s cubic-bezier(.2,.55,.3,1) infinite both}
+.redma-sports-intro.is-playing .rsi-pulses i:nth-child(2){animation-delay:.58s}
+.redma-sports-intro.is-playing .rsi-pulses i:nth-child(3){animation-delay:1.16s}
+
 .rsi-wordmark{
   position:relative; z-index:2; margin-top:calc(var(--rsi-logo) * .155);
   display:flex; align-items:baseline; gap:.34em;
@@ -28954,30 +29086,33 @@ function opsOnOpen(){
   font-size:var(--rsi-sub); font-weight:600; line-height:1; letter-spacing:.3em;
   padding-left:.3em; color:#BCC9DD; white-space:nowrap; opacity:0; transform:translateY(6px);
 }
-
-.redma-sports-intro.is-playing .rsi-rings{animation:rsiRingIn .72s cubic-bezier(.2,.75,.25,1) both}
-.redma-sports-intro.is-playing .rsi-svg{animation:rsiSpin 64s linear infinite}
-.redma-sports-intro.is-playing .rsi-pulse{animation:rsiPulse 1.35s ease-in-out .55s infinite both}
-.redma-sports-intro.is-playing .rsi-logo{animation:rsiLogoIn .58s cubic-bezier(.16,.84,.28,1) .05s both}
-.redma-sports-intro.is-playing .rsi-logo-glow{animation:rsiGlowIn .85s ease-out .08s both, rsiGlowPulse 1.4s ease-in-out .95s infinite alternate}
-.redma-sports-intro.is-playing .rsi-wordmark{animation:rsiWordIn .42s cubic-bezier(.2,.8,.25,1) .4s both}
-.redma-sports-intro.is-playing .rsi-sub{animation:rsiSubIn .42s ease-out .62s both}
-.redma-sports-intro.is-leaving{pointer-events:none; animation:rsiOut .5s cubic-bezier(.4,0,.25,1) forwards}
+.redma-sports-intro.is-playing .rsi-wordmark{animation:rsiWordIn .42s cubic-bezier(.2,.8,.25,1) .46s both}
+.redma-sports-intro.is-playing .rsi-sub{animation:rsiSubIn .42s ease-out .66s both}
+.redma-sports-intro.is-leaving{pointer-events:none; animation:rsiOut .55s cubic-bezier(.4,0,.25,1) forwards}
 
 @keyframes rsiIn{from{opacity:0}to{opacity:1}}
 @keyframes rsiBgIn{from{opacity:0}to{opacity:1}}
-@keyframes rsiRingIn{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+@keyframes rsiRingIn{0%{opacity:0;transform:scale(.7)}100%{opacity:.58;transform:scale(1)}}
 @keyframes rsiSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes rsiPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes rsiOrbBackIn{from{opacity:0}to{opacity:.38}}
+@keyframes rsiOrbFrontIn{from{opacity:0}to{opacity:.97}}
+@keyframes rsiSpinCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rsiSpinCCW{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes rsiDepthPulse{0%{transform:scale(.6);opacity:0}18%{opacity:.85}100%{transform:scale(1.72);opacity:0}}
+@keyframes rsiFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,calc(var(--rsi-logo) * -.028),0) scale(1.016)}}
 @keyframes rsiLogoIn{0%{opacity:0;transform:scale(.72)}65%{opacity:1}100%{opacity:1;transform:scale(1)}}
 @keyframes rsiGlowIn{0%{opacity:0;transform:scale(.78)}100%{opacity:.82;transform:scale(1)}}
 @keyframes rsiGlowPulse{from{opacity:.58}to{opacity:.86}}
+@keyframes rsiSheenVis{0%{opacity:1}92%{opacity:1}100%{opacity:0}}
+@keyframes rsiSheenSweep{0%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(410%) skewX(-14deg)}}
+@keyframes rsiScanSweep{0%{transform:translateY(-110%);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translateY(700%);opacity:0}}
 @keyframes rsiWordIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rsiSubIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rsiOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.045)}}
 
 @media (max-width:720px){
-  .redma-sports-intro{--rsi-logo:128px}
+  .redma-sports-intro{--rsi-logo:128px; --rsi-persp:620px}
 }
 @media (prefers-reduced-motion:reduce){
   .redma-sports-intro{display:none !important}
@@ -29058,8 +29193,54 @@ function opsOnOpen(){
   </g>
 </svg>
     </div>
-    <div class="rsi-logo-glow" aria-hidden="true"><img src="sports/rs-logo.webp" alt="" width="256" height="256" draggable="false"></div>
-    <img class="rsi-logo" src="sports/rs-logo.webp" alt="레드마 스포츠 RS 로고" width="256" height="256" draggable="false">
+    <div class="rsi-pulses" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="rsi-orb rsi-orb-back" aria-hidden="true">
+      <div class="rsi-clip rsi-clip-a-back"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-a"><div class="rsi-spin rsi-spin-a">
+          <div class="rsi-comet rsi-comet-a"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:152deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-b-back"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-b"><div class="rsi-spin rsi-spin-b">
+          <div class="rsi-comet rsi-comet-b"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:168deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-c-back"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-c"><div class="rsi-spin rsi-spin-c">
+          <div class="rsi-comet rsi-comet-c"></div>
+        </div></div>
+      </div></div></div>
+    </div>
+    <div class="rsi-logo-wrap">
+      <div class="rsi-logo-glow" aria-hidden="true"><img src="sports/rs-logo.webp" alt="" width="256" height="256" draggable="false"></div>
+      <img class="rsi-logo" src="sports/rs-logo.webp" alt="레드마 스포츠 RS 로고" width="256" height="256" draggable="false">
+      <div class="rsi-sheen" aria-hidden="true"><i class="rsi-sheen-bar"></i><i class="rsi-scan-line"></i></div>
+    </div>
+    <div class="rsi-orb rsi-orb-front" aria-hidden="true">
+      <div class="rsi-clip rsi-clip-a-front"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-a"><div class="rsi-spin rsi-spin-a">
+          <div class="rsi-comet rsi-comet-a"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:152deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-b-front"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-b"><div class="rsi-spin rsi-spin-b">
+          <div class="rsi-comet rsi-comet-b"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:168deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-c-front"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-c"><div class="rsi-spin rsi-spin-c">
+          <div class="rsi-comet rsi-comet-c"></div>
+        </div></div>
+      </div></div></div>
+    </div>
   </div>
   <div class="rsi-wordmark"><span class="rsi-wm-red">REDMA</span><span class="rsi-wm-green">SPORTS</span></div>
   <div class="rsi-sub">AI QUANT · PROBABILITY · EV</div>
@@ -29067,18 +29248,18 @@ function opsOnOpen(){
 <!-- SPORTS_INTRO_HTML_END -->
 <!-- SPORTS_INTRO_SCRIPT_START -->
 <script id="sportsIntroScript">
-/* ============ 06 · 레드마 스포츠 진입 인트로 (RS 로고 · 2.5초, 2026-12-27) ============
+/* ============ 06 · 레드마 스포츠 진입 인트로 (RS 3D 홀로그램 · 3.0초, 2026-12-27) ============
    - 06 카드 '입장 하기 →' · PC 메가메뉴 / 모바일 아코디언 '06 레드마 스포츠' → 오버레이 재생 후 sports/ 이동
-   - 총 2500ms: 0~2000 등장·유지 → 2000~2500 페이드아웃 → 이동. 무조건 끝까지 재생(클릭·Esc 건너뛰기 없음)
-   - 재생 중 재클릭·중복 호출은 무시(playing/navigating 가드 — 타이머 중첩·조기 이동 없음)
+   - 총 3000ms: 0~2450 등장·유지 → 2450~3000 페이드아웃 → 이동. 무조건 끝까지 재생(클릭·Esc 건너뛰기 없음)
+   - 재생 중 재클릭·중복 호출은 무시(isIntroPlaying/navigating 가드 — 타이머 중첩·조기 이동 없음)
    - prefers-reduced-motion: reduce → 인트로 없이 바로 이동
    - bfcache: pagehide 때 타이머 정리, pageshow(persisted) 때 오버레이 초기화(뒤로가기로 돌아와도 깨끗) */
 (function(){
   var OV = document.getElementById('sportsIntroOverlay');
   var URL = 'sports/';
-  var FADE_AT = 2000, TOTAL_MS = 2500;
+  var FADE_AT = 2450, TOTAL_MS = 3000;
   var tFade = null, tEnd = null;
-  var playing = false, navigating = false;
+  var isIntroPlaying = false, navigating = false;
 
   function prefersReduced(){
     try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -29090,7 +29271,7 @@ function opsOnOpen(){
   }
   function reset(){
     clearTimers();
-    playing = false; navigating = false;
+    isIntroPlaying = false; navigating = false;
     if(OV){
       OV.hidden = true;
       OV.classList.remove('is-playing', 'is-leaving');
@@ -29104,9 +29285,9 @@ function opsOnOpen(){
     window.location.href = URL;
   }
   function openSportsIntro(){
-    if(playing || navigating) return;              /* 2.5초 재생 중 다시 눌러도 무시 — 타이머 중첩·조기 이동 0 */
+    if(isIntroPlaying || navigating) return;        /* 3초 재생 중 다시 눌러도 무시 — 타이머 중첩·조기 이동 0 */
     if(prefersReduced() || !OV){ navigating = true; window.location.href = URL; return; }
-    playing = true;
+    isIntroPlaying = true;
     clearTimers();
     OV.classList.remove('is-leaving', 'is-playing');
     OV.hidden = false;
@@ -29114,7 +29295,7 @@ function opsOnOpen(){
     void OV.offsetWidth;                            /* 리플로우 강제 — 매번 처음부터 재생 */
     OV.classList.add('is-playing');
     tFade = setTimeout(function(){ tFade = null; if(OV && !OV.hidden) OV.classList.add('is-leaving'); }, FADE_AT);
-    tEnd  = setTimeout(function(){ tEnd = null; if(playing) go(); }, TOTAL_MS);
+    tEnd  = setTimeout(function(){ tEnd = null; if(isIntroPlaying) go(); }, TOTAL_MS);
   }
   window.openSportsIntro = openSportsIntro;
   window.resetSportsIntro = reset;
@@ -29128,7 +29309,7 @@ function opsOnOpen(){
     openSportsIntro();
   }, true);
 
-  /* 2) 재생 중 화면 클릭·Esc 는 아무 동작 없음 — 무조건 2.5초를 기다린 뒤 sports/ 로 넘어간다 */
+  /* 2) 재생 중 화면 클릭·Esc 는 아무 동작 없음 — 무조건 3.0초를 기다린 뒤 sports/ 로 넘어간다 */
 
   /* 3) bfcache: 뒤로가기로 이 페이지가 되살아나면 오버레이를 깨끗이 치운다 */
   window.addEventListener('pagehide', function(){ clearTimers(); });
