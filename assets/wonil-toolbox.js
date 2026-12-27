@@ -39,12 +39,11 @@
   var URL_REQ_KEY = 'wtb_last_url_request';
 
   /* 소유자 전용 — 이 이메일(소문자·앞뒤 공백 제거 후 정확히 일치)로 로그인했을 때만 박스를 켠다.
-     직원·관리자·파트너·구독자·공개 방문자는 모두 제외된다. */
+     redmaai.com에서는 슈퍼마스터(enterpath1@gmail.com) 전용. 관리자(admin@redmaai.com)·직원·파트너·구독자·공개 방문자는 모두 제외된다. */
   var OWNER_EMAILS = [
     'enterpath1@gmail.com',
     'enterpath@boosteron.kr',
-    'enterpath@wonilpro.com',
-    'admin@redmaai.com'
+    'enterpath@wonilpro.com'
   ];
 
   function normalizeEmail(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
