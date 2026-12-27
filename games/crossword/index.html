@@ -479,11 +479,11 @@
           <li>난이도는 위 버튼에서 <b>초급·중급·고급·프로</b> 4단계 — 초급·중급 <b>7×7</b> · 고급 <b>8×8</b> · 프로 <b>9×9</b>, 높을수록 낱말이 많고 제한 시간이 짧아요.</li>
           <li><b>한 글자씩 순서대로!</b> 맞는 글자만 잠기고 다음 칸으로 넘어가요.</li>
           <li>틀린 글자는 <b>오답 시 이동 잠금</b> — 같은 칸에서 다시 골라요.</li>
-          <li>막히면 <b>💡 힌트</b>(PC는 <b>Shift</b>) — 힌트 1회당 완성 점수에서 <b>15점</b> 차감!</li>
+          <li>막히면 <b>💡 힌트</b>(PC는 <b>Shift</b>·<b>?</b> 키) — 힌트 1회당 완성 점수에서 <b>15점</b> 차감!</li>
           <li><b>📋 열쇠</b> 버튼을 누르면 전체 가로·세로 열쇠를 한눈에 볼 수 있어요.</li>
           <li>제한 시간 안에 모두 풀면 <b>완성!</b> 시간이 끝나면 그때까지 맞힌 단어로 채점해요.</li>
         </ol>
-        <p class="cg-pc">💻 PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift 힌트</p>
+        <p class="cg-pc">💻 PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift 또는 ? 힌트</p>
       </div></div></div>
     </div>
     <div class="exp-card cw-guide" id="cwPtsGuide">
@@ -498,7 +498,7 @@
   <div class="seq-anchor"><div class="seq-status" id="seqStatus" role="status" aria-live="polite"></div></div>
 
   <div class="keyboard" id="keyboardEl"></div>
-  <div class="pc-hint" id="pcHint" aria-hidden="true">PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift 힌트</div>
+  <div class="pc-hint" id="pcHint" aria-hidden="true">PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift·? 힌트</div>
 </div>
 
 <div class="modal-backdrop" id="clueModal">
@@ -2414,6 +2414,30 @@
     return false;
   }
 
+  /* ===== ? 키(PC Shift+/ · 한글 IME · 모바일 자판 ?) = 💡 힌트 단축키 ===== */
+  let questionHintAt = 0;
+  let questionHintSwallowUntil = 0;
+  function pcQuestionHint() {
+    const now = Date.now();
+    if (now - questionHintAt < 150) return false; // keydown·beforeinput·compositionend 중복 방지
+    if (pcAnyModalOpen()) return false;
+    if (!activeWord || isTimeOver) return false;
+    questionHintAt = now;
+    questionHintSwallowUntil = now + 450;
+    if (pcImeComposing || (pcImeInput && pcImeInput.value)) pcFlushImeComposition();
+    giveHint();
+    return true;
+  }
+  // '?'가 섞여 들어온 입력(모바일 자판·붙여넣기 등)은 칸에 넣지 않고 힌트로 바꾼다
+  function pcHandleQuestionText(text) {
+    const s = String(text || "");
+    if (!s.includes("?")) return false;
+    pcQuestionHint();
+    const rest = s.replace(/\?/g, "");
+    if (rest) pcCommitOnce(rest);
+    return true;
+  }
+
   function pcPositionImeInput() {
     if (!pcImeInput) return;
     try {
@@ -2708,12 +2732,35 @@
     });
     pcImeInput.addEventListener("compositionend", (e) => {
       const prev = pcImePrevCell;
-      const text = (e.data !== undefined && e.data !== null ? e.data : "") || (pcImeInput.value || "");
+      let text = (e.data !== undefined && e.data !== null ? e.data : "") || (pcImeInput.value || "");
       pcImeInput.value = "";
       const consumed = pcImeConsumed;
       pcReleaseImeState(false, false);
+      // ? 는 칸에 넣지 않고 힌트 실행 (PC keydown에서 이미 처리했으면 시간 가드로 중복 무시)
+      const hadQ = text.includes("?");
+      if (hadQ) {
+        pcQuestionHint();
+        text = text.replace(/\?/g, "");
+      } else if (Date.now() < questionHintSwallowUntil) {
+        // ? 힌트가 방금 조합을 flush했으면 그 잔여 compositionend는 다시 넣지 않는다
+        if (prev && boardData[prev.r] && boardData[prev.r][prev.c] && boardData[prev.r][prev.c].preview) {
+          boardData[prev.r][prev.c].preview = false;
+          boardData[prev.r][prev.c].user = prev.user;
+          render();
+        }
+        return;
+      }
       if (pcAnyModalOpen()) return;
       if (!text) {
+        // ? 는 힌트로 처리했으므로 힌트로 채운 칸을 미리보기 복원으로 덮지 않는다
+        if (hadQ) {
+          if (prev && boardData[prev.r] && boardData[prev.r][prev.c] && boardData[prev.r][prev.c].preview) {
+            boardData[prev.r][prev.c].preview = false;
+            boardData[prev.r][prev.c].user = prev.user;
+            render();
+          }
+          return;
+        }
         // 조합이 취소/비워짐 → 미리보기로 덮었던 칸 복원
         if (prev && boardData[prev.r] && boardData[prev.r][prev.c]) {
           boardData[prev.r][prev.c].user = prev.user;
@@ -2730,12 +2777,21 @@
         render();
       }
     });
+    pcImeInput.addEventListener("beforeinput", (e) => {
+      if (e.isComposing || pcImeComposing) return; // 조합 중 '?'는 compositionend에서 처리
+      const data = typeof e.data === "string" ? e.data : "";
+      if (!data.includes("?")) return;
+      e.preventDefault();
+      pcImeInput.value = "";
+      pcHandleQuestionText(data);
+    });
     pcImeInput.addEventListener("input", (e) => {
       if (e.isComposing || pcImeComposing) return;
       const val = pcImeInput.value;
       if (!val) return;
       pcImeInput.value = "";
       if (pcAnyModalOpen()) return;
+      if (pcHandleQuestionText(val)) return;
       pcCommitOnce(val);
     });
     pcImeInput.addEventListener("blur", () => {
@@ -2825,6 +2881,17 @@
 
     const altOrCtrl = e.ctrlKey || e.metaKey || e.altKey;
     const composingNow = imeEvent && (pcImeComposing || !!(pcImeInput && pcImeInput.value));
+
+    // ? 키 = 💡 힌트 (Shift+/ · e.key '?' · 한글 IME 조합 중 code Slash+shiftKey)
+    if (!altOrCtrl && !e.repeat && (key === "?" || (code === "Slash" && e.shiftKey))) {
+      e.preventDefault();
+      pcQuestionHint();
+      return;
+    }
+    if (!altOrCtrl && e.repeat && (key === "?" || (code === "Slash" && e.shiftKey))) {
+      e.preventDefault();
+      return;
+    }
 
     // Tab = 다음 칸(현재 칸이 정답이 아니면 잠금으로 막힘) / Shift+Tab = 뒤로만 이동
     // 버튼 등에 포커스가 있을 때는 기본 포커스 이동을 막지 않음
