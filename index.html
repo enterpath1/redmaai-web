@@ -5628,7 +5628,7 @@ body.sk-lock{overflow:hidden}
 .rgh-hero { flex-wrap: nowrap; }
 .rgh-rank-chip {
   display: inline-flex; align-items: center; gap: 7px;
-  flex: 0 1 auto; min-width: 0; max-width: 350px; height: 36px; padding: 0 13px;
+  flex: 0 0 auto; min-width: 0; max-width: 100%; height: 36px; padding: 0 13px;
   border-radius: 999px; border: 1px solid rgba(245, 185, 66, .52);
   background: linear-gradient(180deg, rgba(245, 185, 66, .17) 0%, rgba(245, 185, 66, .06) 100%);
   color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800;
@@ -5655,15 +5655,25 @@ body.sk-lock{overflow:hidden}
 .rgh-rank-text.is-leave { transform: translateY(-100%); }
 .rgh-rank-text.rgh-rank-ghost { position: absolute; left: 0; top: 0; width: 100%; }
 .rgh-rank-text.no-move { transition: none !important; }
-.rgh-rank-text.rgh-rank-measure { position: absolute; left: 0; top: 0; width: max-content; height: auto; overflow: visible; text-overflow: clip; visibility: hidden; pointer-events: none; transition: none !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) { .rgh-rank-text { transition: none !important; } }
 .rgh-rank-arrow { flex: 0 0 auto; font-size: 18px; line-height: 1; opacity: .6; }
+
+/* PC(>900px): 순위 문구가 바뀌어도 칩 바 폭을 고정 — 빈 상태·짧은 이름·긴 이름·갱신 모두 delta 0px.
+   슬롯이 남는 폭을 모두 차지하고 넘치면 말줄임(…) 처리된다. */
+@media (min-width: 901px) {
+  .rgh-rank-chip { flex: 0 0 auto; width: 320px; }
+  .rgh-rank-slot { flex: 1 1 auto; }
+}
+/* 901~1139px: 부제가 줄바꿈되지 않는 선에서 칩 폭 고정(같은 값 유지) */
+@media (min-width: 901px) and (max-width: 1139px) {
+  .rgh-rank-chip { width: 288px; }
+}
 
 /* 모바일·태블릿(≤900px): 헤더 바 안에서 깔끔하게 3줄 스택 */
 @media (max-width: 900px) {
   .rgh-hero { flex-wrap: wrap; }
   .rgh-hero-main { flex: 1 1 100%; }
-  .rgh-rank-chip { order: 2; flex: 1 1 100%; max-width: none; height: 36px; justify-content: center; }
+  .rgh-rank-chip { order: 2; flex: 1 1 100%; width: 100%; max-width: none; height: 36px; justify-content: center; }
   .rgh-status { order: 3; }
 }
 
@@ -7046,7 +7056,6 @@ body.sk-lock{overflow:hidden}
             <span class="rgh-rank-live" aria-hidden="true">LIVE</span>
             <span class="rgh-rank-slot" id="rgRankSlot">
               <span class="rgh-rank-text" id="rgRankChipText">👑 오늘의 1위에 도전해 보세요!</span>
-              <span class="rgh-rank-text rgh-rank-measure" id="rgRankChipMeasure" aria-hidden="true"></span>
             </span>
             <span class="rgh-rank-arrow" aria-hidden="true">›</span>
           </button>
@@ -26431,7 +26440,6 @@ function opsOnOpen(){
   var chip = document.getElementById('rgRankChip');
   var chipText = document.getElementById('rgRankChipText');
   var slot = document.getElementById('rgRankSlot') || (chipText && chipText.parentNode);
-  var measure = document.getElementById('rgRankChipMeasure');
   var modal = document.getElementById('rgRankModal');
   var bodyEl = document.getElementById('rgRankBody');
   var footEl = document.getElementById('rgRankFoot');
@@ -26493,19 +26501,8 @@ function opsOnOpen(){
     var pts = num(row.total_points).toLocaleString('ko-KR');
     return '👑 오늘 ' + num(row.rank) + '위\u00A0 ' + String(row.display_name || '회원***') + ' · +' + pts + 'P';
   }
-  /* 슬롯 폭을 1~3위 문구 중 가장 긴 줄에 맞춰 고정 — 롤링 중 LIVE·화살표가 흔들리지 않는다 */
-  function sizeSlot(top) {
-    if (!slot) return;
-    if (!measure || !top || !top.length) { slot.style.width = ''; return; }
-    var maxW = 0;
-    for (var i = 0; i < top.length; i++) {
-      measure.textContent = chipLabel(top[i]);
-      var w = measure.getBoundingClientRect().width || 0;
-      if (w > maxW) maxW = w;
-    }
-    measure.textContent = '';
-    slot.style.width = maxW > 0 ? (Math.ceil(maxW) + 1) + 'px' : '';
-  }
+  /* 칩 폭은 CSS에서 고정(PC 320px/288px · 모바일 100%) — 문구가 바뀌어도 바 폭이 변하지 않는다.
+     (예전에는 1~3위 문구 중 가장 긴 줄에 맞춰 슬롯 inline width를 다시 계산해 데이터 갱신 때마다 폭이 흔들렸다) */
   function prefersReducedMotion() {
     try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
   }
@@ -26575,7 +26572,6 @@ function opsOnOpen(){
     var top = state.overall.filter(function (r) { return num(r.rank) >= 1 && num(r.rank) <= 3; })
                          .sort(function (a, b) { return num(a.rank) - num(b.rank); });
     state.top = top;
-    sizeSlot(top);
     if (!top.length) { stopRotate(); state.overallSig = ''; applyChip(null, false); return; }
     var sig = top.map(function (r) { return [r.rank, r.display_name, r.total_points].join('|'); }).join('~');
     if (sig !== state.overallSig) {
