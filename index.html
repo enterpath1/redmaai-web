@@ -9323,7 +9323,10 @@ body.sk-lock{overflow:hidden}
     <div class="rm-scroll" id="myPageBody">
       <div class="sa-head">
         <div class="sa-eyebrow"><span class="dot"></span>MY PAGE · 마이페이지</div>
-        <h3 class="sa-title" id="myPageTitle">마이페이지</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:34px">
+          <h3 class="sa-title" id="myPageTitle" style="margin:0">마이페이지</h3>
+          <button type="button" class="btn btn-dark btn-sm" id="mypTopLogoutBtn" onclick="mypLogout()" style="border-color:rgba(248,113,113,.45);color:#fca5a5;font-weight:800">🚪 로그아웃</button>
+        </div>
         <p class="sa-sub">내 정보 · 포인트 내역 · 전화번호 · 비밀번호를 관리합니다.</p>
       </div>
       <div class="sa-body">
