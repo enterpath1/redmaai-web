@@ -10103,6 +10103,15 @@ function pubResetRaceCache(){ pubMergedCache = {}; }
    · 발주 시각·거리·등급·경주명·상태는 오늘 실제 편성으로 덮어쓴다
    · AI 추천 마번(ai)·공개(open)·무료 체험(trial)·AI 신뢰도(conf)·id 는 DB 행을 프로토타입으로 그대로 물려받아
      로그인·구독으로 값이 바뀌면 카드에도 바로 반영된다 (DB 행 자체는 건드리지 않아 어드민 화면과 무관) */
+/* 🗂️ 확정(종료) 판정 — DB redma_races.status='done' 또는 status_text가 '종료'로 시작하면
+   편성표(PUB_KR_SCHEDULE_BY_DATE)의 status가 아직 'soon'이어도 끝난 경주로 본다.
+   2026-12-27 수정: 편성표의 고정 status로 덮어써서 DB에서 종료된 경주가 홈 '오늘 남은 교차경주'에
+   '발주 완료 · 결과 대기'로 계속 남던 문제. (남은 목록·탭 배지·소제목 개수는 모두 status!=='done' 기준) */
+function pubRaceRowIsDone(row){
+  if(!row) return false;
+  if(row.status === 'done') return true;
+  return /^\s*종료/.test(String(row.status_text || ''));
+}
 function pubMergeScheduleRace(track, rc, row){
   const m = Object.create(row || null);
   m.track = track;
@@ -10111,8 +10120,12 @@ function pubMergeScheduleRace(track, rc, row){
   m.dist = rc.dist;
   m.grade = rc.grade;
   m.title = rc.title;
-  m.status = rc.status;
-  m.st = rc.status === 'done' ? ('확정 · ' + rc.result) : (rc.time + ' 발주');
+  const rowDone = pubRaceRowIsDone(row);
+  const done = rc.status === 'done' || rowDone;
+  m.status = done ? 'done' : rc.status;
+  const res = (rc.result != null && rc.result !== '') ? String(rc.result)
+    : (rowDone ? String(row.status_text || '').replace(/^\s*종료\s*/, '') : '');
+  m.st = done ? ('확정' + (res ? ' · ' + res : '')) : (rc.time + ' 발주');
   if(!row){ m.ai = null; m.open = false; m.trial = false; m.conf = null; m.id = null; }
   return m;
 }
@@ -10374,17 +10387,20 @@ function renderPublicRaces(){
     $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · 교차경주';
     $('#raceSecSub').textContent = list.length
       ? (_dw + ' 남은 교차경주 ' + list.length + '경주' + (parts ? ' (' + parts + ')' : '') + ' · 발주 시각순 — 카드를 누르면 상세·패스 선택 창이 열립니다')
-      : (hadRaces ? (_dw + ' 교차경주는 모두 종료되었습니다') : (_dwEun + ' 교차경주가 없습니다 — 다른 지역 경마장을 확인해 보세요'));
+      : (hadRaces ? (_dw + ' 교차경주는 모두 종료되었습니다 · 다음 경마일 편성 대기 중') : (_dwEun + ' 교차경주가 없습니다 — 다른 지역 경마장을 확인해 보세요'));
   } else {
     $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · ' + pubTrack + ' 경마장';
     $('#raceSecSub').textContent = list.length
       ? (pubTrack + ' 남은 ' + list.length + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다')
-      : (hadRaces ? ((_isToday ? '오늘 ' : _dw + ' ') + pubTrack + ' 경마는 모두 종료되었습니다') : (_dwEun + ' ' + pubTrack + ' 경주가 없습니다 (휴장)'));
+      : (hadRaces ? ((_isToday ? '오늘 ' : _dw + ' ') + pubTrack + ' 경마는 모두 종료되었습니다 · 다음 경마일 편성 대기 중') : (_dwEun + ' ' + pubTrack + ' 경주가 없습니다 (휴장)'));
   }
   if(grid) grid.classList.toggle('is-cross', isCross);
   if(!list.length){
-    /* 🗂️ 남은 경주 0개 — "남은 경주가 없습니다." 안내 박스만 (버튼 없음) */
-    if(grid) grid.innerHTML = '<div class="race-empty" role="status"><b>' + _dw + ' 남은 경주가 없습니다.</b></div>';
+    /* 🗂️ 남은 경주 0개 — 안내 박스만 (버튼 없음)
+       · 편성이 있었는데 남은 경주가 0이면 전 경주 종료(확정) 요약 배너 */
+    if(grid) grid.innerHTML = hadRaces
+      ? '<div class="race-empty race-empty-done" role="status"><b>' + ((isCross ? _dw + ' 교차경주가 모두 종료되었습니다' : (_isToday ? '오늘 ' : _dw + ' ') + pubTrack + ' 경주가 모두 종료되었습니다')) + '</b><span>다음 경마일 편성 대기 중</span></div>'
+      : '<div class="race-empty" role="status"><b>' + _dw + ' 남은 경주가 없습니다.</b></div>';
     updateRaceDemoResetBtn();
     return;
   }
