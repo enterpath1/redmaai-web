@@ -5764,6 +5764,41 @@ body.sk-lock{overflow:hidden}
 }
 
 </style>
+<!-- REDGAME_INTRO_STYLE_START -->
+<style id="redgameIntroStyle">
+/* ============ 레드겜 진입 인트로 — 원본 RA 로고 2.4초 (2026-12-27) ============
+   '레드마 라운지' 인트로(#loungeIntroOverlay / #loungeStageIntro)와 같은 원본
+   assets/ra-logo.png · 같은 클래스(.li-stage/.li-outline/.li-logo/.li-sub) · 같은 키프레임
+   (liTrace/liLogoIn/liLogoGlow/liSubIn)을 그대로 쓴다.
+   시간도 동일: 0.0~0.7 윤곽 드로잉+등장 · 0.7~2.0 선명+부제 · 2.0~2.4 페이드아웃 → 숨김. */
+#view-redgame{position:relative}
+.redgame-intro-overlay{
+  position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:16px;background:#0B1220;overflow:hidden;cursor:pointer;opacity:1;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.redgame-intro-overlay[hidden]{display:none}
+.redgame-intro-overlay::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 54% at 50% 46%,rgba(212,175,55,.13) 0%,rgba(212,175,55,0) 68%);
+}
+.redgame-intro-overlay.is-playing .li-trace{animation:liTrace .7s cubic-bezier(.55,.06,.32,1) both}
+.redgame-intro-overlay.is-playing .li-logo{animation:liLogoIn .62s cubic-bezier(.3,.25,.35,1) .06s both,liLogoGlow .5s ease-out .65s both}
+.redgame-intro-overlay.is-playing .li-sub{animation:liSubIn .34s ease .62s both}
+.redgame-intro-overlay.is-leaving{pointer-events:none;animation:loungeIntroOut .4s ease forwards}
+[data-theme="light"] .redgame-intro-overlay{background:#FFFFFF}
+[data-theme="light"] .redgame-intro-overlay::before{background:radial-gradient(ellipse 46% 54% at 50% 46%,rgba(184,134,11,.10) 0%,rgba(184,134,11,0) 68%)}
+/* 모바일: 허브가 세로로 길어(1열 6칸) 로고가 화면 밖으로 밀리지 않게 첫 화면(100dvh) 전체를 덮는다 */
+@media (max-width:720px){
+  .redgame-intro-overlay{top:0;left:0;right:0;bottom:auto;height:100vh;height:100dvh;border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .redgame-intro-overlay{display:none}
+  .redgame-intro-overlay.is-leaving{animation:none}
+}
+</style>
+<!-- REDGAME_INTRO_STYLE_END -->
 <!-- REDMA_POINTS_PHASE1_STYLE_START -->
 <style id="redmaPointsPhase1Style">
 /* ===== 💎 레드마 AI 포인트 제도 1단계 (2026-12-27) — 빛 번짐 0 · 다크/라이트 공통 ===== */
@@ -6837,6 +6872,18 @@ body.sk-lock{overflow:hidden}
 
     <!-- ============ VIEW: 레드겜 (GAME LOUNGE · 3×2 허브 · 7번째 대메뉴) ============ -->
     <section class="view" id="view-redgame" aria-labelledby="redgameTitle">
+<!-- REDGAME_INTRO_HTML_START -->
+      <div class="redgame-intro-overlay" id="redgameIntroOverlay" hidden aria-hidden="true" onclick="skipRedgameIntro(event)">
+        <div class="li-stage">
+          <svg class="li-outline" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <path class="li-track" d="M26.5 1.5 H73.5 A25 25 0 0 1 98.5 26.5 V73.5 A25 25 0 0 1 73.5 98.5 H26.5 A25 25 0 0 1 1.5 73.5 V26.5 A25 25 0 0 1 26.5 1.5 Z"/>
+            <path class="li-trace" pathLength="100" d="M26.5 1.5 H73.5 A25 25 0 0 1 98.5 26.5 V73.5 A25 25 0 0 1 73.5 98.5 H26.5 A25 25 0 0 1 1.5 73.5 V26.5 A25 25 0 0 1 26.5 1.5 Z"/>
+          </svg>
+          <img class="li-logo" src="assets/ra-logo.png" alt="레드마 AI RA 로고" draggable="false">
+        </div>
+        <div class="li-sub"><span class="li-sub-brand">레드마 AI</span> · 레드겜</div>
+      </div>
+      <!-- REDGAME_INTRO_HTML_END -->
       <!-- 허브: 3×2 (6칸) -->
       <div class="rgh" id="redgameHub">
         <header class="rgh-hero">
@@ -26093,6 +26140,103 @@ function opsOnOpen(){
   try {
     new MutationObserver(function () { postTheme(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   } catch (e) {}
+})();
+</script>
+
+<script id="redgameIntroScript">
+/* ============ 레드겜 진입 인트로 (원본 RA 로고 · 2.4초, 2026-12-27) ============
+   '레드마 라운지' 인트로와 같은 시간: OUT_AT=2000, END_AT=2400.
+   관리자만 열리는 레드겜(goView('redgame'))이 실제로 열린 순간에만 재생한다.
+   - 비관리자: goView 가 '레드겜은 오픈 준비 중입니다.' 토스트만 띄우고 view-redgame 이 active 가 아니므로 인트로 없음.
+   - 오버레이 클릭 · 다른 탭 이동 · 게임 열기 · Esc → 즉시 정리(누구도 갇히지 않는다). */
+(function(){
+  var OV = document.getElementById('redgameIntroOverlay');
+  if(!OV) return;
+  var OUT_AT = 2000, END_AT = 2400;   /* 0.0~0.7 윤곽 드로잉+로고 등장 · 0.7~2.0 선명 + 부제 · 2.0~2.4 페이드아웃 */
+  var tOut = null, tEnd = null;
+  function clearTimers(){
+    if(tOut){ clearTimeout(tOut); tOut = null; }
+    if(tEnd){ clearTimeout(tEnd); tEnd = null; }
+  }
+  function resetClasses(){ OV.classList.remove('is-playing', 'is-leaving'); }
+  function prefersReduced(){
+    try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch(e){ return false; }
+  }
+  function isPlaying(){ return !OV.hidden; }
+  function finishRedgameIntro(){
+    clearTimers();
+    resetClasses();
+    OV.hidden = true;
+  }
+  function playRedgameIntro(){
+    clearTimers();
+    resetClasses();
+    if(prefersReduced()){ OV.hidden = true; return; }   /* 모션 최소화 선호: 인트로 없이 바로 허브 */
+    OV.hidden = false;
+    void OV.offsetWidth;                   /* 리플로우 강제 — 열 때마다 0초부터 다시 재생 */
+    OV.classList.add('is-playing');
+    tOut = setTimeout(function(){ tOut = null; if(!OV.hidden) OV.classList.add('is-leaving'); }, OUT_AT);
+    tEnd = setTimeout(function(){ finishRedgameIntro(); }, END_AT);
+  }
+  function rgIsAdmin(){
+    try{ return !!(typeof SUPA !== 'undefined' && SUPA && SUPA.session && (SUPA.isAdmin === true || (SUPA.profile && SUPA.profile.role === 'admin'))); }
+    catch(e){ return false; }
+  }
+  function redgameActive(){
+    var v = document.getElementById('view-redgame');
+    return !!(v && v.classList.contains('active'));
+  }
+  function hubShowing(){
+    var s = document.getElementById('redgameStage');
+    return !(s && !s.hidden);
+  }
+  window.playRedgameIntro = playRedgameIntro;
+  window.finishRedgameIntro = finishRedgameIntro;
+  window.skipRedgameIntro = function(ev){
+    if(ev && ev.stopPropagation) ev.stopPropagation();
+    finishRedgameIntro();                  /* 오버레이 클릭 = 바로 허브(또는 게임)로 */
+  };
+  /* 1) goView('redgame') — 관리자 게이트를 통과해 실제로 화면이 열린 경우에만 재생.
+        다른 탭으로 가면 인트로를 곧바로 정리한다. */
+  if(typeof window.goView === 'function'){
+    var _origGoView = window.goView;
+    window.goView = function(v){
+      var r = _origGoView.apply(this, arguments);
+      try{
+        if(v === 'redgame'){
+          if(rgIsAdmin() && redgameActive() && hubShowing()) playRedgameIntro();
+          else finishRedgameIntro();
+        } else {
+          finishRedgameIntro();
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+  /* 2) 허브에서 게임(메가메뉴 하위 항목 포함)을 열거나 닫으면 인트로는 즉시 정리 — 게임 위에 겹치거나 남지 않는다 */
+  ['openRedgameBlindRace','openRedgameCrossword','openRedgameLadder','openRedgameMario'].forEach(function(fn){
+    if(typeof window[fn] === 'function'){
+      var orig = window[fn];
+      window[fn] = function(){
+        finishRedgameIntro();
+        return orig.apply(this, arguments);
+      };
+    }
+  });
+  if(typeof window.closeRedgameGame === 'function'){
+    var _origCloseRedgame = window.closeRedgameGame;
+    window.closeRedgameGame = function(){
+      finishRedgameIntro();
+      return _origCloseRedgame.apply(this, arguments);
+    };
+  }
+  /* 3) Esc — 떠 있는 인트로만 조용히 닫는다 */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && isPlaying()) finishRedgameIntro();
+  });
+  /* 4) #redgame 해시로 바로 열린 경우 — initRedmaSupa 가 goView('redgame') 를 부르면 위 래퍼가 재생 */
+  if(rgIsAdmin() && redgameActive() && hubShowing()) playRedgameIntro();
 })();
 </script>
 
