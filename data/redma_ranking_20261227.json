@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261227,
  "date_label": "2026년 12월 27일 (일)",
- "generated_at_kst": "2026-12-27 15:47:43",
- "updated_label": "15:47 KST",
- "result_fetched_at_kst": "2026-12-27 15:47:28",
+ "generated_at_kst": "2026-12-27 15:52:42",
+ "updated_label": "15:52 KST",
+ "result_fetched_at_kst": "2026-12-27 15:52:26",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-27 08:56 수집",
  "summary": {
@@ -1610,7 +1610,7 @@
      "chul_no": 6,
      "hr_name": "마스터플랜",
      "jk_name": "루이스",
-     "rc_time": 0.0,
+     "rc_time": 119.1,
      "win_odds": 4.0
     },
     {
@@ -1618,7 +1618,7 @@
      "chul_no": 9,
      "hr_name": "송당스카이",
      "jk_name": "유승완",
-     "rc_time": 0.0,
+     "rc_time": 119.2,
      "win_odds": 2.7
     },
     {
@@ -1626,7 +1626,7 @@
      "chul_no": 1,
      "hr_name": "태권브이",
      "jk_name": "우인철",
-     "rc_time": 0.0,
+     "rc_time": 119.4,
      "win_odds": 20.7
     }
    ],
