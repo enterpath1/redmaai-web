@@ -1,6 +1,6 @@
 /*!
  * wonil-toolbox.js — WONIL 공통 🧰 내 도구 박스 (관리자·직원 전용)
- * v1.2.0 · zero dependency · namespaced wtb-
+ * v1.2.1 · zero dependency · namespaced wtb-
  *
  * ── 쓰는 법 ────────────────────────────────────────────────────────────────
  *   <script src="/assets/wonil-toolbox.js"></script>
@@ -33,7 +33,7 @@
 
   if (global.WonilToolbox && global.WonilToolbox.__isWonilToolbox) return;
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var ROOT_ID = 'wtbRoot';
   var BOX_POS_KEY = 'wtb_box_pos_v1';
   var URL_REQ_KEY = 'wtb_last_url_request';
@@ -96,8 +96,8 @@
     vpW: 480, vpH: 720, ctx: null, drawing: false, silent: false
   };
 
-  // 녹화 중 화면 위에 바로 그리는 펜
-  var live = { on: false, strokes: [], cur: null };
+  // 화면 위에 바로 그리는 상시 펜 (녹화 없이도 동작, 녹화 중에도 같은 캔버스)
+  var live = { on: false, color: '#EF4444', strokes: [], cur: null };
 
   function $(id) { return document.getElementById(id); }
 
@@ -169,7 +169,16 @@
     '#wtbRoot .wtb-tool-rec { color: #F87171; border-color: #F87171; }',
     '#wtbRoot .wtb-tool-live { color: #FBBF24; border-color: #FBBF24; }',
     '#wtbRoot .wtb-tool-undo { color: #F8FAFC; border-color: #94A3B8; }',
-    '#wtbRoot .wtb-bar-note { font-size: 11px; line-height: 1.45; color: #78350F; opacity: 0.9; letter-spacing: -0.01em; }',
+    '#wtbRoot .wtb-tool-live.is-on { box-shadow: 0 0 0 2px #FEF9C3, 0 0 0 4px #F59E0B; }',
+    '#wtbRoot .wtb-live-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 5px 7px; border-radius: 10px; background: #0F172A; border: 1px solid #334155; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }',
+    '#wtbRoot .wtb-live-colors { display: inline-flex; align-items: center; gap: 5px; }',
+    '#wtbRoot .wtb-live-sw { width: 23px; height: 23px; padding: 0; border-radius: 999px; background: var(--c); border: 2px solid rgba(255, 255, 255, 0.28); cursor: pointer; flex: 0 0 auto; transition: transform 0.1s ease, box-shadow 0.1s ease; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }',
+    '#wtbRoot .wtb-live-sw:hover { transform: scale(1.1); }',
+    '#wtbRoot .wtb-live-sw.is-on { box-shadow: 0 0 0 2px #0F172A, 0 0 0 4px #FDE047; transform: scale(1.08); }',
+    '#wtbRoot .wtb-live-actions { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }',
+    '#wtbRoot .wtb-live-act { padding: 4px 8px; border-radius: 7px; background: #1E293B; border: 1px solid #475569 !important; color: #F8FAFC; font-size: 11.5px; font-weight: 800; line-height: 1.3; cursor: pointer; white-space: nowrap; }',
+    '#wtbRoot .wtb-live-act:hover { filter: brightness(1.15); }',
+    '#wtbRoot .wtb-live-act.wtb-live-close { border-color: #F87171 !important; color: #FCA5A5; }',
     '#wtbRoot .wtb-modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 10px; background: rgba(15, 23, 42, 0.6); pointer-events: auto; }',
     '#wtbRoot .wtb-card { width: 100%; max-width: 560px; max-height: 94vh; display: flex; flex-direction: column; background: #111827; color: #F8FAFC; border: 1px solid #334155; border-radius: 16px; padding: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); overflow: hidden; }',
     '#wtbRoot .wtb-card-wide { max-width: min(96vw, 1100px); }',
@@ -242,14 +251,27 @@
       '      <button type="button" class="wtb-bar-hide" id="wtbHideBtn" aria-label="도구 박스 닫기">숨김</button>',
       '    </div>',
       '    <div class="wtb-bar-btns">',
-      '      <button type="button" class="wtb-tool wtb-tool-live" id="wtbLivePenBtn" hidden>✏️ 펜</button>',
-      '      <button type="button" class="wtb-tool wtb-tool-undo" id="wtbLiveUndoBtn" hidden>↩ 되돌리기</button>',
       '      <button type="button" class="wtb-tool wtb-tool-url" id="wtbUrlBtn">🔗 URL 생성</button>',
       '      <button type="button" class="wtb-tool wtb-tool-idea" id="wtbIdeaBtn">💡 아이디어 찬스</button>',
       '      <button type="button" class="wtb-tool wtb-tool-cap" id="wtbCapBtn">📸 화면 캡처</button>',
       '      <button type="button" class="wtb-tool wtb-tool-rec" id="wtbRecBtn">🔴 영상 수정</button>',
+      '      <button type="button" class="wtb-tool wtb-tool-live" id="wtbLivePenBtn" aria-pressed="false" title="누르면 화면에 바로 그릴 수 있어요">✏️ 펜</button>',
       '    </div>',
-      '    <div class="wtb-bar-note">💬 바로 대화·전화는 <b>피클 앱</b> 안에서 돼요. 이 웹페이지에서는 <b>문구 복사 · PNG 저장</b>으로 전달해요.</div>',
+      '    <div class="wtb-live-bar" id="wtbLiveBar" role="group" aria-label="펜 색상" hidden>',
+      '      <div class="wtb-live-colors">',
+      '        <button type="button" class="wtb-live-sw is-on" data-wtb-live-color="#EF4444" style="--c:#EF4444" aria-label="빨강" aria-pressed="true" title="빨강"></button>',
+      '        <button type="button" class="wtb-live-sw" data-wtb-live-color="#FACC15" style="--c:#FACC15" aria-label="노랑" aria-pressed="false" title="노랑"></button>',
+      '        <button type="button" class="wtb-live-sw" data-wtb-live-color="#3B82F6" style="--c:#3B82F6" aria-label="파랑" aria-pressed="false" title="파랑"></button>',
+      '        <button type="button" class="wtb-live-sw" data-wtb-live-color="#22C55E" style="--c:#22C55E" aria-label="초록" aria-pressed="false" title="초록"></button>',
+      '        <button type="button" class="wtb-live-sw" data-wtb-live-color="#FFFFFF" style="--c:#FFFFFF" aria-label="흰색" aria-pressed="false" title="흰색"></button>',
+      '        <button type="button" class="wtb-live-sw" data-wtb-live-color="#111827" style="--c:#111827" aria-label="검정" aria-pressed="false" title="검정"></button>',
+      '      </div>',
+      '      <div class="wtb-live-actions">',
+      '        <button type="button" class="wtb-live-act" id="wtbLiveUndoBtn">↩ 되돌리기</button>',
+      '        <button type="button" class="wtb-live-act" id="wtbLiveClearBtn">지우기</button>',
+      '        <button type="button" class="wtb-live-act wtb-live-close" id="wtbLiveCloseBtn">✕ 종료</button>',
+      '      </div>',
+      '    </div>',
       '  </div>',
       '  <button type="button" class="wtb-pill" id="wtbPill" aria-expanded="false" aria-controls="wtbBar">🧰 도구 열기</button>',
       '</div>',
@@ -1255,8 +1277,27 @@
     var lb = $('wtbLiveUndoBtn');
     if (!lb) return;
     var n = live.strokes.length;
-    lb.textContent = n > 0 ? '↩ 되돌리기 (' + n + ')' : '↩ 되돌리기';
     lb.style.opacity = n > 0 ? '1' : '0.55';
+    lb.setAttribute('aria-disabled', n > 0 ? 'false' : 'true');
+  }
+
+  function setLiveColor(color) {
+    live.color = color || '#EF4444';
+    var bar = $('wtbLiveBar');
+    if (!bar) return;
+    var sws = bar.querySelectorAll('[data-wtb-live-color]');
+    for (var i = 0; i < sws.length; i++) {
+      var on = sws[i].getAttribute('data-wtb-live-color') === live.color;
+      sws[i].classList.toggle('is-on', on);
+      sws[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function clearLiveInk() {
+    live.strokes = [];
+    live.cur = null;
+    redrawLive();
+    syncLiveUndoUI();
   }
 
   function redrawRecOverlay() {
@@ -1298,12 +1339,21 @@
     live.on = !!on;
     var lc = $('wtbLiveCanvas');
     var lb = $('wtbLivePenBtn');
-    if (lc) lc.style.pointerEvents = live.on ? 'auto' : 'none';
+    var bar = $('wtbLiveBar');
+    if (lc) {
+      lc.hidden = !live.on;
+      lc.style.pointerEvents = live.on ? 'auto' : 'none';
+      if (live.on) redrawLive();
+    }
+    if (bar) bar.hidden = !live.on;
     if (lb) {
+      lb.hidden = false;
+      lb.classList.toggle('is-on', live.on);
+      lb.setAttribute('aria-pressed', live.on ? 'true' : 'false');
       lb.style.background = live.on ? '#F59E0B' : '';
       lb.style.color = live.on ? '#111827' : '';
-      lb.textContent = live.on ? '✏️ 그리는 중' : '✏️ 펜';
     }
+    if (live.on) syncLiveUndoUI();
   }
 
   function closeRecModal() {
@@ -1331,7 +1381,7 @@
     rec.frameTimer = null;
     var lc = $('wtbLiveCanvas');
     var lb = $('wtbLivePenBtn');
-    var lub = $('wtbLiveUndoBtn');
+    var lbar = $('wtbLiveBar');
     var rbtn = $('wtbRecBtn');
     if (lc) {
       lc.hidden = true;
@@ -1339,8 +1389,9 @@
       try { lc.getContext('2d').clearRect(0, 0, lc.width, lc.height); } catch (e) {}
     }
     live.on = false; live.strokes = []; live.cur = null;
-    if (lb) { lb.hidden = true; lb.textContent = '✏️ 펜'; lb.style.background = ''; lb.style.color = ''; }
-    if (lub) { lub.hidden = true; lub.textContent = '↩ 되돌리기'; }
+    if (lb) { lb.hidden = false; lb.classList.remove('is-on'); lb.setAttribute('aria-pressed', 'false'); lb.style.background = ''; lb.style.color = ''; }
+    if (lbar) lbar.hidden = true;
+    syncLiveUndoUI();
     if (rbtn) { rbtn.textContent = '🔴 영상 수정'; rbtn.style.background = ''; rbtn.style.color = ''; }
     try {
       if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop();
@@ -1421,12 +1472,14 @@
       rec.on = true;
       rec.start = Date.now();
       rec.strokes = []; rec.cur = null;
-      live.on = false; live.strokes = []; live.cur = null;
+      // 상시 펜 상태(live.on·색·획)는 녹화 시작으로 초기화하지 않고 그대로 이어서 같은 캔버스에 그린다
       var lcEl = $('wtbLiveCanvas');
-      if (lcEl) { lcEl.hidden = false; lcEl.style.pointerEvents = 'none'; redrawLive(); }
-      var lbEl = $('wtbLivePenBtn'), lubEl = $('wtbLiveUndoBtn');
-      if (lbEl) lbEl.hidden = false;
-      if (lubEl) { lubEl.hidden = false; syncLiveUndoUI(); }
+      if (lcEl) {
+        lcEl.hidden = !live.on;
+        lcEl.style.pointerEvents = live.on ? 'auto' : 'none';
+        redrawLive();
+      }
+      syncLiveUndoUI();
       if (btn) { btn.textContent = '⏹ 00:00'; btn.style.background = '#DC2626'; btn.style.color = '#fff'; }
       drawFrame();
       rec.mr.start(250);
@@ -1476,6 +1529,9 @@
     var recBtn = $('wtbRecBtn');
     var livePenBtn = $('wtbLivePenBtn');
     var liveUndoBtn = $('wtbLiveUndoBtn');
+    var liveClearBtn = $('wtbLiveClearBtn');
+    var liveCloseBtn = $('wtbLiveCloseBtn');
+    var liveBar = $('wtbLiveBar');
     if (urlBtn) urlBtn.addEventListener('click', openUrlModal);
     if (ideaBtn) ideaBtn.addEventListener('click', function () { openCapture('idea'); });
     if (capBtn) capBtn.addEventListener('click', function () { openCapture('capture'); });
@@ -1486,6 +1542,12 @@
       live.strokes.pop();
       redrawLive();
       syncLiveUndoUI();
+    });
+    if (liveClearBtn) liveClearBtn.addEventListener('click', clearLiveInk);
+    if (liveCloseBtn) liveCloseBtn.addEventListener('click', function () { setLivePen(false); });
+    if (liveBar) liveBar.addEventListener('click', function (ev) {
+      var sw = ev.target && ev.target.closest ? ev.target.closest('[data-wtb-live-color]') : null;
+      if (sw) setLiveColor(sw.getAttribute('data-wtb-live-color'));
     });
 
     // URL 모달
@@ -1601,6 +1663,7 @@
         if (recM && !recM.hidden) { closeRecModal(); ev.stopPropagation(); }
         else if (capM && !capM.hidden) { closeCapModal(); ev.stopPropagation(); }
         else if (urlM && !urlM.hidden) { closeUrlModal(); ev.stopPropagation(); }
+        else if (live.on) { setLivePen(false); ev.stopPropagation(); }
       }
     });
 
@@ -1623,7 +1686,7 @@
 
     bindDraw('wtbLiveCanvas', function () {
       return {
-        active: live.on, color: '#EF4444', tool: 'free',
+        active: live.on, color: live.color, tool: 'free',
         cur: live.cur, setCur: function (v) { live.cur = v; },
         push: function (v) { live.strokes.push(v); syncLiveUndoUI(); }
       };
@@ -1668,7 +1731,7 @@
     drag.active = false;
     cap = { baseUrl: '', penOn: false, color: '#EF4444', tool: 'free', strokes: [], cur: null, mode: 'capture' };
     rec.penOn = false; rec.strokes = []; rec.cur = null; rec.tool = 'free'; rec.color = '#EF4444';
-    live = { on: false, strokes: [], cur: null };
+    live = { on: false, color: '#EF4444', strokes: [], cur: null };
   }
 
   function openBox() {
@@ -1682,6 +1745,7 @@
   }
 
   function closeBox() {
+    if (live.on) setLivePen(false);
     var bar = $('wtbBar'), pill = $('wtbPill');
     if (bar) bar.hidden = true;
     if (pill) { pill.hidden = false; pill.setAttribute('aria-expanded', 'false'); }
