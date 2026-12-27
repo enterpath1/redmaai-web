@@ -6505,6 +6505,8 @@ body.sk-lock{overflow:hidden}
             <button type="button" class="hdr-menu-item" id="hdrGuideItem" role="menuitem" onclick="hdrMenuGuide()"><span class="hm-ico" aria-hidden="true">📖</span><span>이용 안내</span></button>
             <div class="hdr-menu-sep" role="separator"></div>
             <button type="button" class="hdr-menu-item theme-toggle" id="hdrThemeItem" role="menuitem" onclick="toggleTheme()" aria-label="다크·라이트 모드 전환" aria-pressed="false" title="라이트 모드로 전환"><span class="tt-ico hm-ico" aria-hidden="true">☀️</span><span class="tt-label">라이트</span><span class="tt-more">&nbsp;모드</span></button>
+            <div class="hdr-menu-sep" id="hdrLogoutSep" role="separator" hidden></div>
+            <button type="button" class="hdr-menu-item" id="hdrLogoutItem" role="menuitem" onclick="hdrMenuLogout()" hidden><span class="hm-ico" aria-hidden="true">🚪</span><span>로그아웃</span></button>
           </div>
         </div>
         <!-- 상단 ADMIN 버튼 제거(2026-12-23 요청) — 하단 푸터의 '⚙ ADMIN 콘솔 열기' 사용 -->
@@ -18186,6 +18188,9 @@ function supaUpdateHeaderBtn(){
   const mpOn = !!(SUPA.session && SUPA.profile);
   if(mpItem) mpItem.hidden = !mpOn;
   if(mpSep) mpSep.hidden = !mpOn;
+  const loItem = document.getElementById('hdrLogoutItem'), loSep = document.getElementById('hdrLogoutSep');
+  if(loItem) loItem.hidden = !mpOn;
+  if(loSep) loSep.hidden = !mpOn;
   const who = document.getElementById('adminWho');
   const av = document.getElementById('adminAvatar');
   const un = document.getElementById('adminUserName');
@@ -18595,6 +18600,7 @@ function hdrMenuGuide(){ closeHdrMenu(); openGuide(); }
 /* ---------- 👤 마이페이지 모달 (2026-12-25) — [☰] 맨 위 '마이페이지'(로그인 시)에서 열림 ---------- */
 let mypNickBusy = false, mypPhoneBusy = false, mypPwBusy = false;
 function hdrMenuMyPage(){ closeHdrMenu(); openMyPage(); }
+async function hdrMenuLogout(){ closeHdrMenu(); await mypLogout(); }
 function mypRoleLabel(r){ return r === 'admin' ? '관리자' : (r === 'staff' ? '직원' : '회원'); }
 function mypSubKinds(s){
   if(s.target_type === 'manager'){
