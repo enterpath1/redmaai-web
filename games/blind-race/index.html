@@ -335,6 +335,13 @@
   .vp-state.is-lock { color: #FFB4BE; }
   .vp-state.is-ok { color: #8FE0AF; }
 
+  /* 영상 시청 중 자동 공개 안내 · 폴백 링크 (영상 끝나면 결과 자동 공개) */
+  .auto-note { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 8; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 20px); padding: 5px 12px; border-radius: 999px; background: rgba(6,9,15,.78); border: 1px solid rgba(222,182,82,.5); color: #F3C677; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; pointer-events: none; }
+  .reveal-fallback { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 9; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 16px); padding: 8px 15px; border-radius: 999px; background: rgba(9,13,20,.94); border: 1.5px solid #D9A441; color: #F3C677; font-family: inherit; font-size: 13px; font-weight: 900; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .reveal-fallback:hover { background: #1A2233; }
+  .reveal-fallback:active { transform: translateX(-50%) translateY(1px); }
+  .reveal-fallback:focus-visible { outline: 2.5px solid #F3C677; outline-offset: 2px; }
+
   /* 선택 확정 확인 모달 */
   .cf-card { width: min(420px, 100%); text-align: center; padding: 20px 18px 16px; }
   .cf-card h2 { font-size: 21px; margin: 3px 0 8px; }
@@ -402,7 +409,7 @@
   html[data-theme="light"] .chipbtn.ai { --cb-edge: linear-gradient(135deg, #2D5F8B 0%, #9A7420 50%, #2D5F8B 100%); --cb-face: linear-gradient(180deg, #FFFDF7 0%, #EFE6D2 100%); --cb-ink: #14202D; --cb-ink-2: #4E5A68; --cb-tick: #9A7420; }
   html[data-theme="dark"] .chipbtn.ai .cb-face { box-shadow: inset 0 1px 0 rgba(239,38,50,.55); }
 
-  /* 정답 확인 (크림슨 하드웨어) */
+  /* 주요 CTA (크림슨 하드웨어) */
   .chipbtn.cta { --cb-edge: linear-gradient(135deg, #F0C465 0%, #B8862A 34%, #F5D07E 58%, #A77924 100%); --cb-face: linear-gradient(180deg, #E53944 0%, #B41C27 100%); --cb-ink: #FFFFFF; --cb-ink-2: #FFE9EB; --cb-tick: #F5D07E; }
   html[data-theme="light"] .chipbtn.cta { --cb-edge: linear-gradient(135deg, #9A7420 0%, #C9A24A 35%, #7C5B12 65%, #B9923C 100%); --cb-face: linear-gradient(180deg, #C8193F 0%, #96102E 100%); --cb-ink: #FFFFFF; --cb-ink-2: #FFE9EB; --cb-tick: #F1D08A; }
   .chipbtn.cta .cb-main { font-size: 19px; }
@@ -677,6 +684,17 @@
   .charts-foot .calc-text { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
   .charts-foot .calc-text b { color: var(--ink); font-weight: 900; }
 
+  /* 게임 방법 (번호 고르기 카드 하단 · 기본 접힘) */
+  .how-guide { padding-top: 7px; border-top: 1px dashed var(--border-soft); }
+  .how-guide .exp-h { font-size: 13px; font-weight: 900; }
+  .how-guide .exp-toggle { padding: 2px 8px; font-size: 11px; }
+  .how-guide .exp-content { padding-top: 6px; }
+  .how-guide .how { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .how-guide .how li { display: flex; gap: 7px; align-items: flex-start; font-size: 12.5px; line-height: 1.42; font-weight: 700; color: var(--ink-2); word-break: keep-all; }
+  .how-guide .how li b { color: var(--ink); font-weight: 900; }
+  .how-guide .how .num { flex: 0 0 19px; height: 19px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 11.5px; display: grid; place-items: center; margin-top: 1px; }
+  .how-guide .how-sub { color: var(--ink-3); font-weight: 700; }
+
   /* 포인트 안내 (번호 고르기 카드 하단) */
   .reward-guide { padding-top: 7px; border-top: 1px dashed var(--border-soft); }
   .reward-guide .exp-h { font-size: 13px; font-weight: 900; }
@@ -694,9 +712,18 @@
   @media (min-width: 980px) {
     .charts-foot { margin: 10px 0 0; padding: 6px 10px; }
     .charts-foot .exp-h { font-size: 11.5px; }
-    .pick-card:has(.reward-guide.open) { flex: 0 0 auto; overflow: visible; }
+    .pick-card:has(.reward-guide.open), .pick-card:has(.how-guide.open) { flex: 0 0 auto; overflow: visible; }
+    .how-guide, .reward-guide { padding-top: 6px; }
+    .how-guide .how { gap: 4px; }
+    .how-guide .how li { font-size: 12px; line-height: 1.38; }
     .ai-head h3.exp-h { font-size: 15px; }
     .ai-panel .exp-content > p { display: none; }
+  }
+
+  /* PC 짧은 화면(1280×720 등) — 게임 방법·포인트 안내 두 줄을 넣어도 번호 고르기 카드가 잘리지 않게 */
+  @media (min-width: 980px) and (max-height: 800px) {
+    .pick-card { gap: 4px; padding: 7px 10px 8px; }
+    .how-guide, .reward-guide { padding-top: 4px; }
   }
 
   /* ============ 결과 모달 ============ */
@@ -796,6 +823,8 @@
     .video-poster { padding: 48px 12px 8px; gap: 6px; }
     .vp-eyebrow { font-size: 11.5px; }
     .video-mask { height: 40px; font-size: 12px; padding: 0 10px; }
+    .auto-note { font-size: 11px; padding: 4px 10px; bottom: 8px; }
+    .reveal-fallback { font-size: 12px; padding: 7px 13px; bottom: 8px; }
   }
   @media (max-width: 420px) {
     .brand-logo { font-size: 15px; }
@@ -867,10 +896,10 @@
         </div>
         <div class="video-end" id="videoEnd" hidden>
           <div class="ve-t">🏁 영상이 끝났어요</div>
-          <div class="ve-s">이제 1·2·3착 번호를 고르고 정답을 확인해 보세요.</div>
+          <div class="ve-s">정답과 포인트가 자동으로 공개됐어요.</div>
           <div class="ve-btns">
             <button type="button" class="chipbtn line" id="replayBtn" style="width:auto"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">🔄 다시 보기</span></span></span></button>
-            <button type="button" class="chipbtn cta" id="endRevealBtn" style="width:auto"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">정답 확인</span></span></span></button>
+            <button type="button" class="chipbtn cta" id="endRevealBtn" style="width:auto" aria-label="결과 다시 보기"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">🏆 결과 다시 보기</span></span></span></button>
           </div>
         </div>
         <div class="video-error" id="videoError" hidden role="alert">
@@ -881,6 +910,8 @@
             <button type="button" class="chipbtn cta" id="ytRetryBtn" style="width:auto"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">🔄 다시 시도</span></span></span></button>
           </div>
         </div>
+        <div class="auto-note" id="autoRevealNote" hidden><span aria-hidden="true">🏁</span> 영상이 끝나면 결과가 자동 공개돼요!</div>
+        <button type="button" class="reveal-fallback" id="revealFallbackBtn" hidden>🏁 영상 끝났어요 · 결과 보기</button>
       </div>
       <div class="video-credit">
         <span class="vc-dot" aria-hidden="true"></span>
@@ -934,10 +965,10 @@
         <span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span><span class="cb-pins br" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
 
-      <button type="button" class="chipbtn cta" id="revealBtn" disabled aria-label="정답 확인">
+      <button type="button" class="chipbtn line" id="resultAgainBtn" hidden aria-label="결과 다시 보기">
         <span class="cb-edge"></span>
         <span class="cb-face">
-          <span class="cb-txt"><span class="cb-main" id="revealMain">정답 확인</span><span class="cb-sub" id="revealSub">1착·2착·3착 번호를 모두 고르면 열려요</span></span>
+          <span class="cb-txt"><span class="cb-main">🏆 결과 다시 보기</span><span class="cb-sub" id="resultAgainSub">이미 정답을 확인한 라운드</span></span>
           <span class="cb-arrow" aria-hidden="true">›</span>
         </span>
         <span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span><span class="cb-pins br" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -945,8 +976,20 @@
 
       </div>
 
+      <div class="how-guide exp-card" id="howGuide">
+        <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expHow"><span class="exp-title">📖 게임 방법</span><span class="exp-toggle">▸ 펴기</span></button></h3>
+        <div class="exp-body" id="expHow" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
+          <ol class="how">
+            <li><span class="num">1</span><div><b>레드마 AI 자료 7종 먼저 확인!</b> 날짜·마명·기수명·배당 없이 실제 성적 데이터만 공개돼요.</div></li>
+            <li><span class="num">2</span><div><b>1·2·3착 번호를 고르고</b> <b>🔒 선택 확정</b>을 눌러요. <span class="how-sub">확정 후에는 번호를 바꿀 수 없어요.</span></div></li>
+            <li><span class="num">3</span><div><b>영상을 끝까지 시청</b>하면 정답과 포인트가 <b>자동 공개</b>돼요!</div></li>
+            <li><span class="num">4</span><div>막히면 <b>레드마 AI에게 묻기!</b> <span class="how-sub">힌트 사용 시 보상 50% · 하루 최대 150P · 연습 리플레이는 0P</span></div></li>
+          </ol>
+        </div></div></div>
+      </div>
+
       <div class="reward-guide exp-card" id="ptGuide">
-        <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expReward"><span class="exp-title">🏆 포인트 안내</span><span class="exp-toggle">▸ 펴기</span></button></h3>
+        <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expReward"><span class="exp-title">💎 포인트 안내</span><span class="exp-toggle">▸ 펴기</span></button></h3>
         <div class="exp-body" id="expReward" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
           <div class="reward-line" aria-label="포인트 규칙">
             <span class="rw"><b>1착</b> +20P</span>
@@ -1046,7 +1089,7 @@
     <div class="res-eyebrow" id="cfEyebrow">ROUND 1 · 선택 확정</div>
     <h2 id="cfTitle">선택을 확정할까요?</h2>
     <div class="cf-picks" id="cfPicks"></div>
-    <p class="cf-msg">확정 후에는 <b>번호를 바꿀 수 없습니다</b>.<br>확정하면 영상이 열립니다.</p>
+    <p class="cf-msg">확정 후에는 <b>번호를 바꿀 수 없습니다</b>.<br>확정하면 영상이 열리고, 영상이 끝나면 결과가 자동 공개돼요!</p>
     <div class="cf-actions">
       <button type="button" class="chipbtn line" id="cfCancelBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">취소</span></span></span></button>
       <button type="button" class="chipbtn cta" id="cfOkBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">🔒 확정</span></span></span><span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -1345,6 +1388,8 @@
      영상 (포스터 → 클릭 시 iframe 생성, 재생 상태 감지)
   ============================================================ */
   let ytFrame = null, ytListenTimer = 0, ytFallbackTimer = 0, ytRevealTimer = 0, ytListened = false;
+  let ytPlayMs = 0, ytClock = 0, ytDuration = 0, ytCurTime = 0;
+  const YT_FALLBACK_SEC = 90; // 영상 종료 이벤트가 오지 않을 때만 나타나는 폴백 기준(시청 누적 초)
 
   function ytCmd(func, args) {
     if (ytFrame && ytFrame.contentWindow) {
@@ -1352,10 +1397,30 @@
     }
   }
   function revealVideo() { $('#videoPoster').hidden = true; }
+  function showAutoNote(on) { const el = $('#autoRevealNote'); if (el) el.hidden = !on; }
+  function showRevealFallback(on) {
+    const el = $('#revealFallbackBtn'); if (!el) return;
+    if (on && !pickLocked()) return; // 영상을 보기 전(확정 전)에는 절대 보이지 않는다
+    el.hidden = !on;
+  }
+  function stopYtClock() { if (ytClock) { clearInterval(ytClock); ytClock = 0; } }
+  function ytTickOnce() {
+    if (!ytFrame || !state.playing) return;
+    const sec = ytPlayMs / 1000;
+    const limit = ytDuration > 0 ? Math.max(YT_FALLBACK_SEC, ytDuration + 2) : YT_FALLBACK_SEC;
+    const atEnd = ytDuration > 0 && ytCurTime >= ytDuration - 0.8 && sec >= ytDuration - 1.5;
+    if (atEnd || sec >= limit) { showAutoNote(false); showRevealFallback(true); }
+  }
+  function startYtClock() {
+    if (ytClock) return;
+    ytClock = setInterval(() => { if (!state.playing || !ytFrame) return; ytPlayMs += 250; ytTickOnce(); }, 250);
+  }
   function clearYt() {
     clearInterval(ytListenTimer); clearTimeout(ytFallbackTimer); clearTimeout(ytRevealTimer);
+    stopYtClock(); ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
     if (ytFrame) { try { ytFrame.remove(); } catch (e) {} }
     ytFrame = null; state.ytState = -1; state.playing = false; ytListened = false;
+    showAutoNote(false); showRevealFallback(false);
     const err = $('#videoError'); if (err) err.hidden = true;
   }
   /* 영상 잠금 UI — 번호를 선택하고 '선택 확정'하기 전에는 영상을 열 수 없다 */
@@ -1371,7 +1436,7 @@
       st.classList.toggle('is-lock', vlock);
       st.classList.toggle('is-ok', !vlock && !done);
       if (vlock) st.textContent = '🔒 먼저 번호를 확정하면 영상이 열립니다';
-      else if (!done) st.textContent = '✅ 확정 완료! 이제 영상을 재생해 결과를 확인하세요';
+      else if (!done) st.textContent = '✅ 확정 완료! 영상을 끝까지 보면 결과가 자동 공개돼요';
       else st.textContent = '';
     }
   }
@@ -1380,6 +1445,8 @@
     poster.hidden = false;
     $('#vpState').textContent = '';
     $('#videoEnd').hidden = true;
+    stopYtClock(); ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
+    showAutoNote(false); showRevealFallback(false);
     const err = $('#videoError'); if (err) err.hidden = true;
     const r = cur();
     $('#vmRound').textContent = 'ROUND ' + (state.ri + 1);
@@ -1404,6 +1471,7 @@
     if (err) err.hidden = false;
     $('#vpState').textContent = '';
     state.playing = false;
+    stopYtClock(); showAutoNote(false); showRevealFallback(false);
   }
   function startVideo() {
     if (videoLocked()) { nudgeToPicker(); return; }
@@ -1413,6 +1481,8 @@
       revealVideo();
       $('#videoEnd').hidden = true;
       $('#videoError').hidden = true;
+      ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
+      showRevealFallback(false); showAutoNote(true);
       ytCmd('playVideo');
       return;
     }
@@ -1429,6 +1499,8 @@
     f.addEventListener('load', () => { if (ytFrame === f) revealVideo(); });
     $('#videoFrame').insertBefore(f, $('#videoPoster'));
     ytFrame = f;
+    ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
+    showRevealFallback(false); showAutoNote(true);
     $('#videoEnd').hidden = true;
     $('#videoError').hidden = true;
     $('#vpState').textContent = '영상 연결 중… 잠시만 기다려 주세요';
@@ -1469,16 +1541,25 @@
         revealVideo();
         $('#videoEnd').hidden = true;
         $('#vpState').textContent = '';
-      } else if (s === 0) { // ended
+        showAutoNote(true);
+        showRevealFallback(false);
+        if (s === 1) startYtClock(); else stopYtClock();
+      } else if (s === 0) { // ended → 결과·포인트 자동 공개
         state.playing = false;
+        stopYtClock(); ytPlayMs = 0;
+        showAutoNote(false); showRevealFallback(false);
         $('#videoEnd').hidden = false;
+        autoRevealOnEnd();
       } else {
         state.playing = false;
+        stopYtClock();
       }
       return;
     }
-    if ((d.event === 'initialDelivery' || d.event === 'infoDelivery') && d.info && d.info.videoData && d.info.videoData.errorCode) {
-      showYtError(d.info.videoData.errorCode);
+    if ((d.event === 'initialDelivery' || d.event === 'infoDelivery') && d.info) {
+      if (typeof d.info.currentTime === 'number') ytCurTime = d.info.currentTime;
+      if (typeof d.info.duration === 'number' && d.info.duration > 0) ytDuration = d.info.duration;
+      if (d.info.videoData && d.info.videoData.errorCode) showYtError(d.info.videoData.errorCode);
     }
   }
   window.addEventListener('message', (ev) => {
@@ -1511,6 +1592,8 @@
     SFX.click();
     $('#videoEnd').hidden = true;
     $('#videoError').hidden = true;
+    ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
+    showRevealFallback(false); showAutoNote(true);
     if (ytFrame) { revealVideo(); ytCmd('seekTo', [0, true]); ytCmd('playVideo'); }
     else startVideo();
   });
@@ -1521,6 +1604,11 @@
     startVideo();
   });
   $('#endRevealBtn').addEventListener('click', () => { onReveal(); });
+  /* 90초 시청 후에도 종료 이벤트가 오지 않을 때만 나타나는 폴백 링크 */
+  $('#revealFallbackBtn').addEventListener('click', () => {
+    if (!pickLocked()) return;
+    SFX.click(); showRevealFallback(false); onReveal();
+  });
 
   /* ============================================================
      정답 고르기 (슬롯 · 번호 패드)
@@ -1584,26 +1672,21 @@
       const old = b.querySelector('.nr'); if (old) old.remove();
       if (i !== undefined) { const s = document.createElement('span'); s.className = 'nr'; s.textContent = (i + 1) + '착'; b.appendChild(s); }
     });
-    // reveal 버튼 — '선택 확정' 후에 열린다(확정하면 1·2·3착 중 고른 번호만으로 결과 확인 가능)
-    const rb = $('#revealBtn');
-    const complete = state.picks.every(v => v != null);
+    // 정답 확인 버튼은 없다 — 영상이 끝나면 결과가 자동으로 공개된다.
+    // 이미 완료한 라운드(비연습)만 '🏆 결과 다시 보기' 버튼을 보여 준다.
     const some = state.picks.some(v => v != null);
+    const ra = $('#resultAgainBtn');
+    if (ra) {
+      ra.hidden = !lk;
+      const rsub = $('#resultAgainSub');
+      if (rsub && lk) rsub.textContent = '이미 정답을 확인한 라운드 · +' + st.capped + 'P 적립됨';
+    }
     if (lk) {
-      rb.disabled = false; rb.setAttribute('aria-disabled', 'false');
-      $('#revealMain').textContent = '결과 다시 보기';
-      $('#revealSub').textContent = '이미 정답을 확인한 라운드 · +' + st.capped + 'P 적립됨';
       $('#pkNote').textContent = '완료된 라운드입니다';
     } else if (prac) {
-      rb.disabled = !pl; rb.setAttribute('aria-disabled', pl ? 'false' : 'true');
-      $('#revealMain').textContent = '정답 확인';
-      $('#revealSub').textContent = pl ? '연습 리플레이 · 포인트 추가 적립 없음' : '연습 리플레이 · 번호 선택 → 🔒 선택 확정 후 열려요';
-      $('#pkNote').textContent = pl ? '연습 리플레이 · 선택 확정됨' : '연습 리플레이 중 · 추가 적립 0P';
+      $('#pkNote').textContent = pl ? '연습 리플레이 · 영상이 끝나면 결과가 자동 공개돼요' : '연습 리플레이 중 · 추가 적립 0P';
     } else {
-      rb.disabled = !pl; rb.setAttribute('aria-disabled', pl ? 'false' : 'true');
-      $('#revealMain').textContent = '정답 확인';
-      $('#revealSub').textContent = pl ? (complete ? '선택한 번호로 공식 1·2·3착을 확인합니다' : '확정한 번호로 공식 1·2·3착을 확인합니다')
-        : '번호를 고르고 🔒 선택 확정을 누르면 열려요';
-      $('#pkNote').textContent = pl ? '선택 확정 완료 · 영상을 보고 정답을 확인하세요'
+      $('#pkNote').textContent = pl ? '선택 확정 완료 · 영상이 끝나면 결과가 자동 공개돼요'
         : (some ? '선택을 확인했으면 🔒 선택 확정!' : '칸을 누르고 번호를 고르세요');
     }
     // 연습 배지 · 다시 도전 버튼
@@ -1768,7 +1851,7 @@
     closeConfirmModal();
     SFX.slot();
     renderRoundTabs(); renderAiPanel(); renderSlots(); renderVideoLock();
-    toast('✅ 확정 완료! 이제 영상을 재생해 결과를 확인하세요');
+    toast('✅ 확정 완료! 영상을 끝까지 보면 결과가 자동 공개돼요');
   }
   $('#confirmPickBtn').addEventListener('click', openConfirmModal);
   $('#cfOkBtn').addEventListener('click', () => { SFX.click(); confirmPickNow(); });
@@ -1793,6 +1876,13 @@
     if (same([p1, p2], [a1, a2])) return { base: 40, key: '12', label: '1·2착 적중! (순서 무관)' };
     if (p1 === a1) return { base: 20, key: '1', label: '1착 적중!' };
     return { base: 0, key: '0', label: '아쉽네요! 이번 라운드는 차감 0P' };
+  }
+
+  /* 영상 종료(onStateChange: 0) → 결과·포인트 모달 자동 공개 */
+  function autoRevealOnEnd() {
+    if (!pickLocked()) return;
+    if (!$('#resultModal').hidden) return;
+    onReveal();
   }
 
   function onReveal() {
@@ -1946,7 +2036,7 @@
     switchRound((state.ri + 1) % ROUNDS.length);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  $('#revealBtn').addEventListener('click', onReveal);
+  $('#resultAgainBtn').addEventListener('click', onReveal);
   $('#promoAi').addEventListener('click', () => toast('레드마 AI 실제 경주 픽 페이지로 이동합니다'));
   $('#promoRes').addEventListener('click', () => toast('레드마 AI 실제 경주 픽 페이지로 이동합니다'));
 
@@ -2113,6 +2203,16 @@
       playing: state.playing, ytState: state.ytState,
     }),
     judge, ROUNDS: ROUNDS.map(r => ({ rid: r.rid, n: r.n, video: r.video })),
+    /* 검증용: YouTube 상태 메시지·시청 누적 시간을 직접 넣어 자동 공개/폴백을 확인 */
+    ytEvent: (d) => onYtEvent(d),
+    setPlayedSec: (sec, cur, dur) => {
+      ytPlayMs = Math.max(0, Number(sec) || 0) * 1000;
+      if (typeof cur === 'number') ytCurTime = cur;
+      if (typeof dur === 'number') ytDuration = dur;
+      ytTickOnce();
+    },
+    videoUI: () => ({ ytState: state.ytState, playing: state.playing, playMs: ytPlayMs, duration: ytDuration, curTime: ytCurTime,
+      autoNote: !$('#autoRevealNote').hidden, fallback: !$('#revealFallbackBtn').hidden, videoEnd: !$('#videoEnd').hidden }),
   };
 })();
 </script>

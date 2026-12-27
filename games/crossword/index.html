@@ -302,26 +302,28 @@
   .res-btn.res-quit { grid-column: 1 / -1; height: 40px; font-size: 13.5px; font-weight: 800; background: var(--paper); color: var(--ink); border: 1.5px solid var(--border); }
   .res-btn.res-quit:hover { background: var(--surface-2); }
 
-  /* ============ 게임 방법 · 포인트 안내 접기/펴기 (기본 접힘 · 2026-12-27) ============ */
-  .cw-guide { position: relative; flex-shrink: 0; background: var(--paper); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 10px; }
-  .cw-guide .exp-h { margin: 0; }
+  /* ============ 📖 게임 방법 · 💎 포인트 안내 접기/펴기 (기본 접힘 · 2026-12-27) ============ */
+  .cw-guides { position: relative; flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .cw-guide { background: var(--paper); border: 1.5px solid var(--border); border-radius: 10px; padding: 0 9px; min-width: 0; }
+  .cw-guide.open { border-color: var(--ink); }
+  .cw-guide .exp-h { margin: 0; min-width: 0; }
   .cw-guide .exp-head {
-    width: 100%; height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
     padding: 0; margin: 0; border: 0; background: transparent; color: var(--ink);
     font-family: inherit; font-size: 13px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2;
     text-align: left; cursor: pointer; border-radius: 8px;
   }
-  .cw-guide .exp-title { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cw-guide .exp-title { display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
   .cw-guide .exp-toggle {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
-    padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--border-strong);
-    background: var(--surface-2); color: var(--ink); font-size: 12px; font-weight: 900; line-height: 1.15; white-space: nowrap;
+    padding: 2px 7px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+    background: var(--surface-2); color: var(--ink); font-size: 11.5px; font-weight: 900; line-height: 1.15; white-space: nowrap;
   }
   .cw-guide .exp-head:hover .exp-toggle, .cw-guide.open .exp-toggle { border-color: var(--ink); }
   .cw-guide .exp-head:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
-  /* 펼치면 아래로 내려오는 패널 — 낱말판·키보드 위에 겹쳐서 100dvh 화면을 밀지 않음 */
+  /* 펼치면 아래로 내려오는 패널 — 두 카드 모두 .cw-guides 전체 너비로 내려오고 낱말판·키보드 위에 겹쳐서 100dvh 화면을 밀지 않음 */
   .cw-guide .exp-body {
-    position: absolute; top: calc(100% + 4px); left: -1.5px; right: -1.5px; z-index: 30;
+    position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 30;
     pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(-6px);
     transition: opacity .2s ease, transform .22s ease, visibility 0s linear .22s;
   }
@@ -333,18 +335,29 @@
     scrollbar-width: thin;
   }
   .cw-guide .exp-content { padding: 10px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
-  .cw-guide .cg-sec { display: flex; flex-direction: column; gap: 4px; }
-  .cw-guide .cg-t { font-size: 13px; font-weight: 900; color: var(--ink); }
   .cw-guide .cg-list { margin: 0; padding: 0 0 0 17px; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
   .cw-guide .cg-list b { font-weight: 900; }
   .cw-guide .cg-pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
   .cw-guide .cg-pts span { text-align: center; padding: 5px 4px; border-radius: 8px; border: 1.5px solid var(--pt-border); background: var(--pt-bg); color: var(--pt-ink); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
   .cw-guide .cg-pts b { font-weight: 900; }
-  .cw-guide .cg-note { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.42; }
+  .cw-guide .cg-note { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.42; word-break: keep-all; }
+  .cw-guide .cg-note b { color: var(--ink); font-weight: 900; }
   .cw-guide .cg-pc { margin: 0; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 11px; font-weight: 700; color: var(--ink-muted); line-height: 1.38; word-break: keep-all; }
   @media (max-height: 780px) {
     .cw-guide .exp-head { height: 24px; font-size: 12.5px; }
-    .cw-guide .exp-toggle { padding: 2px 8px; font-size: 11.5px; }
+    .cw-guide .exp-toggle { padding: 2px 7px; font-size: 11px; }
+  }
+  @media (max-width: 380px) {
+    .cw-guide { padding: 0 7px; }
+    .cw-guide .exp-head { gap: 3px; font-size: 12.5px; }
+    .cw-guide .exp-toggle { font-size: 11px; padding: 2px 6px; }
+  }
+  @media (max-width: 340px) {
+    .cw-guides { gap: 4px; }
+    .cw-guide { padding: 0 5px; }
+    .cw-guide .exp-head { gap: 2px; font-size: 12px; letter-spacing: -0.03em; }
+    .cw-guide .exp-title { gap: 3px; }
+    .cw-guide .exp-toggle { font-size: 10.5px; padding: 2px 4px; gap: 2px; }
   }
 
   /* 아주 작은 화면 보정 */
@@ -442,26 +455,28 @@
     <div class="clue-body" id="activeClueText">열쇠를 눌러 시작하세요.</div>
   </div>
 
-  <div class="exp-card cw-guide" id="cwGuide">
-    <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expCw"><span class="exp-title">🎮 게임 방법 · 포인트 안내</span><span class="exp-toggle">▸ 펴기</span></button></h3>
-    <div class="exp-body" id="expCw" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
-      <div class="cg-sec">
-        <b class="cg-t">🎯 이렇게 풀어요</b>
+  <div class="cw-guides" id="cwGuides">
+    <div class="exp-card cw-guide" id="cwGuide">
+      <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expCwHow"><span class="exp-title">📖 게임 방법</span><span class="exp-toggle">▸ 펴기</span></button></h3>
+      <div class="exp-body" id="expCwHow" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
         <ol class="cg-list">
-          <li>낱말판의 흰 칸을 누르거나 위 <b>범주 탭</b>(배팅·승식 / 주로·마필 / 경주·용어)을 골라 열쇠를 확인해요.</li>
+          <li>낱말판의 <b>흰 칸</b>을 누르거나 위 <b>범주 탭</b>(배팅·승식 / 주로·마필 / 경주·용어)에서 열쇠를 골라요.</li>
           <li><b>한 글자씩 순서대로!</b> 맞는 글자만 잠기고 다음 칸으로 넘어가요.</li>
+          <li>틀린 글자는 <b>오답 시 이동 잠금</b> — 같은 칸에서 다시 골라요.</li>
           <li>막히면 <b>💡 힌트</b>(PC는 <b>Shift</b>) — 힌트 1회당 완성 점수에서 <b>15점</b> 차감!</li>
           <li><b>📋 열쇠</b> 버튼을 누르면 전체 가로·세로 열쇠를 한눈에 볼 수 있어요.</li>
           <li>제한 시간 안에 모두 풀면 <b>완성!</b> 시간이 끝나면 그때까지 맞힌 단어로 채점해요.</li>
         </ol>
-      </div>
-      <div class="cg-sec">
-        <b class="cg-t">🏆 포인트 안내</b>
+        <p class="cg-pc">💻 PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift 힌트</p>
+      </div></div></div>
+    </div>
+    <div class="exp-card cw-guide" id="cwPtsGuide">
+      <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expCwPts"><span class="exp-title">💎 포인트 안내</span><span class="exp-toggle">▸ 펴기</span></button></h3>
+      <div class="exp-body" id="expCwPts" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
         <div class="cg-pts"><span><b>1단계</b> +50P</span><span><b>2단계</b> +80P</span><span><b>3단계</b> +120P</span></div>
-        <p class="cg-note">⏱ 20초 이상 정상 클리어 시 지급 · 하루 최대 300P · 힌트로 차감된 점수는 반영<br>포인트 자동 적립은 2단계 연동 예정</p>
-      </div>
-      <p class="cg-pc">💻 PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift 힌트</p>
-    </div></div></div>
+        <p class="cg-note">⏱ <b>20초 이상</b> 정상 클리어 시 지급 · 하루 최대 <b>300P</b> · 제한 시간 안에 끝내야 지급<br>힌트로 차감된 점수는 반영 · 포인트 자동 적립은 2단계 연동 예정</p>
+      </div></div></div>
+    </div>
   </div>
 
   <div class="seq-status" id="seqStatus" role="status" aria-live="polite">한 글자씩 순서대로! 맞는 글자만 잠기고 다음 칸으로 넘어가요</div>
@@ -3116,9 +3131,12 @@
 })();
 </script>
 <script>
-/* ===== 게임 방법 · 포인트 안내 접기/펴기 (기본 접힘 · 제목 행/버튼 어디를 눌러도 토글) ===== */
+/* ===== 📖 게임 방법 · 💎 포인트 안내 접기/펴기 (기본 접힘 · 제목 행/버튼 어디를 눌러도 토글) ===== */
 (function () {
+  var wrap = document.getElementById('cwGuides');
+  var cards = wrap ? Array.prototype.slice.call(wrap.querySelectorAll('.exp-card')) : [];
   function setExp(card, open) {
+    if (!card) return;
     var head = card.querySelector('.exp-head');
     var body = card.querySelector('.exp-body');
     var tg = card.querySelector('.exp-toggle');
@@ -3130,36 +3148,35 @@
       if (open) body.removeAttribute('inert'); else body.setAttribute('inert', '');
     }
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.exp-card'), function (card) {
+  /* 패널이 화면 아래로 넘치지 않게 현재 화면 높이에 맞춘다 (문서 스크롤 0) */
+  function fitGuide(card) {
+    if (!card || !card.classList.contains('open')) return;
+    var inner = card.querySelector('.exp-body-in');
+    if (!inner) return;
+    var top = wrap.getBoundingClientRect().bottom + 6;
+    inner.style.maxHeight = Math.max(140, Math.floor(window.innerHeight - top - 10)) + 'px';
+  }
+  cards.forEach(function (card) {
     setExp(card, card.classList.contains('open'));
     var head = card.querySelector('.exp-head');
     if (head) head.addEventListener('click', function (e) {
       e.preventDefault();
-      setExp(card, !card.classList.contains('open'));
+      var willOpen = !card.classList.contains('open');
+      if (willOpen) cards.forEach(function (other) { if (other !== card) setExp(other, false); });
+      setExp(card, willOpen);
+      fitGuide(card);
     });
   });
+  window.addEventListener('resize', function () { cards.forEach(fitGuide); });
   /* 펼침 패널 바깥을 누르거나 Esc를 누르면 접기 */
-  var guide = document.getElementById('cwGuide');
-  if (guide) {
-    var guideInner = guide.querySelector('.exp-body-in');
-    var fitGuide = function () {
-      if (!guide.classList.contains('open') || !guideInner) return;
-      var top = guide.getBoundingClientRect().bottom + 6;
-      guideInner.style.maxHeight = Math.max(140, Math.floor(window.innerHeight - top - 10)) + 'px';
-    };
-    var origSet = setExp;
-    setExp = function (card, open) {
-      origSet(card, open);
-      if (card === guide) fitGuide();
-    };
-    window.addEventListener('resize', fitGuide);
-    document.addEventListener('pointerdown', function (e) {
-      if (guide.classList.contains('open') && !guide.contains(e.target)) setExp(guide, false);
-    }, true);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && guide.classList.contains('open')) setExp(guide, false);
+  document.addEventListener('pointerdown', function (e) {
+    cards.forEach(function (card) {
+      if (card.classList.contains('open') && !wrap.contains(e.target)) setExp(card, false);
     });
-  }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') cards.forEach(function (card) { if (card.classList.contains('open')) setExp(card, false); });
+  });
 })();
 </script>
 </body>
