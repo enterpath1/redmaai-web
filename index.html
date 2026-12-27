@@ -3060,6 +3060,67 @@ body::before{
 .ab-rv-cumbadges .cb-note{font-size:13px;font-weight:700;color:var(--dim);line-height:1.45}
 .ab-rv-allcmp{margin-bottom:10px;padding:8px 11px;border-radius:9px;font-size:14px;font-weight:800;color:var(--muted);background:rgba(148,163,184,.10);border:1px solid var(--line);line-height:1.5}
 [data-theme="light"] .ab-rv-allcmp{background:#F1F5F9;color:#334155}
+/* ===== 🧮 복승 3구멍(3두 박스) 손익 산식 블록 (2026-12-27 태승님 확정 기본 산식) ===== */
+.ab-rv-q3{display:block;margin-bottom:10px;padding:10px 12px;border-radius:11px;background:linear-gradient(180deg,rgba(56,189,248,.10),rgba(56,189,248,.04));border:1px solid rgba(56,189,248,.42);min-width:0}
+[data-theme="light"] .ab-rv-q3{background:#F0F9FF;border-color:rgba(3,105,161,.35)}
+.ab-rv-q3-head{font-size:14px;font-weight:800;color:var(--muted);line-height:1.6}
+.ab-rv-q3-head b{color:var(--text);font-weight:900}
+.ab-rv-q3-head .q3-pos{color:#5EEAD4;font-weight:900}
+.ab-rv-q3-head .q3-neg{color:#FDA4AF;font-weight:900}
+[data-theme="light"] .ab-rv-q3-head .q3-pos{color:#0F766E}
+[data-theme="light"] .ab-rv-q3-head .q3-neg{color:#BE123C}
+.ab-rv-q3-det{margin-top:8px;border-top:1px dashed rgba(56,189,248,.38);padding-top:7px}
+.ab-rv-q3-det>summary{cursor:pointer;font-size:13.5px;font-weight:900;color:var(--text);line-height:1.45;list-style:none}
+.ab-rv-q3-det>summary::-webkit-details-marker{display:none}
+.ab-rv-q3-rows{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+.ab-rv-q3-row{padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.5;min-width:0}
+[data-theme="light"] .ab-rv-q3-row{background:#FFFFFF;border-color:rgba(15,23,42,.12)}
+.ab-rv-q3-row.is-hit{border-color:rgba(45,212,191,.42)}
+.ab-rv-q3-row.is-miss{border-color:rgba(225,29,72,.32)}
+.ab-rv-q3-rc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.ab-rv-q3-rc b{font-size:15px;font-weight:900;color:var(--text);white-space:nowrap}
+.ab-rv-q3-rc .q3-pick{font-size:13.5px;font-weight:800;color:var(--gold-2)}
+.ab-rv-q3-rc .q3-res{font-size:13.5px;font-weight:800;color:var(--muted)}
+.ab-rv-q3-rc .q3-res.hit{color:#5EEAD4}
+.ab-rv-q3-rc .q3-res.miss{color:#FDA4AF}
+[data-theme="light"] .ab-rv-q3-rc .q3-res.hit{color:#0F766E}
+[data-theme="light"] .ab-rv-q3-rc .q3-res.miss{color:#BE123C}
+.ab-rv-q3-calc{font-size:14px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.5;margin-top:1px}
+.ab-rv-q3-holes{font-size:13px;font-weight:700;color:var(--dim);line-height:1.45;margin-top:1px}
+.ab-rv-q3-row .q3-up{color:#5EEAD4}
+.ab-rv-q3-row .q3-down{color:#FDA4AF}
+[data-theme="light"] .ab-rv-q3-row .q3-up{color:#0F766E}
+[data-theme="light"] .ab-rv-q3-row .q3-down{color:#BE123C}
+.ab-rv-q3-note{margin-top:7px;font-size:13px;font-weight:700;color:var(--dim);line-height:1.5}
+/* 일자별 복승 3구멍 비교 (2026-12-12 ~) */
+.ab-rv-q3hist{margin-bottom:12px;padding:11px 13px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(148,163,184,.07);min-width:0}
+[data-theme="light"] .ab-rv-q3hist{background:#F8FAFC;border-color:rgba(15,23,42,.14)}
+.ab-rv-q3hist-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:7px;font-size:14px;font-weight:800;color:var(--muted);line-height:1.45}
+.ab-rv-q3hist-head b{font-size:15.5px;font-weight:900;color:var(--text)}
+.ab-rv-q3hist-tblwrap{overflow-x:auto;border-radius:10px;border:1px solid var(--line);min-width:0}
+.ab-rv-q3hist-tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ab-rv-q3hist-tbl th{padding:6px 9px;font-size:13px;font-weight:900;color:var(--dim);text-align:center;background:rgba(148,163,184,.10);border-bottom:1px solid var(--line)}
+[data-theme="light"] .ab-rv-q3hist-tbl th{background:#EEF2F7}
+.ab-rv-q3hist-tbl td{padding:6px 9px;text-align:center;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.ab-rv-q3hist-tbl tbody tr:last-child td{border-bottom:none}
+.ab-rv-q3hist-tbl tr.q3h-row{cursor:pointer}
+.ab-rv-q3hist-tbl tr.q3h-row:hover td{background:rgba(56,189,248,.07)}
+.ab-rv-q3hist-tbl td.qt-date{text-align:left;font-weight:900;color:var(--text);vertical-align:middle}
+.ab-rv-q3hist-tbl td.qt-date small{display:block;font-size:13px;font-weight:700;color:var(--dim);line-height:1.35}
+.ab-rv-q3hist-tbl td.qt-kind{text-align:left;font-weight:800;color:var(--detail,var(--muted));white-space:nowrap}
+.ab-rv-q3hist-tbl tr.is-active td{background:rgba(245,185,66,.10)}
+.ab-rv-q3hist-tbl tr.is-total td{background:rgba(245,185,66,.13);font-weight:900;color:var(--text);border-top:1px solid rgba(245,185,66,.5)}
+.ab-rv-q3hist-tbl td.qt-up{color:#5EEAD4;font-weight:900}
+.ab-rv-q3hist-tbl td.qt-down{color:#FDA4AF;font-weight:900}
+[data-theme="light"] .ab-rv-q3hist-tbl td.qt-up{color:#0F766E}
+[data-theme="light"] .ab-rv-q3hist-tbl td.qt-down{color:#BE123C}
+.ab-rv-q3hist-note{margin-top:6px;font-size:13px;font-weight:700;color:var(--dim);line-height:1.5}
+@media (max-width:820px){
+  .ab-rv-q3{padding:9px 10px}
+  .ab-rv-q3hist{padding:10px 10px 11px}
+  .ab-rv-q3hist-tbl{font-size:13px}
+  .ab-rv-q3hist-tbl th,.ab-rv-q3hist-tbl td{padding:6px 7px}
+}
 .ab-rv-rows{display:flex;flex-direction:column;gap:8px}
 .ab-rv-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr) minmax(0,1.55fr) minmax(0,0.9fr) minmax(0,0.8fr);gap:8px 10px;align-items:start;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
 [data-theme="light"] .ab-rv-row{background:#FFFFFF;border-color:rgba(15,23,42,.12)}
@@ -9167,7 +9228,7 @@ body.sk-lock{overflow:hidden}
           <div class="panel-head">
             <div>
               <div class="panel-title">🗓️ 일별 결과 브리핑 <span class="badge b-data" id="rvFileBadge">자동: data/ai_booster_reviews.json</span></div>
-              <div class="panel-sub">레드마 AI 분석 · 2026-12-12 이후 실전 누적(핵심 4경주)과 날짜별 실제 결과 — 시작금 1,000,000원 · 1경주 10,000원 고정 베팅 기준</div>
+              <div class="panel-sub">레드마 AI 분석 · 2026-12-12 이후 실전 누적(핵심 4경주)과 날짜별 실제 결과 — 시작금 1,000,000원 · 복승 3구멍(3두 박스 · 구멍당 10,000원 = 경주당 30,000원) 기준</div>
             </div>
             <div class="ab-rv-head-actions">
               <span class="badge b-gray" id="rvGenBadge">생성 —</span>
@@ -9190,10 +9251,11 @@ body.sk-lock{overflow:hidden}
                 <span class="ab-rv-datelabel">🗓️ 날짜 선택</span>
                 <div class="ab-rv-dates" id="rvDates" role="tablist" aria-label="일별 결과 브리핑 날짜 선택"></div>
               </div>
+              <div class="ab-rv-q3hist" id="rvQ3Hist" aria-label="복승 3구멍 일자별 비교"></div>
               <div id="rvDay"></div>
             </div>
           </div>
-          <div class="panel-foot">※ 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 적중 배지 옆 배당은 한국마사회 공식 경주성적표(race.kra.co.kr)의 확정 배당률(단승·복승·쌍승·삼복승식)입니다. 착순 기록이 빠진 경주·확인되지 않은 배당은 비워 두고 <b>미제공</b>으로 표시합니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 경기 전</b>으로, 아직 끝나지 않은 경주는 <b>⏳ 진행 대기</b>로 비워 둡니다. 경주가 끝나 확정 성적이 나오는 즉시 실시간으로 반영합니다. · 매일 18:31 최종 복기</div>
+          <div class="panel-foot">※ 손익·환수율은 <b>복승 3구멍(3두 박스 · 구멍당 10,000원 = 경주당 30,000원)</b> 기준입니다. 기본 손익은 복승 3구멍 기준이며, 쌍승·삼복승은 개인 성향에 따른 선택 승식입니다. 복기 배지(단승·쌍승·복승·삼복승 픽 적중)는 참고용 적중 횟수입니다. 실제 결과가 확정된 경주만 표시합니다. 복기 배지 — <b>단승 픽 적중</b> = 1착 픽이 실제 1착 · <b>쌍승 픽 적중</b> = 1·2착 픽이 순서까지 일치 · <b>복승 픽 적중</b> = 실제 1·2착이 우리 3번호 안에 포함 · <b>삼복승 픽 적중</b> = 실제 1·2·3착이 우리 3번호와 일치(순서 무관). 적중 배지 옆 배당은 한국마사회 공식 경주성적표(race.kra.co.kr)의 확정 배당률(단승·복승·쌍승·삼복승식)입니다. 착순 기록이 빠진 경주·확인되지 않은 배당은 비워 두고 <b>미제공</b>으로 표시합니다. 경주 전 날짜는 결과를 지어내지 않고 <b>⏳ 경기 전</b>으로, 아직 끝나지 않은 경주는 <b>⏳ 진행 대기</b>로 비워 둡니다. 경주가 끝나 확정 성적이 나오는 즉시 실시간으로 반영합니다. · 매일 18:31 최종 복기</div>
         </div>
         </div>
       </section>
@@ -15131,6 +15193,151 @@ function rvBadgeInlineCounts(bc){
     return escHTML(d.short) + ' <b>' + (s.decided ? escHTML(s.hits + '/' + s.decided) : '—') + '</b>';
   }).join(' · ');
 }
+/* ---------- 🧮 복승 3구멍(3두 박스) — 2026-12-27 확정 기본 손익 산식 ----------
+   · 우리 3두 픽 (A·B·C) → 복승 3구멍 (A-B)·(A-C)·(B-C) × 10,000원 = 경주당 30,000원
+   · 실제 1·2착(순서 무관) 두 마번이 우리 3두 픽 안에 모두 있으면 복승 확정 배당 × 10,000원 환수
+   · 미적중 → 환수 0원 · 손익 −30,000원
+   · 단승·쌍승·삼복승은 기본 손익에서 제외(픽 적중 배지는 참고 지표) */
+var RV_Q3 = { holes: 3, holeUnit: 10000, stake: 30000, label: '복승 3구멍(3두 박스)' };
+function rvQ3Row(r){
+  if(!r) return null;
+  var q = (r.q3 && typeof r.q3 === 'object') ? r.q3 : null;
+  var hit = (q && typeof q.hit === 'boolean') ? q.hit : null;
+  var qnl = null;
+  if(q && q.qnl_odds != null && isFinite(Number(q.qnl_odds))) qnl = Number(q.qnl_odds);
+  else if(r.odds && r.odds.qnl_odds != null && isFinite(Number(r.odds.qnl_odds))) qnl = Number(r.odds.qnl_odds);
+  if(hit === null){
+    var fl = (typeof rvBadgeFlags === 'function') ? (rvBadgeFlags(r) || {}) : {};
+    if(fl.bok === true) hit = true;
+    else if(fl.bok === false) hit = false;
+  }
+  if(hit === null || hit === undefined) return null;
+  if(hit && qnl === null) return null;
+  var ret = hit ? Math.round(qnl * RV_Q3.holeUnit) : 0;
+  return { hit: hit, qnl_odds: qnl, stake: RV_Q3.stake, ret: ret, profit: ret - RV_Q3.stake };
+}
+function rvQ3Metrics(rows){
+  rows = rows || [];
+  var n = 0, hits = 0, stake = 0, ret = 0;
+  rows.forEach(function(r){
+    var q = rvQ3Row(r);
+    if(!q) return;
+    n++; stake += q.stake; ret += q.ret; if(q.hit) hits++;
+  });
+  if(!n) return null;
+  return { races: n, hits: hits, hit_rate_pct: Math.round(hits / n * 10000) / 100,
+           stake: stake, 'return': ret, roi_pct: stake ? Math.round(ret / stake * 10000) / 100 : null,
+           net_profit: ret - stake };
+}
+function rvQ3DayCore4(day){
+  var m = rvQ3Metrics((day && day.core4) || []);
+  if(m) return m;
+  if(day && day.q3 && day.q3.core4) return day.q3.core4;
+  if(day && day.kpi && day.kpi.races && Number(day.kpi.stake) === Number(day.kpi.races) * RV_Q3.stake) return day.kpi;
+  return null;
+}
+function rvQ3DayAll(day){
+  var a = day && ((day.q3 && day.q3.all) || day.all);
+  if(a && a.races != null && Number(a.stake) === Number(a.races) * RV_Q3.stake) return a;
+  return null;
+}
+function rvQ3RowSubHTML(r){
+  var q = rvQ3Row(r);
+  if(!q) return '<div class="ab-rv-combo">복승 3구멍 산식 · 기록 없음</div>';
+  return '<div class="ab-rv-combo">복승 3구멍 베팅 <b>' + escHTML(won(q.stake)) + '원</b> · 환수 <b>' + escHTML(won(q.ret)) + '원</b> · 손익 <b>' + escHTML(rvWon(q.profit)) + '</b></div>';
+}
+function rvQ3RaceLineHTML(r){
+  var q = rvQ3Row(r);
+  var name = escHTML(String(r.meet || '') + ' ' + String(r.rc_no || '') + 'R');
+  if(!q){
+    var wtxt = (r.status === 'pending') ? '⏳ 진행 대기' : '기록 없음';
+    return '<div class="ab-rv-q3-row"><div class="ab-rv-q3-rc"><b>' + name + '</b><span class="q3-res">' + wtxt + '</span></div></div>';
+  }
+  var picks = (r.top3 || []).slice(0, 3);
+  var holes = [];
+  for(var i = 0; i < picks.length; i++){ for(var j = i + 1; j < picks.length; j++){ holes.push(picks[i] + '-' + picks[j]); } }
+  var rt = (r.result_top3 || []).slice().sort(function(a, b){ return (a.ord || 0) - (b.ord || 0); });
+  var top3txt = rt.map(function(x){ return x.chul_no; }).join('-');
+  var pairTxt = (rt.length >= 2) ? (rt[0].chul_no + '-' + rt[1].chul_no) : '';
+  var hitTxt = q.hit ? ('복승 ' + pairTxt + ' 적중' + (q.qnl_odds != null ? ' ' + Number(q.qnl_odds).toFixed(1) + '배' : '')) : '미적중';
+  var pfCls = q.profit > 0 ? 'q3-up' : (q.profit < 0 ? 'q3-down' : '');
+  var h = '<div class="ab-rv-q3-row ' + (q.hit ? 'is-hit' : 'is-miss') + '">';
+  h += '<div class="ab-rv-q3-rc"><b>' + name + '</b>' +
+    '<span class="q3-pick">픽 ' + escHTML(picks.join('·')) + '</span>' +
+    '<span class="q3-res ' + (q.hit ? 'hit' : 'miss') + '">' + escHTML(hitTxt) + '</span>' +
+    (top3txt ? '<span class="q3-res">실제 ' + escHTML(top3txt) + '</span>' : '') + '</div>';
+  h += '<div class="ab-rv-q3-calc">베팅 ' + escHTML(won(q.stake)) + '원 → 환수 ' + escHTML(won(q.ret)) + '원 → 손익 <b class="' + pfCls + '">' + escHTML(rvWon(q.profit)) + '</b></div>';
+  h += '<div class="ab-rv-q3-holes">3구멍 ' + escHTML(holes.map(function(x){ return '(' + x + ')'; }).join(' ')) + '</div>';
+  h += '</div>';
+  return h;
+}
+function rvQ3BlockHTML(day, q3c){
+  if(!q3c || q3c.races == null) return '';
+  var netCls = q3c.net_profit > 0 ? 'q3-pos' : (q3c.net_profit < 0 ? 'q3-neg' : '');
+  var h = '<div class="ab-rv-q3" id="rvQ3Box" data-q3-basis="quinella3">';
+  h += '<div class="ab-rv-q3-head"><b>3두 박스 복승 3구멍</b> · 구멍당 10,000원 (경주당 30,000원) · ' +
+    escHTML(String(q3c.races)) + '경주 베팅 <b>' + escHTML(won(q3c.stake)) + '원</b> → 환수 <b>' + escHTML(won(q3c['return'])) + '원</b> → 손익 <b class="' + netCls + '">' + escHTML(rvWon(q3c.net_profit)) + '</b>' +
+    ' · 복승 <b>' + escHTML(q3c.hits + '/' + q3c.races) + ' 적중</b> (' + escHTML(rvPct(q3c.roi_pct, 1)) + ')</div>';
+  h += '<details class="ab-rv-q3-det" open><summary>▸ 산출 근거 · 경주별 베팅 산식</summary><div class="ab-rv-q3-rows">';
+  (day.core4 || []).forEach(function(r){ h += rvQ3RaceLineHTML(r); });
+  h += '</div></details>';
+  h += '<div class="ab-rv-q3-note">※ 기본 손익은 복승 3구멍 기준이며, 쌍승·삼복승은 개인 성향에 따른 선택 승식입니다.</div>';
+  h += '</div>';
+  return h;
+}
+function rvQ3HistCells(q){
+  if(!q) return '<td>—</td><td>자료 없음</td><td>자료 없음</td><td>자료 없음</td><td>자료 없음</td>';
+  var pcls = q.net_profit > 0 ? 'qt-up' : (q.net_profit < 0 ? 'qt-down' : '');
+  var missTxt = (q.missing ? ' (자료 없음 ' + q.missing + '경주)' : '');
+  return '<td>' + escHTML(q.hits + '/' + q.races) + '</td>' +
+    '<td>' + escHTML(won(q.stake)) + '원</td>' +
+    '<td>' + escHTML(won(q['return'])) + '원</td>' +
+    '<td class="' + pcls + '">' + escHTML(rvWon(q.net_profit)) + missTxt + '</td>' +
+    '<td>' + escHTML(rvPct(q.roi_pct, 1)) + '</td>';
+}
+function rvQ3HistHTML(){
+  var d = RV.data || {};
+  var list = (d.days || []).filter(function(day){ return day && String(day.date) >= RV_TOTAL_FROM; });
+  list.sort(function(a, b){ return String(a.date) < String(b.date) ? -1 : (String(a.date) > String(b.date) ? 1 : 0); });
+  if(!list.length) return '';
+  var nDays = 0, totC = { races: 0, hits: 0, stake: 0, 'return': 0, net_profit: 0 }, totA = { races: 0, hits: 0, stake: 0, 'return': 0, net_profit: 0 };
+  var body = '';
+  list.forEach(function(day){
+    var c = rvQ3DayCore4(day), a = rvQ3DayAll(day);
+    if(c){ totC.races += c.races; totC.hits += c.hits; totC.stake += c.stake; totC['return'] += c['return']; totC.net_profit += c.net_profit; }
+    if(a){ totA.races += a.races; totA.hits += a.hits; totA.stake += a.stake; totA['return'] += a['return']; totA.net_profit += a.net_profit; }
+    if(c || a) nDays++;
+    var ds = String(day.date);
+    var iso = String(day.date_iso || (ds.slice(0, 4) + '-' + ds.slice(4, 6) + '-' + ds.slice(6, 8)));
+    var mm = Number(iso.slice(5, 7)), dd = Number(iso.slice(8, 10));
+    var active = (ds === String(RV.sel) && !RV.total) ? ' is-active' : '';
+    var totalRaces = (a && a.races != null) ? a.races : (day.races_total != null ? day.races_total : '—');
+    body += '<tr class="q3h-row' + active + '" data-q3h-date="' + escHTML(ds) + '" onclick="rvSelect(\'' + escHTML(ds) + '\')">' +
+      '<td class="qt-date" rowspan="2">' + escHTML(mm + '/' + dd + '(' + (day.weekday || '') + ')') + '<small>' + escHTML(String(totalRaces)) + '경주</small></td>' +
+      '<td class="qt-kind">🎯 핵심 4경주</td>' + rvQ3HistCells(c) + '</tr>';
+    body += '<tr class="q3h-row' + active + '" data-q3h-date="' + escHTML(ds) + '" onclick="rvSelect(\'' + escHTML(ds) + '\')">' +
+      '<td class="qt-kind">전체 ' + escHTML(String(totalRaces)) + '경주</td>' + rvQ3HistCells(a) + '</tr>';
+  });
+  function totCells(t){
+    if(!t.races) return rvQ3HistCells(null);
+    t.hit_rate_pct = Math.round(t.hits / t.races * 10000) / 100;
+    t.roi_pct = t.stake ? Math.round(t['return'] / t.stake * 10000) / 100 : null;
+    return rvQ3HistCells(t);
+  }
+  var h = '<div class="ab-rv-q3hist-head"><b>🧮 복승 3구멍 일자별 비교</b><span>' + escHTML(list[0].date_iso || list[0].date) + ' ~ ' + escHTML(list[list.length - 1].date_iso || list[list.length - 1].date) + ' · 3두 박스(3구멍) · 구멍당 10,000원 = 경주당 30,000원</span></div>';
+  h += '<div class="ab-rv-q3hist-tblwrap"><table class="ab-rv-q3hist-tbl" id="rvQ3HistTbl">' +
+    '<thead><tr><th>날짜</th><th>구분</th><th>적중</th><th>베팅</th><th>환수</th><th>손익</th><th>환수율</th></tr></thead><tbody>' +
+    body + '</tbody><tfoot>' +
+    '<tr class="is-total"><td class="qt-date" rowspan="2">합계<small>' + escHTML(String(nDays)) + '경마일</small></td><td class="qt-kind">🎯 핵심 4경주</td>' + totCells(totC) + '</tr>' +
+    '<tr class="is-total"><td class="qt-kind">전체 경주</td>' + totCells(totA) + '</tr>' +
+    '</tfoot></table></div>';
+  h += '<div class="ab-rv-q3hist-note">※ 기본 손익은 복승 3구멍 기준이며, 쌍승·삼복승은 개인 성향에 따른 선택 승식입니다. · 날짜 줄을 누르면 그 날의 결과·복기 카드로 이동합니다.</div>';
+  return h;
+}
+function rvRenderQ3Hist(){
+  var box = rvEl('rvQ3Hist'); if(!box) return;
+  box.innerHTML = rvQ3HistHTML();
+}
 function rvCumBadgeTilesHTML(bc){
   return RV_BADGE_DEFS.map(function(d){
     var s = (bc && bc[d.key]) || {hits: 0, decided: 0};
@@ -15203,7 +15410,7 @@ function rvLiveSummaryHTML(){
   var h = '<div class="ab-rv-sum-head"><div class="ab-rv-sum-title"><span class="d">🏦 실전 누적 요약</span>' +
     '<span>(' + escHTML(t.from) + ' ~ ' + escHTML(t.to || t.from) + ')</span></div>' +
     '<span class="badge ab-rv-tot-badge">실전 누적 ' + escHTML(t.races) + '경주 · ' + escHTML(t.days) + '경마일</span></div>';
-  h += '<div class="ab-rv-sum-rule">💵 시작금 <b>' + escHTML(rvPlainWon(bk.initial)) + '</b> · 1경주 ' + escHTML(rvPlainWon(Number((RV.data && RV.data.bet_unit) || 10000))) + ' 고정 베팅 · 2026-12-12 이후 완료된 핵심 4경주만 누적</div>';
+  h += '<div class="ab-rv-sum-rule">💵 시작금 <b>' + escHTML(rvPlainWon(bk.initial)) + '</b> · 복승 3구멍(3두 박스) · 구멍당 10,000원 (경주당 30,000원) · 2026-12-12 이후 완료된 핵심 4경주만 누적</div>';
   if(!t.races){
     h += '<div class="ab-rv-take ab-rv-take-wait">📌 2026-12-12 이후 완료된 핵심 4경주가 아직 없습니다. 경주가 끝나 확정 결과가 쌓이면 시작금 ' + escHTML(rvPlainWon(bk.initial)) + ' 기준으로 현재 잔액이 자동으로 계산됩니다.</div></div>';
     return h;
@@ -15252,7 +15459,7 @@ function rvTotalCalc(){
         var v = f[def.key];
         if(v === true || v === false){ row.badges[def.key].decided++; if(v) row.badges[def.key].hits++; }
       });
-      var st = (r.stake !== null && r.stake !== undefined && isFinite(Number(r.stake))) ? Number(r.stake) : betUnit;
+      var st = (r.stake !== null && r.stake !== undefined && isFinite(Number(r.stake))) ? Number(r.stake) : RV_Q3.stake;
       var rt = (r.return !== null && r.return !== undefined && isFinite(Number(r.return))) ? Number(r.return) : 0;
       var pf = (r.profit !== null && r.profit !== undefined && isFinite(Number(r.profit))) ? Number(r.profit) : (rt - st);
       row.races++; row.stake += st; row.ret += rt; row.profit += pf;
@@ -15311,10 +15518,10 @@ function rvTotalHTML(){
     rvBadgeHTML('손익', rvWon(t.profit), '환수 ' + won(t.ret) + '원', t.profit > 0 ? 'hit' : (t.profit < 0 ? 'miss' : '')) +
     '</div>';
   h += '<div class="ab-rv-tot-tblwrap"><table class="ab-rv-tot-tbl">' +
-    '<thead><tr><th>날짜</th><th>완료 경주</th><th>단승</th><th>쌍승</th><th>복승</th><th>삼복승</th><th>환수율</th><th>손익</th></tr></thead><tbody>';
+    '<thead><tr><th>날짜</th><th>완료 경주</th><th>단승 픽</th><th>쌍승 픽</th><th>복승 픽</th><th>삼복승 픽</th><th>환수율</th><th>손익</th></tr></thead><tbody>';
   t.rows.forEach(function(row){ h += '<tr class="' + (row.status === 'live' ? 'is-live' : '') + '">' + rvTotalRowHTML(row, null) + '</tr>'; });
   h += '</tbody><tfoot><tr class="is-total">' + rvTotalRowHTML(null, t) + '</tr></tfoot></table></div>';
-  h += '<div class="ab-rv-tot-note">' + escHTML('2026-12-12(토)부터 쌓인 핵심 4경주 실전/복기 데이터만 합산한 토탈 승률입니다. (이전 백테스트 240경주 미포함 · 분석 개선 시 이후 기록도 자동 누적) · 시작금 ' + rvPlainWon(bk.initial) + ' · 1경주 ' + rvPlainWon(Number((RV.data && RV.data.bet_unit) || 10000)) + ' 고정 베팅') + '</div>';
+  h += '<div class="ab-rv-tot-note">' + escHTML('2026-12-12(토)부터 쌓인 핵심 4경주 실전/복기 데이터만 합산한 토탈 승률입니다. (이전 백테스트 240경주 미포함 · 분석 개선 시 이후 기록도 자동 누적) · 시작금 ' + rvPlainWon(bk.initial) + ' · 복승 3구멍(3두 박스) 구멍당 10,000원 (경주당 30,000원) 기준 · 단승·쌍승·복승·삼복승 칸은 픽 적중 횟수 참고') + '</div>';
   h += '</div>';
   return h;
 }
@@ -15344,7 +15551,7 @@ function abBtLiveHTML(){
   h += '<div class="ab-rv-sum-head"><div class="ab-rv-sum-title"><span class="d">🏦 실전 누적 요약</span>' +
     '<span>(' + escHTML(t.from) + ' ~ ' + escHTML(abBtLatestIso(t)) + ')</span></div>' +
     '<span class="badge ab-rv-tot-badge" data-bt="period">실전 누적 ' + escHTML(t.races) + '경주 · ' + escHTML(t.days) + '경마일</span></div>';
-  h += '<div class="ab-rv-sum-rule">💵 시작금 <b>' + escHTML(rvPlainWon(bk.initial)) + '</b> · 1경주 ' + escHTML(rvPlainWon(betUnit)) + ' 고정 베팅 · 2026-12-12 이후 완료된 핵심 4경주만 누적</div>';
+  h += '<div class="ab-rv-sum-rule">💵 시작금 <b>' + escHTML(rvPlainWon(bk.initial)) + '</b> · 복승 3구멍(3두 박스) · 구멍당 10,000원 (경주당 30,000원) · 2026-12-12 이후 완료된 핵심 4경주만 누적</div>';
   if(!t.races){
     h += '<div class="ab-rv-take ab-rv-take-wait">📌 2026-12-12 이후 완료된 핵심 4경주가 아직 없습니다. 경주가 끝나 확정 결과가 쌓이면 시작금 ' + escHTML(rvPlainWon(bk.initial)) + ' 기준으로 현재 잔액이 자동으로 계산됩니다.</div>';
     h += '<div class="ab-rv-sum-note" data-bt="old-note">' + escHTML(BT_LIVE_OLD_NOTE) + '</div></div>';
@@ -15370,7 +15577,7 @@ function abBtLiveHTML(){
     '<div class="panel-sub">2026-12-12 이후 확정된 경마일의 핵심 4경주 성적 — 날짜별 환수율·손익과 복기 배지 4종을 한눈에</div></div>' +
     '<span class="badge ab-rv-tot-badge">' + escHTML(t.days) + '경마일 · ' + escHTML(t.races) + '경주</span></div>' +
     '<div class="ab-rv-tot-tblwrap"><table class="ab-rv-tot-tbl ab-bt-daily-tbl" id="abBtDailyTbl">' +
-    '<thead><tr><th>날짜</th><th>완료 경주</th><th>단승</th><th>쌍승</th><th>복승</th><th>삼복승</th><th>환수율</th><th>손익</th></tr></thead><tbody>';
+    '<thead><tr><th>날짜</th><th>완료 경주</th><th>단승 픽</th><th>쌍승 픽</th><th>복승 픽</th><th>삼복승 픽</th><th>환수율</th><th>손익</th></tr></thead><tbody>';
   t.rows.forEach(function(row){ h += '<tr class="' + (row.status === 'live' ? 'is-live' : '') + '">' + rvTotalRowHTML(row, null) + '</tr>'; });
   h += '</tbody><tfoot><tr class="is-total">' + rvTotalRowHTML(null, t) + '</tr></tfoot></table></div>';
   h += '<div class="ab-rv-tot-note" data-bt="old-note">' + escHTML(BT_LIVE_OLD_NOTE) + '</div></div>';
@@ -15483,7 +15690,7 @@ function rvPendingHTML(day){
 }
 
 function rvDoneHTML(day){
-  var k = day.kpi || {}, a = day.all || {};
+  var k = rvQ3DayCore4(day) || {}, a = rvQ3DayAll(day) || {};
   var isLive = (day.status === 'live');
   var c4rows = day.core4 || [];
   var c4done = 0;
@@ -15500,27 +15707,26 @@ function rvDoneHTML(day){
     h += '<div class="ab-rv-live"><span class="ab-rv-live-ico">🟢</span><div><b>실시간 반영 중 · ' + escHTML(day.live_updated_at || day.review_at || '') + ' 기준</b>' +
       '<div class="ab-rv-live-sub">경주가 끝나 확정된 결과부터 마사회 공식 성적·확정 배당으로 즉시 채웁니다. 미완료 경주는 <b>진행 대기</b>이며, 남은 경주가 끝나는 대로 자동 갱신됩니다. · 전체 ' + escHTML(day.races_completed != null ? day.races_completed : '—') + '/' + escHTML(day.races_total || '—') + '경주 확정</div></div></div>';
   }
-  // 일별 KPI 요약 바 — 복기 배지 4종 정확 집계(단승·쌍승·복승·삼복승 픽 적중) + 환수율·손익
+  // 일별 KPI 요약 바 — 픽 적중 배지 4종(참고용 적중 횟수) + 복승 3구멍 기준 환수율·손익
   var bc = rvDayBadgeCounts(day);
   var dayRaces = (bc && bc.races != null) ? bc.races : ((day.core4 || []).length);
   h += '<div class="ab-rv-badges ab-rv-badgebar">' +
     RV_BADGE_DEFS.map(function(def){ return rvBadgeTileHTML(def, bc[def.key], dayRaces); }).join('') +
     '</div>';
-  var ksub = (k.stake != null ? '베팅 ' + won(k.stake) + '원' : '');
+  var ksub = (k.stake != null ? '복승 3구멍 기준 · 베팅 ' + won(k.stake) + '원' : '복승 3구멍 기준');
   if(isLive && k.races != null) ksub += ' · 완료 ' + k.races + '/' + c4all + '경주';
   h += '<div class="ab-rv-badges ab-rv-badges-2">' +
-    rvBadgeHTML('환수율', rvPct(k.roi_pct), ksub, k.roi_pct >= 100 ? 'hit' : '') +
+    rvBadgeHTML('환수율', rvPct(k.roi_pct, 1), ksub, k.roi_pct >= 100 ? 'hit' : '') +
     rvBadgeHTML('손익', rvWon(k.net_profit), (k.return != null ? '환수 ' + won(k.return) + '원' : ''), k.net_profit > 0 ? 'hit' : (k.net_profit < 0 ? 'miss' : '')) +
     '</div>';
-  var ab = day.all_badge_counts || null;
-  var allPrefix = isLive ? ('전체 ' + escHTML(a.races) + '/' + escHTML(day.races_total || '—') + '경주(확정 기준) 비교') : ('전체 ' + escHTML(a.races) + '경주 비교');
-  if(ab){
-    var abCov = (ab.races_with_top3 != null && ab.races_with_top3 < ab.races)
-      ? ' · 실제 1~3착 보유 ' + escHTML(ab.races_with_top3) + '/' + escHTML(ab.races) + '경주' : '';
-    h += '<div class="ab-rv-allcmp">' + allPrefix + ' · ' + rvBadgeInlineCounts(ab) + abCov +
-      ' · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
+  h += rvQ3BlockHTML(day, k);
+  var q3a = rvQ3DayAll(day);
+  var allRaces = (q3a && q3a.races != null) ? q3a.races : ((day.all && day.all.races != null) ? day.all.races : day.races_total);
+  var allPrefix = isLive ? ('전체 ' + escHTML(allRaces) + '/' + escHTML(day.races_total || '—') + '경주(확정 기준) 비교') : ('전체 ' + escHTML(allRaces) + '경주 비교');
+  if(q3a){
+    h += '<div class="ab-rv-allcmp">' + allPrefix + ' · 복승 3구멍 <b>' + escHTML(q3a.hits + '/' + q3a.races) + '</b> 적중 · 베팅 <b>' + escHTML(won(q3a.stake)) + '원</b> · 환수 <b>' + escHTML(won(q3a['return'])) + '원</b> · 환수율 <b>' + escHTML(rvPct(q3a.roi_pct)) + '</b> · 손익 <b>' + escHTML(rvWon(q3a.net_profit)) + '</b></div>';
   } else {
-    h += '<div class="ab-rv-allcmp">' + allPrefix + ' · 단승 픽 <b>' + escHTML(a.hits) + '/' + escHTML(a.races) + '</b> (' + escHTML(rvPct(a.hit_rate_pct)) + ') · 환수율 ' + escHTML(rvPct(a.roi_pct)) + ' · 손익 ' + escHTML(rvWon(a.net_profit)) + '</div>';
+    h += '<div class="ab-rv-allcmp">' + allPrefix + ' · 복승 3구멍 자료 없음</div>';
   }
   h += '<div class="ab-rv-rows">';
   h += '<div class="ab-rv-row ab-rv-row-head"><div class="ab-rv-cell">경주</div><div class="ab-rv-cell">1착 · 2착 · 3착</div><div class="ab-rv-cell">실제 1~3착</div><div class="ab-rv-cell">확정 배당</div><div class="ab-rv-cell">복기 배지</div></div>';
@@ -15556,7 +15762,7 @@ function rvDoneHTML(day){
     h += '</div>';
     h += '<div class="ab-rv-cell ab-rv-odds"><span class="ab-rv-lbl">확정 배당</span>' +
       '<div class="ab-rv-odds-main">우승마 <b>' + escHTML(r.winner_odds) + '배</b></div>' +
-      '<div class="ab-rv-combo">1착 <b>' + (r.pick_odds != null && isFinite(Number(r.pick_odds)) ? escHTML(r.pick_odds) + '배' : '—') + '</b> · 손익 ' + escHTML(rvWon(r.profit)) + '</div>' +
+      rvQ3RowSubHTML(r) +
       '</div>';
     h += '<div class="ab-rv-cell ab-rv-badge-cell"><span class="ab-rv-lbl">복기 배지</span>' +
       rvRowBadgesHTML(r) +
@@ -15572,6 +15778,7 @@ function rvDoneHTML(day){
 
 function rvRenderDay(){
   var d = RV.data; if(!d) return;
+  rvRenderQ3Hist();
   var days = d.days || [];
   var exists = false;
   for(var i = 0; i < days.length; i++){ if(String(days[i].date) === String(RV.sel)){ exists = true; break; } }
