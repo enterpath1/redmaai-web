@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261227,
  "date_label": "2026년 12월 27일 (일)",
- "generated_at_kst": "2026-12-27 18:07:42",
- "updated_label": "18:07 KST",
- "result_fetched_at_kst": "2026-12-27 18:07:25",
+ "generated_at_kst": "2026-12-27 18:12:41",
+ "updated_label": "18:12 KST",
+ "result_fetched_at_kst": "2026-12-27 18:12:24",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-27 08:56 수집",
  "summary": {
@@ -2334,7 +2334,7 @@
      "chul_no": 3,
      "hr_name": "엘도라도놀부",
      "jk_name": "장추열",
-     "rc_time": 0.0,
+     "rc_time": 86.0,
      "win_odds": 4.7
     },
     {
@@ -2342,7 +2342,7 @@
      "chul_no": 8,
      "hr_name": "그대만있다면",
      "jk_name": "코지",
-     "rc_time": 0.0,
+     "rc_time": 86.0,
      "win_odds": 2.9
     },
     {
@@ -2350,7 +2350,7 @@
      "chul_no": 9,
      "hr_name": "마이티에버",
      "jk_name": "마이아",
-     "rc_time": 0.0,
+     "rc_time": 86.3,
      "win_odds": 6.4
     }
    ],
