@@ -5203,7 +5203,7 @@ body::before{
   #atab-12 .a-head-actions{width:100%}
   #atab-12 .a-head-actions .btn{flex:1 1 auto;justify-content:center}
 }
-/* ✨ 2026-12-28 — 08 🇯🇵 JRA 경주 관리 하위 트리 (🏁 교차 경주 · 🏟️ 경주장 선택) */
+/* ✨ 2026-12-28 — 08 🇯🇵 JRA 경주 관리 하위 트리 (교차 경주 관리 · 경기장 관리 · 픽 관리) */
 .jrasec{display:none}
 .jrasec.active{display:block}
 #atab-12 .jra-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
@@ -7774,8 +7774,9 @@ body.sk-lock{overflow:hidden}
       <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">07</span>📞 전화 픽 (T-8)</button>
       <button class="side-btn" data-atab="12" onclick="adminJraBtnClick()" aria-controls="jraSubNav" aria-expanded="false"><span class="num">08</span>🇯🇵 JRA 경주 관리<span class="ai-tree-chev" id="jraTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="jraSubNav" role="group" aria-label="JRA 경주 관리 하위 메뉴" hidden>
-        <button type="button" class="side-sub-btn active" data-jrasec="cross" onclick="switchJraSection('cross')">🏁 교차 경주</button>
-        <button type="button" class="side-sub-btn" data-jrasec="tracks" onclick="switchJraSection('tracks')">🏟️ 경주장 선택</button>
+        <button type="button" class="side-sub-btn active" data-jrasec="cross" onclick="switchJraSection('cross')">교차 경주 관리</button>
+        <button type="button" class="side-sub-btn" data-jrasec="tracks" onclick="switchJraSection('tracks')">경기장 관리</button>
+        <button type="button" class="side-sub-btn" data-jrasec="picks" onclick="switchJraSection('picks')">픽 관리</button>
       </div>
       <button class="side-btn" data-atab="9" onclick="adminAiBtnClick()" aria-controls="aiSubNav" aria-expanded="false"><span class="num">🤖</span>레드마 AI 분석<span class="ai-tree-chev" id="aiTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="aiSubNav" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
@@ -7799,8 +7800,9 @@ body.sk-lock{overflow:hidden}
       <button type="button" class="side-sub-btn side-sub-chip" data-aisec="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑</button>
     </div>
     <div class="ai-sub ai-sub-chips" id="jraSubChips" role="group" aria-label="JRA 경주 관리 하위 메뉴" hidden>
-      <button type="button" class="side-sub-btn side-sub-chip active" data-jrasec="cross" onclick="switchJraSection('cross')">🏁 교차 경주</button>
-      <button type="button" class="side-sub-btn side-sub-chip" data-jrasec="tracks" onclick="switchJraSection('tracks')">🏟️ 경주장 선택</button>
+      <button type="button" class="side-sub-btn side-sub-chip active" data-jrasec="cross" onclick="switchJraSection('cross')">교차 경주 관리</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-jrasec="tracks" onclick="switchJraSection('tracks')">경기장 관리</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-jrasec="picks" onclick="switchJraSection('picks')">픽 관리</button>
     </div>
     <div class="side-foot">
       <div class="side-note"><b>실시간 저장</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
@@ -8368,24 +8370,31 @@ body.sk-lock{overflow:hidden}
           </div>
         </div>
 
-        <!-- ⑧-1 🏁 교차 경주 -->
+        <!-- ⑧-1 교차 경주 관리 -->
         <div class="jrasec active" id="jrasec-cross" data-jrasec="cross">
           <div class="jra-sec-head">
-            <h3 class="jra-sec-title">🏁 교차 경주</h3>
+            <h3 class="jra-sec-title">교차 경주 관리</h3>
           </div>
         </div>
 
-        <!-- ⑧-2 🏟️ 경주장 선택 -->
+        <!-- ⑧-2 경기장 관리 -->
         <div class="jrasec" id="jrasec-tracks" data-jrasec="tracks">
           <div class="jra-sec-head">
-            <h3 class="jra-sec-title">🏟️ 경주장 선택</h3>
+            <h3 class="jra-sec-title">경기장 관리</h3>
             <div class="jra-sec-tools">
               <span class="badge b-gray" id="jraTrackSelBadge">선택됨 12 / 12개 구장</span>
               <button type="button" class="jra-quick-btn jra-sel-all" id="jraSelectAllBtn" onclick="jraSelectAllTracks(true)">전체 선택</button>
               <button type="button" class="jra-quick-btn" id="jraClearAllBtn" onclick="jraSelectAllTracks(false)">전체 해제</button>
             </div>
           </div>
-          <div class="jra-track-grid" id="jraTrackSelectGrid" role="group" aria-label="교차 경주에 표시할 JRA 구장 선택"></div>
+          <div class="jra-track-grid" id="jraTrackSelectGrid" role="group" aria-label="JRA 경기장 12개 구장 선택"></div>
+        </div>
+
+        <!-- ⑧-3 픽 관리 -->
+        <div class="jrasec" id="jrasec-picks" data-jrasec="picks">
+          <div class="jra-sec-head">
+            <h3 class="jra-sec-title">픽 관리</h3>
+          </div>
         </div>
       </section>
 
@@ -13797,9 +13806,9 @@ function setPickJapanTrack(name){
 }
 
 /* ---------- ⑧ 🇯🇵 JRA 경주 관리 (atab-12 · data-atab=12) ----------
-   · 좌측 하위 트리 2개: 🏁 교차 경주(제목만) · 🏟️ 경주장 선택(12개 구장 토글 목록).
-   · 경주장 선택 상태는 localStorage redma_jra_selected_tracks_v1 에 저장한다(기본: 12개 구장 모두 선택). */
-var JRA_SUBS = { cross: '🏁 교차 경주', tracks: '🏟️ 경주장 선택' };
+   · 좌측 하위 트리 3개: 교차 경주 관리(제목만) · 경기장 관리(12개 구장 토글 목록) · 픽 관리(제목만).
+   · 경기장 선택 상태는 localStorage redma_jra_selected_tracks_v1 에 저장한다(기본: 12개 구장 모두 선택). */
+var JRA_SUBS = { cross: '교차 경주 관리', tracks: '경기장 관리', picks: '픽 관리' };
 var JRA_SEC_DEFAULT = 'cross';
 var JRA_SEC = JRA_SEC_DEFAULT;
 var JRA_SEL_KEY = 'redma_jra_selected_tracks_v1';
@@ -13847,7 +13856,7 @@ function switchJraSection(key, opts){
   }
   return key;
 }
-/* 08 🇯🇵 JRA 경주 관리 버튼: 다른 탭에서 누르면 탭 12 열기 + 트리 펼침 + 🏁 교차 경주, 이미 탭 12면 트리 접기/펴기 */
+/* 08 🇯🇵 JRA 경주 관리 버튼: 다른 탭에서 누르면 탭 12 열기 + 트리 펼침 + 교차 경주 관리, 이미 탭 12면 트리 접기/펴기 */
 function adminJraBtnClick(){
   var sec = document.getElementById('atab-12');
   var onTab12 = !!(sec && sec.classList.contains('active')) && !!($('#adminView') && !$('#adminView').hidden);
