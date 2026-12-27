@@ -4909,17 +4909,32 @@ body::before{
 }
 
 /* ===== 🏁 픽 관리 — 상태 칸 결과·적중/미적중 배지 (2026-12-27) ===== */
-.pick-res{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.15;white-space:nowrap;padding:1px 0}
-.pick-res-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:0;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.pick-res-badge.hit{background:linear-gradient(135deg,rgba(16,185,129,.26) 0%,rgba(245,185,66,.20) 100%);color:#6EE7B7;border-color:rgba(16,185,129,.55)}
-.pick-res-badge.hit em{font-style:normal;font-weight:800;font-size:11.5px;color:#FCD34D;letter-spacing:0}
-.pick-res-badge.miss{background:rgba(225,29,72,.14);color:#FDA4AF;border-color:rgba(225,29,72,.36);box-shadow:none}
-.pick-res-res{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.1px}
+.pick-res{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.25;white-space:normal;padding:2px 0;max-width:100%}
+.pick-res-badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:0;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);white-space:normal;line-height:1.3}
+.pick-res-badge.hit{background:linear-gradient(135deg,rgba(16,185,129,.36) 0%,rgba(245,185,66,.28) 100%);color:#86EFAC;border-color:rgba(52,211,153,.72);padding:5px 10px;font-size:14px;font-weight:900;line-height:1.35;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 0 0 1px rgba(16,185,129,.20),0 2px 10px rgba(16,185,129,.22)}
+.pick-res-badge.hit em{font-style:normal;font-weight:900;font-size:13.5px;color:#FDE68A;letter-spacing:0}
+.pick-res-badge.hit em b{font-weight:900;font-size:15px;color:#FFF3C4;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.28)}
+.pick-res-badge.miss{background:rgba(225,29,72,.12);color:#FDA4AF;border-color:rgba(225,29,72,.30);box-shadow:none;font-size:12px;font-weight:800;padding:3px 8px}
+.pick-res-res{display:block;font-size:12px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.1px;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+.pick-res.hit .pick-res-res{font-size:13px;color:#E2E8F0}
+.pick-res.hit .pick-res-res b{font-size:14px;color:#FFFFFF}
 .pick-res-res b{font-size:12.5px;font-weight:900;color:var(--strong)}
-[data-theme="light"] .pick-res-badge.hit{background:linear-gradient(135deg,#D1FAE5 0%,#FEF3C7 100%);color:#047857;border-color:rgba(5,150,105,.45);box-shadow:none}
+.pick-res-odds{font-size:11.5px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+[data-theme="light"] .pick-res-badge.hit{background:linear-gradient(135deg,#D1FAE5 0%,#FEF3C7 100%);color:#047857;border-color:rgba(5,150,105,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 6px rgba(5,150,105,.18)}
 [data-theme="light"] .pick-res-badge.hit em{color:#92400E}
+[data-theme="light"] .pick-res-badge.hit em b{color:#78350F;text-shadow:none}
 [data-theme="light"] .pick-res-badge.miss{background:#FFE4E6;color:#BE123C;border-color:rgba(225,29,72,.32)}
+[data-theme="light"] .pick-res.hit .pick-res-res{color:#334155}
+[data-theme="light"] .pick-res.hit .pick-res-res b{color:#0F172A}
 [data-theme="light"] .pick-res-res b{color:#0F172A}
+/* ② 픽 관리 — 적중 배지+확정 배당이 한 줄에 들어오도록 상태 칸 폭 확보 (2026-12-27) */
+#pickTable th:nth-child(7),#pickTable td:nth-child(7){min-width:150px}
+@media (min-width:1024px){
+  #atab-1 .panel{margin-left:-14px;margin-right:-14px}
+  #pickTable th,#pickTable td{padding-left:5px;padding-right:5px}
+  #pickTable .mini-input.num{width:44px}
+  #pickTable th:nth-child(7),#pickTable td:nth-child(7){min-width:225px}
+}
 
 /* ===== 💡 픽 관리 — 경주별 추천 이유 아코디언 (2026-12-27) ===== */
 #pickReasonAllBtn{font-weight:800}
@@ -12425,44 +12440,70 @@ function pickCrossNoteText(shown){
   return pickTodayLabel() + ' 한국마사회 판매경마공원별(중계경주포함) 조회 기준 — 오늘은 ' + pickCrossRange(list) + ' = ' + list.length + '경주 전 경주가 서울·부경·영천·제주 4개 공원 ‘판매함’인 교차(중계)경주입니다. 등록된 픽 중 교차경주 ' + shown + '경주만 표시합니다. 발주 시각이 빠른 경주부터 차례대로 정렬합니다.';
 }
 
-/* status_text 예: '종료 2-5-9 · 단승O·삼복승O' / '종료 9-8-7 · 미적중' / '확정' */
+/* status_text 예 (2026-12-27 확정 배당 포함):
+   · 적중   : '종료 2-5-9 · 단승O(1.5)·삼복승O(22.5)'  → ✅ 적중 단승 1.5 · 삼복승 22.5 / 결과 2-5-9
+   · 미적중 : '종료 3-8-10 · 미적중 · 단4.3·복32.0·쌍51.2·삼31.2' → ❌ 미적중 / 결과 3-8-10 · 단4.3·복32.0·쌍51.2·삼31.2
+   · 옛 형식(배당 없음) : '종료 2-5-9 · 단승O·삼복승O' / '종료 9-8-7 · 미적중' / '확정' 도 그대로 읽는다. */
 function pickStatusResult(statusText){
+  const hitRe = /^(삼복승|단승|복승|쌍승|연승)\s*[O○✓]\s*(?:\(\s*([0-9]+(?:\.[0-9]+)?)\s*\))?$/;
+  const refRe = /^(단|복|쌍|삼)\s*([0-9]+(?:\.[0-9]+)?)$/;
   const st = String(statusText == null ? '' : statusText).trim();
   if(!st || st.indexOf('종료') !== 0) return null;
   const rest = st.replace(/^종료\s*/, '').trim();
   if(!rest) return null;
   const parts = rest.split(/\s*·\s*/).map(s => s.trim()).filter(Boolean);
-  let result = '', detail = '';
+  let result = '', tail = parts;
   if(parts.length && /^\d{1,2}(\s*-\s*\d{1,2}){1,2}$/.test(parts[0])){
     result = parts[0].replace(/\s+/g, '');
-    detail = parts.slice(1).join('·');
-  } else {
-    detail = parts.join('·');
-    if(/^\d{1,2}(\s*-\s*\d{1,2}){1,2}$/.test(detail)){ result = detail.replace(/\s+/g, ''); detail = ''; }
+    tail = parts.slice(1);
   }
+  const detail = tail.join('·');
   if(!result && !detail) return null;
-  return { result: result, detail: detail };
+  const hits = [], refs = [];
+  let miss = false;
+  tail.forEach(tok => {
+    tok.split(/\s*[,·]\s*/).map(s => s.trim()).filter(Boolean).forEach(c => {
+      if(/미적중/.test(c)){ miss = true; return; }
+      let m;
+      if((m = c.match(hitRe))){ hits.push({ name: m[1], odds: m[2] || '' }); return; }
+      if((m = c.match(refRe))){ refs.push({ name: m[1], odds: m[2] }); return; }
+    });
+  });
+  return { result: result, detail: detail, hits: hits, refs: refs, miss: miss };
 }
 function pickStatusBadge(status, statusText){
   const stTxt = String(statusText == null ? '' : statusText).trim();
   const isDone = status === 'done' || stTxt.indexOf('종료') === 0;
   if(isDone){
     const info = pickStatusResult(stTxt);
-    if(info && info.detail){
-      const isMiss = /미적중/.test(info.detail) && !/[O○✓]/.test(info.detail);
-      const isHit = !isMiss && (/[O○✓]/.test(info.detail) || /적중/.test(info.detail));
+    if(info){
+      const legacyHit = !info.hits.length && (/[O○✓]/.test(info.detail) || (/적중/.test(info.detail) && !/미적중/.test(info.detail)));
+      const isHit = info.hits.length > 0 || legacyHit;
+      const isMiss = !isHit && (info.miss || /미적중/.test(info.detail));
       if(isHit || isMiss){
         const cls = isHit ? 'hit' : 'miss';
         let h = '<span class="pick-res ' + cls + '">';
-        h += '<span class="pick-res-badge ' + cls + '">' + (isHit ? '✅ 적중' : '❌ 미적중');
-        if(isHit) h += '<em>' + escHTML(info.detail) + '</em>';
-        h += '</span>';
-        if(info.result) h += '<span class="pick-res-res">결과 <b>' + escHTML(info.result) + '</b></span>';
+        if(isHit){
+          const hitTxt = info.hits.length
+            ? info.hits.map(x => x.name + (x.odds ? ' <b>' + escHTML(x.odds) + '</b>' : '')).join(' · ')
+            : escHTML(info.detail);
+          h += '<span class="pick-res-badge hit">✅ 적중 <em>' + hitTxt + '</em></span>';
+        } else {
+          h += '<span class="pick-res-badge miss">❌ 미적중</span>';
+        }
+        if(info.result || (isMiss && info.refs.length)){
+          h += '<span class="pick-res-res">';
+          if(info.result) h += '결과 <b>' + escHTML(info.result) + '</b>';
+          if(isMiss && info.refs.length){
+            h += (info.result ? ' · ' : '') + '<span class="pick-res-odds">' + info.refs.map(x => escHTML(x.name + x.odds)).join('·') + '</span>';
+          }
+          h += '</span>';
+        }
         return h + '</span>';
       }
-    }
-    if(info && info.result){
-      return '<span class="pick-res neutral"><span class="badge b-ok">확정</span><span class="pick-res-res">결과 <b>' + escHTML(info.result) + '</b></span></span>';
+      if(info.result){
+        return '<span class="pick-res neutral"><span class="badge b-ok">확정</span><span class="pick-res-res">결과 <b>' + escHTML(info.result) + '</b></span></span>';
+      }
     }
   }
   if(status === 'done') return '<span class="badge b-ok">확정</span>';
