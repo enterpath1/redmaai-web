@@ -769,6 +769,14 @@
   window.addEventListener("resize", () => setTimeout(fitGrid, 30));
 
   const IS_EMBED = (function () { try { return window.parent !== window; } catch (e) { return false; } })();
+  function postRgScore(score, points) {
+    try {
+      if (!IS_EMBED) return;
+      window.parent.postMessage({ source: "redgame-crossword", type: "rg-score", game: "crossword",
+        score: Math.max(0, Math.floor(Number(score) || 0)),
+        points: Math.max(0, Math.floor(Number(points) || 0)) }, "*");
+    } catch (e) {}
+  }
   function currentGameTheme() { return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
   function applyGameTheme(t) {
     const dark = t === "dark";
@@ -830,6 +838,7 @@
   let remainingSec = 180;
   let timerInterval = null;
   let isTimeOver = false;
+  let roundToken = 0, postedRoundToken = -1;
 
   function triggerCellFlash(r, c) {
     flashCellKey = `${r},${c}`;
@@ -1731,6 +1740,10 @@
     // 레드겜 포인트 보상 안내 (1단계 +50P · 2단계 +80P · 3단계 +120P · 20초 이상 정상 클리어)
     const elapsedSec = Math.max(0, totalTimeSec - remainingSec);
     const rewardP = DIFF_POINTS[currentDiff] || 0;
+    if (postedRoundToken !== roundToken) {
+      postedRoundToken = roundToken;
+      postRgScore(finalScore, (!byTimeout && elapsedSec >= POINT_MIN_SEC) ? rewardP : 0);
+    }
     let pLabel = `${currentDiff}단계 정상 클리어 보상`;
     let pValue = `+${rewardP}P`;
     let pNote = "자동 적립은 2단계 연동 예정 · 하루 최대 300P";
@@ -2090,6 +2103,7 @@
     totalTimeSec = Math.max(minSec, Math.round(whiteCount * secPerCell));
     remainingSec = totalTimeSec;
     isTimeOver = false;
+    roundToken++;
     Sound.resetTension();
     startTimer();
     render();

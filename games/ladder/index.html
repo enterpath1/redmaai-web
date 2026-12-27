@@ -2156,6 +2156,7 @@
     G.history = G.history.slice(0, 5);
     saveHistory();
     renderHistory();
+    postRgScore(res.pts || 0, res.pts || 0);
     showBanner(res, race);
     setHud('🏁 결승!', 'finish');
     hudTime.textContent = '0.0초';
@@ -2478,6 +2479,14 @@
 
   /* ===== 레드겜 허브(iframe) 연결: 테마 동기화 · ← 레드겜 목록 복귀 (crossword와 동일 패턴) ===== */
   const IS_EMBED = (function () { try { return window.parent !== window; } catch (e) { return false; } })();
+  function postRgScore(score, points) {
+    try {
+      if (!IS_EMBED) return;
+      window.parent.postMessage({ source: 'redgame-ladder', type: 'rg-score', game: 'ladder',
+        score: Math.max(0, Math.floor(Number(score) || 0)),
+        points: Math.max(0, Math.floor(Number(points) || 0)) }, '*');
+    } catch (e) {}
+  }
   themeBtn.addEventListener('click', () => {
     if (IS_EMBED) {
       try { window.parent.postMessage({ source: 'redgame-ladder', type: 'rg-toggle-theme' }, '*'); } catch (e) {}

@@ -1102,6 +1102,14 @@
      + 레드겜 허브(iframe) 연결: 테마 동기화 · ← 레드겜 목록 복귀 (crossword·ladder와 동일 패턴)
   ============================================================ */
   const IS_EMBED = (function () { try { return window.parent !== window; } catch (e) { return false; } })();
+  function postRgScore(score, points) {
+    try {
+      if (!IS_EMBED) return;
+      window.parent.postMessage({ source: 'redgame-blind-race', type: 'rg-score', game: 'blind-race',
+        score: Math.max(0, Math.floor(Number(score) || 0)),
+        points: Math.max(0, Math.floor(Number(points) || 0)) }, '*');
+    } catch (e) {}
+  }
   const themeBtn = $('#themeBtn'), soundBtn = $('#soundBtn');
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
@@ -1551,6 +1559,7 @@
     SFX.reveal();
     setTimeout(() => { if (j.base > 0) SFX.win(); else SFX.lose(); }, 180);
     renderRoundTabs(); renderPoints(); renderAiPanel(); renderSlots();
+    postRgScore(rec.base, rec.earned);
     showModal(rec, false);
   }
   function showModal(rec, replayMode) {
