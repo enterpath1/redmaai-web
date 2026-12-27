@@ -5694,7 +5694,61 @@ body.sk-lock{overflow:hidden}
 .rgh-rank-text.rgh-rank-ghost { position: absolute; left: 0; top: 0; width: 100%; }
 .rgh-rank-text.no-move { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .rgh-rank-text { transition: none !important; } }
-.rgh-rank-arrow { flex: 0 0 auto; font-size: 18px; line-height: 1; opacity: .6; }
+.rgh-rank-arrow { flex: 0 0 auto; font-size: 18px; line-height: 1; opacity: .6; transition: transform .18s ease, opacity .15s ease; }
+.rgh-rank-chip[aria-expanded="true"] { border-color: rgba(245, 185, 66, .82); background: linear-gradient(180deg, rgba(245, 185, 66, .24) 0%, rgba(245, 185, 66, .10) 100%); }
+[data-theme="light"] .rgh-rank-chip[aria-expanded="true"] { border-color: #C28422; background: linear-gradient(180deg, #FFF1D2 0%, #FDE8B8 100%); }
+.rgh-rank-chip[aria-expanded="true"] .rgh-rank-arrow { transform: rotate(90deg); opacity: .95; }
+
+/* ===== 🏆 실시간 랭킹 호버 드롭다운 (2026-12-27) — 칩 바로 아래·오른쪽 정렬 ===== */
+.rgh-rank-wrap { position: relative; display: inline-flex; flex: 0 0 auto; min-width: 0; max-width: 100%; }
+.rgh-rank-pop {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 45;
+  width: 420px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 100px);
+  display: flex; flex-direction: column;
+  border-radius: 16px; border: 1px solid rgba(245, 185, 66, .46);
+  background: linear-gradient(180deg, #172133 0%, #0D1422 100%);
+  color: var(--text);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .07);
+  animation: rgrpIn .16s ease-out;
+}
+.rgh-rank-pop[hidden] { display: none !important; }
+/* 칩과 패널 사이 10px 빈틈을 덮는 투명 다리 — 커서가 내려오는 동안 끊김 없이 열린다 */
+.rgh-rank-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+[data-theme="light"] .rgh-rank-pop {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-color: rgba(180, 83, 9, .32);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, .22), inset 0 1px 0 #FFFFFF;
+}
+@keyframes rgrpIn { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rgh-rank-pop { animation: none; } }
+.rgrp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 12px 14px 9px; border-bottom: 1px solid var(--line); }
+.rgrp-title-wrap { min-width: 0; }
+.rgrp-kicker { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: .09em; color: var(--gold-2); }
+[data-theme="light"] .rgrp-kicker { color: #92400E; }
+.rgrp-title { display: block; margin-top: 2px; font-size: 16.5px; font-weight: 900; letter-spacing: -.01em; line-height: 1.25; color: var(--text); }
+.rgrp-sub { margin: 3px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: var(--muted); word-break: keep-all; }
+.rgrp-live { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; height: 21px; margin-top: 1px; padding: 0 8px; border-radius: 999px; border: 1px solid rgba(245, 185, 66, .42); background: rgba(245, 185, 66, .12); color: var(--gold-2); font-size: 10px; font-weight: 900; letter-spacing: .07em; }
+.rgrp-live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(245, 185, 66, .15); }
+[data-theme="light"] .rgrp-live { color: #92400E; border-color: rgba(146, 64, 14, .35); background: #FEF3C7; }
+.rgrp-body { flex: 0 1 auto; min-height: 0; max-height: min(54vh, 420px); overflow-y: auto; padding: 2px 10px 6px; overscroll-behavior: contain; }
+.rgh-rank-pop .rgr-table-head, .rgh-rank-pop .rgr-row { grid-template-columns: 38px minmax(0, 1fr) 78px 46px; gap: 6px; padding-left: 8px; padding-right: 8px; }
+.rgh-rank-pop .rgr-table-head { padding-top: 6px; padding-bottom: 6px; font-size: 11.5px; }
+.rgh-rank-pop .rgr-row { min-height: 36px; padding-top: 5px; padding-bottom: 5px; font-size: 13.5px; }
+.rgh-rank-pop .rgr-rank { font-size: 13.5px; }
+.rgh-rank-pop .rgr-rank.medal { font-size: 17px; }
+.rgh-rank-pop .rgr-pts { font-size: 13.5px; }
+.rgh-rank-pop .rgr-plays { font-size: 12px; }
+.rgh-rank-pop .rgr-empty { padding: 22px 12px 24px; font-size: 13px; }
+.rgh-rank-pop .rgr-empty b { font-size: 15px; }
+.rgrp-foot { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 11px; border-top: 1px solid var(--line); border-radius: 0 0 15px 15px; background: rgba(255, 255, 255, .025); }
+[data-theme="light"] .rgrp-foot { background: #F8FAFC; }
+.rgh-rank-pop .rgr-my { gap: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.35; }
+.rgh-rank-pop .rgr-my-label { font-size: 12px; }
+.rgrp-more { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: border-color .14s ease, color .14s ease, background .14s ease; }
+.rgrp-more:hover { border-color: rgba(245, 185, 66, .55); color: var(--text); background: rgba(245, 185, 66, .08); }
+[data-theme="light"] .rgrp-more { background: #FFFFFF; }
+[data-theme="light"] .rgrp-more:hover { color: #0F172A; border-color: #C28422; background: #FFF7E2; }
+.rgrp-more:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 
 /* PC(>900px): 순위 문구가 바뀌어도 칩 바 폭을 고정 — 빈 상태·짧은 이름·긴 이름·갱신 모두 delta 0px.
    슬롯이 남는 폭을 모두 차지하고 넘치면 말줄임(…) 처리된다. */
@@ -5707,12 +5761,19 @@ body.sk-lock{overflow:hidden}
   .rgh-rank-chip { width: 288px; }
 }
 
-/* 모바일·태블릿(≤900px): 헤더 바 안에서 깔끔하게 3줄 스택 */
+/* 모바일·태블릿(≤900px): 헤더 바 안에서 깔끔하게 3줄 스택 · 드롭다운은 칩과 같은 전폭 */
 @media (max-width: 900px) {
   .rgh-hero { flex-wrap: wrap; }
   .rgh-hero-main { flex: 1 1 100%; }
-  .rgh-rank-chip { order: 2; flex: 1 1 100%; width: 100%; max-width: none; height: 36px; justify-content: center; }
+  .rgh-rank-wrap { order: 2; flex: 1 1 100%; width: 100%; display: flex; }
+  .rgh-rank-chip { order: 0; flex: 1 1 100%; width: 100%; max-width: none; height: 36px; justify-content: center; }
+  .rgh-rank-pop { left: 0; width: 100%; max-width: 100%; }
+  .rgrp-body { max-height: min(52dvh, 420px); }
+  .rgh-rank-pop .rgr-table-head, .rgh-rank-pop .rgr-row { grid-template-columns: 34px minmax(0, 1fr) 72px 42px; gap: 5px; padding-left: 6px; padding-right: 6px; }
+  .rgh-rank-pop .rgr-my { flex-wrap: wrap; }
   .rgh-status { order: 3; }
+  /* 모바일에서 드롭다운이 열려 있는 동안은 우측 고정 '실시간 상담AI' 알약을 잠시 가린다 — 패널의 오른쪽 '판수' 값 가림 방지 */
+  body.rgh-pop-open #rcaiRoot { opacity: 0; pointer-events: none; }
 }
 
 /* ===== 🏆 오늘의 레드겜 TOP 10 모달 ===== */
@@ -7091,13 +7152,27 @@ body.sk-lock{overflow:hidden}
             <h2 id="redgameTitle">레드겜</h2>
             <p class="rgh-sub">경주 사이 머리 식히는 편한 쉼터 · 가볍게 한 판 즐겨 보세요</p>
           </div>
-          <button type="button" class="rgh-rank-chip" id="rgRankChip" title="오늘의 레드겜 TOP 10 보기">
-            <span class="rgh-rank-live" aria-hidden="true">LIVE</span>
-            <span class="rgh-rank-slot" id="rgRankSlot">
-              <span class="rgh-rank-text" id="rgRankChipText">👑 오늘의 1위에 도전해 보세요!</span>
-            </span>
-            <span class="rgh-rank-arrow" aria-hidden="true">›</span>
-          </button>
+          <div class="rgh-rank-wrap" id="rgRankWrap">
+            <button type="button" class="rgh-rank-chip" id="rgRankChip" aria-haspopup="true" aria-expanded="false" aria-controls="rgRankPop">
+              <span class="rgh-rank-live" aria-hidden="true">LIVE</span>
+              <span class="rgh-rank-slot" id="rgRankSlot">
+                <span class="rgh-rank-text" id="rgRankChipText">👑 오늘의 1위에 도전해 보세요!</span>
+              </span>
+              <span class="rgh-rank-arrow" aria-hidden="true">›</span>
+            </button>
+            <div class="rgh-rank-pop" id="rgRankPop" role="region" aria-label="오늘의 레드겜 TOP 10 랭킹" hidden>
+              <div class="rgrp-head">
+                <div class="rgrp-title-wrap">
+                  <span class="rgrp-kicker">REDGAME RANKING · TODAY</span>
+                  <strong class="rgrp-title">🏆 오늘의 레드겜 TOP 10</strong>
+                  <p class="rgrp-sub">오늘 실제로 기록된 점수만 집계 · 매일 자정에 새로 시작</p>
+                </div>
+                <span class="rgrp-live" aria-hidden="true">LIVE</span>
+              </div>
+              <div class="rgrp-body" id="rgRankPopBody" aria-live="polite"></div>
+              <div class="rgrp-foot" id="rgRankPopFoot"></div>
+            </div>
+          </div>
           <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span>4개 오픈 · 2개 준비중</span>
         </header>
 
@@ -26789,6 +26864,10 @@ function opsOnOpen(){
   var chip = document.getElementById('rgRankChip');
   var chipText = document.getElementById('rgRankChipText');
   var slot = document.getElementById('rgRankSlot') || (chipText && chipText.parentNode);
+  var wrap = document.getElementById('rgRankWrap');
+  var pop = document.getElementById('rgRankPop');
+  var popBody = document.getElementById('rgRankPopBody');
+  var popFoot = document.getElementById('rgRankPopFoot');
   var modal = document.getElementById('rgRankModal');
   var bodyEl = document.getElementById('rgRankBody');
   var footEl = document.getElementById('rgRankFoot');
@@ -26813,8 +26892,15 @@ function opsOnOpen(){
     modalOpen: false,
     modalSeq: 0,
     prevFocus: null,
-    prevOverflow: ''
+    prevOverflow: '',
+    popOpen: false,
+    popPinned: false,
+    popMode: null,
+    popCloseTimer: null
   };
+  var POP_CLOSE_MS = 200;
+  var hoverMq = (window.matchMedia) ? window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)') : null;
+  function canHoverRank() { return !!(hoverMq && hoverMq.matches); }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -26912,7 +26998,7 @@ function opsOnOpen(){
     state.top = top || [];
     if (state.top.length <= 1) return;
     state.rotateTimer = setInterval(function () {
-      if (document.visibilityState === 'hidden' || state.hovered) return;
+      if (document.visibilityState === 'hidden' || state.hovered || state.popOpen) return;
       state.rotateIndex = (state.rotateIndex + 1) % state.top.length;
       applyChip(state.top[state.rotateIndex], true);
     }, ROTATE_MS);
@@ -26944,6 +27030,7 @@ function opsOnOpen(){
       state.cache.all = { rows: rows, at: Date.now() };
       renderChip();
       if (state.modalOpen && state.activeTab === 'all') { renderModalBody(rows); renderFooter(rows); }
+      if (state.popOpen) renderPop(rows, false);
     }).catch(function () {
       /* 네트워크 오류 시 마지막으로 확인된 실제 기록을 유지한다 (가짜 기록 없음) */
     });
@@ -26964,13 +27051,14 @@ function opsOnOpen(){
   function renderError() {
     bodyEl.innerHTML = '<div class="rgr-empty"><b>랭킹을 불러오지 못했어요</b>잠시 후 다시 열어 주세요.</div>';
   }
-  function renderModalBody(rows) {
-    if (rows == null) { renderLoading(); return; }
+  function rowsHtmlFor(rows, tabKey) {
+    if (rows == null) {
+      return '<div class="rgr-empty"><b>순위를 불러오는 중…</b>오늘의 실제 기록을 확인하고 있습니다.</div>';
+    }
     var list = topRows(rows);
     if (!list.length) {
-      bodyEl.innerHTML = '<div class="rgr-empty"><b>🏆 아직 오늘 기록이 없어요</b>' +
-        esc(tabName(state.activeTab)) + ' 첫 판을 플레이하면 여기에 순위가 올라갑니다.</div>';
-      return;
+      return '<div class="rgr-empty"><b>🏆 아직 오늘 기록이 없어요</b>' +
+        esc(tabName(tabKey)) + ' 첫 판을 플레이하면 여기에 순위가 올라갑니다.</div>';
     }
     var html = '<div class="rgr-table-head" aria-hidden="true"><span>순위</span><span>닉네임</span><span>포인트</span><span>판수</span></div>';
     list.forEach(function (r) {
@@ -26983,28 +27071,41 @@ function opsOnOpen(){
         '<span class="rgr-plays">' + num(r.plays).toLocaleString('ko-KR') + '판</span>' +
       '</div>';
     });
-    bodyEl.innerHTML = html;
-    bodyEl.scrollTop = 0;
+    return html;
   }
-  function renderFooter(rows) {
+  function footHtmlFor(rows, loginBtnId) {
     if (!isLoggedIn()) {
-      footEl.innerHTML = '<div class="rgr-my guest"><span>🔒 로그인하면 내 현재 순위도 확인할 수 있어요</span>' +
-        '<button type="button" class="rgr-login-btn" id="rgRankLoginBtn">로그인</button></div>';
-      var lb = document.getElementById('rgRankLoginBtn');
-      if (lb) lb.addEventListener('click', function () {
-        closeRanking();
-        if (typeof openAuth === 'function') openAuth('login', '로그인하면 오늘의 레드겜 순위에 내 기록이 표시됩니다.');
-      });
-      return;
+      return '<div class="rgr-my guest"><span>🔒 로그인하면 내 현재 순위도 확인할 수 있어요</span>' +
+        '<button type="button" class="rgr-login-btn" id="' + loginBtnId + '">로그인</button></div>';
     }
     var me = rows ? meRow(rows) : null;
     if (me) {
-      footEl.innerHTML = '<div class="rgr-my"><span class="rgr-my-label">내 현재 순위</span>' +
+      return '<div class="rgr-my"><span class="rgr-my-label">내 현재 순위</span>' +
         '<span class="rgr-my-rank"><b>' + num(me.rank) + '위</b> · +' + num(me.total_points).toLocaleString('ko-KR') + 'P · ' + num(me.plays) + '판</span></div>';
-    } else {
-      footEl.innerHTML = '<div class="rgr-my empty"><span class="rgr-my-label">내 현재 순위</span>' +
-        '<span class="rgr-my-rank">— 아직 오늘 기록이 없어요</span></div>';
     }
+    return '<div class="rgr-my empty"><span class="rgr-my-label">내 현재 순위</span>' +
+      '<span class="rgr-my-rank">— 아직 오늘 기록이 없어요</span></div>';
+  }
+  function renderModalBody(rows) {
+    bodyEl.innerHTML = rowsHtmlFor(rows, state.activeTab);
+    if (rows != null) bodyEl.scrollTop = 0;
+  }
+  function renderFooter(rows) {
+    footEl.innerHTML = footHtmlFor(rows, 'rgRankLoginBtn');
+    var lb = document.getElementById('rgRankLoginBtn');
+    if (lb) lb.addEventListener('click', function () {
+      closeRanking();
+      if (typeof openAuth === 'function') openAuth('login', '로그인하면 오늘의 레드겜 순위에 내 기록이 표시됩니다.');
+    });
+  }
+  /* 호버 드롭다운 본문 — 모달과 같은 실데이터(전체 합산 TOP 10) + 내 순위 */
+  function renderPop(rows, resetScroll) {
+    if (!pop || !popBody || !popFoot) return;
+    popBody.innerHTML = rowsHtmlFor(rows, 'all');
+    popFoot.innerHTML = footHtmlFor(rows, 'rgRankPopLoginBtn') +
+      '<button type="button" class="rgrp-more" id="rgRankPopMore">🎮 게임별 랭킹 보기 <span aria-hidden="true">›</span></button>';
+    if (resetScroll) popBody.scrollTop = 0;
+    fitPop();
   }
   function syncTabs() {
     var btns = tabsEl.querySelectorAll('.rgr-tab');
@@ -27023,7 +27124,7 @@ function opsOnOpen(){
     return callLeaderboard(ck === 'all' ? null : ck).then(function (res) {
       var rows = rowsOf(res);
       state.cache[ck] = { rows: rows, at: Date.now() };
-      if (ck === 'all') { state.overall = rows; state.lastOverallAt = Date.now(); renderChip(); }
+      if (ck === 'all') { state.overall = rows; state.lastOverallAt = Date.now(); renderChip(); if (state.popOpen) renderPop(rows, false); }
       if (state.modalOpen && state.activeTab === ck && seq === state.modalSeq) {
         renderModalBody(rows); renderFooter(rows);
       }
@@ -27041,6 +27142,7 @@ function opsOnOpen(){
   }
   function openRanking() {
     if (!modal || state.modalOpen) return;
+    closePopNow();
     state.modalOpen = true;
     state.prevFocus = document.activeElement;
     state.prevOverflow = document.body.style.overflow || '';
@@ -27078,13 +27180,100 @@ function opsOnOpen(){
       .catch(function () { /* 게임 플레이는 계속 */ });
   };
 
-  /* 마우스를 올리고 있는 동안은 롤링을 멈춰 클릭이 편하게. 벗어나면 그때부터 3초 다시 */
-  chip.addEventListener('mouseenter', function () { state.hovered = true; stopRotate(); });
-  chip.addEventListener('mouseleave', function () {
-    state.hovered = false;
-    if (state.top && state.top.length > 1) startRotate(state.top);
+  /* ===== 🏆 호버 드롭다운 (2026-12-27) — PC 호버: 바로 열림 · 200ms 유예 닫힘 · Esc/바깥 클릭 닫힘 =====
+     PC(≥901px · hover:hover · pointer:fine): 칩에 커서를 올리면 롤링을 멈추고 바로 아래 패널이 열린다.
+     커서가 칩→패널로 내려가도(투명 다리 + 200ms 유예) 끊기지 않고, 둘 다 벗어나면 200ms 뒤 닫히며 롤링 재개.
+     모바일·터치: 탭으로 열고 닫는다(토글). 키보드: Enter/Space 로 열고 Esc 로 닫는다. */
+  function clearPopCloseTimer() { if (state.popCloseTimer) { clearTimeout(state.popCloseTimer); state.popCloseTimer = null; } }
+  function openPop(mode) {
+    if (!pop || !wrap) return;
+    clearPopCloseTimer();
+    if (state.popOpen) return;
+    state.popOpen = true;
+    state.popMode = mode || 'hover';
+    wrap.classList.add('is-open');
+    document.body.classList.add('rgh-pop-open');
+    pop.hidden = false;
+    chip.setAttribute('aria-expanded', 'true');
+    renderPop(state.lastOverallAt ? state.overall : null, true);
+    fitPop();
+    if (Date.now() - state.lastOverallAt > 8000) refreshOverall(false);
+  }
+  /* 패널이 화면 아래로 삐져나가면 본문만 줄여 스크롤 — 하단(내 순위·게임별 보기)까지 화면 안에 */
+  function fitPop() {
+    if (!pop || pop.hidden || !wrap) return;
+    var top = wrap.getBoundingClientRect().bottom + 10;   /* 패널 top = 래퍼 아래 + 10px (등장 애니메이션 영향 없음) */
+    if (!top) return;
+    var avail = Math.floor(window.innerHeight - top - 8);
+    pop.style.maxHeight = Math.max(200, avail) + 'px';
+  }
+  function closePopNow() {
+    clearPopCloseTimer();
+    if (!state.popOpen) return;
+    state.popOpen = false;
+    state.popPinned = false;
+    state.popMode = null;
+    document.body.classList.remove('rgh-pop-open');
+    if (pop) { pop.hidden = true; pop.style.maxHeight = ''; }
+    if (wrap) wrap.classList.remove('is-open');
+    chip.setAttribute('aria-expanded', 'false');
+    if (!state.hovered && state.top && state.top.length > 1) startRotate(state.top);
+  }
+  function schedulePopClose() {
+    clearPopCloseTimer();
+    state.popCloseTimer = setTimeout(function () {
+      state.popCloseTimer = null;
+      if (!state.popPinned) closePopNow();
+    }, POP_CLOSE_MS);
+  }
+  if (wrap) {
+    /* PC 호버: 칩·패널을 하나의 영역(래퍼)으로 묶어 — 칩에 올리면 열리고, 패널로 내려가도 유지, 둘 다 벗어나면 200ms 뒤 닫힘 */
+    wrap.addEventListener('mouseenter', function () {
+      if (!canHoverRank()) return;
+      clearPopCloseTimer();
+      state.hovered = true;
+      stopRotate();
+      if (!state.popOpen) { state.popPinned = false; openPop('hover'); }
+    });
+    wrap.addEventListener('mouseleave', function () {
+      if (!canHoverRank()) return;
+      state.hovered = false;
+      if (!state.popOpen) {
+        if (state.top && state.top.length > 1) startRotate(state.top);
+        return;
+      }
+      schedulePopClose();
+    });
+  }
+  /* 클릭/탭: 열림 ↔ 닫힘 토글 · 호버로 이미 열려 있으면 클릭은 고정(계속 열림) */
+  chip.addEventListener('click', function () {
+    if (state.popOpen) {
+      if (state.popPinned) { closePopNow(); return; }
+      state.popPinned = true;
+      return;
+    }
+    state.popPinned = true;
+    openPop('click');
   });
-  chip.addEventListener('click', openRanking);
+  if (pop) {
+    pop.addEventListener('click', function (e) {
+      var t = e.target;
+      var login = t && t.closest ? t.closest('#rgRankPopLoginBtn') : null;
+      if (login) {
+        closePopNow();
+        if (typeof openAuth === 'function') openAuth('login', '로그인하면 오늘의 레드겜 순위에 내 기록이 표시됩니다.');
+        return;
+      }
+      var more = t && t.closest ? t.closest('#rgRankPopMore') : null;
+      if (more) openRanking();   /* 게임별(블라인드·낱말퍼즐·사다리·레드마리오) 랭킹 모달 */
+    });
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (!state.popOpen || !wrap) return;
+    if (wrap.contains(e.target)) return;
+    if (modal && modal.contains(e.target)) return;
+    closePopNow();
+  }, true);
   if (closeBtn) closeBtn.addEventListener('click', closeRanking);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeRanking(); });
   tabsEl.addEventListener('click', function (e) {
@@ -27093,8 +27282,18 @@ function opsOnOpen(){
     setTab(b.getAttribute('data-rg-tab') || 'all');
   });
   document.addEventListener('keydown', function (e) {
-    if (state.modalOpen && (e.key === 'Escape' || e.key === 'Esc')) { closeRanking(); }
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      if (state.modalOpen) { closeRanking(); return; }
+      if (state.popOpen) closePopNow();
+    }
   });
+  if (hoverMq) {
+    var onHoverMq = function () { if (!canHoverRank() && state.popOpen && !state.popPinned) closePopNow(); };
+    if (hoverMq.addEventListener) hoverMq.addEventListener('change', onHoverMq);
+    else if (hoverMq.addListener) hoverMq.addListener(onHoverMq);
+  }
+  window.addEventListener('resize', function () { if (state.popOpen) fitPop(); });
+  window.addEventListener('scroll', function () { if (state.popOpen) fitPop(); }, { passive: true });
 
   /* 60초마다 — 레드겜 화면이 보일 때만 (숨겨진 탭에서 불필요한 호출 없음) */
   setInterval(function () {
