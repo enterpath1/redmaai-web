@@ -6000,9 +6000,11 @@ body.sk-lock{overflow:hidden}
 .rgh-frame { display: block; width: 100%; height: clamp(600px, calc(100dvh - 186px), 920px); border: 0; background: transparent; }
 
 /* 🪜 레드마 사다리 — PC(≥1024px)는 좌측 트랙 + 우측 컨트롤 2단이 들어가게 스테이지를 넓게(최대 1120px) */
+/* 🧩 경마 질주조각 — PC(≥1024px)는 보드 + 조각 트레이 사이드가 들어가게 스테이지를 넓게(최대 1180px) */
 @media (min-width: 1024px) {
   .rgh-stage.is-ladder .rgh-frame-wrap { max-width: 1120px; }
   .rgh-stage.is-blind .rgh-frame-wrap { max-width: 1220px; }
+  .rgh-stage.is-jigsaw .rgh-frame-wrap { max-width: 1180px; }
 }
 
 @media (max-width: 1024px) {
@@ -7201,7 +7203,7 @@ body.sk-lock{overflow:hidden}
               <div class="rgrp-foot" id="rgRankPopFoot"></div>
             </div>
           </div>
-          <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span>4개 오픈 · 2개 준비중</span>
+          <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span>5개 오픈 · 1개 준비중</span>
         </header>
 
         <div class="rgh-grid" id="redgameGrid">
@@ -7273,10 +7275,23 @@ body.sk-lock{overflow:hidden}
             <button type="button" class="rgh-play" id="redgamePlayBtn04" onclick="openRedgameMario()">플레이 하기 <span aria-hidden="true">→</span></button>
           </article>
 
-          <!-- 05~06 · 빈칸 (준비중) -->
-          <button type="button" class="rgh-card rgh-soon rgh-empty" data-slot="05" onclick="demoToast('준비중인 게임입니다.')" aria-label="05 · 준비중">
-            <span class="rgh-empty-label"><span class="rgh-empty-no">05</span> · 준비중</span>
-          </button>
+          <!-- 05 · 지금 플레이 -->
+          <article class="rgh-card rgh-open" data-slot="05" data-game="jigsaw" aria-label="경마 질주조각 — 지금 플레이">
+            <div class="rgh-top">
+              <span class="rgh-no">05</span>
+              <span class="rgh-badge rgh-badge-open">지금 플레이</span>
+            </div>
+            <h3 class="rgh-h3"><span class="rgh-ico" aria-hidden="true">🧩</span>경마 질주조각</h3>
+            <p class="rgh-desc">진짜 직소 퍼즐 · 경마 화보 12장 · 매 판 새 화보 · 초급~프로 4단계</p>
+            <div class="rgh-reward" aria-label="난이도별 포인트 보상: 초급 +15P, 중급 +25P, 고급 +40P, 프로 +65P">
+              <span class="rgh-reward-lv">초급 <b>+15P</b> · 중급 <b>+25P</b></span>
+              <span class="rgh-reward-lv">고급 <b>+40P</b> · 프로 <b>+65P</b></span>
+            </div>
+            <p class="rgh-reward-note">하루 최대 150P · 틀려도 차감 0</p>
+            <button type="button" class="rgh-play" id="redgamePlayBtn05" onclick="openRedgameJigsaw()">플레이 하기 <span aria-hidden="true">→</span></button>
+          </article>
+
+          <!-- 06 · 빈칸 (준비중) -->
           <button type="button" class="rgh-card rgh-soon rgh-empty" data-slot="06" onclick="demoToast('준비중인 게임입니다.')" aria-label="06 · 준비중">
             <span class="rgh-empty-label"><span class="rgh-empty-no">06</span> · 준비중</span>
           </button>
@@ -9294,6 +9309,7 @@ body.sk-lock{overflow:hidden}
       <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="crossword">낱말퍼즐</button>
       <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="ladder">사다리</button>
       <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="mario">레드마리오</button>
+      <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="jigsaw">질주조각</button>
     </div>
     <div class="rgr-body" id="rgRankBody" role="tabpanel" aria-live="polite"></div>
     <div class="rgr-foot" id="rgRankFoot"></div>
@@ -26783,7 +26799,7 @@ function opsOnOpen(){
 <!-- REDMA_POINTS_PHASE1_SCRIPT_END -->
 
 <script id="redgameHubScript">
-/* ===== 레드겜 3×2 허브 ↔ 게임 iframe 연결 (01 🎬 블라인드 레이스 · 02 경마 가로세로 낱말퍼즐 · 03 레드마 사다리 · 04 🏇 레드마리오) ===== */
+/* ===== 레드겜 3×2 허브 ↔ 게임 iframe 연결 (01 🎬 블라인드 레이스 · 02 경마 가로세로 낱말퍼즐 · 03 레드마 사다리 · 04 🏇 레드마리오 · 05 🧩 경마 질주조각) ===== */
 (function () {
   var hub = document.getElementById('redgameHub');
   var stage = document.getElementById('redgameStage');
@@ -26793,7 +26809,8 @@ function opsOnOpen(){
     'blind-race': { src: 'games/blind-race/index.html', title: '🎬 블라인드 레이스', opener: 'redgamePlayBtn', fn: 'openRedgameBlindRace' },
     crossword: { src: 'games/crossword/index.html', title: '경마 가로세로 낱말퍼즐', opener: 'redgamePlayBtn02', fn: 'openRedgameCrossword' },
     ladder: { src: 'games/ladder/index.html', title: '레드마 사다리', opener: 'redgamePlayBtn03', fn: 'openRedgameLadder' },
-    mario: { src: 'games/mario/index.html', title: '🏇 레드마리오', opener: 'redgamePlayBtn04', fn: 'openRedgameMario' }
+    mario: { src: 'games/mario/index.html', title: '🏇 레드마리오', opener: 'redgamePlayBtn04', fn: 'openRedgameMario' },
+    jigsaw: { src: 'games/jigsaw/index.html', title: '🧩 경마 질주조각', opener: 'redgamePlayBtn05', fn: 'openRedgameJigsaw' }
   };
   var openerId = 'redgamePlayBtn';
   var viewRedgame = document.getElementById('view-redgame');
@@ -26824,6 +26841,7 @@ function opsOnOpen(){
     document.body.classList.add('rg-fs-open');    /* 배경 페이지 스크롤 잠금(모바일 CSS) */
     stage.classList.toggle('is-ladder', key === 'ladder');
     stage.classList.toggle('is-blind', key === 'blind-race');
+    stage.classList.toggle('is-jigsaw', key === 'jigsaw');
     openerId = g.opener;
     frame.title = g.title;
     if (frame.dataset.game !== key) {
@@ -26855,6 +26873,7 @@ function opsOnOpen(){
     stage.hidden = true; stage.style.display = 'none';
     stage.classList.remove('is-ladder');
     stage.classList.remove('is-blind');
+    stage.classList.remove('is-jigsaw');
     stage.classList.remove('rg-fs');
     if (viewRedgame) viewRedgame.classList.remove('rg-game-open');
     document.body.classList.remove('rg-fs-open');
@@ -26976,7 +26995,7 @@ function opsOnOpen(){
     };
   }
   /* 2) 허브에서 게임(메가메뉴 하위 항목 포함)을 열거나 닫으면 인트로는 즉시 정리 — 게임 위에 겹치거나 남지 않는다 */
-  ['openRedgameBlindRace','openRedgameCrossword','openRedgameLadder','openRedgameMario'].forEach(function(fn){
+  ['openRedgameBlindRace','openRedgameCrossword','openRedgameLadder','openRedgameMario','openRedgameJigsaw'].forEach(function(fn){
     if(typeof window[fn] === 'function'){
       var orig = window[fn];
       window[fn] = function(){
@@ -27004,7 +27023,7 @@ function opsOnOpen(){
 <script id="redgameRankScript">
 /* ===== 🏆 레드겜 실시간 랭킹 — 헤더 롤링 칩 · TOP 10 모달 · Supabase DB ===== */
 (function () {
-  var GAME_KEYS = ['blind-race', 'crossword', 'ladder', 'mario'];
+  var GAME_KEYS = ['blind-race', 'crossword', 'ladder', 'mario', 'jigsaw'];
   var POLL_MS = 60000, ROTATE_MS = 3000, SLIDE_MS = 420;
   var chip = document.getElementById('rgRankChip');
   var chipText = document.getElementById('rgRankChipText');
@@ -27181,7 +27200,7 @@ function opsOnOpen(){
     });
   }
   function tabName(key) {
-    return ({ all: '전체 합산', 'blind-race': '블라인드 레이스', crossword: '낱말퍼즐', ladder: '사다리', mario: '레드마리오' })[key] || '전체 합산';
+    return ({ all: '전체 합산', 'blind-race': '블라인드 레이스', crossword: '낱말퍼즐', ladder: '사다리', mario: '레드마리오', jigsaw: '질주조각' })[key] || '전체 합산';
   }
   function rankCell(r) {
     var n = num(r);
@@ -27410,7 +27429,7 @@ function opsOnOpen(){
         return;
       }
       var more = t && t.closest ? t.closest('#rgRankPopMore') : null;
-      if (more) openRanking();   /* 게임별(블라인드·낱말퍼즐·사다리·레드마리오) 랭킹 모달 */
+      if (more) openRanking();   /* 게임별(블라인드·낱말퍼즐·사다리·레드마리오·질주조각) 랭킹 모달 */
     });
   }
   document.addEventListener('pointerdown', function (e) {
@@ -27493,7 +27512,7 @@ function opsOnOpen(){
       { num:'02', label:'경마 낱말퍼즐', act:'game:crossword', open:true },
       { num:'03', label:'레드마 사다리', act:'game:ladder', open:true },
       { num:'04', label:'레드마리오', act:'game:mario', open:true },
-      { num:'05', label:'준비중', act:'game:soon' },
+      { num:'05', label:'경마 질주조각', act:'game:jigsaw', open:true },
       { num:'06', label:'준비중', act:'game:soon' }
     ]}
   ];
@@ -27506,7 +27525,7 @@ function opsOnOpen(){
     var col = document.getElementById('megaColGame');
     if(col) col.classList.toggle('is-admin', adm);
     var st = document.getElementById('megaGameState');
-    if(st) st.textContent = adm ? '4개 오픈' : '오픈 준비 중';
+    if(st) st.textContent = adm ? '5개 오픈' : '오픈 준비 중';
     var note = document.getElementById('mobRedgameNote');
     if(note) note.hidden = adm;
     var locks = document.querySelectorAll('.mega-lock');
@@ -27577,7 +27596,7 @@ function opsOnOpen(){
     }
     if(kind === 'game'){
       if(!isAdmin()){ demoToast('레드겜은 오픈 준비 중입니다.'); return; }
-      var GAME_FN = { 'blind-race': 'openRedgameBlindRace', crossword: 'openRedgameCrossword', ladder: 'openRedgameLadder', mario: 'openRedgameMario' };
+      var GAME_FN = { 'blind-race': 'openRedgameBlindRace', crossword: 'openRedgameCrossword', ladder: 'openRedgameLadder', mario: 'openRedgameMario', jigsaw: 'openRedgameJigsaw' };
       if(GAME_FN[arg]){
         goView('redgame');
         if(!activeView('redgame')) return;
