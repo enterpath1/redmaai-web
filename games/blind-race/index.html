@@ -263,6 +263,8 @@
   .pk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .pk-head h2 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; }
   .pk-note { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .practice-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 900; color: var(--accent-strong); background: var(--accent-bg); border: 1.5px solid var(--accent-border); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .practice-badge[hidden], .chipbtn[hidden] { display: none !important; }
 
   .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .slot {
@@ -796,6 +798,7 @@
       <div class="pk-head">
         <h2>🎯 1·2·3착 번호 고르기</h2>
         <span class="pk-note" id="pkNote">칸을 누르고 번호를 고르세요</span>
+        <span class="practice-badge" id="practiceBadge" hidden>🔁 연습 리플레이 · 포인트 추가 적립 없음</span>
       </div>
       <div class="slots" id="slots" role="group" aria-label="1착·2착·3착 선택 칸">
         <button type="button" class="slot active" data-idx="0" data-rank="1" aria-label="1착 번호"><span class="sl-rank"><i></i>1착</span><span class="sl-no empty">–</span></button>
@@ -811,6 +814,15 @@
         <span class="cb-face">
           <span class="cb-ico" id="hintIco" aria-hidden="true"></span>
           <span class="cb-txt"><span class="cb-main">레드마 AI에게 묻기</span><span class="cb-sub">사용 시 해당 라운드 포인트 50% 지급 · 차감 0</span></span>
+          <span class="cb-arrow" aria-hidden="true">›</span>
+        </span>
+        <span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span><span class="cb-pins br" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <button type="button" class="chipbtn line" id="practiceBtn" hidden aria-label="이 라운드 다시 도전 (연습 리플레이 · 포인트 추가 적립 없음)">
+        <span class="cb-edge"></span>
+        <span class="cb-face">
+          <span class="cb-txt"><span class="cb-main">🔄 다시 도전 (연습)</span><span class="cb-sub">포인트 추가 적립 없음</span></span>
           <span class="cb-arrow" aria-hidden="true">›</span>
         </span>
         <span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span><span class="cb-pins br" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -848,7 +860,7 @@
     </div>
     <div class="ai-picks" id="aiPicks"></div>
     <div class="ai-foot">
-      <div class="ai-note">이 라운드는 힌트를 사용해서 포인트를 <b>50%</b>만 지급해요 · 차감 <b>0</b></div>
+      <div class="ai-note" id="aiNote">이 라운드는 힌트를 사용해서 포인트를 <b>50%</b>만 지급해요 · 차감 <b>0</b></div>
       <div class="ai-actions">
         <button type="button" class="chipbtn line" id="useAiBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">AI 추천 3두로 채우기</span></span><span class="cb-arrow" aria-hidden="true">›</span></span></button>
         <a class="chipbtn promo" id="promoAi" href="https://redmaai.com/" target="_blank" rel="noopener"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">레드마 AI 실제 경주 픽 보러가기 →</span></span></span></a>
@@ -900,6 +912,7 @@
       <span class="cb-face"><span class="cb-txt"><span class="cb-main">레드마 AI 실제 경주 픽 보러가기 →</span><span class="cb-sub">매 경마일 핵심 경주 픽 · 유료 구독 패스</span></span></span>
     </a>
     <div class="res-actions">
+      <button type="button" class="chipbtn line" id="resReplayBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">🔄 다시 도전 (연습)</span><span class="cb-sub">포인트 추가 적립 없음</span></span></span></button>
       <button type="button" class="chipbtn cta" id="nextBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main" id="nextMain">다음 라운드 →</span></span></span><span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button type="button" class="chipbtn line" id="quitBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">그만하기</span></span></span></button>
     </div>
@@ -963,12 +976,22 @@
     return d;
   }
   function saveDaily() { try { localStorage.setItem('redma_blind_daily_v1', JSON.stringify(state.daily)); } catch (e) {} }
+  /* 연습 리플레이 상태(당일 한정) — 오늘 포인트(state.daily)와는 완전히 분리 */
+  function loadPractice() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem('redma_blind_practice_v1') || 'null'); } catch (e) { p = null; }
+    if (!p || p.d !== todayStr() || !p.rounds || typeof p.rounds !== 'object') p = { d: todayStr(), rounds: {} };
+    return p;
+  }
+  function savePractice() { try { localStorage.setItem('redma_blind_practice_v1', JSON.stringify(state.practice)); } catch (e) {} }
 
   const state = {
     ri: 0,
     picks: [null, null, null],
     active: 0,
     daily: loadDaily(),
+    practice: loadPractice(),
+    practiceHint: {},
     sound: true,
     ytState: -1,
     playing: false,
@@ -979,6 +1002,12 @@
   const rid = () => cur().rid;
   const hintUsed = (r) => !!state.daily.hints[r || rid()];
   const settled = (r) => state.daily.rounds[r || rid()] || null;
+  /* 완료 후 '연습 리플레이' 중인가 — 오늘 포인트 레코드는 그대로 두고 입력만 다시 연다 */
+  const practiceOn = (r) => { const k = r || rid(); return !!state.daily.rounds[k] && !!state.practice.rounds[k]; };
+  /* 완료됐고 연습 모드도 아니어서 결과 보기만 가능한 잠금 상태 */
+  const locked = (r) => { const k = r || rid(); return !!state.daily.rounds[k] && !state.practice.rounds[k]; };
+  /* AI 추리 패널 표시 여부 (첫 도전 힌트 사용 또는 연습 중 힌트) */
+  const hintShown = (r) => { const k = r || rid(); return hintUsed(k) || (practiceOn(k) && !!state.practiceHint[k]); };
 
   /* ============================================================
      SVG 아트 — 반도체 마이크로칩 × AI 경주마
@@ -1302,15 +1331,18 @@
   ============================================================ */
   function renderSlots() {
     const st = settled();
+    const lk = locked();
+    const prac = practiceOn();
     $$('#slots .slot').forEach((el) => {
       const i = +el.dataset.idx;
       const val = state.picks[i];
       const no = el.querySelector('.sl-no');
       if (val == null) { no.className = 'sl-no empty'; no.textContent = '–'; }
       else { no.className = 'sl-no'; no.innerHTML = val + '<small>번</small>'; }
-      el.classList.toggle('active', i === state.active && !st);
+      el.classList.toggle('active', i === state.active && !lk);
       el.classList.toggle('filled', val != null);
-      el.disabled = !!st;
+      el.disabled = lk;
+      el.classList.toggle('practice', prac);
     });
     // 패드
     const r = cur();
@@ -1329,28 +1361,41 @@
       const n = +b.dataset.no;
       const i = usedBy[n];
       b.classList.toggle('used', i !== undefined);
-      b.disabled = !!st;
+      b.disabled = lk;
       const old = b.querySelector('.nr'); if (old) old.remove();
       if (i !== undefined) { const s = document.createElement('span'); s.className = 'nr'; s.textContent = (i + 1) + '착'; b.appendChild(s); }
     });
     // reveal 버튼
     const rb = $('#revealBtn');
     const complete = state.picks.every(v => v != null);
-    if (st) {
+    if (lk) {
       rb.disabled = false; rb.setAttribute('aria-disabled', 'false');
       $('#revealMain').textContent = '결과 다시 보기';
       $('#revealSub').textContent = '이미 정답을 확인한 라운드 · +' + st.capped + 'P 적립됨';
       $('#pkNote').textContent = '완료된 라운드입니다';
+    } else if (prac) {
+      rb.disabled = !complete; rb.setAttribute('aria-disabled', complete ? 'false' : 'true');
+      $('#revealMain').textContent = '정답 확인';
+      $('#revealSub').textContent = complete ? '연습 리플레이 · 포인트 추가 적립 없음' : '연습 리플레이 · 1착·2착·3착 번호를 모두 고르면 열려요';
+      $('#pkNote').textContent = '연습 리플레이 중 · 추가 적립 0P';
     } else {
       rb.disabled = !complete; rb.setAttribute('aria-disabled', complete ? 'false' : 'true');
       $('#revealMain').textContent = '정답 확인';
       $('#revealSub').textContent = complete ? '선택한 번호로 공식 1·2·3착을 확인합니다' : '1착·2착·3착 번호를 모두 고르면 열려요';
       $('#pkNote').textContent = complete ? '정답 확인을 눌러 주세요' : '칸을 누르고 번호를 고르세요';
     }
-    // 힌트 버튼 문구
-    if (st) {
+    // 연습 배지 · 다시 도전 버튼
+    const pbadge = $('#practiceBadge'); if (pbadge) pbadge.hidden = !prac;
+    const pbtn = $('#practiceBtn'); if (pbtn) pbtn.hidden = !lk;
+    // 힌트 버튼 문구 (잠긴 상태에서는 연습 버튼이 그 자리를 대신한다)
+    $('#hintBtn').hidden = lk;
+    if (lk) {
       $('#hintBtn').classList.add('is-disabled');
       $('#hintBtn').setAttribute('aria-disabled', 'true');
+    } else if (prac) {
+      $('#hintBtn').classList.remove('is-disabled');
+      $('#hintBtn').setAttribute('aria-disabled', 'false');
+      $('#hintBtn .cb-sub').textContent = hintShown() ? '연습 리플레이 · AI 추리 열림 · 포인트 적립 없음' : '연습 리플레이 · 사용해도 포인트 적립 없음';
     } else if (hintUsed()) {
       $('#hintBtn').classList.remove('is-disabled');
       $('#hintBtn').setAttribute('aria-disabled', 'false');
@@ -1367,11 +1412,11 @@
     el.classList.toggle('warn', !!warn);
   }
   function onSlotClick(i) {
-    if (settled()) return;
+    if (locked()) return;
     state.active = i; SFX.slot(); setPadNote(''); renderSlots();
   }
   function onPickNumber(n) {
-    if (settled()) return;
+    if (locked()) return;
     const prev = state.picks.indexOf(n);
     if (prev >= 0 && prev !== state.active) state.picks[prev] = null;
     state.picks[state.active] = n;
@@ -1403,7 +1448,7 @@
   }
   function renderAiPanel() {
     const panel = $('#aiPanel');
-    if (!hintUsed() || settled()) { panel.hidden = true; return; }
+    if (!hintShown() || locked()) { panel.hidden = true; return; }
     const r = cur();
     const byNo = {};
     r.horses.forEach(h => byNo[h.no] = h);
@@ -1416,10 +1461,27 @@
         '<div class="aip-style">전개 스타일 · ' + styleSummary(h) + '</div>' +
         '</div>';
     }).join('');
+    const note = $('#aiNote');
+    if (note) note.innerHTML = practiceOn()
+      ? '연습 리플레이 · 포인트 추가 적립 없음 · 차감 <b>0</b>'
+      : '이 라운드는 힌트를 사용해서 포인트를 <b>50%</b>만 지급해요 · 차감 <b>0</b>';
     panel.hidden = false;
   }
   $('#hintBtn').addEventListener('click', () => {
-    if (settled()) { toast('이미 정답을 확인한 라운드예요'); return; }
+    if (locked()) { toast('이미 정답을 확인한 라운드예요 — 🔄 다시 도전 (연습)으로 다시 풀어 볼 수 있어요'); return; }
+    if (practiceOn()) {
+      if (!state.practiceHint[rid()]) {
+        state.practiceHint[rid()] = true;
+        SFX.hint();
+        renderAiPanel(); renderSlots();
+        toast('🤖 레드마 AI의 추리가 열렸어요 — 연습 리플레이 · 포인트 추가 적립 없음');
+      } else {
+        SFX.click();
+      }
+      renderSlots();
+      if (!isWidePC()) $('#aiPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     if (!hintUsed()) {
       state.daily.hints[rid()] = true; saveDaily();
       SFX.hint();
@@ -1432,7 +1494,7 @@
     if (!isWidePC()) $('#aiPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#useAiBtn').addEventListener('click', () => {
-    if (settled()) return;
+    if (locked()) return;
     state.picks = cur().ai_top3.slice(0, 3);
     state.active = state.picks.findIndex(v => v == null);
     if (state.active < 0) state.active = 2;
@@ -1458,7 +1520,7 @@
 
   function onReveal() {
     const st = settled();
-    if (st) { showModal(st, true); return; }
+    if (locked()) { showModal(st, true); return; }
     const r = cur();
     if (state.picks.some(v => v == null)) {
       SFX.err();
@@ -1470,6 +1532,14 @@
       return;
     }
     const j = judge(state.picks, r.official);
+    if (practiceOn()) {
+      /* 연습 리플레이 — 판정만 보여 주고 오늘 포인트/기록은 절대 건드리지 않는다 */
+      const recP = { pick: state.picks.slice(), hint: hintShown(), base: j.base, earned: 0, capped: 0, key: j.key, label: j.label, practice: true };
+      SFX.reveal();
+      setTimeout(() => { if (j.base > 0) SFX.win(); else SFX.lose(); }, 180);
+      showModal(recP, false);
+      return;
+    }
     const usedHint = hintUsed();
     const earned = usedHint ? Math.floor(j.base / 2) : j.base;
     const room = Math.max(0, DAILY_CAP - state.daily.total);
@@ -1485,7 +1555,8 @@
   }
   function showModal(rec, replayMode) {
     const r = cur();
-    const st = state.daily.rounds[r.rid] || rec;
+    const isPrac = !!(rec && rec.practice);
+    const st = isPrac ? rec : (state.daily.rounds[r.rid] || rec);
     const pick = st.pick || rec.pick;
     const off = r.official;
     $('#resEyebrow').textContent = 'ROUND ' + (state.ri + 1) + ' · 정답 공개';
@@ -1503,12 +1574,28 @@
     const v = $('#resVerdict');
     if (st.base > 0) {
       v.className = 'res-verdict win';
-      v.innerHTML = '<span>🎯 ' + st.label + '</span><b>+' + st.capped + 'P</b>';
+      v.innerHTML = '<span>🎯 ' + st.label + '</span><b>' + (isPrac ? '연습 · +0P' : '+' + st.capped + 'P') + '</b>';
     } else {
       v.className = 'res-verdict lose';
-      v.innerHTML = '<span>' + st.label + '</span><b>차감 0P</b>';
+      v.innerHTML = '<span>' + (isPrac ? st.label.replace('이번 라운드는 차감 0P', '연습 리플레이 · 차감 0P') : st.label) + '</span><b>' + (isPrac ? '연습 · 0P' : '차감 0P') + '</b>';
     }
     const parts = [];
+    if (isPrac) {
+      parts.push('연습 리플레이 — 오늘 포인트는 첫 도전에서 이미 반영됨 (추가 적립 0P)');
+      if (st.base > 0) parts.push('기본 <b>+' + st.base + 'P</b> 상당 적중');
+      parts.push('오늘 모은 포인트 <b>' + state.daily.total + ' / 150P</b>');
+      $('#resSub').innerHTML = parts.join(' · ');
+      $('#resYt').href = YT_WATCH + r.video;
+      const lastP = state.ri >= ROUNDS.length - 1;
+      $('#nextMain').textContent = lastP ? 'ROUND 1 보기 →' : '다음 라운드 →';
+      $('#resAgain').style.display = 'inline';
+      const modalP = $('#resultModal');
+      const tstP = $('#toast'); if (tstP) { clearTimeout(toastTimer); tstP.classList.remove('show'); }
+      modalP.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const focusP = $('#resClose'); try { focusP.focus({ preventScroll: true }); } catch (e) {}
+      return;
+    }
     if (st.base > 0) {
       parts.push('기본 <b>+' + st.base + 'P</b>');
       if (st.hint) parts.push('레드마 AI 힌트 사용 → <b>50%</b> 지급 (<b>' + st.earned + 'P</b>)');
@@ -1537,6 +1624,27 @@
   $('#resultModal').addEventListener('click', (e) => { if (e.target.id === 'resultModal') closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#resultModal').hidden) closeModal(); });
   $('#resAgain').addEventListener('click', (e) => { e.preventDefault(); closeModal(); });
+  /* ============================================================
+     🔄 다시 도전 — 완료한 라운드를 연습 리플레이로 다시 열기
+     (오늘 포인트 state.daily 는 손대지 않는다)
+  ============================================================ */
+  function enterPractice(i) {
+    if (i != null) state.ri = i;
+    const k = rid();
+    if (!settled(k)) { toast('아직 이 라운드를 완료하지 않았어요'); return; }
+    state.practice.rounds[k] = true; savePractice();
+    state.practiceHint[k] = false;
+    state.picks = [null, null, null]; state.active = 0;
+    clearYt();
+    resetVideoUI();
+    setPadNote('');
+    $('#pad').dataset.rid = '';
+    renderRoundTabs(); renderPoints(); renderCharts(); renderAiPanel(); renderSlots();
+    toast('🔄 연습 리플레이 시작 — 포인트 추가 적립 없음');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+  $('#practiceBtn').addEventListener('click', () => { SFX.click(); enterPractice(state.ri); });
+  $('#resReplayBtn').addEventListener('click', () => { SFX.click(); closeModal(); enterPractice(state.ri); });
   $('#quitBtn').addEventListener('click', () => {
     SFX.click();
     closeModal();
@@ -1687,7 +1795,7 @@
     clearYt();
     resetVideoUI();
     const st = settled();
-    if (st) { state.picks = st.pick.slice(); state.active = 0; }
+    if (st && !practiceOn()) { state.picks = st.pick.slice(); state.active = 0; }
     else { state.picks = [null, null, null]; state.active = 0; }
     setPadNote('');
     $('#pad').dataset.rid = '';
@@ -1713,6 +1821,7 @@
     getState: () => ({
       ri: state.ri, rid: rid(), picks: state.picks.slice(), active: state.active,
       hintUsed: hintUsed(), settled: settled(), daily: JSON.parse(JSON.stringify(state.daily)),
+      practiceOn: practiceOn(), locked: locked(), practice: JSON.parse(JSON.stringify(state.practice)),
       sound: state.sound, theme: document.documentElement.getAttribute('data-theme'),
       playing: state.playing, ytState: state.ytState,
     }),
