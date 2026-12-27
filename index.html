@@ -8857,7 +8857,6 @@ body.sk-lock{overflow:hidden}
           <div class="aisec" data-aisec="t10" id="aisec-t10">
           <div class="ab-sec-head">
             <h3>현장 T-10 빠른 체크 (수동 보정 입력)</h3>
-            <span class="ab-sec-sub">현장 직원이 휴대폰에서 발주 10분 전 사람만 볼 수 있는 신호를 입력합니다</span>
           </div>
           <!-- 🔀 현장 T-10 체크 3탭 (📷 촬영·업로드 | ⏱ 판독·최종 픽 | 📝 수동 체크) — 2026-12-27 · 내용·컨트롤은 그대로 두고 보이기만 전환 -->
           <div class="ab-t10-tabsw" id="abT10TabSw" role="tablist" aria-label="현장 T-10 체크 화면 전환">
@@ -8878,7 +8877,6 @@ body.sk-lock{overflow:hidden}
               <div class="ab-t5-grid" id="abT10Top5Grid"></div>
               <div class="ab-t5-guide" id="abT10Top5Guide">🎥 위 총 5마리(픽 1~3순위 + 예비 4~5순위)의 걸음걸이·땀·흥분도 → 아래 <b>4칸 원스톱 촬영</b>에서 1 부담중량 영상 · 2 예시장 영상 · 3 단승식 배당판 · 4 복승식 배당판 순서로 올려 주세요</div>
             </div>
-            <div class="panel-foot">※ 촬영 대상은 레드마 AI 분석 JSON의 경주별 <b>top5</b>(보정 승률 상위 5마리)입니다. top5가 없는 경주는 trio 3두만 표시하고 예비 4~5순위는 <b>자료 없음</b>으로 둡니다(추측하지 않음).</div>
           </div>
 <!-- ===== 🎬 현장 자료 4칸 원스톱 촬영 · REDMA_4SLOT (2026-12-26 · 로컬 미리보기 전용) ===== -->
           <div class="panel ab4s-panel" id="ab4sPanel" aria-labelledby="ab4sTitle">
@@ -8896,7 +8894,6 @@ body.sk-lock{overflow:hidden}
                 <div class="rc-bar-head">
                   <div class="rc-bar-titlewrap">
                     <div class="rc-title" id="rcTitle">📡 PC ↔ 전용 캠 원격 셔터</div>
-                    <div class="rc-sub">PC에서 아래 버튼을 누르면 거치대의 <b>전용 캠(공기계)</b>이 대신 <b>찰칵 · 녹화 · 자동 저장 · AI 판독</b>까지 합니다. 기존 직접 촬영 버튼도 그대로 쓸 수 있습니다.</div>
                   </div>
                   <div class="rc-head-chips">
                     <span class="rc-chip" id="rcChip" data-state="off" role="status" aria-live="polite">⚪ 전용 캠 대기 안 됨</span>
@@ -25900,14 +25897,12 @@ body.ab-cam-lock{overflow:hidden}
 
 <style id="redmaRemoteCamStyle">
 /* ============ 📡 PC ↔ 전용 캠 원격 셔터 — REDMA_REMOTE_CAM (2026-12-27 · 로컬 미리보기) ============ */
-.rc-bar{margin:0;border-radius:14px;padding:12px 13px 13px;display:flex;flex-direction:column;gap:9px;min-width:0;border:1px solid rgba(45,212,191,.45);background:linear-gradient(180deg,rgba(45,212,191,.13) 0%,rgba(17,26,44,.6) 100%)}
+.rc-bar{margin:0;border-radius:14px;padding:10px 13px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;border:1px solid rgba(45,212,191,.45);background:linear-gradient(180deg,rgba(45,212,191,.13) 0%,rgba(17,26,44,.6) 100%)}
 [data-theme="light"] .rc-bar{background:linear-gradient(180deg,#ECFEFF 0%,#FFFFFF 100%);border-color:rgba(13,148,136,.34)}
 .rc-bar[hidden]{display:none!important}
-.rc-bar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;min-width:0}
-.rc-bar-titlewrap{flex:1 1 320px;min-width:0}
+.rc-bar-head{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;min-width:0}
+.rc-bar-titlewrap{flex:1 1 auto;min-width:0}
 .rc-title{font-size:17px;font-weight:900;line-height:1.3;color:var(--text);letter-spacing:-.01em}
-.rc-sub{margin-top:3px;font-size:13.5px;font-weight:700;line-height:1.5;color:var(--muted);word-break:keep-all}
-.rc-sub b{color:var(--text)}
 .rc-head-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
 .rc-chip{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:13.5px;font-weight:900;white-space:nowrap;border:1px solid var(--line-2);background:rgba(148,163,184,.14);color:var(--muted)}
 .rc-chip[data-state="on"]{border-color:rgba(45,212,191,.65);background:rgba(45,212,191,.18);color:#5EEAD4}
