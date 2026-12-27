@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261227,
  "date_label": "2026년 12월 27일 (일)",
- "generated_at_kst": "2026-12-27 16:12:46",
- "updated_label": "16:12 KST",
- "result_fetched_at_kst": "2026-12-27 16:12:30",
+ "generated_at_kst": "2026-12-27 16:17:53",
+ "updated_label": "16:17 KST",
+ "result_fetched_at_kst": "2026-12-27 16:17:37",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-27 08:56 수집",
  "summary": {
@@ -1753,7 +1753,7 @@
      "chul_no": 3,
      "hr_name": "토함산닌자",
      "jk_name": "진겸",
-     "rc_time": 0.0,
+     "rc_time": 114.8,
      "win_odds": 1.7
     },
     {
@@ -1761,7 +1761,7 @@
      "chul_no": 7,
      "hr_name": "선라이트",
      "jk_name": "최은경",
-     "rc_time": 0.0,
+     "rc_time": 115.3,
      "win_odds": 20.3
     },
     {
@@ -1769,7 +1769,7 @@
      "chul_no": 6,
      "hr_name": "메이크잇베터",
      "jk_name": "김동영",
-     "rc_time": 0.0,
+     "rc_time": 115.7,
      "win_odds": 8.8
     }
    ],
