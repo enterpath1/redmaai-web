@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261227,
  "date_label": "2026년 12월 27일 (일)",
- "generated_at_kst": "2026-12-27 14:34:59",
- "updated_label": "14:34 KST",
- "result_fetched_at_kst": "2026-12-27 14:34:44",
+ "generated_at_kst": "2026-12-27 14:42:48",
+ "updated_label": "14:42 KST",
+ "result_fetched_at_kst": "2026-12-27 14:42:31",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-27 08:56 수집",
  "summary": {
@@ -1180,7 +1180,7 @@
      "chul_no": 9,
      "hr_name": "브라보퀸",
      "jk_name": "최시대",
-     "rc_time": 0.0,
+     "rc_time": 87.8,
      "win_odds": 12.4
     },
     {
@@ -1188,7 +1188,7 @@
      "chul_no": 8,
      "hr_name": "그랜드히어로",
      "jk_name": "최은경",
-     "rc_time": 0.0,
+     "rc_time": 88.2,
      "win_odds": 12.0
     },
     {
@@ -1196,7 +1196,7 @@
      "chul_no": 7,
      "hr_name": "히트더러닝",
      "jk_name": "박재이",
-     "rc_time": 0.0,
+     "rc_time": 88.3,
      "win_odds": 3.4
     }
    ],
