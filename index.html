@@ -5223,6 +5223,46 @@ body::before{
 [data-theme="light"] #atab-12 .jra-track-card{background:#FFFFFF;border-color:rgba(15,23,42,.14)}
 [data-theme="light"] #atab-12 .jra-track-card.active{border-color:rgba(180,83,9,.6);background:linear-gradient(135deg,#FFF3D6,#FFE7EA)}
 [data-theme="light"] #atab-12 .jra-track-card.active .jra-tk-name{color:#7C2D12}
+/* 2026-12-28 — 경기장 카드: 경주 있는 구장(has-race · 경주) / 미경주 구장(no-race · 미경주) 구분 */
+#atab-12 .jra-tk-meta{display:flex;align-items:center;gap:5px;row-gap:2px;flex-wrap:wrap;margin-right:-21px;max-width:calc(100% + 21px)}
+#atab-12 .jra-tk-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:1px 6px;border-radius:999px;border:1px solid transparent;font-size:10.5px;font-weight:900;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
+#atab-12 .jra-track-card.has-race .jra-tk-badge{color:#34D399;background:rgba(16,185,129,.15);border-color:rgba(52,211,153,.48)}
+#atab-12 .jra-track-card.no-race .jra-tk-badge{color:#94A3B8;background:rgba(148,163,184,.10);border-color:rgba(148,163,184,.28)}
+#atab-12 .jra-track-card.no-race:not(.active){opacity:.66;border-color:rgba(148,163,184,.16);background:rgba(14,21,36,.35)}
+#atab-12 .jra-track-card.no-race:not(.active):hover{opacity:.95;border-color:rgba(225,29,72,.45)}
+[data-theme="light"] #atab-12 .jra-track-card.has-race .jra-tk-badge{color:#047857;background:#D1FAE5;border-color:rgba(5,150,105,.38)}
+[data-theme="light"] #atab-12 .jra-track-card.no-race .jra-tk-badge{color:#64748B;background:#F1F5F9;border-color:rgba(100,116,139,.30)}
+[data-theme="light"] #atab-12 .jra-track-card.no-race:not(.active){border-color:rgba(15,23,42,.10);background:#F8FAFC}
+/* 2026-12-28 — 경기장 카드: 경주 선택 버튼(N/M 경주 ▾) + 세로 경주 목록 드롭다운 */
+#atab-12 .jra-tk-top{display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;width:100%;min-height:19px}
+#atab-12 .jra-tk-pick{display:inline-flex;align-items:center;gap:2px;flex:none;margin-left:auto;padding:1px 6px;border-radius:999px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#6EE7B7;font-family:inherit;font-size:10.5px;font-weight:900;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+#atab-12 .jra-tk-pick:hover{border-color:rgba(52,211,153,.85);background:rgba(16,185,129,.24)}
+#atab-12 .jra-tk-pick:focus-visible{outline:2px solid var(--gold-2);outline-offset:1px}
+#atab-12 .jra-tk-pick i{font-style:normal;font-size:8.5px;line-height:1;transition:transform .15s ease}
+#atab-12 .jra-track-card.menu-open{z-index:120}
+#atab-12 .jra-track-card.menu-open .jra-tk-pick{border-color:rgba(52,211,153,.95);background:rgba(16,185,129,.26)}
+#atab-12 .jra-track-card.menu-open .jra-tk-pick i{transform:rotate(180deg)}
+#atab-12 .jra-race-menu{position:absolute;top:calc(100% + 5px);right:-3px;z-index:300;width:150px;padding:6px;border-radius:12px;border:1.5px solid rgba(52,211,153,.5);background:#0B1322;box-shadow:0 16px 36px rgba(0,0,0,.6);color:var(--text);text-align:left;cursor:default}
+#atab-12 .jra-race-menu[hidden]{display:none}
+#atab-12 .jra-rm-head{display:flex;gap:4px;padding:0 0 5px;margin-bottom:4px;border-bottom:1px solid var(--line-2)}
+#atab-12 .jra-rm-head button{flex:1 1 0;padding:2px 6px;border-radius:7px;border:1px solid var(--line-2);background:rgba(148,163,184,.12);color:var(--text);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.45;cursor:pointer}
+#atab-12 .jra-rm-head button:hover{border-color:rgba(245,185,66,.65);background:rgba(245,185,66,.14)}
+#atab-12 .jra-rm-list{display:flex;flex-direction:column;max-height:332px;overflow-y:auto;overscroll-behavior:contain}
+#atab-12 .jra-rm-item{display:flex;align-items:center;gap:7px;padding:4px 5px;border-radius:7px;font-size:12.5px;font-weight:800;color:var(--text);line-height:1.35;cursor:pointer;user-select:none}
+#atab-12 .jra-rm-item:hover{background:rgba(148,163,184,.12)}
+#atab-12 .jra-rm-item input{width:15px;height:15px;margin:0;flex:none;accent-color:#10B981;cursor:pointer}
+#atab-12 .jra-rm-item span{white-space:nowrap}
+[data-theme="light"] #atab-12 .jra-tk-pick{color:#047857;background:#D1FAE5;border-color:rgba(5,150,105,.45)}
+[data-theme="light"] #atab-12 .jra-tk-pick:hover{border-color:rgba(5,150,105,.8);background:#A7F3D0}
+[data-theme="light"] #atab-12 .jra-track-card.menu-open .jra-tk-pick{border-color:rgba(5,150,105,.9);background:#A7F3D0}
+[data-theme="light"] #atab-12 .jra-race-menu{background:#FFFFFF;border-color:rgba(5,150,105,.45);box-shadow:0 16px 32px rgba(15,23,42,.2);color:#0F172A}
+[data-theme="light"] #atab-12 .jra-rm-head button{background:#F1F5F9;color:#0F172A;border-color:rgba(15,23,42,.18)}
+[data-theme="light"] #atab-12 .jra-rm-head button:hover{border-color:rgba(180,83,9,.6);background:#FFF3D6}
+[data-theme="light"] #atab-12 .jra-rm-item:hover{background:#F1F5F9}
+@media (max-width:900px){
+  #atab-12 .jra-race-menu{width:120px;right:-2px}
+  #atab-12 .jra-rm-item{font-size:12px;padding:4px 4px;gap:5px}
+}
 #atab-12 .jra-sel-all{border-color:rgba(245,185,66,.55)}
 @media (max-width:1200px){ #atab-12 .jra-track-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
 @media (max-width:900px){
@@ -14017,6 +14057,7 @@ function switchJraSection(key, opts){
   opts = opts || {};
   key = jraValidSec(key) ? key : JRA_SEC_DEFAULT;
   JRA_SEC = key;
+  if(typeof jraCloseRaceMenu === 'function') jraCloseRaceMenu(); /* 다른 하위 화면으로 옮기면 경주 선택 메뉴는 닫힘 */
   var sec = document.getElementById('atab-12');
   if(sec){
     Array.prototype.forEach.call(sec.querySelectorAll('.jrasec'), function(el){
@@ -14117,6 +14158,47 @@ function jraTrackRaceCount(name){
   (RACES[name] || []).forEach(function(race){ if(race && (race.id != null || race.country === 'JP')) n++; });
   return n;
 }
+/* 2026-12-28 — 경기장별 경주 선택 (localStorage redma_jra_selected_races_v1)
+   · 저장값에 없는 구장은 그 구장의 모든 경주가 선택된 기본값으로 본다.
+   · 교차 경주 관리 · 픽 관리(jraPickRows)는 구장 선택 && 경주 선택 둘 다 맞는 경주만 보여 준다. */
+var JRA_RACES_KEY = 'redma_jra_selected_races_v1';
+function jraRaceNums(track){
+  var seen = {}, out = [];
+  (RACES[track] || []).forEach(function(race){
+    if(!race || !(race.id != null || race.country === 'JP')) return;
+    var r = Number(race.r);
+    if(!Number.isFinite(r) || seen[r]) return;
+    seen[r] = 1; out.push(r);
+  });
+  out.sort(function(a, b){ return a - b; });
+  return out;
+}
+function jraLoadSelectedRaces(){
+  try{
+    var raw = localStorage.getItem(JRA_RACES_KEY);
+    if(raw == null) return {};
+    var obj = JSON.parse(raw);
+    if(!obj || typeof obj !== 'object' || Array.isArray(obj)) return {};
+    var out = {};
+    Object.keys(obj).forEach(function(k){
+      if(!jraTrackNameValid(k) || !Array.isArray(obj[k])) return;
+      var nums = obj[k].map(Number).filter(function(n){ return Number.isFinite(n); });
+      out[k] = nums.filter(function(n, i){ return nums.indexOf(n) === i; }).sort(function(a, b){ return a - b; });
+    });
+    return out;
+  }catch(e){ return {}; }
+}
+var jraSelectedRaces = jraLoadSelectedRaces();
+function jraSaveSelectedRaces(){
+  try{ localStorage.setItem(JRA_RACES_KEY, JSON.stringify(jraSelectedRaces)); }catch(e){}
+}
+function jraIsRaceSelected(track, r){
+  if(!Object.prototype.hasOwnProperty.call(jraSelectedRaces, track)) return true; /* 저장값 없음 = 전부 선택 */
+  return (jraSelectedRaces[track] || []).indexOf(Number(r)) >= 0;
+}
+function jraSelectedRaceNums(track){
+  return jraRaceNums(track).filter(function(r){ return jraIsRaceSelected(track, r); });
+}
 function jraAllRows(){
   const out = [];
   jraTrackList().forEach(function(t){
@@ -14128,15 +14210,114 @@ function jraAllRows(){
   return out;
 }
 function jraIsLiveOpen(race){ return !!(race.open || race.trial || race.status === 'live'); }
+var jraRaceMenuTrack = null;
+function jraRaceMenuHTML(track, races){
+  var items = races.map(function(r){
+    var checked = jraIsRaceSelected(track, r);
+    return '<label class="jra-rm-item"><input type="checkbox" data-jra-race="' + r + '"' + (checked ? ' checked' : '') + ' onchange="jraToggleRace(\'' + track + '\', ' + r + ', this.checked)"><span>제 ' + r + '경주</span></label>';
+  }).join('');
+  return '<div class="jra-race-menu" id="jraRaceMenu-' + escHTML(track) + '" role="group" aria-label="' + escHTML(track + ' 경주 선택') + '" onclick="event.stopPropagation()" hidden>' +
+    '<div class="jra-rm-head">' +
+      '<button type="button" onclick="jraSetAllRaces(\'' + track + '\', true)">전체</button>' +
+      '<button type="button" onclick="jraSetAllRaces(\'' + track + '\', false)">해제</button>' +
+    '</div>' +
+    '<div class="jra-rm-list">' + items + '</div>' +
+  '</div>';
+}
 function jraTrackCardHTML(t){
   const on = !!jraSelectedTracks[t.name];
   const n = jraTrackRaceCount(t.name);
-  return '<button type="button" class="jra-track-card' + (on ? ' active' : '') + '" data-jra-sel="' + escHTML(t.name) + '" aria-pressed="' + on + '" onclick="jraToggleTrack(\'' + t.name + '\')" title="' + escHTML(t.name + ' · ' + t.groupLabel + (on ? ' · 선택됨' : ' · 선택 안 됨')) + '">' +
+  /* 2026-12-28 — 경기가 있는 구장(has-race · 경주)과 없는 구장(no-race · 미경주)을 카드에서 바로 구분 */
+  const hasRace = n > 0;
+  const races = hasRace ? jraRaceNums(t.name) : [];
+  const selRaces = hasRace ? jraSelectedRaceNums(t.name).length : 0;
+  /* 카드 안에 경주 선택 버튼·체크박스가 들어가므로 바깥 카드는 div[role=button] (중첩 button 금지) */
+  return '<div role="button" tabindex="0" class="jra-track-card' + (hasRace ? ' has-race' : ' no-race') + (on ? ' active' : '') + '" data-jra-sel="' + escHTML(t.name) + '" aria-pressed="' + on + '" onclick="jraToggleTrack(\'' + t.name + '\')" onkeydown="if(event.target===this && (event.key===\'Enter\' || event.key===\' \')){ event.preventDefault(); jraToggleTrack(\'' + t.name + '\'); }" title="' + escHTML(t.name + ' · ' + t.groupLabel + (on ? ' · 선택됨' : ' · 선택 안 됨')) + '">' +
     '<span class="jra-tk-check" aria-hidden="true">✓</span>' +
-    '<span class="jra-tk-name">' + escHTML(t.name) + '</span>' +
-    '<span class="jra-tk-count">' + n + '경주</span>' +
-  '</button>';
+    '<span class="jra-tk-top">' +
+      '<span class="jra-tk-name">' + escHTML(t.name) + '</span>' +
+      (hasRace ? '<button type="button" class="jra-tk-pick" id="jraRaceBtn-' + escHTML(t.name) + '" aria-haspopup="true" aria-expanded="false" title="' + escHTML(t.name + ' 경주 선택') + '" onclick="event.stopPropagation(); jraToggleRaceMenu(\'' + t.name + '\')">' + selRaces + '/' + races.length + ' 경주 <i aria-hidden="true">▾</i></button>' : '') +
+    '</span>' +
+    '<span class="jra-tk-meta">' +
+      '<span class="jra-tk-count">' + n + '경주</span>' +
+      '<span class="jra-tk-badge">' + (hasRace ? '경주' : '미경주') + '</span>' +
+    '</span>' +
+    (hasRace ? jraRaceMenuHTML(t.name, races) : '') +
+  '</div>';
 }
+function jraCloseRaceMenu(){
+  if(!jraRaceMenuTrack) return;
+  var menu = document.getElementById('jraRaceMenu-' + jraRaceMenuTrack);
+  if(menu){
+    menu.hidden = true;
+    var card = menu.closest('.jra-track-card');
+    if(card){
+      card.classList.remove('menu-open');
+      var btn = card.querySelector('.jra-tk-pick');
+      if(btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  jraRaceMenuTrack = null;
+}
+function jraToggleRaceMenu(track){
+  if(jraRaceMenuTrack === track){ jraCloseRaceMenu(); return; }
+  jraCloseRaceMenu();
+  var menu = document.getElementById('jraRaceMenu-' + track);
+  if(!menu) return;
+  menu.hidden = false;
+  var card = menu.closest('.jra-track-card');
+  if(card){
+    card.classList.add('menu-open');
+    var btn = card.querySelector('.jra-tk-pick');
+    if(btn) btn.setAttribute('aria-expanded', 'true');
+  }
+  jraRaceMenuTrack = track;
+}
+function jraRefreshRacePicker(track){
+  var all = jraRaceNums(track);
+  var selN = jraSelectedRaceNums(track).length;
+  var btn = document.getElementById('jraRaceBtn-' + track);
+  if(btn) btn.innerHTML = selN + '/' + all.length + ' 경주 <i aria-hidden="true">▾</i>';
+  var menu = document.getElementById('jraRaceMenu-' + track);
+  if(menu){
+    Array.prototype.forEach.call(menu.querySelectorAll('input[data-jra-race]'), function(inp){
+      inp.checked = jraIsRaceSelected(track, Number(inp.getAttribute('data-jra-race')));
+    });
+  }
+  renderAdminJraPickTables();
+}
+function jraToggleRace(track, r, on){
+  if(!jraTrackNameValid(track)) return;
+  var all = jraRaceNums(track);
+  var cur = jraSelectedRaceNums(track).slice();
+  var idx = cur.indexOf(Number(r));
+  if(on && idx < 0) cur.push(Number(r));
+  if(!on && idx >= 0) cur.splice(idx, 1);
+  cur.sort(function(a, b){ return a - b; });
+  if(cur.length >= all.length) delete jraSelectedRaces[track]; /* 전부 선택 = 기본값(저장값 없음) */
+  else jraSelectedRaces[track] = cur;
+  jraSaveSelectedRaces();
+  jraRefreshRacePicker(track);
+}
+function jraSetAllRaces(track, on){
+  if(!jraTrackNameValid(track)) return;
+  if(on) delete jraSelectedRaces[track];
+  else jraSelectedRaces[track] = [];
+  jraSaveSelectedRaces();
+  jraRefreshRacePicker(track);
+}
+document.addEventListener('click', function(e){
+  if(!jraRaceMenuTrack) return;
+  var t = e.target;
+  if(t && t.closest && (t.closest('.jra-race-menu') || t.closest('.jra-tk-pick'))) return;
+  jraCloseRaceMenu();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape' || !jraRaceMenuTrack) return;
+  var btn = document.getElementById('jraRaceBtn-' + jraRaceMenuTrack);
+  jraCloseRaceMenu();
+  if(btn && btn.focus) btn.focus();
+});
 function renderAdminJra(){
   /* KPI 4종 — 실제 DB 행(id 또는 country === 'JP')만 집계, 없으면 0 */
   const all = jraAllRows();
@@ -14164,6 +14345,7 @@ function renderAdminJra(){
   if(badge) badge.textContent = '선택됨 ' + selCount + ' / ' + JAPAN_TRACKS_25.length + '개 구장';
   renderAdminJraPickTables();
   if(!grid) return;
+  jraRaceMenuTrack = null; /* 그리드를 다시 그리면 열려 있던 경주 선택 메뉴는 닫힘 */
   grid.innerHTML = JAPAN_TRACK_GROUPS_25.map(function(g){
     return '<div class="jra-track-group" data-jra-org="' + g.key + '">' +
       '<div class="jra-track-group-head">' + escHTML(g.label) + '</div>' +
@@ -14184,6 +14366,7 @@ function jraPickRows(){
   const out = [];
   jraAllRows().forEach(function(x){
     if(!Object.prototype.hasOwnProperty.call(jraSelectedTracks, x.track) || !jraSelectedTracks[x.track]) return;
+    if(!jraIsRaceSelected(x.track, x.race.r)) return; /* 구장이 켜져 있어도 경주 선택이 꺼진 경주는 제외 */
     out.push({ track: x.track, race: x.race, ti: tiByName[x.track] });
   });
   out.sort(function(a, b){
