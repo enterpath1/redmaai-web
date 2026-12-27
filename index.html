@@ -7791,11 +7791,14 @@ body.sk-lock{overflow:hidden}
     <div class="as-label">관리 메뉴</div>
     <nav class="side-nav" id="sideNav">
       <button class="side-btn" data-atab="11" onclick="switchAdminTab(11)"><span class="num">01</span>📋 운영 제도</button>
+      <button class="side-btn" id="infoTreeBtn" data-atab-group="info" onclick="adminInfoBtnClick()" aria-controls="infoSubNav" aria-expanded="false"><span class="num">ℹ️</span>인포 관리<span class="ai-tree-chev" id="infoTreeChev" aria-hidden="true">▸</span></button>
+      <div class="ai-sub ai-sub-tree" id="infoSubNav" role="group" aria-label="인포 관리 하위 메뉴" hidden>
+        <button type="button" class="side-sub-btn" data-atab="4" onclick="switchAdminTab(4)">📰 보드판·공지</button>
+        <button type="button" class="side-sub-btn" data-atab="5" onclick="switchAdminTab(5)">💬 레드마 라운지·신고</button>
+      </div>
       <button class="side-btn active" data-atab="1" onclick="switchAdminTab(1)"><span class="num">02</span>🎯 픽 관리</button>
       <button class="side-btn" data-atab="2" onclick="switchAdminTab(2)"><span class="num">03</span>🏆 매니저·전문위원</button>
       <button class="side-btn" data-atab="3" onclick="switchAdminTab(3)"><span class="num">04</span>👥 회원·구독</button>
-      <button class="side-btn" data-atab="4" onclick="switchAdminTab(4)"><span class="num">05</span>📰 보드판·공지</button>
-      <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">06</span>💬 레드마 라운지·신고</button>
       <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">07</span>📞 전화 픽 (T-8)</button>
       <button class="side-btn" data-atab="12" onclick="adminJraBtnClick()" aria-controls="jraSubNav" aria-expanded="false"><span class="num">08</span>🇯🇵 JRA 경주 관리<span class="ai-tree-chev" id="jraTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="jraSubNav" role="group" aria-label="JRA 경주 관리 하위 메뉴" hidden>
@@ -7812,9 +7815,12 @@ body.sk-lock{overflow:hidden}
         <button type="button" class="side-sub-btn" data-aisec="cfg" onclick="switchAiSection('cfg')">⚙️ 변수·설정</button>
         <button type="button" class="side-sub-btn" data-aisec="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑</button>
       </div>
-      <button class="side-btn" data-atab="10" onclick="switchAdminTab(10)"><span class="num">📡</span>고객 레이더</button>
-      <button class="side-btn" data-atab="7" onclick="switchAdminTab(7)"><span class="num">📘</span>사용 설명서</button>
-      <button class="side-btn" data-atab="8" onclick="switchAdminTab(8)"><span class="num">🔑</span>아이디 개설하기</button>
+      <button class="side-btn" id="custTreeBtn" data-atab-group="cust" onclick="adminCustBtnClick()" aria-controls="custSubNav" aria-expanded="false"><span class="num">👤</span>고객 관리<span class="ai-tree-chev" id="custTreeChev" aria-hidden="true">▸</span></button>
+      <div class="ai-sub ai-sub-tree" id="custSubNav" role="group" aria-label="고객 관리 하위 메뉴" hidden>
+        <button type="button" class="side-sub-btn" data-atab="10" onclick="switchAdminTab(10)">📡 고객 레이더</button>
+        <button type="button" class="side-sub-btn" data-atab="7" onclick="switchAdminTab(7)">📘 사용 설명서</button>
+        <button type="button" class="side-sub-btn" data-atab="8" onclick="switchAdminTab(8)">🔑 아이디 개설하기</button>
+      </div>
     </nav>
     <div class="ai-sub ai-sub-chips" id="aiSubChips" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
       <button type="button" class="side-sub-btn side-sub-chip" data-aisec="guide" onclick="switchAiSection('guide')">📖 사용 가이드</button>
@@ -7828,6 +7834,15 @@ body.sk-lock{overflow:hidden}
       <button type="button" class="side-sub-btn side-sub-chip active" data-jrasec="cross" onclick="switchJraSection('cross')">교차 경주 관리</button>
       <button type="button" class="side-sub-btn side-sub-chip" data-jrasec="tracks" onclick="switchJraSection('tracks')">경기장 관리</button>
       <button type="button" class="side-sub-btn side-sub-chip" data-jrasec="picks" onclick="switchJraSection('picks')">픽 관리</button>
+    </div>
+    <div class="ai-sub ai-sub-chips" id="infoSubChips" role="group" aria-label="인포 관리 하위 메뉴" hidden>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="4" onclick="switchAdminTab(4)">📰 보드판·공지</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="5" onclick="switchAdminTab(5)">💬 레드마 라운지·신고</button>
+    </div>
+    <div class="ai-sub ai-sub-chips" id="custSubChips" role="group" aria-label="고객 관리 하위 메뉴" hidden>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="10" onclick="switchAdminTab(10)">📡 고객 레이더</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="7" onclick="switchAdminTab(7)">📘 사용 설명서</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="8" onclick="switchAdminTab(8)">🔑 아이디 개설하기</button>
     </div>
     <div class="side-foot">
       <div class="side-note"><b>실시간 저장</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
@@ -10483,6 +10498,52 @@ function adminAiBtnClick(){
   }, true);
 })();
 
+/* 👤 고객 관리 버튼: 다른 탭에서 누르면 탭 10(고객 레이더) 열기 + 트리 펼침, 이미 탭 10/7/8이면 트리 접기/펴기 */
+function custTabOn(){
+  var sec = document.querySelector('#adminView .atab.active');
+  if(!sec || !($('#adminView') && !$('#adminView').hidden)) return false;
+  var id = sec.id || '';
+  return id === 'atab-10' || id === 'atab-7' || id === 'atab-8';
+}
+function setCustTreeOpen(open){
+  var tree = document.getElementById('custSubNav');
+  var btn = document.getElementById('custTreeBtn');
+  var chev = document.getElementById('custTreeChev');
+  if(tree) tree.hidden = !open;
+  if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(chev) chev.textContent = open ? '▾' : '▸';
+  return open;
+}
+function adminCustBtnClick(){
+  if(custTabOn()){
+    var tree = document.getElementById('custSubNav');
+    if(tree){ setCustTreeOpen(!!tree.hidden); return; }
+  }
+  switchAdminTab(10);
+}
+/* ℹ️ 인포 관리 버튼: 다른 탭에서 누르면 탭 4(보드판·공지) 열기 + 트리 펼침, 이미 탭 4/5면 트리 접기/펴기 */
+function infoTabOn(){
+  var sec = document.querySelector('#adminView .atab.active');
+  if(!sec || !($('#adminView') && !$('#adminView').hidden)) return false;
+  var id = sec.id || '';
+  return id === 'atab-4' || id === 'atab-5';
+}
+function setInfoTreeOpen(open){
+  var tree = document.getElementById('infoSubNav');
+  var btn = document.getElementById('infoTreeBtn');
+  var chev = document.getElementById('infoTreeChev');
+  if(tree) tree.hidden = !open;
+  if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(chev) chev.textContent = open ? '▾' : '▸';
+  return open;
+}
+function adminInfoBtnClick(){
+  if(infoTabOn()){
+    var tree = document.getElementById('infoSubNav');
+    if(tree){ setInfoTreeOpen(!!tree.hidden); return; }
+  }
+  switchAdminTab(4);
+}
 function openAdmin(tab){
   tab = Math.min(12, Math.max(1, Number(tab) || 1));
   if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
@@ -10532,6 +10593,30 @@ function switchAdminTab(n, skipAutoLoad){
   var _jraChips = document.getElementById('jraSubChips');
   if(_jraChips) _jraChips.hidden = (n !== 12);
   setJraTreeOpen(n === 12);
+  /* 👤 고객 관리 좌측 트리 — 10 고객 레이더 · 7 사용 설명서 · 8 아이디 개설하기 (탭 10/7/8일 때만 펼치고, 다른 탭으로 가면 접는다) */
+  var _custOn = (n === 10 || n === 7 || n === 8);
+  var _custBtn = document.getElementById('custTreeBtn');
+  if(_custBtn) _custBtn.classList.toggle('active', _custOn);
+  Array.prototype.forEach.call(document.querySelectorAll('#custSubNav .side-sub-btn[data-atab], #custSubChips .side-sub-btn[data-atab]'), function(b){
+    var on = _custOn && Number(b.getAttribute('data-atab')) === n;
+    b.classList.toggle('active', on);
+    if(on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  var _custChips = document.getElementById('custSubChips');
+  if(_custChips) _custChips.hidden = !_custOn;
+  setCustTreeOpen(_custOn);
+  /* ℹ️ 인포 관리 좌측 트리 — 4 보드판·공지 · 5 레드마 라운지·신고 (탭 4/5일 때만 펼치고, 다른 탭으로 가면 접는다) */
+  var _infoOn = (n === 4 || n === 5);
+  var _infoBtn = document.getElementById('infoTreeBtn');
+  if(_infoBtn) _infoBtn.classList.toggle('active', _infoOn);
+  Array.prototype.forEach.call(document.querySelectorAll('#infoSubNav .side-sub-btn[data-atab], #infoSubChips .side-sub-btn[data-atab]'), function(b){
+    var on = _infoOn && Number(b.getAttribute('data-atab')) === n;
+    b.classList.toggle('active', on);
+    if(on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  var _infoChips = document.getElementById('infoSubChips');
+  if(_infoChips) _infoChips.hidden = !_infoOn;
+  setInfoTreeOpen(_infoOn);
   try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : (n === 12 ? jraAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n)))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
