@@ -52,6 +52,7 @@
     --diff1-bg: #1C1917; --diff1-fg: #FFFDF8; --diff1-pt: #FCD34D;
     --diff2-bg: #B45309; --diff2-fg: #FFFFFF; --diff2-pt: #FFFFFF;
     --diff3-bg: #B91C1C; --diff3-fg: #FFFFFF; --diff3-pt: #FFFFFF;
+    --diff4-bg: #4C1D95; --diff4-fg: #FFFFFF; --diff4-pt: #FDE68A;
     --frame-shadow: 3px 3px 0 rgba(27,24,21,.14);
     --backdrop: rgba(30,24,14,.55);
     --pt-bg: #FBEFD3;
@@ -92,6 +93,7 @@
     --diff1-bg: #E8E0D2; --diff1-fg: #1B1815; --diff1-pt: #8A4B0A;
     --diff2-bg: #B45309; --diff2-fg: #FFFFFF; --diff2-pt: #FFFFFF;
     --diff3-bg: #B91C1C; --diff3-fg: #FFFFFF; --diff3-pt: #FFFFFF;
+    --diff4-bg: #6D28D9; --diff4-fg: #FFFFFF; --diff4-pt: #FDE68A;
     --frame-shadow: 3px 3px 0 rgba(0,0,0,.5);
     --backdrop: rgba(3,5,9,.7);
     --pt-bg: rgba(224,168,78,.14);
@@ -123,17 +125,17 @@
     max-width: 560px;
     height: 100dvh;
     margin: 0 auto;
-    padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+    padding: 5px 10px calc(6px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     position: relative;
   }
 
   #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 
   /* ============ 상단 바 ============ */
-  .topbar { display: flex; flex-direction: column; gap: 5px; border-bottom: 1.5px solid var(--border); padding-bottom: 6px; flex-shrink: 0; }
+  .topbar { display: flex; flex-direction: column; gap: 4px; border-bottom: 1.5px solid var(--border); padding-bottom: 5px; flex-shrink: 0; }
   .tb-main { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .back-btn {
     height: 34px; padding: 0 11px; border-radius: 9px;
@@ -164,13 +166,13 @@
     .snd-btn { width: 34px; padding: 0; }
   }
 
-  /* 난이도 선택 + 포인트 보상 */
-  .diff-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  /* 난이도 선택 (초급 · 중급 · 고급 · 프로 4단계) + 포인트 보상 */
+  .diff-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
   .diff-btn {
-    height: 40px; padding: 0 4px; border-radius: 9px;
+    height: 40px; padding: 0 3px; border-radius: 9px; min-width: 0;
     border: 1.5px solid var(--border); background: var(--paper); color: var(--ink);
     font-family: inherit; font-weight: 800; font-size: 14px; line-height: 1; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
   }
   .diff-btn .diff-pt { font-size: 13.5px; font-weight: 900; color: var(--accent); letter-spacing: -0.2px; }
   .diff-btn.active[data-diff="1"] { background: var(--diff1-bg); color: var(--diff1-fg); border-color: var(--diff1-bg); }
@@ -179,6 +181,13 @@
   .diff-btn.active[data-diff="2"] .diff-pt { color: var(--diff2-pt); }
   .diff-btn.active[data-diff="3"] { background: var(--diff3-bg); color: var(--diff3-fg); border-color: var(--diff3-bg); }
   .diff-btn.active[data-diff="3"] .diff-pt { color: var(--diff3-pt); }
+  .diff-btn.active[data-diff="4"] { background: var(--diff4-bg); color: var(--diff4-fg); border-color: var(--diff4-bg); }
+  .diff-btn.active[data-diff="4"] .diff-pt { color: var(--diff4-pt); }
+  @media (max-width: 420px) {
+    .diff-seg { gap: 4px; }
+    .diff-btn { font-size: 13px; gap: 3px; padding: 0 2px; }
+    .diff-btn .diff-pt { font-size: 12.5px; }
+  }
 
   .tb-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 30px; }
   .nav-btn {
@@ -188,7 +197,8 @@
   .nav-btn.sq { padding: 0; width: 32px; }
   .stage-nav { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
   .stage-badge { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 800; min-width: 42px; text-align: center; white-space: nowrap; }
-  .pts-credit-note { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.25; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tb-right { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .score-btn { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
 
   /* 범주 탭 (순수 경마 3범주) */
   .cat-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; flex-shrink: 0; }
@@ -198,7 +208,7 @@
   }
   .cat-tab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-  /* ============ 7×7 낱말판 ============ */
+  /* ============ 낱말판 (초급·중급 7×7 · 고급 8×8 · 프로 9×9) ============ */
   .grid-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .crossword-frame {
     background: var(--paper);
@@ -209,7 +219,7 @@
     --cell: 42px;
   }
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(7, 1fr); background: var(--ink); gap: 1.5px; border: 1.5px solid var(--ink); width: 100%; height: 100%; }
-  .cell { position: relative; display: grid; place-items: center; font-family: var(--font); font-size: calc(var(--cell) * 0.5); font-weight: 800; line-height: 1; }
+  .cell { position: relative; display: grid; place-items: center; font-family: var(--font); font-size: calc(var(--cell) * 0.56); font-weight: 800; line-height: 1; }
   .cell.block { background: var(--block-bg); }
   .cell.white { background: var(--cell-bg); color: var(--ink); cursor: pointer; }
   .cell.white.in-word { background: var(--cell-active); }
@@ -243,14 +253,27 @@
   .clue-step-btns { display: flex; align-items: center; gap: 4px; }
   .mini-btn { height: 26px; padding: 0 8px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
   .clue-body { font-size: 18px; font-weight: 800; line-height: 1.32; word-break: keep-all; min-height: 25px; display: flex; align-items: center; }
-  .seq-status { flex-shrink: 0; min-height: 17px; display: flex; align-items: center; justify-content: center; padding: 0 4px; font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: -0.2px; color: var(--ink); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .seq-status.warn { color: var(--wrong-text); }
-  .seq-status.ok { color: var(--green); }
+  /* 순서 잠금 안내 토스트 — 평소에는 숨김(높이 0) · 잠김·오답 등 순간 안내만 키보드 위에 띄워 낱말판을 가리지 않음 */
+  .seq-anchor { position: relative; height: 0; flex: 0 0 auto; }
+  .seq-status {
+    position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%) translateY(4px);
+    max-width: calc(100% - 16px); z-index: 40; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6px 13px; border-radius: 999px;
+    background: var(--paper); border: 1.5px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,.22);
+    font-size: 12.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.2px; color: var(--ink);
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; visibility: hidden;
+    transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+  }
+  .seq-status.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); transition: opacity .16s ease, transform .16s ease, visibility 0s; }
+  .seq-status.warn { color: var(--wrong-text); border-color: var(--wrong-ring); }
+  .seq-status.ok { color: var(--green); border-color: var(--green); }
 
   /* ============ 천지인 키보드 (큰 터치 영역) ============ */
   .keyboard { background: var(--kbd-bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; flex-shrink: 0; }
   .k-btn {
-    height: clamp(38px, 5.4dvh, 48px);
+    height: clamp(38px, 5.1dvh, 44px);
     border-radius: 9px; border: none; background: var(--key-bg); color: var(--ink); box-shadow: var(--key-shadow);
     font-family: var(--font); font-size: 20px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
@@ -263,11 +286,6 @@
   @media (hover: hover) and (pointer: fine) {
     .pc-hint { display: block; flex-shrink: 0; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
-
-  /* 완성 배너 */
-  .clear-banner { display: none; background: var(--green-bg); color: var(--cell-done-text); border: 1.5px solid var(--green); border-radius: 9px; padding: 5px 10px; font-weight: 800; font-size: 13.5px; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
-  .clear-banner.show { display: flex; }
-  .next-stage-btn { padding: 5px 10px; border-radius: 7px; border: none; background: var(--green); color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
 
   /* 전체 열쇠 (열쇠 목록) 모달 */
   .modal-backdrop { position: fixed; inset: 0; background: var(--backdrop); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
@@ -338,7 +356,7 @@
   .cw-guide .exp-content { padding: 10px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
   .cw-guide .cg-list { margin: 0; padding: 0 0 0 17px; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--ink); word-break: keep-all; }
   .cw-guide .cg-list b { font-weight: 900; }
-  .cw-guide .cg-pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .cw-guide .cg-pts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
   .cw-guide .cg-pts span { text-align: center; padding: 5px 4px; border-radius: 8px; border: 1.5px solid var(--pt-border); background: var(--pt-bg); color: var(--pt-ink); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
   .cw-guide .cg-pts b { font-weight: 900; }
   .cw-guide .cg-note { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.42; word-break: keep-all; }
@@ -365,25 +383,25 @@
   @media (max-width: 350px) {
     .brand-logo { font-size: 18px; }
     .brand-emblem { width: 28px; height: 28px; }
-    .diff-btn { font-size: 13px; }
-    .diff-btn .diff-pt { font-size: 12.5px; }
+    .diff-seg { gap: 3px; }
+    .diff-btn { font-size: 12.5px; gap: 2px; padding: 0 1px; }
+    .diff-btn .diff-pt { font-size: 12px; }
     .cat-tab { font-size: 12.5px; }
-    .pts-credit-note { display: none; }
   }
 
   /* 세로가 짧은 화면(임베드 iframe·작은 노트북)은 조금 더 조밀하게 → 낱말판을 넓게 */
   @media (max-height: 780px) {
-    .app { gap: 4px; padding-top: 4px; }
-    .topbar { gap: 4px; padding-bottom: 4px; }
+    .app { gap: 3px; padding-top: 3px; }
+    .topbar { gap: 3px; padding-bottom: 3px; }
     .diff-btn { height: 36px; }
-    .cat-tab { height: 34px; }
+    .cat-tab { height: 32px; }
     .nav-btn { height: 28px; }
     .nav-btn.sq { width: 30px; }
     .active-clue-box { padding: 5px 9px; }
     .clue-body { font-size: 17px; min-height: 22px; }
-    .seq-status { min-height: 14px; font-size: 11px; }
+    .seq-status { font-size: 11.5px; padding: 5px 10px; }
     .keyboard { padding: 4px; gap: 4px; }
-    .k-btn { height: 38px; font-size: 18px; }
+    .k-btn { height: 36px; font-size: 18px; }
     .k-btn.fn { font-size: 12.5px; }
     .k-btn.hint-key { font-size: 13px; }
     .pc-hint { display: none !important; }
@@ -402,19 +420,22 @@
       <button type="button" class="icon-btn" id="themeBtn" aria-label="다크·라이트 모드 전환" title="다크·라이트 모드 전환">🌙</button>
     </div>
 
-    <div class="diff-seg" id="diffGroup" role="group" aria-label="난이도 선택 · 난이도별 포인트">
-      <button class="diff-btn active" data-diff="1" type="button" aria-pressed="true" title="1단계 · 클리어 시 +50P"><span>1단계</span><span class="diff-pt">+50P</span></button>
-      <button class="diff-btn" data-diff="2" type="button" aria-pressed="false" title="2단계 · 클리어 시 +80P"><span>2단계</span><span class="diff-pt">+80P</span></button>
-      <button class="diff-btn" data-diff="3" type="button" aria-pressed="false" title="3단계 · 클리어 시 +120P"><span>3단계</span><span class="diff-pt">+120P</span></button>
+    <div class="diff-seg" id="diffGroup" role="group" aria-label="난이도 선택 · 초급·중급·고급·프로 4단계 · 난이도별 포인트">
+      <button class="diff-btn active" data-diff="1" type="button" aria-pressed="true" title="초급 · 7×7 · 클리어 시 +40P"><span>초급</span><span class="diff-pt">+40P</span></button>
+      <button class="diff-btn" data-diff="2" type="button" aria-pressed="false" title="중급 · 7×7 · 클리어 시 +60P"><span>중급</span><span class="diff-pt">+60P</span></button>
+      <button class="diff-btn" data-diff="3" type="button" aria-pressed="false" title="고급 · 8×8 · 클리어 시 +80P"><span>고급</span><span class="diff-pt">+80P</span></button>
+      <button class="diff-btn" data-diff="4" type="button" aria-pressed="false" title="프로 · 9×9 · 클리어 시 +120P"><span>프로</span><span class="diff-pt">+120P</span></button>
     </div>
 
     <div class="tb-ctrl">
       <button class="nav-btn" id="openCluesBtn" type="button">📋 열쇠</button>
-      <span class="pts-credit-note" id="ptsCreditNote">포인트 자동 적립은 2단계 연동 예정</span>
-      <div class="stage-nav">
-        <button class="nav-btn sq" id="prevStageBtn" type="button" aria-label="이전 호">◀</button>
-        <span class="stage-badge" id="stageLabel">제1호</span>
-        <button class="nav-btn sq" id="nextStageBtn" type="button" aria-label="다음 호">▶</button>
+      <div class="tb-right">
+        <button class="nav-btn score-btn" id="scoreBtn" type="button" title="현재 점수 보기">🏆 점수</button>
+        <div class="stage-nav">
+          <button class="nav-btn sq" id="prevStageBtn" type="button" aria-label="이전 호">◀</button>
+          <span class="stage-badge" id="stageLabel">제1호</span>
+          <button class="nav-btn sq" id="nextStageBtn" type="button" aria-label="다음 호">▶</button>
+        </div>
       </div>
     </div>
   </header>
@@ -424,14 +445,6 @@
     <button class="cat-tab" data-cat="horse" type="button">🐎 주로·마필</button>
     <button class="cat-tab" data-cat="race" type="button">🏁 경주·용어</button>
   </nav>
-
-  <div class="clear-banner" id="clearBanner">
-    <span>🎉 이번 호 퍼즐 완성!</span>
-    <div style="display:flex;gap:6px;">
-      <button class="next-stage-btn" id="bannerScoreBtn" style="background:var(--accent);" type="button">🏆 점수 보기</button>
-      <button class="next-stage-btn" id="bannerNextBtn" type="button">다음 호 ➔</button>
-    </div>
-  </div>
 
   <div class="grid-wrap">
     <div class="crossword-frame">
@@ -463,6 +476,7 @@
       <div class="exp-body" id="expCwHow" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
         <ol class="cg-list">
           <li>낱말판의 <b>흰 칸</b>을 누르거나 위 <b>범주 탭</b>(배팅·승식 / 주로·마필 / 경주·용어)에서 열쇠를 골라요.</li>
+          <li>난이도는 위 버튼에서 <b>초급·중급·고급·프로</b> 4단계 — 초급·중급 <b>7×7</b> · 고급 <b>8×8</b> · 프로 <b>9×9</b>, 높을수록 낱말이 많고 제한 시간이 짧아요.</li>
           <li><b>한 글자씩 순서대로!</b> 맞는 글자만 잠기고 다음 칸으로 넘어가요.</li>
           <li>틀린 글자는 <b>오답 시 이동 잠금</b> — 같은 칸에서 다시 골라요.</li>
           <li>막히면 <b>💡 힌트</b>(PC는 <b>Shift</b>) — 힌트 1회당 완성 점수에서 <b>15점</b> 차감!</li>
@@ -475,13 +489,13 @@
     <div class="exp-card cw-guide" id="cwPtsGuide">
       <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expCwPts"><span class="exp-title">💎 포인트 안내</span><span class="exp-toggle">▸ 펴기</span></button></h3>
       <div class="exp-body" id="expCwPts" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
-        <div class="cg-pts"><span><b>1단계</b> +50P</span><span><b>2단계</b> +80P</span><span><b>3단계</b> +120P</span></div>
-        <p class="cg-note">⏱ <b>20초 이상</b> 정상 클리어 시 지급 · 하루 최대 <b>300P</b> · 제한 시간 안에 끝내야 지급<br>힌트로 차감된 점수는 반영 · 포인트 자동 적립은 2단계 연동 예정</p>
+        <div class="cg-pts"><span><b>초급</b> +40P</span><span><b>중급</b> +60P</span><span><b>고급</b> +80P</span><span><b>프로</b> +120P</span></div>
+        <p class="cg-note">⏱ <b>20초 이상</b> 정상 클리어 시 지급 · 하루 최대 <b>300P</b> · 제한 시간 안에 끝내야 지급<br>힌트로 차감된 점수는 반영 · 포인트 자동 적립은 추후 연동 예정</p>
       </div></div></div>
     </div>
   </div>
 
-  <div class="seq-status" id="seqStatus" role="status" aria-live="polite">한 글자씩 순서대로! 맞는 글자만 잠기고 다음 칸으로 넘어가요</div>
+  <div class="seq-anchor"><div class="seq-status" id="seqStatus" role="status" aria-live="polite"></div></div>
 
   <div class="keyboard" id="keyboardEl"></div>
   <div class="pc-hint" id="pcHint" aria-hidden="true">PC: 칸 클릭 후 한글/영문 키보드 입력 · ←→↑↓ 이동 · Backspace 지우기 · Shift 힌트</div>
@@ -505,10 +519,10 @@
     <div class="result-badge" id="resultBadge">퍼즐 완성!</div>
     <div class="result-score" id="resultScore">100<span>점</span></div>
     <div class="result-points">
-      <span class="rp-label" id="resPointLabel">1단계 정상 클리어 보상</span>
-      <span class="rp-value" id="resPointValue">+50P</span>
+      <span class="rp-label" id="resPointLabel">초급 정상 클리어 보상</span>
+      <span class="rp-value" id="resPointValue">+40P</span>
     </div>
-    <div class="result-point-note" id="resPointNote">자동 적립은 2단계 연동 예정 · 하루 최대 300P</div>
+    <div class="result-point-note" id="resPointNote">자동 적립은 추후 연동 예정 · 하루 최대 300P</div>
     <div class="result-breakdown">
       <div class="rb-row"><span>기본 획득 점수</span><span id="resBaseScore">100점</span></div>
       <div class="rb-row deduct"><span>힌트 사용 차감 (<span id="resHintCount">0</span>회 × 15점)</span><span id="resHintDeduct">-0점</span></div>
@@ -526,11 +540,18 @@
 
 <script>
 (() => {
-  // ---- 레드겜 포인트 보상 (1단계 +50P · 2단계 +80P · 3단계 +120P) ----
-  const DIFF_POINTS = { 1: 50, 2: 80, 3: 120 };
+  // ---- 레드겜 포인트 보상 (초급 +40P · 중급 +60P · 고급 +80P · 프로 +120P — 합계 300P = 하루 최대) ----
+  const TIERS = {
+    1: { name: "초급", grid: 7, minWords: 6, maxWords: 9, secPerCell: 8.0, minSec: 60, points: 40 },
+    2: { name: "중급", grid: 7, minWords: 8, maxWords: 10, secPerCell: 6.0, minSec: 50, points: 60 },
+    3: { name: "고급", grid: 8, minWords: 10, maxWords: 12, secPerCell: 4.6, minSec: 40, points: 80 },
+    4: { name: "프로", grid: 9, minWords: 12, maxWords: 15, secPerCell: 3.8, minSec: 30, points: 120 }
+  };
+  const DIFF_POINTS = { 1: 40, 2: 60, 3: 80, 4: 120 };
+  const tierOf = (d) => TIERS[d] || TIERS[1];
   const POINT_MIN_SEC = 20;
   const POINT_DAILY_MAX = 300;
-  // ---- 1단계 고정 호 (7×7 경마 낱말퍼즐 프리셋) ----
+  // ---- 초급 고정 호 (7×7 경마 낱말퍼즐 프리셋) ----
   const CATEGORIES = {
     bet: [
       {
@@ -814,7 +835,7 @@
   let pcComp = { cho: "", jung: "", jong: "" };
   function pcResetComp() { pcComp = { cho: "", jung: "", jong: "" }; }
 
-  const SIZE = 7;
+  let SIZE = 7;
   const gridEl = document.getElementById("gridEl");
   const stageLabel = document.getElementById("stageLabel");
   const activeTag = document.getElementById("activeTag");
@@ -823,7 +844,6 @@
   const keyboardEl = document.getElementById("keyboardEl");
   const acrossList = document.getElementById("acrossList");
   const downList = document.getElementById("downList");
-  const clearBanner = document.getElementById("clearBanner");
   const clueModal = document.getElementById("clueModal");
   const catTabs = document.getElementById("catTabs");
   const resultModal = document.getElementById("resultModal");
@@ -845,10 +865,10 @@
     if (!frameEl || !gridWrapEl) return;
     const cw = gridWrapEl.clientWidth, ch = gridWrapEl.clientHeight;
     if (cw <= 0 || ch <= 0) return;
-    const size = Math.max(150, Math.floor(Math.min(cw, ch, 384, Math.round(window.innerHeight * 0.46))));
+    const size = Math.max(150, Math.floor(Math.min(cw, ch, 540, Math.round(window.innerHeight * 0.62))));
     frameEl.style.width = size + "px";
     frameEl.style.height = size + "px";
-    frameEl.style.setProperty("--cell", (size / 7) + "px");
+    frameEl.style.setProperty("--cell", (size / SIZE) + "px");
   }
   window.addEventListener("resize", () => setTimeout(fitGrid, 30));
 
@@ -898,8 +918,10 @@
 
   let currentCat = localStorage.getItem("rg_cat") || "bet";
   let currentDiff = Number(localStorage.getItem("rg_diff") || "1");
-  if (![1, 2, 3].includes(currentDiff)) currentDiff = 1;
-  const diffSuffix = () => (currentDiff === 1 ? "" : `_d${currentDiff}`);
+  if (![1, 2, 3, 4].includes(currentDiff)) currentDiff = 1;
+  SIZE = tierOf(currentDiff).grid;
+  // 저장 키 버전: 중급·고급·프로는 4단계 개편(_t2·_t3·_t4) 기준으로 새 판을 만든다
+  const diffSuffix = () => (currentDiff === 1 ? "" : `_t${currentDiff}`);
   if (!CATEGORIES[currentCat]) currentCat = "bet";
   let stageIdx = Number(localStorage.getItem(`rg_stage_${currentCat}`) || "0");
   let boardData = [];
@@ -910,7 +932,7 @@
   let flashCellKey = "";
   let flashTimer = null;
   // ===== 순서대로 풀기(오답 시 이동 잠금) 상태 =====
-  const SEQ_MSG_DEFAULT = "한 글자씩 순서대로! 맞는 글자만 잠기고 다음 칸으로 넘어가요";
+  const SEQ_MSG_DEFAULT = "";
   const SEQ_MSG_WRONG = "다시 입력하거나 💡 힌트를 눌러 보세요";
   const SEQ_MSG_BLOCK = "현재 칸을 먼저 맞히거나 💡 힌트를 사용하세요.";
   const SEQ_MSG_OK = "정답! 다음 칸으로 ▶";
@@ -1443,8 +1465,10 @@
     } catch (e) {}
 
     const pool = WORD_POOLS[cat] || WORD_POOLS.bet;
-    const minWords = cat === "idiom" ? (currentDiff >= 2 ? 5 : 4) : (currentDiff === 3 ? 8 : currentDiff === 2 ? 7 : 6);
-    const maxWords = cat === "idiom" ? (currentDiff === 3 ? 7 : 6) : (currentDiff === 3 ? 11 : 10);
+    const tier = tierOf(currentDiff);
+    const N = tier.grid;
+    const minWords = tier.minWords;
+    const maxWords = tier.maxWords;
 
     let seenSet = getSeenWords(cat);
     let freshPool = pool.filter(w => !seenSet.has(w.word));
@@ -1462,13 +1486,13 @@
     const maxUsedAllowed = Math.max(1, Math.floor(maxWords * 0.2)); // 기출 최대 20%
     let bestWords = null;
 
-    const runAttempts = (fPool, uPool, seedTag) => {
+    const runAttempts = (fPool, uPool, seedTag, allowIsland) => {
     let best = null;
     for (let attempt = 0; attempt < 120; attempt++) {
       const rng = seededRandom(hashStr(`${cat}:${idx}:${seedTag}:${attempt}:${Date.now() % 100000}`));
       const shuffleWeighted = (arr) => {
-        const minLong = currentDiff === 3 ? 3 : 3;
-        const longs = arr.filter(w => [...w.word].length >= minLong).sort((a, b) => currentDiff === 3 ? ([...b.word].length - [...a.word].length || rng() - 0.5) : (rng() - 0.5));
+        const minLong = 3;
+        const longs = arr.filter(w => [...w.word].length >= minLong).sort((a, b) => currentDiff >= 3 ? ([...b.word].length - [...a.word].length || rng() - 0.5) : (rng() - 0.5));
         const shorts = arr.filter(w => [...w.word].length < minLong).sort(() => rng() - 0.5);
         const out = [];
         let li = 0, si = 0;
@@ -1485,15 +1509,15 @@
       // 새 문제(80%+)를 우선 배치하고, 기출 문제는 최대 20%까지만 섞음
       const shuffled = [...freshShuffled, ...usedShuffled.slice(0, maxUsedAllowed)];
 
-      const grid = Array.from({ length: 7 }, () => Array(7).fill(""));
-      const gdir = Array.from({ length: 7 }, () => Array(7).fill(""));
+      const grid = Array.from({ length: N }, () => Array(N).fill(""));
+      const gdir = Array.from({ length: N }, () => Array(N).fill(""));
       const placed = [];
 
       const first = freshShuffled[0] || shuffled[0];
       const fLen = [...first.word].length;
       const fDir = rng() < 0.5 ? "across" : "down";
-      const fr = fDir === "across" ? Math.floor(rng() * 5) + 1 : Math.floor(rng() * Math.max(1, 7 - fLen));
-      const fc = fDir === "across" ? Math.floor(rng() * Math.max(1, 7 - fLen)) : Math.floor(rng() * 5) + 1;
+      const fr = fDir === "across" ? Math.floor(rng() * Math.max(1, N - 2)) + 1 : Math.floor(rng() * Math.max(1, N - fLen));
+      const fc = fDir === "across" ? Math.floor(rng() * Math.max(1, N - fLen)) : Math.floor(rng() * Math.max(1, N - 2)) + 1;
       const fChars = [...first.word];
       fChars.forEach((ch, i) => {
         const gr0 = fDir === "across" ? fr : fr + i;
@@ -1517,19 +1541,20 @@
           let foundSpot = null;
 
           const candidates = [];
-          for (let r = 0; r < 7; r++) {
-            for (let c = 0; c < 7; c++) {
+          const islandCands = [];
+          for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
               for (const dir of ["across", "down"]) {
                 const er = dir === "across" ? r : r + len - 1;
                 const ec = dir === "across" ? c + len - 1 : c;
-                if (er >= 7 || ec >= 7) continue;
+                if (er >= N || ec >= N) continue;
 
                 const br = dir === "across" ? r : r - 1;
                 const bc = dir === "across" ? c - 1 : c;
                 if (br >= 0 && bc >= 0 && grid[br][bc]) continue;
                 const ar = dir === "across" ? r : er + 1;
                 const ac = dir === "across" ? ec + 1 : c;
-                if (ar < 7 && ac < 7 && grid[ar][ac]) continue;
+                if (ar < N && ac < N && grid[ar][ac]) continue;
 
                 let hits = 0;
                 let ok = true;
@@ -1542,20 +1567,23 @@
                     hits++;
                   } else {
                     if (dir === "across") {
-                      if ((rr > 0 && grid[rr - 1][cc]) || (rr < 6 && grid[rr + 1][cc])) { ok = false; break; }
+                      if ((rr > 0 && grid[rr - 1][cc]) || (rr < N - 1 && grid[rr + 1][cc])) { ok = false; break; }
                     } else {
-                      if ((cc > 0 && grid[rr][cc - 1]) || (cc < 6 && grid[rr][cc + 1])) { ok = false; break; }
+                      if ((cc > 0 && grid[rr][cc - 1]) || (cc < N - 1 && grid[rr][cc + 1])) { ok = false; break; }
                     }
                   }
                 }
-                if (ok && hits >= 1 && hits < len) {
-                  candidates.push({ r, c, dir });
+                if (ok && hits < len) {
+                  if (hits >= 1) candidates.push({ r, c, dir });
+                  else if (allowIsland) islandCands.push({ r, c, dir });
                 }
               }
             }
           }
-          if (candidates.length > 0) {
-            foundSpot = candidates[Math.floor(rng() * candidates.length)];
+          // 교차 자리가 없으면(허용한 경우) 다른 낱말과 떨어진 자리도 새 낱말 칸으로 쓴다
+          const spots = candidates.length > 0 ? candidates : islandCands;
+          if (spots.length > 0) {
+            foundSpot = spots[Math.floor(rng() * spots.length)];
             chars.forEach((ch, i) => {
               const gr1 = foundSpot.dir === "across" ? foundSpot.r : foundSpot.r + i;
               const gc1 = foundSpot.dir === "across" ? foundSpot.c + i : foundSpot.c;
@@ -1575,15 +1603,15 @@
     }
     return best;
     };
-    bestWords = runAttempts(freshPool, usedPool, "a");
+    bestWords = runAttempts(freshPool, usedPool, "a", false);
     if (bestWords && bestWords.length < minWords) {
-      // 단어가 적게 채워졌으면 기출 제한을 풀고(직전 호 단어만 제외) 한 번 더 시도
+      // 단어가 적게 채워졌으면 기출 제한을 풀고(직전 호 단어만 제외), 교차가 안 되는 자리도 허용해 다시 시도
       const prevSt2 = stageCache[`${cat}${dTag}_${idx - 1}`];
       const keep2 = new Set(prevSt2 ? prevSt2.words.map(w => w.word) : []);
       seenSet = keep2;
       const wideFresh = pool.filter(w => !seenSet.has(w.word));
       const wideUsed = pool.filter(w => seenSet.has(w.word));
-      const retryBest = runAttempts(wideFresh, wideUsed, "b");
+      const retryBest = runAttempts(wideFresh, wideUsed, "b", true);
       if (retryBest && retryBest.length > bestWords.length) bestWords = retryBest;
     }
 
@@ -1647,13 +1675,18 @@
   // ===== 순서대로 풀기: 오답 칸에 갇히게 하는 공용 도우미 =====
   function setSeqStatus(text, kind, holdMs) {
     if (!seqStatusEl) return;
-    seqStatusEl.textContent = text;
-    seqStatusEl.className = "seq-status" + (kind ? " " + kind : "");
     clearTimeout(seqStatusTimer);
+    if (!text) {
+      seqStatusEl.textContent = "";
+      seqStatusEl.className = "seq-status";
+      return;
+    }
+    seqStatusEl.textContent = text;
+    seqStatusEl.className = "seq-status show" + (kind ? " " + kind : "");
     if (holdMs > 0) {
       seqStatusTimer = setTimeout(() => {
         if (!seqStatusEl) return;
-        seqStatusEl.textContent = SEQ_MSG_DEFAULT;
+        seqStatusEl.textContent = "";
         seqStatusEl.className = "seq-status";
       }, holdMs);
     }
@@ -1794,19 +1827,27 @@
     }, 1000);
   }
 
-  function showResultPopup(byTimeout = false) {
-    stopTimer();
-    Sound.calm();
+  let resultPeekMode = false;
+
+  function showResultPopup(byTimeout = false, opts = {}) {
+    const peek = !!(opts && opts.peek);
+    resultPeekMode = peek;
+    if (!peek) { stopTimer(); Sound.calm(); }
     const stage = getStage(currentCat, stageIdx);
     const solvedWords = stage.words.filter(isWordSolved).length;
+    const allSolved = solvedWords === stage.words.length;
     const baseScore = Math.round((solvedWords / stage.words.length) * 100);
     const deduct = hintCount * 15;
     const finalScore = Math.max(0, baseScore - deduct);
+    const rewardP = DIFF_POINTS[currentDiff] || 0;
+    const tierName = tierOf(currentDiff).name;
     let pool = MSGS_HIGH;
     let badge = "🏆 명품 클리어!";
     if (byTimeout) {
       pool = MSGS_TIMEOUT;
       badge = "⏰ 시간 종료!";
+    } else if (peek) {
+      badge = "📊 현재 점수";
     } else if (finalScore < 60) {
       pool = MSGS_LOW;
       badge = "😅 힌트 과다 사용!";
@@ -1814,29 +1855,33 @@
       pool = MSGS_MID;
       badge = "👏 수고하셨어요!";
     }
-    const msg = pool[Math.floor(Math.random() * pool.length)];
+    const msg = peek
+      ? (allSolved ? "퍼즐 완성! 결과를 확인하고 다음 호로 넘어가 보세요." : `지금까지 ${solvedWords}/${stage.words.length} 낱말 · 모두 완성하면 ${tierName} 보상 +${rewardP}P!`)
+      : pool[Math.floor(Math.random() * pool.length)];
     resultBadge.textContent = badge;
     resultScore.innerHTML = `${finalScore}<span>점</span>`;
     resBaseScore.textContent = `${baseScore}점 (${solvedWords}/${stage.words.length})`;
     resHintCount.textContent = String(hintCount);
     resHintDeduct.textContent = `-${deduct}점`;
     resultMsg.textContent = msg;
-    // 레드겜 포인트 보상 안내 (1단계 +50P · 2단계 +80P · 3단계 +120P · 20초 이상 정상 클리어)
+    // 레드겜 포인트 보상 안내 (초급 +40P · 중급 +60P · 고급 +80P · 프로 +120P · 20초 이상 정상 클리어)
     const elapsedSec = Math.max(0, totalTimeSec - remainingSec);
-    const rewardP = DIFF_POINTS[currentDiff] || 0;
-    if (postedRoundToken !== roundToken) {
+    if (!peek && postedRoundToken !== roundToken) {
       postedRoundToken = roundToken;
-      postRgScore(finalScore, (!byTimeout && elapsedSec >= POINT_MIN_SEC) ? rewardP : 0);
+      postRgScore(finalScore, (!byTimeout && allSolved && elapsedSec >= POINT_MIN_SEC) ? rewardP : 0);
     }
-    let pLabel = `${currentDiff}단계 정상 클리어 보상`;
+    let pLabel = `${tierName} 정상 클리어 보상`;
     let pValue = `+${rewardP}P`;
-    let pNote = "자동 적립은 2단계 연동 예정 · 하루 최대 300P";
-    if (byTimeout) {
+    let pNote = "자동 적립은 추후 연동 예정 · 하루 최대 300P";
+    if (peek && !allSolved) {
+      pLabel = `${tierName} 완성 보상`;
+      pNote = "모두 완성하면 지급 · 20초 이상 정상 클리어 시";
+    } else if (byTimeout) {
       pLabel = "시간 종료";
       pValue = "+0P";
       pNote = "제한 시간 안에 끝내야 포인트가 지급됩니다";
     } else if (elapsedSec < POINT_MIN_SEC) {
-      pLabel = `${currentDiff}단계 클리어`;
+      pLabel = `${tierName} 클리어`;
       pValue = "+0P";
       pNote = `${POINT_MIN_SEC}초 이상 걸려야 포인트가 지급됩니다`;
     }
@@ -1846,6 +1891,13 @@
     if (rpLabelEl) rpLabelEl.textContent = pLabel;
     if (rpValueEl) { rpValueEl.textContent = pValue; rpValueEl.classList.toggle("zero", pValue === "+0P"); }
     if (rpNoteEl) rpNoteEl.textContent = pNote;
+    const resRetryBtnEl = document.getElementById("resRetryBtn");
+    if (resRetryBtnEl) resRetryBtnEl.style.display = (peek && !allSolved) ? "none" : "";
+    const resNextBtnEl = document.getElementById("resNextBtn");
+    if (resNextBtnEl) {
+      resNextBtnEl.textContent = (peek && !allSolved) ? "계속 풀기" : "다음 호 풀기 ➔";
+      resNextBtnEl.style.gridColumn = (peek && !allSolved) ? "1 / -1" : "";
+    }
     resultModal.classList.add("open");
   }
 
@@ -2148,6 +2200,7 @@
   function loadStage(idx) {
     stageIdx = Math.max(0, idx);
     localStorage.setItem(`rg_stage_${currentCat}`, String(stageIdx));
+    SIZE = tierOf(currentDiff).grid;
     const stage = getStage(currentCat, stageIdx);
     boardData = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
 
@@ -2174,6 +2227,7 @@
     prevSolvedSet = new Set(stage.words.filter(isWordSolved).map(wordKey));
     hintCount = Number(localStorage.getItem(`rg_hints_${currentCat}${diffSuffix()}_${stageIdx}`) || "0");
     resultModal.classList.remove("open");
+    resultPeekMode = false;
     activeWord = stage.words.find(w => !isWordSolved(w)) || stage.words[0];
     const firstEditable = getWordCells(activeWord).find(p => !isCellLocked(p.r, p.c)) || { r: activeWord.r, c: activeWord.c };
     cursor = firstEditable;
@@ -2182,8 +2236,9 @@
     setSeqStatus(SEQ_MSG_DEFAULT, "", 0);
     let whiteCount = 0;
     for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) if (boardData[r][c]) whiteCount++;
-    const secPerCell = currentDiff === 3 ? 4.0 : currentDiff === 2 ? 5.5 : 7.5;
-    const minSec = currentDiff === 3 ? 35 : currentDiff === 2 ? 45 : 60;
+    const tierNow = tierOf(currentDiff);
+    const secPerCell = tierNow.secPerCell;
+    const minSec = tierNow.minSec;
     totalTimeSec = Math.max(minSec, Math.round(whiteCount * secPerCell));
     remainingSec = totalTimeSec;
     isTimeOver = false;
@@ -2966,6 +3021,8 @@
   function render() {
     const stage = getStage(currentCat, stageIdx);
     stageLabel.textContent = `제${stageIdx + 1}호`;
+    gridEl.style.gridTemplateColumns = `repeat(${SIZE}, 1fr)`;
+    gridEl.style.gridTemplateRows = `repeat(${SIZE}, 1fr)`;
 
     catTabs.querySelectorAll(".cat-tab").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.cat === currentCat);
@@ -2982,7 +3039,6 @@
     });
 
     progressEl.textContent = `${solvedCount}/${stage.words.length}`;
-    clearBanner.classList.toggle("show", solvedCount === stage.words.length);
 
     gridEl.innerHTML = "";
     for (let r = 0; r < SIZE; r++) {
@@ -3062,8 +3118,10 @@
   });
   document.getElementById("prevStageBtn").addEventListener("click", () => loadStage(stageIdx - 1));
   document.getElementById("nextStageBtn").addEventListener("click", () => loadStage(stageIdx + 1));
-  document.getElementById("bannerScoreBtn").addEventListener("click", () => showResultPopup(false));
-  document.getElementById("bannerNextBtn").addEventListener("click", () => loadStage(stageIdx + 1));
+  document.getElementById("scoreBtn").addEventListener("click", () => {
+    if (resultModal.classList.contains("open")) return;
+    showResultPopup(false, { peek: true });
+  });
   document.getElementById("openCluesBtn").addEventListener("click", () => clueModal.classList.add("open"));
   document.getElementById("closeCluesBtn").addEventListener("click", () => clueModal.classList.remove("open"));
   clueModal.addEventListener("click", (e) => {
@@ -3071,11 +3129,18 @@
   });
 
   document.getElementById("resRetryBtn").addEventListener("click", () => {
+    resultPeekMode = false;
     localStorage.removeItem(`rg_board_${currentCat}${diffSuffix()}_${stageIdx}`);
     localStorage.removeItem(`rg_hints_${currentCat}${diffSuffix()}_${stageIdx}`);
     loadStage(stageIdx);
   });
-  document.getElementById("resNextBtn").addEventListener("click", () => loadStage(stageIdx + 1));
+  document.getElementById("resNextBtn").addEventListener("click", () => {
+    if (resultPeekMode) {
+      const stageNow = getStage(currentCat, stageIdx);
+      if (!stageNow.words.every(isWordSolved)) { resultModal.classList.remove("open"); resultPeekMode = false; return; }
+    }
+    loadStage(stageIdx + 1);
+  });
   document.getElementById("resQuitBtn").addEventListener("click", () => {
     resultModal.classList.remove("open");
     stopTimer();
@@ -3089,7 +3154,7 @@
     }
   });
   resultModal.addEventListener("click", (e) => {
-    if (e.target === resultModal) resultModal.classList.remove("open");
+    if (e.target === resultModal) { resultModal.classList.remove("open"); resultPeekMode = false; }
   });
 
   function syncDiffButtons() {
@@ -3123,7 +3188,7 @@
     },
     getRemaining: () => remainingSec,
     getTotal: () => totalTimeSec,
-    getState: () => ({ remainingSec, totalTimeSec, isTimeOver, stageIdx, currentCat, currentDiff })
+    getState: () => ({ remainingSec, totalTimeSec, isTimeOver, stageIdx, currentCat, currentDiff, tier: tierOf(currentDiff).name, grid: SIZE, points: DIFF_POINTS[currentDiff] || 0 })
   };
 
   buildCheonjiinKeyboard();
