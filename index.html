@@ -8859,6 +8859,12 @@ body.sk-lock{overflow:hidden}
             <h3>현장 T-10 빠른 체크 (수동 보정 입력)</h3>
             <span class="ab-sec-sub">현장 직원이 휴대폰에서 발주 10분 전 사람만 볼 수 있는 신호를 입력합니다</span>
           </div>
+          <!-- 🔀 현장 T-10 체크 3탭 (📷 촬영·업로드 | ⏱ 판독·최종 픽 | 📝 수동 체크) — 2026-12-27 · 내용·컨트롤은 그대로 두고 보이기만 전환 -->
+          <div class="ab-t10-tabsw" id="abT10TabSw" role="tablist" aria-label="현장 T-10 체크 화면 전환">
+            <button type="button" class="ab-t10-tab active" id="abT10TabCapture" role="tab" aria-selected="true" aria-controls="abT10Top5Panel ab4sPanel" onclick="aibT10SetTab('capture')">📷 촬영·업로드</button>
+            <button type="button" class="ab-t10-tab" id="abT10TabPick" role="tab" aria-selected="false" aria-controls="abT10PipelinePanel" onclick="aibT10SetTab('pick')">⏱ 판독·최종 픽</button>
+            <button type="button" class="ab-t10-tab" id="abT10TabManual" role="tab" aria-selected="false" aria-controls="abQcFormPanel" onclick="aibT10SetTab('manual')">📝 수동 체크</button>
+          </div>
           <!-- 🎥 예시장 촬영 대상 (총 5마리) — 핵심 4경주마다 픽 1~3순위 + 예비 4~5순위를 한눈에 (로컬 미리보기 신규) -->
           <div class="panel ab-t5-panel" id="abT10Top5Panel">
             <div class="panel-head">
@@ -17006,6 +17012,35 @@ function aibT10Top5Pick(key){
   var f = aibEl('ab4sPanel') || aibEl('abQcFormPanel');
   if(f && f.scrollIntoView){ try{ f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
 }
+/* ---------- 🔀 현장 T-10 체크 3탭 (📷 촬영·업로드 | ⏱ 판독·최종 픽 | 📝 수동 체크) — 2026-12-27 ----------
+   DOM·내용·핸들러는 100% 그대로 두고 hidden 속성으로 보이기만 전환한다.
+   · 📷 촬영·업로드 (기본) : #abT10Top5Panel + #ab4sPanel
+   · ⏱ 판독·최종 픽       : #abT10PipelinePanel (안에 #abOcrPanel 포함)
+   · 📝 수동 체크          : #abQcFormPanel
+   숨긴 탭도 DOM에 그대로 살아 있어 OCR·원격 셔터(rcBar)·실시간 갱신이 계속 돈다. */
+var AIB_T10_TAB_PANELS = { capture: ['abT10Top5Panel', 'ab4sPanel'], pick: ['abT10PipelinePanel'], manual: ['abQcFormPanel'] };
+var AIB_T10_TAB_BTNS = { capture: 'abT10TabCapture', pick: 'abT10TabPick', manual: 'abT10TabManual' };
+var AIB_T10_TAB_ALL = ['abT10Top5Panel', 'ab4sPanel', 'abT10PipelinePanel', 'abQcFormPanel'];
+function aibT10TabNorm(tab){ return (tab === 'pick' || tab === 'manual') ? tab : 'capture'; }
+function aibT10ApplyTab(){
+  var tab = aibT10TabNorm(AIB.t10tab);
+  AIB.t10tab = tab;
+  AIB_T10_TAB_ALL.forEach(function(id){
+    var el = document.getElementById(id); if(!el) return;
+    if(AIB_T10_TAB_PANELS[tab].indexOf(id) >= 0) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+  });
+  Object.keys(AIB_T10_TAB_BTNS).forEach(function(k){
+    var b = document.getElementById(AIB_T10_TAB_BTNS[k]); if(!b) return;
+    var on = (k === tab);
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  var sec = document.getElementById('aisec-t10'); if(sec) sec.setAttribute('data-t10tab', tab);
+  return tab;
+}
+function aibT10SetTab(tab){ AIB.t10tab = aibT10TabNorm(tab); return aibT10ApplyTab(); }
+AIB.t10tab = 'capture';
+aibT10ApplyTab();
 /* ----- ⑩ T-10 → 1~2초 재계산 → T-8 최종 픽 (5마리 현장 체크 · recalc-final-pick) -----
    · recalc-final-pick Edge Function 과 같은 규칙(rules.js): 하드 H1~H10 · 100점 · 최대 2두 교체.
    · 저장 후 sb.functions.invoke('recalc-final-pick') → final_pick_at_t8 를 받아 요약 박스에 표시.
@@ -25217,6 +25252,19 @@ body.ab-cam-lock{overflow:hidden}
   .ab4s-save-btn{width:100%;min-height:46px;font-size:16px;padding:10px 14px}
 }
 @media (prefers-reduced-motion:reduce){.ab4s-slot,.ab4s-thumb{transition:none}}
+/* 🔀 2026-12-27 현장 T-10 체크 3탭 (📷 촬영·업로드 | ⏱ 판독·최종 픽 | 📝 수동 체크) — DOM·내용은 그대로 두고 보이기만 전환 */
+#aisec-t10 > .panel[hidden]{display:none!important}
+.ab-t10-tabsw{display:inline-flex;align-items:center;padding:3px;gap:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);flex:0 0 auto;max-width:100%;margin:0 0 12px}
+[data-theme="light"] .ab-t10-tabsw{background:#F1F5F9}
+.ab-t10-tabsw .ab-t10-tab{border:none;background:transparent;color:var(--muted);padding:7px 13px;border-radius:8px;font-family:inherit;font-size:15px;font-weight:900;line-height:1.2;cursor:pointer;white-space:nowrap;min-height:38px;transition:all .15s ease}
+.ab-t10-tabsw .ab-t10-tab:hover{color:var(--text)}
+.ab-t10-tabsw .ab-t10-tab:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.ab-t10-tabsw .ab-t10-tab.active{background:linear-gradient(135deg,#E11D48,#BE123C);color:#fff;box-shadow:0 4px 12px rgba(225,29,72,.3)}
+@media (max-width:640px){
+  .ab-t10-tabsw{display:flex;width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}
+  .ab-t10-tabsw::-webkit-scrollbar{display:none}
+  .ab-t10-tabsw .ab-t10-tab{flex:1 1 auto;min-width:0;padding:7px 6px;font-size:13px;text-align:center}
+}
 </style>
 <script id="redma4SlotScript">
 /* ============================================================
