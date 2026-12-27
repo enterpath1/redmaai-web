@@ -5230,6 +5230,15 @@ body::before{
   #atab-12 .jra-sec-tools{width:100%}
   #atab-12 .jra-sec-tools .jra-quick-btn{flex:1 1 auto;justify-content:center}
 }
+/* 2026-12-28 — 08 경기장 관리: 일본 공식 25개 구장 주최 분류 3그룹 (JRA 10 · NAR 14 · 반에이 1) */
+#atab-12 .jra-track-groups{display:flex;flex-direction:column;gap:18px;margin:0 0 14px}
+#atab-12 .jra-track-group{display:block}
+#atab-12 .jra-track-group-head{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:15.5px;font-weight:900;color:var(--strong);letter-spacing:-.01em;line-height:1.35}
+#atab-12 .jra-track-group-head::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,#F7C455,#D91E26)}
+#atab-12 .jra-track-group .jra-track-grid{margin:0}
+@media (max-width:900px){
+  #atab-12 .jra-track-group-head{font-size:14.5px}
+}
 </style>
 
 <script>
@@ -8366,7 +8375,7 @@ body.sk-lock{overflow:hidden}
         <div class="a-head">
           <div>
             <h2>⑧ 🇯🇵 JRA 경주 관리</h2>
-            <p>일본 12개 구장의 JRA 경주와 추천 마번·공개 상태를 구장별로 관리합니다. 02 픽 관리의 JRA AI와 같은 <b>redma_races · redma_race_picks</b>를 그대로 씁니다.</p>
+            <p>일본 25개 구장의 JRA 경주와 추천 마번·공개 상태를 구장별로 관리합니다. 02 픽 관리의 JRA AI와 같은 <b>redma_races · redma_race_picks</b>를 그대로 씁니다.</p>
           </div>
           <div class="a-head-actions">
             <button type="button" class="btn btn-primary btn-sm" onclick="jraAddRace()">＋ 새 JRA 경주 추가</button>
@@ -8378,7 +8387,7 @@ body.sk-lock{overflow:hidden}
           <div class="kpi"><div class="k-label">총 JRA 경주</div><div class="k-val" id="jraKpiTotal">0<small>경주</small></div><div class="k-sub" id="jraKpiTotalSub">DB 등록 JRA 경주 없음</div></div>
           <div class="kpi k-teal"><div class="k-label">공개 · 진행 중</div><div class="k-val" id="jraKpiOpen">0<small>경주</small></div><div class="k-sub">공개 설정 · 무료 체험 · 진행 중</div></div>
           <div class="kpi k-gold"><div class="k-label">종료 확정</div><div class="k-val" id="jraKpiDone">0<small>경주</small></div><div class="k-sub">상태 확정 경주</div></div>
-          <div class="kpi"><div class="k-label">등록된 JRA 구장</div><div class="k-val" id="jraKpiTracks">0<small>/ 12 구장</small></div><div class="k-sub">경주가 등록된 구장 수</div></div>
+          <div class="kpi"><div class="k-label">등록된 JRA 구장</div><div class="k-val" id="jraKpiTracks">0<small>/ 25 구장</small></div><div class="k-sub">경주가 등록된 구장 수</div></div>
         </div>
 
         <!-- ⑧-1 교차 경주 관리 -->
@@ -8393,12 +8402,12 @@ body.sk-lock{overflow:hidden}
           <div class="jra-sec-head">
             <h3 class="jra-sec-title">경기장 관리</h3>
             <div class="jra-sec-tools">
-              <span class="badge b-gray" id="jraTrackSelBadge">선택됨 12 / 12개 구장</span>
+              <span class="badge b-gray" id="jraTrackSelBadge">선택됨 25 / 25개 구장</span>
               <button type="button" class="jra-quick-btn jra-sel-all" id="jraSelectAllBtn" onclick="jraSelectAllTracks(true)">전체 선택</button>
               <button type="button" class="jra-quick-btn" id="jraClearAllBtn" onclick="jraSelectAllTracks(false)">전체 해제</button>
             </div>
           </div>
-          <div class="jra-track-grid" id="jraTrackSelectGrid" role="group" aria-label="JRA 경기장 12개 구장 선택"></div>
+          <div class="jra-track-groups" id="jraTrackSelectGrid" role="group" aria-label="일본 경기장 25개 구장 선택"></div>
         </div>
 
         <!-- ⑧-3 픽 관리 -->
@@ -13817,8 +13826,8 @@ function setPickJapanTrack(name){
 }
 
 /* ---------- ⑧ 🇯🇵 JRA 경주 관리 (atab-12 · data-atab=12) ----------
-   · 좌측 하위 트리 3개: 교차 경주 관리(제목만) · 경기장 관리(12개 구장 토글 목록) · 픽 관리(제목만).
-   · 경기장 선택 상태는 localStorage redma_jra_selected_tracks_v1 에 저장한다(기본: 12개 구장 모두 선택). */
+   · 좌측 하위 트리 3개: 교차 경주 관리(제목만) · 경기장 관리(일본 공식 25개 구장 토글 목록 · 주최 분류 3그룹) · 픽 관리(제목만).
+   · 경기장 선택 상태는 localStorage redma_jra_selected_tracks_v1 에 저장한다(기본: 25개 구장 모두 선택). */
 var JRA_SUBS = { cross: '교차 경주 관리', tracks: '경기장 관리', picks: '픽 관리' };
 var JRA_SEC_DEFAULT = 'cross';
 var JRA_SEC = JRA_SEC_DEFAULT;
@@ -13881,7 +13890,31 @@ function adminJraBtnClick(){
   switchJraSection(JRA_SEC_DEFAULT);
   renderAdminJra();
 }
-function jraTrackList(){ return (typeof JAPAN_TRACKS !== 'undefined' && Array.isArray(JAPAN_TRACKS)) ? JAPAN_TRACKS : []; }
+/* 2026-12-28 — 08 경기장 관리 전용: 일본 공식 경마장 25곳 (주최 분류 3그룹)
+   · 공개 JRA AI 화면이 쓰는 JAPAN_TRACKS(12곳)는 그대로 두고, 이 화면에서만 25곳을 쓴다. */
+var JAPAN_TRACK_GROUPS_25 = [
+  { key:'jra', label:'JRA (일본중앙경마회) · 10곳', tracks:[
+    {name:'도쿄'},{name:'나카야마'},{name:'한신'},{name:'교토'},{name:'주쿄'},{name:'니가타'},{name:'고쿠라'},{name:'삿포로'},{name:'후쿠시마'},{name:'하코다테'}
+  ]},
+  { key:'nar', label:'NAR (지방경마전국협회) · 14곳', tracks:[
+    {name:'오이'},{name:'가와사키'},{name:'후나바시'},{name:'우라와'},{name:'몬베쓰'},{name:'모리오카'},{name:'미즈사와'},{name:'가나자와'},{name:'가사마쓰'},{name:'나고야'},{name:'소노다'},{name:'히메지'},{name:'고치'},{name:'사가'}
+  ]},
+  { key:'banei', label:'반에이 경마 (오비히로 시영 · NAR) · 1곳', tracks:[
+    {name:'오비히로'}
+  ]}
+];
+var JAPAN_TRACKS_25 = [];
+JAPAN_TRACK_GROUPS_25.forEach(function(g){
+  g.tracks.forEach(function(t){
+    t.groupKey = g.key;
+    t.groupLabel = g.label;
+    JAPAN_TRACKS_25.push(t);
+  });
+});
+/* 옛 12곳 목록 시절에 '전부 선택'이 저장돼 있으면 25곳 모두 선택으로 이어받는다 */
+var JRA_LEGACY_TRACKS_12 = ['도쿄','나카야마','한신','교토','주쿄','니가타','고쿠라','삿포로','오이','가와사키','후나바시','오비히로'];
+function jraTrackList(){ return JAPAN_TRACKS_25; }
+function jraTrackNameValid(name){ return JAPAN_TRACKS_25.some(function(t){ return t.name === name; }); }
 function jraDefaultSelectedMap(){ var o = {}; jraTrackList().forEach(function(t){ o[t.name] = true; }); return o; }
 function jraLoadSelectedTracks(){
   var def = jraDefaultSelectedMap();
@@ -13890,6 +13923,7 @@ function jraLoadSelectedTracks(){
     if(raw == null) return def;
     var arr = JSON.parse(raw);
     if(!Array.isArray(arr)) return def;
+    if(arr.length === JRA_LEGACY_TRACKS_12.length && JRA_LEGACY_TRACKS_12.every(function(n){ return arr.indexOf(n) >= 0; })) return def;
     var o = {};
     arr.forEach(function(n){ if(typeof n === 'string' && Object.prototype.hasOwnProperty.call(def, n)) o[n] = true; });
     return o;
@@ -13904,8 +13938,7 @@ function jraSaveSelectedTracks(){
 let jraSelectedTracks = jraLoadSelectedTracks();
 function jraSelectedCount(){ return jraTrackList().filter(function(t){ return !!jraSelectedTracks[t.name]; }).length; }
 function jraToggleTrack(name){
-  var def = jraDefaultSelectedMap();
-  if(!Object.prototype.hasOwnProperty.call(def, name)) return;
+  if(!jraTrackNameValid(name)) return;
   jraSelectedTracks[name] = !jraSelectedTracks[name];
   jraSaveSelectedTracks();
   renderAdminJra();
@@ -13922,7 +13955,7 @@ function jraTrackRaceCount(name){
 }
 function jraAllRows(){
   const out = [];
-  JAPAN_TRACKS.forEach(function(t){
+  jraTrackList().forEach(function(t){
     (RACES[t.name] || []).forEach(function(race){
       if(!race || !(race.id != null || race.country === 'JP')) return;
       out.push({ track: t.name, race: race });
@@ -13931,6 +13964,15 @@ function jraAllRows(){
   return out;
 }
 function jraIsLiveOpen(race){ return !!(race.open || race.trial || race.status === 'live'); }
+function jraTrackCardHTML(t){
+  const on = !!jraSelectedTracks[t.name];
+  const n = jraTrackRaceCount(t.name);
+  return '<button type="button" class="jra-track-card' + (on ? ' active' : '') + '" data-jra-sel="' + escHTML(t.name) + '" aria-pressed="' + on + '" onclick="jraToggleTrack(\'' + t.name + '\')" title="' + escHTML(t.name + ' · ' + t.groupLabel + (on ? ' · 선택됨' : ' · 선택 안 됨')) + '">' +
+    '<span class="jra-tk-check" aria-hidden="true">✓</span>' +
+    '<span class="jra-tk-name">' + escHTML(t.name) + '</span>' +
+    '<span class="jra-tk-count">' + n + '경주</span>' +
+  '</button>';
+}
 function renderAdminJra(){
   /* KPI 4종 — 실제 DB 행(id 또는 country === 'JP')만 집계, 없으면 0 */
   const all = jraAllRows();
@@ -13943,7 +13985,7 @@ function renderAdminJra(){
   if(doneEl) doneEl.innerHTML = all.filter(function(x){ return x.race.status === 'done'; }).length + '<small>경주</small>';
   const trackNames = {};
   all.forEach(function(x){ trackNames[x.track] = 1; });
-  if(tracksEl) tracksEl.innerHTML = Object.keys(trackNames).length + '<small>/ ' + JAPAN_TRACKS.length + ' 구장</small>';
+  if(tracksEl) tracksEl.innerHTML = Object.keys(trackNames).length + '<small>/ ' + JAPAN_TRACKS_25.length + ' 구장</small>';
   const sub = document.getElementById('jraKpiTotalSub');
   if(sub){
     const dates = {};
@@ -13951,20 +13993,17 @@ function renderAdminJra(){
     const ks = Object.keys(dates).sort();
     sub.textContent = ks.length ? ('DB 등록 JRA 경주 · 기준일 ' + ks[ks.length - 1]) : 'DB 등록 JRA 경주 없음';
   }
-  /* 경기장 관리 — JRA 12개 구장 토글 목록 */
+  /* 경기장 관리 — 일본 공식 25개 구장 토글 목록 (주최 분류 3그룹: JRA 10 · NAR 14 · 반에이 1) */
   var grid = document.getElementById('jraTrackSelectGrid');
   var badge = document.getElementById('jraTrackSelBadge');
   var selCount = jraSelectedCount();
-  if(badge) badge.textContent = '선택됨 ' + selCount + ' / ' + JAPAN_TRACKS.length + '개 구장';
+  if(badge) badge.textContent = '선택됨 ' + selCount + ' / ' + JAPAN_TRACKS_25.length + '개 구장';
   if(!grid) return;
-  grid.innerHTML = JAPAN_TRACKS.map(function(t){
-    const on = !!jraSelectedTracks[t.name];
-    const n = jraTrackRaceCount(t.name);
-    return '<button type="button" class="jra-track-card' + (on ? ' active' : '') + '" data-jra-sel="' + escHTML(t.name) + '" aria-pressed="' + on + '" onclick="jraToggleTrack(\'' + t.name + '\')" title="' + escHTML(t.label) + (on ? ' · 선택됨' : ' · 선택 안 됨') + '">' +
-      '<span class="jra-tk-check" aria-hidden="true">✓</span>' +
-      '<span class="jra-tk-name">' + escHTML(t.name) + '</span>' +
-      '<span class="jra-tk-count">' + n + '경주</span>' +
-    '</button>';
+  grid.innerHTML = JAPAN_TRACK_GROUPS_25.map(function(g){
+    return '<div class="jra-track-group" data-jra-org="' + g.key + '">' +
+      '<div class="jra-track-group-head">' + escHTML(g.label) + '</div>' +
+      '<div class="jra-track-grid">' + g.tracks.map(jraTrackCardHTML).join('') + '</div>' +
+    '</div>';
   }).join('');
 }
 async function jraAddRace(){
