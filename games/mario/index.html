@@ -257,6 +257,34 @@
   .big-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #8A5A10; }
   .sc-note { margin: 9px 0 0; font-size: 12.5px; font-weight: 800; color: var(--ink-3); }
 
+  /* ---------- 난이도 선택 (초급 · 중급 · 고급 · 프로) ---------- */
+  .lv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0 11px; }
+  .lv-card {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+    padding: 7px 5px 7px; border-radius: 13px; border: 2px solid var(--border); background: var(--card-2);
+    cursor: pointer; text-align: center; transition: transform .12s ease, border-color .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .lv-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .lv-card .lv-ico { font-size: 18px; line-height: 1; }
+  .lv-card .lv-nm { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); line-height: 1.12; }
+  .lv-card .lv-pips { font-size: 8.5px; letter-spacing: .08em; line-height: 1; color: var(--accent); }
+  .lv-card .lv-desc { font-size: 10.5px; font-weight: 700; color: var(--ink-3); line-height: 1.25; word-break: keep-all; margin-top: 1px; }
+  .lv-card .lv-rw { margin-top: 3px; font-size: 11px; font-weight: 800; color: var(--ink-2); background: var(--card); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 2px 7px; white-space: nowrap; line-height: 1.25; }
+  .lv-card .lv-rw b { color: var(--accent-strong); font-weight: 900; }
+  .lv-card[aria-checked="true"] { border-color: var(--accent-border); background: var(--accent-bg); box-shadow: 0 0 0 2px rgba(217,164,65,.22), 0 3px 0 rgba(138,90,16,.30); transform: translateY(-1px); }
+  .lv-card[aria-checked="true"] .lv-rw { border-color: var(--accent-border); }
+  .lv-card[aria-checked="true"] .lv-desc { color: var(--ink-2); }
+
+  .hud-lv { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px 2px; border-radius: 999px; background: var(--accent-bg); border: 1.5px solid var(--accent-border); color: var(--accent-strong); font-size: 12px; font-weight: 900; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+  .hud-lv i { font-style: normal; font-size: 11.5px; line-height: 1; }
+
+  .res-lv-lbl { margin: 9px 0 4px; font-size: 11.5px; font-weight: 800; color: var(--ink-3); text-align: center; }
+  .res-lv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .res-lv button { height: 38px; padding: 0 4px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-2); font-size: 12.5px; font-weight: 900; cursor: pointer; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  .res-lv button:hover { border-color: var(--border-strong); }
+  .res-lv button.cur { border-color: var(--accent-border); background: var(--accent-bg); color: var(--accent-strong); }
+  .res-lv button.next { border-color: var(--red-border); background: var(--red-bg); color: var(--red); }
+
   /* ---------- 결과 팝업 ---------- */
   .ov-result { background: var(--overlay); z-index: 8; }
   .result-card {
@@ -307,6 +335,7 @@
   .pt-cell { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 9px; border: 1.5px solid var(--border-soft); background: var(--card-2); font-size: 13px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
   .pt-cell b { color: var(--accent-strong); font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
   .pt-cell.wide { grid-column: 1 / -1; }
+  .pt-cell.cur { border-color: var(--accent-border); background: var(--accent-bg); }
   .heart-card p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); font-weight: 600; }
   .heart-card p b { color: var(--ink); font-weight: 900; }
   .heart-card .cap { margin: 8px 0 0; padding: 6px 9px; border-radius: 9px; background: var(--accent-bg); border: 1.5px solid var(--accent-border); color: var(--accent-strong); font-weight: 900; font-size: 13px; text-align: center; }
@@ -351,15 +380,25 @@
     .combo { font-size: 12px; }
     .hud-right { padding: 5px 10px 4px; }
     .start-card { padding: 12px 13px 11px; border-radius: 17px; }
-    .sc-badge { font-size: 11px; padding: 2px 8px; }
-    .sc-title { font-size: 33px; margin-top: 4px; }
-    .sc-sub { font-size: 13px; margin-bottom: 8px; }
-    .sc-hint { padding: 8px 8px; border-radius: 13px; gap: 3px; }
-    .hint-line { font-size: 19px; }
-    .hint-line.second { font-size: 15.5px; }
+    .sc-badge { display: none; }
+    .sc-title { font-size: 30px; margin-top: 0; }
+    .sc-sub { font-size: 12.5px; margin-bottom: 7px; }
+    .sc-hint { padding: 7px 8px; border-radius: 13px; gap: 2px; }
+    .hint-line { font-size: 18px; }
+    .hint-line.second { font-size: 15px; }
     .key-chip { font-size: 11px; padding: 1px 5px; }
-    .sc-chips { margin: 8px 0 9px; gap: 5px; }
-    .sc-chip { font-size: 12px; padding: 4px 8px; }
+    .sc-chips { display: none; }
+    .lv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 7px 0 8px; }
+    .lv-card { padding: 5px 3px 5px; border-radius: 11px; gap: 1px; }
+    .lv-card .lv-ico { font-size: 15px; }
+    .lv-card .lv-nm { font-size: 14px; }
+    .lv-card .lv-pips { font-size: 7.5px; }
+    .lv-card .lv-desc { display: none; }
+    .lv-card .lv-rw { font-size: 9.5px; padding: 1px 4px; margin-top: 2px; }
+    .hud-lv { font-size: 11px; padding: 0 7px 1px; }
+    .hud-lv i { font-size: 10.5px; }
+    .res-lv-lbl { margin: 7px 0 3px; font-size: 11px; }
+    .res-lv button { height: 34px; font-size: 12px; }
     .big-cta { height: 56px; font-size: 25px; border-radius: 14px; }
     .sc-note { font-size: 11.5px; margin-top: 7px; }
     .ov-result { padding: 8px; }
@@ -415,6 +454,7 @@
         <!-- HUD -->
         <div class="hud hide" id="hud" aria-hidden="true">
           <div class="hud-card hud-left">
+            <div class="hud-lv" id="hudLv"><i id="hudLvIco" aria-hidden="true">🌱</i><b id="hudLvName">초급</b></div>
             <div class="hearts" id="hearts"><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span></div>
             <div class="dist"><span class="dist-n" id="distNow">0</span><span class="dist-u">m</span><span class="dist-tot">/ 1,000m</span></div>
           </div>
@@ -434,19 +474,20 @@
           <div class="start-card" role="dialog" aria-label="레드마리오 시작">
             <div class="sc-badge">레드겜 4호 · 질주 액션</div>
             <h1 class="sc-title"><span aria-hidden="true">🏇</span> <span class="red">레드</span>마리오</h1>
-            <p class="sc-sub">1,000m · 약 60초 한 판! 맨홀·허들을 뛰어넘고 <b>황금 편자</b>를 모으세요</p>
+            <p class="sc-sub"><b>4단계 난이도</b> · 1,000m 한 판! 맨홀·허들을 뛰어넘고 <b>황금 편자</b>를 모으세요</p>
             <div class="sc-hint">
               <div class="hint-line"><span class="tap-ico" aria-hidden="true">👆</span> 화면 어디든 <b>톡!</b> = <b class="jump">점프!</b></div>
               <div class="hint-line second">한 번 더 <b>톡!</b> = <b class="djump">2단 점프!</b> <span class="key-chip">Space</span><span class="key-chip">↑</span></div>
             </div>
+            <div class="lv-grid" id="lvGrid" role="radiogroup" aria-label="난이도 선택"></div>
             <div class="sc-chips">
               <span class="sc-chip"><i>🕳</i>맨홀 점프!</span>
               <span class="sc-chip"><i>🚧</i>허들 점프!</span>
-              <span class="sc-chip gold"><i>✨</i>황금 편자 +2P</span>
-              <span class="sc-chip"><i>❤️</i>하트 3개</span>
+              <span class="sc-chip"><i>🐎</i>라이벌 마 추월!</span>
+              <span class="sc-chip gold"><i>✨</i>황금 편자 획득</span>
             </div>
             <button type="button" class="big-cta" id="startBtn"><span aria-hidden="true">🏁</span> 출발!</button>
-            <p class="sc-note">하루 최대 150P · 틀려도/빠져도 차감 0</p>
+            <p class="sc-note">하루 최대 150P · 틀려도/빠져도 차감 0 · 높은 단계일수록 보상 UP</p>
           </div>
         </div>
 
@@ -463,6 +504,8 @@
               <button type="button" class="res-again" id="againBtn">🔄 다시 달리기!</button>
               <a class="res-quit" id="quitBtn" href="../../index.html#redgame">그만하기</a>
             </div>
+            <p class="res-lv-lbl">다른 단계로 바로 도전</p>
+            <div class="res-lv" id="resLvRow" role="group" aria-label="난이도 바꾸기"></div>
             <p class="res-note">하루 최대 150P · 틀려도/빠져도 차감 0</p>
           </div>
         </div>
@@ -476,21 +519,17 @@
           <li><span class="num">1</span><div><b>화면 어디든 톡!</b> = 점프 (키보드 <b>Space</b> · <b>↑</b>)</div></li>
           <li><span class="num">2</span><div><b>공중에서 한 번 더 톡!</b> = 2단 점프 → 🌿 <b>높은 2단 허들</b>도 가뿐!</div></li>
           <li><span class="num">3</span><div>🕳 <b>맨홀</b> · 🚧 <b>허들</b> · 💧 <b>물웅덩이</b>를 넘고 ✨ <b>황금 편자</b>는 점프로 받아요!</div></li>
+          <li><span class="num">4</span><div>🐎 맞불로 달려오는 <b>라이벌 마</b>는 뛰어넘어 <b>추월</b>! (초급은 라이벌이 없어요)</div></li>
         </ol>
       </div>
       <div class="card pts-card">
-        <h3>🏆 포인트 (얻기만 해요 · 차감 0)</h3>
-        <div class="pt-grid">
-          <div class="pt-cell"><span>300m 돌파</span><b>+10P</b></div>
-          <div class="pt-cell"><span>600m 돌파</span><b>+20P</b></div>
-          <div class="pt-cell"><span>1,000m 완주</span><b>+40P</b></div>
-          <div class="pt-cell"><span>무실수 5연속 콤보</span><b>+10P</b></div>
-          <div class="pt-cell wide"><span>✨ 황금 편자 획득 (판당 최대 20P)</span><b>+2P / 개</b></div>
-        </div>
+        <h3>🏆 단계별 포인트 (얻기만 해요 · 차감 0)</h3>
+        <div class="pt-grid" id="ptGrid"></div>
+        <p class="res-live" id="ptNote" style="margin:7px 0 0;font-size:12px;font-weight:800;color:var(--ink-3);line-height:1.4;text-align:center"></p>
       </div>
       <div class="card heart-card">
         <h3>❤️ 하트 3개 · 넘어져도 괜찮아요</h3>
-        <p>맨홀에 빠지거나 허들에 부딪히면 <b>하트 -1</b>(1.5초 무적). 하트를 다 써도 <b>그때까지 모은 포인트는 그대로!</b></p>
+        <p>맨홀에 빠지거나 허들·라이벌 마와 부딪히면 <b>하트 -1</b>(1.5초 무적). 하트를 다 써도 <b>그때까지 모은 포인트는 그대로!</b></p>
         <p>물웅덩이는 <b>첨벙!</b> — 하트 차감 없이 콤보만 끊겨요.</p>
         <p class="cap">하루 최대 150P · 틀려도/빠져도 차감 0</p>
       </div>
@@ -526,88 +565,124 @@
   }
 
   /* ================================================================
-     1. 코스 · 페이스 (0m ~ 1,000m, 약 60초)
+     1. 코스 · 페이스 · 4단계 난이도 (초급 · 중급 · 고급 · 프로)
+     모두 1,000m 트랙 · 단계마다 속도·장애물 편성·라이벌 마·보상이 다르다
   ================================================================ */
   const COURSE_M = 1000;
   const DAILY_CAP = 150;
-  const PACE = { s1: 15, s2: 17, s3: 20, d1: 300, d2: 600 };
-  function speedAt(d) {
-    const k1 = smoothstep(PACE.d1 - 9, PACE.d1 + 9, d);
-    const k2 = smoothstep(PACE.d2 - 9, PACE.d2 + 9, d);
-    return PACE.s1 + (PACE.s2 - PACE.s1) * k1 + (PACE.s3 - PACE.s2) * k2;
-  }
-
-  // 거리 → 시간 표 (0.25m 간격 적분) · 시간 → 거리 역산
-  const T_TAB_N = 4000;
-  const tOfD = new Float64Array(T_TAB_N + 1);
-  for (let i = 1; i <= T_TAB_N; i++) {
-    const dmid = (i - 0.5) * (COURSE_M / T_TAB_N);
-    tOfD[i] = tOfD[i - 1] + (COURSE_M / T_TAB_N) / speedAt(dmid);
-  }
-  function timeAtDist(d) {
-    if (d <= 0) return 0;
-    if (d >= COURSE_M) return tOfD[T_TAB_N];
-    const x = d / COURSE_M * T_TAB_N, i = Math.floor(x), f = x - i;
-    return tOfD[i] * (1 - f) + tOfD[i + 1] * f;
-  }
-  function distAtTime(t) {
-    if (t <= 0) return 0;
-    if (t >= tOfD[T_TAB_N]) return COURSE_M;
-    let lo = 0, hi = T_TAB_N;
-    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (tOfD[mid] <= t) lo = mid; else hi = mid; }
-    const f = (t - tOfD[lo]) / Math.max(1e-9, tOfD[hi] - tOfD[lo]);
-    return (lo + f) * (COURSE_M / T_TAB_N);
-  }
-  const T300 = timeAtDist(300), T600 = timeAtDist(600), TFIN = timeAtDist(COURSE_M);
-
-  // 점프 물리 (단위: H = 말 키)
+  const FOOT_H = 0.26;        // 판정 발바닥 반폭 (관대한 판정)
+  const PIT_Y = 0.10;
+  const HURDLE_H = { hurdle: 0.62, tall: 1.18 };
+  const W_SEC = { hurdle: 0.09, tall: 0.08, m_small: 0.26, m_wide: 0.38, puddle: 0.24 };
+  const DOUBLE_GAP = 0.26;
+  const SHOE_LOW = 1.55, SHOE_HIGH = 2.60, SHOE_R = 0.72, BODY_CY = 0.55;
+  // 점프 물리 (단위: H = 말 키) — 네 단계 공통
   const T1 = 0.82;            // 1단 점프 체공
   const A1 = 1.20;            // 1단 점프 정점
   const DBL_APEX = 2.35;      // 2단 점프 정점 (지면 기준)
   const GRAV = 8 * A1 / (T1 * T1);
   const JUMP_V = GRAV * T1 / 2;
-  const HURDLE_H = { hurdle: 0.62, tall: 1.18 };
-  const W_SEC = { hurdle: 0.09, tall: 0.08, m_small: 0.26, m_wide: 0.38, puddle: 0.24 };
-  const FOOT_H = 0.26;        // 판정 발바닥 반폭 (관대한 판정)
-  const PIT_Y = 0.10;
-  const SHOE_LOW = 1.55, SHOE_HIGH = 2.60, SHOE_R = 0.72, BODY_CY = 0.55;
   const FALL_T = 0.45;
-  const DOUBLE_GAP = 0.26;
+  const COYOTE_T = 0.10, BUFFER_T = 0.16, RIVAL_H = 0.58;
 
-  // 코스 편성표 (시간 기준 · 매 판 같은 코스)
-  const SCHEDULE = [
-    // 1구간 · 워밍업 (0 ~ 300m · 약 20초)
-    { t: 3.2,  kind: 'hurdle',  arc: 'low' },
-    { t: 5.9,  kind: 'manhole', size: 'small', arc: 'low' },
-    { t: 8.6,  kind: 'hurdle' },
-    { t: 11.3, kind: 'puddle' },
-    { t: 14.0, kind: 'manhole', size: 'small', arc: 'low' },
-    { t: 16.6, kind: 'hurdle' },
-    { t: 19.2, kind: 'manhole', size: 'small' },
-    // 2구간 · 본 경주 (300 ~ 600m · 약 38초 지점까지)
-    { t: 21.7, kind: 'double',  arc: 'high' },
-    { t: 24.1, kind: 'manhole', size: 'wide' },
-    { t: 26.4, kind: 'tall',    arc: 'high' },
-    { t: 28.7, kind: 'puddle' },
-    { t: 30.8, kind: 'hurdle',  arc: 'low' },
-    { t: 32.9, kind: 'manhole', size: 'wide', arc: 'low' },
-    { t: 35.0, kind: 'tall' },
-    { t: 37.0, kind: 'double' },
-    // 3구간 · 막판 스퍼트 (600 ~ 1,000m · 약 60초)
-    { t: 39.5, kind: 'manhole', size: 'small' },
-    { t: 41.4, kind: 'hurdle' },
-    { t: 43.3, kind: 'tall',    arc: 'high' },
-    { t: 45.4, kind: 'manhole', size: 'wide', arc: 'low' },
-    { t: 47.4, kind: 'double' },
-    { t: 49.3, kind: 'puddle' },
-    { t: 51.1, kind: 'tall' },
-    { t: 52.9, kind: 'manhole', size: 'small' },
-    { t: 54.7, kind: 'double',  arc: 'high' },
+  /* 장애물 묶음(그룹) 정의 — span: 묶음 첫 요소~마지막 요소 간격, after: 다음 묶음까지 최소 시간 */
+  const GROUPS = {
+    hurdle:  { els: [{ kind: 'hurdle' }], span: 0, after: 0 },
+    hurdleL: { els: [{ kind: 'hurdle' }], span: 0, after: 0, arc: 'low' },
+    hurdleH: { els: [{ kind: 'hurdle' }], span: 0, after: 0, arc: 'high' },
+    tall:    { els: [{ kind: 'tall' }], span: 0, after: 1.55 },
+    tallH:   { els: [{ kind: 'tall' }], span: 0, after: 1.55, arc: 'high' },
+    mSmall:  { els: [{ kind: 'manhole', size: 'small' }], span: 0, after: 0 },
+    mSmallL: { els: [{ kind: 'manhole', size: 'small' }], span: 0, after: 0, arc: 'low' },
+    mSmallH: { els: [{ kind: 'manhole', size: 'small' }], span: 0, after: 0, arc: 'high' },
+    mWide:   { els: [{ kind: 'manhole', size: 'wide' }], span: 0, after: 0 },
+    mWideL:  { els: [{ kind: 'manhole', size: 'wide' }], span: 0, after: 0, arc: 'low' },
+    puddle:  { els: [{ kind: 'puddle' }], span: 0, after: 0 },
+    double:  { els: [{ kind: 'hurdle', double: 1 }, { kind: 'hurdle', double: 2, dt: DOUBLE_GAP }], span: DOUBLE_GAP, after: 1.2 },
+    doubleH: { els: [{ kind: 'hurdle', double: 1 }, { kind: 'hurdle', double: 2, dt: DOUBLE_GAP }], span: DOUBLE_GAP, after: 1.2, arc: 'high' },
+    m2:      { els: [{ kind: 'manhole', size: 'wide' }, { kind: 'manhole', size: 'small', dt: 1.3 }], span: 1.3, after: 1.05 },
+    hm:      { els: [{ kind: 'hurdle' }, { kind: 'manhole', size: 'small', dt: 1.22 }], span: 1.22, after: 1.05 },
+    mh:      { els: [{ kind: 'manhole', size: 'small' }, { kind: 'hurdle', dt: 1.22 }], span: 1.22, after: 1.05 },
+    th:      { els: [{ kind: 'tall' }, { kind: 'hurdle', dt: 1.72 }], span: 1.72, after: 1.05 },
+  };
+
+  /* 4단계 난이도 — pace(구간별 속도 m/s) · gap(장애물 간격 초) · bag(장애물 편성) · rivals(맞불 라이벌 마) · rewards */
+  const LEVEL_DEFS = [
+    {
+      key: 'beginner', name: '초급', icon: '🌱', pips: 1,
+      tag: '약 78초 · 입문',
+      desc: '느긋한 페이스 · 넉넉한 간격',
+      pace: [11.5, 12.5, 13.5], viewMul: 0.92, seed: 101,
+      gap: [3.05, 3.65], firstT: 4.2, endPad: 2.6, highArc: 0, bigEvery: 0, midShoeChance: 0.5,
+      bag: ['hurdleL', 'mSmallL', 'puddle', 'hurdle', 'mSmall', 'hurdleL', 'mSmall'],
+      rivals: [],
+      rewards: { m300: 5, m600: 10, fin: 25, combo: 5, shoe: 1, big: 2, rival: 0 },
+    },
+    {
+      key: 'mid', name: '중급', icon: '⚡', pips: 2,
+      tag: '약 61초 · 도전',
+      desc: '빨라진 페이스 · 넓은 맨홀 · 라이벌',
+      pace: [14.2, 16.2, 18.2], viewMul: 1.0, seed: 202,
+      gap: [2.3, 2.8], firstT: 3.7, endPad: 2.5, highArc: 0.3, bigEvery: 0, midShoeChance: 0.35,
+      bag: ['hurdleL', 'mWideL', 'hurdle', 'mSmallH', 'puddle', 'tallH', 'mWide', 'hurdleH', 'mSmallL', 'tall'],
+      rivals: [{ t: 0.30, v: 1.8 }, { t: 0.70, v: 2.2 }],
+      rewards: { m300: 8, m600: 14, fin: 40, combo: 8, shoe: 2, big: 3, rival: 2 },
+    },
+    {
+      key: 'high', name: '고급', icon: '🔥', pips: 3,
+      tag: '약 53초 · 상급',
+      desc: '2단 허들 · 연속 맨홀 · 빠른 라이벌',
+      pace: [16.2, 18.6, 21.2], viewMul: 1.12, seed: 303,
+      gap: [1.95, 2.35], firstT: 3.5, endPad: 2.4, highArc: 0.5, bigEvery: 0, midShoeChance: 0.2,
+      bag: ['double', 'mWide', 'tallH', 'hurdle', 'm2', 'mSmallH', 'puddle', 'doubleH', 'mWideL', 'tall', 'hm'],
+      rivals: [{ t: 0.20, v: 2.6 }, { t: 0.42, v: 2.9 }, { t: 0.63, v: 3.2 }, { t: 0.82, v: 3.4 }],
+      rewards: { m300: 10, m600: 18, fin: 55, combo: 8, shoe: 2, big: 4, rival: 2 },
+    },
+    {
+      key: 'pro', name: '프로', icon: '👑', pips: 4,
+      tag: '약 47초 · 챔피언',
+      desc: '최고 속도 · 밀착 콤보 · 큰 황금 편자',
+      pace: [18.2, 21.2, 24.2], viewMul: 1.26, seed: 404,
+      gap: [1.55, 1.9], firstT: 3.3, endPad: 2.3, highArc: 0.7, bigEvery: 3, midShoeChance: 0,
+      bag: ['double', 'm2', 'hm', 'tallH', 'mh', 'doubleH', 'mWide', 'th', 'hurdleH', 'mSmallH', 'mWideL'],
+      rivals: [{ t: 0.14, v: 3.0 }, { t: 0.28, v: 3.4 }, { t: 0.42, v: 3.8 }, { t: 0.56, v: 3.2 }, { t: 0.70, v: 4.0 }, { t: 0.84, v: 3.6 }],
+      rewards: { m300: 12, m600: 22, fin: 70, combo: 10, shoe: 3, big: 5, rival: 3 },
+    },
   ];
 
-  function buildCourse() {
-    const obstacles = [], shoes = [], marks = [];
-    let oid = 1, sid = 1;
+  function buildLevel(def) {
+    const pace = def.pace;
+    const speedAt = (d) => {
+      const k1 = smoothstep(300 - 9, 300 + 9, d);
+      const k2 = smoothstep(600 - 9, 600 + 9, d);
+      return pace[0] + (pace[1] - pace[0]) * k1 + (pace[2] - pace[1]) * k2;
+    };
+    // 거리 → 시간 표 (0.25m 간격 적분) · 시간 → 거리 역산
+    const N = 4000;
+    const tab = new Float64Array(N + 1);
+    for (let i = 1; i <= N; i++) {
+      const dmid = (i - 0.5) * (COURSE_M / N);
+      tab[i] = tab[i - 1] + (COURSE_M / N) / speedAt(dmid);
+    }
+    const timeAtDist = (d) => {
+      if (d <= 0) return 0;
+      if (d >= COURSE_M) return tab[N];
+      const x = d / COURSE_M * N, i = Math.floor(x), f = x - i;
+      return tab[i] * (1 - f) + tab[i + 1] * f;
+    };
+    const distAtTime = (t) => {
+      if (t <= 0) return 0;
+      if (t >= tab[N]) return COURSE_M;
+      let lo = 0, hi = N;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (tab[mid] <= t) lo = mid; else hi = mid; }
+      const f = (t - tab[lo]) / Math.max(1e-9, tab[hi] - tab[lo]);
+      return (lo + f) * (COURSE_M / N);
+    };
+    const T300 = timeAtDist(300), T600 = timeAtDist(600), TFIN = tab[N];
+    const rnd = mulberry32(def.seed);
+    const range = (a, b) => a + (b - a) * rnd();
+    const obstacles = [], shoes = [], rivals = [], marks = [];
+    let oid = 1, sid = 1, rid = 1;
     const pushObs = (kind, tCenter, wSec, extra) => {
       const dc = distAtTime(tCenter);
       const v = speedAt(dc);
@@ -616,34 +691,97 @@
       obstacles.push(ob);
       return ob;
     };
-    const pushArc = (ob, level, dOverride) => {
-      shoes.push({ id: sid, d: dOverride == null ? ob.dc : dOverride, h: level === 'high' ? SHOE_HIGH : SHOE_LOW, level, t: ob.t, taken: false, phase: sid * 1.37 + 0.4 });
+    const pushShoe = (d, level, big, t) => {
+      shoes.push({ id: sid, d, h: level === 'high' ? SHOE_HIGH : SHOE_LOW, level, big: !!big,
+        val: big ? def.rewards.big : def.rewards.shoe, t, taken: false, phase: sid * 1.37 + 0.4 });
       sid++;
     };
-    SCHEDULE.forEach((s) => {
-      if (s.kind === 'hurdle') {
-        const ob = pushObs('hurdle', s.t, W_SEC.hurdle, { h: HURDLE_H.hurdle });
-        if (s.arc) pushArc(ob, s.arc);
-      } else if (s.kind === 'tall') {
-        const ob = pushObs('tall', s.t, W_SEC.tall, { h: HURDLE_H.tall });
-        if (s.arc) pushArc(ob, s.arc);
-      } else if (s.kind === 'manhole') {
-        const ob = pushObs('manhole', s.t, s.size === 'wide' ? W_SEC.m_wide : W_SEC.m_small, { size: s.size });
-        if (s.arc) pushArc(ob, s.arc);
-      } else if (s.kind === 'puddle') {
-        pushObs('puddle', s.t, W_SEC.puddle);
-      } else if (s.kind === 'double') {
-        const first = pushObs('hurdle', s.t, W_SEC.hurdle, { h: HURDLE_H.hurdle, double: 1 });
-        const second = pushObs('hurdle', s.t + DOUBLE_GAP, W_SEC.hurdle, { h: HURDLE_H.hurdle, double: 2 });
-        if (s.arc) pushArc(first, s.arc, (first.dc + second.dc) / 2);
+    // --- 장애물 편성: 단계별 목록을 섞어가며 시드 고정으로 배치 ---
+    let pool = [];
+    const refill = () => {
+      pool = def.bag.slice();
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
+    };
+    refill();
+    let pi = 0, prevStart = -1, prevSpan = 0, prevAfter = 0, shoeCount = 0, guard = 0;
+    const lastT = TFIN - def.endPad;
+    while (guard++ < 300) {
+      if (pi >= pool.length) { refill(); pi = 0; }
+      const key = pool[pi++];
+      const grp = GROUPS[key];
+      let start;
+      if (prevStart < 0) start = def.firstT;
+      else start = prevStart + prevSpan + Math.max(def.gap[0], prevAfter) + range(0, def.gap[1] - def.gap[0]);
+      if (start + grp.span > lastT) break;
+      const made = [];
+      grp.els.forEach((el) => {
+        const et = start + (el.dt || 0);
+        let ob;
+        if (el.kind === 'hurdle') ob = pushObs('hurdle', et, W_SEC.hurdle, { h: HURDLE_H.hurdle, double: el.double || 0 });
+        else if (el.kind === 'tall') ob = pushObs('tall', et, W_SEC.tall, { h: HURDLE_H.tall });
+        else if (el.kind === 'manhole') ob = pushObs('manhole', et, el.size === 'wide' ? W_SEC.m_wide : W_SEC.m_small, { size: el.size });
+        else ob = pushObs('puddle', et, W_SEC.puddle);
+        made.push(ob);
+      });
+      // 황금 편자 아크 (높은 아크 = 2단 점프로 획득)
+      let arc = grp.arc || null;
+      if (!arc) {
+        if (grp.els[0].kind !== 'puddle' && def.highArc > 0 && rnd() < def.highArc) arc = 'high';
       }
-    });
+      if (arc) {
+        const center = made.reduce((a, o) => a + o.dc, 0) / made.length;
+        const big = def.bigEvery > 0 && arc === 'high' && (shoeCount % def.bigEvery === def.bigEvery - 1);
+        pushShoe(center, arc, big, start);
+        shoeCount++;
+      }
+      prevStart = start; prevSpan = grp.span; prevAfter = grp.after || 0;
+    }
     obstacles.sort((a, b) => a.d0 - b.d0);
+    // --- 장애물 사이 빈 구간의 낮은 편자 ---
+    if (def.midShoeChance > 0) {
+      for (let i = 0; i < obstacles.length - 1; i++) {
+        const a = obstacles[i], b = obstacles[i + 1];
+        if (b.t - a.t >= def.gap[0] + 0.9 && rnd() < def.midShoeChance) {
+          const midD = (a.d1 + b.d0) / 2, midT = (a.t + b.t) / 2;
+          if (!shoes.some((s) => Math.abs(s.d - midD) < 4.5)) pushShoe(midD, 'low', false, midT);
+        }
+      }
+    }
     shoes.sort((a, b) => a.d - b.d);
+    // --- 라이벌 마: 맞은편에서 달려오는 이동 장애물 (장애물 없는 구간에 배치) ---
+    def.rivals.forEach((rv) => {
+      const base = distAtTime(rv.t * TFIN);
+      let chosen = -1;
+      for (let k = 0; k < 120 && chosen < 0; k++) {
+        const off = (k % 2 === 1 ? 1 : -1) * Math.ceil(k / 2) * 3.2;
+        const d = base + off;
+        if (d < 60 || d > COURSE_M - 16) continue;
+        const v = speedAt(d);
+        const w = Math.max(5.5, v * 0.82);
+        const badObs = obstacles.some((o) => (o.dc + w > d && o.dc - w < d));
+        const clash = rivals.some((r) => Math.abs(r.dMeet - d) < Math.max(16, v * 1.2));
+        if (!badObs && !clash) chosen = d;
+      }
+      if (chosen >= 0) rivals.push({ id: rid++, dMeet: chosen, v: rv.v, spawned: false, rd: 0, passed: false, hit: false, phase: 0 });
+    });
+    rivals.sort((a, b) => a.dMeet - b.dMeet);
     for (let m = 100; m <= 900; m += 100) marks.push({ d: m, m, key: m === 300 || m === 600 });
-    return { obstacles, shoes, marks, t300: T300, t600: T600, tfin: TFIN };
+    const ms = [
+      { d: 300, pts: def.rewards.m300, label: '300m 돌파! +' + def.rewards.m300 + 'P', sub: '본 경주 질주!' },
+      { d: 600, pts: def.rewards.m600, label: '600m 돌파! +' + def.rewards.m600 + 'P', sub: '🔥 막판 스퍼트!' },
+      { d: 1000, pts: def.rewards.fin, label: '1,000m 완주! +' + def.rewards.fin + 'P', sub: '' },
+    ];
+    return {
+      def, key: def.key, speedAt, timeAtDist, distAtTime, t300: T300, t600: T600, tfin: TFIN, ms,
+      course: { obstacles, shoes, rivals, marks, t300: T300, t600: T600, tfin: TFIN },
+    };
   }
-  const course = buildCourse();
+
+  const LEVELS = LEVEL_DEFS.map(buildLevel);
+  const LEVEL_MAP = {};
+  LEVELS.forEach((l) => { LEVEL_MAP[l.key] = l; });
+  let LV = LEVELS[0];
+  let course = LV.course;
 
   /* ================================================================
      2. 사운드 — 전부 코드로 합성하는 Web Audio (외부 음원 0)
@@ -721,9 +859,19 @@
       aOsc(c, d, t0, { f: 150, f2: 300, dur: 0.08, g: 0.05, type: 'sine' });
     },
     doubleJump(c, d, t0, b) {
-      aOsc(c, d, t0, { f: 520, f2: 1250, dur: 0.15, g: 0.13, type: 'triangle' });
-      aOsc(c, d, t0, { f: 1040, f2: 2500, dur: 0.12, g: 0.05, type: 'sine' });
-      aNoise(c, d, t0, b, { f: 1500, f2: 4800, dur: 0.19, g: 0.08, q: 1.2 });
+      // 1) 저음 임펄스 서브
+      aOsc(c, d, t0, { f: 220, f2: 62, dur: 0.14, g: 0.16, type: 'sine' });
+      // 2) 위로 쓸어올리는 2겹 whoosh
+      aNoise(c, d, t0, b, { f: 700, f2: 5200, dur: 0.16, g: 0.10, q: 1.3, off: 0.11 });
+      aNoise(c, d, t0 + 0.02, b, { f: 2200, f2: 8600, dur: 0.22, g: 0.075, q: 2.2, off: 0.42 });
+      // 3) 한 옥타브 이상 높게 치솟는 상승음 (1단 점프 300→720 대비 700→1900 + 배음)
+      aOsc(c, d, t0, { f: 700, f2: 1900, dur: 0.16, g: 0.14, type: 'triangle', attack: 0.004 });
+      aOsc(c, d, t0 + 0.015, { f: 1400, f2: 3800, dur: 0.20, g: 0.06, type: 'sine' });
+      // 4) 3음 상승 아르페지오 차임
+      [1318.51, 1760.0, 2637.02].forEach((f, i) => aOsc(c, d, t0 + 0.06 + i * 0.045, { f, dur: 0.26, g: 0.085 - i * 0.012, type: 'sine', attack: 0.003, hold: 0.05 }));
+      aOsc(c, d, t0 + 0.20, { f: 3951.07, dur: 0.24, g: 0.035, type: 'sine' });
+      // 5) 반짝임
+      aNoise(c, d, t0 + 0.05, b, { type: 'highpass', f: 5200, dur: 0.24, g: 0.035, q: 0.9, off: 0.33 });
     },
     land(c, d, t0, b) {
       aOsc(c, d, t0, { f: 130, f2: 62, dur: 0.1, g: 0.1, type: 'sine' });
@@ -934,32 +1082,63 @@
   const stage = $('#stage'), cv = $('#gameCanvas'), g = cv.getContext('2d');
   const startOverlay = $('#startOverlay'), resultOverlay = $('#resultOverlay'), hudEl = $('#hud'), popsEl = $('#pops');
   const elDist = $('#distNow'), elPts = $('#ptsNow'), elFill = $('#progFill'), elPace = $('#paceLabel'), elCombo = $('#comboChip');
+  const elLvIco = $('#hudLvIco'), elLvName = $('#hudLvName'), elLvBadge = $('#hudLv');
   const heartEls = $$('#hearts .heart');
   const toastEl = $('#toast');
 
-  const MS = [
-    { d: 300,  pts: 10, label: '300m 돌파! +10P', sub: '본 경주 질주!' },
-    { d: 600,  pts: 20, label: '600m 돌파! +20P', sub: '🔥 막판 스퍼트!' },
-    { d: 1000, pts: 40, label: '1,000m 완주! +40P', sub: '' },
-  ];
-
   const state = {
     mode: 'ready',            // ready · running · ending · result
-    time: 0, dist: 0, speed: PACE.s1,
-    y: 0, vy: 0, onGround: true, jumps: 0, buffer: 0, falling: null,
+    time: 0, dist: 0, speed: LV.def.pace[0],
+    y: 0, vy: 0, onGround: true, jumps: 0, buffer: 0, coyote: 0, falling: null,
     hearts: 3, invincible: 0, bump: 0,
     combo: 0, bestCombo: 0, comboPops: 0,
-    shoes: 0, hits: 0,
-    pts: 0, ptsMs: 0, ptsCombo: 0, ptsShoe: 0,
+    shoes: 0, shoesBig: 0, hits: 0, rivalsPassed: 0, rivalsHit: 0,
+    pts: 0, ptsMs: 0, ptsCombo: 0, ptsShoe: 0, ptsRival: 0,
     msIdx: 0, phase: 0,
     endingT: 0, endDelay: 0, reason: '',
     finishBroken: false, finishT: 0,
     shake: 0, flash: 0,
     gallop: 0, timeScale: 1, paused: false,
+    // 2단 점프 연출
+    djT: 0, ghostTick: 0, ghostN: 0, stretch: 0, djKick: 0, camPop: 0, lastDjPop: -9,
   };
+  let ghosts = [];
 
   let particles = [];
   let autoOn = false, autoArmedId = -1;
+
+  /* ---------- 3D 말 · 기수 스프라이트 (그린스크린 컷아웃 WebP · 사전 로드) ---------- */
+  const SPR_SRC = {
+    horse: ['assets/horse_run_a.webp', 'assets/horse_run_b.webp', 'assets/horse_jump.webp'],
+    rival: ['assets/rival_run_a.webp', 'assets/rival_run_b.webp'],
+  };
+  const SPR = { horse: [null, null, null], rival: [null, null], ghostGold: null, ghostCrim: null, loaded: 0, total: 5, failed: 0 };
+  const SPR_H_ = 1.13;       // 스프라이트 높이 (H = 말 키 단위)
+  function tintImage(img, color, amount) {
+    const c2 = document.createElement('canvas');
+    c2.width = img.naturalWidth; c2.height = img.naturalHeight;
+    const x = c2.getContext('2d');
+    x.drawImage(img, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    x.globalAlpha = amount;
+    x.fillStyle = color;
+    x.fillRect(0, 0, c2.width, c2.height);
+    return c2;
+  }
+  (function preloadSprites() {
+    const load = (src, done) => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { SPR.loaded++; done(im); };
+      im.onerror = () => { SPR.loaded++; SPR.failed++; };
+      im.src = src;
+    };
+    SPR_SRC.horse.forEach((s, i) => load(s, (im) => {
+      SPR.horse[i] = im;
+      if (i === 2) { SPR.ghostGold = tintImage(im, '#FFD65A', 0.74); SPR.ghostCrim = tintImage(im, '#FF3348', 0.72); }
+    }));
+    SPR_SRC.rival.forEach((s, i) => load(s, (im) => { SPR.rival[i] = im; }));
+  })();
 
   /* ---------- 하루 포인트 상한 (로컬 저장) ---------- */
   const DAILY_KEY = 'redma_mario_daily_v1';
@@ -1014,6 +1193,7 @@
   function updateHud() {
     setText(elDist, 'dist', String(Math.min(1000, Math.floor(state.dist))));
     setText(elPts, 'pts', String(state.pts));
+    setText(elLvName, 'lv', LV.def.name);
     const fill = (clamp(state.dist / COURSE_M, 0, 1) * 100).toFixed(1) + '%';
     if (hudCache.fill !== fill) { hudCache.fill = fill; elFill.style.width = fill; }
     const ph = state.dist < 300 ? 0 : state.dist < 600 ? 1 : 2;
@@ -1042,6 +1222,19 @@
     }
   }
   function spawnRing(x, y, r, color) { addP({ type: 'ring', x, y, r, life: 0, max: 0.36, world: false, color }); }
+  function spawnShock(x, y, r0, r1, w, max, color) { addP({ type: 'shock', x, y, r0, r1, w, life: 0, max, world: false, color }); }
+  function spawnEmbers(n) {
+    const hh = M.horseH;
+    const cx = M.playerX, cy = M.groundY - state.y * hh - BODY_CY * hh;
+    const cols = ['#FFD65A', '#FF3B4E', '#FFF1C2', '#FF9A3C'];
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * TAU, sp = (0.6 + Math.random() * 1.9) * hh * 2.2;
+      addP({ type: 'ember', x: cx + (Math.random() - 0.5) * hh * 0.5, y: cy + (Math.random() - 0.5) * hh * 0.45,
+        vx: Math.cos(a) * sp * 0.9 - hh * 0.9, vy: Math.sin(a) * sp * 0.65 - hh * 1.1,
+        r: (0.035 + Math.random() * 0.05) * hh, life: 0, max: 0.34 + Math.random() * 0.38, world: false,
+        color: cols[i % cols.length] });
+    }
+  }
   function spawnSplash(x, y, n) {
     for (let i = 0; i < n; i++) {
       addP({ type: 'drop', x: x + (Math.random() - 0.5) * M.horseH * 0.8, y: y + (Math.random() - 0.5) * M.horseH * 0.15,
@@ -1072,6 +1265,7 @@
       p.x += (p.vx || 0) * dt;
       p.y += (p.vy || 0) * dt;
       if (p.type === 'spark') { p.vy += M.horseH * 3.2 * dt; p.vx *= (1 - 1.8 * dt); }
+      else if (p.type === 'ember') { p.vy += M.horseH * 1.5 * dt; p.vx *= (1 - 1.1 * dt); p.vy *= (1 - 0.6 * dt); }
       else if (p.type === 'drop' || p.type === 'confetti') { p.vy += M.horseH * 6.5 * dt; }
       else if (p.type === 'dust') { p.vx *= (1 - 2.2 * dt); p.vy *= (1 - 1.4 * dt); p.r += M.horseH * 0.26 * dt; }
       if (p.vr) p.rot += p.vr * dt;
@@ -1084,45 +1278,64 @@
     if (kind === 'ms') state.ptsMs += pts;
     else if (kind === 'combo') state.ptsCombo += pts;
     else if (kind === 'shoe') state.ptsShoe += pts;
+    else if (kind === 'rival') state.ptsRival += pts;
     pulsePts();
     updateHud();
   }
 
-  /* ---------- 점프 ---------- */
+  /* ---------- 점프 (코요태 타임 + 선입력 버퍼 + 2단 점프 연출) ---------- */
   function pressJump() {
     if (state.mode !== 'running' || state.paused) return;
     if (state.falling) return;
-    if (state.onGround) doJump();
+    if (state.onGround || (state.jumps === 0 && state.coyote > 0)) doJump();
     else if (state.jumps === 1) doDouble();
-    else state.buffer = 0.13;
+    else state.buffer = BUFFER_T;
   }
   function doJump() {
-    state.vy = JUMP_V; state.onGround = false; state.jumps = 1; state.buffer = 0;
+    state.vy = JUMP_V; state.onGround = false; state.jumps = 1; state.buffer = 0; state.coyote = 0;
     Sound.play('jump');
     spawnDust(5, -0.3);
   }
   function doDouble() {
     state.vy = Math.sqrt(2 * GRAV * Math.max(0.45, DBL_APEX - state.y));
-    state.jumps = 2;
+    state.jumps = 2; state.buffer = 0;
+    // ---- 2단 점핑 주스: 전방 틸트 · 스트레치 · 카메라 팝 · 잔상 · 충격파 · 불꽃 ----
+    state.djT = 0.34; state.ghostTick = 0; state.ghostN = 0;
+    state.stretch = 1; state.djKick = 1; state.camPop = 1;
+    state.shake = Math.max(state.shake, 0.18);
     Sound.play('doubleJump');
-    spawnRing(M.playerX, M.groundY - state.y * M.horseH - BODY_CY * M.horseH, M.horseH * 0.42, PAL.sparkGold);
-    spawnDust(5, -0.15);
+    const gy = M.groundY, hh = M.horseH;
+    const bx = M.playerX, by = gy - state.y * hh - BODY_CY * hh;
+    // 발굽 아래 골드 · 크림슨 이중 충격파
+    spawnShock(bx, gy + hh * 0.05, hh * 0.30, hh * 1.85, 0.085 * hh, 0.46, '#FFD65A');
+    spawnShock(bx, gy + hh * 0.05, hh * 0.18, hh * 1.25, 0.062 * hh, 0.36, '#FF3B4E');
+    // 몸통 둘레 링 + 불꽃 · 스파클 버스트
+    spawnRing(bx, by, hh * 0.48, '#FFD65A');
+    spawnRing(bx, by, hh * 0.30, '#FF6B6B');
+    spawnEmbers(24);
+    spawnSparks(bx, by, 9, 'gold');
+    spawnDust(7, -0.1);
+    if (state.time - state.lastDjPop > 0.9) {
+      state.lastDjPop = state.time;
+      showPop('⚡ 2단 점프!', 'gold', bx + hh * 0.12, gy - state.y * hh - hh * 1.72, 0.70);
+    }
   }
 
   /* ---------- 장애물 판정 ---------- */
   function footHalfM() { return (FOOT_H * M.horseH) / M.ppm; }
 
   function checkMilestones() {
-    while (state.msIdx < MS.length && state.dist >= MS[state.msIdx].d) {
-      const ms = MS[state.msIdx];
-      award('ms', ms.pts);
-      showPop(ms.label, 'gold', M.W / 2, M.H * 0.30, 1.15);
+    const ms = LV.ms;
+    while (state.msIdx < ms.length && state.dist >= ms[state.msIdx].d) {
+      const m = ms[state.msIdx];
+      award('ms', m.pts);
+      showPop(m.label, 'gold', M.W / 2, M.H * 0.30, 1.15);
       Sound.play('milestone');
       spawnSparks(M.W / 2, M.H * 0.30, 14, 'gold');
-      if (ms.sub) showPop(ms.sub, 'warn', M.W / 2, M.H * 0.385, 1.0);
-      if (ms.d === 300 || ms.d === 600) { state.flash = 0.26; Sound.play('speedUp'); }
+      if (m.sub) showPop(m.sub, 'warn', M.W / 2, M.H * 0.385, 1.0);
+      if (m.d === 300 || m.d === 600) { state.flash = 0.26; Sound.play('speedUp'); }
       state.msIdx++;
-      if (ms.d === 1000) { finishRun('finish'); break; }
+      if (m.d === 1000) { finishRun('finish'); break; }
     }
   }
 
@@ -1164,20 +1377,24 @@
     state.shake = 0.25;
     updateHud();
   }
-  function onObstaclePassed(ob) {
-    if (ob.hit) return;
-    if (state.invincible > 0) return;
+  function bumpCombo() {
     state.combo++;
     state.bestCombo = Math.max(state.bestCombo, state.combo);
     if (state.combo % 5 === 0) {
+      const cp = LV.def.rewards.combo;
       state.comboPops++;
-      award('combo', 10);
-      showPop('🔥 +10P 콤보!', 'gold', M.playerX + M.horseH * 0.9, M.groundY - M.horseH * (1.25 + state.y), 1.15);
+      award('combo', cp);
+      showPop('🔥 +' + cp + 'P 콤보!', 'gold', M.playerX + M.horseH * 0.9, M.groundY - M.horseH * (1.25 + state.y), 1.15);
       Sound.play('combo');
       spawnSparks(M.playerX + M.horseH * 0.9, M.groundY - M.horseH * 1.5, 12, 'gold');
       pulseCombo();
     }
     updateHud();
+  }
+  function onObstaclePassed(ob) {
+    if (ob.hit) return;
+    if (state.invincible > 0) return;
+    bumpCombo();
   }
   function checkCollisions() {
     const dist = state.dist, fm = footHalfM();
@@ -1210,10 +1427,71 @@
       if (dx * dx + dy * dy <= R * R) {
         s.taken = true;
         state.shoes++;
-        if (state.shoes <= 10) award('shoe', 2);
-        showPop('✨ +2P', 'gold', M.playerX + dx, M.groundY - s.h * M.horseH, 0.95);
+        if (s.big) state.shoesBig++;
+        award('shoe', s.val);
+        showPop((s.big ? '🌟 큰 황금 편자 +' : '✨ +') + s.val + 'P', 'gold', M.playerX + dx, M.groundY - s.h * M.horseH, s.big ? 1.08 : 0.95);
         Sound.play('horseshoe', state.shoes - 1);
-        spawnSparks(M.playerX + dx, M.groundY - s.h * M.horseH, 10, 'gold');
+        spawnSparks(M.playerX + dx, M.groundY - s.h * M.horseH, s.big ? 18 : 10, 'gold');
+        if (s.big) Sound.play('combo');
+      }
+    }
+  }
+
+  /* ---------- 라이벌 마 (맞불로 달려오는 이동 장애물) ---------- */
+  function rivalHalfM() { return (0.55 * M.horseH) / M.ppm; }
+  function hitRival(r) {
+    r.hit = true;
+    state.rivalsHit++;
+    state.vy = 3.4; state.onGround = false; state.jumps = 2; state.y = Math.max(state.y, 0.02);
+    state.bump = 0.42; state.shake = 0.9;
+    Sound.play('bump');
+    spawnSparks(M.playerX + M.horseH * 0.3, M.groundY - M.horseH * (0.5 + state.y), 8, 'bad');
+    spawnDust(8, -0.2);
+    loseHeart('🐎 쿵! 하트 -1');
+  }
+  function onRivalPassed(r) {
+    const pts = LV.def.rewards.rival;
+    state.rivalsPassed++;
+    if (pts > 0) {
+      award('rival', pts);
+      showPop('🐎 라이벌 추월! +' + pts + 'P', 'good', M.playerX + M.horseH * 0.9, M.groundY - M.horseH * (1.95 + state.y), 1.0);
+    } else {
+      showPop('🐎 라이벌 추월!', 'good', M.playerX + M.horseH * 0.9, M.groundY - M.horseH * (1.95 + state.y), 1.0);
+    }
+    Sound.play('horseshoe', 3);
+    spawnSparks(M.playerX + M.horseH * 0.6, M.groundY - M.horseH * (0.8 + state.y), 10, 'gold');
+    bumpCombo();
+  }
+  function updateRivals(dt) {
+    const c = course, hw = rivalHalfM(), fm = footHalfM();
+    for (let i = 0; i < c.rivals.length; i++) {
+      const r = c.rivals[i];
+      if (r.passed) continue;
+      if (!r.spawned) {
+        const aheadM = (M.W - M.playerX) / M.ppm + 2.4;
+        const sp = Math.max(4, state.speed);
+        const trig = r.dMeet - aheadM * sp / (sp + r.v);
+        if (state.dist >= trig) { r.spawned = true; r.rd = state.dist + aheadM; r.phase = 0; }
+        continue;
+      }
+      r.rd -= r.v * dt;
+      r.phase += dt * TAU / 0.30;
+      if (Math.random() < dt * 14) {
+        const hh = M.horseH, rx = sx(r.rd) + hh * 0.55;
+        addP({ type: 'dust', x: rx + (Math.random() - 0.5) * hh * 0.3, y: M.groundY + (Math.random() - 0.6) * hh * 0.1,
+          vx: (0.4 + Math.random() * 0.8) * hh, vy: (-0.1 - Math.random() * 0.4) * hh,
+          r: (0.06 + Math.random() * 0.07) * hh, life: 0, max: 0.32 + Math.random() * 0.24, world: true });
+      }
+      if (r.rd < state.dist - hw - fm) {
+        r.passed = true;
+        if (!r.hit) onRivalPassed(r);
+        continue;
+      }
+      if (state.mode === 'running' && !r.hit && state.invincible <= 0 && !state.falling && Math.abs(r.rd - state.dist) <= hw + fm * 0.8) {
+        if (state.y < RIVAL_H) {
+          hitRival(r);
+          if (state.mode !== 'running') return;
+        }
       }
     }
   }
@@ -1245,29 +1523,32 @@
     const after = before + awarded;
     setDailyTotal(after);
     const finished = state.reason === 'finish';
+    const lvName = LV.def.name, lvIco = LV.def.icon, rw = LV.def.rewards;
     const badge = $('#resBadge');
-    badge.textContent = finished ? '🏁 1,000m 완주!' : '💔 하트 3개 모두 사용';
+    badge.textContent = finished ? '🏁 ' + lvName + ' 1,000m 완주!' : '💔 하트 3개 모두 사용';
     badge.className = 'res-badge' + (finished ? '' : ' heart');
-    $('#resTitle').textContent = finished ? '완주! 축하해요 🎉' : '아쉽지만 여기까지!';
+    $('#resTitle').textContent = finished ? lvName + ' 완주! 축하해요 🎉' : '아쉽지만 여기까지!';
     $('#resSub').innerHTML = finished
-      ? '1,000m를 모두 달렸어요! <b>완주 보너스까지</b> 포인트를 모두 받았어요.'
-      : '<b>' + Math.min(1000, Math.floor(state.dist)) + 'm</b> 지점까지 달렸어요. 하트를 다 써도 <b>모은 포인트는 그대로!</b>';
+      ? lvIco + ' <b>' + lvName + '</b> 코스 1,000m를 모두 달렸어요! <b>완주 보너스 +' + rw.fin + 'P</b>까지 받았어요.'
+      : lvIco + ' <b>' + lvName + '</b> 코스 <b>' + Math.min(1000, Math.floor(state.dist)) + 'm</b> 지점까지 달렸어요. 하트를 다 써도 <b>모은 포인트는 그대로!</b>';
     $('#resTotal').textContent = '+' + earned + 'P';
     const rows = [];
     if (state.ptsMs > 0) {
       const parts = [];
-      if (state.msIdx >= 1) parts.push('300m');
-      if (state.msIdx >= 2) parts.push('600m');
-      if (state.msIdx >= 3) parts.push('완주');
+      if (state.msIdx >= 1) parts.push('300m +' + rw.m300 + 'P');
+      if (state.msIdx >= 2) parts.push('600m +' + rw.m600 + 'P');
+      if (state.msIdx >= 3) parts.push('완주 +' + rw.fin + 'P');
       rows.push('<li><span>🛣 구간 돌파 <span style="opacity:.75;font-weight:700">(' + parts.join(' · ') + ')</span></span><b>+' + state.ptsMs + 'P</b></li>');
     }
-    if (state.ptsCombo > 0) rows.push('<li><span>🔥 무실수 5연속 콤보 × ' + state.comboPops + '번</span><b>+' + state.ptsCombo + 'P</b></li>');
-    if (state.ptsShoe > 0) rows.push('<li><span>✨ 황금 편자 ' + state.shoes + '개 × 2P</span><b>+' + state.ptsShoe + 'P</b></li>');
+    if (state.ptsCombo > 0) rows.push('<li><span>🔥 무실수 5연속 콤보 × ' + state.comboPops + '번 <span style="opacity:.75;font-weight:700">(1번당 +' + rw.combo + 'P)</span></span><b>+' + state.ptsCombo + 'P</b></li>');
+    if (state.ptsShoe > 0) rows.push('<li><span>✨ 황금 편자 ' + state.shoes + '개' + (state.shoesBig > 0 ? ' <span style="opacity:.75;font-weight:700">(큰 편자 ' + state.shoesBig + '개 포함)</span>' : '') + '</span><b>+' + state.ptsShoe + 'P</b></li>');
+    if (state.ptsRival > 0) rows.push('<li><span>🐎 라이벌 마 추월 ' + state.rivalsPassed + '마 <span style="opacity:.75;font-weight:700">(1마당 +' + rw.rival + 'P)</span></span><b>+' + state.ptsRival + 'P</b></li>');
     if (!rows.length) rows.push('<li class="none">이번 판엔 모은 포인트가 없어요 — 다음 판엔 꼭!</li>');
     $('#resBreak').innerHTML = rows.join('');
     let daily = '오늘 모은 포인트 <b>' + after + 'P</b> / ' + DAILY_CAP + 'P';
     if (awarded < earned) daily += ' <span style="opacity:.85">· 하루 상한까지 <b>+' + awarded + 'P</b> 반영</span>';
     $('#resDaily').innerHTML = daily;
+    renderResultLevels(finished);
     resultOverlay.hidden = false;
     setTimeout(() => { try { $('#againBtn').focus({ preventScroll: true }); } catch (e) {} }, 80);
     updateHud();
@@ -1275,25 +1556,44 @@
 
   /* ---------- 시작 · 초기화 ---------- */
   function resetRun() {
-    state.time = 0; state.dist = 0; state.speed = PACE.s1;
-    state.y = 0; state.vy = 0; state.onGround = true; state.jumps = 0; state.buffer = 0; state.falling = null;
+    state.time = 0; state.dist = 0; state.speed = LV.def.pace[0];
+    state.y = 0; state.vy = 0; state.onGround = true; state.jumps = 0; state.buffer = 0; state.coyote = COYOTE_T; state.falling = null;
     state.hearts = 3; state.invincible = 0; state.bump = 0;
-    state.combo = 0; state.bestCombo = 0; state.comboPops = 0; state.shoes = 0; state.hits = 0;
-    state.pts = 0; state.ptsMs = 0; state.ptsCombo = 0; state.ptsShoe = 0;
+    state.combo = 0; state.bestCombo = 0; state.comboPops = 0; state.shoes = 0; state.shoesBig = 0; state.hits = 0;
+    state.rivalsPassed = 0; state.rivalsHit = 0;
+    state.pts = 0; state.ptsMs = 0; state.ptsCombo = 0; state.ptsShoe = 0; state.ptsRival = 0;
     state.msIdx = 0; state.phase = 0; state.endingT = 0; state.endDelay = 0; state.reason = '';
     state.finishBroken = false; state.finishT = 0; state.shake = 0; state.flash = 0;
     state.paused = false;
+    state.djT = 0; state.ghostTick = 0; state.ghostN = 0; state.stretch = 0; state.djKick = 0; state.camPop = 0; state.lastDjPop = -9;
     particles = [];
+    ghosts = [];
     popsEl.innerHTML = '';
     let tallShown = 0;
     course.obstacles.forEach((o) => { o.hit = false; o.resolved = false; if (o.kind === 'tall') o.showHint = (tallShown++ < 2); });
     course.shoes.forEach((s) => { s.taken = false; });
+    course.rivals.forEach((r) => { r.spawned = false; r.rd = 0; r.passed = false; r.hit = false; r.phase = 0; });
     autoArmedId = -1;
-    hudCache.dist = null; hudCache.pts = null; hudCache.fill = null; hudCache.pace = null; hudCache.combo = null; hudCache.comboOn = null;
+    hudCache.dist = null; hudCache.pts = null; hudCache.fill = null; hudCache.pace = null; hudCache.combo = null; hudCache.comboOn = null; hudCache.lv = null;
     updateHeartsUI(true); updateHud();
   }
   function startRun() {
     if (state.mode === 'running' || state.mode === 'ending') return;
+    if (state.mode === 'ready' && SPR.loaded < SPR.total) {
+      /* 스프라이트 사전 로드가 끝나기 전 클릭해도 깜빡임 없이 바로 시작되도록 잠깐 기다린다 */
+      if (!startRun._waiting) {
+        startRun._waiting = true;
+        let waited = 0;
+        const t = setInterval(() => {
+          waited += 40;
+          if (SPR.loaded >= SPR.total || waited >= 1500) {
+            clearInterval(t); startRun._waiting = false;
+            if (state.mode === 'ready') startRun();
+          }
+        }, 40);
+      }
+      return;
+    }
     resetRun();
     state.mode = 'running';
     startOverlay.hidden = true;
@@ -1307,11 +1607,15 @@
     showPop('출발! 🏇', 'gold', M.W / 2, M.H * 0.30, 1.1);
   }
 
+  function airTilt() {
+    return clamp(-state.vy * 0.030, -0.20, 0.24) + 0.11 * state.djKick;
+  }
+
   /* ---------- 업데이트 ---------- */
   function update(dt) {
     state.time += dt;
     const ending = state.mode === 'ending';
-    const sp = speedAt(state.dist);
+    const sp = LV.speedAt(state.dist);
     let k = 1;
     if (ending) k = clamp(1 - state.endingT / Math.max(0.001, state.endDelay), 0, 1);
     state.dist += sp * dt * (ending ? k * 0.9 : 1);
@@ -1322,7 +1626,7 @@
       state.falling.t += dt;
       if (state.falling.t >= FALL_T) {
         state.falling = null;
-        state.y = 0; state.vy = 0; state.onGround = true; state.jumps = 0;
+        state.y = 0; state.vy = 0; state.onGround = true; state.jumps = 0; state.coyote = COYOTE_T;
         Sound.play('emerge');
         spawnDust(10, -0.1);
         spawnRing(M.playerX, M.groundY, M.horseH * 0.7, 'rgba(255,235,190,.85)');
@@ -1331,13 +1635,14 @@
       if (!state.onGround) {
         state.vy -= GRAV * dt;
         state.y += state.vy * dt;
+        state.coyote = Math.max(0, state.coyote - dt);
         if (state.y <= 0 && state.vy < 0) {
-          state.y = 0; state.vy = 0; state.onGround = true; state.jumps = 0;
+          state.y = 0; state.vy = 0; state.onGround = true; state.jumps = 0; state.coyote = COYOTE_T;
           if (!ending) Sound.play('land');
           spawnDust(6, -0.25);
           if (state.buffer > 0 && !ending) { state.buffer = 0; doJump(); }
         }
-      }
+      } else { state.coyote = COYOTE_T; }
       if (state.buffer > 0) state.buffer = Math.max(0, state.buffer - dt);
     }
     if (state.invincible > 0) state.invincible = Math.max(0, state.invincible - dt);
@@ -1345,12 +1650,31 @@
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 3);
     if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 2.4);
     if (state.finishBroken) state.finishT += dt;
+    // 2단 점프 연출 타이머 (스트레치 · 카메라 팝 · 잔상)
+    if (state.djKick > 0) state.djKick = Math.max(0, state.djKick - dt / 0.26);
+    if (state.stretch > 0) state.stretch = Math.max(0, state.stretch - dt / 0.22);
+    if (state.camPop > 0) state.camPop = Math.max(0, state.camPop - dt / 0.22);
+    if (state.djT > 0) {
+      state.djT = Math.max(0, state.djT - dt);
+      state.ghostTick -= dt;
+      if (state.ghostTick <= 0) {
+        state.ghostTick = 0.032;
+        const hh = M.horseH;
+        ghosts.push({ feetY: M.groundY - state.y * hh - (state.onGround ? 0 : 0), tilt: state.onGround ? 0 : airTilt(), life: 0, max: 0.34, gold: (state.ghostN++ % 2) === 0 });
+      }
+    }
+    for (let gi = ghosts.length - 1; gi >= 0; gi--) {
+      ghosts[gi].life += dt;
+      if (ghosts[gi].life >= ghosts[gi].max) ghosts.splice(gi, 1);
+    }
 
     if (!ending) {
       checkMilestones();
       if (state.mode === 'running') checkCollisions();
+      if (state.mode === 'running') updateRivals(dt);
       if (state.mode === 'running') checkShoes();
     } else {
+      updateRivals(dt);
       state.endingT += dt;
       if (state.endingT >= state.endDelay) { openResult(); }
     }
@@ -1372,9 +1696,19 @@
 
   /* ---------- 자동 달리기 (검증용 · 화면에는 없음) ---------- */
   function autoPilot() {
-    if (state.falling || !state.onGround && state.jumps === 0) { /* 낙하 중 */ }
     if (state.falling) return;
     const fm = footHalfM();
+    const sp = Math.max(1, state.speed);
+    // 라이벌 마가 다가오면 뛰어넘기
+    for (let i = 0; i < course.rivals.length; i++) {
+      const r = course.rivals[i];
+      if (!r.spawned || r.passed) continue;
+      const gap = r.rd - state.dist - rivalHalfM();
+      if (gap < -1) continue;
+      const ttcR = gap / Math.max(1, sp + r.v);
+      if (state.onGround && ttcR <= 0.40) { pressJump(); return; }
+      break;
+    }
     let ob = null;
     for (let i = 0; i < course.obstacles.length; i++) {
       const o = course.obstacles[i];
@@ -1383,7 +1717,7 @@
       ob = o; break;
     }
     if (!ob) return;
-    const ttc = timeAtDist(Math.max(ob.dc, state.dist)) - timeAtDist(state.dist);
+    const ttc = LV.timeAtDist(Math.max(ob.dc, state.dist)) - LV.timeAtDist(state.dist);
     if (state.onGround) {
       if (ttc <= 0.41 && autoArmedId !== ob.id) { autoArmedId = ob.id; pressJump(); }
     } else if (state.jumps === 1) {
@@ -1468,7 +1802,7 @@
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     M.W = W; M.H = H; M.dpr = dpr;
     M.narrow = W < 620;
-    M.viewM = M.narrow ? 25 : 34;
+    M.viewM = (M.narrow ? 25 : 34) * LV.def.viewMul;
     M.ppm = W / M.viewM;
     M.horseH = clamp(H * 0.19, 46, 116);
     M.groundY = Math.round(H * 0.845);
@@ -1934,7 +2268,7 @@
       if (s.taken) continue;
       const x = sx(s.d);
       if (x < -60 || x > M.W + 60) continue;
-      drawHorseshoe(x, M.groundY - s.h * hh, 0.30 * hh, state.time, s.phase);
+      drawHorseshoe(x, M.groundY - s.h * hh, (s.big ? 0.43 : 0.29) * hh, state.time, s.phase);
     }
   }
 
@@ -2101,18 +2435,74 @@
       tilt = 0.5 * p; tuck = 0.5; alpha = 1 - Math.max(0, (p - 0.7) / 0.3) * 0.75;
     } else if (!state.onGround) {
       tuck = clamp(0.35 + (state.vy > 0 ? 0.65 : 0.2) - (state.y < 0.35 ? 0.45 : 0), 0, 1);
-      tilt = clamp(-state.vy * 0.030, -0.20, 0.24);
+      tilt = airTilt();
     }
     if (state.bump > 0) tilt += Math.sin(state.bump * 40) * 0.12;
     const bob = (state.onGround && !state.falling) ? Math.sin(state.gallop * 2) * 0.018 : 0;
+    // ---- 2단 점프 잔상(고스트 트레일) ----
+    if (ghosts.length) {
+      for (let i = 0; i < ghosts.length; i++) {
+        const gh = ghosts[i];
+        const gk = 1 - gh.life / gh.max;
+        const img = gh.gold ? SPR.ghostGold : SPR.ghostCrim;
+        if (!img) continue;
+        const h = hh * SPR_H_, w = h * (img.width / img.height);
+        g.save();
+        g.globalAlpha = 0.5 * gk * gk;
+        g.translate(px - (1 - gk) * hh * 0.46, gh.feetY + bob * hh);
+        g.rotate(gh.tilt);
+        g.drawImage(img, -w / 2, -h, w, h);
+        g.restore();
+      }
+      g.globalAlpha = 1;
+    }
     g.save();
     g.globalAlpha *= alpha;
     g.translate(px, feetY + bob * hh);
     g.rotate(tilt);
-    g.scale(hh, hh);
-    drawHorse(g, state.gallop, tuck, state.time);
+    const st = state.stretch;
+    if (st > 0) g.scale(1 - 0.09 * st, 1 + 0.15 * st);   // 2단 점프 순간의 세로 스트레치
+    let frame = 0;
+    if (!state.onGround && !state.falling) frame = 2;
+    else frame = Math.sin(state.gallop) >= 0 ? 0 : 1;
+    const spr = SPR.horse[frame];
+    if (spr) {
+      const h = hh * SPR_H_, w = h * (spr.width / spr.height);
+      g.drawImage(spr, -w / 2, -h, w, h);
+    } else {
+      g.scale(hh, hh);
+      drawHorse(g, state.gallop, tuck, state.time);
+    }
     g.restore();
     g.globalAlpha = 1;
+  }
+
+  /* ---------- 라이벌 마 레이어 (맞은편에서 달려오는 3D 말 · 기수) ---------- */
+  function drawRivalsLayer() {
+    const hh = M.horseH, gy = M.groundY;
+    for (let i = 0; i < course.rivals.length; i++) {
+      const r = course.rivals[i];
+      if (!r.spawned || r.passed) continue;
+      const x = sx(r.rd);
+      if (x < -hh * 2.6 || x > M.W + hh * 2.6) continue;
+      const ph = r.phase || 0;
+      const bob = Math.sin(ph * 2) * 0.018 * hh;
+      g.globalAlpha = 0.55; g.fillStyle = PAL.horseShadow;
+      g.beginPath(); g.ellipse(x, gy + hh * 0.05, hh * 0.62, hh * 0.12, 0, 0, TAU); g.fill();
+      g.globalAlpha = 1;
+      const img = SPR.rival[Math.floor(ph / Math.PI) % 2];
+      g.save();
+      g.translate(x, gy + bob + hh * 0.01);
+      g.rotate(Math.sin(ph) * 0.02);
+      if (img) {
+        const h = hh * SPR_H_, w = h * (img.width / img.height);
+        g.drawImage(img, -w / 2, -h, w, h);
+      } else {
+        g.scale(-hh, hh);
+        drawHorse(g, ph, 0.15, state.time);
+      }
+      g.restore();
+    }
   }
 
   function drawParticles() {
@@ -2129,6 +2519,23 @@
       } else if (p.type === 'ring') {
         g.globalAlpha = k * 0.8; g.strokeStyle = p.color; g.lineWidth = 3 * u;
         g.beginPath(); g.arc(p.x, p.y, p.r * (0.6 + (1 - k) * 0.8), 0, TAU); g.stroke();
+      } else if (p.type === 'shock') {
+        const q = 1 - k;                       // 진행도 0→1
+        const e = 1 - Math.pow(1 - q, 2.4);
+        const rx = lerp(p.r0, p.r1, e), ry = rx * 0.30;
+        const a = Math.pow(k, 1.15);
+        g.globalAlpha = a * 0.95; g.strokeStyle = p.color; g.lineWidth = Math.max(1.2, p.w * k + 0.6);
+        g.beginPath(); g.ellipse(p.x, p.y, rx, ry, 0, 0, TAU); g.stroke();
+        g.globalAlpha = a * 0.55; g.lineWidth = Math.max(1, p.w * 0.55 * k);
+        g.beginPath(); g.ellipse(p.x, p.y, rx * 0.68, ry * 0.68, 0, 0, TAU); g.stroke();
+      } else if (p.type === 'ember') {
+        const a = Math.min(1, k * 1.8);
+        g.globalCompositeOperation = 'lighter';
+        g.globalAlpha = a * 0.9; g.fillStyle = p.color;
+        g.beginPath(); g.arc(p.x, p.y, p.r * (0.45 + k * 0.95), 0, TAU); g.fill();
+        g.globalAlpha = a * 0.5; g.strokeStyle = p.color; g.lineWidth = p.r * 0.85; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.032, p.y - p.vy * 0.032); g.stroke();
+        g.globalCompositeOperation = 'source-over';
       } else if (p.type === 'drop') {
         g.globalAlpha = Math.min(1, k * 2); g.fillStyle = p.color;
         g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill();
@@ -2151,6 +2558,13 @@
     let ox = 0, oy = 0;
     if (state.shake > 0.01) { const a = state.shake * 9 * M.u; ox = (Math.random() * 2 - 1) * a; oy = (Math.random() * 2 - 1) * a; }
     g.save(); g.translate(ox, oy);
+    // 2단 점프 카메라 팝 (짧고 탄력 있는 줌인)
+    const cp = state.camPop;
+    if (cp > 0.005) {
+      const zs = 1 + 0.05 * cp * cp + 0.016 * cp;
+      const fx = W * 0.42, fy = M.groundY - M.horseH * (0.9 + state.y * 0.45);
+      g.translate(fx, fy); g.scale(zs, zs); g.translate(-fx, -fy);
+    }
     drawSky();
     drawFar();
     drawStand();
@@ -2162,6 +2576,7 @@
     drawFinish();
     drawObstacles();
     drawShoesLayer();
+    drawRivalsLayer();
     drawHorseLayer();
     drawParticles();
     g.restore();
@@ -2181,6 +2596,76 @@
         points: Math.max(0, Math.floor(Number(points) || 0)) }, '*');
     } catch (e) {}
   }
+  /* ===== 단계 UI (시작 화면 카드 · 결과 화면 전환 · 하단 보상표) ===== */
+  const lvGridEl = $('#lvGrid'), resLvRowEl = $('#resLvRow'), ptGridEl = $('#ptGrid'), ptNoteEl = $('#ptNote');
+  function pipsText(n) { return '●●●●'.slice(0, n) + '○○○○'.slice(0, 4 - n); }
+  function buildLevelUI() {
+    lvGridEl.innerHTML = LEVELS.map((l) => (
+      '<button type="button" class="lv-card" data-lv="' + l.def.key + '" role="radio" aria-checked="' + (l.def.key === LV.def.key ? 'true' : 'false') + '">' +
+        '<span class="lv-ico" aria-hidden="true">' + l.def.icon + '</span>' +
+        '<span class="lv-nm">' + l.def.name + '</span>' +
+        '<span class="lv-pips" aria-hidden="true">' + pipsText(l.def.pips) + '</span>' +
+        '<span class="lv-desc">' + l.def.desc + '</span>' +
+        '<span class="lv-rw">완주 <b>+' + l.def.rewards.fin + 'P</b></span>' +
+      '</button>'
+    )).join('');
+    resLvRowEl.innerHTML = LEVELS.map((l) =>
+      '<button type="button" data-lv="' + l.def.key + '"><span aria-hidden="true">' + l.def.icon + '</span>' + l.def.name + '</button>'
+    ).join('');
+    ptGridEl.innerHTML = LEVELS.map((l) => {
+      const r = l.def.rewards;
+      return '<div class="pt-cell wide" data-lv="' + l.def.key + '"><span>' + l.def.icon + ' ' + l.def.name + '</span><b>300m +' + r.m300 + ' · 600m +' + r.m600 + ' · 완주 +' + r.fin + 'P</b></div>';
+    }).join('');
+    ptNoteEl.innerHTML = '🔥 5연속 콤보 +5~10P · ✨ 황금 편자 +1~3P (프로 큰 편자 +5P) · 🐎 라이벌 추월 +2~3P';
+  }
+  function renderLevelUI() {
+    const cards = lvGridEl.querySelectorAll('.lv-card');
+    for (let i = 0; i < cards.length; i++) cards[i].setAttribute('aria-checked', cards[i].dataset.lv === LV.def.key ? 'true' : 'false');
+    const cells = ptGridEl.querySelectorAll('.pt-cell');
+    for (let i = 0; i < cells.length; i++) cells[i].classList.toggle('cur', cells[i].dataset.lv === LV.def.key);
+    elLvIco.textContent = LV.def.icon;
+    elLvName.textContent = LV.def.name;
+    hudCache.lv = null;
+  }
+  function renderResultLevels(finished) {
+    const idx = LEVELS.indexOf(LV);
+    const nextKey = finished && idx >= 0 && idx < LEVELS.length - 1 ? LEVELS[idx + 1].def.key : null;
+    const btns = resLvRowEl.querySelectorAll('button');
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i];
+      b.classList.toggle('cur', b.dataset.lv === LV.def.key);
+      b.classList.toggle('next', b.dataset.lv === nextKey);
+      b.setAttribute('aria-pressed', b.dataset.lv === LV.def.key ? 'true' : 'false');
+    }
+  }
+  function selectLevel(key, restart) {
+    if (!LEVEL_MAP[key]) return;
+    const changed = LV.def.key !== key;
+    LV = LEVEL_MAP[key]; course = LV.course;
+    computeMetrics();
+    renderLevelUI();
+    if (state.mode === 'ready' || state.mode === 'result') {
+      resetRun(); render();
+      if (restart) startRun();
+    } else if (changed) {
+      resetRun();
+    }
+  }
+  lvGridEl.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('.lv-card') : null;
+    if (!b) return;
+    e.stopPropagation();
+    Sound.play('click');
+    selectLevel(b.dataset.lv, false);
+  });
+  resLvRowEl.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('button[data-lv]') : null;
+    if (!b) return;
+    e.stopPropagation();
+    Sound.play('click');
+    selectLevel(b.dataset.lv, true);
+  });
+
   let theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   const themeBtn = $('#themeBtn'), soundBtn = $('#soundBtn');
   function applyTheme(t) {
@@ -2230,6 +2715,7 @@
   stage.addEventListener('pointerdown', onStagePointer, { passive: false });
   startOverlay.addEventListener('pointerdown', (e) => {
     if (e.target && e.target.closest && e.target.closest('a')) return;
+    if (e.target && e.target.closest && e.target.closest('.lv-grid, button')) return;
     if (state.mode === 'ready' || state.mode === 'result') { e.preventDefault(); startRun(); }
   });
   $('#startBtn').addEventListener('click', (e) => { e.stopPropagation(); startRun(); });
@@ -2268,6 +2754,11 @@
     } else if (e.code === 'Enter') {
       if (state.mode === 'ready') startRun();
       else if (state.mode === 'result' && document.activeElement !== $('#againBtn') && document.activeElement !== $('#quitBtn')) startRun();
+    } else if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3' || e.code === 'Digit4') {
+      if (state.mode === 'ready' || state.mode === 'result') {
+        const idx = +e.code.slice(-1) - 1;
+        if (LEVELS[idx]) { Sound.play('click'); selectLevel(LEVELS[idx].def.key, state.mode === 'result'); }
+      }
     }
   });
 
@@ -2319,8 +2810,10 @@
   /* ================================================================
      7. 초기화 · 검증용 노출
   ================================================================ */
-  resetRun();
+  buildLevelUI();
+  renderLevelUI();
   computeMetrics();
+  resetRun();
   render();
   requestAnimationFrame(frame);
 
@@ -2330,16 +2823,47 @@
         mode: state.mode, time: state.time, dist: state.dist, speed: state.speed, y: state.y, vy: state.vy,
         onGround: state.onGround, jumps: state.jumps, falling: !!state.falling, hearts: state.hearts,
         invincible: state.invincible, combo: state.combo, bestCombo: state.bestCombo, comboPops: state.comboPops,
-        shoes: state.shoes, hits: state.hits, pts: state.pts, ptsMs: state.ptsMs, ptsCombo: state.ptsCombo, ptsShoe: state.ptsShoe,
+        shoes: state.shoes, shoesBig: state.shoesBig, hits: state.hits, pts: state.pts, ptsMs: state.ptsMs, ptsCombo: state.ptsCombo, ptsShoe: state.ptsShoe,
+        ptsRival: state.ptsRival, rivalsPassed: state.rivalsPassed, rivalsHit: state.rivalsHit,
         msIdx: state.msIdx, phase: state.phase, reason: state.reason, finishBroken: state.finishBroken, paused: state.paused,
         timeScale: state.timeScale, autoOn: autoOn, soundOn: soundOn, theme: theme, particles: particles.length,
+        level: LV.def.key, levelName: LV.def.name, djT: state.djT, stretch: state.stretch, camPop: state.camPop, ghosts: ghosts.length,
       };
     },
+    getLevel() {
+      return {
+        key: LV.def.key, name: LV.def.name, pace: LV.def.pace.slice(), rewards: Object.assign({}, LV.def.rewards), tfin: LV.tfin,
+        viewM: M.viewM, nObstacles: course.obstacles.length, nShoes: course.shoes.length, nBig: course.shoes.filter((s) => s.big).length, nRivals: course.rivals.length,
+      };
+    },
+    getLevels() {
+      return LEVELS.map((l) => ({
+        key: l.key, name: l.def.name, tfin: +l.tfin.toFixed(1), pace: l.def.pace.slice(), gap: l.def.gap.slice(),
+        obstacles: l.course.obstacles.length,
+        hurdles: l.course.obstacles.filter((o) => o.kind === 'hurdle').length,
+        doubles: l.course.obstacles.filter((o) => o.double === 1).length,
+        talls: l.course.obstacles.filter((o) => o.kind === 'tall').length,
+        manholes: l.course.obstacles.filter((o) => o.kind === 'manhole').length,
+        wides: l.course.obstacles.filter((o) => o.kind === 'manhole' && o.size === 'wide').length,
+        puddles: l.course.obstacles.filter((o) => o.kind === 'puddle').length,
+        rivals: l.course.rivals.length, shoes: l.course.shoes.length, bigShoes: l.course.shoes.filter((s) => s.big).length,
+        rewards: Object.assign({}, l.def.rewards),
+      }));
+    },
+    setLevel(key, restart) { selectLevel(key, !!restart); return LV.def.key; },
+    sprites() {
+      return { loaded: SPR.loaded, total: SPR.total, failed: SPR.failed, ready: SPR.loaded >= SPR.total,
+        horse: SPR.horse.map((i) => (i ? [i.naturalWidth, i.naturalHeight] : null)),
+        rival: SPR.rival.map((i) => (i ? [i.naturalWidth, i.naturalHeight] : null)) };
+    },
+    rivalState() { return course.rivals.map((r) => ({ id: r.id, dMeet: r.dMeet, v: r.v, spawned: r.spawned, rd: r.rd, passed: r.passed, hit: r.hit })); },
+    double() { if (state.mode === 'running' && !state.onGround && state.jumps === 1) { doDouble(); return true; } return false; },
     getCourse() {
       return {
         t300: course.t300, t600: course.t600, tfin: course.tfin,
         obstacles: course.obstacles.map((o) => ({ id: o.id, kind: o.kind, double: o.double || 0, dc: o.dc, d0: o.d0, d1: o.d1, h: o.h || 0, size: o.size || '', hit: o.hit, resolved: o.resolved })),
-        shoes: course.shoes.map((s) => ({ id: s.id, d: s.d, h: s.h, level: s.level, taken: s.taken })),
+        shoes: course.shoes.map((s) => ({ id: s.id, d: s.d, h: s.h, level: s.level, big: s.big, val: s.val, taken: s.taken })),
+        rivals: course.rivals.map((r) => ({ id: r.id, dMeet: r.dMeet, v: r.v })),
         marks: course.marks.map((m) => ({ d: m.d, m: m.m, key: m.key })),
       };
     },
@@ -2359,7 +2883,8 @@
       state.dist = target;
       for (const o of course.obstacles) if (o.d1 < target) { o.resolved = true; o.hit = true; }
       for (const s of course.shoes) if (s.d < target - 2) s.taken = true;
-      state.msIdx = MS.filter((m) => m.d <= target).length;
+      for (const r of course.rivals) if (r.dMeet < target - 4) { r.spawned = true; r.rd = target - 20; r.passed = true; r.hit = true; }
+      state.msIdx = LV.ms.filter((m) => m.d <= target).length;
       return true;
     },
   };
