@@ -21911,6 +21911,77 @@ function toggleLoungeMax(ev){
   DATA.races.forEach(function(r){ BYKEY[r.key] = r; });
   var state = { open:false, key: DATA.defaultKey || DATA.races[0].key };
 
+  /* ===== 첫 창 경주 자동 선택 (2026-12-27) =====
+     레드마 라운지에 들어와 RA 로고 인트로(2.4초)가 끝나면 '통계 예상' 표가 늘 서울 1R 이 아니라
+     지금 KST 시각 기준 '현재 진행 중이거나 다음에 남은' 경주로 열리게 한다.
+       · 경주 상태: PUB_KR_SCHEDULE_BY_DATE[날짜][경마장][r].status ('done' = 확정) · 시각은 각 경주의 time(HH:MM, KST)
+       · 1) 발주 시각이 지났어도 LIVE_GRACE_MIN(10분) 이내이고 아직 확정 전  → '현재 진행 중' 경주 (가장 최근 발주)
+       · 2) 아직 발주 전인 경주 중 가장 빠른 경주                            → '다음 경주'
+       · 3) 오늘 경주가 모두 확정됐으면                                       → 가장 늦은(마지막) 경주
+       · 표 날짜가 오늘(KST)이 아니면(어제 표 등)                             → 기존 defaultKey 그대로
+     · 이 선택은 라운지에 새로 들어올 때(인트로 시작·끝)에만 한다. ◀/▶ · ←/→ 로 수동 이동한 경주는 그대로 둔다. */
+  var LS_LIVE_GRACE_MIN = 10;
+  function lsKstMinutes(ms){
+    var d = new Date((ms == null ? Date.now() : ms) + 9 * 3600 * 1000);
+    return d.getUTCHours() * 60 + d.getUTCMinutes();
+  }
+  function lsDataDateKey(){
+    var m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(String(DATA.dateLabel || ''));
+    if(!m) return (typeof pubKstTodayKey === 'function') ? pubKstTodayKey() : '';
+    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  }
+  function lsScheduleRec(dateKey, r){
+    try{
+      var day = (typeof PUB_KR_SCHEDULE_BY_DATE !== 'undefined') ? PUB_KR_SCHEDULE_BY_DATE[dateKey] : null;
+      if(!day) return null;
+      var arr = day[r.meet] || [];
+      for(var i = 0; i < arr.length; i++){ if(Number(arr[i].r) === Number(r.rc)) return arr[i]; }
+    }catch(e){}
+    return null;
+  }
+  function lsPickCurrentKey(nowMs){
+    var races = DATA.races || [];
+    if(!races.length) return null;
+    var now = (nowMs == null) ? Date.now() : nowMs;
+    var dateKey = lsDataDateKey();
+    var todayKey = (typeof pubKstTodayKey === 'function') ? pubKstTodayKey(now) : dateKey;
+    if(!dateKey || dateKey !== todayKey) return null;   /* 오늘 편성 표가 아니면 기존 defaultKey 유지 */
+    var nowMin = lsKstMinutes(now);
+    var items = races.map(function(r){
+      var tm = /^(\d{1,2}):(\d{2})/.exec(String(r.time || ''));
+      var rec = lsScheduleRec(dateKey, r);
+      return {
+        key: r.key,
+        min: tm ? (Number(tm[1]) * 60 + Number(tm[2])) : null,
+        done: !!(rec && rec.status === 'done')        /* 이미 확정된 경주는 제외 (status !== 'done' 만 남김) */
+      };
+    });
+    /* 1) 현재 진행 중 — 발주 시각이 지났고 LIVE_GRACE_MIN 이내이며 아직 확정 전인 경주 (가장 최근 발주) */
+    var live = null;
+    items.forEach(function(x){
+      if(x.done || x.min == null) return;
+      if(x.min <= nowMin && (nowMin - x.min) <= LS_LIVE_GRACE_MIN && (!live || x.min > live.min)) live = x;
+    });
+    if(live) return live.key;
+    /* 2) 다음 남은 경주 — 아직 발주 전인 경주 중 가장 빠른 경주 */
+    var next = null;
+    items.forEach(function(x){
+      if(x.done || x.min == null) return;
+      if(x.min > nowMin && (!next || x.min < next.min)) next = x;
+    });
+    if(next) return next.key;
+    /* 3) 모두 끝났으면(확정) → 가장 늦은(마지막) 경주 */
+    var last = null;
+    items.forEach(function(x){
+      if(x.min == null) return;
+      if(!last || x.min > last.min) last = x;
+    });
+    if(last) return last.key;
+    return races[races.length - 1].key;
+  }
+  window.loungeStatsPickKeyAt = lsPickCurrentKey;   /* 검증용 · 인자 없이 부르면 지금 시각 기준 */
+
+
   var SYMS = ['☆','◎','○','△','▲'];
   var RANK_MARK = ['◎','○','▲','△','5위'];
 
@@ -22169,9 +22240,15 @@ function toggleLoungeMax(ev){
     if(on) render();
   }
 
+  /* 라운지 진입(인트로 시작·끝) 때마다 첫 창 경주를 '현재 진행 중 / 다음 남은' 경주로 — 수동 이동(◀/▶)은 건드리지 않는다 */
+  function armInitialRace(){
+    var k = lsPickCurrentKey();
+    if(k && BYKEY[k]) state.key = k;
+  }
   /* RA 로고 인트로 시작 → 통계 예상 숨김 · 인트로 끝(2.4초) → 통계 예상 자동 표시 */
-  window.loungeStageIntroStarted = function(){ if(state.open) setOpen(false, true); };
+  window.loungeStageIntroStarted = function(){ armInitialRace(); if(state.open) setOpen(false, true); };
   window.loungeStageIntroEnded = function(){
+    armInitialRace();
     var talk = $('view-talk');
     if(!talk || !talk.classList.contains('active')) return;
     setOpen(true);
