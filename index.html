@@ -7064,7 +7064,7 @@ body.sk-lock{overflow:hidden}
           <div class="kpi"><div class="k-label">오늘 등록 경주</div><div class="k-val" id="pickKpiTotal">36<small>경주</small></div><div class="k-sub">레드마 AI 4개 지역 합산 (서울 · 부경 · 제주 · 영천)</div></div>
           <div class="kpi k-teal"><div class="k-label">공개 상태</div><div class="k-val" id="pickKpiOpen">0<small>공개</small></div><div class="k-sub">공개 설정 + 무료 체험 경주</div></div>
           <div class="kpi k-gold"><div class="k-label">JRA AI 구장</div><div class="k-val">12<small>구장</small></div><div class="k-sub">JRA · NAR · 반에이 (구장별 12R)</div></div>
-          <div class="kpi"><div class="k-label">오늘 확정 경주</div><div class="k-val">4<small>R</small></div><div class="k-sub">오늘 경주 기준</div></div>
+          <div class="kpi"><div class="k-label">오늘 확정 경주</div><div class="k-val" id="kpiDoneRaces">0<small>R</small></div><div class="k-sub">오늘 경주 기준 · 결과 확정 시 자동 반영</div></div>
         </div>
 
         <div class="a-filters">
@@ -12181,6 +12181,9 @@ function renderAdminPicks(){
   const krRaces = KR_TRACKS.reduce((acc, t) => acc.concat(RACES[t] || []), []);
   const kTotal = $('#pickKpiTotal'); if(kTotal) kTotal.innerHTML = krRaces.length + '<small>경주</small>';
   const kOpen = $('#pickKpiOpen'); if(kOpen) kOpen.innerHTML = krRaces.filter(r => r.open || r.trial).length + '<small>공개</small>';
+  // 오늘 확정 경주 — 고정 숫자가 아니라 오늘(KST) redma_races 행 중 status === 'done' 을 실시간 집계 (5분 동기화가 DB 상태를 갱신하면 바로 반영)
+  const todayKstKey = (typeof pubKstTodayKey === 'function') ? pubKstTodayKey() : '';
+  const kDone = $('#kpiDoneRaces'); if(kDone) kDone.innerHTML = krRaces.filter(r => r.race_date === todayKstKey && r.status === 'done').length + '<small>R</small>';
 
   const tbody = $('#pickTbody');
   if(!tbody) return;
