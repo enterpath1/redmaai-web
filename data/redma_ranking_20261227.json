@@ -2,15 +2,15 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261227,
  "date_label": "2026년 12월 27일 (일)",
- "generated_at_kst": "2026-12-27 16:07:50",
- "updated_label": "16:07 KST",
- "result_fetched_at_kst": "2026-12-27 16:07:36",
+ "generated_at_kst": "2026-12-27 16:12:46",
+ "updated_label": "16:12 KST",
+ "result_fetched_at_kst": "2026-12-27 16:12:30",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-27 08:56 수집",
  "summary": {
   "races_total": 17,
-  "races_finished": 12,
-  "races_pending": 5,
+  "races_finished": 13,
+  "races_pending": 4,
   "targets_total": 46,
   "targets": {
    "전문위원": 9,
@@ -1738,9 +1738,7 @@
      "win_odds_hit": 4.0
     }
    }
-  }
- ],
- "pending_races": [
+  },
   {
    "key": "bk-6",
    "meet": "부경",
@@ -1749,8 +1747,143 @@
    "rc_dist": 1800,
    "n_entries": 11,
    "rc_name": "일반",
-   "status": "결과 대기"
-  },
+   "result": [
+    {
+     "ord": 1,
+     "chul_no": 3,
+     "hr_name": "토함산닌자",
+     "jk_name": "진겸",
+     "rc_time": 0.0,
+     "win_odds": 1.7
+    },
+    {
+     "ord": 2,
+     "chul_no": 7,
+     "hr_name": "선라이트",
+     "jk_name": "최은경",
+     "rc_time": 0.0,
+     "win_odds": 20.3
+    },
+    {
+     "ord": 3,
+     "chul_no": 6,
+     "hr_name": "메이크잇베터",
+     "jk_name": "김동영",
+     "rc_time": 0.0,
+     "win_odds": 8.8
+    }
+   ],
+   "win_odds": 1.7,
+   "notes": [],
+   "horse_names": {
+    "1": "리먼트",
+    "2": "커넥트마린",
+    "3": "토함산닌자",
+    "4": "플라잉더럭키",
+    "5": "필승여제",
+    "6": "메이크잇베터",
+    "7": "선라이트",
+    "8": "메가머신",
+    "9": "굿대디",
+    "10": "바벨모모",
+    "11": "판타스틱이글"
+   },
+   "picks": {
+    "consensus": {
+     "picks": [
+      3,
+      4,
+      6,
+      8,
+      10
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": true,
+     "win_odds_hit": 1.7
+    },
+    "info_a": {
+     "picks": [
+      3,
+      8,
+      6,
+      7,
+      4,
+      11,
+      9,
+      10,
+      1,
+      5,
+      2
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": true,
+     "win_odds_hit": 1.7
+    },
+    "info_b": {
+     "picks": [
+      4,
+      10,
+      3,
+      9,
+      5,
+      11
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false,
+     "win_odds_hit": 0.0
+    },
+    "info_c": {
+     "picks": [
+      4,
+      6,
+      10,
+      8,
+      3,
+      11
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": true,
+     "win_odds_hit": 0.0
+    },
+    "expert_group": {
+     "picks": [
+      6,
+      1,
+      10,
+      9
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true,
+     "win_odds_hit": 0.0
+    },
+    "quant_v2": {
+     "picks": [
+      3,
+      4,
+      8,
+      5,
+      11
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false,
+     "win_odds_hit": 1.7
+    }
+   }
+  }
+ ],
+ "pending_races": [
   {
    "key": "sl-8",
    "meet": "서울",
@@ -1798,16 +1931,16 @@
    "label": "공개 컨센서스 통합",
    "desc": "전문가 의견·인기도·공개 예상 목록을 모은 통합 순위(예상지 컨센서스)",
    "order": 0,
-   "n": 12,
-   "win_hits": 5,
-   "win_pct": 41.7,
+   "n": 13,
+   "win_hits": 6,
+   "win_pct": 46.2,
    "combo_hits": 3,
-   "combo_pct": 25.0,
-   "place_hits": 7,
-   "place_pct": 58.3,
-   "top3_cover_hits": 3,
-   "top3_cover_pct": 25.0,
-   "return_pct": 76.7,
+   "combo_pct": 23.1,
+   "place_hits": 8,
+   "place_pct": 61.5,
+   "top3_cover_hits": 4,
+   "top3_cover_pct": 30.8,
+   "return_pct": 83.8,
    "races": [
     {
      "key": "sl-1",
@@ -2012,6 +2145,23 @@
      "combo": false,
      "place": true,
      "top3_cover": false
+    },
+    {
+     "key": "bk-6",
+     "meet": "부경",
+     "rc_no": 6,
+     "st_time": "16:05",
+     "picks": [
+      3,
+      4,
+      6,
+      8,
+      10
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
     }
    ],
    "rank": 1,
@@ -2026,16 +2176,16 @@
    "label": "정보 사이트 C",
    "desc": "공개 예상 목록 상위 5두 (17경주 전체)",
    "order": 3,
-   "n": 12,
+   "n": 13,
    "win_hits": 5,
-   "win_pct": 41.7,
+   "win_pct": 38.5,
    "combo_hits": 2,
-   "combo_pct": 16.7,
+   "combo_pct": 15.4,
    "place_hits": 6,
-   "place_pct": 50.0,
-   "top3_cover_hits": 4,
-   "top3_cover_pct": 33.3,
-   "return_pct": 91.7,
+   "place_pct": 46.2,
+   "top3_cover_hits": 5,
+   "top3_cover_pct": 38.5,
+   "return_pct": 84.6,
    "races": [
     {
      "key": "sl-1",
@@ -2252,6 +2402,24 @@
      "combo": false,
      "place": false,
      "top3_cover": false
+    },
+    {
+     "key": "bk-6",
+     "meet": "부경",
+     "rc_no": 6,
+     "st_time": "16:05",
+     "picks": [
+      4,
+      6,
+      10,
+      8,
+      3,
+      11
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": true
     }
    ],
    "rank": 2,
@@ -2266,16 +2434,16 @@
    "label": "정보 사이트 B",
    "desc": "공개 예상 목록 상위 5두 (17경주 전체)",
    "order": 2,
-   "n": 12,
+   "n": 13,
    "win_hits": 4,
-   "win_pct": 33.3,
+   "win_pct": 30.8,
    "combo_hits": 3,
-   "combo_pct": 25.0,
+   "combo_pct": 23.1,
    "place_hits": 5,
-   "place_pct": 41.7,
+   "place_pct": 38.5,
    "top3_cover_hits": 4,
-   "top3_cover_pct": 33.3,
-   "return_pct": 69.2,
+   "top3_cover_pct": 30.8,
+   "return_pct": 63.8,
    "races": [
     {
      "key": "sl-1",
@@ -2492,6 +2660,24 @@
      "combo": true,
      "place": true,
      "top3_cover": false
+    },
+    {
+     "key": "bk-6",
+     "meet": "부경",
+     "rc_no": 6,
+     "st_time": "16:05",
+     "picks": [
+      4,
+      10,
+      3,
+      9,
+      5,
+      11
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false
     }
    ],
    "rank": 3,
@@ -2506,16 +2692,16 @@
    "label": "정보 사이트 A",
    "desc": "공개 예상 순위 상위 5두 (17경주 전체)",
    "order": 1,
-   "n": 12,
-   "win_hits": 3,
-   "win_pct": 25.0,
+   "n": 13,
+   "win_hits": 4,
+   "win_pct": 30.8,
    "combo_hits": 1,
-   "combo_pct": 8.3,
-   "place_hits": 7,
-   "place_pct": 58.3,
-   "top3_cover_hits": 2,
-   "top3_cover_pct": 16.7,
-   "return_pct": 60.8,
+   "combo_pct": 7.7,
+   "place_hits": 8,
+   "place_pct": 61.5,
+   "top3_cover_hits": 3,
+   "top3_cover_pct": 23.1,
+   "return_pct": 69.2,
    "races": [
     {
      "key": "sl-1",
@@ -2790,6 +2976,29 @@
      "combo": false,
      "place": true,
      "top3_cover": false
+    },
+    {
+     "key": "bk-6",
+     "meet": "부경",
+     "rc_no": 6,
+     "st_time": "16:05",
+     "picks": [
+      3,
+      8,
+      6,
+      7,
+      4,
+      11,
+      9,
+      10,
+      1,
+      5,
+      2
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
     }
    ],
    "rank": 4,
@@ -2804,16 +3013,16 @@
    "label": "전문가 그룹",
    "desc": "전문가 9인 종합 5두 (부경 10경주)",
    "order": 5,
-   "n": 12,
+   "n": 13,
    "win_hits": 2,
-   "win_pct": 16.7,
+   "win_pct": 15.4,
    "combo_hits": 1,
-   "combo_pct": 8.3,
-   "place_hits": 4,
-   "place_pct": 33.3,
-   "top3_cover_hits": 3,
-   "top3_cover_pct": 25.0,
-   "return_pct": 30.8,
+   "combo_pct": 7.7,
+   "place_hits": 5,
+   "place_pct": 38.5,
+   "top3_cover_hits": 4,
+   "top3_cover_pct": 30.8,
+   "return_pct": 28.5,
    "races": [
     {
      "key": "sl-1",
@@ -3014,6 +3223,22 @@
      "combo": false,
      "place": false,
      "top3_cover": false
+    },
+    {
+     "key": "bk-6",
+     "meet": "부경",
+     "rc_no": 6,
+     "st_time": "16:05",
+     "picks": [
+      6,
+      1,
+      10,
+      9
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
     }
    ],
    "rank": 5,
@@ -3155,16 +3380,16 @@
     "speed_baseline_roi_pct": 78.41
    },
    "today": {
-    "n": 12,
-    "win_hits": 4,
-    "win_pct": 33.3,
+    "n": 13,
+    "win_hits": 5,
+    "win_pct": 38.5,
     "combo_hits": 3,
-    "combo_pct": 25.0,
-    "place_hits": 7,
-    "place_pct": 58.3,
+    "combo_pct": 23.1,
+    "place_hits": 8,
+    "place_pct": 61.5,
     "top3_cover_hits": 6,
-    "top3_cover_pct": 50.0,
-    "return_pct": 80.8,
+    "top3_cover_pct": 46.2,
+    "return_pct": 87.7,
     "races": [
      {
       "key": "sl-1",
@@ -3381,6 +3606,24 @@
       "place": true,
       "top3_cover": false,
       "prob_first": 18.8
+     },
+     {
+      "key": "bk-6",
+      "meet": "부경",
+      "rc_no": 6,
+      "st_time": "16:05",
+      "picks": [
+       3,
+       4,
+       8,
+       5,
+       11
+      ],
+      "win": true,
+      "combo": false,
+      "place": true,
+      "top3_cover": false,
+      "prob_first": 21.34
      }
     ]
    }
