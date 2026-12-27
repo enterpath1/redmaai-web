@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>레드마 스포츠 (REDMA SPORTS) — AI 확률 · 기댓값(EV) 데이터 분석</title>
+  <link rel="icon" type="image/png" href="rs-logo.png" />
+  <link rel="apple-touch-icon" href="rs-logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script>
@@ -19,9 +21,11 @@
             cardBg: '#121216',
             cardHover: '#18181f',
             borderSubtle: '#24242b',
-            neonLime: '#c6f135',
+            stadium: '#00E59B',
+            stadiumHi: '#2BF2B4',
+            inkDark: '#041A12',
             emeraldAcc: '#10b981',
-            coralRed: '#f43f5e',
+            coralRed: '#FF2A3A',
             mutedSlate: '#94a3b8',
           }
         }
@@ -70,15 +74,15 @@
 
     /* 토글 스위치 */
     .toggle-checkbox:checked + .toggle-label {
-      background-color: #c6f135;
+      background-color: #00E59B;
     }
     .toggle-checkbox:checked + .toggle-label .toggle-knob {
       transform: translateX(16px);
-      background-color: #0a0a0c;
+      background-color: #041A12;
     }
   </style>
 </head>
-<body class="bg-bgBase text-slate-100 antialiased selection:bg-neonLime/20 selection:text-neonLime min-h-screen flex flex-col">
+<body class="bg-bgBase text-slate-100 antialiased selection:bg-stadium/20 selection:text-stadium min-h-screen flex flex-col">
 
   <!-- ==================== 상단 글로벌 네비게이션 ==================== -->
   <header class="sticky top-0 z-40 bg-bgBase/90 backdrop-blur-xl border-b border-borderSubtle">
@@ -86,36 +90,31 @@
       <div class="flex items-center justify-between h-16 gap-4">
         <!-- 로고 -->
         <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="switchTab('home')">
-          <div class="w-9 h-9 rounded-xl bg-neonLime/10 border border-neonLime/40 flex items-center justify-center">
-            <svg class="w-5 h-5 text-neonLime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 17l6-6 4 4 8-8"></path>
-              <path d="M17 7h4v4"></path>
-            </svg>
-          </div>
+          <img src="rs-logo.webp" alt="REDMA SPORTS 로고" width="40" height="40" decoding="async" class="w-10 h-10 rounded-xl object-cover shrink-0" />
           <div class="leading-none">
-            <div class="text-base sm:text-lg font-black tracking-tight text-white">REDMA <span class="text-neonLime">SPORTS</span></div>
+            <div class="text-base sm:text-lg font-black tracking-tight"><span class="text-[#FF2A3A]">REDMA</span> <span class="text-stadium">SPORTS</span></div>
             <div class="text-[10px] font-medium text-mutedSlate mt-0.5 tracking-wide">레드마 스포츠 · AI 퀀트 분석</div>
           </div>
         </div>
 
         <!-- 데스크톱 6대 탭 메뉴 -->
         <nav class="hidden lg:flex items-center gap-1 bg-cardBg p-1 rounded-xl border border-borderSubtle" id="desktopNav">
-          <button data-tab="home" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-neonLime text-bgBase">홈 / 라이브</button>
+          <button data-tab="home" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-stadium text-inkDark">홈 / 라이브</button>
           <button data-tab="match" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white">매치 센터</button>
           <button data-tab="roi" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white">AI 성적표</button>
           <button data-tab="optimizer" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white">조합 최적화기</button>
           <button data-tab="insights" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white">인사이트 / 복기</button>
           <button data-tab="paper" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white">모의 베팅 &amp; 켈리</button>
-          <button data-tab="lounge" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white flex items-center gap-1.5">토론 라운지 <span class="px-1 py-0.5 rounded bg-neonLime text-bgBase text-[9px] font-black leading-none">NEW</span></button>
+          <button data-tab="lounge" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white flex items-center gap-1.5">토론 라운지 <span class="px-1 py-0.5 rounded bg-stadium text-inkDark text-[9px] font-black leading-none">NEW</span></button>
         </nav>
 
         <!-- 우측 상태 버튼 -->
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="switchTab('paper')" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cardBg border border-borderSubtle hover:border-neonLime/40 transition-colors text-xs">
+          <button onclick="switchTab('paper')" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cardBg border border-borderSubtle hover:border-stadium/40 transition-colors text-xs">
             <span class="text-mutedSlate">가상 시드</span>
-            <span id="headerBankroll" class="font-bold text-neonLime tabular-nums">1,000,000원</span>
+            <span id="headerBankroll" class="font-bold text-stadium tabular-nums">1,000,000원</span>
           </button>
-          <button onclick="openTelegramModal()" class="px-3 py-1.5 rounded-lg bg-cardBg hover:bg-cardHover border border-borderSubtle hover:border-neonLime/40 text-xs font-semibold text-white transition-colors flex items-center gap-1.5">
+          <button onclick="openTelegramModal()" class="px-3 py-1.5 rounded-lg bg-cardBg hover:bg-cardHover border border-borderSubtle hover:border-stadium/40 text-xs font-semibold text-white transition-colors flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emeraldAcc live-dot"></span>
             <span class="hidden sm:inline">알림 연동</span>
           </button>
@@ -124,13 +123,13 @@
 
       <!-- 모바일 가로 스크롤 탭 -->
       <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5" id="mobileNav">
-        <button data-tab="home" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neonLime text-bgBase">홈 / 라이브</button>
+        <button data-tab="home" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stadium text-inkDark">홈 / 라이브</button>
         <button data-tab="match" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle">매치 센터</button>
         <button data-tab="roi" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle">AI 성적표</button>
         <button data-tab="optimizer" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle">조합 최적화기</button>
         <button data-tab="insights" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle">인사이트 / 복기</button>
         <button data-tab="paper" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle">모의 베팅 &amp; 켈리</button>
-        <button data-tab="lounge" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle flex items-center gap-1">토론 라운지 <span class="px-1 py-0.5 rounded bg-neonLime text-bgBase text-[9px] font-black leading-none">NEW</span></button>
+        <button data-tab="lounge" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle flex items-center gap-1">토론 라운지 <span class="px-1 py-0.5 rounded bg-stadium text-inkDark text-[9px] font-black leading-none">NEW</span></button>
       </div>
     </div>
 
@@ -144,17 +143,17 @@
         <div class="flex-1 overflow-hidden ticker-wrap">
           <div class="ticker-track flex items-center gap-8 text-[11px] sm:text-xs text-slate-300 tabular-nums whitespace-nowrap">
             <span>🚨 <strong class="text-white">[EPL]</strong> 아스널 승 <span class="text-coralRed font-semibold">1.85 → 1.62 급락</span> (AI 가치 대비 과열)</span>
-            <span>⚡ <strong class="text-white">[KBO]</strong> LG 승 <span class="text-neonLime font-semibold">1.72 → 1.94 상승</span> (Value Bet 진입)</span>
+            <span>⚡ <strong class="text-white">[KBO]</strong> LG 승 <span class="text-stadium font-semibold">1.72 → 1.94 상승</span> (Value Bet 진입)</span>
             <span>📊 <strong class="text-white">[NBA]</strong> 레이커스 vs 셀틱스 <span class="text-emeraldAcc font-semibold">언오버 224.5 → 221.0</span></span>
             <span>⚠️ <strong class="text-white">[라리가]</strong> 바르셀로나 핵심 MF <span class="text-coralRed font-semibold">출전 불투명</span> (승률 -4.2%p)</span>
             <!-- Seamless loop clone -->
             <span>🚨 <strong class="text-white">[EPL]</strong> 아스널 승 <span class="text-coralRed font-semibold">1.85 → 1.62 급락</span> (AI 가치 대비 과열)</span>
-            <span>⚡ <strong class="text-white">[KBO]</strong> LG 승 <span class="text-neonLime font-semibold">1.72 → 1.94 상승</span> (Value Bet 진입)</span>
+            <span>⚡ <strong class="text-white">[KBO]</strong> LG 승 <span class="text-stadium font-semibold">1.72 → 1.94 상승</span> (Value Bet 진입)</span>
             <span>📊 <strong class="text-white">[NBA]</strong> 레이커스 vs 셀틱스 <span class="text-emeraldAcc font-semibold">언오버 224.5 → 221.0</span></span>
             <span>⚠️ <strong class="text-white">[라리가]</strong> 바르셀로나 핵심 MF <span class="text-coralRed font-semibold">출전 불투명</span> (승률 -4.2%p)</span>
           </div>
         </div>
-        <button onclick="openTelegramModal()" class="shrink-0 text-[11px] font-semibold text-neonLime hover:underline flex items-center gap-1 whitespace-nowrap">
+        <button onclick="openTelegramModal()" class="shrink-0 text-[11px] font-semibold text-stadium hover:underline flex items-center gap-1 whitespace-nowrap">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.69 7.97c-.13.57-.46.71-.94.44l-2.6-1.92-1.25 1.2c-.14.14-.26.26-.53.26l.19-2.64 4.81-4.35c.21-.19-.05-.29-.32-.1l-5.95 3.74-2.56-.8c-.56-.17-.57-.56.12-.83l10.01-3.86c.46-.17.87.11.71.89z"/></svg>
           텔레그램 알림 연동
         </button>
@@ -178,7 +177,7 @@
               광고 배너 0개 · 무로그인 핵심 지표 전체 공개
             </div>
             <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
-              감(感)은 버리고, <span class="text-neonLime">확률과 기댓값(EV)</span>으로 본다.
+              감(感)은 버리고, <span class="text-stadium">확률과 기댓값(EV)</span>으로 본다.
             </h1>
           </div>
           <p class="text-xs text-mutedSlate mt-2">
@@ -188,7 +187,7 @@
 
         <div class="md:col-span-2 bg-cardBg border border-borderSubtle rounded-2xl p-5 flex flex-col justify-center">
           <div class="text-[11px] font-medium text-mutedSlate">30일 환수율 (ROI)</div>
-          <div class="text-2xl sm:text-3xl font-black text-neonLime tabular-nums mt-1">104.8%</div>
+          <div class="text-2xl sm:text-3xl font-black text-stadium tabular-nums mt-1">104.8%</div>
           <div class="text-[11px] text-emeraldAcc mt-1 tabular-nums">시장 대비 +26.4%p</div>
         </div>
 
@@ -208,7 +207,7 @@
       <!-- 종목 필터 -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="sportFilterPills">
-          <button data-sport="all" class="sport-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-neonLime text-bgBase transition-all">전체 (6)</button>
+          <button data-sport="all" class="sport-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stadium text-inkDark transition-all">전체 (6)</button>
           <button data-sport="soccer" class="sport-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle hover:text-white transition-all">⚽ 축구</button>
           <button data-sport="baseball" class="sport-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle hover:text-white transition-all">⚾ 야구</button>
           <button data-sport="basketball" class="sport-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle hover:text-white transition-all">🏀 농구</button>
@@ -225,7 +224,7 @@
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-white flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-neonLime"></span>
+              <span class="w-2 h-2 rounded-full bg-stadium"></span>
               리그별 이변(Upset) 발생 지수 히트맵
             </h2>
             <p class="text-xs text-mutedSlate mt-0.5">최근 2주간 정배당(인기팀) 안착률 vs 역배당 이변 빈도 — 타일을 클릭해 상세 코멘트를 확인하세요.</p>
@@ -250,10 +249,10 @@
       <div class="flex flex-wrap items-center justify-between gap-3 bg-cardBg border border-borderSubtle rounded-2xl p-4">
         <div class="flex flex-wrap items-center gap-3">
           <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-xs font-semibold text-slate-300 hover:text-white transition-colors">← 목록</button>
-          <select id="matchSelector" onchange="selectMatch(this.value)" class="bg-bgBase border border-borderSubtle rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-neonLime"></select>
+          <select id="matchSelector" onchange="selectMatch(this.value)" class="bg-bgBase border border-borderSubtle rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-stadium"></select>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="sendCurrentMatchToKelly()" class="px-3.5 py-1.5 rounded-lg bg-neonLime hover:bg-lime-300 text-bgBase text-xs font-black transition-colors">
+          <button onclick="sendCurrentMatchToKelly()" class="px-3.5 py-1.5 rounded-lg bg-stadium hover:bg-stadiumHi text-inkDark text-xs font-black transition-colors">
             켈리 계산기로 보내기 →
           </button>
         </div>
@@ -307,14 +306,14 @@
         <div class="lg:col-span-6 bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-white">종목 맞춤형 핵심 지표 비교</h3>
-            <span id="detailMetricTag" class="text-[11px] font-semibold text-neonLime"></span>
+            <span id="detailMetricTag" class="text-[11px] font-semibold text-stadium"></span>
           </div>
           <div id="detailMetricsBars" class="space-y-4"></div>
         </div>
 
         <div class="lg:col-span-6 bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-3">
           <h3 class="text-sm font-bold text-white flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-neonLime"></span>AI 3줄 정밀 브리핑
+            <span class="w-2 h-2 rounded-full bg-stadium"></span>AI 3줄 정밀 브리핑
           </h3>
           <div id="detailBriefingList" class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
         </div>
@@ -330,7 +329,7 @@
         </div>
         <div class="inline-flex items-center p-1 rounded-xl bg-cardBg border border-borderSubtle" id="roiPeriodTabs">
           <button data-period="7d" class="roi-period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-mutedSlate hover:text-white transition-all">7일</button>
-          <button data-period="30d" class="roi-period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neonLime text-bgBase transition-all">30일</button>
+          <button data-period="30d" class="roi-period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-stadium text-inkDark transition-all">30일</button>
           <button data-period="season" class="roi-period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-mutedSlate hover:text-white transition-all">시즌 누적</button>
         </div>
       </div>
@@ -345,7 +344,7 @@
             <p class="text-xs text-mutedSlate">정액 베팅 기준 REDMA AI vs 시장 인기팀</p>
           </div>
           <div class="flex items-center gap-4 text-xs">
-            <span class="flex items-center gap-1.5 text-slate-200"><span class="w-3 h-0.5 bg-neonLime inline-block"></span>REDMA AI</span>
+            <span class="flex items-center gap-1.5 text-slate-200"><span class="w-3 h-0.5 bg-stadium inline-block"></span>REDMA AI</span>
             <span class="flex items-center gap-1.5 text-mutedSlate"><span class="w-3 h-0.5 bg-coralRed inline-block"></span>인기팀 평균</span>
           </div>
         </div>
@@ -386,20 +385,20 @@
       <div class="bg-cardBg border border-borderSubtle rounded-2xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
         <div>
           <label class="block text-xs font-semibold text-mutedSlate mb-2">목표 폴더 수</label>
-          <select id="optFolders" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-neonLime">
+          <select id="optFolders" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-stadium">
             <option value="2" selected>2폴더 (안정형)</option>
             <option value="3">3폴더 (밸런스)</option>
           </select>
         </div>
         <div>
           <label class="block text-xs font-semibold text-mutedSlate mb-2">최소 단일 EV 필터</label>
-          <select id="optMinEv" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-neonLime">
+          <select id="optMinEv" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-stadium">
             <option value="1.00">EV ≥ 1.00 (전체 양수)</option>
             <option value="1.08" selected>EV ≥ 1.08 (우량 픽)</option>
             <option value="1.12">EV ≥ 1.12 (엄선 Value)</option>
           </select>
         </div>
-        <button onclick="runOptimizer()" class="w-full py-2.5 px-4 rounded-xl bg-neonLime hover:bg-lime-300 text-bgBase font-black text-sm transition-colors">
+        <button onclick="runOptimizer()" class="w-full py-2.5 px-4 rounded-xl bg-stadium hover:bg-stadiumHi text-inkDark font-black text-sm transition-colors">
           최적 조합 추출하기
         </button>
       </div>
@@ -435,7 +434,7 @@
             <h3 class="text-sm sm:text-base font-bold text-white">켈리 기준(Kelly Criterion) 계산기</h3>
             <div class="inline-flex p-0.5 rounded-lg bg-bgBase border border-borderSubtle text-[11px]" id="kellyFractionGroup">
               <button data-frac="1" class="kelly-frac-btn px-2.5 py-1 rounded-md font-semibold text-mutedSlate">풀 켈리</button>
-              <button data-frac="0.5" class="kelly-frac-btn px-2.5 py-1 rounded-md font-bold bg-neonLime text-bgBase">하프 켈리</button>
+              <button data-frac="0.5" class="kelly-frac-btn px-2.5 py-1 rounded-md font-bold bg-stadium text-inkDark">하프 켈리</button>
               <button data-frac="0.25" class="kelly-frac-btn px-2.5 py-1 rounded-md font-semibold text-mutedSlate">쿼터 켈리</button>
             </div>
           </div>
@@ -443,22 +442,22 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="sm:col-span-2">
               <label class="block text-xs text-mutedSlate mb-1.5">대상 픽 메모</label>
-              <input id="kellyLabel" type="text" value="아스널 승 (EPL)" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-neonLime" />
+              <input id="kellyLabel" type="text" value="아스널 승 (EPL)" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-stadium" />
             </div>
             <div>
               <label class="block text-xs text-mutedSlate mb-1.5">총 시드머니 (원)</label>
-              <input id="kellyBankroll" type="number" value="1000000" step="10000" oninput="calcKelly()" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white tabular-nums focus:outline-none focus:border-neonLime" />
+              <input id="kellyBankroll" type="number" value="1000000" step="10000" oninput="calcKelly()" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white tabular-nums focus:outline-none focus:border-stadium" />
             </div>
             <div>
               <label class="block text-xs text-mutedSlate mb-1.5">AI 예측 승률 (%)</label>
-              <input id="kellyProb" type="number" value="54" step="0.5" min="1" max="99" oninput="calcKelly()" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white tabular-nums focus:outline-none focus:border-neonLime" />
+              <input id="kellyProb" type="number" value="54" step="0.5" min="1" max="99" oninput="calcKelly()" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white tabular-nums focus:outline-none focus:border-stadium" />
             </div>
             <div>
               <label class="block text-xs text-mutedSlate mb-1.5">시장 배당률 (배)</label>
-              <input id="kellyOdds" type="number" value="2.10" step="0.01" min="1.01" oninput="calcKelly()" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white tabular-nums focus:outline-none focus:border-neonLime" />
+              <input id="kellyOdds" type="number" value="2.10" step="0.01" min="1.01" oninput="calcKelly()" class="w-full bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-sm text-white tabular-nums focus:outline-none focus:border-stadium" />
             </div>
             <div class="flex items-end">
-              <button onclick="applyKellyToPaperBet()" class="w-full py-2.5 px-4 rounded-xl bg-neonLime hover:bg-lime-300 text-bgBase font-black text-sm transition-colors">
+              <button onclick="applyKellyToPaperBet()" class="w-full py-2.5 px-4 rounded-xl bg-stadium hover:bg-stadiumHi text-inkDark font-black text-sm transition-colors">
                 모의 베팅에 적용하기
               </button>
             </div>
@@ -466,9 +465,9 @@
         </div>
 
         <!-- 켈리 계산 결과 카드 -->
-        <div class="lg:col-span-5 bg-cardBg border border-neonLime/30 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+        <div class="lg:col-span-5 bg-cardBg border border-stadium/30 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-semibold text-neonLime mb-3">산출 결과 (최적 자금 배분)</div>
+            <div class="text-xs font-semibold text-stadium mb-3">산출 결과 (최적 자금 배분)</div>
             <div class="grid grid-cols-2 gap-4">
               <div class="bg-bgBase border border-borderSubtle rounded-xl p-3.5">
                 <div class="text-[11px] text-mutedSlate">적정 투입 비중</div>
@@ -476,11 +475,11 @@
               </div>
               <div class="bg-bgBase border border-borderSubtle rounded-xl p-3.5">
                 <div class="text-[11px] text-mutedSlate">기댓값 (EV)</div>
-                <div id="kellyEvOut" class="text-2xl font-black text-neonLime tabular-nums mt-1">0.00</div>
+                <div id="kellyEvOut" class="text-2xl font-black text-stadium tabular-nums mt-1">0.00</div>
               </div>
               <div class="col-span-2 bg-bgBase border border-borderSubtle rounded-xl p-4">
                 <div class="text-[11px] text-mutedSlate">권장 투입 금액</div>
-                <div id="kellyAmountOut" class="text-3xl font-black text-neonLime tabular-nums mt-1">0원</div>
+                <div id="kellyAmountOut" class="text-3xl font-black text-stadium tabular-nums mt-1">0원</div>
                 <div id="kellyProfitOut" class="text-xs text-emeraldAcc tabular-nums mt-1.5">기대 수익금: 0원</div>
               </div>
             </div>
@@ -510,7 +509,7 @@
             <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
               💬 토론 라운지
             </h2>
-            <span id="loungeTotalRoomsBadge" class="px-2.5 py-1 rounded-full bg-neonLime/15 text-neonLime border border-neonLime/30 text-[11px] font-bold tabular-nums">개설된 채팅방: 총 5개</span>
+            <span id="loungeTotalRoomsBadge" class="px-2.5 py-1 rounded-full bg-stadium/15 text-stadium border border-stadium/30 text-[11px] font-bold tabular-nums">개설된 채팅방: 총 5개</span>
             <span id="loungeTotalUsersBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldAcc/10 text-emeraldAcc border border-emeraldAcc/25 text-[11px] font-bold tabular-nums">
               <span class="w-1.5 h-1.5 rounded-full bg-emeraldAcc live-dot"></span>실시간 참여: 318명
             </span>
@@ -520,16 +519,16 @@
 
         <!-- 인라인 새 채팅방 개설 폼 -->
         <form onsubmit="createChatRoom(event)" class="pt-3 border-t border-borderSubtle flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <span class="text-xs font-bold text-neonLime shrink-0">+ 새 채팅방 개설</span>
-          <select id="newRoomSport" class="bg-bgBase border border-borderSubtle rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-neonLime shrink-0">
+          <span class="text-xs font-bold text-stadium shrink-0">+ 새 채팅방 개설</span>
+          <select id="newRoomSport" class="bg-bgBase border border-borderSubtle rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-stadium shrink-0">
             <option value="soccer">⚽ 축구</option>
             <option value="baseball">⚾ 야구</option>
             <option value="basketball">🏀 농구</option>
             <option value="volleyball">🏐 배구</option>
           </select>
-          <input id="newRoomCreator" type="text" placeholder="개설자 닉네임 (선택)" class="sm:w-36 bg-bgBase border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white placeholder-mutedSlate/70 focus:outline-none focus:border-neonLime shrink-0" />
-          <input id="newRoomTitle" type="text" placeholder="예: EPL 19R 아스널 vs 맨시티 언더/오버 의견 공유" class="flex-1 bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-mutedSlate/70 focus:outline-none focus:border-neonLime" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-neonLime hover:bg-lime-300 text-bgBase text-xs font-black transition-colors shrink-0">
+          <input id="newRoomCreator" type="text" placeholder="개설자 닉네임 (선택)" class="sm:w-36 bg-bgBase border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white placeholder-mutedSlate/70 focus:outline-none focus:border-stadium shrink-0" />
+          <input id="newRoomTitle" type="text" placeholder="예: EPL 19R 아스널 vs 맨시티 언더/오버 의견 공유" class="flex-1 bg-bgBase border border-borderSubtle rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-mutedSlate/70 focus:outline-none focus:border-stadium" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-stadium hover:bg-stadiumHi text-inkDark text-xs font-black transition-colors shrink-0">
             개설하기
           </button>
         </form>
@@ -573,7 +572,7 @@
     <div class="relative w-full max-w-md bg-cardBg border border-borderSubtle rounded-2xl p-6 shadow-2xl space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="px-2 py-0.5 rounded bg-neonLime/15 text-neonLime text-[10px] font-bold">TELEGRAM BOT</span>
+          <span class="px-2 py-0.5 rounded bg-stadium/15 text-stadium text-[10px] font-bold">TELEGRAM BOT</span>
           <h3 class="text-lg font-bold text-white mt-2">텔레그램 실시간 알림 설정</h3>
           <p class="text-xs text-mutedSlate mt-0.5">핵심 시그널 발생 시 봇으로 즉시 전송합니다.</p>
         </div>
@@ -620,7 +619,7 @@
       </div>
 
       <div class="flex gap-2">
-        <button onclick="sendTestTelegramAlert()" class="flex-1 py-2.5 rounded-xl bg-neonLime hover:bg-lime-300 text-bgBase text-xs font-black transition-colors">
+        <button onclick="sendTestTelegramAlert()" class="flex-1 py-2.5 rounded-xl bg-stadium hover:bg-stadiumHi text-inkDark text-xs font-black transition-colors">
           테스트 알림 발송
         </button>
         <button onclick="closeTelegramModal()" class="px-4 py-2.5 rounded-xl bg-cardHover border border-borderSubtle text-slate-200 text-xs font-bold">
@@ -915,11 +914,11 @@
         const active = btn.dataset.tab === tabId;
         if (btn.closest('#desktopNav')) {
           btn.className = active
-            ? 'nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-neonLime text-bgBase flex items-center gap-1.5'
+            ? 'nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-stadium text-inkDark flex items-center gap-1.5'
             : 'nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-mutedSlate hover:text-white flex items-center gap-1.5';
         } else {
           btn.className = active
-            ? 'nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neonLime text-bgBase flex items-center gap-1'
+            ? 'nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stadium text-inkDark flex items-center gap-1'
             : 'nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle flex items-center gap-1';
         }
       });
@@ -977,7 +976,7 @@
         const divergenceBadge = isOverheated
           ? `<span class="px-2 py-0.5 rounded bg-coralRed/15 text-coralRed border border-coralRed/30 text-[10px] font-bold tabular-nums">과열 경보: 대중 ${m.crowdVotes.home}% vs AI ${eff.home}% (+${crowdGap}%p)</span>`
           : isValue
-            ? `<span class="px-2 py-0.5 rounded bg-neonLime/15 text-neonLime border border-neonLime/30 text-[10px] font-bold tabular-nums">Value Bet · EV ${eff.ev.toFixed(2)}</span>`
+            ? `<span class="px-2 py-0.5 rounded bg-stadium/15 text-stadium border border-stadium/30 text-[10px] font-bold tabular-nums">Value Bet · EV ${eff.ev.toFixed(2)}</span>`
             : `<span class="px-2 py-0.5 rounded bg-zinc-800 text-mutedSlate text-[10px] font-semibold tabular-nums">EV ${eff.ev.toFixed(2)}</span>`;
 
         const voteSection = voted
@@ -996,14 +995,14 @@
           `
           : `
             <div class="grid ${m.hasDraw ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 pt-1">
-              <button onclick="castVote(event, '${m.id}', 'home')" class="py-1.5 rounded-lg bg-bgBase hover:bg-cardHover border border-borderSubtle hover:border-neonLime/50 text-[11px] font-semibold text-slate-200 transition-colors">홈 승</button>
+              <button onclick="castVote(event, '${m.id}', 'home')" class="py-1.5 rounded-lg bg-bgBase hover:bg-cardHover border border-borderSubtle hover:border-stadium/50 text-[11px] font-semibold text-slate-200 transition-colors">홈 승</button>
               ${m.hasDraw ? `<button onclick="castVote(event, '${m.id}', 'draw')" class="py-1.5 rounded-lg bg-bgBase hover:bg-cardHover border border-borderSubtle hover:border-slate-400 text-[11px] font-semibold text-mutedSlate transition-colors">무</button>` : ''}
-              <button onclick="castVote(event, '${m.id}', 'away')" class="py-1.5 rounded-lg bg-bgBase hover:bg-cardHover border border-borderSubtle hover:border-neonLime/50 text-[11px] font-semibold text-slate-200 transition-colors">원정 승</button>
+              <button onclick="castVote(event, '${m.id}', 'away')" class="py-1.5 rounded-lg bg-bgBase hover:bg-cardHover border border-borderSubtle hover:border-stadium/50 text-[11px] font-semibold text-slate-200 transition-colors">원정 승</button>
             </div>
           `;
 
         return `
-          <article onclick="openMatchDetail('${m.id}')" class="cursor-pointer bg-cardBg border border-borderSubtle hover:border-neonLime/50 rounded-2xl p-4 sm:p-5 transition-all flex flex-col justify-between gap-3.5">
+          <article onclick="openMatchDetail('${m.id}')" class="cursor-pointer bg-cardBg border border-borderSubtle hover:border-stadium/50 rounded-2xl p-4 sm:p-5 transition-all flex flex-col justify-between gap-3.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-slate-300">${m.league}</span>
               ${statusBadge}
@@ -1017,12 +1016,12 @@
             <!-- AI 승률 바 -->
             <div class="space-y-1">
               <div class="flex justify-between text-[11px] tabular-nums">
-                <span class="font-bold text-neonLime">AI 홈 ${eff.home}%</span>
+                <span class="font-bold text-stadium">AI 홈 ${eff.home}%</span>
                 ${m.hasDraw ? `<span class="text-mutedSlate">무 ${eff.draw}%</span>` : ''}
                 <span class="text-slate-300">원정 ${eff.away}%</span>
               </div>
               <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden flex gap-0.5">
-                <div class="h-full bg-neonLime transition-all duration-300" style="width:${eff.home}%"></div>
+                <div class="h-full bg-stadium transition-all duration-300" style="width:${eff.home}%"></div>
                 ${m.hasDraw ? `<div class="h-full bg-zinc-600" style="width:${eff.draw}%"></div>` : ''}
                 <div class="h-full bg-slate-500 transition-all duration-300" style="width:${eff.away}%"></div>
               </div>
@@ -1053,7 +1052,7 @@
         currentSport = btn.dataset.sport;
         document.querySelectorAll('.sport-pill').forEach(b => {
           b.className = b.dataset.sport === currentSport
-            ? 'sport-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-neonLime text-bgBase transition-all'
+            ? 'sport-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stadium text-inkDark transition-all'
             : 'sport-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cardBg text-mutedSlate border border-borderSubtle hover:text-white transition-all';
         });
         renderMatchCards();
@@ -1118,23 +1117,23 @@
             </div>
             <div class="mt-2.5 flex items-center gap-3 text-xl sm:text-3xl font-black text-white">
               <span>${m.home}</span>
-              <span class="px-3 py-0.5 rounded-xl bg-bgBase border border-borderSubtle text-neonLime text-base sm:text-xl tabular-nums">${m.score}</span>
+              <span class="px-3 py-0.5 rounded-xl bg-bgBase border border-borderSubtle text-stadium text-base sm:text-xl tabular-nums">${m.score}</span>
               <span>${m.away}</span>
             </div>
           </div>
           <div class="flex items-center gap-3">
             <div class="text-right">
               <div class="text-[11px] text-mutedSlate">실시간 AI 홈 승률</div>
-              <div class="text-2xl font-black text-neonLime tabular-nums">${eff.home}%</div>
+              <div class="text-2xl font-black text-stadium tabular-nums">${eff.home}%</div>
             </div>
             <div class="px-3.5 py-2 rounded-xl bg-bgBase border border-borderSubtle text-center">
               <div class="text-[10px] font-bold text-mutedSlate">EV (기댓값)</div>
-              <div class="text-xl font-black ${eff.ev >= 1.12 ? 'text-neonLime' : 'text-white'} tabular-nums">${eff.ev.toFixed(2)}</div>
+              <div class="text-xl font-black ${eff.ev >= 1.12 ? 'text-stadium' : 'text-white'} tabular-nums">${eff.ev.toFixed(2)}</div>
             </div>
           </div>
         </div>
         <div class="mt-4 w-full h-2 bg-zinc-800 rounded-full overflow-hidden flex gap-0.5">
-          <div class="h-full bg-neonLime transition-all duration-300" style="width:${eff.home}%"></div>
+          <div class="h-full bg-stadium transition-all duration-300" style="width:${eff.home}%"></div>
           ${m.hasDraw ? `<div class="h-full bg-zinc-600" style="width:${eff.draw}%"></div>` : ''}
           <div class="h-full bg-slate-500 transition-all duration-300" style="width:${eff.away}%"></div>
         </div>
@@ -1142,7 +1141,7 @@
 
       // SVG 레이더 차트
       document.getElementById('radarLegend').innerHTML = `
-        <span class="flex items-center gap-1 text-slate-200"><span class="w-2 h-2 rounded-full bg-neonLime"></span>${m.home}</span>
+        <span class="flex items-center gap-1 text-slate-200"><span class="w-2 h-2 rounded-full bg-stadium"></span>${m.home}</span>
         <span class="flex items-center gap-1 text-mutedSlate"><span class="w-2 h-2 rounded-full bg-slate-400"></span>${m.away}</span>
       `;
       document.getElementById('radarChartContainer').innerHTML = buildRadarSVG(eff.radarHome, eff.radarAway);
@@ -1154,7 +1153,7 @@
       lineBadge.className = diffOdds < 0
         ? 'px-2 py-0.5 rounded bg-coralRed/15 text-coralRed border border-coralRed/30 text-[10px] font-bold tabular-nums'
         : 'px-2 py-0.5 rounded bg-emeraldAcc/15 text-emeraldAcc border border-emeraldAcc/30 text-[10px] font-bold tabular-nums';
-      document.getElementById('lineChartContainer').innerHTML = buildLineSVG(m.lineLabels, m.lineData, '#c6f135');
+      document.getElementById('lineChartContainer').innerHTML = buildLineSVG(m.lineLabels, m.lineData, '#00E59B');
 
       // [기능 4] 결장자 영향도 토글 패널
       document.getElementById('impactSummaryChip').textContent = `결장 보정 합계: ${eff.delta > 0 ? '+' : ''}${eff.delta.toFixed(1)}%p`;
@@ -1178,12 +1177,12 @@
       document.getElementById('detailMetricsBars').innerHTML = m.metrics.map(item => `
         <div>
           <div class="flex justify-between text-xs mb-1.5">
-            <span class="font-bold text-neonLime tabular-nums">${item.home}</span>
+            <span class="font-bold text-stadium tabular-nums">${item.home}</span>
             <span class="text-mutedSlate font-medium">${item.label}</span>
             <span class="font-semibold text-slate-300 tabular-nums">${item.away}</span>
           </div>
           <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden flex gap-0.5">
-            <div class="h-full bg-neonLime" style="width:${item.hPct}%"></div>
+            <div class="h-full bg-stadium" style="width:${item.hPct}%"></div>
             <div class="h-full bg-slate-500" style="width:${100 - item.hPct}%"></div>
           </div>
         </div>
@@ -1241,7 +1240,7 @@
         <svg viewBox="0 0 300 270" class="w-full max-w-[320px] h-auto">
           ${grid}${axes}
           <polygon points="${awayPts}" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1.5" />
-          <polygon points="${homePts}" fill="rgba(198,241,53,0.18)" stroke="#c6f135" stroke-width="2.2" />
+          <polygon points="${homePts}" fill="rgba(0,229,155,0.18)" stroke="#00E59B" stroke-width="2.2" />
           ${texts}
         </svg>
       `;
@@ -1286,9 +1285,9 @@
       return `
         <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
           <line x1="${pad}" y1="${zeroY}" x2="${w - pad}" y2="${zeroY}" stroke="#24242b" stroke-dasharray="4 4" stroke-width="1" />
-          <polyline points="${favPts}" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 4" />
-          <polyline points="${aiPts}" fill="none" stroke="#c6f135" stroke-width="2.8" stroke-linecap="round" />
-          ${aiVals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#c6f135" />`).join('')}
+          <polyline points="${favPts}" fill="none" stroke="#FF2A3A" stroke-width="2" stroke-dasharray="5 4" />
+          <polyline points="${aiPts}" fill="none" stroke="#00E59B" stroke-width="2.8" stroke-linecap="round" />
+          ${aiVals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#00E59B" />`).join('')}
           ${xLabels}
           <text x="10" y="${y(max) + 4}" fill="#94a3b8" font-size="10">+${Math.round(max)}%</text>
           <text x="10" y="${zeroY + 4}" fill="#94a3b8" font-size="10">0%</text>
@@ -1302,12 +1301,12 @@
       const d = ROI_DATA[period] || ROI_DATA['30d'];
       document.querySelectorAll('.roi-period-btn').forEach(b => {
         b.className = b.dataset.period === period
-          ? 'roi-period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neonLime text-bgBase transition-all'
+          ? 'roi-period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-stadium text-inkDark transition-all'
           : 'roi-period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-mutedSlate hover:text-white transition-all';
       });
 
       document.getElementById('roiKpiGrid').innerHTML = `
-        <div class="bg-cardBg border border-borderSubtle rounded-2xl p-4"><div class="text-[11px] text-mutedSlate">환수율 (ROI)</div><div class="text-2xl font-black text-neonLime tabular-nums mt-1">${d.roi}</div><div class="text-[11px] text-emeraldAcc mt-0.5">시장 대비 ${d.diff}</div></div>
+        <div class="bg-cardBg border border-borderSubtle rounded-2xl p-4"><div class="text-[11px] text-mutedSlate">환수율 (ROI)</div><div class="text-2xl font-black text-stadium tabular-nums mt-1">${d.roi}</div><div class="text-[11px] text-emeraldAcc mt-0.5">시장 대비 ${d.diff}</div></div>
         <div class="bg-cardBg border border-borderSubtle rounded-2xl p-4"><div class="text-[11px] text-mutedSlate">적중률</div><div class="text-2xl font-black text-white tabular-nums mt-1">${d.hitRate}</div><div class="text-[11px] text-mutedSlate mt-0.5">${d.record}</div></div>
         <div class="bg-cardBg border border-borderSubtle rounded-2xl p-4"><div class="text-[11px] text-mutedSlate">최대 연패</div><div class="text-2xl font-black text-white tabular-nums mt-1">${d.streak}</div><div class="text-[11px] text-mutedSlate mt-0.5">리스크 안정권</div></div>
         <div class="bg-cardBg border border-borderSubtle rounded-2xl p-4"><div class="text-[11px] text-mutedSlate">최대 낙폭 (MDD)</div><div class="text-2xl font-black text-coralRed tabular-nums mt-1">${d.mdd}</div><div class="text-[11px] text-mutedSlate mt-0.5">고점 대비 최대 하락</div></div>
@@ -1321,7 +1320,7 @@
           <td class="py-3 px-4 text-slate-300">${s.total}경기</td>
           <td class="py-3 px-4 text-slate-300">${s.hit}경기</td>
           <td class="py-3 px-4 text-white font-semibold">${((s.hit / s.total) * 100).toFixed(1)}%</td>
-          <td class="py-3 px-4 text-neonLime font-bold">${s.roi}</td>
+          <td class="py-3 px-4 text-stadium font-bold">${s.roi}</td>
           <td class="py-3 px-4 text-slate-300">${s.streak}</td>
           <td class="py-3 px-4 text-coralRed font-semibold">${s.mdd}</td>
         </tr>
@@ -1351,22 +1350,22 @@
         const label = combo.map(x => `${x.m.home} 승`).join(' + ');
 
         return `
-          <div class="bg-cardBg border border-borderSubtle hover:border-neonLime/50 rounded-2xl p-5 space-y-4">
+          <div class="bg-cardBg border border-borderSubtle hover:border-stadium/50 rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-neonLime">추천 조합 #${i + 1} (${folders}폴더)</span>
-              <span class="px-2 py-0.5 rounded bg-neonLime/15 text-neonLime text-[11px] font-black tabular-nums">합산 EV ${totalEv.toFixed(2)}</span>
+              <span class="text-xs font-bold text-stadium">추천 조합 #${i + 1} (${folders}폴더)</span>
+              <span class="px-2 py-0.5 rounded bg-stadium/15 text-stadium text-[11px] font-black tabular-nums">합산 EV ${totalEv.toFixed(2)}</span>
             </div>
             <div class="space-y-2">
               ${combo.map(x => `
                 <div class="flex justify-between text-xs bg-bgBase border border-borderSubtle rounded-lg px-3 py-2">
                   <span class="text-slate-200 font-semibold">${x.m.home} vs ${x.m.away}</span>
-                  <span class="text-neonLime font-bold tabular-nums">${x.m.home} 승 (${x.m.odds.toFixed(2)})</span>
+                  <span class="text-stadium font-bold tabular-nums">${x.m.home} 승 (${x.m.odds.toFixed(2)})</span>
                 </div>
               `).join('')}
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-borderSubtle text-xs">
               <span class="text-mutedSlate tabular-nums">합산 배당 <strong class="text-white">${totalOdds.toFixed(2)}배</strong> · 확률 <strong class="text-emeraldAcc">${(totalProb * 100).toFixed(1)}%</strong></span>
-              <button onclick="sendComboToPaper('${label}', ${totalOdds.toFixed(2)}, ${(totalProb * 100).toFixed(1)})" class="px-3 py-1.5 rounded-lg bg-neonLime text-bgBase font-black hover:bg-lime-300 transition-colors">
+              <button onclick="sendComboToPaper('${label}', ${totalOdds.toFixed(2)}, ${(totalProb * 100).toFixed(1)})" class="px-3 py-1.5 rounded-lg bg-stadium text-inkDark font-black hover:bg-stadiumHi transition-colors">
                 켈리 계산기로 보내기
               </button>
             </div>
@@ -1387,7 +1386,7 @@
     function renderInsights() {
       document.getElementById('insightsGrid').innerHTML = INSIGHTS.map(item => `
         <article class="bg-cardBg border border-borderSubtle rounded-2xl p-5 space-y-2.5">
-          <span class="px-2 py-0.5 rounded bg-neonLime/15 text-neonLime border border-neonLime/30 text-[10px] font-bold">${item.tag}</span>
+          <span class="px-2 py-0.5 rounded bg-stadium/15 text-stadium border border-stadium/30 text-[10px] font-bold">${item.tag}</span>
           <h3 class="text-base font-bold text-white">${item.title}</h3>
           <p class="text-xs sm:text-sm text-mutedSlate leading-relaxed">${item.desc}</p>
         </article>
@@ -1400,7 +1399,7 @@
         kellyFraction = parseFloat(btn.dataset.frac);
         document.querySelectorAll('.kelly-frac-btn').forEach(b => {
           b.className = parseFloat(b.dataset.frac) === kellyFraction
-            ? 'kelly-frac-btn px-2.5 py-1 rounded-md font-bold bg-neonLime text-bgBase'
+            ? 'kelly-frac-btn px-2.5 py-1 rounded-md font-bold bg-stadium text-inkDark'
             : 'kelly-frac-btn px-2.5 py-1 rounded-md font-semibold text-mutedSlate';
         });
         calcKelly();
@@ -1422,7 +1421,7 @@
 
       document.getElementById('kellyPctOut').textContent = `${(appliedPct * 100).toFixed(1)}%`;
       document.getElementById('kellyEvOut').textContent = ev.toFixed(2);
-      document.getElementById('kellyEvOut').className = `text-2xl font-black tabular-nums mt-1 ${ev >= 1 ? 'text-neonLime' : 'text-coralRed'}`;
+      document.getElementById('kellyEvOut').className = `text-2xl font-black tabular-nums mt-1 ${ev >= 1 ? 'text-stadium' : 'text-coralRed'}`;
       document.getElementById('kellyAmountOut').textContent = `${stake.toLocaleString()}원`;
       document.getElementById('kellyProfitOut').textContent = `기대 수익금: ${expectedProfit > 0 ? '+' : ''}${expectedProfit.toLocaleString()}원`;
       document.getElementById('kellyAdvice').textContent = ev > 1
@@ -1477,7 +1476,7 @@
             <span class="text-mutedSlate ml-2 tabular-nums">${h.odds.toFixed(2)}배 · EV ${h.ev.toFixed(2)}</span>
           </div>
           <div class="text-right tabular-nums">
-            <span class="text-neonLime font-bold">${h.stake.toLocaleString()}원 투입</span>
+            <span class="text-stadium font-bold">${h.stake.toLocaleString()}원 투입</span>
             <span class="text-mutedSlate ml-2 text-[11px]">(적중 시 ${Math.round(h.stake * h.odds).toLocaleString()}원)</span>
           </div>
         </div>
@@ -1499,7 +1498,7 @@
     function showToast(msg) {
       const c = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'px-4 py-2.5 rounded-xl bg-[#16161d] border border-neonLime/50 text-white text-xs font-semibold shadow-2xl fade-in';
+      el.className = 'px-4 py-2.5 rounded-xl bg-[#16161d] border border-stadium/50 text-white text-xs font-semibold shadow-2xl fade-in';
       el.textContent = msg;
       c.appendChild(el);
       setTimeout(() => el.remove(), 3000);
@@ -1523,7 +1522,7 @@
       document.getElementById('loungeSportTabs').innerHTML = sports.map(s => {
         const cnt = s.key === 'all' ? chatRooms.length : chatRooms.filter(r => r.sport === s.key).length;
         const active = loungeSportFilter === s.key;
-        return `<button onclick="setLoungeSportFilter('${s.key}')" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold tabular-nums transition-colors ${active ? 'bg-neonLime text-bgBase' : 'bg-bgBase text-mutedSlate border border-borderSubtle hover:text-white'}">${s.label} (${cnt})</button>`;
+        return `<button onclick="setLoungeSportFilter('${s.key}')" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold tabular-nums transition-colors ${active ? 'bg-stadium text-inkDark' : 'bg-bgBase text-mutedSlate border border-borderSubtle hover:text-white'}">${s.label} (${cnt})</button>`;
       }).join('');
 
       const filtered = loungeSportFilter === 'all' ? chatRooms : chatRooms.filter(r => r.sport === loungeSportFilter);
@@ -1542,7 +1541,7 @@
           : `<span class="px-1.5 py-0.5 rounded bg-zinc-800 text-slate-300 text-[10px] font-semibold shrink-0">유저</span>`;
 
         return `
-          <div onclick="selectChatRoom('${r.id}')" class="cursor-pointer w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${isJoined ? 'bg-neonLime/10 border-neonLime' : isSelected ? 'bg-cardHover border-neonLime/40' : 'bg-bgBase border-borderSubtle hover:border-slate-600'}">
+          <div onclick="selectChatRoom('${r.id}')" class="cursor-pointer w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${isJoined ? 'bg-stadium/10 border-stadium' : isSelected ? 'bg-cardHover border-stadium/40' : 'bg-bgBase border-borderSubtle hover:border-slate-600'}">
             <div class="min-w-0 space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${creatorBadge}
@@ -1558,7 +1557,7 @@
             <button
               type="button"
               onclick="event.stopPropagation(); enterChatRoom('${r.id}')"
-              class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-black transition-colors ${isJoined ? 'bg-emeraldAcc text-bgBase hover:bg-emerald-300' : 'bg-neonLime text-bgBase hover:bg-lime-300'}"
+              class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-black transition-colors ${isJoined ? 'bg-emeraldAcc text-inkDark hover:bg-stadiumHi' : 'bg-stadium text-inkDark hover:bg-stadiumHi'}"
               title="채팅방 들어가기"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -1581,7 +1580,7 @@
       document.getElementById('loungeTopicBoard').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded ${room.creatorType === '운영진' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30' : 'bg-neonLime/15 text-neonLime border border-neonLime/30'} text-[10px] font-bold">개설자: ${room.creator}</span>
+            <span class="px-2 py-0.5 rounded ${room.creatorType === '운영진' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30' : 'bg-stadium/15 text-stadium border border-stadium/30'} text-[10px] font-bold">개설자: ${room.creator}</span>
             <span class="px-2 py-0.5 rounded bg-bgBase border border-borderSubtle text-slate-300 text-[10px] font-semibold">${room.sportLabel}</span>
           </div>
           <span class="text-xs text-emeraldAcc font-semibold tabular-nums">● 현재 ${room.users}명 참여 중</span>
@@ -1593,19 +1592,19 @@
         <!-- 주제 찬반/승부 투표 -->
         <div class="bg-bgBase border border-borderSubtle rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between text-[11px] font-semibold">
-            <span class="text-neonLime">${room.poll.optA} (${pctA}%)</span>
+            <span class="text-stadium">${room.poll.optA} (${pctA}%)</span>
             <span class="text-mutedSlate tabular-nums">총 ${totalVotes}표 참여</span>
             <span class="text-slate-300">${room.poll.optB} (${pctB}%)</span>
           </div>
           <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden flex gap-0.5">
-            <div class="h-full bg-neonLime transition-all duration-300" style="width:${pctA}%"></div>
+            <div class="h-full bg-stadium transition-all duration-300" style="width:${pctA}%"></div>
             <div class="h-full bg-slate-500 transition-all duration-300" style="width:${pctB}%"></div>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-0.5">
-            <button onclick="voteRoomTopic('${room.id}', 'A')" class="py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${room.poll.voted === 'A' ? 'bg-neonLime text-bgBase border-neonLime' : 'bg-cardBg text-slate-200 border-borderSubtle hover:border-neonLime/50'}">
+            <button onclick="voteRoomTopic('${room.id}', 'A')" class="py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${room.poll.voted === 'A' ? 'bg-stadium text-inkDark border-stadium' : 'bg-cardBg text-slate-200 border-borderSubtle hover:border-stadium/50'}">
               ${room.poll.voted === 'A' ? '✓ ' : ''}${room.poll.optA}
             </button>
-            <button onclick="voteRoomTopic('${room.id}', 'B')" class="py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${room.poll.voted === 'B' ? 'bg-slate-200 text-bgBase border-slate-200' : 'bg-cardBg text-slate-200 border-borderSubtle hover:border-slate-400'}">
+            <button onclick="voteRoomTopic('${room.id}', 'B')" class="py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${room.poll.voted === 'B' ? 'bg-slate-200 text-inkDark border-slate-200' : 'bg-cardBg text-slate-200 border-borderSubtle hover:border-slate-400'}">
               ${room.poll.voted === 'B' ? '✓ ' : ''}${room.poll.optB}
             </button>
           </div>
@@ -1621,7 +1620,7 @@
             <span class="text-[10px] text-mutedSlate whitespace-nowrap">입장 대기 중</span>
           </div>
           <div class="flex-1 w-full min-w-0 p-6 flex flex-col items-center justify-center text-center space-y-4">
-            <div class="w-12 h-12 rounded-2xl bg-neonLime/10 border border-neonLime/30 flex items-center justify-center text-neonLime">
+            <div class="w-12 h-12 rounded-2xl bg-stadium/10 border border-stadium/30 flex items-center justify-center text-stadium">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
               </svg>
@@ -1634,13 +1633,13 @@
             </div>
             <div class="w-full min-w-0 bg-bgBase border border-borderSubtle rounded-xl p-3.5 text-left space-y-1">
               <div class="flex items-center justify-between text-[10px]">
-                <span class="text-neonLime font-bold whitespace-nowrap">선택된 방 미리보기</span>
+                <span class="text-stadium font-bold whitespace-nowrap">선택된 방 미리보기</span>
                 <span class="text-emeraldAcc font-semibold tabular-nums whitespace-nowrap">● 현재 ${room.users}명</span>
               </div>
               <div class="text-xs font-bold text-white truncate">${room.title}</div>
               <div class="text-[11px] text-mutedSlate truncate">개설자: ${room.creator} · ${room.sportLabel}</div>
             </div>
-            <button onclick="enterChatRoom('${room.id}')" class="w-full py-2.5 rounded-xl bg-neonLime hover:bg-lime-300 text-bgBase text-xs font-black transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <button onclick="enterChatRoom('${room.id}')" class="w-full py-2.5 rounded-xl bg-stadium hover:bg-stadiumHi text-inkDark text-xs font-black transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
               </svg>
@@ -1655,7 +1654,7 @@
       const joinedRoom = chatRooms.find(r => r.id === joinedRoomId) || room;
       const messagesHtml = joinedRoom.messages.map(msg => {
         const badge = msg.role === 'pro'
-          ? '<span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-neonLime/15 text-neonLime text-[9px] font-black">Pro</span>'
+          ? '<span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-stadium/15 text-stadium text-[9px] font-black">Pro</span>'
           : msg.role === 'admin'
             ? '<span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 text-[9px] font-black">운영진</span>'
             : msg.role === 'bot'
@@ -1688,8 +1687,8 @@
         </div>
         <div id="loungeChatFeed" class="flex-1 w-full min-w-0 overflow-y-auto p-4 space-y-3">${messagesHtml}</div>
         <form onsubmit="sendChatMessage(event)" class="shrink-0 w-full flex items-center gap-2 p-3 border-t border-zinc-800 bg-zinc-950/80">
-          <input id="loungeChatInput" type="text" placeholder="데이터 기반 의견을 남겨보세요..." class="flex-1 min-w-0 bg-bgBase border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white placeholder-mutedSlate/70 focus:outline-none focus:border-neonLime" />
-          <button type="submit" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl bg-neonLime hover:bg-lime-300 text-bgBase text-xs font-black transition-colors">
+          <input id="loungeChatInput" type="text" placeholder="데이터 기반 의견을 남겨보세요..." class="flex-1 min-w-0 bg-bgBase border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white placeholder-mutedSlate/70 focus:outline-none focus:border-stadium" />
+          <button type="submit" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl bg-stadium hover:bg-stadiumHi text-inkDark text-xs font-black transition-colors">
             전송
           </button>
         </form>
