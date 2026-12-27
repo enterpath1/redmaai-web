@@ -278,9 +278,9 @@
   .hud-lv { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px 2px; border-radius: 999px; background: var(--accent-bg); border: 1.5px solid var(--accent-border); color: var(--accent-strong); font-size: 12px; font-weight: 900; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
   .hud-lv i { font-style: normal; font-size: 11.5px; line-height: 1; }
 
-  .res-lv-lbl { margin: 9px 0 4px; font-size: 11.5px; font-weight: 800; color: var(--ink-3); text-align: center; }
+  .res-lv-lbl { margin: 7px 0 4px; font-size: 11.5px; font-weight: 800; color: var(--ink-3); text-align: center; }
   .res-lv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-  .res-lv button { height: 38px; padding: 0 4px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-2); font-size: 12.5px; font-weight: 900; cursor: pointer; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+  .res-lv button { height: 36px; padding: 0 4px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-2); font-size: 12.5px; font-weight: 900; cursor: pointer; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
   .res-lv button:hover { border-color: var(--border-strong); }
   .res-lv button.cur { border-color: var(--accent-border); background: var(--accent-bg); color: var(--accent-strong); }
   .res-lv button.next { border-color: var(--red-border); background: var(--red-bg); color: var(--red); }
@@ -290,38 +290,44 @@
   .result-card {
     width: min(470px, 100%); max-height: 100%; overflow: auto; text-align: center;
     background: var(--card); border: 2.5px solid var(--accent-border); border-radius: 20px;
-    padding: 14px 18px 13px; box-shadow: 0 18px 44px rgba(0,0,0,.5);
+    padding: 12px 18px 12px; box-shadow: 0 18px 44px rgba(0,0,0,.5);
+    overscroll-behavior: contain; scroll-padding-block: 10px;
+    scrollbar-width: thin; scrollbar-color: var(--accent-border) transparent;
     animation: resIn .3s cubic-bezier(.2,1.3,.4,1) both;
   }
+  .result-card::-webkit-scrollbar { width: 6px; }
+  .result-card::-webkit-scrollbar-track { background: transparent; }
+  .result-card::-webkit-scrollbar-thumb { background: var(--accent-border); border-radius: 999px; }
+  .result-card::-webkit-scrollbar-thumb:hover { background: var(--accent-strong); }
   @keyframes resIn { 0% { opacity: 0; transform: scale(.9) translateY(10px); } 100% { opacity: 1; transform: none; } }
   .res-badge { display: inline-block; font-size: 12.5px; font-weight: 900; letter-spacing: .05em; color: var(--accent-strong); background: var(--accent-bg); border: 1.5px solid var(--accent-border); border-radius: 999px; padding: 3px 11px; }
   .res-badge.heart { color: var(--red); background: var(--red-bg); border-color: var(--red-border); }
-  .res-title { margin: 4px 0 2px; font-size: 32px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
-  .res-sub { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); line-height: 1.4; word-break: keep-all; }
+  .res-title { margin: 2px 0 1px; font-size: 28px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+  .res-sub { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); line-height: 1.4; word-break: keep-all; }
   .res-sub b { color: var(--ink); font-weight: 900; }
-  .res-total { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; border-radius: 12px; background: var(--accent-bg); border: 1.5px solid var(--accent-border); font-size: 16px; font-weight: 900; color: var(--ink); }
+  .res-total { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; border-radius: 12px; background: var(--accent-bg); border: 1.5px solid var(--accent-border); font-size: 16px; font-weight: 900; color: var(--ink); }
   .res-total b { font-size: 27px; font-weight: 900; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
-  .res-break { list-style: none; margin: 7px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .res-break { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
   .res-break li { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 800; color: var(--ink-2); padding: 4px 10px; border-radius: 8px; background: var(--card-2); text-align: left; }
   .res-break li b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .res-break li.none { justify-content: center; color: var(--ink-3); }
-  .res-daily { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+  .res-daily { margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
   .res-daily b { color: var(--accent-strong); font-size: 15px; }
-  .res-actions { display: flex; gap: 8px; margin-top: 11px; }
+  .res-actions { display: flex; gap: 8px; margin-top: 9px; }
   .res-again {
-    flex: 1 1 auto; height: 56px; border-radius: 14px; cursor: pointer; border: 2px solid #8A5A10;
+    flex: 1 1 auto; height: 52px; border-radius: 14px; cursor: pointer; border: 2px solid #8A5A10;
     background: linear-gradient(180deg, #FCD34D, #EFA92B); color: #1B1815;
     font-size: 21px; font-weight: 900; letter-spacing: -0.01em; box-shadow: 0 4px 0 #8A5A10; white-space: nowrap;
   }
   .res-again:hover { filter: brightness(1.05); }
   .res-again:active { transform: translateY(2px); box-shadow: 0 2px 0 #8A5A10; }
   .res-quit {
-    flex: 0 0 auto; min-width: 110px; height: 56px; padding: 0 14px; border-radius: 14px; border: 2px solid var(--border-strong);
+    flex: 0 0 auto; min-width: 110px; height: 52px; padding: 0 14px; border-radius: 14px; border: 2px solid var(--border-strong);
     background: var(--card-2); color: var(--ink); font-size: 17px; font-weight: 900;
     display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap;
   }
   .res-quit:hover { background: var(--card); }
-  .res-note { margin: 8px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .res-note { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-3); }
 
   /* ============ 안내 카드 ============ */
   .info-grid { display: grid; grid-template-columns: 1.08fr 1.22fr .94fr; gap: 12px; margin-top: 12px; align-items: stretch; }
@@ -340,6 +346,31 @@
   .heart-card p b { color: var(--ink); font-weight: 900; }
   .heart-card .cap { margin: 8px 0 0; padding: 6px 9px; border-radius: 9px; background: var(--accent-bg); border: 1.5px solid var(--accent-border); color: var(--accent-strong); font-weight: 900; font-size: 13px; text-align: center; }
   .foot-note { margin: 10px 2px 0; font-size: 12px; font-weight: 700; color: var(--ink-3); line-height: 1.5; text-align: center; }
+
+  /* ============ 설명 카드 접기/펴기 (기본 접힘 · 2026-12-27) ============ */
+  .card h3.exp-h { margin: 0; display: block; }
+  .exp-head {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 2px 0; margin: 0; border: 0; background: transparent; color: var(--ink);
+    font-family: inherit; font-size: inherit; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3;
+    text-align: left; cursor: pointer; border-radius: 8px;
+  }
+  .exp-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+  .exp-toggle {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+    padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--accent-border);
+    background: var(--accent-bg); color: var(--accent-strong);
+    font-size: 12.5px; font-weight: 900; line-height: 1.15; white-space: nowrap;
+    transition: background .15s ease, transform .12s ease;
+  }
+  .exp-head:hover .exp-toggle { filter: brightness(.97); }
+  .exp-head:active .exp-toggle { transform: translateY(1px); }
+  .exp-head:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .exp-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .28s ease, opacity .2s ease; }
+  .exp-card.open .exp-body { grid-template-rows: 1fr; opacity: 1; }
+  .exp-body-in { overflow: hidden; min-height: 0; }
+  .exp-content { padding-top: 9px; }
+  @media (prefers-reduced-motion: reduce) { .exp-body { transition: none; } }
 
   /* 토스트 */
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); z-index: 70; background: var(--card); color: var(--ink); border: 1.5px solid var(--accent-border); border-radius: 12px; padding: 10px 16px; font-size: 13.5px; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: min(92vw, 460px); text-align: center; }
@@ -425,6 +456,27 @@
     .back-btn { padding: 0 8px; }
     .pt-cell { font-size: 12px; padding: 5px 7px; }
     .pt-cell b { font-size: 14px; }
+  }
+  /* 짧은 화면(노트북·임베드) 결과 팝업 — 버튼이 잘리지 않게 조밀하게 */
+  @media (max-height: 760px) {
+    .ov-result { padding: 8px; }
+    .result-card { padding: 10px 14px 10px; border-radius: 17px; }
+    .res-badge { font-size: 11.5px; padding: 2px 9px; }
+    .res-title { font-size: 25px; margin: 2px 0 1px; }
+    .res-sub { font-size: 12.5px; margin-bottom: 6px; }
+    .res-total { padding: 5px 10px; font-size: 14.5px; border-radius: 10px; }
+    .res-total b { font-size: 23px; }
+    .res-break { margin-top: 5px; gap: 3px; }
+    .res-break li { font-size: 12.5px; padding: 3px 8px; }
+    .res-daily { margin-top: 5px; font-size: 12.5px; }
+    .res-daily b { font-size: 13.5px; }
+    .res-actions { margin-top: 7px; }
+    .res-again, .res-quit { height: 46px; }
+    .res-again { font-size: 18px; }
+    .res-quit { min-width: 92px; font-size: 15px; padding: 0 10px; }
+    .res-lv-lbl { margin: 5px 0 3px; font-size: 11px; }
+    .res-lv button { height: 32px; font-size: 12px; }
+    .res-note { display: none; }
   }
 </style>
 </head>
@@ -513,25 +565,31 @@
     </section>
 
     <section class="info-grid">
-      <div class="card how-card">
-        <h3>🎮 이렇게 달려요</h3>
-        <ol class="how">
-          <li><span class="num">1</span><div><b>화면 어디든 톡!</b> = 점프 (키보드 <b>Space</b> · <b>↑</b>)</div></li>
-          <li><span class="num">2</span><div><b>공중에서 한 번 더 톡!</b> = 2단 점프 → 🌿 <b>높은 2단 허들</b>도 가뿐!</div></li>
-          <li><span class="num">3</span><div>🕳 <b>맨홀</b> · 🚧 <b>허들</b> · 💧 <b>물웅덩이</b>를 넘고 ✨ <b>황금 편자</b>는 점프로 받아요!</div></li>
-          <li><span class="num">4</span><div>🐎 맞불로 달려오는 <b>라이벌 마</b>는 뛰어넘어 <b>추월</b>! (초급은 라이벌이 없어요)</div></li>
-        </ol>
+      <div class="card how-card exp-card">
+        <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expHow"><span class="exp-title">🎮 이렇게 달려요</span><span class="exp-toggle">▸ 펴기</span></button></h3>
+        <div class="exp-body" id="expHow" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
+          <ol class="how">
+            <li><span class="num">1</span><div><b>화면 어디든 톡!</b> = 점프 (키보드 <b>Space</b> · <b>↑</b>)</div></li>
+            <li><span class="num">2</span><div><b>공중에서 한 번 더 톡!</b> = 2단 점프 → 🌿 <b>높은 2단 허들</b>도 가뿐!</div></li>
+            <li><span class="num">3</span><div>🕳 <b>맨홀</b> · 🚧 <b>허들</b> · 💧 <b>물웅덩이</b>를 넘고 ✨ <b>황금 편자</b>는 점프로 받아요!</div></li>
+            <li><span class="num">4</span><div>🐎 맞불로 달려오는 <b>라이벌 마</b>는 뛰어넘어 <b>추월</b>! (초급은 라이벌이 없어요)</div></li>
+          </ol>
+        </div></div></div>
       </div>
-      <div class="card pts-card">
-        <h3>🏆 단계별 포인트 (얻기만 해요 · 차감 0)</h3>
-        <div class="pt-grid" id="ptGrid"></div>
-        <p class="res-live" id="ptNote" style="margin:7px 0 0;font-size:12px;font-weight:800;color:var(--ink-3);line-height:1.4;text-align:center"></p>
+      <div class="card pts-card exp-card">
+        <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expPts"><span class="exp-title">🏆 단계별 포인트 (얻기만 해요 · 차감 0)</span><span class="exp-toggle">▸ 펴기</span></button></h3>
+        <div class="exp-body" id="expPts" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
+          <div class="pt-grid" id="ptGrid"></div>
+          <p class="res-live" id="ptNote" style="margin:7px 0 0;font-size:12px;font-weight:800;color:var(--ink-3);line-height:1.4;text-align:center"></p>
+        </div></div></div>
       </div>
-      <div class="card heart-card">
-        <h3>❤️ 하트 3개 · 넘어져도 괜찮아요</h3>
-        <p>맨홀에 빠지거나 허들·라이벌 마와 부딪히면 <b>하트 -1</b>(1.5초 무적). 하트를 다 써도 <b>그때까지 모은 포인트는 그대로!</b></p>
-        <p>물웅덩이는 <b>첨벙!</b> — 하트 차감 없이 콤보만 끊겨요.</p>
-        <p class="cap">하루 최대 150P · 틀려도/빠져도 차감 0</p>
+      <div class="card heart-card exp-card">
+        <h3 class="exp-h"><button type="button" class="exp-head" aria-expanded="false" aria-controls="expHeart"><span class="exp-title">❤️ 하트 3개 · 넘어져도 괜찮아요</span><span class="exp-toggle">▸ 펴기</span></button></h3>
+        <div class="exp-body" id="expHeart" aria-hidden="true" inert><div class="exp-body-in"><div class="exp-content">
+          <p>맨홀에 빠지거나 허들·라이벌 마와 부딪히면 <b>하트 -1</b>(1.5초 무적). 하트를 다 써도 <b>그때까지 모은 포인트는 그대로!</b></p>
+          <p>물웅덩이는 <b>첨벙!</b> — 하트 차감 없이 콤보만 끊겨요.</p>
+          <p class="cap">하루 최대 150P · 틀려도/빠져도 차감 0</p>
+        </div></div></div>
       </div>
     </section>
 
@@ -2888,6 +2946,31 @@
       return true;
     },
   };
+})();
+</script>
+<script>
+/* ===== 설명 카드 접기/펴기 (기본 접힘 · 제목 행/버튼 어디를 눌러도 토글) ===== */
+(function () {
+  function setExp(card, open) {
+    var head = card.querySelector('.exp-head');
+    var body = card.querySelector('.exp-body');
+    var tg = card.querySelector('.exp-toggle');
+    card.classList.toggle('open', open);
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (tg) tg.textContent = open ? '▾ 접기' : '▸ 펴기';
+    if (body) {
+      body.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) body.removeAttribute('inert'); else body.setAttribute('inert', '');
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.exp-card'), function (card) {
+    setExp(card, card.classList.contains('open'));
+    var head = card.querySelector('.exp-head');
+    if (head) head.addEventListener('click', function (e) {
+      e.preventDefault();
+      setExp(card, !card.classList.contains('open'));
+    });
+  });
 })();
 </script>
 </body>
