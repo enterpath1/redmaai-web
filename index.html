@@ -6969,6 +6969,7 @@ body.sk-lock{overflow:hidden}
               </div>
             </div>
             <div class="ls-chips" id="lsChips" role="tablist" aria-label="경주 선택"></div>
+            <div class="ls-cross" id="lsCross" role="tablist" aria-label="교차경주 · 발주 시각순 경주 선택" hidden></div>
             <div class="ls-conds" id="lsConds"></div>
             <div class="ls-prize" id="lsPrize" hidden></div>
             <div class="ls-table-wrap" id="lsTableWrap" role="region" aria-label="통계 예상 표" tabindex="0">
@@ -7108,7 +7109,7 @@ body.sk-lock{overflow:hidden}
               <span class="rgh-badge rgh-badge-open">대표 · 지금 플레이</span>
             </div>
             <h3 class="rgh-h3"><span class="rgh-ico" aria-hidden="true">🎬</span>블라인드 레이스</h3>
-            <p class="rgh-desc">날짜·이름·배당 ZERO · 공식 영상 + 부스터 자료 7종 + AI 힌트</p>
+            <p class="rgh-desc">날짜·이름·배당 ZERO · 공식 영상 + 레드마 AI 자료 7종 + AI 힌트</p>
             <div class="rgh-reward" aria-label="포인트 보상: +20P ~ +120P">
               <span class="rgh-reward-lv"><b>+20P</b> ~ <b>+120P</b></span>
             </div>
@@ -21807,6 +21808,22 @@ main.site-main{padding-top:8px}
 .ls-chip.is-active{background:var(--ls-medal1);border-color:var(--ls-medal1);color:#1A1205;font-weight:900}
 [data-theme="light"] .ls-chip.is-active{color:#FFFFFF}
 
+/* 교차경주 — 왼쪽 첫 탭 + 발주 시각순 가로 스트립 (2026-12-27) */
+.ls-chip.ls-cross-tab{padding:0 10px}
+.ls-cross{display:flex;align-items:center;gap:4px;padding:0 16px 6px;overflow-x:auto;scrollbar-width:none;flex:0 0 auto;min-width:0}
+.ls-cross[hidden]{display:none}
+.ls-cross::-webkit-scrollbar{display:none}
+.ls-xlab{flex:0 0 auto;margin-right:2px;font-size:11px;font-weight:900;letter-spacing:.02em;color:var(--ls-dim);white-space:nowrap}
+.ls-chip.ls-xchip{min-width:30px;padding:0 7px;font-size:12px}
+.ls-chip.ls-xchip.x-seoul{color:#BFDBFE;border-color:rgba(96,165,250,.36);background:rgba(96,165,250,.10)}
+.ls-chip.ls-xchip.x-busan{color:#A7F3D0;border-color:rgba(52,211,153,.36);background:rgba(52,211,153,.10)}
+.ls-chip.ls-xchip.x-seoul:hover{border-color:rgba(96,165,250,.78);color:#EFF6FF}
+.ls-chip.ls-xchip.x-busan:hover{border-color:rgba(52,211,153,.78);color:#ECFDF5}
+[data-theme="light"] .ls-chip.ls-xchip.x-seoul{color:#1D4ED8;border-color:rgba(29,78,216,.32);background:rgba(29,78,216,.06)}
+[data-theme="light"] .ls-chip.ls-xchip.x-busan{color:#15803D;border-color:rgba(21,128,61,.32);background:rgba(21,128,61,.06)}
+.ls-chip.ls-xchip.is-active{background:var(--ls-medal1);border-color:var(--ls-medal1);color:#1A1205;font-weight:900}
+[data-theme="light"] .ls-chip.ls-xchip.is-active{color:#FFFFFF}
+
 /* 조건 4칸 */
 .ls-conds{display:grid;grid-template-columns:34fr 16fr 14fr 36fr;margin:2px 16px 0;border:1px solid var(--ls-line);border-radius:9px;overflow:hidden;background:var(--ls-chip);flex:0 0 auto}
 .ls-cond{padding:5px 6px;text-align:center;font-size:12.5px;font-weight:800;color:var(--ls-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--ls-line)}
@@ -21932,6 +21949,7 @@ tr.ls-cancel td{opacity:.55}
   .ls-title{font-size:14.5px}
   .ls-src{display:none}
   .ls-chips{padding:8px 12px 6px}
+  .ls-cross{padding:0 12px 6px}
   .ls-conds{margin:2px 12px 0;grid-template-columns:1fr 1fr}
   .ls-cond:nth-child(3){border-left:none}
   .ls-cond:nth-child(n+3){border-top:1px solid var(--ls-line)}
@@ -22337,17 +22355,37 @@ function toggleLoungeMax(ev){
   if(!ROOT || !DATA || !DATA.races || !DATA.races.length) return;
   var BYKEY = {};
   DATA.races.forEach(function(r){ BYKEY[r.key] = r; });
-  var state = { open:false, key: DATA.defaultKey || DATA.races[0].key };
+  var state = { open:false, mode:'cross', key: DATA.defaultKey || DATA.races[0].key, auto:true };
 
-  /* ===== 첫 창 경주 자동 선택 (2026-12-27) =====
-     레드마 라운지에 들어와 RA 로고 인트로(2.4초)가 끝나면 '통계 예상' 표가 늘 서울 1R 이 아니라
-     지금 KST 시각 기준 '현재 진행 중이거나 다음에 남은' 경주로 열리게 한다.
-       · 경주 상태: PUB_KR_SCHEDULE_BY_DATE[날짜][경마장][r].status ('done' = 확정) · 시각은 각 경주의 time(HH:MM, KST)
-       · 1) 발주 시각이 지났어도 LIVE_GRACE_MIN(10분) 이내이고 아직 확정 전  → '현재 진행 중' 경주 (가장 최근 발주)
-       · 2) 아직 발주 전인 경주 중 가장 빠른 경주                            → '다음 경주'
-       · 3) 오늘 경주가 모두 확정됐으면                                       → 가장 늦은(마지막) 경주
-       · 표 날짜가 오늘(KST)이 아니면(어제 표 등)                             → 기존 defaultKey 그대로
-     · 이 선택은 라운지에 새로 들어올 때(인트로 시작·끝)에만 한다. ◀/▶ · ←/→ 로 수동 이동한 경주는 그대로 둔다. */
+  /* ===== 교차경주 순서 (2026-12-27) =====
+     오늘 서울·부경 모든 경주를 발주 시각(HH:MM, KST) 오름차순으로 — 같은 시각이면 서울 → 부경 → 경주번호 순.
+     · 교차경주 모드: 탭 줄 아래 '발주 시각순' 스트립(서1 · 서2 · 부1 …)과 ◀/▶ · ←/→ 가 모두 이 순서를 따른다.
+     · 서울/부경 개별 경주 칩을 누르면 기존처럼 그 경주로 바로 이동(좌우 넘김은 서울 1R~10R → 부경 1R~7R 순). */
+  function lsMinOf(r){
+    var m = /^(\d{1,2}):(\d{2})/.exec(String((r && r.time) || ''));
+    return m ? (Number(m[1]) * 60 + Number(m[2])) : null;
+  }
+  var LS_MEET_ORDER = { '서울':0, '부경':1, '제주':2, '영천':3 };
+  var CROSS_KEYS = DATA.races.slice().sort(function(a, b){
+    var x = lsMinOf(a), y = lsMinOf(b);
+    if(x == null && y == null) return 0;
+    if(x == null) return 1;
+    if(y == null) return -1;
+    if(x !== y) return x - y;
+    var ma = (LS_MEET_ORDER[a.meet] == null ? 9 : LS_MEET_ORDER[a.meet]);
+    var mb = (LS_MEET_ORDER[b.meet] == null ? 9 : LS_MEET_ORDER[b.meet]);
+    if(ma !== mb) return ma - mb;
+    return Number(a.rc) - Number(b.rc);
+  }).map(function(r){ return r.key; });
+
+  /* ===== 첫 창 경주 자동 선택 (2026-12-27 교차경주 기준) =====
+     레드마 라운지에 들어와 RA 로고 인트로(2.4초)가 끝나면 '교차경주' 모드로 열리고,
+     '오늘 아직 끝나지 않은 첫 경주'를 발주 시각순으로 고른다.
+       1) DB redma_races (RACES — 오늘 날짜 행이 로드돼 있으면) status === 'done' 이 아닌 첫 경주
+       2) DB 가 아직 없으면 data/redma_ranking_YYYYMMDD.json 의 finished_races 가 아닌 첫 경주
+       3) 둘 다 없으면 지금 KST 시각: 발주 시각 + LIVE_GRACE_MIN(10분) 이 지나지 않은 첫 경주
+       4) 오늘 경주가 모두 끝났으면 → 마지막 경주 / 표 날짜가 오늘(KST)이 아니면 → null (기존 defaultKey 유지)
+     · 이 선택은 라운지에 새로 들어올 때(인트로 시작·끝)에만 한다. ◀/▶ · ←/→ · 칩 클릭으로 수동 이동한 경주는 그대로 둔다. */
   var LS_LIVE_GRACE_MIN = 10;
   function lsKstMinutes(ms){
     var d = new Date((ms == null ? Date.now() : ms) + 9 * 3600 * 1000);
@@ -22355,58 +22393,86 @@ function toggleLoungeMax(ev){
   }
   function lsDataDateKey(){
     var m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(String(DATA.dateLabel || ''));
-    if(!m) return (typeof pubKstTodayKey === 'function') ? pubKstTodayKey() : '';
+    if(!m) return '';
     return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
   }
-  function lsScheduleRec(dateKey, r){
-    try{
-      var day = (typeof PUB_KR_SCHEDULE_BY_DATE !== 'undefined') ? PUB_KR_SCHEDULE_BY_DATE[dateKey] : null;
-      if(!day) return null;
-      var arr = day[r.meet] || [];
-      for(var i = 0; i < arr.length; i++){ if(Number(arr[i].r) === Number(r.rc)) return arr[i]; }
-    }catch(e){}
+  function lsRaceKeyOf(meet, rc){
+    for(var i = 0; i < DATA.races.length; i++){
+      var r = DATA.races[i];
+      if(r.meet === meet && Number(r.rc) === Number(rc)) return r.key;
+    }
     return null;
   }
+  /* 1) 실시간 DB redma_races — 오늘 날짜(race_date) 행만 인정. 아직 로드 전이거나 다른 날짜뿐이면 null */
+  function lsDbDoneMap(dateKey){
+    try{
+      if(typeof RACES === 'undefined' || !RACES) return null;
+      var done = {}, found = 0;
+      ['서울', '부경'].forEach(function(meet){
+        var rows = RACES[meet] || [];
+        for(var i = 0; i < rows.length; i++){
+          var row = rows[i]; if(!row) continue;
+          if(String(row.race_date || '').slice(0, 10) !== dateKey) continue;   /* 다른 날짜 행·날짜 없는 기본 시드는 쓰지 않는다 */
+          var k = lsRaceKeyOf(meet, row.r); if(!k) continue;
+          found++;
+          var st = String(row.status || '').toLowerCase();
+          var stTxt = String(row.st || row.status_text || '');
+          done[k] = (st === 'done') || /^\s*종료/.test(stTxt);
+        }
+      });
+      return found ? done : null;
+    }catch(e){ return null; }
+  }
+  /* 2) data/redma_ranking_YYYYMMDD.json — finished_races(끝난 경주 key) 목록. 로드 전이면 null */
+  var lsRanking = { done:null, loading:false, triedAt:0 };
+  function lsLoadRankingDone(dateKey){
+    if(lsRanking.done || lsRanking.loading || !dateKey) return;
+    if(typeof fetch !== 'function') return;
+    if(Date.now() - lsRanking.triedAt < 30000) return;   /* 실패 시 30초 안에 다시 시도하지 않는다 */
+    lsRanking.loading = true; lsRanking.triedAt = Date.now();
+    fetch('data/redma_ranking_' + String(dateKey).replace(/-/g, '') + '.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){ return (res && res.ok) ? res.json() : null; })
+      .then(function(j){
+        lsRanking.loading = false;
+        if(!j || !j.finished_races) return;
+        var done = {};
+        (j.finished_races || []).forEach(function(x){ if(x && x.key) done[x.key] = true; });
+        (j.pending_races || []).forEach(function(x){ if(x && x.key) done[x.key] = false; });
+        lsRanking.done = done;
+        lsOnRaceDataChanged();
+      })
+      .catch(function(){ lsRanking.loading = false; });
+  }
+  function lsDoneState(dateKey){
+    var db = lsDbDoneMap(dateKey);
+    if(db) return db;                           /* 1) 실시간 DB 우선 */
+    if(lsRanking.done) return lsRanking.done;   /* 2) 랭킹 JSON */
+    lsLoadRankingDone(dateKey);
+    return null;                                /* 3) 시각 기준으로 */
+  }
   function lsPickCurrentKey(nowMs){
-    var races = DATA.races || [];
-    if(!races.length) return null;
+    var order = CROSS_KEYS;
+    if(!order.length) return null;
     var now = (nowMs == null) ? Date.now() : nowMs;
     var dateKey = lsDataDateKey();
     var todayKey = (typeof pubKstTodayKey === 'function') ? pubKstTodayKey(now) : dateKey;
     if(!dateKey || dateKey !== todayKey) return null;   /* 오늘 편성 표가 아니면 기존 defaultKey 유지 */
+    /* 1·2) DB / 랭킹 JSON — 끝나지 않은 첫 경주 (오늘 경주가 모두 끝났으면 마지막 경주) */
+    var doneMap = lsDoneState(dateKey);
+    if(doneMap){
+      for(var i = 0; i < order.length; i++){ if(!doneMap[order[i]]) return order[i]; }
+      return order[order.length - 1];
+    }
+    /* 3) 지금 KST 시각 — 발주 시각 + LIVE_GRACE_MIN 이 지나지 않은 첫 경주 */
     var nowMin = lsKstMinutes(now);
-    var items = races.map(function(r){
-      var tm = /^(\d{1,2}):(\d{2})/.exec(String(r.time || ''));
-      var rec = lsScheduleRec(dateKey, r);
-      return {
-        key: r.key,
-        min: tm ? (Number(tm[1]) * 60 + Number(tm[2])) : null,
-        done: !!(rec && rec.status === 'done')        /* 이미 확정된 경주는 제외 (status !== 'done' 만 남김) */
-      };
-    });
-    /* 1) 현재 진행 중 — 발주 시각이 지났고 LIVE_GRACE_MIN 이내이며 아직 확정 전인 경주 (가장 최근 발주) */
-    var live = null;
-    items.forEach(function(x){
-      if(x.done || x.min == null) return;
-      if(x.min <= nowMin && (nowMin - x.min) <= LS_LIVE_GRACE_MIN && (!live || x.min > live.min)) live = x;
-    });
-    if(live) return live.key;
-    /* 2) 다음 남은 경주 — 아직 발주 전인 경주 중 가장 빠른 경주 */
-    var next = null;
-    items.forEach(function(x){
-      if(x.done || x.min == null) return;
-      if(x.min > nowMin && (!next || x.min < next.min)) next = x;
-    });
-    if(next) return next.key;
-    /* 3) 모두 끝났으면(확정) → 가장 늦은(마지막) 경주 */
-    var last = null;
-    items.forEach(function(x){
-      if(x.min == null) return;
-      if(!last || x.min > last.min) last = x;
-    });
-    if(last) return last.key;
-    return races[races.length - 1].key;
+    for(var j = 0; j < order.length; j++){
+      var m = lsMinOf(BYKEY[order[j]]);
+      if(m != null && nowMin <= m + LS_LIVE_GRACE_MIN) return order[j];
+    }
+    /* 4) 오늘 경주가 모두 지났으면 마지막 경주 */
+    return order[order.length - 1];
   }
+  window.loungeStatsCrossOrder = function(){ return CROSS_KEYS.slice(); };
   window.loungeStatsPickKeyAt = lsPickCurrentKey;   /* 검증용 · 인자 없이 부르면 지금 시각 기준 */
 
 
@@ -22416,26 +22482,48 @@ function toggleLoungeMax(ev){
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
   function $(id){ return document.getElementById(id); }
 
-  /* ---- 경주 선택 칩 (서울 1R~10R · 부경 1R~7R) ---- */
+  /* ---- 경주 선택 칩 — 맨 왼쪽 '교차경주' 탭 + 서울 1R~10R · 부경 1R~7R ---- */
   function renderChips(){
     var host = $('lsChips'); if(!host) return;
     var out = [], meet = null;
+    var crossOn = (state.mode === 'cross');
+    out.push('<button type="button" role="tab" class="ls-chip ls-cross-tab' + (crossOn ? ' is-active' : '') + '" aria-selected="' + (crossOn ? 'true' : 'false') + '" data-k="cross" title="교차경주 — 오늘 서울·부경 모든 경주를 발주 시각순으로" onclick="loungeStatsCross()">교차경주</button>');
+    out.push('<i class="ls-div" aria-hidden="true"></i>');
     DATA.races.forEach(function(r){
       if(r.meet !== meet){
         if(meet !== null) out.push('<i class="ls-div" aria-hidden="true"></i>');
         meet = r.meet;
         out.push('<span class="ls-meet">' + esc(meet) + '</span>');
       }
-      var on = r.key === state.key;
+      var on = (!crossOn && r.key === state.key);
       out.push('<button type="button" role="tab" class="ls-chip' + (on ? ' is-active' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '" data-k="' + esc(r.key) + '" title="' + esc(r.meet + ' ' + r.rc + 'R · ' + (r.time || '') + ' · ' + ((r.conds && r.conds[0]) || '')) + '" onclick="loungeStatsSelect(\'' + esc(r.key) + '\')">' + r.rc + 'R</button>');
     });
     host.innerHTML = out.join('');
-    syncChipScroll();
+    renderCrossStrip();
+    syncChipScroll(host);
   }
 
-  /* 활성 칩이 칩 줄 밖이면 칩 줄만 가로로 스크롤 (창 세로 스크롤은 절대 건드리지 않음) */
-  function syncChipScroll(){
-    var host = $('lsChips'); if(!host) return;
+  /* ---- 교차경주 스트립 — 오늘 모든 경주를 발주 시각순으로 (서1 · 서2 · 부1 … 서울=파랑 / 부경=초록) ---- */
+  function renderCrossStrip(){
+    var host = $('lsCross'); if(!host) return;
+    var show = (state.mode === 'cross');
+    host.hidden = !show;
+    if(!show){ host.innerHTML = ''; return; }
+    var out = ['<span class="ls-xlab" aria-hidden="true">발주 시각순</span>'];
+    CROSS_KEYS.forEach(function(k){
+      var r = BYKEY[k]; if(!r) return;
+      var on = (k === state.key);
+      var vcls = (r.meet === '서울') ? 'x-seoul' : ((r.meet === '부경') ? 'x-busan' : '');
+      var vtag = (r.meet === '서울') ? '서' : ((r.meet === '부경') ? '부' : String(r.meet || '').slice(0, 1));
+      out.push('<button type="button" role="tab" class="ls-chip ls-xchip' + (vcls ? ' ' + vcls : '') + (on ? ' is-active' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '" data-k="' + esc(k) + '" data-meet="' + esc(r.meet) + '" title="' + esc(r.meet + ' ' + r.rc + 'R · ' + (r.time || '') + ' · ' + ((r.conds && r.conds[0]) || '')) + '" onclick="loungeStatsCrossPick(\'' + esc(k) + '\')">' + esc(vtag + r.rc) + '</button>');
+    });
+    host.innerHTML = out.join('');
+    syncChipScroll(host);
+  }
+
+  /* 활성 칩이 그 줄 밖이면 그 줄만 가로로 스크롤 (창 세로 스크롤은 절대 건드리지 않음) */
+  function syncChipScroll(host){
+    host = host || $('lsChips'); if(!host) return;
     var act = host.querySelector('.ls-chip.is-active'); if(!act) return;
     if(host.scrollWidth <= host.clientWidth + 1) return;
     var ar = act.getBoundingClientRect(), hr = host.getBoundingClientRect(), pad = 10;
@@ -22443,31 +22531,37 @@ function toggleLoungeMax(ev){
     else if(ar.right > hr.right - pad){ host.scrollLeft += (ar.right - hr.right + pad); }
   }
 
-  /* ---- 경주 순서(서울 1R → … → 서울 10R → 부경 1R → … → 부경 7R) 좌우 넘김 ---- */
+  /* ---- 좌우 넘김 순서 — 교차경주 모드: 발주 시각순(서울 ↔ 부경) · 서울/부경 칩 보기: 기존 순서(서울 1R → … → 부경 7R) ---- */
+  function activeOrder(){
+    if(state.mode === 'cross') return CROSS_KEYS;
+    return DATA.races.map(function(r){ return r.key; });
+  }
   function curIdx(){
-    for(var i = 0; i < DATA.races.length; i++){ if(DATA.races[i].key === state.key) return i; }
+    var ord = activeOrder();
+    for(var i = 0; i < ord.length; i++){ if(ord[i] === state.key) return i; }
     return 0;
   }
   function updateNav(){
-    var i = curIdx(), n = DATA.races.length;
+    var ord = activeOrder(), i = curIdx(), n = ord.length;
     var prev = $('lsPrev'), next = $('lsNext');
     if(prev){
-      var p = DATA.races[i - 1];
+      var p = BYKEY[ord[i - 1]];
       prev.disabled = (i <= 0);
       prev.setAttribute('aria-disabled', (i <= 0) ? 'true' : 'false');
       prev.title = p ? ('이전 경주 · ' + p.meet + ' ' + p.rc + 'R (←)') : '첫 경주';
     }
     if(next){
-      var nx = DATA.races[i + 1];
+      var nx = BYKEY[ord[i + 1]];
       next.disabled = (i >= n - 1);
       next.setAttribute('aria-disabled', (i >= n - 1) ? 'true' : 'false');
       next.title = nx ? ('다음 경주 · ' + nx.meet + ' ' + nx.rc + 'R (→)') : '마지막 경주';
     }
   }
   function step(d){
-    var i = curIdx(), n = DATA.races.length, j = i + d;
+    var ord = activeOrder(), i = curIdx(), n = ord.length, j = i + d;
     if(j < 0 || j >= n) return false;
-    state.key = DATA.races[j].key;
+    state.key = ord[j];
+    state.auto = false;
     render();
     return true;
   }
@@ -22668,10 +22762,27 @@ function toggleLoungeMax(ev){
     if(on) render();
   }
 
-  /* 라운지 진입(인트로 시작·끝) 때마다 첫 창 경주를 '현재 진행 중 / 다음 남은' 경주로 — 수동 이동(◀/▶)은 건드리지 않는다 */
+  /* 라운지 진입(인트로 시작·끝) 때마다 '교차경주' 모드 + 오늘 아직 끝나지 않은 첫 경주(발주 시각순)로 — 수동 이동(◀/▶)은 건드리지 않는다 */
   function armInitialRace(){
+    state.mode = 'cross';
+    state.auto = true;
     var k = lsPickCurrentKey();
     if(k && BYKEY[k]) state.key = k;
+  }
+  /* DB redma_races 갱신(5분 동기화)·랭킹 JSON 도착 시 — 아직 자동 선택 상태면 첫 미종료 경주를 다시 고른다 */
+  function lsOnRaceDataChanged(){
+    if(state.mode !== 'cross' || !state.auto) return;
+    var k = lsPickCurrentKey();
+    if(k && BYKEY[k] && k !== state.key){ state.key = k; if(state.open) render(); }
+  }
+  window.loungeStatsOnRaceDataChanged = lsOnRaceDataChanged;
+  if(typeof window.supaApplyRaceRows === 'function'){
+    var _lsApplyRaceRows = window.supaApplyRaceRows;
+    window.supaApplyRaceRows = function(){
+      var ret = _lsApplyRaceRows.apply(this, arguments);
+      try{ lsOnRaceDataChanged(); }catch(e){}
+      return ret;
+    };
   }
   /* RA 로고 인트로 시작 → 통계 예상 숨김 · 인트로 끝(2.4초) → 통계 예상 자동 표시 */
   window.loungeStageIntroStarted = function(){ armInitialRace(); if(state.open) setOpen(false, true); };
@@ -22682,7 +22793,18 @@ function toggleLoungeMax(ev){
     setOpen(true);
   };
 
-  window.loungeStatsSelect = function(k){ if(!BYKEY[k]) return; state.key = k; render(); };
+  /* 서울 / 부경 경주 칩 — 기존처럼 그 경주로 바로 이동 (좌우 넘김은 서울 1R~10R → 부경 1R~7R 순으로) */
+  window.loungeStatsSelect = function(k){ if(!BYKEY[k]) return; state.mode = 'venue'; state.auto = false; state.key = k; render(); };
+  /* 교차경주 탭 — 교차경주 모드(발주 시각순 스트립)로, 지금 아직 끝나지 않은 첫 경주를 보여 준다 */
+  window.loungeStatsCross = function(){
+    state.mode = 'cross';
+    state.auto = true;
+    var k = lsPickCurrentKey();
+    if(k && BYKEY[k]) state.key = k;
+    render();
+  };
+  /* 교차경주 스트립 칩(서1 · 부1 …) — 교차경주 모드를 유지한 채 그 경주로 이동 */
+  window.loungeStatsCrossPick = function(k){ if(!BYKEY[k]) return; state.mode = 'cross'; state.auto = false; state.key = k; render(); };
   window.loungeStatsStep = function(d){ if(!state.open) return; step(Number(d) < 0 ? -1 : 1); };
   window.toggleLoungeStats = function(ev){
     if(ev && ev.stopPropagation) ev.stopPropagation();

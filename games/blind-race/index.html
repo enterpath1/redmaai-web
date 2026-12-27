@@ -191,8 +191,11 @@
   .rule-strip {
     flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px;
     font-size: 13px; font-weight: 800; color: var(--ink-2);
+    word-break: keep-all;
   }
   .rule-strip .lock { color: var(--crimson); display: inline-flex; }
+  .rule-strip .rs-text { min-width: 0; word-break: keep-all; }
+  .rule-strip .rs-nowrap { white-space: nowrap; }
   .pts-pill {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
     height: 40px; padding: 0 13px; border-radius: 11px;
@@ -201,7 +204,7 @@
   }
   .pts-pill b { color: var(--accent-strong); font-size: 15px; font-weight: 900; }
 
-  /* ============ 레이아웃 (모바일: 세로 1단 → PC ≥980px: 좌측 영상·번호 고르기 / 우측 부스터 자료 7종) ============ */
+  /* ============ 레이아웃 (모바일: 세로 1단 → PC ≥980px: 좌측 영상·번호 고르기 / 우측 레드마 AI 자료 7종) ============ */
   .layout { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
   .col-left, .col-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .pick-actions { display: flex; flex-direction: column; gap: 9px; }
@@ -311,6 +314,42 @@
   .reward-note { font-size: 11px; font-weight: 700; color: var(--ink-3); line-height: 1.45; text-align: center; }
   .reward-note b { color: var(--ink-2); font-weight: 900; }
 
+  /* --- 🔒 선택 확정 (번호 확정 → 수정 불가 → 영상 열림) --- */
+  .confirm-row { display: flex; flex-direction: column; gap: 6px; }
+  .chipbtn.confirm { --cb-edge: linear-gradient(135deg, #FFF1C4 0%, #B98B2C 35%, #F3D37E 62%, #A2741E 100%); --cb-face: linear-gradient(180deg, #EFC460 0%, #BE8B22 100%); --cb-ink: #1B1408; --cb-ink-2: #3E2D08; --cb-tick: #1B1408; }
+  html[data-theme="light"] .chipbtn.confirm { --cb-edge: linear-gradient(135deg, #F3D98F 0%, #9A7420 40%, #E7C97A 70%, #8A6516 100%); --cb-face: linear-gradient(180deg, #B98A26 0%, #8C670F 100%); --cb-ink: #FFFFFF; --cb-ink-2: #FFEFC9; --cb-tick: #FFF1C4; }
+  .chipbtn.confirm .cb-main { font-size: 18px; }
+  .chipbtn.confirm .cb-face { min-height: 50px; }
+  .chipbtn.shake { animation: shake .32s ease; }
+  .pick-lock-badge { display: flex; align-items: center; justify-content: center; gap: 4px 10px; flex-wrap: wrap; padding: 7px 12px; border-radius: 12px; border: 1.5px solid var(--green-border); background: var(--green-bg); color: var(--ink); font-size: 13px; font-weight: 900; text-align: center; line-height: 1.3; }
+  .pick-lock-badge .plb-t { color: var(--green); white-space: nowrap; }
+  .pick-lock-badge .plb-p { display: inline-flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pick-lock-badge .plb-p em { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
+  .pick-lock-badge .plb-p b { font-size: 15px; font-weight: 900; }
+  .pick-lock-badge .plb-p.empty b { color: var(--ink-3); }
+
+  /* 영상 잠금 레이어 · 안내 문구 */
+  .vp-lock-layer { position: absolute; inset: 0; z-index: 9; display: block; padding: 0; margin: 0; border: 0; background: transparent; cursor: not-allowed; -webkit-appearance: none; appearance: none; }
+  .vp-lock-layer:focus-visible { outline: 2px solid #DEB652; outline-offset: -3px; }
+  .video-poster.is-locked #playBtn { opacity: .5; filter: grayscale(.55); }
+  .vp-state.is-lock { color: #FFB4BE; }
+  .vp-state.is-ok { color: #8FE0AF; }
+
+  /* 선택 확정 확인 모달 */
+  .cf-card { width: min(420px, 100%); text-align: center; padding: 20px 18px 16px; }
+  .cf-card h2 { font-size: 21px; margin: 3px 0 8px; }
+  .cf-picks { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin: 0 0 10px; }
+  .cf-pick { display: inline-flex; align-items: baseline; gap: 5px; padding: 5px 11px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--card-2); font-size: 12.5px; font-weight: 900; color: var(--ink-2); }
+  .cf-pick b { font-size: 19px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cf-pick.empty { border-style: dashed; color: var(--ink-3); }
+  .cf-pick.empty b { font-size: 16px; color: var(--ink-3); }
+  .cf-msg { margin: 0 0 12px; font-size: 13.5px; font-weight: 800; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+  .cf-msg b { color: var(--red); }
+  .cf-actions { display: flex; gap: 8px; }
+  .cf-actions .chipbtn { flex: 1 1 0; min-width: 0; }
+  .cf-actions .chipbtn .cb-face { min-height: 46px; padding: 6px 10px; justify-content: center; }
+  .cf-actions .chipbtn .cb-main { font-size: 15.5px; }
+
   .brand-mark { display: block; }
   .brand-mark svg, .vp-mark svg, .ai-mark svg, .cb-ico svg { width: 100%; height: 100%; display: block; }
 
@@ -406,7 +445,7 @@
   .ai-actions { display: flex; gap: 8px; flex-wrap: wrap; flex: 0 1 auto; }
   .ai-actions .chipbtn { width: auto; }
 
-  /* ============ 부스터 자료 7종 (AI 칩 배경) ============ */
+  /* ============ 레드마 AI 자료 7종 (AI 칩 배경) ============ */
   .charts-panel { position: relative; isolation: isolate; margin-top: 0; border-radius: 20px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: var(--shadow); background: #0B1019; }
   .charts-bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center 46%; background-repeat: no-repeat; background-image: url('assets/booster-ai-chip-light.webp'); }
   html[data-theme="dark"] .charts-bg { background-image: url('assets/booster-ai-chip-dark.webp'); background-position: center 44%; }
@@ -495,7 +534,7 @@
   .charts-foot { margin: 11px 4px 0; font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.5; background: var(--card-tr); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; }
   .charts-foot b { color: var(--ink); font-weight: 900; }
 
-  /* ============ PC (≥980px) — 좌측: 영상 + 1·2·3착 번호 고르기 · 우측: 부스터 자료 7종 (한 화면, 스크롤 0) ============ */
+  /* ============ PC (≥980px) — 좌측: 영상 + 1·2·3착 번호 고르기 · 우측: 레드마 AI 자료 7종 (한 화면, 스크롤 0) ============ */
   @media (min-width: 980px) {
     html, body { height: 100%; }
     body { overflow: hidden; }
@@ -555,7 +594,7 @@
     .reward-line .rw b { display: inline; font-size: 11px; }
     .reward-note { display: none; }
 
-    /* 우측 — 레드마 AI 추리 + 부스터 자료 7종 탭 */
+    /* 우측 — 레드마 AI 추리 + 레드마 AI 자료 7종 탭 */
     .ai-panel { flex: 0 0 auto; max-height: 44%; overflow-y: auto; scrollbar-width: thin; padding: 9px 11px 10px; border-radius: 16px; }
     .ai-head { gap: 8px; }
     .ai-head .ai-mark { width: 28px; height: 28px; }
@@ -743,7 +782,7 @@
     <div class="round-tabs" id="roundTabs" role="tablist" aria-label="라운드 선택"></div>
     <div class="rule-strip">
       <span class="lock" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-      날짜 · 경마장 · 기수명 · 마명 · 배당 모두 가림 — 번호와 부스터 자료 7종만으로 1·2·3착을 추리하세요.
+      <span class="rs-text">날짜 · 경마장 · 기수명 · 마명 · 배당 모두 가림 — 번호와 <span class="rs-nowrap">레드마 AI 자료 7종</span>만으로 1·2·3착을 추리하세요.</span>
     </div>
     <div class="pts-pill" id="ptsPill">오늘 모은 포인트 <b id="ptsToday">0</b> / 150P</div>
   </div>
@@ -762,7 +801,7 @@
           <span class="vp-mark" id="vpMark" aria-hidden="true"></span>
           <div class="vp-eyebrow" id="vpEyebrow">ROUND 1 · 공식 경주 영상</div>
           <p class="vp-title">영상을 보고 <b>1·2·3착</b>을 추리하세요</p>
-          <p class="vp-sub">날짜·경마장·이름·배당 없이, 번호와 부스터 자료 7종만으로!</p>
+          <p class="vp-sub">날짜·경마장·이름·배당 없이, 번호와 레드마 AI 자료 7종만으로!</p>
           <button type="button" class="chipbtn cta" id="playBtn" style="width:auto;min-width:210px">
             <span class="cb-edge"></span>
             <span class="cb-face"><span class="cb-ico" id="playIco" aria-hidden="true"></span><span class="cb-txt"><span class="cb-main">영상 재생</span></span></span>
@@ -770,6 +809,7 @@
           </button>
           <div class="vp-state" id="vpState" role="status" aria-live="polite"></div>
           <p class="vp-note">재생하면 한국마사회 공식 영상이 이 화면에서 열립니다.</p>
+          <button type="button" class="vp-lock-layer" id="vpLockLayer" hidden aria-label="영상 잠금 — 먼저 번호를 선택하고 선택 확정을 눌러 주세요"></button>
         </div>
         <div class="video-end" id="videoEnd" hidden>
           <div class="ve-t">🏁 영상이 끝났어요</div>
@@ -807,6 +847,18 @@
       </div>
       <div class="pad" id="pad" role="group" aria-label="번호 선택"></div>
       <div class="pad-note" id="padNote"></div>
+
+      <div class="confirm-row" id="confirmRow" hidden>
+        <button type="button" class="chipbtn confirm" id="confirmPickBtn" hidden aria-label="선택 확정 — 확정 후에는 번호를 바꿀 수 없습니다">
+          <span class="cb-edge"></span>
+          <span class="cb-face">
+            <span class="cb-txt"><span class="cb-main">🔒 선택 확정</span><span class="cb-sub">확정 후에는 번호를 바꿀 수 없어요 · 확정하면 영상이 열립니다</span></span>
+            <span class="cb-arrow" aria-hidden="true">›</span>
+          </span>
+          <span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span><span class="cb-pins br" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <div class="pick-lock-badge" id="pickLockBadge" hidden role="status" aria-live="polite"></div>
+      </div>
 
       <div class="pick-actions">
       <button type="button" class="chipbtn ai" id="hintBtn" aria-label="레드마 AI에게 묻기 — 사용 시 해당 라운드 포인트 50% 지급, 차감 0">
@@ -854,7 +906,7 @@
     <div class="ai-head">
       <span class="ai-mark" id="aiMark" aria-hidden="true"></span>
       <div>
-        <h3>🤖 레드마 AI의 추리 <span class="ai-badge">부스터 자료 7종 분석</span></h3>
+        <h3>🤖 레드마 AI의 추리 <span class="ai-badge">레드마 AI 자료 7종 분석</span></h3>
         <p>번호별 7가지 지표를 레드마 AI 방식으로 묶어 읽은 결과예요. 아래 3두가 AI가 고른 1·2·3착 후보입니다.</p>
       </div>
     </div>
@@ -868,19 +920,19 @@
     </div>
   </section>
 
-  <section class="charts-panel" id="chartsPanel" aria-label="부스터 자료 7종">
+  <section class="charts-panel" id="chartsPanel" aria-label="레드마 AI 자료 7종">
     <div class="charts-bg" aria-hidden="true"></div>
     <div class="charts-scrim" aria-hidden="true"></div>
     <div class="charts-inner">
       <div class="charts-head">
         <span class="ch-ico" id="chIcon" aria-hidden="true"></span>
         <div>
-          <h2>부스터 자료 7종 <span class="ch-count">번호만 · 익명 지표</span></h2>
+          <h2>레드마 AI 자료 7종 <span class="ch-count">번호만 · 익명 지표</span></h2>
           <p>레이팅 · 최근 3경기 · 거리 적성 · 주로 적성 · 전개 스타일 · 조교 컨디션 · 게이트·부담중량</p>
         </div>
         <span class="ch-round" id="chRound">ROUND 1</span>
       </div>
-      <div class="charts-tabs" id="chartTabs" role="tablist" aria-label="부스터 자료 7종 선택"></div>
+      <div class="charts-tabs" id="chartTabs" role="tablist" aria-label="레드마 AI 자료 7종 선택"></div>
       <div class="charts-body">
       <div class="charts-grid" id="chartsGrid"></div>
       <div class="charts-foot">
@@ -919,6 +971,21 @@
     <div class="res-links">
       <a id="resYt" href="#" target="_blank" rel="noopener">공식 영상 원본 보기 ↗</a>
       <a id="resAgain" href="#">결과 다시 보기</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 선택 확정 확인 모달 ============ -->
+<div class="modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="modal-card cf-card" role="document">
+    <button type="button" class="modal-x" id="cfClose" aria-label="닫기">✕</button>
+    <div class="res-eyebrow" id="cfEyebrow">ROUND 1 · 선택 확정</div>
+    <h2 id="cfTitle">선택을 확정할까요?</h2>
+    <div class="cf-picks" id="cfPicks"></div>
+    <p class="cf-msg">확정 후에는 <b>번호를 바꿀 수 없습니다</b>.<br>확정하면 영상이 열립니다.</p>
+    <div class="cf-actions">
+      <button type="button" class="chipbtn line" id="cfCancelBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">취소</span></span></span></button>
+      <button type="button" class="chipbtn cta" id="cfOkBtn"><span class="cb-edge"></span><span class="cb-face"><span class="cb-txt"><span class="cb-main">🔒 확정</span></span></span><span class="cb-pins" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </div>
 </div>
@@ -984,6 +1051,14 @@
     return p;
   }
   function savePractice() { try { localStorage.setItem('redma_blind_practice_v1', JSON.stringify(state.practice)); } catch (e) {} }
+  /* 선택 확정(잠금) 상태 — 라운드별 당일 한정. 새로고침·영상 시청 후에도 번호를 바꿀 수 없게 localStorage에 보관 */
+  function loadPickLock() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem('redma_blind_picklock_v1') || 'null'); } catch (e) { p = null; }
+    if (!p || p.d !== todayStr() || !p.rounds || typeof p.rounds !== 'object') p = { d: todayStr(), rounds: {} };
+    return p;
+  }
+  function savePickLock() { try { localStorage.setItem('redma_blind_picklock_v1', JSON.stringify(state.picklock)); } catch (e) {} }
 
   const state = {
     ri: 0,
@@ -991,6 +1066,7 @@
     active: 0,
     daily: loadDaily(),
     practice: loadPractice(),
+    picklock: loadPickLock(),
     practiceHint: {},
     sound: true,
     ytState: -1,
@@ -1008,6 +1084,17 @@
   const locked = (r) => { const k = r || rid(); return !!state.daily.rounds[k] && !state.practice.rounds[k]; };
   /* AI 추리 패널 표시 여부 (첫 도전 힌트 사용 또는 연습 중 힌트) */
   const hintShown = (r) => { const k = r || rid(); return hintUsed(k) || (practiceOn(k) && !!state.practiceHint[k]); };
+  /* 🔒 선택 확정 — 완료된 라운드(결과 보기)는 입력 잠금, 진행 중 라운드는 '선택 확정'을 눌러야 영상이 열린다 */
+  const pickLockEntry = (r) => { const k = r || rid(); return state.picklock.rounds[k] || null; };
+  const pickCount = () => state.picks.filter(v => v != null).length;
+  const pickLocked = (r) => {
+    const k = r || rid();
+    if (locked(k)) return true;
+    const e = pickLockEntry(k);
+    if (!e || !Array.isArray(e.pick)) return false;
+    return practiceOn(k) ? !!e.practice : !e.practice;
+  };
+  const videoLocked = () => !pickLocked();
 
   /* ============================================================
      SVG 아트 — 반도체 마이크로칩 × AI 경주마
@@ -1207,16 +1294,33 @@
     ytFrame = null; state.ytState = -1; state.playing = false; ytListened = false;
     const err = $('#videoError'); if (err) err.hidden = true;
   }
+  /* 영상 잠금 UI — 번호를 선택하고 '선택 확정'하기 전에는 영상을 열 수 없다 */
+  function renderVideoLock() {
+    const poster = $('#videoPoster'); if (!poster) return;
+    const play = $('#playBtn'), layer = $('#vpLockLayer'), st = $('#vpState');
+    const vlock = videoLocked();
+    const done = locked();
+    poster.classList.toggle('is-locked', vlock);
+    if (play) { play.disabled = vlock; play.classList.toggle('is-locked', vlock); play.setAttribute('aria-disabled', vlock ? 'true' : 'false'); }
+    if (layer) layer.hidden = !vlock;
+    if (st) {
+      st.classList.toggle('is-lock', vlock);
+      st.classList.toggle('is-ok', !vlock && !done);
+      if (vlock) st.textContent = '🔒 먼저 번호를 확정하면 영상이 열립니다';
+      else if (!done) st.textContent = '✅ 확정 완료! 이제 영상을 재생해 결과를 확인하세요';
+      else st.textContent = '';
+    }
+  }
   function resetVideoUI() {
     const poster = $('#videoPoster');
     poster.hidden = false;
     $('#vpState').textContent = '';
     $('#videoEnd').hidden = true;
     const err = $('#videoError'); if (err) err.hidden = true;
-    $('#playBtn').disabled = false;
     const r = cur();
     $('#vmRound').textContent = 'ROUND ' + (state.ri + 1);
     $('#vpEyebrow').textContent = 'ROUND ' + (state.ri + 1) + ' · 공식 경주 영상';
+    renderVideoLock();
   }
   function showYtError(code) {
     let text;
@@ -1238,6 +1342,7 @@
     state.playing = false;
   }
   function startVideo() {
+    if (videoLocked()) { nudgeToPicker(); return; }
     const r = cur();
     // 이미 플레이어가 만들어져 있으면 죽은 버튼이 되지 않게 다시 보여 주고 재생을 요청한다
     if (ytFrame) {
@@ -1318,7 +1423,26 @@
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
     if (d && typeof d === 'object' && typeof d.event === 'string') onYtEvent(d);
   });
-  $('#playBtn').addEventListener('click', () => { SFX.click(); startVideo(); });
+  /* 잠긴 영상을 누르면 — 번호 고르기로 안내(스크롤 + 토스트 + 확정 버튼 흔들기) */
+  function nudgeToPicker() {
+    SFX.err();
+    toast('🔒 먼저 번호를 선택하고 「선택 확정」을 눌러 주세요');
+    try {
+      const pc = $('#pickCard');
+      if (pc) pc.scrollIntoView({ behavior: 'smooth', block: isWidePC() ? 'nearest' : 'center' });
+    } catch (e) {}
+    if (pickCount() > 0) {
+      const b = $('#confirmPickBtn');
+      if (b) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 420); }
+    } else {
+      const slots = $$('#slots .slot');
+      const s0 = slots[state.active] || slots[0];
+      if (s0) { s0.classList.remove('shake'); void s0.offsetWidth; s0.classList.add('shake'); setTimeout(() => s0.classList.remove('shake'), 420); }
+    }
+  }
+  $('#playBtn').addEventListener('click', () => { if (videoLocked()) { nudgeToPicker(); return; } SFX.click(); startVideo(); });
+  const lockLayerEl = $('#vpLockLayer');
+  if (lockLayerEl) lockLayerEl.addEventListener('click', () => { if (videoLocked()) nudgeToPicker(); });
   $('#replayBtn').addEventListener('click', () => {
     SFX.click();
     $('#videoEnd').hidden = true;
@@ -1337,19 +1461,42 @@
   /* ============================================================
      정답 고르기 (슬롯 · 번호 패드)
   ============================================================ */
+  function renderConfirm() {
+    const lk = locked();
+    const pl = pickLocked();
+    const row = $('#confirmRow'), btn = $('#confirmPickBtn'), badge = $('#pickLockBadge');
+    if (!row || !btn || !badge) return;
+    const some = state.picks.some(v => v != null);
+    const showBtn = !lk && !pl && some;
+    const showBadge = !lk && pl;
+    row.hidden = !(showBtn || showBadge);
+    btn.hidden = !showBtn;
+    btn.disabled = !showBtn;
+    btn.setAttribute('aria-disabled', showBtn ? 'false' : 'true');
+    badge.hidden = !showBadge;
+    if (showBadge) {
+      const labels = ['1착', '2착', '3착'];
+      badge.innerHTML = '<span class="plb-t">🔒 확정됨 · 수정 불가</span>' + state.picks.map((v, i) =>
+        '<span class="plb-p' + (v == null ? ' empty' : '') + '"><em>' + labels[i] + '</em><b>' + (v == null ? '–' : v + '번') + '</b></span>').join('');
+    } else {
+      badge.innerHTML = '';
+    }
+  }
   function renderSlots() {
     const st = settled();
     const lk = locked();
     const prac = practiceOn();
+    const pl = pickLocked();
+    const dis = lk || pl;
     $$('#slots .slot').forEach((el) => {
       const i = +el.dataset.idx;
       const val = state.picks[i];
       const no = el.querySelector('.sl-no');
       if (val == null) { no.className = 'sl-no empty'; no.textContent = '–'; }
       else { no.className = 'sl-no'; no.innerHTML = val + '<small>번</small>'; }
-      el.classList.toggle('active', i === state.active && !lk);
+      el.classList.toggle('active', i === state.active && !dis);
       el.classList.toggle('filled', val != null);
-      el.disabled = lk;
+      el.disabled = dis;
       el.classList.toggle('practice', prac);
     });
     // 패드
@@ -1369,28 +1516,31 @@
       const n = +b.dataset.no;
       const i = usedBy[n];
       b.classList.toggle('used', i !== undefined);
-      b.disabled = lk;
+      b.disabled = dis;
       const old = b.querySelector('.nr'); if (old) old.remove();
       if (i !== undefined) { const s = document.createElement('span'); s.className = 'nr'; s.textContent = (i + 1) + '착'; b.appendChild(s); }
     });
-    // reveal 버튼
+    // reveal 버튼 — '선택 확정' 후에 열린다(확정하면 1·2·3착 중 고른 번호만으로 결과 확인 가능)
     const rb = $('#revealBtn');
     const complete = state.picks.every(v => v != null);
+    const some = state.picks.some(v => v != null);
     if (lk) {
       rb.disabled = false; rb.setAttribute('aria-disabled', 'false');
       $('#revealMain').textContent = '결과 다시 보기';
       $('#revealSub').textContent = '이미 정답을 확인한 라운드 · +' + st.capped + 'P 적립됨';
       $('#pkNote').textContent = '완료된 라운드입니다';
     } else if (prac) {
-      rb.disabled = !complete; rb.setAttribute('aria-disabled', complete ? 'false' : 'true');
+      rb.disabled = !pl; rb.setAttribute('aria-disabled', pl ? 'false' : 'true');
       $('#revealMain').textContent = '정답 확인';
-      $('#revealSub').textContent = complete ? '연습 리플레이 · 포인트 추가 적립 없음' : '연습 리플레이 · 1착·2착·3착 번호를 모두 고르면 열려요';
-      $('#pkNote').textContent = '연습 리플레이 중 · 추가 적립 0P';
+      $('#revealSub').textContent = pl ? '연습 리플레이 · 포인트 추가 적립 없음' : '연습 리플레이 · 번호 선택 → 🔒 선택 확정 후 열려요';
+      $('#pkNote').textContent = pl ? '연습 리플레이 · 선택 확정됨' : '연습 리플레이 중 · 추가 적립 0P';
     } else {
-      rb.disabled = !complete; rb.setAttribute('aria-disabled', complete ? 'false' : 'true');
+      rb.disabled = !pl; rb.setAttribute('aria-disabled', pl ? 'false' : 'true');
       $('#revealMain').textContent = '정답 확인';
-      $('#revealSub').textContent = complete ? '선택한 번호로 공식 1·2·3착을 확인합니다' : '1착·2착·3착 번호를 모두 고르면 열려요';
-      $('#pkNote').textContent = complete ? '정답 확인을 눌러 주세요' : '칸을 누르고 번호를 고르세요';
+      $('#revealSub').textContent = pl ? (complete ? '선택한 번호로 공식 1·2·3착을 확인합니다' : '확정한 번호로 공식 1·2·3착을 확인합니다')
+        : '번호를 고르고 🔒 선택 확정을 누르면 열려요';
+      $('#pkNote').textContent = pl ? '선택 확정 완료 · 영상을 보고 정답을 확인하세요'
+        : (some ? '선택을 확인했으면 🔒 선택 확정!' : '칸을 누르고 번호를 고르세요');
     }
     // 연습 배지 · 다시 도전 버튼
     const pbadge = $('#practiceBadge'); if (pbadge) pbadge.hidden = !prac;
@@ -1413,6 +1563,10 @@
       $('#hintBtn').setAttribute('aria-disabled', 'false');
       $('#hintBtn .cb-sub').textContent = '사용 시 해당 라운드 포인트 50% 지급 · 차감 0';
     }
+    // AI 추천 채우기 — 확정 후에는 번호를 바꿀 수 없으므로 막는다
+    const ua = $('#useAiBtn');
+    if (ua) { ua.classList.toggle('is-disabled', dis); ua.setAttribute('aria-disabled', dis ? 'true' : 'false'); }
+    renderConfirm();
   }
   function setPadNote(msg, warn) {
     const el = $('#padNote');
@@ -1420,11 +1574,11 @@
     el.classList.toggle('warn', !!warn);
   }
   function onSlotClick(i) {
-    if (locked()) return;
+    if (locked() || pickLocked()) return;
     state.active = i; SFX.slot(); setPadNote(''); renderSlots();
   }
   function onPickNumber(n) {
-    if (locked()) return;
+    if (locked() || pickLocked()) return;
     const prev = state.picks.indexOf(n);
     if (prev >= 0 && prev !== state.active) state.picks[prev] = null;
     state.picks[state.active] = n;
@@ -1503,14 +1657,58 @@
   });
   $('#useAiBtn').addEventListener('click', () => {
     if (locked()) return;
+    if (pickLocked()) { SFX.err(); toast('🔒 이미 선택을 확정했어요 — 번호를 바꿀 수 없습니다'); return; }
     state.picks = cur().ai_top3.slice(0, 3);
     state.active = state.picks.findIndex(v => v == null);
     if (state.active < 0) state.active = 2;
     SFX.pick(); setPadNote('');
     renderSlots();
     if (!isWidePC()) $('#pickCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    toast('레드마 AI 추천 3두를 채웠어요 — 정답 확인을 눌러 보세요');
+    toast('레드마 AI 추천 3두를 채웠어요 — 🔒 선택 확정을 눌러 주세요');
   });
+
+  /* ============================================================
+     🔒 선택 확정 — 번호 확정 → 수정 불가 잠금 → 영상 열림
+  ============================================================ */
+  function openConfirmModal() {
+    if (locked()) return;
+    if (pickLocked()) { toast('🔒 이미 선택을 확정했어요'); return; }
+    if (!state.picks.some(v => v != null)) {
+      SFX.err();
+      setPadNote('먼저 1착·2착·3착 중 번호를 하나 이상 골라 주세요', true);
+      toast('🔒 먼저 번호를 하나 이상 선택해 주세요');
+      return;
+    }
+    SFX.click();
+    $('#cfEyebrow').textContent = 'ROUND ' + (state.ri + 1) + ' · 선택 확정';
+    const labels = ['1착', '2착', '3착'];
+    $('#cfPicks').innerHTML = state.picks.map((v, i) =>
+      '<span class="cf-pick' + (v == null ? ' empty' : '') + '" data-rank="' + (i + 1) + '"><span>' + labels[i] + '</span><b>' + (v == null ? '–' : v + '번') + '</b></span>').join('');
+    $('#confirmModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { $('#cfOkBtn').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeConfirmModal() {
+    const cm = $('#confirmModal');
+    if (!cm || cm.hidden) return;
+    cm.hidden = true;
+    if ($('#resultModal').hidden) document.body.style.overflow = '';
+  }
+  function confirmPickNow() {
+    if (locked() || pickLocked()) { closeConfirmModal(); return; }
+    if (!state.picks.some(v => v != null)) { closeConfirmModal(); return; }
+    state.picklock.rounds[rid()] = { pick: state.picks.slice(), practice: practiceOn(), at: Date.now() };
+    savePickLock();
+    closeConfirmModal();
+    SFX.slot();
+    renderRoundTabs(); renderAiPanel(); renderSlots(); renderVideoLock();
+    toast('✅ 확정 완료! 이제 영상을 재생해 결과를 확인하세요');
+  }
+  $('#confirmPickBtn').addEventListener('click', openConfirmModal);
+  $('#cfOkBtn').addEventListener('click', () => { SFX.click(); confirmPickNow(); });
+  $('#cfCancelBtn').addEventListener('click', () => { SFX.click(); closeConfirmModal(); });
+  $('#cfClose').addEventListener('click', () => { SFX.click(); closeConfirmModal(); });
+  $('#confirmModal').addEventListener('click', (e) => { if (e.target.id === 'confirmModal') closeConfirmModal(); });
 
   /* ============================================================
      정답 판정 · 결과 모달
@@ -1518,7 +1716,12 @@
   function judge(picks, official) {
     const [p1, p2, p3] = picks;
     const [a1, a2, a3] = official;
-    const same = (x, y) => x.slice().sort((a, b) => a - b).join(',') === y.slice().sort((a, b) => a - b).join(',');
+    /* 1~3개만 고른 부분 선택도 판정 — 비어 있는 칸(null)은 무시하고 고른 개수가 같을 때만 세트 적중 */
+    const same = (x, y) => {
+      const a = x.filter(v => v != null), b = y.filter(v => v != null);
+      if (!a.length || a.length !== b.length) return false;
+      return a.slice().sort((m, n) => m - n).join(',') === b.slice().sort((m, n) => m - n).join(',');
+    };
     if (p1 === a1 && p2 === a2 && p3 === a3) return { base: 120, key: 'perfect', label: '1·2·3착 순서까지 완벽 적중!' };
     if (same([p1, p2, p3], [a1, a2, a3])) return { base: 80, key: '123', label: '1·2·3착 모두 적중! (순서 무관)' };
     if (same([p1, p2], [a1, a2])) return { base: 40, key: '12', label: '1·2착 적중! (순서 무관)' };
@@ -1530,13 +1733,14 @@
     const st = settled();
     if (locked()) { showModal(st, true); return; }
     const r = cur();
-    if (state.picks.some(v => v == null)) {
+    if (!pickLocked()) {
+      setPadNote('먼저 번호를 고르고 🔒 선택 확정을 눌러 주세요', true);
+      nudgeToPicker();
+      return;
+    }
+    if (!state.picks.some(v => v != null)) {
       SFX.err();
-      setPadNote('1착·2착·3착 번호를 모두 골라 주세요', true);
-      const firstEmpty = state.picks.findIndex(v => v == null);
-      state.active = firstEmpty; renderSlots();
-      $$('#slots .slot')[firstEmpty].classList.add('shake');
-      setTimeout(() => $$('#slots .slot').forEach(s => s.classList.remove('shake')), 400);
+      setPadNote('번호를 하나 이상 골라 주세요', true);
       return;
     }
     const j = judge(state.picks, r.official);
@@ -1578,7 +1782,7 @@
         if (set123 && off.indexOf(pick[i]) >= 0) { ok = true; note = '순서 무관'; }
         else if (set12 && i < 2 && off.slice(0, 2).indexOf(pick[i]) >= 0) { ok = true; note = '순서 무관'; }
       }
-      return '<div class="rc-row ' + (ok ? 'ok' : 'no') + '"><span class="rc-k">' + (i + 1) + '착</span><span class="rc-mine">내 선택 <b>' + pick[i] + '번</b>' + (note ? ' <em>' + note + '</em>' : '') + '</span><span class="rc-real">공식 <b>' + off[i] + '번</b></span><span class="rc-mark">' + (ok ? '✓' : '✗') + '</span></div>';
+      return '<div class="rc-row ' + (ok ? 'ok' : 'no') + '"><span class="rc-k">' + (i + 1) + '착</span><span class="rc-mine">내 선택 <b>' + (pick[i] == null ? '–' : pick[i] + '번') + '</b>' + (note ? ' <em>' + note + '</em>' : '') + '</span><span class="rc-real">공식 <b>' + off[i] + '번</b></span><span class="rc-mark">' + (ok ? '✓' : '✗') + '</span></div>';
     }).join('');
     const v = $('#resVerdict');
     if (st.base > 0) {
@@ -1631,7 +1835,11 @@
   }
   $('#resClose').addEventListener('click', () => { SFX.click(); closeModal(); });
   $('#resultModal').addEventListener('click', (e) => { if (e.target.id === 'resultModal') closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#resultModal').hidden) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!$('#confirmModal').hidden) { closeConfirmModal(); return; }
+    if (!$('#resultModal').hidden) closeModal();
+  });
   $('#resAgain').addEventListener('click', (e) => { e.preventDefault(); closeModal(); });
   /* ============================================================
      🔄 다시 도전 — 완료한 라운드를 연습 리플레이로 다시 열기
@@ -1643,6 +1851,7 @@
     if (!settled(k)) { toast('아직 이 라운드를 완료하지 않았어요'); return; }
     state.practice.rounds[k] = true; savePractice();
     state.practiceHint[k] = false;
+    if (state.picklock.rounds[k]) { delete state.picklock.rounds[k]; savePickLock(); }
     state.picks = [null, null, null]; state.active = 0;
     clearYt();
     resetVideoUI();
@@ -1676,7 +1885,7 @@
   $('#promoRes').addEventListener('click', () => toast('레드마 AI 실제 경주 픽 페이지로 이동합니다'));
 
   /* ============================================================
-     부스터 자료 7종 차트
+     레드마 AI 자료 7종 차트
   ============================================================ */
   function normPct(v, min, max) {
     if (max == null || min == null) return 0;
@@ -1802,10 +2011,12 @@
     state.ri = i;
     state._booted = true;
     clearYt();
-    resetVideoUI();
     const st = settled();
+    const pe = pickLockEntry();
     if (st && !practiceOn()) { state.picks = st.pick.slice(); state.active = 0; }
+    else if (pe && Array.isArray(pe.pick) && (practiceOn() ? !!pe.practice : !pe.practice)) { state.picks = pe.pick.slice(); state.active = 0; }
     else { state.picks = [null, null, null]; state.active = 0; }
+    resetVideoUI();
     setPadNote('');
     $('#pad').dataset.rid = '';
     renderRoundTabs(); renderPoints(); renderCharts(); renderAiPanel(); renderSlots();
@@ -1831,6 +2042,7 @@
       ri: state.ri, rid: rid(), picks: state.picks.slice(), active: state.active,
       hintUsed: hintUsed(), settled: settled(), daily: JSON.parse(JSON.stringify(state.daily)),
       practiceOn: practiceOn(), locked: locked(), practice: JSON.parse(JSON.stringify(state.practice)),
+      pickLocked: pickLocked(), videoLocked: videoLocked(), picklock: JSON.parse(JSON.stringify(state.picklock)),
       sound: state.sound, theme: document.documentElement.getAttribute('data-theme'),
       playing: state.playing, ytState: state.ytState,
     }),
