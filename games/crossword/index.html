@@ -140,6 +140,10 @@
     border: 1.5px solid var(--border); background: var(--paper); color: var(--ink);
     font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
+  /* 📱 모바일 전체 창(≤900px) — 한눈에 보이고 누르기 쉬운 ← 레드겜 목록 (44px · 2026-12-27) */
+  @media (max-width: 900px) {
+    .back-btn { height: 44px; min-height: 44px; padding: 0 14px; border-radius: 11px; font-size: 14.5px; font-weight: 900; }
+  }
   .back-btn:focus-visible, .icon-btn:focus-visible, .nav-btn:focus-visible, .diff-btn:focus-visible, .cat-tab:focus-visible, .k-btn:focus-visible, .mini-btn:focus-visible, .res-btn:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
   .brand { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; justify-content: center; }
   .brand-logo { font-family: 'Pretendard Variable','Pretendard',sans-serif; font-size: 20px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.1; white-space: nowrap; }
