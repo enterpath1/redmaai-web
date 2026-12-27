@@ -154,7 +154,7 @@
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 16px; flex: 1 1 auto; min-height: 0; }
   .stage { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 
-  .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; padding: 0 2px; }
+  .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; row-gap: 4px; min-height: 32px; padding: 0 2px; }
   .sh-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
   .sh-title { font-size: 15px; font-weight: 900; letter-spacing: -.01em; white-space: nowrap; }
   .photo-pill {
@@ -170,6 +170,37 @@
   .hud { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
   .hud b { color: var(--ink); font-variant-numeric: tabular-nums; }
   .hud-sep { opacity: .5; }
+
+  /* ============ 제한 시간 카운트다운 (헤더 필 + 진행 바) ============ */
+  .timer-pill {
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    font-size: 18px; font-weight: 900; line-height: 1; letter-spacing: .01em;
+    color: var(--accent-strong); background: var(--accent-bg);
+    border: 1.5px solid var(--accent-border); border-radius: 11px; padding: 5px 11px 5px 10px;
+    font-variant-numeric: tabular-nums; box-shadow: var(--shadow);
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .timer-pill b { color: inherit; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .timer-pill .tmr-ico { font-size: 15px; line-height: 1; }
+  .timer-pill.urgent {
+    color: #FFF; background: linear-gradient(180deg, #FB7185, #E11D48); border-color: #E11D48;
+    box-shadow: 0 0 0 3px rgba(225,29,72,.25), 0 0 18px rgba(225,29,72,.55);
+    animation: timerPulse .65s ease-in-out infinite;
+  }
+  html[data-theme="light"] .timer-pill.urgent { background: linear-gradient(180deg, #E11D48, #BE123C); border-color: #BE123C; }
+  @keyframes timerPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .timer-track {
+    height: 7px; border-radius: 999px; background: var(--card-2); border: 1.5px solid var(--border-soft);
+    overflow: hidden; flex: 0 0 auto; transition: border-color .25s ease;
+  }
+  .timer-track i {
+    display: block; height: 100%; width: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #E09A2B, #F5B942, #FFE08A);
+    transition: width .12s linear, background .25s ease;
+  }
+  .timer-track.urgent { border-color: var(--crimson-border); }
+  .timer-track.urgent i { background: linear-gradient(90deg, var(--crimson), var(--crimson-ink)); }
+  @media (prefers-reduced-motion: reduce) { .timer-pill.urgent { animation: none; } }
 
   .board-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
   .board {
@@ -197,6 +228,11 @@
   body.has-sel .slot:not(.filled) .slot-num { color: rgba(245,185,66,.55); }
   body.has-sel .slot:not(.filled):hover { box-shadow: inset 0 0 0 2px var(--gold-soft); }
   .slot.wrong { animation: slotWrong .55s ease; }
+  .board.locked { box-shadow: 0 0 0 3px var(--crimson), 0 0 0 6px rgba(0,0,0,.28), 0 18px 40px rgba(0,0,0,.5), inset 0 2px 16px rgba(0,0,0,.85); }
+  .board.locked .slots { pointer-events: none; }
+  .board.locked .slot { cursor: default; }
+  .board.locked .slot.over { box-shadow: inset 0 0 0 1px var(--slot-line); background: rgba(255,255,255,.018); }
+  .board.locked .slot.wrong { animation: none; }
   @keyframes slotWrong {
     0%, 100% { box-shadow: inset 0 0 0 1px var(--slot-line); background: rgba(255,255,255,.018); }
     18% { box-shadow: inset 0 0 0 4px var(--crimson-ink); background: rgba(225,29,72,.30); }
@@ -276,6 +312,8 @@
   .tray-empty { display: none; text-align: center; font-size: 14px; font-weight: 800; color: var(--accent-strong); padding: 26px 6px; }
   .tray-empty.show { display: block; }
   .tray.done { min-height: 64px; }
+  .tray.locked { pointer-events: none; opacity: .5; filter: grayscale(.55); }
+  .tray.locked canvas.piece { cursor: default; transition: none; }
 
   canvas.piece {
     display: block; cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none;
@@ -379,6 +417,20 @@
   #confetti i { position: absolute; top: -20px; display: block; border-radius: 2px; animation: confettiFall linear forwards; }
   @keyframes confettiFall { 0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 1; } 100% { transform: translate3d(var(--dx), 112vh, 0) rotate(var(--rot)); opacity: .85; } }
 
+  /* ============ 시간 초과(탈락) 모달 ============ */
+  .out-card { border-color: var(--crimson-border); box-shadow: 0 0 0 4px rgba(225,29,72,.14), 0 26px 70px rgba(0,0,0,.55), 0 0 60px rgba(225,29,72,.22); }
+  .out-eyebrow { background: linear-gradient(180deg, #FB7185, #E11D48); color: #FFF; box-shadow: 0 2px 0 #9F1239; }
+  html[data-theme="light"] .out-eyebrow { background: linear-gradient(180deg, #E11D48, #BE123C); }
+  .out-pts {
+    display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; padding: 6px 13px; border-radius: 999px;
+    background: var(--teal-bg); border: 1.5px solid var(--teal); color: var(--teal);
+    font-size: 13px; font-weight: 900; white-space: nowrap;
+  }
+  .out-pts b { font-size: 15px; }
+  .out-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .out-actions .res-btn { width: 100%; }
+  .out-actions .res-btn.primary { grid-column: 1 / -1; }
+
   /* ============ PC 한 화면 고정 (스크롤 0) ============ */
   @media (min-width: 981px) and (min-height: 620px) {
     html, body { height: 100%; overflow: hidden; }
@@ -431,6 +483,11 @@
     .res-title { font-size: 21px; }
     .res-stat b { font-size: 17px; }
     .res-btn { height: 46px; font-size: 14.5px; padding: 0 12px; }
+    .timer-pill { font-size: 15.5px; padding: 4px 9px; border-radius: 9px; gap: 4px; }
+    .timer-pill .tmr-ico { font-size: 13px; }
+    .timer-track { height: 6px; }
+    .out-pts { font-size: 12px; padding: 5px 10px; }
+    .out-pts b { font-size: 13.5px; }
   }
   @media (max-width: 360px) {
     .brand-logo { font-size: 16px; }
@@ -469,11 +526,12 @@
           <span class="hint-tag" id="hintTag">3×2 · 6조각</span>
         </div>
         <div class="hud">
-          <span class="hud-item">⏱ <b id="hudTime">0:00</b></span>
-          <span class="hud-sep" aria-hidden="true">·</span>
           <span class="hud-item">이동 <b id="hudMoves">0</b>회</span>
+          <span class="hud-sep" aria-hidden="true">·</span>
+          <span class="timer-pill" id="timerPill" role="timer" aria-label="남은 시간"><span class="tmr-ico" aria-hidden="true">⏱</span> <b id="hudTime">0:25</b></span>
         </div>
       </div>
+      <div class="timer-track" id="timerTrack" aria-hidden="true"><i id="timerBar"></i></div>
 
       <div class="board-wrap" id="boardWrap">
         <div class="board" id="board" aria-label="퍼즐 보드">
@@ -522,9 +580,11 @@
             <ul class="how">
               <li><span class="num">1</span><span>위에서 <b>난이도</b>를 고르면 새 경마 화보가 펼쳐져요.</span></li>
               <li><span class="num">2</span><span><b>PC</b>는 조각을 끌어다 맞는 자리에 쏙! <b>휴대폰</b>은 조각을 톡 골라(금빛) → 자리를 톡!</span></li>
-              <li><span class="num">3</span><span>맞는 자리엔 <b>찰칵!</b> 금빛 반짝이 · 틀린 자리는 살짝 흔들리고 트레이로 돌아와요.</span></li>
-              <li><span class="num">4</span><span>막히면 <b>👁 원본 3초 엿보기</b>로 잠깐 보고 이어서 맞춰요.</span></li>
-              <li><span class="num">5</span><span><b>매 판마다 새 화보!</b> 난이도마다 화보 3장이 돌아가고, 끝내고 다시 해도 같은 사진은 연달아 나오지 않아요.</span></li>
+              <li><span class="num">3</span><span>맞는 자리엔 <b>찰칵!</b> 금빛 반짝이 · 틀린 자리는 살짝 흔들리고 트레이로 돌아와요. 틀려도 기회 차감은 없어요.</span></li>
+              <li><span class="num">4</span><span><b>⏱ 제한 시간</b>은 초급 <b>0:25</b> · 중급 <b>0:40</b> · 고급 <b>0:55</b> · 프로 <b>1:20</b>! 마지막 10초는 빨간 불이 깜빡이며 째깍째깍 울려요.</span></li>
+              <li><span class="num">5</span><span>제한 시간 안에 완성하지 못하면 <b>탈락</b>! → <b>다시 풀기</b>(같은 화보) 또는 <b>새 판으로</b>(다른 화보)를 골라요. 잃는 포인트는 <b>0P</b>예요.</span></li>
+              <li><span class="num">6</span><span>막히면 <b>👁 원본 3초 엿보기</b>로 잠깐 보고 이어서 맞춰요.</span></li>
+              <li><span class="num">7</span><span><b>매 판마다 새 화보!</b> 난이도마다 화보 3장이 돌아가고, 끝내고 다시 해도 같은 사진은 연달아 나오지 않아요.</span></li>
             </ul>
           </div></div>
         </div>
@@ -544,7 +604,7 @@
             <div class="pt-row" data-pt-tier="high"><span class="pt-name">고급 · 4×3 (12조각)</span><span class="pt-val">+40P</span></div>
             <div class="pt-row" data-pt-tier="pro"><span class="pt-name">프로 · 4×4 (16조각)</span><span class="pt-val">+65P</span></div>
             <div class="pt-rule">현금 구매/환전 불가 · 적립 전용 · 하루 최대 150P · 틀려도 차감 0</div>
-            <p class="pt-note">완성하면 고른 난이도의 포인트가 적립돼요. 하루 적립은 최대 150P까지예요.</p>
+            <p class="pt-note">제한 시간 안에 완성하면 고른 난이도의 포인트가 적립돼요. 하루 적립은 최대 150P까지예요.</p>
           </div></div>
         </div>
       </section>
@@ -572,6 +632,26 @@
     </div>
   </div>
 </div>
+
+<div class="result-backdrop" id="outBackdrop" hidden>
+  <div class="result-card out-card" role="dialog" aria-modal="true" aria-labelledby="outTitle" aria-describedby="outSub">
+    <div class="res-eyebrow out-eyebrow">TIME OVER · 탈락</div>
+    <h2 class="res-title out-title" id="outTitle">⏰ 시간 초과! 탈락이에요</h2>
+    <p class="res-sub" id="outSub">초급 · 3×2 (6조각) · 화보 1 / 3</p>
+    <div class="res-stats">
+      <div class="res-stat"><span>맞춘 조각</span><b id="outPlaced">0 / 6</b></div>
+      <div class="res-stat"><span>사용 시간</span><b id="outTime">0:25</b></div>
+      <div class="res-stat"><span>이동 횟수</span><b id="outMoves">0회</b></div>
+    </div>
+    <div class="out-pts">잃는 포인트 <b>0P</b> · 틀려도 차감 없어요</div>
+    <p class="res-note">제한 시간 안에 다 맞추지 못했어요. 같은 화보로 <b>다시 풀기</b>거나, <b>새 판으로</b> 다른 화보에 도전해요.</p>
+    <div class="res-actions out-actions">
+      <button type="button" class="res-btn primary" id="outAgain">🔄 다시 풀기</button>
+      <button type="button" class="res-btn" id="outNew">🖼️ 새 판으로</button>
+      <button type="button" class="res-btn ghost" id="outQuit">그만하기</button>
+    </div>
+  </div>
+</div>
 <div id="confetti" aria-hidden="true"></div>
 
 <script>
@@ -583,10 +663,10 @@
      기본 설정
   ============================================================ */
   var TIERS = {
-    rookie: { key: 'rookie', label: '초급', cols: 3, rows: 2, pts: 15, photos: 3 },
-    mid:    { key: 'mid',    label: '중급', cols: 3, rows: 3, pts: 25, photos: 3 },
-    high:   { key: 'high',   label: '고급', cols: 4, rows: 3, pts: 40, photos: 3 },
-    pro:    { key: 'pro',    label: '프로', cols: 4, rows: 4, pts: 65, photos: 3 }
+    rookie: { key: 'rookie', label: '초급', cols: 3, rows: 2, pts: 15, sec: 25, photos: 3 },
+    mid:    { key: 'mid',    label: '중급', cols: 3, rows: 3, pts: 25, sec: 40, photos: 3 },
+    high:   { key: 'high',   label: '고급', cols: 4, rows: 3, pts: 40, sec: 55, photos: 3 },
+    pro:    { key: 'pro',    label: '프로', cols: 4, rows: 4, pts: 65, sec: 80, photos: 3 }
   };
   var TIER_ORDER = ['rookie', 'mid', 'high', 'pro'];
   var PAD = 0.34;     /* 조각 탭(돌기)이 셀 밖으로 나오는 비율 */
@@ -599,12 +679,15 @@
   var tray = $('tray'), trayEmpty = $('trayEmpty'), dragLayer = $('dragLayer');
   var photoPill = $('photoPill'), hintTag = $('hintTag');
   var hudTime = $('hudTime'), hudMoves = $('hudMoves'), progFill = $('progFill'), progTxt = $('progTxt');
+  var timerPill = $('timerPill'), timerBar = $('timerBar'), timerTrack = $('timerTrack');
   var peekBtn = $('peekBtn'), peekTopBtn = $('peekTopBtn'), numBtn = $('numBtn');
   var soundBtn = $('soundBtn'), soundIco = $('soundIco'), soundTxt = $('soundTxt');
   var themeBtn = $('themeBtn'), themeIco = $('themeIco'), themeTxt = $('themeTxt');
   var diffRow = $('diffRow'), backBtn = $('backBtn');
   var resultBackdrop = $('resultBackdrop'), resSub = $('resSub'), resTime = $('resTime'), resMoves = $('resMoves'), resPts = $('resPts'), resToday = $('resToday');
   var resAgain = $('resAgain'), resNext = $('resNext'), resQuit = $('resQuit'), confettiEl = $('confetti');
+  var outBackdrop = $('outBackdrop'), outSub = $('outSub'), outPlaced = $('outPlaced'), outTime = $('outTime'), outMoves = $('outMoves');
+  var outAgain = $('outAgain'), outNew = $('outNew'), outQuit = $('outQuit');
 
   var IS_EMBED = (function () { try { return window.parent !== window; } catch (e) { return false; } })();
 
@@ -709,6 +792,18 @@
       this.noise(0.01, 0.09, 0.05, 4000);
     },
     wrong: function () { this.tone(190, 0, 0.17, 'sine', 0.16, 115); this.tone(150, 0.05, 0.16, 'sine', 0.10, 100); },
+    tick: function (n) {
+      var f = (n % 2 === 0) ? 1245 : 988;
+      this.tone(f, 0, 0.055, 'triangle', 0.16, f * 0.9);
+      this.tone(f / 2, 0, 0.05, 'sine', 0.07);
+      this.noise(0, 0.015, 0.03, 3200);
+    },
+    timeUp: function () {
+      this.tone(392, 0, 0.18, 'triangle', 0.16);
+      this.tone(330, 0.16, 0.2, 'triangle', 0.15);
+      this.tone(262, 0.34, 0.55, 'sawtooth', 0.10, 98);
+      this.noise(0.34, 0.25, 0.04, 1800);
+    },
     peek: function () { this.tone(480, 0, 0.22, 'sine', 0.08, 820); },
     fanfare: function () {
       var seq = [523.25, 659.25, 783.99, 1046.5];
@@ -728,9 +823,9 @@
     pieces: [], slotEls: [], edges: null,
     geom: { cw: 0, ch: 0, padX: 0, padY: 0, fullW: 0, fullH: 0 },
     boardW: 0, boardH: 0,
-    placed: 0, moves: 0, elapsed: 0, startTs: 0, timerId: 0,
-    selected: -1, peeking: false, finished: false, roundGen: 0,
-    peekT: 0, peekInt: 0, toastT: 0, resultT: 0
+    placed: 0, moves: 0, elapsed: 0, totalMs: 25000, remainingMs: 25000, deadline: 0, timerId: 0, tickedSec: 0, ticks: 0,
+    selected: -1, peeking: false, finished: false, out: false, roundGen: 0,
+    peekT: 0, peekInt: 0, toastT: 0, resultT: 0, outT: 0
   };
 
   /* ============================================================
@@ -885,19 +980,31 @@
      라운드 시작
   ============================================================ */
   var roundToken = 0;
-  function startRound(tier) {
+  function startRound(tier, opts) {
     var token = ++roundToken;
     var T = TIERS[tier];
+    var keepPhoto = !!(opts && opts.keepPhoto) && G.tier === tier;
+    var prevPhoto = G.photo;
     G.tier = tier; G.cols = T.cols; G.rows = T.rows; G.pts = T.pts;
-    G.photo = drawPhoto(tier);
-    G.placed = 0; G.moves = 0; G.elapsed = 0; G.selected = -1; G.finished = false;
+    if (keepPhoto) {
+      G.photo = prevPhoto;
+    } else {
+      G.photo = drawPhoto(tier);
+      /* 덱이 어떤 이유로든 같은 사진을 뽑았다면 한 번 더 뽑아 다른 화보 보장 */
+      if (G.photo === prevPhoto && T.photos > 1) {
+        var again = drawPhoto(tier);
+        if (again !== prevPhoto) G.photo = again;
+      }
+    }
+    G.placed = 0; G.moves = 0; G.elapsed = 0; G.selected = -1; G.finished = false; G.out = false;
+    G.totalMs = T.sec * 1000; G.remainingMs = G.totalMs; G.deadline = 0; G.tickedSec = 0; G.ticks = 0;
     G.roundGen++;
-    clearTimeout(G.resultT); clearTimeout(G.peekT); clearInterval(G.peekInt);
-    G.peekT = 0; G.peekInt = 0;
+    clearTimeout(G.resultT); clearTimeout(G.peekT); clearInterval(G.peekInt); clearTimeout(G.outT);
+    G.peekT = 0; G.peekInt = 0; G.outT = 0;
     if (G.timerId) { clearInterval(G.timerId); G.timerId = 0; }
-    G.startTs = 0;
-    resultBackdrop.hidden = true;
-    board.classList.remove('revealing');
+    resultBackdrop.hidden = true; outBackdrop.hidden = true;
+    board.classList.remove('revealing', 'locked');
+    tray.classList.remove('locked');
     slotsEl.classList.remove('fade');
     placedLayer.classList.remove('seams-fade');
     peekLayer.classList.remove('show'); G.peeking = false;
@@ -906,7 +1013,8 @@
     /* 탭/표시 갱신 */
     photoPill.textContent = '화보 ' + (G.photo + 1) + ' / ' + T.photos;
     hintTag.textContent = T.cols + '×' + T.rows + ' · ' + (T.cols * T.rows) + '조각';
-    hudTime.textContent = '0:00'; hudMoves.textContent = '0';
+    hudMoves.textContent = '0';
+    updateTimerUI();
     progTxt.textContent = '0 / ' + (T.cols * T.rows); progFill.style.width = '0%';
     Array.prototype.forEach.call(diffRow.querySelectorAll('.diff-btn'), function (b) {
       b.setAttribute('aria-selected', b.dataset.tier === tier ? 'true' : 'false');
@@ -962,6 +1070,8 @@
       boardPhoto.src = img.src; peekImg.src = img.src;
       measureBoard();
       renderAll();
+      updateTimerUI();
+      startCountdown();
     };
     if (img.complete && img.naturalWidth) {
       if (img.decode) img.decode().then(ready, ready); else ready();
@@ -972,26 +1082,55 @@
   }
 
   /* ============================================================
-     타이머 / HUD
+     제한 시간 카운트다운 / HUD
   ============================================================ */
   function fmt(ms) {
-    var s = Math.max(0, Math.floor(ms / 1000));
+    var s = Math.max(0, Math.round(ms / 1000));
     var m = Math.floor(s / 60); s = s % 60;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
-  function startTimer() {
-    if (G.startTs || G.finished) return;
-    G.startTs = performance.now() - G.elapsed;
-    G.timerId = setInterval(function () {
-      if (!G.startTs) return;
-      G.elapsed = performance.now() - G.startTs;
-      hudTime.textContent = fmt(G.elapsed);
-    }, 200);
+  function fmtDown(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(s / 60); s = s % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
   }
-  function stopTimer() {
+  function isUrgent() {
+    return G.remainingMs <= 10000 && G.remainingMs > 0 && !G.finished;
+  }
+  function updateTimerUI() {
+    hudTime.textContent = fmtDown(G.remainingMs);
+    var pct = G.totalMs > 0 ? Math.max(0, Math.min(100, (G.remainingMs / G.totalMs) * 100)) : 0;
+    timerBar.style.width = pct + '%';
+    var urgent = isUrgent() || (G.remainingMs <= 0 && (G.out || G.finished));
+    timerPill.classList.toggle('urgent', urgent);
+    timerTrack.classList.toggle('urgent', urgent);
+    timerBar.classList.toggle('urgent', urgent);
+    timerPill.setAttribute('aria-label', '남은 시간 ' + fmtDown(G.remainingMs));
+  }
+  function startCountdown() {
+    if (G.timerId || G.finished) return;
+    G.deadline = performance.now() + G.remainingMs;
+    G.timerId = setInterval(tickCountdown, 100);
+    updateTimerUI();
+  }
+  function stopCountdown() {
     if (G.timerId) { clearInterval(G.timerId); G.timerId = 0; }
-    if (G.startTs) { G.elapsed = performance.now() - G.startTs; G.startTs = 0; }
-    hudTime.textContent = fmt(G.elapsed);
+    if (G.deadline) { G.remainingMs = Math.max(0, G.deadline - performance.now()); G.deadline = 0; }
+    G.elapsed = Math.max(0, G.totalMs - G.remainingMs);
+  }
+  function tickCountdown() {
+    if (!G.timerId) return;
+    if (G.deadline) G.remainingMs = Math.max(0, G.deadline - performance.now());
+    var sec = Math.max(0, Math.ceil(G.remainingMs / 1000));
+    if (G.remainingMs <= 10000 && sec > 0 && sec !== G.tickedSec) {
+      G.tickedSec = sec;
+      if (Sound.on) { G.ticks++; Sound.tick(sec); }
+    }
+    updateTimerUI();
+    if (G.remainingMs <= 0) {
+      stopCountdown();
+      timeUp();
+    }
   }
   function updateHud() {
     hudMoves.textContent = String(G.moves);
@@ -1020,7 +1159,7 @@
   function toggleSelect(p) {
     if (G.finished) return;
     if (G.selected === p.idx) G.selected = -1;
-    else { G.selected = p.idx; startTimer(); Sound.pick(); }
+    else { G.selected = p.idx; Sound.pick(); }
     updateSelUI();
   }
   function onSlotClick(e) {
@@ -1035,7 +1174,6 @@
     if (G.finished) return;
     var s = G.slotEls[slotIdx];
     if (!s || s.classList.contains('filled')) return;
-    startTimer();
     G.moves++; updateHud();
     if (slotIdx === p.idx) placePiece(p);
     else wrongAttempt(p, slotIdx);
@@ -1107,7 +1245,6 @@
       if (Math.sqrt(dx * dx + dy * dy) < 7) return;
       drag.moved = true;
       if (G.selected >= 0) { G.selected = -1; updateSelUI(); }
-      startTimer();
       var p = drag.p;
       p.wrap.classList.remove('sel'); p.canvas.classList.remove('sel');
       dragLayer.appendChild(p.canvas);
@@ -1197,7 +1334,7 @@
      원본 3초 엿보기
   ============================================================ */
   function showPeek() {
-    if (G.peeking || G.finished || !peekImg.src) return;
+    if (G.peeking || G.finished || G.out || !peekImg.src) return;
     G.peeking = true;
     peekCount.textContent = '3';
     peekLayer.classList.remove('show'); void peekLayer.offsetWidth; peekLayer.classList.add('show');
@@ -1261,7 +1398,8 @@
   }
   function complete() {
     G.finished = true;
-    stopTimer();
+    stopCountdown();
+    updateTimerUI();
     var secs = Math.max(0.1, G.elapsed / 1000);
     board.classList.add('revealing');
     placedLayer.classList.add('seams-fade');
@@ -1288,6 +1426,43 @@
       postRgScore(score, pts);
       setTimeout(function () { try { resAgain.focus(); } catch (e) {} }, 40);
     }, 900);
+  }
+
+  /* ============================================================
+     시간 초과 — 탈락
+  ============================================================ */
+  function timeUp() {
+    if (G.finished) return;
+    G.finished = true; G.out = true;
+    stopCountdown();
+    G.remainingMs = 0; G.elapsed = G.totalMs;
+    updateTimerUI();
+    /* 끌고 있던 조각이 있으면 바로 트레이로 되돌림 */
+    if (drag) {
+      var dp = drag.p;
+      if (drag.overSlot >= 0 && G.slotEls[drag.overSlot]) G.slotEls[drag.overSlot].classList.remove('over');
+      drag = null;
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      if (dp && dp.state === 'tray') returnToTray(dp, false);
+    }
+    hidePeek();
+    peekBtn.disabled = true; peekTopBtn.disabled = true;
+    G.selected = -1; updateSelUI();
+    board.classList.add('locked'); tray.classList.add('locked');
+    Sound.timeUp();
+    clearTimeout(G.outT);
+    G.outT = setTimeout(function () {
+      if (!G.out) return;
+      var T = TIERS[G.tier];
+      outSub.textContent = T.label + ' · ' + T.cols + '×' + T.rows + ' (' + (T.cols * T.rows) + '조각) · 화보 ' + (G.photo + 1) + ' / ' + T.photos;
+      outPlaced.textContent = G.placed + ' / ' + G.pieces.length;
+      outTime.textContent = fmt(G.elapsed);
+      outMoves.textContent = G.moves + '회';
+      outBackdrop.hidden = false;
+      setTimeout(function () { try { outAgain.focus(); } catch (e) {} }, 40);
+    }, 300);
   }
 
   /* ============================================================
@@ -1362,6 +1537,15 @@
     startRound(next);
   });
   resQuit.addEventListener('click', function () { resQuit.blur(); goBack(); });
+  outAgain.addEventListener('click', function () {
+    Sound.init(); Sound.resume(); outAgain.blur();
+    startRound(G.tier, { keepPhoto: true });
+  });
+  outNew.addEventListener('click', function () {
+    Sound.init(); Sound.resume(); Sound.blip(); outNew.blur();
+    startRound(G.tier);
+  });
+  outQuit.addEventListener('click', function () { outQuit.blur(); goBack(); });
   window.addEventListener('message', function (ev) {
     var d = ev.data;
     if (!d || typeof d !== 'object') return;
@@ -1411,8 +1595,12 @@
       return {
         tier: G.tier, photo: G.photo, cols: G.cols, rows: G.rows,
         total: G.pieces.length, placed: G.placed, moves: G.moves,
-        selected: G.selected, finished: G.finished, peeking: G.peeking,
-        elapsed: Math.round(G.elapsed), soundOn: Sound.on, theme: themeName(),
+        selected: G.selected, finished: G.finished, out: G.out, peeking: G.peeking,
+        elapsed: Math.round(G.elapsed), remainingMs: Math.round(G.remainingMs), totalMs: G.totalMs,
+        timeLeft: Math.max(0, Math.ceil(G.remainingMs / 1000)), timerRunning: !!G.timerId,
+        urgent: timerPill.classList.contains('urgent'), ticks: G.ticks,
+        locked: board.classList.contains('locked') && tray.classList.contains('locked'),
+        soundOn: Sound.on, theme: themeName(),
         numHint: G.numHintOn, gen: G.roundGen,
         pieces: G.pieces.map(function (p) { return { idx: p.idx, r: p.r, c: p.c, state: p.state }; }),
         trayOrder: Array.prototype.map.call(tray.children, function (w) { return Number(w.dataset.idx); }),
@@ -1426,6 +1614,25 @@
     pieceBodyCenter: function (i) { var r = G.pieces[i].canvas.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; },
     peekShown: function () { return peekLayer.classList.contains('show'); },
     resultShown: function () { return !resultBackdrop.hidden; },
+    outShown: function () { return !outBackdrop.hidden; },
+    setTimeLeft: function (sec) {
+      sec = Number(sec);
+      if (!isFinite(sec)) return;
+      G.remainingMs = Math.max(0, sec * 1000);
+      G.tickedSec = Math.max(0, Math.ceil(G.remainingMs / 1000));
+      if (G.timerId) G.deadline = performance.now() + G.remainingMs;
+      updateTimerUI();
+      if (G.remainingMs <= 0 && !G.finished) { stopCountdown(); timeUp(); }
+    },
+    timerInfo: function () {
+      var cp = getComputedStyle(timerPill);
+      return {
+        text: hudTime.textContent, pillClass: timerPill.className, trackClass: timerTrack.className,
+        barClass: timerBar.className, barWidth: timerBar.style.width,
+        pillColor: cp.color, pillBgImage: cp.backgroundImage, pillBgColor: cp.backgroundColor,
+        pillAnim: cp.animationName, aria: timerPill.getAttribute('aria-label')
+      };
+    },
     deckState: function () { return loadDeck(); }
   };
 
