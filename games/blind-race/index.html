@@ -131,11 +131,14 @@
   .topbar { display: flex; align-items: center; gap: 10px; padding: 4px 2px 8px; border-bottom: 1.5px solid var(--border); }
   .back-btn {
     height: 44px; padding: 0 15px; border-radius: 12px; flex: 0 0 auto;
-    border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
-    font-size: 15px; font-weight: 800; cursor: pointer; text-decoration: none;
+    border: 2px solid var(--accent-border); background: var(--accent-bg); color: var(--accent-strong);
+    font-size: 15px; font-weight: 900; cursor: pointer; text-decoration: none;
     display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    box-shadow: var(--shadow);
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
   }
-  .back-btn:hover { background: var(--card-2); }
+  .back-btn:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent-strong); }
+  .back-btn:active { transform: translateY(1px); }
   .brand { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; }
   .brand-mark { width: 28px; height: 28px; flex: 0 0 auto; display: block; }
   .brand-logo { font-size: 24px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
@@ -156,6 +159,20 @@
   }
   .tool-btn:hover { background: var(--card-2); }
   .tool-btn.off { color: var(--ink-3); background: var(--card-2); border-style: dashed; }
+  /* ✕ 닫기 — 화면 밖(레드겜 목록)으로 나가는 버튼, 다크·라이트 모두 또렷하게 */
+  .close-btn {
+    height: 44px; min-width: 44px; padding: 0 13px; border-radius: 12px; flex: 0 0 auto;
+    border: 2px solid var(--red-border); background: var(--red-bg); color: var(--red-b);
+    font-size: 14.5px; font-weight: 900; line-height: 1; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: var(--shadow);
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .close-btn .c-x { font-size: 18px; line-height: 1; font-weight: 900; }
+  .close-btn:hover { background: var(--red-b); border-color: var(--red-b); color: #FFFFFF; }
+  .close-btn:active { transform: translateY(1px); }
+  html[data-theme="dark"] .close-btn { color: #FFE1E6; border-color: rgba(251,113,133,.78); background: rgba(225,29,72,.26); }
+  html[data-theme="dark"] .close-btn:hover { background: #E11D48; border-color: #FB7185; color: #FFFFFF; }
 
   /* ============ 라운드 바 ============ */
   .round-bar { display: flex; align-items: center; gap: 10px; padding: 10px 2px 0; flex-wrap: wrap; }
@@ -483,6 +500,8 @@
     .app { height: 100dvh; max-width: 1240px; padding: 6px 14px 10px; display: flex; flex-direction: column; }
     .topbar { padding: 2px 2px 6px; }
     .back-btn, .tool-btn { height: 38px; font-size: 14px; padding: 0 12px; border-radius: 10px; }
+    .close-btn { height: 38px; min-width: 40px; font-size: 13.5px; padding: 0 11px; border-radius: 10px; }
+    .close-btn .c-x { font-size: 16px; }
     .brand-logo { font-size: 21px; }
     .brand-mark { width: 24px; height: 24px; }
     .round-bar { padding: 6px 2px 0; gap: 8px; flex-wrap: nowrap; }
@@ -642,10 +661,12 @@
     .back-btn { padding: 0 10px; font-size: 13.5px; height: 42px; }
     .brand { gap: 5px; }
     .brand-mark { width: 24px; height: 24px; }
-    .brand-logo { font-size: 17.5px; gap: 4px; }
+    .brand-logo { font-size: 16px; gap: 4px; }
     .brand-tag { display: none; }
     .tool-btn { padding: 0 9px; font-size: 13px; height: 42px; }
     .tool-btn .t-label { display: none; }
+    .close-btn { width: 42px; min-width: 42px; height: 42px; padding: 0; }
+    .close-btn .c-label { display: none; }
     .tool-btn .t-label.show-sm { display: inline; }
     .round-bar { gap: 7px; padding-top: 8px; }
     .round-tabs { width: 100%; }
@@ -682,8 +703,20 @@
     .video-mask { height: 40px; font-size: 12px; padding: 0 10px; }
   }
   @media (max-width: 420px) {
-    .brand-logo { font-size: 16.5px; }
-    .back-btn { padding: 0 8px; }
+    .brand-logo { font-size: 15px; }
+    .brand-mark { width: 22px; height: 22px; }
+    .back-btn { padding: 0 8px; font-size: 12.5px; gap: 3px; }
+    .tool-btn { padding: 0 7px; }
+  }
+  /* 아주 좁은 화면(모바일 레드겜 iframe 358px 이하·소형 폰) — 상단바가 겹치지 않게 */
+  @media (max-width: 380px) {
+    .brand-mark { display: none; }
+    .brand-logo { font-size: 14px; }
+  }
+  @media (max-width: 340px) {
+    .back-btn .b-long { display: none; }
+    .tool-btn { padding: 0 5px; }
+    .close-btn { width: 40px; min-width: 40px; }
   }
 </style>
 </head>
@@ -691,7 +724,7 @@
 <div class="app">
 
   <header class="topbar">
-    <a class="back-btn" id="backBtn" href="../../index.html#redgame" aria-label="레드겜 목록으로 돌아가기">← 레드겜 목록</a>
+    <a class="back-btn" id="backBtn" href="../../index.html#redgame" aria-label="레드겜 목록으로 돌아가기">← <span class="b-long">레드겜 </span>목록</a>
     <div class="brand">
       <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
       <div class="brand-logo"><span class="blind">🎬 블라인드</span><span class="race">레이스</span></div>
@@ -700,6 +733,7 @@
     <div class="tb-right">
       <button type="button" class="tool-btn" id="soundBtn" aria-pressed="true" aria-label="효과음 켜기·끄기"><span id="soundIco">🔊</span><span id="soundTxt" class="t-label">소리 ON</span></button>
       <button type="button" class="tool-btn" id="themeBtn" aria-pressed="false" aria-label="다크·라이트 모드 전환"><span id="themeIco">🌙</span><span id="themeTxt" class="t-label">다크</span></button>
+      <button type="button" class="close-btn" id="closeBtn" aria-label="블라인드 레이스 닫기 · 레드겜으로 돌아가기" title="닫기 · 레드겜으로 돌아가기"><span class="c-x" aria-hidden="true">✕</span><span class="c-label" aria-hidden="true">닫기</span></button>
     </div>
   </header>
 
@@ -1064,13 +1098,19 @@
     if (!d || typeof d !== 'object') return;
     if (d.type === 'rg-theme' && (d.theme === 'dark' || d.theme === 'light')) applyTheme(d.theme);
   });
+  function exitToRedgame() {
+    if (IS_EMBED) {
+      try { window.parent.postMessage({ source: 'redgame-blind-race', type: 'rg-back' }, '*'); } catch (e) {}
+    } else {
+      location.href = GO_BACK;
+    }
+  }
   const backBtnEl = $('#backBtn');
   if (backBtnEl) backBtnEl.addEventListener('click', (ev) => {
-    if (IS_EMBED) {
-      ev.preventDefault();
-      try { window.parent.postMessage({ source: 'redgame-blind-race', type: 'rg-back' }, '*'); } catch (e) {}
-    }
+    if (IS_EMBED) { ev.preventDefault(); exitToRedgame(); }
   });
+  const closeBtnEl = $('#closeBtn');
+  if (closeBtnEl) closeBtnEl.addEventListener('click', () => { SFX.click(); exitToRedgame(); });
   function applySound() {
     $('#soundIco').textContent = state.sound ? '🔊' : '🔇';
     $('#soundTxt').textContent = state.sound ? '소리 ON' : '소리 OFF';
