@@ -28418,7 +28418,7 @@ function opsOnOpen(){
       return;
     }
     if(kind === 'game'){
-      if(arg === 'sports'){ location.href = 'sports/'; return; }
+      if(arg === 'sports'){ if(typeof window.openSportsIntro === 'function'){ window.openSportsIntro(); return; } location.href = 'sports/'; return; }
       if(!isAdmin()){ demoToast('레드겜은 오픈 준비 중입니다.'); return; }
       var GAME_FN = { 'blind-race': 'openRedgameBlindRace', crossword: 'openRedgameCrossword', ladder: 'openRedgameLadder', mario: 'openRedgameMario', jigsaw: 'openRedgameJigsaw' };
       if(GAME_FN[arg]){
@@ -28893,5 +28893,252 @@ function opsOnOpen(){
 })();
 </script>
 <!-- MOBILE_MOB_BAR_SCRIPT_END -->
+<!-- SPORTS_INTRO_STYLE_START -->
+<style id="sportsIntroStyle">
+/* ============ 06 · 레드마 스포츠 진입 인트로 — RS 로고 2.5초 (2026-12-27) ============
+   승인 시안(downloads/redma-sports-intro-mockup.png) 재현 —
+   딥 미드나잇 네이비(#0B111E) + 좌 크림슨·우 에메랄드 방사 글로우 + 스타디움 레이더 링
+   + 원본 sports/rs-logo.webp(무수정·왜곡 0) + REDMA SPORTS + AI QUANT · PROBABILITY · EV.
+   총 2.5초(2500ms): 0~2.0 등장·유지 → 2.0~2.5 페이드아웃 → sports/ 이동. 건너뛰기 없음. */
+.redma-sports-intro{
+  --rsi-logo:clamp(156px, 20vmin, 190px);
+  --rsi-wm:calc(var(--rsi-logo) * .164); --rsi-sub:calc(var(--rsi-logo) * .07);
+  position:fixed; inset:0; z-index:999999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:#0B111E; overflow:hidden;
+  cursor:default; opacity:1;
+  -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;
+  isolation:isolate;
+}
+.redma-sports-intro[hidden]{display:none}
+/* 배경: 좌 크림슨·우 에메랄드 방사형 글로우 + 가장자리 비네트 */
+.redma-sports-intro::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(58% 76% at 24% 46%, rgba(255,42,58,.22) 0%, rgba(255,42,58,.07) 38%, rgba(255,42,58,0) 66%),
+    radial-gradient(58% 76% at 76% 46%, rgba(0,229,155,.20) 0%, rgba(0,229,155,.06) 38%, rgba(0,229,155,0) 66%),
+    radial-gradient(120% 120% at 50% 50%, rgba(11,17,30,0) 42%, rgba(3,6,12,.62) 100%),
+    #0B111E;
+  opacity:0;
+}
+.redma-sports-intro.is-playing{animation:rsiIn .22s ease-out both}
+.redma-sports-intro.is-playing::before{animation:rsiBgIn .55s ease-out both}
+
+.rsi-stage{position:relative; width:var(--rsi-logo); height:var(--rsi-logo); flex:0 0 auto}
+.rsi-rings{
+  position:absolute; z-index:1;
+  left:calc(50% - var(--rsi-logo) * 1.6); top:calc(50% - var(--rsi-logo) * 1.6);
+  width:calc(var(--rsi-logo) * 3.2); height:calc(var(--rsi-logo) * 3.2);
+  pointer-events:none; opacity:0;
+}
+.rsi-svg{display:block; width:100%; height:100%; overflow:visible; transform-origin:50% 50%}
+.rsi-logo-glow{
+  position:absolute; z-index:2; left:-7%; top:-7%; width:114%; height:114%;
+  pointer-events:none; opacity:0; filter:blur(22px) saturate(1.35);
+  mix-blend-mode:screen;
+}
+.rsi-logo-glow img{display:block; width:100%; height:100%; object-fit:contain; border-radius:22%}
+.rsi-logo{
+  position:relative; z-index:3; display:block; width:100%; height:100%; object-fit:contain;
+  border-radius:22%; opacity:0; transform:scale(.74);
+  box-shadow:0 0 0 1px rgba(220,230,245,.05), 0 18px 44px rgba(0,0,0,.55);
+}
+.rsi-wordmark{
+  position:relative; z-index:2; margin-top:calc(var(--rsi-logo) * .155);
+  display:flex; align-items:baseline; gap:.34em;
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  font-weight:900; font-size:var(--rsi-wm); line-height:1; letter-spacing:.01em;
+  white-space:nowrap; opacity:0; transform:translateY(10px);
+}
+.rsi-wm-red{color:#FF2A3A; text-shadow:0 0 20px rgba(255,42,58,.42)}
+.rsi-wm-green{color:#00E59B; text-shadow:0 0 20px rgba(0,229,155,.38)}
+.rsi-sub{
+  position:relative; z-index:2; margin-top:calc(var(--rsi-logo) * .062);
+  font-size:var(--rsi-sub); font-weight:600; line-height:1; letter-spacing:.3em;
+  padding-left:.3em; color:#BCC9DD; white-space:nowrap; opacity:0; transform:translateY(6px);
+}
+
+.redma-sports-intro.is-playing .rsi-rings{animation:rsiRingIn .72s cubic-bezier(.2,.75,.25,1) both}
+.redma-sports-intro.is-playing .rsi-svg{animation:rsiSpin 64s linear infinite}
+.redma-sports-intro.is-playing .rsi-pulse{animation:rsiPulse 1.35s ease-in-out .55s infinite both}
+.redma-sports-intro.is-playing .rsi-logo{animation:rsiLogoIn .58s cubic-bezier(.16,.84,.28,1) .05s both}
+.redma-sports-intro.is-playing .rsi-logo-glow{animation:rsiGlowIn .85s ease-out .08s both, rsiGlowPulse 1.4s ease-in-out .95s infinite alternate}
+.redma-sports-intro.is-playing .rsi-wordmark{animation:rsiWordIn .42s cubic-bezier(.2,.8,.25,1) .4s both}
+.redma-sports-intro.is-playing .rsi-sub{animation:rsiSubIn .42s ease-out .62s both}
+.redma-sports-intro.is-leaving{pointer-events:none; animation:rsiOut .5s cubic-bezier(.4,0,.25,1) forwards}
+
+@keyframes rsiIn{from{opacity:0}to{opacity:1}}
+@keyframes rsiBgIn{from{opacity:0}to{opacity:1}}
+@keyframes rsiRingIn{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+@keyframes rsiSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rsiPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes rsiLogoIn{0%{opacity:0;transform:scale(.72)}65%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes rsiGlowIn{0%{opacity:0;transform:scale(.78)}100%{opacity:.82;transform:scale(1)}}
+@keyframes rsiGlowPulse{from{opacity:.58}to{opacity:.86}}
+@keyframes rsiWordIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rsiSubIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rsiOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.045)}}
+
+@media (max-width:720px){
+  .redma-sports-intro{--rsi-logo:128px}
+}
+@media (prefers-reduced-motion:reduce){
+  .redma-sports-intro{display:none !important}
+  .redma-sports-intro *{animation:none !important}
+}
+</style>
+<!-- SPORTS_INTRO_STYLE_END -->
+<!-- SPORTS_INTRO_HTML_START -->
+<div class="redma-sports-intro" id="sportsIntroOverlay" hidden aria-hidden="true">
+  <div class="rsi-stage">
+    <div class="rsi-rings" aria-hidden="true">
+<svg class="rsi-svg" viewBox="-800 -800 1600 1600" aria-hidden="true" focusable="false">
+  <defs>
+<linearGradient id="rsiLH" gradientUnits="userSpaceOnUse" x1="-800" y1="0" x2="800" y2="0">
+  <stop offset="0" stop-color="#FF2A3A" stop-opacity="0"/><stop offset=".3" stop-color="#FF6B78" stop-opacity=".14"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".7" stop-color="#6FF3CF" stop-opacity=".14"/><stop offset="1" stop-color="#00E59B" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="rsiLV" gradientUnits="userSpaceOnUse" x1="0" y1="-800" x2="0" y2="800">
+  <stop offset="0" stop-color="#6FF3CF" stop-opacity="0"/><stop offset=".26" stop-color="#DCE6F5" stop-opacity=".13"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".74" stop-color="#DCE6F5" stop-opacity=".13"/><stop offset="1" stop-color="#FF6B78" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="rsiLD1" gradientUnits="userSpaceOnUse" x1="-566" y1="-566" x2="566" y2="566">
+  <stop offset="0" stop-color="#FF6B78" stop-opacity="0"/><stop offset=".3" stop-color="#FF6B78" stop-opacity=".15"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".7" stop-color="#6FF3CF" stop-opacity=".15"/><stop offset="1" stop-color="#6FF3CF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="rsiLD2" gradientUnits="userSpaceOnUse" x1="566" y1="-566" x2="-566" y2="566">
+  <stop offset="0" stop-color="#6FF3CF" stop-opacity="0"/><stop offset=".3" stop-color="#6FF3CF" stop-opacity="0.15"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".7" stop-color="#FF6B78" stop-opacity=".15"/><stop offset="1" stop-color="#FF6B78" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="rsiFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="800">
+  <stop offset=".62" stop-color="#ffffff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".2"/>
+</radialGradient>
+<mask id="rsiEdgeMask" maskUnits="userSpaceOnUse" x="-800" y="-800" width="1600" height="1600">
+  <rect x="-800" y="-800" width="1600" height="1600" fill="url(#rsiFade)"/>
+</mask>
+</defs>
+  <g mask="url(#rsiEdgeMask)">
+    <g class="rsi-xlines">
+  <line x1="-800" y1="0" x2="800" y2="0" stroke="url(#rsiLH)" stroke-width="3"/>
+  <line x1="0" y1="-800" x2="0" y2="800" stroke="url(#rsiLV)" stroke-width="3"/>
+  <line x1="-566" y1="-566" x2="566" y2="566" stroke="url(#rsiLD1)" stroke-width="3"/>
+  <line x1="566" y1="-566" x2="-566" y2="566" stroke="url(#rsiLD2)" stroke-width="3"/>
+</g>
+    <g class="rsi-thin">
+      <circle r="496" fill="none" stroke="#DCE6F5" stroke-width="3.5" stroke-opacity=".07"/>
+      <path d="M-34.6 494.8 A496 496 0 0 1 -34.6 -494.8" fill="none" stroke="#FF2A3A" stroke-width="3.8" stroke-opacity=".30"/>
+      <path d="M34.6 -494.8 A496 496 0 0 1 34.6 494.8" fill="none" stroke="#00E59B" stroke-width="3.8" stroke-opacity=".30"/>
+      <path d="M-437.9 232.9 A496 496 0 0 1 -437.9 -232.9" fill="none" stroke="#FF6B78" stroke-width="4.6" stroke-opacity=".50" stroke-linecap="round"/>
+      <path d="M437.9 -232.9 A496 496 0 0 1 437.9 232.9" fill="none" stroke="#6FF3CF" stroke-width="4.6" stroke-opacity=".50" stroke-linecap="round"/>
+      <circle r="641" fill="none" stroke="#DCE6F5" stroke-width="3.2" stroke-opacity=".08"/>
+      <path d="M-320.5 555.1 A641 641 0 0 1 -320.5 -555.1" fill="none" stroke="#FF2A3A" stroke-width="3.6" stroke-opacity=".30"/>
+      <path d="M320.5 -555.1 A641 641 0 0 1 320.5 555.1" fill="none" stroke="#00E59B" stroke-width="3.6" stroke-opacity=".30"/>
+      <path d="M-278.0 688.0 A742 742 0 0 1 -278.0 -688.0" fill="none" stroke="#FF2A3A" stroke-width="3.8" stroke-opacity=".30" stroke-linecap="round"/>
+      <path d="M278.0 -688.0 A742 742 0 0 1 278.0 688.0" fill="none" stroke="#00E59B" stroke-width="3.8" stroke-opacity=".30" stroke-linecap="round"/>
+      <circle r="361" fill="none" stroke="#DCE6F5" stroke-width="3.5" stroke-opacity=".07"/>
+      <path d="M-241.6 -268.3 A361 361 0 0 1 -0.0 -361.0" fill="none" stroke="#FF6B78" stroke-width="4.2" stroke-opacity=".46" stroke-linecap="round"/>
+      <path d="M-0.0 -361.0 A361 361 0 0 1 241.6 -268.3" fill="none" stroke="#6FF3CF" stroke-width="4.2" stroke-opacity=".46" stroke-linecap="round"/>
+      <path d="M232.0 276.5 A361 361 0 0 1 12.6 360.8" fill="none" stroke="#FF6B78" stroke-width="3.8" stroke-opacity=".32" stroke-linecap="round"/>
+      <path d="M-12.6 360.8 A361 361 0 0 1 -232.0 276.5" fill="none" stroke="#6FF3CF" stroke-width="3.8" stroke-opacity=".32" stroke-linecap="round"/>
+    </g>
+<g class="rsi-ticks">
+    <path d="M-177.0 -283.2 A334 334 0 0 1 -0.0 -334.0" fill="none" stroke="#FF6B78" stroke-width="12" stroke-opacity=".52" stroke-dasharray="1.7 6.7"/>
+    <path d="M-0.0 -334.0 A334 334 0 0 1 177.0 -283.2" fill="none" stroke="#6FF3CF" stroke-width="12" stroke-opacity=".52" stroke-dasharray="1.7 6.7"/>
+    <path d="M177.0 283.2 A334 334 0 0 1 0.0 334.0" fill="none" stroke="#FF2A3A" stroke-width="12" stroke-opacity=".34" stroke-dasharray="1.7 6.7"/>
+    <path d="M0.0 334.0 A334 334 0 0 1 -177.0 283.2" fill="none" stroke="#00E59B" stroke-width="12" stroke-opacity=".34" stroke-dasharray="1.7 6.7"/>
+    <path d="M-289.3 167.0 A334 334 0 0 1 -289.3 -167.0" fill="none" stroke="#FF2A3A" stroke-width="12" stroke-opacity=".46" stroke-dasharray="1.7 6.7"/>
+    <path d="M289.3 -167.0 A334 334 0 0 1 289.3 167.0" fill="none" stroke="#00E59B" stroke-width="12" stroke-opacity=".46" stroke-dasharray="1.7 6.7"/>
+    </g>
+    <g class="rsi-pulse">
+    <circle r="383" fill="none" stroke="#DCE6F5" stroke-width="3.2" stroke-opacity=".08"/>
+    <path d="M-373.2 86.2 A383 383 0 0 1 -373.2 -86.2" fill="none" stroke="#FF2A3A" stroke-width="14" stroke-opacity=".92" stroke-linecap="round"/>
+    <path d="M373.2 -86.2 A383 383 0 0 1 373.2 86.2" fill="none" stroke="#00E59B" stroke-width="14" stroke-opacity=".92" stroke-linecap="round"/>
+    <path d="M-284.6 256.3 A383 383 0 0 1 -362.1 124.7" fill="none" stroke="#FF2A3A" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M-362.1 -124.7 A383 383 0 0 1 -284.6 -256.3" fill="none" stroke="#FF2A3A" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M284.6 -256.3 A383 383 0 0 1 362.1 -124.7" fill="none" stroke="#00E59B" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M362.1 124.7 A383 383 0 0 1 284.6 256.3" fill="none" stroke="#00E59B" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <circle cx="326.2" cy="211.9" r="7" fill="#00E59B" fill-opacity=".88"/>
+    <circle cx="326.2" cy="-211.9" r="7" fill="#00E59B" fill-opacity=".88"/>
+    <circle cx="-326.2" cy="211.9" r="7" fill="#FF2A3A" fill-opacity=".88"/>
+    <circle cx="-326.2" cy="-211.9" r="7" fill="#FF2A3A" fill-opacity=".88"/>
+    </g>
+  </g>
+</svg>
+    </div>
+    <div class="rsi-logo-glow" aria-hidden="true"><img src="sports/rs-logo.webp" alt="" width="256" height="256" draggable="false"></div>
+    <img class="rsi-logo" src="sports/rs-logo.webp" alt="레드마 스포츠 RS 로고" width="256" height="256" draggable="false">
+  </div>
+  <div class="rsi-wordmark"><span class="rsi-wm-red">REDMA</span><span class="rsi-wm-green">SPORTS</span></div>
+  <div class="rsi-sub">AI QUANT · PROBABILITY · EV</div>
+</div>
+<!-- SPORTS_INTRO_HTML_END -->
+<!-- SPORTS_INTRO_SCRIPT_START -->
+<script id="sportsIntroScript">
+/* ============ 06 · 레드마 스포츠 진입 인트로 (RS 로고 · 2.5초, 2026-12-27) ============
+   - 06 카드 '입장 하기 →' · PC 메가메뉴 / 모바일 아코디언 '06 레드마 스포츠' → 오버레이 재생 후 sports/ 이동
+   - 총 2500ms: 0~2000 등장·유지 → 2000~2500 페이드아웃 → 이동. 무조건 끝까지 재생(클릭·Esc 건너뛰기 없음)
+   - 재생 중 재클릭·중복 호출은 무시(playing/navigating 가드 — 타이머 중첩·조기 이동 없음)
+   - prefers-reduced-motion: reduce → 인트로 없이 바로 이동
+   - bfcache: pagehide 때 타이머 정리, pageshow(persisted) 때 오버레이 초기화(뒤로가기로 돌아와도 깨끗) */
+(function(){
+  var OV = document.getElementById('sportsIntroOverlay');
+  var URL = 'sports/';
+  var FADE_AT = 2000, TOTAL_MS = 2500;
+  var tFade = null, tEnd = null;
+  var playing = false, navigating = false;
+
+  function prefersReduced(){
+    try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch(e){ return false; }
+  }
+  function clearTimers(){
+    if(tFade){ clearTimeout(tFade); tFade = null; }
+    if(tEnd){ clearTimeout(tEnd); tEnd = null; }
+  }
+  function reset(){
+    clearTimers();
+    playing = false; navigating = false;
+    if(OV){
+      OV.hidden = true;
+      OV.classList.remove('is-playing', 'is-leaving');
+      OV.setAttribute('aria-hidden', 'true');
+    }
+  }
+  function go(){
+    if(navigating) return;
+    navigating = true;
+    clearTimers();
+    window.location.href = URL;
+  }
+  function openSportsIntro(){
+    if(playing || navigating) return;              /* 2.5초 재생 중 다시 눌러도 무시 — 타이머 중첩·조기 이동 0 */
+    if(prefersReduced() || !OV){ navigating = true; window.location.href = URL; return; }
+    playing = true;
+    clearTimers();
+    OV.classList.remove('is-leaving', 'is-playing');
+    OV.hidden = false;
+    OV.setAttribute('aria-hidden', 'false');
+    void OV.offsetWidth;                            /* 리플로우 강제 — 매번 처음부터 재생 */
+    OV.classList.add('is-playing');
+    tFade = setTimeout(function(){ tFade = null; if(OV && !OV.hidden) OV.classList.add('is-leaving'); }, FADE_AT);
+    tEnd  = setTimeout(function(){ tEnd = null; if(playing) go(); }, TOTAL_MS);
+  }
+  window.openSportsIntro = openSportsIntro;
+  window.resetSportsIntro = reset;
+
+  /* 1) 카드 06 '입장 하기 →' (a.rgh-play-go[href="sports/"]) 클릭 가로채기 (새 탭/우클릭은 그대로) */
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a.rgh-play-go[href="sports/"]') : null;
+    if(!a) return;
+    e.preventDefault();
+    openSportsIntro();
+  }, true);
+
+  /* 2) 재생 중 화면 클릭·Esc 는 아무 동작 없음 — 무조건 2.5초를 기다린 뒤 sports/ 로 넘어간다 */
+
+  /* 3) bfcache: 뒤로가기로 이 페이지가 되살아나면 오버레이를 깨끗이 치운다 */
+  window.addEventListener('pagehide', function(){ clearTimers(); });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) reset(); });
+})();
+</script>
+<!-- SPORTS_INTRO_SCRIPT_END -->
 </body>
 </html>
