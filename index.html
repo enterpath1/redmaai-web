@@ -5203,6 +5203,33 @@ body::before{
   #atab-12 .a-head-actions{width:100%}
   #atab-12 .a-head-actions .btn{flex:1 1 auto;justify-content:center}
 }
+/* ✨ 2026-12-28 — 08 🇯🇵 JRA 경주 관리 하위 트리 (🏁 교차 경주 · 🏟️ 경주장 선택) */
+.jrasec{display:none}
+.jrasec.active{display:block}
+#atab-12 .jra-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+#atab-12 .jra-sec-title{margin:0;font-size:20px;font-weight:900;color:var(--strong);letter-spacing:-.01em;line-height:1.35}
+#atab-12 .jra-sec-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#atab-12 .jra-track-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#atab-12 .jra-track-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:10px 30px 9px 11px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--panel);color:var(--muted);font-family:inherit;cursor:pointer;text-align:left;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+#atab-12 .jra-track-card:hover{border-color:rgba(225,29,72,.5)}
+#atab-12 .jra-track-card:focus-visible{outline:2px solid var(--gold-2);outline-offset:1px}
+#atab-12 .jra-tk-check{position:absolute;top:8px;right:8px;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;line-height:1;color:transparent;background:transparent}
+#atab-12 .jra-tk-name{font-size:16px;font-weight:900;color:var(--text);line-height:1.3;white-space:nowrap}
+#atab-12 .jra-tk-count{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--dim);line-height:1.3}
+#atab-12 .jra-track-card.active{border-color:rgba(245,185,66,.75);background:linear-gradient(135deg,rgba(245,185,66,.16),rgba(225,29,72,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#atab-12 .jra-track-card.active .jra-tk-name{color:var(--strong)}
+#atab-12 .jra-track-card.active .jra-tk-count{color:var(--muted)}
+#atab-12 .jra-track-card.active .jra-tk-check{background:linear-gradient(135deg,#F7C455,#D99A1F);border-color:transparent;color:#1B1303;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+[data-theme="light"] #atab-12 .jra-track-card{background:#FFFFFF;border-color:rgba(15,23,42,.14)}
+[data-theme="light"] #atab-12 .jra-track-card.active{border-color:rgba(180,83,9,.6);background:linear-gradient(135deg,#FFF3D6,#FFE7EA)}
+[data-theme="light"] #atab-12 .jra-track-card.active .jra-tk-name{color:#7C2D12}
+#atab-12 .jra-sel-all{border-color:rgba(245,185,66,.55)}
+@media (max-width:1200px){ #atab-12 .jra-track-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:900px){
+  #atab-12 .jra-track-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #atab-12 .jra-sec-tools{width:100%}
+  #atab-12 .jra-sec-tools .jra-quick-btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 
 <script>
@@ -7745,7 +7772,11 @@ body.sk-lock{overflow:hidden}
       <button class="side-btn" data-atab="4" onclick="switchAdminTab(4)"><span class="num">05</span>📰 보드판·공지</button>
       <button class="side-btn" data-atab="5" onclick="switchAdminTab(5)"><span class="num">06</span>💬 레드마 라운지·신고</button>
       <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">07</span>📞 전화 픽 (T-8)</button>
-      <button class="side-btn" data-atab="12" onclick="switchAdminTab(12)"><span class="num">08</span>🇯🇵 JRA 경주 관리</button>
+      <button class="side-btn" data-atab="12" onclick="adminJraBtnClick()" aria-controls="jraSubNav" aria-expanded="false"><span class="num">08</span>🇯🇵 JRA 경주 관리<span class="ai-tree-chev" id="jraTreeChev" aria-hidden="true">▸</span></button>
+      <div class="ai-sub ai-sub-tree" id="jraSubNav" role="group" aria-label="JRA 경주 관리 하위 메뉴" hidden>
+        <button type="button" class="side-sub-btn active" data-jrasec="cross" onclick="switchJraSection('cross')">🏁 교차 경주</button>
+        <button type="button" class="side-sub-btn" data-jrasec="tracks" onclick="switchJraSection('tracks')">🏟️ 경주장 선택</button>
+      </div>
       <button class="side-btn" data-atab="9" onclick="adminAiBtnClick()" aria-controls="aiSubNav" aria-expanded="false"><span class="num">🤖</span>레드마 AI 분석<span class="ai-tree-chev" id="aiTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="aiSubNav" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
         <button type="button" class="side-sub-btn" data-aisec="guide" onclick="switchAiSection('guide')">📖 사용 가이드</button>
@@ -7766,6 +7797,10 @@ body.sk-lock{overflow:hidden}
       <button type="button" class="side-sub-btn side-sub-chip" data-aisec="t10" onclick="switchAiSection('t10')">⏱️ 현장 T-10 체크</button>
       <button type="button" class="side-sub-btn side-sub-chip" data-aisec="cfg" onclick="switchAiSection('cfg')">⚙️ 변수·설정</button>
       <button type="button" class="side-sub-btn side-sub-chip" data-aisec="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑</button>
+    </div>
+    <div class="ai-sub ai-sub-chips" id="jraSubChips" role="group" aria-label="JRA 경주 관리 하위 메뉴" hidden>
+      <button type="button" class="side-sub-btn side-sub-chip active" data-jrasec="cross" onclick="switchJraSection('cross')">🏁 교차 경주</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-jrasec="tracks" onclick="switchJraSection('tracks')">🏟️ 경주장 선택</button>
     </div>
     <div class="side-foot">
       <div class="side-note"><b>실시간 저장</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
@@ -8329,59 +8364,28 @@ body.sk-lock{overflow:hidden}
         <div class="a-head">
           <div>
             <h2>⑧ 🇯🇵 JRA 경주 관리</h2>
-            <p>일본 12개 구장의 JRA 경주와 추천 마번·공개 상태를 구장별로 관리합니다. 02 픽 관리의 JRA AI와 같은 <b>redma_races · redma_race_picks</b>를 그대로 씁니다.</p>
-          </div>
-          <div class="a-head-actions">
-            <button type="button" class="btn btn-primary btn-sm" onclick="jraAddRace()">＋ 새 JRA 경주 추가</button>
-            <button type="button" class="btn btn-dark btn-sm" onclick="jraGotoPickTab()">🎯 02 픽 관리 (JRA 필터)로 보기</button>
+            <p>일본 12개 구장의 JRA 경주를 관리합니다.</p>
           </div>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi"><div class="k-label">총 JRA 경주</div><div class="k-val" id="jraKpiTotal">0<small>경주</small></div><div class="k-sub" id="jraKpiTotalSub">DB 등록 JRA 경주 없음</div></div>
-          <div class="kpi k-teal"><div class="k-label">공개 · 진행 중</div><div class="k-val" id="jraKpiOpen">0<small>경주</small></div><div class="k-sub">공개 설정 · 무료 체험 · 진행 중</div></div>
-          <div class="kpi k-gold"><div class="k-label">종료 확정</div><div class="k-val" id="jraKpiDone">0<small>경주</small></div><div class="k-sub">상태 확정 경주</div></div>
-          <div class="kpi"><div class="k-label">등록된 JRA 구장</div><div class="k-val" id="jraKpiTracks">0<small>/ 12 구장</small></div><div class="k-sub">경주가 등록된 구장 수</div></div>
+        <!-- ⑧-1 🏁 교차 경주 -->
+        <div class="jrasec active" id="jrasec-cross" data-jrasec="cross">
+          <div class="jra-sec-head">
+            <h3 class="jra-sec-title">🏁 교차 경주</h3>
+          </div>
         </div>
 
-        <div class="jra-filter-row">
-          <div class="chip-row" id="jraTrackChips" role="group" aria-label="JRA 구장 필터"></div>
-          <span class="badge b-gray" id="jraCountBadge">전체 0경주</span>
-        </div>
-
-        <div class="jra-quick">
-          <button type="button" class="jra-quick-btn" onclick="jraOpenPublic()">🇯🇵 공개 JRA AI 화면 열기</button>
-          <button type="button" class="jra-quick-btn" onclick="jraOpenLounge()">💬 JRA 라운지 채팅방</button>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title" id="jraPanelTitle">🇯🇵 JRA 경주 목록 · 픽 관리 · 전체</div>
-              <div class="panel-sub">구장 칩으로 거르고, <b>수정</b>을 누르면 02 픽 관리(JRA 필터)의 그 경주로 바로 이동합니다.</div>
+        <!-- ⑧-2 🏟️ 경주장 선택 -->
+        <div class="jrasec" id="jrasec-tracks" data-jrasec="tracks">
+          <div class="jra-sec-head">
+            <h3 class="jra-sec-title">🏟️ 경주장 선택</h3>
+            <div class="jra-sec-tools">
+              <span class="badge b-gray" id="jraTrackSelBadge">선택됨 12 / 12개 구장</span>
+              <button type="button" class="jra-quick-btn jra-sel-all" id="jraSelectAllBtn" onclick="jraSelectAllTracks(true)">전체 선택</button>
+              <button type="button" class="jra-quick-btn" id="jraClearAllBtn" onclick="jraSelectAllTracks(false)">전체 해제</button>
             </div>
-            <span class="badge b-gray" id="jraPanelBadge">0경주</span>
           </div>
-          <div class="table-wrap">
-            <table class="admin-table jra-table" id="jraTable">
-              <thead>
-                <tr>
-                  <th style="width:54px">No.</th>
-                  <th>구장 · 경주</th>
-                  <th>발주</th>
-                  <th>거리 · 등급</th>
-                  <th>경주명</th>
-                  <th>추천 마번</th>
-                  <th>상태</th>
-                  <th style="width:104px">공개 상태</th>
-                  <th style="width:70px">저장</th>
-                  <th style="width:70px">수정</th>
-                </tr>
-              </thead>
-              <tbody id="jraTbody"></tbody>
-            </table>
-          </div>
-          <div class="panel-foot">※ 추천 마번·공개 상태를 바꾸면 <b>저장</b>을 눌러 DB에 반영합니다. 경주명·무료 체험·전체 공개는 <b>02 픽 관리 (JRA 필터)</b>에서 바꿉니다.</div>
+          <div class="jra-track-grid" id="jraTrackSelectGrid" role="group" aria-label="교차 경주에 표시할 JRA 구장 선택"></div>
         </div>
       </section>
 
@@ -10385,7 +10389,7 @@ function openAdmin(tab){
   $('#adminView').hidden = false;
   document.body.style.background = 'var(--bg)';
   switchAdminTab(tab, true);
-  try{ history.replaceState(null, '', tab === 9 ? aiAdminHash() : ('#admin' + (tab === 1 ? '' : '-' + tab))); }catch(e){}
+  try{ history.replaceState(null, '', tab === 9 ? aiAdminHash() : (tab === 12 ? jraAdminHash() : ('#admin' + (tab === 1 ? '' : '-' + tab)))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(typeof supaAdminOnOpen === 'function') supaAdminOnOpen(tab);
 }
@@ -10410,7 +10414,18 @@ function switchAdminTab(n, skipAutoLoad){
   if(_aiChips) _aiChips.hidden = (n !== 9);
   setAiTreeOpen(n === 9);
   if(typeof aiTreeHoverClearTimer === 'function'){ aiTreeHoverClearTimer(); aiTreeHoverPinned = (n === 9); aiTreeHoverOpenedByHover = false; }
-  try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n))); }catch(e){}
+  /* 08 🇯🇵 JRA 경주 관리 좌측 트리 — 🤖 레드마 AI 분석과 같은 규칙: 탭 12일 때만 펼치고, 다른 탭으로 가면 접는다 */
+  if(n === 12){
+    var _jraRaw = (location.hash || '').replace(/^#\/?/, '');
+    if(_jraRaw === 'admin-12') JRA_SEC = JRA_SEC_DEFAULT;
+    var _jraSub = jraHashSub(location.hash);
+    if(_jraSub) JRA_SEC = _jraSub;
+    switchJraSection(JRA_SEC, {noHash:true, noScroll:true});
+  }
+  var _jraChips = document.getElementById('jraSubChips');
+  if(_jraChips) _jraChips.hidden = (n !== 12);
+  setJraTreeOpen(n === 12);
+  try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : (n === 12 ? jraAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n)))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
   if(n === 9 && typeof aiBoosterOnOpen === 'function') aiBoosterOnOpen();
@@ -13782,182 +13797,123 @@ function setPickJapanTrack(name){
 }
 
 /* ---------- ⑧ 🇯🇵 JRA 경주 관리 (atab-12 · data-atab=12) ----------
-   · 02 픽 관리의 JRA AI와 같은 경주 데이터(RACES[JAPAN_TRACKS] ← redma_races · redma_race_picks)만 사용한다.
-   · DB에서 읽어온 실제 JRA 행(id 또는 country === 'JP')만 표시·집계 — 없는 값은 0 / 자료 없음. */
-let jraTrackFilter = 'all';
-function jraAllRows(){
-  const out = [];
-  const order = {};
-  JAPAN_TRACKS.forEach(function(t, i){ order[t.name] = i; });
-  JAPAN_TRACKS.forEach(function(t){
-    (RACES[t.name] || []).forEach(function(race){
-      if(!race || !(race.id != null || race.country === 'JP')) return;
-      out.push({ track: t.name, race: race });
+   · 좌측 하위 트리 2개: 🏁 교차 경주(제목만) · 🏟️ 경주장 선택(12개 구장 토글 목록).
+   · 경주장 선택 상태는 localStorage redma_jra_selected_tracks_v1 에 저장한다(기본: 12개 구장 모두 선택). */
+var JRA_SUBS = { cross: '🏁 교차 경주', tracks: '🏟️ 경주장 선택' };
+var JRA_SEC_DEFAULT = 'cross';
+var JRA_SEC = JRA_SEC_DEFAULT;
+var JRA_SEL_KEY = 'redma_jra_selected_tracks_v1';
+function jraValidSec(k){ return !!(k && Object.prototype.hasOwnProperty.call(JRA_SUBS, k)); }
+function jraHashSub(h){
+  var m = String(h || '').replace(/^#\/?/, '').match(/^admin-12-([a-z0-9]+)$/);
+  return (m && jraValidSec(m[1])) ? m[1] : null;
+}
+function jraAdminHash(){ return '#admin-12-' + (jraValidSec(JRA_SEC) ? JRA_SEC : JRA_SEC_DEFAULT); }
+function setJraTreeOpen(open){
+  var tree = document.getElementById('jraSubNav');
+  var btn = document.querySelector('#sideNav .side-btn[data-atab="12"]');
+  var chev = document.getElementById('jraTreeChev');
+  if(tree) tree.hidden = !open;
+  if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(chev) chev.textContent = open ? '▾' : '▸';
+  return open;
+}
+function jraTreeIsOpen(){ var t = document.getElementById('jraSubNav'); return !!(t && !t.hidden); }
+function switchJraSection(key, opts){
+  opts = opts || {};
+  key = jraValidSec(key) ? key : JRA_SEC_DEFAULT;
+  JRA_SEC = key;
+  var sec = document.getElementById('atab-12');
+  if(sec){
+    Array.prototype.forEach.call(sec.querySelectorAll('.jrasec'), function(el){
+      el.classList.toggle('active', el.getAttribute('data-jrasec') === key);
     });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.side-sub-btn[data-jrasec]'), function(b){
+    var on = b.getAttribute('data-jrasec') === key;
+    b.classList.toggle('active', on);
+    if(on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
   });
-  out.sort(function(a, b){
-    if(a.track !== b.track) return order[a.track] - order[b.track];
-    return Number(a.race.r) - Number(b.race.r);
-  });
-  return out;
+  if(!opts.noHash && $('#adminView') && !$('#adminView').hidden){
+    try{ history.replaceState(null, '', jraAdminHash()); }catch(e){}
+  }
+  if(!opts.noScroll) window.scrollTo(0, 0);
+  var chips = document.getElementById('jraSubChips');
+  if(chips && !chips.hidden && chips.offsetWidth > 0){
+    var onChip = chips.querySelector('.side-sub-btn.active');
+    if(onChip && typeof onChip.offsetLeft === 'number'){
+      try{ chips.scrollLeft = Math.max(0, onChip.offsetLeft - 48); }catch(e){}
+    }
+  }
+  return key;
 }
-function jraFilteredRows(){
-  const all = jraAllRows();
-  return jraTrackFilter === 'all' ? all : all.filter(function(x){ return x.track === jraTrackFilter; });
-}
-function setJraTrackFilter(name){
-  jraTrackFilter = name || 'all';
+/* 08 🇯🇵 JRA 경주 관리 버튼: 다른 탭에서 누르면 탭 12 열기 + 트리 펼침 + 🏁 교차 경주, 이미 탭 12면 트리 접기/펴기 */
+function adminJraBtnClick(){
+  var sec = document.getElementById('atab-12');
+  var onTab12 = !!(sec && sec.classList.contains('active')) && !!($('#adminView') && !$('#adminView').hidden);
+  if(onTab12){
+    var tree = document.getElementById('jraSubNav');
+    if(tree){ setJraTreeOpen(!!tree.hidden); return; }
+  }
+  JRA_SEC = JRA_SEC_DEFAULT;
+  switchAdminTab(12);
+  switchJraSection(JRA_SEC_DEFAULT);
   renderAdminJra();
 }
-function jraIsLiveOpen(race){ return !!(race.open || race.trial || race.status === 'live'); }
-function renderAdminJra(){
-  if(!document.getElementById('atab-12')) return;
-  const all = jraAllRows();
-  const rows = jraFilteredRows();
-  const totalEl = document.getElementById('jraKpiTotal');
-  const openEl = document.getElementById('jraKpiOpen');
-  const doneEl = document.getElementById('jraKpiDone');
-  const tracksEl = document.getElementById('jraKpiTracks');
-  if(totalEl) totalEl.innerHTML = all.length + '<small>경주</small>';
-  if(openEl) openEl.innerHTML = all.filter(function(x){ return jraIsLiveOpen(x.race); }).length + '<small>경주</small>';
-  if(doneEl) doneEl.innerHTML = all.filter(function(x){ return x.race.status === 'done'; }).length + '<small>경주</small>';
-  const trackNames = {};
-  all.forEach(function(x){ trackNames[x.track] = 1; });
-  if(tracksEl) tracksEl.innerHTML = Object.keys(trackNames).length + '<small>/ ' + JAPAN_TRACKS.length + ' 구장</small>';
-  const sub = document.getElementById('jraKpiTotalSub');
-  if(sub){
-    const dates = {};
-    all.forEach(function(x){ if(x.race.race_date) dates[String(x.race.race_date).slice(0, 10)] = 1; });
-    const ks = Object.keys(dates).sort();
-    sub.textContent = ks.length ? ('DB 등록 JRA 경주 · 기준일 ' + ks[ks.length - 1]) : 'DB 등록 JRA 경주 없음';
-  }
-  const chips = document.getElementById('jraTrackChips');
-  if(chips){
-    const counts = {};
-    all.forEach(function(x){ counts[x.track] = (counts[x.track] || 0) + 1; });
-    chips.innerHTML = '<button type="button" class="chip jra-chip' + (jraTrackFilter === 'all' ? ' active' : '') + '" data-jra-track="all" onclick="setJraTrackFilter(\'all\')" aria-pressed="' + (jraTrackFilter === 'all') + '">전체 <em>' + all.length + '</em></button>' +
-      JAPAN_TRACKS.map(function(t){
-        const n = counts[t.name] || 0;
-        const on = jraTrackFilter === t.name;
-        return '<button type="button" class="chip jra-chip' + (on ? ' active' : '') + (n ? '' : ' is-empty') + '" data-jra-track="' + escHTML(t.name) + '" onclick="setJraTrackFilter(\'' + t.name + '\')" aria-pressed="' + on + '" title="' + escHTML(t.label) + '">' + escHTML(t.name) + ' <em>' + n + '</em></button>';
-      }).join('');
-  }
-  const curName = jraTrackFilter === 'all' ? '전체' : jraTrackFilter;
-  const countBadge = document.getElementById('jraCountBadge');
-  if(countBadge) countBadge.textContent = curName + ' ' + rows.length + '경주';
-  const panelBadge = document.getElementById('jraPanelBadge');
-  if(panelBadge) panelBadge.textContent = rows.length + '경주';
-  const panelTitle = document.getElementById('jraPanelTitle');
-  if(panelTitle) panelTitle.textContent = '🇯🇵 JRA 경주 목록 · 픽 관리 · ' + curName;
-  const tbody = document.getElementById('jraTbody');
-  if(!tbody) return;
-  tbody.innerHTML = rows.map(function(item, i){
-    const race = item.race, track = item.track;
-    const ai = Array.isArray(race.ai) ? race.ai : ['', '', ''];
-    const inputs = [0, 1, 2].map(function(k){
-      return '<input class="mini-input num" type="number" min="1" max="16" value="' + (ai[k] != null ? ai[k] : '') + '" id="jra-pick-' + i + '-' + k + '" data-jra-idx="' + i + '" data-k="' + k + '" onchange="jraOnNum(this)" aria-label="' + escHTML(track) + ' ' + race.r + 'R 추천 마번">';
-    }).join('<span class="dash">·</span>');
-    const dateShort = race.race_date ? String(race.race_date).slice(5, 10) : '';
-    const stBadge = (typeof pickStatusBadge === 'function') ? pickStatusBadge(race.status, race.st) : '';
-    return '<tr id="jra-row-' + i + '" class="' + (race.open ? '' : 'row-dim') + '" data-jra-track="' + escHTML(track) + '" data-jra-r="' + race.r + '">' +
-      '<td><span class="row-idx">' + String(race.r).padStart(2, '0') + '</span></td>' +
-      '<td class="round-cell jra-track-cell"><b>' + escHTML(track) + ' ' + race.r + 'R</b></td>' +
-      '<td class="num"><span class="jra-time">' + escHTML(race.time || '') + '</span>' + (dateShort ? '<span class="jra-date">' + escHTML(dateShort) + '</span>' : '') + '</td>' +
-      '<td>' + escHTML(race.dist || '') + ' <span style="color:var(--dim)">·</span> ' + escHTML(race.grade || '') + '</td>' +
-      '<td><span class="jra-title" title="' + escHTML(race.title || '') + '">' + escHTML(race.title || '') + '</span></td>' +
-      '<td><span class="pick-editor">' + inputs + '</span></td>' +
-      '<td>' + stBadge + '</td>' +
-      '<td><label class="switch sw-open"><input type="checkbox" ' + (race.open ? 'checked' : '') + ' onchange="jraOnOpen(this, ' + i + ')"><span class="track"></span><span class="sw-label">' + (race.open ? '공개' : '잠금') + '</span></label>' + (race.trial ? '<br><span class="badge b-wait jra-trial-tag">🎁 무료 체험</span>' : '') + '</td>' +
-      '<td><button type="button" class="btn-mini' + (race.open ? ' primary' : '') + '" id="jra-save-' + i + '" onclick="jraSaveRow(' + i + ')">저장</button></td>' +
-      '<td><button type="button" class="btn-mini" onclick="jraGotoPickTab(\'' + track + '\', ' + race.r + ')">수정</button></td>' +
-    '</tr>';
-  }).join('') || '<tr><td colspan="10" class="jra-empty">등록된 JRA 경주가 없습니다. 구장 칩을 선택하고 [＋ 새 JRA 경주 추가]로 등록하세요.</td></tr>';
-  tbody.dataset.total = rows.length;
-}
-function jraOnNum(inp){
-  const i = Number(inp.dataset.jraIdx), k = Number(inp.dataset.k);
-  const item = jraFilteredRows()[i];
-  let v = Math.max(1, Math.min(16, Number(inp.value) || 1));
-  inp.value = v;
-  if(item && item.race){
-    if(!Array.isArray(item.race.ai)) item.race.ai = [1, 1, 1];
-    item.race.ai[k] = v;
-  }
-}
-function jraOnOpen(el, i){
-  const item = jraFilteredRows()[i];
-  if(!item) return;
-  const race = item.race;
-  race.open = el.checked;
-  const label = el.parentElement.querySelector('.sw-label');
-  if(label) label.textContent = el.checked ? '공개' : '잠금';
-  const row = document.getElementById('jra-row-' + i);
-  if(row) row.classList.toggle('row-dim', !el.checked);
-  const b = document.getElementById('jra-save-' + i);
-  if(b) b.className = 'btn-mini' + (el.checked ? ' primary' : '');
-  demoToast(item.track + ' ' + race.r + 'R 공개 상태 → ' + (el.checked ? '공개' : '잠금') + ' (저장을 누르면 DB 반영)');
-}
-async function jraSaveRow(i){
-  if(!SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return; }
-  const item = jraFilteredRows()[i];
-  if(!item) return;
-  const track = item.track, race = item.race;
-  const ai = [0, 1, 2].map(function(k){ const el = document.getElementById('jra-pick-' + i + '-' + k); return el ? Number(el.value) : NaN; });
-  if(ai.length !== 3 || ai.some(function(n){ return !Number.isFinite(n) || n < 1 || n > 16; })){
-    demoToast('⚠️ 추천 마번 3개를 1~16 사이 숫자로 입력해 주세요.');
-    return;
-  }
-  const openEl = document.querySelector('#jra-row-' + i + ' .sw-open input');
-  const isOpen = openEl ? openEl.checked : !!race.open;
+function jraTrackList(){ return (typeof JAPAN_TRACKS !== 'undefined' && Array.isArray(JAPAN_TRACKS)) ? JAPAN_TRACKS : []; }
+function jraDefaultSelectedMap(){ var o = {}; jraTrackList().forEach(function(t){ o[t.name] = true; }); return o; }
+function jraLoadSelectedTracks(){
+  var def = jraDefaultSelectedMap();
   try{
-    const { data: row, error } = await sb.from('redma_races')
-      .update({ is_open: isOpen, updated_at: new Date().toISOString() })
-      .eq('track', track).eq('race_no', race.r).select('id').single();
-    if(error) throw error;
-    const { error: e2 } = await sb.from('redma_race_picks')
-      .upsert({ race_id: row.id, pick_1: ai[0], pick_2: ai[1], pick_3: ai[2], updated_at: new Date().toISOString() });
-    if(e2) throw e2;
-    await supaReloadRaces();
-    await supaRefreshAccess();
-    renderAdminPicks(); renderAdminJra(); renderPublicRaces(); renderJapanRaces();
-    demoToast('💾 ' + track + ' ' + race.r + 'R 저장 완료 — 마번 ' + ai.join(' · ') + ' · ' + (isOpen ? '공개' : '잠금'));
-  }catch(e){ demoToast('⚠️ 저장 실패: ' + (e.message || e)); }
+    var raw = localStorage.getItem(JRA_SEL_KEY);
+    if(raw == null) return def;
+    var arr = JSON.parse(raw);
+    if(!Array.isArray(arr)) return def;
+    var o = {};
+    arr.forEach(function(n){ if(typeof n === 'string' && Object.prototype.hasOwnProperty.call(def, n)) o[n] = true; });
+    return o;
+  }catch(e){ return def; }
 }
-async function jraAddRace(){
-  if(jraTrackFilter === 'all'){ demoToast('➕ 추가할 구장 칩을 먼저 선택해 주세요.'); return; }
-  setPickService('japan');
-  setPickJapanTrack(jraTrackFilter);
-  await addAdminRace();
+function jraSaveSelectedTracks(){
+  try{
+    var names = jraTrackList().filter(function(t){ return !!jraSelectedTracks[t.name]; }).map(function(t){ return t.name; });
+    localStorage.setItem(JRA_SEL_KEY, JSON.stringify(names));
+  }catch(e){}
+}
+let jraSelectedTracks = jraLoadSelectedTracks();
+function jraSelectedCount(){ return jraTrackList().filter(function(t){ return !!jraSelectedTracks[t.name]; }).length; }
+function jraToggleTrack(name){
+  var def = jraDefaultSelectedMap();
+  if(!Object.prototype.hasOwnProperty.call(def, name)) return;
+  jraSelectedTracks[name] = !jraSelectedTracks[name];
+  jraSaveSelectedTracks();
   renderAdminJra();
 }
-function jraGotoPickTab(track, raceNo){
-  const tr = track || (jraTrackFilter !== 'all' ? jraTrackFilter : JAPAN_TRACKS[0].name);
-  setPickService('japan');
-  setPickJapanTrack(tr);
-  switchAdminTab(1);
-  if(raceNo != null){
-    setTimeout(function(){
-      try{
-        const races = RACES[pickJapanTrack] || [];
-        const idx = races.findIndex(function(r){ return Number(r.r) === Number(raceNo); });
-        const row = idx >= 0 ? document.getElementById('pickrow-' + idx) : null;
-        if(row){
-          row.classList.add('jra-row-flash');
-          row.scrollIntoView({block: 'center', behavior: 'smooth'});
-          setTimeout(function(){ row.classList.remove('jra-row-flash'); }, 2400);
-        }
-      }catch(e){}
-    }, 80);
-  }
+function jraSelectAllTracks(on){
+  jraSelectedTracks = on ? jraDefaultSelectedMap() : {};
+  jraSaveSelectedTracks();
+  renderAdminJra();
 }
-function jraOpenPublic(){
-  closeAdmin();
-  goView('japan');
+function jraTrackRaceCount(name){
+  var n = 0;
+  (RACES[name] || []).forEach(function(race){ if(race && (race.id != null || race.country === 'JP')) n++; });
+  return n;
 }
-function jraOpenLounge(){
-  closeAdmin();
-  try{ if(typeof window.loungeSetRoom === 'function') window.loungeSetRoom('jra'); }catch(e){}
-  goView('talk');
+function renderAdminJra(){
+  var grid = document.getElementById('jraTrackSelectGrid');
+  var badge = document.getElementById('jraTrackSelBadge');
+  var selCount = jraSelectedCount();
+  if(badge) badge.textContent = '선택됨 ' + selCount + ' / ' + JAPAN_TRACKS.length + '개 구장';
+  if(!grid) return;
+  grid.innerHTML = JAPAN_TRACKS.map(function(t){
+    const on = !!jraSelectedTracks[t.name];
+    const n = jraTrackRaceCount(t.name);
+    return '<button type="button" class="jra-track-card' + (on ? ' active' : '') + '" data-jra-sel="' + escHTML(t.name) + '" aria-pressed="' + on + '" onclick="jraToggleTrack(\'' + t.name + '\')" title="' + escHTML(t.label) + (on ? ' · 선택됨' : ' · 선택 안 됨') + '">' +
+      '<span class="jra-tk-check" aria-hidden="true">✓</span>' +
+      '<span class="jra-tk-name">' + escHTML(t.name) + '</span>' +
+      '<span class="jra-tk-count">' + n + '경주</span>' +
+    '</button>';
+  }).join('');
 }
 
 /* ---------- ② managers · experts (DB 실연동) ---------- */
