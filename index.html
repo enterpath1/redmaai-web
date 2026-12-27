@@ -8366,8 +8366,19 @@ body.sk-lock{overflow:hidden}
         <div class="a-head">
           <div>
             <h2>⑧ 🇯🇵 JRA 경주 관리</h2>
-            <p>일본 12개 구장의 JRA 경주를 관리합니다.</p>
+            <p>일본 12개 구장의 JRA 경주와 추천 마번·공개 상태를 구장별로 관리합니다. 02 픽 관리의 JRA AI와 같은 <b>redma_races · redma_race_picks</b>를 그대로 씁니다.</p>
           </div>
+          <div class="a-head-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="jraAddRace()">＋ 새 JRA 경주 추가</button>
+            <button type="button" class="btn btn-dark btn-sm" onclick="jraGotoPickTab()">🎯 02 픽 관리 (JRA 필터)로 보기</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">총 JRA 경주</div><div class="k-val" id="jraKpiTotal">0<small>경주</small></div><div class="k-sub" id="jraKpiTotalSub">DB 등록 JRA 경주 없음</div></div>
+          <div class="kpi k-teal"><div class="k-label">공개 · 진행 중</div><div class="k-val" id="jraKpiOpen">0<small>경주</small></div><div class="k-sub">공개 설정 · 무료 체험 · 진행 중</div></div>
+          <div class="kpi k-gold"><div class="k-label">종료 확정</div><div class="k-val" id="jraKpiDone">0<small>경주</small></div><div class="k-sub">상태 확정 경주</div></div>
+          <div class="kpi"><div class="k-label">등록된 JRA 구장</div><div class="k-val" id="jraKpiTracks">0<small>/ 12 구장</small></div><div class="k-sub">경주가 등록된 구장 수</div></div>
         </div>
 
         <!-- ⑧-1 교차 경주 관리 -->
@@ -13812,6 +13823,7 @@ var JRA_SUBS = { cross: '교차 경주 관리', tracks: '경기장 관리', pick
 var JRA_SEC_DEFAULT = 'cross';
 var JRA_SEC = JRA_SEC_DEFAULT;
 var JRA_SEL_KEY = 'redma_jra_selected_tracks_v1';
+let jraTrackFilter = 'all';
 function jraValidSec(k){ return !!(k && Object.prototype.hasOwnProperty.call(JRA_SUBS, k)); }
 function jraHashSub(h){
   var m = String(h || '').replace(/^#\/?/, '').match(/^admin-12-([a-z0-9]+)$/);
@@ -13908,7 +13920,38 @@ function jraTrackRaceCount(name){
   (RACES[name] || []).forEach(function(race){ if(race && (race.id != null || race.country === 'JP')) n++; });
   return n;
 }
+function jraAllRows(){
+  const out = [];
+  JAPAN_TRACKS.forEach(function(t){
+    (RACES[t.name] || []).forEach(function(race){
+      if(!race || !(race.id != null || race.country === 'JP')) return;
+      out.push({ track: t.name, race: race });
+    });
+  });
+  return out;
+}
+function jraIsLiveOpen(race){ return !!(race.open || race.trial || race.status === 'live'); }
 function renderAdminJra(){
+  /* KPI 4종 — 실제 DB 행(id 또는 country === 'JP')만 집계, 없으면 0 */
+  const all = jraAllRows();
+  const totalEl = document.getElementById('jraKpiTotal');
+  const openEl = document.getElementById('jraKpiOpen');
+  const doneEl = document.getElementById('jraKpiDone');
+  const tracksEl = document.getElementById('jraKpiTracks');
+  if(totalEl) totalEl.innerHTML = all.length + '<small>경주</small>';
+  if(openEl) openEl.innerHTML = all.filter(function(x){ return jraIsLiveOpen(x.race); }).length + '<small>경주</small>';
+  if(doneEl) doneEl.innerHTML = all.filter(function(x){ return x.race.status === 'done'; }).length + '<small>경주</small>';
+  const trackNames = {};
+  all.forEach(function(x){ trackNames[x.track] = 1; });
+  if(tracksEl) tracksEl.innerHTML = Object.keys(trackNames).length + '<small>/ ' + JAPAN_TRACKS.length + ' 구장</small>';
+  const sub = document.getElementById('jraKpiTotalSub');
+  if(sub){
+    const dates = {};
+    all.forEach(function(x){ if(x.race.race_date) dates[String(x.race.race_date).slice(0, 10)] = 1; });
+    const ks = Object.keys(dates).sort();
+    sub.textContent = ks.length ? ('DB 등록 JRA 경주 · 기준일 ' + ks[ks.length - 1]) : 'DB 등록 JRA 경주 없음';
+  }
+  /* 경기장 관리 — JRA 12개 구장 토글 목록 */
   var grid = document.getElementById('jraTrackSelectGrid');
   var badge = document.getElementById('jraTrackSelBadge');
   var selCount = jraSelectedCount();
@@ -13923,6 +13966,39 @@ function renderAdminJra(){
       '<span class="jra-tk-count">' + n + '경주</span>' +
     '</button>';
   }).join('');
+}
+async function jraAddRace(){
+  if(jraTrackFilter === 'all'){
+    const picked = jraTrackList().filter(function(t){ return !!jraSelectedTracks[t.name]; });
+    if(picked.length !== 1){ demoToast('➕ 추가할 구장을 경기장 관리에서 하나만 선택해 주세요.'); return; }
+    jraTrackFilter = picked[0].name;
+  }
+  const tr = jraTrackFilter;
+  jraTrackFilter = 'all';
+  setPickService('japan');
+  setPickJapanTrack(tr);
+  await addAdminRace();
+  renderAdminJra();
+}
+function jraGotoPickTab(track, raceNo){
+  const tr = track || (jraTrackFilter !== 'all' ? jraTrackFilter : JAPAN_TRACKS[0].name);
+  setPickService('japan');
+  setPickJapanTrack(tr);
+  switchAdminTab(1);
+  if(raceNo != null){
+    setTimeout(function(){
+      try{
+        const races = RACES[pickJapanTrack] || [];
+        const idx = races.findIndex(function(r){ return Number(r.r) === Number(raceNo); });
+        const row = idx >= 0 ? document.getElementById('pickrow-' + idx) : null;
+        if(row){
+          row.classList.add('jra-row-flash');
+          row.scrollIntoView({block: 'center', behavior: 'smooth'});
+          setTimeout(function(){ row.classList.remove('jra-row-flash'); }, 2400);
+        }
+      }catch(e){}
+    }, 80);
+  }
 }
 
 /* ---------- ② managers · experts (DB 실연동) ---------- */
