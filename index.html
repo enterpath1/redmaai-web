@@ -10562,13 +10562,59 @@ function setCustTreeOpen(open){
   if(chev) chev.textContent = open ? '▾' : '▸';
   return open;
 }
+/* 🖱️ [👤 고객 관리] 좌측 트리 호버 미리보기(2026-12-28) — 🤖 레드마 AI 분석과 같은 방식. 마우스 포인터 기기에서만 */
+var custTreeHoverCloseTimer = null, custTreeHoverPinned = false, custTreeHoverOpenedByHover = false;
+function custTreeHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
+function custTreeIsOpen(){ var t = document.getElementById('custSubNav'); return !!(t && !t.hidden); }
+function custTreeHoverClearTimer(){ if(custTreeHoverCloseTimer){ clearTimeout(custTreeHoverCloseTimer); custTreeHoverCloseTimer = null; } }
+function custTreeHoverPin(){ custTreeHoverClearTimer(); custTreeHoverPinned = true; custTreeHoverOpenedByHover = false; }
 function adminCustBtnClick(){
   if(custTabOn()){
     var tree = document.getElementById('custSubNav');
-    if(tree){ setCustTreeOpen(!!tree.hidden); return; }
+    if(tree){
+      /* 호버로 펼쳐진 트리의 첫 클릭은 접지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 */
+      if(custTreeHoverCapable() && custTreeHoverOpenedByHover && !custTreeHoverPinned){ custTreeHoverPin(); return; }
+      custTreeHoverClearTimer(); custTreeHoverPinned = false; custTreeHoverOpenedByHover = false;
+      setCustTreeOpen(!!tree.hidden); return;
+    }
   }
+  custTreeHoverPin();   /* 탭 이동으로 연 트리는 명시적으로 연 것이므로 마우스가 벗어나도 유지 */
   switchAdminTab(10);
 }
+/* 🖱️ 호버 이벤트: '👤 고객 관리' 버튼/트리에 들어오면 펼침, 둘 다 벗어나면 200ms 유예 뒤 접힘 — 🤖 레드마 AI 분석과 동일 */
+(function(){
+  var wrap = document.getElementById('sideNav');
+  if(!wrap) return;
+  var btn = wrap.querySelector('#custTreeBtn'), tree = document.getElementById('custSubNav');
+  if(!btn || !tree) return;
+  function enter(){
+    if(!custTreeHoverCapable()) return;
+    custTreeHoverClearTimer();
+    if(!custTreeIsOpen()){
+      setCustTreeOpen(true);
+      tree.classList.remove('ai-tree-in'); void tree.offsetWidth; tree.classList.add('ai-tree-in');
+      custTreeHoverOpenedByHover = true; custTreeHoverPinned = false;
+    } else if(!custTreeHoverOpenedByHover){
+      custTreeHoverPinned = true;   /* 클릭·탭 이동으로 이미 열린 트리는 벗어나도 닫지 않는다 */
+    }
+  }
+  function leave(){
+    if(!custTreeHoverCapable() || custTreeHoverPinned) return;
+    custTreeHoverClearTimer();
+    custTreeHoverCloseTimer = setTimeout(function(){
+      custTreeHoverCloseTimer = null;
+      if(custTreeHoverPinned) return;
+      custTreeHoverOpenedByHover = false;
+      if(custTreeIsOpen()) setCustTreeOpen(false);
+    }, 200);
+  }
+  [btn, tree].forEach(function(el){
+    el.addEventListener('mouseenter', enter);
+    el.addEventListener('mouseleave', leave);
+  });
+})();
 /* ℹ️ 인포 관리 버튼: 다른 탭에서 누르면 탭 4(보드판·공지) 열기 + 트리 펼침, 이미 탭 4/5면 트리 접기/펴기 */
 function infoTabOn(){
   var sec = document.querySelector('#adminView .atab.active');
@@ -10585,13 +10631,59 @@ function setInfoTreeOpen(open){
   if(chev) chev.textContent = open ? '▾' : '▸';
   return open;
 }
+/* 🖱️ [ℹ️ 인포 관리] 좌측 트리 호버 미리보기(2026-12-28) — 🤖 레드마 AI 분석과 같은 방식. 마우스 포인터 기기에서만 */
+var infoTreeHoverCloseTimer = null, infoTreeHoverPinned = false, infoTreeHoverOpenedByHover = false;
+function infoTreeHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
+function infoTreeIsOpen(){ var t = document.getElementById('infoSubNav'); return !!(t && !t.hidden); }
+function infoTreeHoverClearTimer(){ if(infoTreeHoverCloseTimer){ clearTimeout(infoTreeHoverCloseTimer); infoTreeHoverCloseTimer = null; } }
+function infoTreeHoverPin(){ infoTreeHoverClearTimer(); infoTreeHoverPinned = true; infoTreeHoverOpenedByHover = false; }
 function adminInfoBtnClick(){
   if(infoTabOn()){
     var tree = document.getElementById('infoSubNav');
-    if(tree){ setInfoTreeOpen(!!tree.hidden); return; }
+    if(tree){
+      /* 호버로 펼쳐진 트리의 첫 클릭은 접지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 */
+      if(infoTreeHoverCapable() && infoTreeHoverOpenedByHover && !infoTreeHoverPinned){ infoTreeHoverPin(); return; }
+      infoTreeHoverClearTimer(); infoTreeHoverPinned = false; infoTreeHoverOpenedByHover = false;
+      setInfoTreeOpen(!!tree.hidden); return;
+    }
   }
+  infoTreeHoverPin();   /* 탭 이동으로 연 트리는 명시적으로 연 것이므로 마우스가 벗어나도 유지 */
   switchAdminTab(4);
 }
+/* 🖱️ 호버 이벤트: 'ℹ️ 인포 관리' 버튼/트리에 들어오면 펼침, 둘 다 벗어나면 200ms 유예 뒤 접힘 — 🤖 레드마 AI 분석과 동일 */
+(function(){
+  var wrap = document.getElementById('sideNav');
+  if(!wrap) return;
+  var btn = wrap.querySelector('#infoTreeBtn'), tree = document.getElementById('infoSubNav');
+  if(!btn || !tree) return;
+  function enter(){
+    if(!infoTreeHoverCapable()) return;
+    infoTreeHoverClearTimer();
+    if(!infoTreeIsOpen()){
+      setInfoTreeOpen(true);
+      tree.classList.remove('ai-tree-in'); void tree.offsetWidth; tree.classList.add('ai-tree-in');
+      infoTreeHoverOpenedByHover = true; infoTreeHoverPinned = false;
+    } else if(!infoTreeHoverOpenedByHover){
+      infoTreeHoverPinned = true;   /* 클릭·탭 이동으로 이미 열린 트리는 벗어나도 닫지 않는다 */
+    }
+  }
+  function leave(){
+    if(!infoTreeHoverCapable() || infoTreeHoverPinned) return;
+    infoTreeHoverClearTimer();
+    infoTreeHoverCloseTimer = setTimeout(function(){
+      infoTreeHoverCloseTimer = null;
+      if(infoTreeHoverPinned) return;
+      infoTreeHoverOpenedByHover = false;
+      if(infoTreeIsOpen()) setInfoTreeOpen(false);
+    }, 200);
+  }
+  [btn, tree].forEach(function(el){
+    el.addEventListener('mouseenter', enter);
+    el.addEventListener('mouseleave', leave);
+  });
+})();
 /* 💼 서비스 관리 버튼: 다른 탭에서 누르면 탭 1(픽 관리) 열기 + 트리 펼침, 이미 탭 1/2/3이면 트리 접기/펴기 */
 function svcTabOn(){
   var sec = document.querySelector('#adminView .atab.active');
@@ -10608,13 +10700,59 @@ function setSvcTreeOpen(open){
   if(chev) chev.textContent = open ? '▾' : '▸';
   return open;
 }
+/* 🖱️ [💼 서비스 관리] 좌측 트리 호버 미리보기(2026-12-28) — 🤖 레드마 AI 분석과 같은 방식. 마우스 포인터 기기에서만 */
+var svcTreeHoverCloseTimer = null, svcTreeHoverPinned = false, svcTreeHoverOpenedByHover = false;
+function svcTreeHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
+function svcTreeIsOpen(){ var t = document.getElementById('svcSubNav'); return !!(t && !t.hidden); }
+function svcTreeHoverClearTimer(){ if(svcTreeHoverCloseTimer){ clearTimeout(svcTreeHoverCloseTimer); svcTreeHoverCloseTimer = null; } }
+function svcTreeHoverPin(){ svcTreeHoverClearTimer(); svcTreeHoverPinned = true; svcTreeHoverOpenedByHover = false; }
 function adminSvcBtnClick(){
   if(svcTabOn()){
     var tree = document.getElementById('svcSubNav');
-    if(tree){ setSvcTreeOpen(!!tree.hidden); return; }
+    if(tree){
+      /* 호버로 펼쳐진 트리의 첫 클릭은 접지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 */
+      if(svcTreeHoverCapable() && svcTreeHoverOpenedByHover && !svcTreeHoverPinned){ svcTreeHoverPin(); return; }
+      svcTreeHoverClearTimer(); svcTreeHoverPinned = false; svcTreeHoverOpenedByHover = false;
+      setSvcTreeOpen(!!tree.hidden); return;
+    }
   }
+  svcTreeHoverPin();   /* 탭 이동으로 연 트리는 명시적으로 연 것이므로 마우스가 벗어나도 유지 */
   switchAdminTab(1);
 }
+/* 🖱️ 호버 이벤트: '💼 서비스 관리' 버튼/트리에 들어오면 펼침, 둘 다 벗어나면 200ms 유예 뒤 접힘 — 🤖 레드마 AI 분석과 동일 */
+(function(){
+  var wrap = document.getElementById('sideNav');
+  if(!wrap) return;
+  var btn = wrap.querySelector('#svcTreeBtn'), tree = document.getElementById('svcSubNav');
+  if(!btn || !tree) return;
+  function enter(){
+    if(!svcTreeHoverCapable()) return;
+    svcTreeHoverClearTimer();
+    if(!svcTreeIsOpen()){
+      setSvcTreeOpen(true);
+      tree.classList.remove('ai-tree-in'); void tree.offsetWidth; tree.classList.add('ai-tree-in');
+      svcTreeHoverOpenedByHover = true; svcTreeHoverPinned = false;
+    } else if(!svcTreeHoverOpenedByHover){
+      svcTreeHoverPinned = true;   /* 클릭·탭 이동으로 이미 열린 트리는 벗어나도 닫지 않는다 */
+    }
+  }
+  function leave(){
+    if(!svcTreeHoverCapable() || svcTreeHoverPinned) return;
+    svcTreeHoverClearTimer();
+    svcTreeHoverCloseTimer = setTimeout(function(){
+      svcTreeHoverCloseTimer = null;
+      if(svcTreeHoverPinned) return;
+      svcTreeHoverOpenedByHover = false;
+      if(svcTreeIsOpen()) setSvcTreeOpen(false);
+    }, 200);
+  }
+  [btn, tree].forEach(function(el){
+    el.addEventListener('mouseenter', enter);
+    el.addEventListener('mouseleave', leave);
+  });
+})();
 function openAdmin(tab){
   tab = Math.min(12, Math.max(1, Number(tab) || 1));
   if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
@@ -10664,6 +10802,7 @@ function switchAdminTab(n, skipAutoLoad){
   var _jraChips = document.getElementById('jraSubChips');
   if(_jraChips) _jraChips.hidden = (n !== 12);
   setJraTreeOpen(n === 12);
+  if(typeof jraTreeHoverClearTimer === 'function'){ jraTreeHoverClearTimer(); jraTreeHoverPinned = (n === 12); jraTreeHoverOpenedByHover = false; }
   /* 👤 고객 관리 좌측 트리 — 10 고객 레이더 · 7 사용 설명서 · 8 아이디 개설하기 (탭 10/7/8일 때만 펼치고, 다른 탭으로 가면 접는다) */
   var _custOn = (n === 10 || n === 7 || n === 8);
   var _custBtn = document.getElementById('custTreeBtn');
@@ -10676,6 +10815,7 @@ function switchAdminTab(n, skipAutoLoad){
   var _custChips = document.getElementById('custSubChips');
   if(_custChips) _custChips.hidden = !_custOn;
   setCustTreeOpen(_custOn);
+  if(typeof custTreeHoverClearTimer === 'function'){ custTreeHoverClearTimer(); custTreeHoverPinned = _custOn; custTreeHoverOpenedByHover = false; }
   /* ℹ️ 인포 관리 좌측 트리 — 4 보드판·공지 · 5 레드마 라운지·신고 (탭 4/5일 때만 펼치고, 다른 탭으로 가면 접는다) */
   var _infoOn = (n === 4 || n === 5);
   var _infoBtn = document.getElementById('infoTreeBtn');
@@ -10688,6 +10828,7 @@ function switchAdminTab(n, skipAutoLoad){
   var _infoChips = document.getElementById('infoSubChips');
   if(_infoChips) _infoChips.hidden = !_infoOn;
   setInfoTreeOpen(_infoOn);
+  if(typeof infoTreeHoverClearTimer === 'function'){ infoTreeHoverClearTimer(); infoTreeHoverPinned = _infoOn; infoTreeHoverOpenedByHover = false; }
   /* 💼 서비스 관리 좌측 트리 — 1 픽 관리 · 2 매니저·전문위원 · 3 회원·구독 (탭 1/2/3일 때만 펼치고, 다른 탭으로 가면 접는다) */
   var _svcOn = (n === 1 || n === 2 || n === 3);
   var _svcBtn = document.getElementById('svcTreeBtn');
@@ -10700,6 +10841,7 @@ function switchAdminTab(n, skipAutoLoad){
   var _svcChips = document.getElementById('svcSubChips');
   if(_svcChips) _svcChips.hidden = !_svcOn;
   setSvcTreeOpen(_svcOn);
+  if(typeof svcTreeHoverClearTimer === 'function'){ svcTreeHoverClearTimer(); svcTreeHoverPinned = _svcOn; svcTreeHoverOpenedByHover = false; }
   try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : (n === 12 ? jraAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n)))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
@@ -14095,7 +14237,14 @@ function setJraTreeOpen(open){
   if(chev) chev.textContent = open ? '▾' : '▸';
   return open;
 }
+/* 🖱️ [08 🇯🇵 JRA 경주 관리] 좌측 트리 호버 미리보기(2026-12-28) — 🤖 레드마 AI 분석과 같은 방식. 마우스 포인터 기기에서만 */
+var jraTreeHoverCloseTimer = null, jraTreeHoverPinned = false, jraTreeHoverOpenedByHover = false;
+function jraTreeHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
 function jraTreeIsOpen(){ var t = document.getElementById('jraSubNav'); return !!(t && !t.hidden); }
+function jraTreeHoverClearTimer(){ if(jraTreeHoverCloseTimer){ clearTimeout(jraTreeHoverCloseTimer); jraTreeHoverCloseTimer = null; } }
+function jraTreeHoverPin(){ jraTreeHoverClearTimer(); jraTreeHoverPinned = true; jraTreeHoverOpenedByHover = false; }
 function switchJraSection(key, opts){
   opts = opts || {};
   key = jraValidSec(key) ? key : JRA_SEC_DEFAULT;
@@ -14131,13 +14280,58 @@ function adminJraBtnClick(){
   var onTab12 = !!(sec && sec.classList.contains('active')) && !!($('#adminView') && !$('#adminView').hidden);
   if(onTab12){
     var tree = document.getElementById('jraSubNav');
-    if(tree){ setJraTreeOpen(!!tree.hidden); return; }
+    if(tree){
+      /* 호버로 펼쳐진 트리의 첫 클릭은 접지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 */
+      if(jraTreeHoverCapable() && jraTreeHoverOpenedByHover && !jraTreeHoverPinned){ jraTreeHoverPin(); return; }
+      jraTreeHoverClearTimer(); jraTreeHoverPinned = false; jraTreeHoverOpenedByHover = false;
+      setJraTreeOpen(!!tree.hidden); return;
+    }
   }
+  jraTreeHoverPin();   /* 탭 이동으로 연 트리는 명시적으로 연 것이므로 마우스가 벗어나도 유지 */
   JRA_SEC = JRA_SEC_DEFAULT;
   switchAdminTab(12);
   switchJraSection(JRA_SEC_DEFAULT);
   renderAdminJra();
 }
+/* 🖱️ 호버 이벤트: '08 🇯🇵 JRA 경주 관리' 버튼/트리에 들어오면 펼침, 둘 다 벗어나면 200ms 유예 뒤 접힘 — 🤖 레드마 AI 분석과 동일 */
+(function(){
+  var wrap = document.getElementById('sideNav');
+  if(!wrap) return;
+  var btn = wrap.querySelector('.side-btn[data-atab="12"]'), tree = document.getElementById('jraSubNav');
+  if(!btn || !tree) return;
+  function enter(){
+    if(!jraTreeHoverCapable()) return;
+    jraTreeHoverClearTimer();
+    if(!jraTreeIsOpen()){
+      setJraTreeOpen(true);
+      tree.classList.remove('ai-tree-in'); void tree.offsetWidth; tree.classList.add('ai-tree-in');
+      jraTreeHoverOpenedByHover = true; jraTreeHoverPinned = false;
+    } else if(!jraTreeHoverOpenedByHover){
+      jraTreeHoverPinned = true;   /* 클릭·탭 이동으로 이미 열린 트리는 벗어나도 닫지 않는다 */
+    }
+  }
+  function leave(){
+    if(!jraTreeHoverCapable() || jraTreeHoverPinned) return;
+    jraTreeHoverClearTimer();
+    jraTreeHoverCloseTimer = setTimeout(function(){
+      jraTreeHoverCloseTimer = null;
+      if(jraTreeHoverPinned) return;
+      jraTreeHoverOpenedByHover = false;
+      if(jraTreeIsOpen()) setJraTreeOpen(false);
+    }, 200);
+  }
+  [btn, tree].forEach(function(el){
+    el.addEventListener('mouseenter', enter);
+    el.addEventListener('mouseleave', leave);
+  });
+  /* 다른 탭을 보다가 호버로 미리 펼친 트리의 하위 메뉴를 누르면 JRA 탭으로 이동(탭 12 활성화) */
+  tree.addEventListener('click', function(e){
+    var sub = e.target && e.target.closest ? e.target.closest('.side-sub-btn') : null;
+    if(!sub) return;
+    var sec = document.getElementById('atab-12');
+    if(sec && !sec.classList.contains('active')) switchAdminTab(12, true);
+  }, true);
+})();
 /* 2026-12-28 — 08 경기장 관리 전용: 일본 공식 경마장 25곳 (주최 분류 3그룹)
    · 공개 JRA AI 화면이 쓰는 JAPAN_TRACKS(12곳)는 그대로 두고, 이 화면에서만 25곳을 쓴다. */
 var JAPAN_TRACK_GROUPS_25 = [
