@@ -197,8 +197,441 @@
       background-color: #041A12;
     }
   </style>
+<!-- RS_DIRECT_INTRO_STYLE_START -->
+<script id="rsDirectIntroGate">
+/* RS 직접 접속 인트로 스킵 판정 (첫 페인트 전 동기 실행)
+   - 허브 redmaai.com/ (root, NOT /sports/) 에서 3.0초 인트로를 직후 진입 · ?skipIntro=1 · ?from=hub 이면 /sports/ 자체 인트로 생략
+   - 그 외(주소창 직접 입력·북마크·카카오톡·다른 사이트·/sports/ 새로고침) → 3.0초 로고 인트로 재생 */
+(function(){
+  try{
+    var q = location.search || '';
+    var skip = (q.indexOf('skipIntro=1') !== -1) || (q.indexOf('from=hub') !== -1);
+    if(!skip && document.referrer){
+      try{
+        var u = new URL(document.referrer);
+        var host = (u.hostname || '').toLowerCase();
+        var path = u.pathname || '/';
+        if((host === 'redmaai.com' || host === 'www.redmaai.com') && (path === '/' || path === '/index.html')) skip = true;
+      }catch(e){}
+    }
+    if(skip) document.documentElement.classList.add('rs-skip-direct-intro');
+  }catch(e){}
+})();
+</script>
+<style id="rsDirectIntroStyle">
+/* ============ 06 · 레드마 스포츠 진입 인트로 — RS 3D 홀로그램 3.0초 (2026-12-27) ============
+   승인 시안(downloads/redma-sports-intro-mockup.png)을 잇는 업그레이드 —
+   딥 미드나잇 네이비(#0B111E) + 좌 크림슨·우 에메랄드 방사 글로우 + 평면 스타디움 레이더 링(심층 배경)
+   + 3D 원근 궤도 자이로 링 3겹: A 에메랄드(rotateX(68deg) rotateY(-18deg) · 정방향) /
+     B 크림슨(rotateX(70deg) rotateY(22deg) · 역방향) / C 시안(rotateX(52deg)) + 혜성 꼬리·궤도 입자
+   + 로고 뒤→앞 깊이 레이어(뒤쪽 반고리 흐리게 · 앞쪽 반고리 선명하게) + 원본 sports/rs-logo.webp(무수정)
+   + 홀로그램 라이트 스윕 1회 + 부유 호흡 + 깊이 펄스 링 + REDMA SPORTS + AI QUANT · PROBABILITY · EV.
+   총 3.0초(3000ms): 0~2.45 등장·유지 → 2.45~3.0 페이드아웃 → 대시보드 공개. 건너뛰기 없음.
+   (index.html #sportsIntroOverlay 3.0초 인트로와 같은 CSS 원본 — /sports/ 직접 접속용으로 재사용) */
+.redma-sports-intro{
+  --rsi-logo:clamp(156px, 20vmin, 190px);
+  --rsi-wm:calc(var(--rsi-logo) * .164); --rsi-sub:calc(var(--rsi-logo) * .07);
+  --rsi-orb:calc(var(--rsi-logo) * 3.0);      /* 3D 궤도 컨테이너 한 변 (모바일 390 에서도 화면 안에 들어오는 정사각형) */
+  --rsi-persp:900px;                          /* 3D 원근 깊이 perspective: 900px */
+  position:fixed; inset:0; z-index:999999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:#0B111E; overflow:hidden;
+  cursor:default; opacity:1;
+  -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;
+  isolation:isolate;
+}
+.redma-sports-intro[hidden]{display:none}
+/* 배경: 좌 크림슨·우 에메랄드 방사형 글로우 + 가장자리 비네트 */
+.redma-sports-intro::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(58% 76% at 24% 46%, rgba(255,42,58,.22) 0%, rgba(255,42,58,.07) 38%, rgba(255,42,58,0) 66%),
+    radial-gradient(58% 76% at 76% 46%, rgba(0,229,155,.20) 0%, rgba(0,229,155,.06) 38%, rgba(0,229,155,0) 66%),
+    radial-gradient(120% 120% at 50% 50%, rgba(11,17,30,0) 42%, rgba(3,6,12,.62) 100%),
+    #0B111E;
+  opacity:0;
+}
+.redma-sports-intro.is-playing{animation:rsiIn .22s ease-out both}
+.redma-sports-intro.is-playing::before{animation:rsiBgIn .55s ease-out both}
+
+.rsi-stage{position:relative; width:var(--rsi-logo); height:var(--rsi-logo); flex:0 0 auto}
+
+/* 1) 심층 배경 — 기존 평면 스타디움 레이더 링 (살짝 낮춰 3D 자이로 링이 주인공) */
+.rsi-rings{
+  position:absolute; z-index:1;
+  left:calc(50% - var(--rsi-logo) * 1.6); top:calc(50% - var(--rsi-logo) * 1.6);
+  width:calc(var(--rsi-logo) * 3.2); height:calc(var(--rsi-logo) * 3.2);
+  pointer-events:none; opacity:0;
+}
+.rsi-svg{display:block; width:100%; height:100%; overflow:visible; transform-origin:50% 50%}
+.redma-sports-intro.is-playing .rsi-rings{animation:rsiRingIn .78s cubic-bezier(.2,.75,.25,1) both}
+.redma-sports-intro.is-playing .rsi-svg{animation:rsiSpin 64s linear infinite}
+.redma-sports-intro.is-playing .rsi-pulse{animation:rsiPulse 1.35s ease-in-out .55s infinite both}
+
+/* 2) 로고 뒤에서 바깥으로 번지는 깊이 펄스 링 (transform·opacity만) */
+.rsi-pulses{position:absolute; z-index:2; left:50%; top:50%; width:0; height:0; pointer-events:none}
+.rsi-pulses i{
+  position:absolute; left:0; top:0;
+  width:calc(var(--rsi-logo) * 1.22); height:calc(var(--rsi-logo) * 1.22);
+  margin:calc(var(--rsi-logo) * -.61) 0 0 calc(var(--rsi-logo) * -.61);
+  border-radius:50%; border:2px solid rgba(0,229,155,.58);
+  box-shadow:0 0 18px rgba(0,229,155,.28), inset 0 0 14px rgba(0,229,155,.16);
+  opacity:0; will-change:transform,opacity;
+}
+.rsi-pulses i:nth-child(2){border-color:rgba(255,42,58,.46); box-shadow:0 0 16px rgba(255,42,58,.2), inset 0 0 12px rgba(255,42,58,.12)}
+.rsi-pulses i:nth-child(3){border-color:rgba(190,232,255,.42); box-shadow:0 0 14px rgba(140,220,255,.18), inset 0 0 12px rgba(140,220,255,.1)}
+
+/* 3) 3D 자이로 궤도 — 원근 900px + preserve-3d 틸트 평면.
+   뒤 레이어(.rsi-orb-back, z 3)는 로고 뒤 · 앞 레이어(.rsi-orb-front, z 6)는 로고 앞.
+   각 궤도 평면과 로고 평면(z=0)의 교차선은 스크린에서 기울기 m = tanB / sinA 인 직선 →
+   그 선 아래(z>0, 앞쪽 반고리)만 앞 레이어에, 위(뒤쪽 반고리)만 뒤 레이어에 잘라 그린다. (회전해도 선은 고정) */
+.rsi-orb{
+  position:absolute; z-index:3;
+  left:calc(50% - var(--rsi-orb) / 2); top:calc(50% - var(--rsi-orb) / 2);
+  width:var(--rsi-orb); height:var(--rsi-orb);
+  pointer-events:none; opacity:0;
+}
+.rsi-orb-back{z-index:3}
+.rsi-orb-front{z-index:6}
+.rsi-clip{position:absolute; inset:0; pointer-events:none}
+/* A: A=68° B=-18° → m=-0.350 → 왼 67.5% · 오른 32.5% */
+.rsi-clip-a-back{clip-path:polygon(0% 0%, 100% 0%, 100% 32.5%, 0% 67.5%)}
+.rsi-clip-a-front{clip-path:polygon(0% 67.5%, 100% 32.5%, 100% 100%, 0% 100%)}
+/* B: A=70° B=22° → m=+0.430 → 왼 28.5% · 오른 71.5% */
+.rsi-clip-b-back{clip-path:polygon(0% 0%, 100% 0%, 100% 71.5%, 0% 28.5%)}
+.rsi-clip-b-front{clip-path:polygon(0% 28.5%, 100% 71.5%, 100% 100%, 0% 100%)}
+/* C: A=52° B=0° → m=0 → 정확히 상/하 반 */
+.rsi-clip-c-back{clip-path:polygon(0% 0%, 100% 0%, 100% 50%, 0% 50%)}
+.rsi-clip-c-front{clip-path:polygon(0% 50%, 100% 50%, 100% 100%, 0% 100%)}
+.rsi-persp{position:absolute; inset:0; perspective:var(--rsi-persp); perspective-origin:50% 50%}
+.rsi-scene{position:absolute; inset:0; transform-style:preserve-3d}
+
+.rsi-orbit{position:absolute; left:50%; top:50%; border-radius:50%; box-sizing:border-box}
+.rsi-orbit-a{
+  width:calc(var(--rsi-logo) * 2.08); height:calc(var(--rsi-logo) * 2.08);
+  transform:translate(-50%,-50%) rotateX(68deg) rotateY(-18deg);
+  border:2px solid rgba(0,229,155,.44);
+  box-shadow:0 0 14px rgba(0,229,155,.3), inset 0 0 14px rgba(0,229,155,.22);
+}
+.rsi-orbit-b{
+  width:calc(var(--rsi-logo) * 1.86); height:calc(var(--rsi-logo) * 1.86);
+  transform:translate(-50%,-50%) rotateX(70deg) rotateY(22deg);
+  border:2px solid rgba(255,42,58,.44);
+  box-shadow:0 0 14px rgba(255,42,58,.3), inset 0 0 14px rgba(255,42,58,.2);
+}
+.rsi-orbit-c{
+  width:calc(var(--rsi-logo) * 1.42); height:calc(var(--rsi-logo) * 1.42);
+  transform:translate(-50%,-50%) rotateX(52deg);
+  border:1.5px solid rgba(150,232,255,.42);
+  box-shadow:0 0 12px rgba(120,220,255,.3), inset 0 0 12px rgba(120,220,255,.18);
+}
+.rsi-spin{position:absolute; inset:-2px; border-radius:50%; will-change:transform}
+.rsi-spin-a{--nr:calc(var(--rsi-logo) * 1.04 + 2px)}
+.rsi-spin-b{--nr:calc(var(--rsi-logo) * .93 + 2px)}
+.rsi-spin-c{inset:-1.5px}
+
+/* 혜성 꼬리(원호): 가장자리 3px 밴드만 남기는 방사형 마스크 + 원뿔 그라디언트 */
+.rsi-comet{
+  position:absolute; inset:0; border-radius:50%;
+  -webkit-mask:radial-gradient(circle closest-side, transparent calc(100% - 3.4px), #000 calc(100% - 2.7px));
+          mask:radial-gradient(circle closest-side, transparent calc(100% - 3.4px), #000 calc(100% - 2.7px));
+}
+.rsi-comet-a{background:conic-gradient(from 0deg, rgba(0,229,155,0) 0deg 232deg, rgba(0,229,155,.1) 258deg, rgba(0,229,155,.5) 314deg, rgba(111,243,207,.92) 346deg, #EFFFFA 358deg, rgba(255,255,255,0) 360deg)}
+.rsi-comet-b{background:conic-gradient(from 0deg, rgba(255,255,255,0) 0deg, #FFF1F2 2deg, rgba(255,107,120,.92) 14deg, rgba(255,42,58,.5) 46deg, rgba(255,42,58,.1) 102deg, rgba(255,42,58,0) 128deg 360deg)}
+.rsi-comet-c{
+  background:conic-gradient(from 0deg, rgba(160,235,255,0) 0deg 276deg, rgba(160,235,255,.28) 330deg, rgba(210,246,255,.8) 354deg, #F4FCFF 359deg, rgba(255,255,255,0) 360deg);
+  -webkit-mask:radial-gradient(circle closest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+          mask:radial-gradient(circle closest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+}
+
+/* 궤도 위 발광 입자(데이터 노드) — --ang 위치에서 궤도 반지름 --nr 만큼 떠서 회전 */
+.rsi-node{
+  position:absolute; left:50%; top:50%;
+  width:calc(var(--rsi-logo) * .05); height:calc(var(--rsi-logo) * .05);
+  margin:calc(var(--rsi-logo) * -.025) 0 0 calc(var(--rsi-logo) * -.025);
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #fff 0 26%, var(--node-core) 48%, rgba(0,0,0,0) 74%);
+  box-shadow:0 0 calc(var(--rsi-logo) * .075) calc(var(--rsi-logo) * .012) var(--node-glow);
+  transform:rotate(var(--ang,0deg)) translateY(calc(-1 * var(--nr)));
+}
+.rsi-node-head{width:calc(var(--rsi-logo) * .072); height:calc(var(--rsi-logo) * .072); margin:calc(var(--rsi-logo) * -.036) 0 0 calc(var(--rsi-logo) * -.036)}
+.rsi-spin-a .rsi-node{--node-core:#6FF3CF; --node-glow:rgba(0,229,155,.82)}
+.rsi-spin-b .rsi-node{--node-core:#FF8A94; --node-glow:rgba(255,42,58,.82)}
+
+.redma-sports-intro.is-playing .rsi-orb-back{animation:rsiOrbBackIn .62s ease-out .04s both}
+.redma-sports-intro.is-playing .rsi-orb-front{animation:rsiOrbFrontIn .62s ease-out .04s both}
+.redma-sports-intro.is-playing .rsi-spin-a{animation:rsiSpinCW 2.9s linear 0s infinite}
+.redma-sports-intro.is-playing .rsi-spin-b{animation:rsiSpinCCW 3.3s linear 0s infinite}
+.redma-sports-intro.is-playing .rsi-spin-c{animation:rsiSpinCW 4.8s linear 0s infinite}
+
+/* 4) 로고 묶음(글로우·로고·스윕) — 3D 부유 호흡 */
+.rsi-logo-wrap{position:absolute; inset:0; z-index:5; pointer-events:none}
+.rsi-logo-glow{
+  position:absolute; z-index:1; left:-7%; top:-7%; width:114%; height:114%;
+  pointer-events:none; opacity:0; filter:blur(22px) saturate(1.35);
+  mix-blend-mode:screen;
+}
+.rsi-logo-glow img{display:block; width:100%; height:100%; object-fit:contain; border-radius:22%}
+.rsi-logo{
+  position:absolute; z-index:2; inset:0; display:block; width:100%; height:100%; object-fit:contain;
+  border-radius:22%; opacity:0; transform:scale(.74);
+  box-shadow:0 0 0 1px rgba(220,230,245,.05), 0 18px 44px rgba(0,0,0,.55);
+  will-change:transform,opacity;
+}
+/* 홀로그램 라이트 스윕(로고 1회 통과) — 대각선 광택 + 세로 스캔 라인, 로고 둥근 모서리로 클립 */
+.rsi-sheen{position:absolute; z-index:3; inset:0; border-radius:22%; overflow:hidden; pointer-events:none; opacity:0}
+.rsi-sheen-bar{
+  position:absolute; top:-25%; left:-55%; width:52%; height:150%;
+  background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(210,255,244,.03) 26%, rgba(225,255,248,.2) 47%, rgba(255,255,255,.42) 54%, rgba(210,255,244,.03) 74%, rgba(255,255,255,0) 100%);
+  transform:translateX(0) skewX(-14deg); will-change:transform;
+}
+.rsi-scan-line{
+  position:absolute; left:-10%; right:-10%; top:0; height:16%;
+  background:linear-gradient(180deg, rgba(111,243,207,0) 0%, rgba(111,243,207,.06) 45%, rgba(150,248,224,.42) 86%, rgba(240,255,251,.92) 100%);
+  mix-blend-mode:screen; opacity:0; will-change:transform,opacity;
+}
+.redma-sports-intro.is-playing .rsi-logo-wrap{animation:rsiFloat 2.6s ease-in-out .55s infinite both}
+.redma-sports-intro.is-playing .rsi-logo{animation:rsiLogoIn .58s cubic-bezier(.16,.84,.28,1) .05s both}
+.redma-sports-intro.is-playing .rsi-logo-glow{animation:rsiGlowIn .85s ease-out .08s both, rsiGlowPulse 1.4s ease-in-out .95s infinite alternate}
+.redma-sports-intro.is-playing .rsi-sheen{animation:rsiSheenVis .98s linear 1.02s both}
+.redma-sports-intro.is-playing .rsi-sheen-bar{animation:rsiSheenSweep .98s cubic-bezier(.3,.15,.3,1) 1.04s both}
+.redma-sports-intro.is-playing .rsi-scan-line{animation:rsiScanSweep .86s cubic-bezier(.35,.1,.45,.9) 1.22s both}
+.redma-sports-intro.is-playing .rsi-pulses i{animation:rsiDepthPulse 1.75s cubic-bezier(.2,.55,.3,1) infinite both}
+.redma-sports-intro.is-playing .rsi-pulses i:nth-child(2){animation-delay:.58s}
+.redma-sports-intro.is-playing .rsi-pulses i:nth-child(3){animation-delay:1.16s}
+
+.rsi-wordmark{
+  position:relative; z-index:2; margin-top:calc(var(--rsi-logo) * .155);
+  display:flex; align-items:baseline; gap:.34em;
+  font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  font-weight:900; font-size:var(--rsi-wm); line-height:1; letter-spacing:.01em;
+  white-space:nowrap; opacity:0; transform:translateY(10px);
+}
+.rsi-wm-red{color:#FF2A3A; text-shadow:0 0 20px rgba(255,42,58,.42)}
+.rsi-wm-green{color:#00E59B; text-shadow:0 0 20px rgba(0,229,155,.38)}
+.rsi-sub{
+  position:relative; z-index:2; margin-top:calc(var(--rsi-logo) * .062);
+  font-size:var(--rsi-sub); font-weight:600; line-height:1; letter-spacing:.3em;
+  padding-left:.3em; color:#BCC9DD; white-space:nowrap; opacity:0; transform:translateY(6px);
+}
+.redma-sports-intro.is-playing .rsi-wordmark{animation:rsiWordIn .42s cubic-bezier(.2,.8,.25,1) .46s both}
+.redma-sports-intro.is-playing .rsi-sub{animation:rsiSubIn .42s ease-out .66s both}
+.redma-sports-intro.is-leaving{pointer-events:none; animation:rsiOut .55s cubic-bezier(.4,0,.25,1) forwards}
+
+@keyframes rsiIn{from{opacity:0}to{opacity:1}}
+@keyframes rsiBgIn{from{opacity:0}to{opacity:1}}
+@keyframes rsiRingIn{0%{opacity:0;transform:scale(.7)}100%{opacity:.58;transform:scale(1)}}
+@keyframes rsiSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rsiPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes rsiOrbBackIn{from{opacity:0}to{opacity:.38}}
+@keyframes rsiOrbFrontIn{from{opacity:0}to{opacity:.97}}
+@keyframes rsiSpinCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rsiSpinCCW{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes rsiDepthPulse{0%{transform:scale(.6);opacity:0}18%{opacity:.85}100%{transform:scale(1.72);opacity:0}}
+@keyframes rsiFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,calc(var(--rsi-logo) * -.028),0) scale(1.016)}}
+@keyframes rsiLogoIn{0%{opacity:0;transform:scale(.72)}65%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes rsiGlowIn{0%{opacity:0;transform:scale(.78)}100%{opacity:.82;transform:scale(1)}}
+@keyframes rsiGlowPulse{from{opacity:.58}to{opacity:.86}}
+@keyframes rsiSheenVis{0%{opacity:1}92%{opacity:1}100%{opacity:0}}
+@keyframes rsiSheenSweep{0%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(410%) skewX(-14deg)}}
+@keyframes rsiScanSweep{0%{transform:translateY(-110%);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translateY(700%);opacity:0}}
+@keyframes rsiWordIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rsiSubIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rsiOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.045)}}
+
+@media (max-width:720px){
+  .redma-sports-intro{--rsi-logo:128px; --rsi-persp:620px}
+}
+@media (prefers-reduced-motion:reduce){
+  .redma-sports-intro{display:none !important}
+  .redma-sports-intro *{animation:none !important}
+}
+/* 직접 접속(/sports/)용 보정 — 허브(redmaai.com/)에서 3.0초 인트로를 본 직후엔 표시 안 함 · 첫 프레임부터 #0B111E 불투명 유지(대시보드 깜빡임 0) */
+html.rs-skip-direct-intro .redma-sports-intro{display:none !important}
+#rsDirectIntro.is-playing{animation:none; opacity:1}
+</style>
+<!-- RS_DIRECT_INTRO_STYLE_END -->
 </head>
 <body class="bg-bgBase text-ink antialiased selection:bg-stadium/20 selection:text-stadium min-h-screen flex flex-col">
+
+<!-- RS_DIRECT_INTRO_HTML_START -->
+<div class="redma-sports-intro" id="rsDirectIntro" aria-hidden="true">
+  <div class="rsi-stage">
+    <div class="rsi-rings" aria-hidden="true">
+<svg class="rsi-svg" viewBox="-800 -800 1600 1600" aria-hidden="true" focusable="false">
+  <defs>
+<linearGradient id="rsiLH" gradientUnits="userSpaceOnUse" x1="-800" y1="0" x2="800" y2="0">
+  <stop offset="0" stop-color="#FF2A3A" stop-opacity="0"/><stop offset=".3" stop-color="#FF6B78" stop-opacity=".14"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".7" stop-color="#6FF3CF" stop-opacity=".14"/><stop offset="1" stop-color="#00E59B" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="rsiLV" gradientUnits="userSpaceOnUse" x1="0" y1="-800" x2="0" y2="800">
+  <stop offset="0" stop-color="#6FF3CF" stop-opacity="0"/><stop offset=".26" stop-color="#DCE6F5" stop-opacity=".13"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".74" stop-color="#DCE6F5" stop-opacity=".13"/><stop offset="1" stop-color="#FF6B78" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="rsiLD1" gradientUnits="userSpaceOnUse" x1="-566" y1="-566" x2="566" y2="566">
+  <stop offset="0" stop-color="#FF6B78" stop-opacity="0"/><stop offset=".3" stop-color="#FF6B78" stop-opacity=".15"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".7" stop-color="#6FF3CF" stop-opacity=".15"/><stop offset="1" stop-color="#6FF3CF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="rsiLD2" gradientUnits="userSpaceOnUse" x1="566" y1="-566" x2="-566" y2="566">
+  <stop offset="0" stop-color="#6FF3CF" stop-opacity="0"/><stop offset=".3" stop-color="#6FF3CF" stop-opacity="0.15"/><stop offset=".5" stop-color="#DCE6F5" stop-opacity=".2"/><stop offset=".7" stop-color="#FF6B78" stop-opacity=".15"/><stop offset="1" stop-color="#FF6B78" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="rsiFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="800">
+  <stop offset=".62" stop-color="#ffffff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity=".2"/>
+</radialGradient>
+<mask id="rsiEdgeMask" maskUnits="userSpaceOnUse" x="-800" y="-800" width="1600" height="1600">
+  <rect x="-800" y="-800" width="1600" height="1600" fill="url(#rsiFade)"/>
+</mask>
+</defs>
+  <g mask="url(#rsiEdgeMask)">
+    <g class="rsi-xlines">
+  <line x1="-800" y1="0" x2="800" y2="0" stroke="url(#rsiLH)" stroke-width="3"/>
+  <line x1="0" y1="-800" x2="0" y2="800" stroke="url(#rsiLV)" stroke-width="3"/>
+  <line x1="-566" y1="-566" x2="566" y2="566" stroke="url(#rsiLD1)" stroke-width="3"/>
+  <line x1="566" y1="-566" x2="-566" y2="566" stroke="url(#rsiLD2)" stroke-width="3"/>
+</g>
+    <g class="rsi-thin">
+      <circle r="496" fill="none" stroke="#DCE6F5" stroke-width="3.5" stroke-opacity=".07"/>
+      <path d="M-34.6 494.8 A496 496 0 0 1 -34.6 -494.8" fill="none" stroke="#FF2A3A" stroke-width="3.8" stroke-opacity=".30"/>
+      <path d="M34.6 -494.8 A496 496 0 0 1 34.6 494.8" fill="none" stroke="#00E59B" stroke-width="3.8" stroke-opacity=".30"/>
+      <path d="M-437.9 232.9 A496 496 0 0 1 -437.9 -232.9" fill="none" stroke="#FF6B78" stroke-width="4.6" stroke-opacity=".50" stroke-linecap="round"/>
+      <path d="M437.9 -232.9 A496 496 0 0 1 437.9 232.9" fill="none" stroke="#6FF3CF" stroke-width="4.6" stroke-opacity=".50" stroke-linecap="round"/>
+      <circle r="641" fill="none" stroke="#DCE6F5" stroke-width="3.2" stroke-opacity=".08"/>
+      <path d="M-320.5 555.1 A641 641 0 0 1 -320.5 -555.1" fill="none" stroke="#FF2A3A" stroke-width="3.6" stroke-opacity=".30"/>
+      <path d="M320.5 -555.1 A641 641 0 0 1 320.5 555.1" fill="none" stroke="#00E59B" stroke-width="3.6" stroke-opacity=".30"/>
+      <path d="M-278.0 688.0 A742 742 0 0 1 -278.0 -688.0" fill="none" stroke="#FF2A3A" stroke-width="3.8" stroke-opacity=".30" stroke-linecap="round"/>
+      <path d="M278.0 -688.0 A742 742 0 0 1 278.0 688.0" fill="none" stroke="#00E59B" stroke-width="3.8" stroke-opacity=".30" stroke-linecap="round"/>
+      <circle r="361" fill="none" stroke="#DCE6F5" stroke-width="3.5" stroke-opacity=".07"/>
+      <path d="M-241.6 -268.3 A361 361 0 0 1 -0.0 -361.0" fill="none" stroke="#FF6B78" stroke-width="4.2" stroke-opacity=".46" stroke-linecap="round"/>
+      <path d="M-0.0 -361.0 A361 361 0 0 1 241.6 -268.3" fill="none" stroke="#6FF3CF" stroke-width="4.2" stroke-opacity=".46" stroke-linecap="round"/>
+      <path d="M232.0 276.5 A361 361 0 0 1 12.6 360.8" fill="none" stroke="#FF6B78" stroke-width="3.8" stroke-opacity=".32" stroke-linecap="round"/>
+      <path d="M-12.6 360.8 A361 361 0 0 1 -232.0 276.5" fill="none" stroke="#6FF3CF" stroke-width="3.8" stroke-opacity=".32" stroke-linecap="round"/>
+    </g>
+<g class="rsi-ticks">
+    <path d="M-177.0 -283.2 A334 334 0 0 1 -0.0 -334.0" fill="none" stroke="#FF6B78" stroke-width="12" stroke-opacity=".52" stroke-dasharray="1.7 6.7"/>
+    <path d="M-0.0 -334.0 A334 334 0 0 1 177.0 -283.2" fill="none" stroke="#6FF3CF" stroke-width="12" stroke-opacity=".52" stroke-dasharray="1.7 6.7"/>
+    <path d="M177.0 283.2 A334 334 0 0 1 0.0 334.0" fill="none" stroke="#FF2A3A" stroke-width="12" stroke-opacity=".34" stroke-dasharray="1.7 6.7"/>
+    <path d="M0.0 334.0 A334 334 0 0 1 -177.0 283.2" fill="none" stroke="#00E59B" stroke-width="12" stroke-opacity=".34" stroke-dasharray="1.7 6.7"/>
+    <path d="M-289.3 167.0 A334 334 0 0 1 -289.3 -167.0" fill="none" stroke="#FF2A3A" stroke-width="12" stroke-opacity=".46" stroke-dasharray="1.7 6.7"/>
+    <path d="M289.3 -167.0 A334 334 0 0 1 289.3 167.0" fill="none" stroke="#00E59B" stroke-width="12" stroke-opacity=".46" stroke-dasharray="1.7 6.7"/>
+    </g>
+    <g class="rsi-pulse">
+    <circle r="383" fill="none" stroke="#DCE6F5" stroke-width="3.2" stroke-opacity=".08"/>
+    <path d="M-373.2 86.2 A383 383 0 0 1 -373.2 -86.2" fill="none" stroke="#FF2A3A" stroke-width="14" stroke-opacity=".92" stroke-linecap="round"/>
+    <path d="M373.2 -86.2 A383 383 0 0 1 373.2 86.2" fill="none" stroke="#00E59B" stroke-width="14" stroke-opacity=".92" stroke-linecap="round"/>
+    <path d="M-284.6 256.3 A383 383 0 0 1 -362.1 124.7" fill="none" stroke="#FF2A3A" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M-362.1 -124.7 A383 383 0 0 1 -284.6 -256.3" fill="none" stroke="#FF2A3A" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M284.6 -256.3 A383 383 0 0 1 362.1 -124.7" fill="none" stroke="#00E59B" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M362.1 124.7 A383 383 0 0 1 284.6 256.3" fill="none" stroke="#00E59B" stroke-width="4.6" stroke-opacity=".55" stroke-linecap="round"/>
+    <circle cx="326.2" cy="211.9" r="7" fill="#00E59B" fill-opacity=".88"/>
+    <circle cx="326.2" cy="-211.9" r="7" fill="#00E59B" fill-opacity=".88"/>
+    <circle cx="-326.2" cy="211.9" r="7" fill="#FF2A3A" fill-opacity=".88"/>
+    <circle cx="-326.2" cy="-211.9" r="7" fill="#FF2A3A" fill-opacity=".88"/>
+    </g>
+  </g>
+</svg>
+    </div>
+    <div class="rsi-pulses" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="rsi-orb rsi-orb-back" aria-hidden="true">
+      <div class="rsi-clip rsi-clip-a-back"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-a"><div class="rsi-spin rsi-spin-a">
+          <div class="rsi-comet rsi-comet-a"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:152deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-b-back"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-b"><div class="rsi-spin rsi-spin-b">
+          <div class="rsi-comet rsi-comet-b"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:168deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-c-back"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-c"><div class="rsi-spin rsi-spin-c">
+          <div class="rsi-comet rsi-comet-c"></div>
+        </div></div>
+      </div></div></div>
+    </div>
+    <div class="rsi-logo-wrap">
+      <div class="rsi-logo-glow" aria-hidden="true"><img src="rs-logo.webp" alt="" width="256" height="256" draggable="false"></div>
+      <img class="rsi-logo" src="rs-logo.webp" alt="레드마 스포츠 RS 로고" width="256" height="256" draggable="false">
+      <div class="rsi-sheen" aria-hidden="true"><i class="rsi-sheen-bar"></i><i class="rsi-scan-line"></i></div>
+    </div>
+    <div class="rsi-orb rsi-orb-front" aria-hidden="true">
+      <div class="rsi-clip rsi-clip-a-front"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-a"><div class="rsi-spin rsi-spin-a">
+          <div class="rsi-comet rsi-comet-a"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:152deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-b-front"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-b"><div class="rsi-spin rsi-spin-b">
+          <div class="rsi-comet rsi-comet-b"></div>
+          <i class="rsi-node rsi-node-head" style="--ang:0deg"></i>
+          <i class="rsi-node" style="--ang:168deg"></i>
+        </div></div>
+      </div></div></div>
+      <div class="rsi-clip rsi-clip-c-front"><div class="rsi-persp"><div class="rsi-scene">
+        <div class="rsi-orbit rsi-orbit-c"><div class="rsi-spin rsi-spin-c">
+          <div class="rsi-comet rsi-comet-c"></div>
+        </div></div>
+      </div></div></div>
+    </div>
+  </div>
+  <div class="rsi-wordmark"><span class="rsi-wm-red">REDMA</span><span class="rsi-wm-green">SPORTS</span></div>
+  <div class="rsi-sub">AI QUANT · PROBABILITY · EV</div>
+</div>
+<!-- RS_DIRECT_INTRO_HTML_END -->
+
+<!-- RS_DIRECT_INTRO_SCRIPT_START -->
+<script id="rsDirectIntroScript">
+/* ============ 레드마 스포츠 직접 접속(/sports/) RS 3D 홀로그램 로고 인트로 · 3.0초 ============
+   - 허브 06 인트로(23f3535 · index.html #sportsIntroOverlay)와 같은 3D 홀로그램 RS 로고·CSS·타이밍 그대로 재사용
+   - 총 3000ms: 0~2450 등장·유지 → 2450~3000 페이드아웃 → 대시보드 공개. 무조건 끝까지 재생(클릭·Esc 건너뛰기 없음)
+   - 스킵: 허브 redmaai.com/ 참조(referrer) · ?skipIntro=1 · ?from=hub · prefers-reduced-motion → 즉시 대시보드
+   - 페이드아웃 후 hidden 처리(display:none)해 아래 스크롤·클릭 100% 정상
+   - bfcache: pagehide 때 타이머 정리, pageshow(persisted) 때 오버레이 정리 */
+(function(){
+  var OV = document.getElementById('rsDirectIntro');
+  if(!OV) return;
+  var FADE_AT = 2450, TOTAL_MS = 3000;
+  var tFade = null, tEnd = null, done = false;
+
+  function prefersReduced(){
+    try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch(e){ return false; }
+  }
+  function clearTimers(){
+    if(tFade){ clearTimeout(tFade); tFade = null; }
+    if(tEnd){ clearTimeout(tEnd); tEnd = null; }
+  }
+  function finish(){
+    if(done) return;
+    done = true;
+    clearTimers();
+    OV.classList.remove('is-playing', 'is-leaving');
+    OV.hidden = true;
+    OV.setAttribute('aria-hidden', 'true');
+  }
+
+  if(document.documentElement.classList.contains('rs-skip-direct-intro') || prefersReduced()){
+    finish();
+    window.addEventListener('pageshow', function(e){ if(e.persisted) finish(); });
+    return;
+  }
+
+  OV.hidden = false;
+  OV.setAttribute('aria-hidden', 'false');
+  void OV.offsetWidth;                      /* 리플로우 강제 — 첫 프레임부터 재생 */
+  OV.classList.add('is-playing');
+  tFade = setTimeout(function(){ tFade = null; OV.classList.add('is-leaving'); }, FADE_AT);
+  tEnd  = setTimeout(function(){ tEnd = null; finish(); }, TOTAL_MS);
+
+  window.addEventListener('pagehide', function(){ if(!done) clearTimers(); });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) finish(); });
+})();
+</script>
+<!-- RS_DIRECT_INTRO_SCRIPT_END -->
+
 
   <!-- ==================== 상단 글로벌 네비게이션 ==================== -->
   <header class="sticky top-0 z-40 bg-bgBase/90 backdrop-blur-xl border-b border-borderSubtle">
