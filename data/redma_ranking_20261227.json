@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20261227,
  "date_label": "2026년 12월 27일 (일)",
- "generated_at_kst": "2026-12-27 17:02:38",
- "updated_label": "17:02 KST",
- "result_fetched_at_kst": "2026-12-27 17:02:23",
+ "generated_at_kst": "2026-12-27 17:07:43",
+ "updated_label": "17:07 KST",
+ "result_fetched_at_kst": "2026-12-27 17:07:28",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2026-12-27 08:56 수집",
  "summary": {
@@ -2040,7 +2040,7 @@
      "chul_no": 10,
      "hr_name": "오픈스카이",
      "jk_name": "이현종",
-     "rc_time": 0.0,
+     "rc_time": 72.9,
      "win_odds": 18.7
     },
     {
@@ -2048,7 +2048,7 @@
      "chul_no": 4,
      "hr_name": "클러치위너",
      "jk_name": "서승운",
-     "rc_time": 0.0,
+     "rc_time": 73.4,
      "win_odds": 2.1
     },
     {
@@ -2056,7 +2056,7 @@
      "chul_no": 8,
      "hr_name": "트윈레인보우",
      "jk_name": "진겸",
-     "rc_time": 0.0,
+     "rc_time": 73.5,
      "win_odds": 8.5
     }
    ],
