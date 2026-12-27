@@ -342,6 +342,11 @@
   .reveal-fallback:hover { background: #1A2233; }
   .reveal-fallback:active { transform: translateX(-50%) translateY(1px); }
   .reveal-fallback:focus-visible { outline: 2.5px solid #F3C677; outline-offset: 2px; }
+  /* 자동 재생이 브라우저 정책으로 막혔을 때만 1.5초 뒤 나타나는 탭 재생 버튼 */
+  .yt-tap-fallback { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 9; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 16px); padding: 9px 18px; border-radius: 999px; background: rgba(9,13,20,.94); border: 1.5px solid #D9A441; color: #F3C677; font-family: inherit; font-size: 13.5px; font-weight: 900; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .yt-tap-fallback:hover { background: #1A2233; }
+  .yt-tap-fallback:active { transform: translateX(-50%) translateY(1px); }
+  .yt-tap-fallback:focus-visible { outline: 2.5px solid #F3C677; outline-offset: 2px; }
 
   /* 선택 확정 확인 모달 */
   .cf-card { width: min(420px, 100%); text-align: center; padding: 20px 18px 16px; }
@@ -857,6 +862,7 @@
     .video-mask { height: 40px; font-size: 12px; padding: 0 10px; }
     .auto-note { font-size: 11px; padding: 4px 10px; bottom: 8px; }
     .reveal-fallback { font-size: 12px; padding: 7px 13px; bottom: 8px; }
+    .yt-tap-fallback { font-size: 12px; padding: 7px 14px; bottom: 8px; }
   }
   @media (max-width: 420px) {
     .brand-logo { font-size: 15px; }
@@ -944,6 +950,7 @@
         </div>
         <div class="auto-note" id="autoRevealNote" hidden><span aria-hidden="true">🏁</span> 영상이 끝나면 결과가 자동 공개돼요!</div>
         <button type="button" class="reveal-fallback" id="revealFallbackBtn" hidden>🏁 영상 끝났어요 · 결과 보기</button>
+        <button type="button" class="yt-tap-fallback" id="ytTapFallback" hidden aria-label="영상 재생 — 자동 재생이 막혔을 때 한 번 눌러 재생">▶ 영상 재생</button>
       </div>
       <div class="video-credit">
         <span class="vc-dot" aria-hidden="true"></span>
@@ -1423,6 +1430,7 @@
      영상 (포스터 → 클릭 시 iframe 생성, 재생 상태 감지)
   ============================================================ */
   let ytFrame = null, ytListenTimer = 0, ytFallbackTimer = 0, ytRevealTimer = 0, ytListened = false;
+  let ytTapTimer = 0, ytStartAt = 0;
   let ytPlayMs = 0, ytClock = 0, ytDuration = 0, ytCurTime = 0;
   const YT_FALLBACK_SEC = 90; // 영상 종료 이벤트가 오지 않을 때만 나타나는 폴백 기준(시청 누적 초)
 
@@ -1438,6 +1446,22 @@
     if (on && !pickLocked()) return; // 영상을 보기 전(확정 전)에는 절대 보이지 않는다
     el.hidden = !on;
   }
+  function hideTapFallback() { const el = $('#ytTapFallback'); if (el) el.hidden = true; }
+  function maybeShowTapFallback(force) {
+    const el = $('#ytTapFallback'); if (!el) return;
+    if (!ytFrame || !pickLocked() || state.ytState === 1 || state.ytState === 3 || state.playing) { el.hidden = true; return; }
+    if (!$('#videoError').hidden || !$('#videoEnd').hidden) { el.hidden = true; return; }
+    if (!force && Date.now() - ytStartAt < 1500) return;
+    el.hidden = false;
+    showAutoNote(false);
+  }
+  /* 자동 재생이 브라우저 정책으로 막혔을 때만 1.5초 뒤 '▶ 영상 재생' 버튼을 띄운다 */
+  function armTapFallback() {
+    clearTimeout(ytTapTimer);
+    ytStartAt = Date.now();
+    hideTapFallback();
+    ytTapTimer = setTimeout(() => { maybeShowTapFallback(true); }, 1500);
+  }
   function stopYtClock() { if (ytClock) { clearInterval(ytClock); ytClock = 0; } }
   function ytTickOnce() {
     if (!ytFrame || !state.playing) return;
@@ -1451,7 +1475,8 @@
     ytClock = setInterval(() => { if (!state.playing || !ytFrame) return; ytPlayMs += 250; ytTickOnce(); }, 250);
   }
   function clearYt() {
-    clearInterval(ytListenTimer); clearTimeout(ytFallbackTimer); clearTimeout(ytRevealTimer);
+    clearInterval(ytListenTimer); clearTimeout(ytFallbackTimer); clearTimeout(ytRevealTimer); clearTimeout(ytTapTimer);
+    ytTapTimer = 0; ytStartAt = 0; hideTapFallback();
     stopYtClock(); ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
     if (ytFrame) { try { ytFrame.remove(); } catch (e) {} }
     ytFrame = null; state.ytState = -1; state.playing = false; ytListened = false;
@@ -1477,6 +1502,7 @@
   }
   function resetVideoUI() {
     const poster = $('#videoPoster');
+    clearTimeout(ytTapTimer); hideTapFallback();
     poster.hidden = false;
     $('#vpState').textContent = '';
     $('#videoEnd').hidden = true;
@@ -1506,24 +1532,29 @@
     if (err) err.hidden = false;
     $('#vpState').textContent = '';
     state.playing = false;
+    clearTimeout(ytTapTimer); hideTapFallback();
     stopYtClock(); showAutoNote(false); showRevealFallback(false);
   }
   function startVideo() {
     if (videoLocked()) { nudgeToPicker(); return; }
     const r = cur();
+    // 확정 클릭과 같은 사용자 제스처 안에서 포스터·잠금 레이어를 즉시 걷는다
+    const layer = $('#vpLockLayer'); if (layer) layer.hidden = true;
+    revealVideo();
     // 이미 플레이어가 만들어져 있으면 죽은 버튼이 되지 않게 다시 보여 주고 재생을 요청한다
     if (ytFrame) {
-      revealVideo();
       $('#videoEnd').hidden = true;
       $('#videoError').hidden = true;
       ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
       showRevealFallback(false); showAutoNote(true);
+      armTapFallback();
+      if (state.ytState === 0) ytCmd('seekTo', [0, true]);
       ytCmd('playVideo');
       return;
     }
     const validOrigin = /^https?:\/\//.test(location.origin || '');
     const origin = validOrigin ? encodeURIComponent(location.origin) : '';
-    const src = 'https://www.youtube.com/embed/' + r.video + '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&autoplay=1' + (origin ? '&origin=' + origin : '');
+    const src = 'https://www.youtube.com/embed/' + r.video + '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&autoplay=1&mute=0' + (origin ? '&origin=' + origin : '');
     const f = document.createElement('iframe');
     f.id = 'ytFrame';
     f.title = '공식 경주 영상 (ROUND ' + (state.ri + 1) + ')';
@@ -1535,11 +1566,13 @@
     $('#videoFrame').insertBefore(f, $('#videoPoster'));
     ytFrame = f;
     ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
+    state.ytState = -1; state.playing = false;
     showRevealFallback(false); showAutoNote(true);
     $('#videoEnd').hidden = true;
     $('#videoError').hidden = true;
     $('#vpState').textContent = '영상 연결 중… 잠시만 기다려 주세요';
-    // 자동 재생이 막혀도 포스터를 걷어 유튜브 플레이어의 자체 재생 버튼을 바로 보여 준다
+    armTapFallback();
+    // 자동 재생이 막혀도 포스터는 이미 걷혔고, 1.5초 안에 재생 상태가 안 되면 탭 재생 버튼이 뜬다
     clearTimeout(ytRevealTimer);
     ytRevealTimer = setTimeout(() => { if (ytFrame === f) revealVideo(); }, 1200);
     // listening 메시지를 몇 번 보내 onReady/onStateChange 를 받는다
@@ -1573,6 +1606,7 @@
       state.ytState = s;
       if (s === 1 || s === 3) { // playing / buffering
         state.playing = s === 1;
+        clearTimeout(ytTapTimer); hideTapFallback();
         revealVideo();
         $('#videoEnd').hidden = true;
         $('#vpState').textContent = '';
@@ -1581,6 +1615,7 @@
         if (s === 1) startYtClock(); else stopYtClock();
       } else if (s === 0) { // ended → 결과·포인트 자동 공개
         state.playing = false;
+        clearTimeout(ytTapTimer); hideTapFallback();
         stopYtClock(); ytPlayMs = 0;
         showAutoNote(false); showRevealFallback(false);
         $('#videoEnd').hidden = false;
@@ -1588,6 +1623,7 @@
       } else {
         state.playing = false;
         stopYtClock();
+        maybeShowTapFallback(false);
       }
       return;
     }
@@ -1623,13 +1659,21 @@
   $('#playBtn').addEventListener('click', () => { if (videoLocked()) { nudgeToPicker(); return; } SFX.click(); startVideo(); });
   const lockLayerEl = $('#vpLockLayer');
   if (lockLayerEl) lockLayerEl.addEventListener('click', () => { if (videoLocked()) nudgeToPicker(); });
+  const ytTapBtn = $('#ytTapFallback');
+  if (ytTapBtn) ytTapBtn.addEventListener('click', () => {
+    SFX.click();
+    hideTapFallback();
+    if (!ytFrame) { startVideo(); return; }
+    armTapFallback();
+    ytCmd('playVideo');
+  });
   $('#replayBtn').addEventListener('click', () => {
     SFX.click();
     $('#videoEnd').hidden = true;
     $('#videoError').hidden = true;
     ytPlayMs = 0; ytDuration = 0; ytCurTime = 0;
     showRevealFallback(false); showAutoNote(true);
-    if (ytFrame) { revealVideo(); ytCmd('seekTo', [0, true]); ytCmd('playVideo'); }
+    if (ytFrame) { revealVideo(); armTapFallback(); ytCmd('seekTo', [0, true]); ytCmd('playVideo'); }
     else startVideo();
   });
   $('#ytRetryBtn').addEventListener('click', () => {
@@ -1886,7 +1930,16 @@
     closeConfirmModal();
     SFX.slot();
     renderRoundTabs(); renderAiPanel(); renderSlots(); renderVideoLock();
-    toast('✅ 확정 완료! 영상을 끝까지 보면 결과가 자동 공개돼요');
+    toast('✅ 확정 완료! 영상이 자동 재생돼요');
+    // 확정 클릭과 같은 제스처 안에서 즉시 영상 iframe 을 붙이고 자동 재생한다 (포스터·잠금 레이어 바로 걷음)
+    startVideo();
+    try {
+      const vf = $('#videoFrame');
+      if (vf && !isWidePC()) {
+        const rc = vf.getBoundingClientRect();
+        if (rc.top < 0 || rc.bottom > (window.innerHeight || 0)) vf.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (e) {}
   }
   $('#confirmPickBtn').addEventListener('click', openConfirmModal);
   $('#cfOkBtn').addEventListener('click', () => { SFX.click(); confirmPickNow(); });
@@ -2246,7 +2299,9 @@
       ytTickOnce();
     },
     videoUI: () => ({ ytState: state.ytState, playing: state.playing, playMs: ytPlayMs, duration: ytDuration, curTime: ytCurTime,
-      autoNote: !$('#autoRevealNote').hidden, fallback: !$('#revealFallbackBtn').hidden, videoEnd: !$('#videoEnd').hidden }),
+      autoNote: !$('#autoRevealNote').hidden, fallback: !$('#revealFallbackBtn').hidden, videoEnd: !$('#videoEnd').hidden,
+      posterHidden: $('#videoPoster').hidden, lockHidden: $('#vpLockLayer').hidden, hasFrame: !!ytFrame,
+      frameSrc: ytFrame ? ytFrame.src : '', tapFallback: !$('#ytTapFallback').hidden }),
   };
 })();
 </script>
