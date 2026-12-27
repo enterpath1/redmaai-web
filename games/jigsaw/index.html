@@ -108,7 +108,7 @@
   .bl-short { display: none; }
   .brand { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; }
   .brand-logo { font-size: 24px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
-  .brand-logo .bm-ico { font-size: 22px; line-height: 1; }
+  .brand-logo .bm-ico { width: 32px; height: 32px; flex: 0 0 auto; object-fit: contain; display: block; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .30)); }
   .brand-logo .bg-a { color: var(--accent); }
   .brand-logo .bg-b { color: var(--crimson-ink); }
   .brand-tag {
@@ -450,7 +450,7 @@
     .back-btn .bl-short { display: inline; }
     .brand { justify-content: flex-start; padding-right: 4px; }
     .brand-logo { font-size: 18px; gap: 5px; }
-    .brand-logo .bm-ico { font-size: 17px; }
+    .brand-logo .bm-ico { width: 28px; height: 28px; }
     .brand-tag { display: none; }
     .tb-right { gap: 5px; }
     .tool-btn { width: 42px; height: 42px; padding: 0; justify-content: center; border-radius: 11px; font-size: 17px; }
@@ -500,7 +500,7 @@
   <header class="topbar">
     <a class="back-btn" id="backBtn" href="#" aria-label="레드겜 목록으로 돌아가기">← <span class="bl-full">레드겜 목록</span><span class="bl-short">목록</span></a>
     <div class="brand">
-      <div class="brand-logo"><span class="bm-ico" aria-hidden="true">🧩</span><span><span class="bg-a">경마</span> <span class="bg-b">질주조각</span></span></div>
+      <div class="brand-logo"><img class="bm-ico rg-emblem" src="../../assets/redgame-logos/05-jigsaw.webp" alt="" width="512" height="512"><span><span class="bg-a">경마</span> <span class="bg-b">질주조각</span></span></div>
       <span class="brand-tag">GAME 05 · 직소 퍼즐</span>
     </div>
     <div class="tb-right">

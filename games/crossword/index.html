@@ -146,6 +146,7 @@
   }
   .back-btn:focus-visible, .icon-btn:focus-visible, .nav-btn:focus-visible, .diff-btn:focus-visible, .cat-tab:focus-visible, .k-btn:focus-visible, .mini-btn:focus-visible, .res-btn:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
   .brand { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; justify-content: center; }
+  .brand-emblem { width: 32px; height: 32px; flex: 0 0 auto; object-fit: contain; display: block; filter: drop-shadow(0 2px 4px rgba(15, 23, 42, .20)); }
   .brand-logo { font-family: 'Pretendard Variable','Pretendard',sans-serif; font-size: 20px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.1; white-space: nowrap; }
   .brand-logo .accent-word { color: var(--accent); }
   .brand-logo .main-word { color: var(--ink); }
@@ -363,6 +364,7 @@
   /* 아주 작은 화면 보정 */
   @media (max-width: 350px) {
     .brand-logo { font-size: 18px; }
+    .brand-emblem { width: 28px; height: 28px; }
     .diff-btn { font-size: 13px; }
     .diff-btn .diff-pt { font-size: 12.5px; }
     .cat-tab { font-size: 12.5px; }
@@ -395,7 +397,7 @@
   <header class="topbar">
     <div class="tb-main">
       <button type="button" class="back-btn" id="backBtn" aria-label="레드겜 목록으로 돌아가기">← 레드겜 목록</button>
-      <div class="brand"><div class="brand-logo"><span class="accent-word">경마</span> <span class="main-word">낱말퍼즐</span></div></div>
+      <div class="brand"><img class="brand-emblem rg-emblem" src="../../assets/redgame-logos/02-crossword.webp" alt="" width="512" height="512"><div class="brand-logo"><span class="accent-word">경마</span> <span class="main-word">낱말퍼즐</span></div></div>
       <button type="button" class="icon-btn snd-btn" id="soundBtn" aria-pressed="true" aria-label="효과음 끄기" title="효과음 켜기·끄기"><span id="soundIco">🔊</span><span class="snd-label" id="soundTxt">소리 ON</span></button>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="다크·라이트 모드 전환" title="다크·라이트 모드 전환">🌙</button>
     </div>

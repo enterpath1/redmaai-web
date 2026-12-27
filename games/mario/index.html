@@ -117,7 +117,8 @@
   }
   .back-btn:hover { background: var(--card-2); }
   .brand { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; }
-  .brand-mark { width: 26px; height: 26px; flex: 0 0 auto; display: block; color: var(--accent); }
+  .brand-mark { width: 34px; height: 34px; flex: 0 0 auto; display: block; object-fit: contain; }
+  .brand-mark.rg-emblem { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .30)); }
   .brand-mark svg { width: 100%; height: 100%; display: block; }
   .brand-logo { font-size: 24px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; display: flex; align-items: center; }
   .brand-logo .red { color: var(--red-b); }
@@ -388,7 +389,7 @@
     .topbar { gap: 6px; padding-bottom: 8px; }
     .back-btn { padding: 0 10px; font-size: 13.5px; height: 42px; }
     .brand { gap: 5px; }
-    .brand-mark { width: 21px; height: 21px; }
+    .brand-mark { width: 28px; height: 28px; }
     .brand-logo { font-size: 17.5px; }
     .brand-tag { display: none; }
     .tool-btn { padding: 0 9px; font-size: 13px; height: 42px; }
@@ -486,10 +487,8 @@
   <header class="topbar">
     <a class="back-btn" id="backBtn" href="../../index.html#redgame" aria-label="레드겜 목록으로 돌아가기">← 레드겜 목록</a>
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><path d="M9.4 27.6c-4.2-5.6-4.2-13.4 1.1-18.4 3.1-3 8-3 11.1 0 5.3 5 5.3 12.8 1.1 18.4" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <div class="brand-logo"><span class="red">🏇 레드</span><span class="rest">마리오</span></div>
+      <img class="brand-mark rg-emblem" src="../../assets/redgame-logos/04-mario.webp" alt="" width="512" height="512">
+      <div class="brand-logo"><span class="red">레드</span><span class="rest">마리오</span></div>
       <span class="brand-tag">GAME 04 · 질주 액션</span>
     </div>
     <div class="tb-right">

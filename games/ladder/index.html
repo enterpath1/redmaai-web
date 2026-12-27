@@ -108,7 +108,8 @@
   }
   .back-btn:hover { background: var(--card-2); }
   .brand { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; }
-  .brand-mark { width: 21px; height: 25px; flex: 0 0 auto; display: block; }
+  .brand-mark { width: 32px; height: 32px; flex: 0 0 auto; display: block; object-fit: contain; }
+  .brand-mark.rg-emblem { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .30)); }
   .brand-logo { font-size: 25px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
   .brand-logo .redma { color: var(--red-b); }
   .brand-logo .ladder { color: var(--ink); }
@@ -415,7 +416,7 @@
     .topbar { padding: 2px 0 5px; gap: 6px; flex: 0 0 auto; }
     .back-btn { height: 40px; padding: 0 9px; font-size: 13px; }
     .brand { justify-content: center; gap: 4px; }
-    .brand-mark { width: 16px; height: 19px; }
+    .brand-mark { width: 26px; height: 26px; }
     .brand-logo { font-size: 16.5px; gap: 4px; }
     .brand-tag { display: none; }
     .tb-right { gap: 5px; }
@@ -618,7 +619,7 @@
   <header class="topbar">
     <a class="back-btn" id="backBtn" href="../../index.html#redgame" aria-label="레드겜 목록으로 돌아가기">← 레드겜 목록</a>
     <div class="brand">
-      <div class="brand-logo"><svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 3v22M18 3v22" stroke="#E2A33C" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M6 8.5h12M6 14.5h12M6 20.5h12" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg><span><span class="redma">레드마</span> <span class="ladder">사다리</span></span></div>
+      <div class="brand-logo"><img class="brand-mark rg-emblem" src="../../assets/redgame-logos/03-ladder.webp" alt="" width="512" height="512"><span><span class="redma">레드마</span> <span class="ladder">사다리</span></span></div>
       <span class="brand-tag">초급1 · 중급2 · 고급3 · 프로4</span>
     </div>
     <div class="tb-right">
