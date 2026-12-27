@@ -5648,7 +5648,15 @@ body.sk-lock{overflow:hidden}
 .rgh-rank-live { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: var(--gold-2); font-size: 10.5px; font-weight: 900; letter-spacing: .07em; }
 [data-theme="light"] .rgh-rank-live { color: #92400E; }
 .rgh-rank-live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(245, 185, 66, .15); }
-.rgh-rank-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* 아래→위 롤링 슬롯: 한 줄 높이(18px)만 보이고 나가는 줄은 위로, 들어오는 줄은 아래에서 올라온다 */
+.rgh-rank-slot { position: relative; display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; height: 18px; line-height: 18px; overflow: hidden; }
+.rgh-rank-text { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; transform: translateY(0); transition: transform .42s cubic-bezier(.22,.8,.22,1); }
+.rgh-rank-text.is-enter { transform: translateY(100%); }
+.rgh-rank-text.is-leave { transform: translateY(-100%); }
+.rgh-rank-text.rgh-rank-ghost { position: absolute; left: 0; top: 0; width: 100%; }
+.rgh-rank-text.no-move { transition: none !important; }
+.rgh-rank-text.rgh-rank-measure { position: absolute; left: 0; top: 0; width: max-content; height: auto; overflow: visible; text-overflow: clip; visibility: hidden; pointer-events: none; transition: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .rgh-rank-text { transition: none !important; } }
 .rgh-rank-arrow { flex: 0 0 auto; font-size: 18px; line-height: 1; opacity: .6; }
 
 /* 모바일·태블릿(≤900px): 헤더 바 안에서 깔끔하게 3줄 스택 */
@@ -7036,7 +7044,10 @@ body.sk-lock{overflow:hidden}
           </div>
           <button type="button" class="rgh-rank-chip" id="rgRankChip" title="오늘의 레드겜 TOP 10 보기">
             <span class="rgh-rank-live" aria-hidden="true">LIVE</span>
-            <span class="rgh-rank-text" id="rgRankChipText">👑 오늘의 1위에 도전해 보세요!</span>
+            <span class="rgh-rank-slot" id="rgRankSlot">
+              <span class="rgh-rank-text" id="rgRankChipText">👑 오늘의 1위에 도전해 보세요!</span>
+              <span class="rgh-rank-text rgh-rank-measure" id="rgRankChipMeasure" aria-hidden="true"></span>
+            </span>
             <span class="rgh-rank-arrow" aria-hidden="true">›</span>
           </button>
           <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span>4개 오픈 · 2개 준비중</span>
@@ -26416,9 +26427,11 @@ function opsOnOpen(){
 /* ===== 🏆 레드겜 실시간 랭킹 — 헤더 롤링 칩 · TOP 10 모달 · Supabase DB ===== */
 (function () {
   var GAME_KEYS = ['blind-race', 'crossword', 'ladder', 'mario'];
-  var POLL_MS = 60000, ROTATE_MS = 4000;
+  var POLL_MS = 60000, ROTATE_MS = 3000, SLIDE_MS = 420;
   var chip = document.getElementById('rgRankChip');
   var chipText = document.getElementById('rgRankChipText');
+  var slot = document.getElementById('rgRankSlot') || (chipText && chipText.parentNode);
+  var measure = document.getElementById('rgRankChipMeasure');
   var modal = document.getElementById('rgRankModal');
   var bodyEl = document.getElementById('rgRankBody');
   var footEl = document.getElementById('rgRankFoot');
@@ -26433,6 +26446,11 @@ function opsOnOpen(){
     overallSeq: 0,
     rotateIndex: 0,
     rotateTimer: null,
+    top: [],
+    currentText: chipText.textContent,
+    hovered: false,
+    slideTimer: null,
+    slideDone: null,
     activeTab: 'all',
     cache: {},
     modalOpen: false,
@@ -26470,29 +26488,104 @@ function opsOnOpen(){
     for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i].is_me === true) return rows[i];
     return null;
   }
-  function applyChip(row) {
-    if (!row) { chipText.textContent = '👑 오늘의 1위에 도전해 보세요!'; return; }
+  function chipLabel(row) {
+    if (!row) return '👑 오늘의 1위에 도전해 보세요!';
     var pts = num(row.total_points).toLocaleString('ko-KR');
-    chipText.textContent = '👑 오늘 ' + num(row.rank) + '위\u00A0 ' + String(row.display_name || '회원***') + ' · +' + pts + 'P';
+    return '👑 오늘 ' + num(row.rank) + '위\u00A0 ' + String(row.display_name || '회원***') + ' · +' + pts + 'P';
+  }
+  /* 슬롯 폭을 1~3위 문구 중 가장 긴 줄에 맞춰 고정 — 롤링 중 LIVE·화살표가 흔들리지 않는다 */
+  function sizeSlot(top) {
+    if (!slot) return;
+    if (!measure || !top || !top.length) { slot.style.width = ''; return; }
+    var maxW = 0;
+    for (var i = 0; i < top.length; i++) {
+      measure.textContent = chipLabel(top[i]);
+      var w = measure.getBoundingClientRect().width || 0;
+      if (w > maxW) maxW = w;
+    }
+    measure.textContent = '';
+    slot.style.width = maxW > 0 ? (Math.ceil(maxW) + 1) + 'px' : '';
+  }
+  function prefersReducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  /* 슬라이드 중간에 끊겨야 할 때 즉시 현재 목표 문구로 확정 */
+  function finishSlide() {
+    var fn = state.slideDone;
+    state.slideDone = null;
+    if (state.slideTimer) { clearTimeout(state.slideTimer); state.slideTimer = null; }
+    if (typeof fn === 'function') fn();
+  }
+  /* 문구 교체 — animate=true 이면 아래→위 롤링(나가는 줄 0→-100%, 들어오는 줄 100%→0) */
+  function setChipText(text, animate) {
+    if (text === state.currentText) return;
+    if (state.slideTimer) finishSlide();
+    if (!animate || prefersReducedMotion() || !slot) {
+      chipText.textContent = text;
+      state.currentText = text;
+      return;
+    }
+    var outgoing = document.createElement('span');
+    outgoing.className = 'rgh-rank-text rgh-rank-ghost';
+    outgoing.textContent = state.currentText;
+    outgoing.setAttribute('aria-hidden', 'true');
+    slot.appendChild(outgoing);
+    void outgoing.offsetHeight;
+    outgoing.classList.add('is-leave');
+
+    chipText.classList.add('no-move', 'is-enter');
+    chipText.textContent = text;
+    void chipText.offsetHeight;
+    chipText.classList.remove('no-move', 'is-enter');
+    state.currentText = text;
+
+    var complete = function () {
+      if (state.slideDone !== complete) return;
+      state.slideDone = null;
+      if (state.slideTimer) { clearTimeout(state.slideTimer); state.slideTimer = null; }
+      if (outgoing.parentNode) outgoing.parentNode.removeChild(outgoing);
+      chipText.classList.add('no-move');
+      chipText.classList.remove('is-enter');
+      void chipText.offsetHeight;
+      chipText.classList.remove('no-move');
+    };
+    state.slideDone = complete;
+    state.slideTimer = setTimeout(complete, SLIDE_MS + 90);
+    chipText.addEventListener('transitionend', function onEnd(e) {
+      if (e.target !== chipText || e.propertyName !== 'transform') return;
+      chipText.removeEventListener('transitionend', onEnd);
+      complete();
+    });
+  }
+  function applyChip(row, animate) {
+    setChipText(chipLabel(row), animate === true);
   }
   function stopRotate() { if (state.rotateTimer) { clearInterval(state.rotateTimer); state.rotateTimer = null; } }
   function startRotate(top) {
     stopRotate();
-    if (!top || top.length <= 1) return;
+    state.top = top || [];
+    if (state.top.length <= 1) return;
     state.rotateTimer = setInterval(function () {
-      if (document.visibilityState === 'hidden') return;
-      state.rotateIndex = (state.rotateIndex + 1) % top.length;
-      applyChip(top[state.rotateIndex]);
+      if (document.visibilityState === 'hidden' || state.hovered) return;
+      state.rotateIndex = (state.rotateIndex + 1) % state.top.length;
+      applyChip(state.top[state.rotateIndex], true);
     }, ROTATE_MS);
   }
   function renderChip() {
     var top = state.overall.filter(function (r) { return num(r.rank) >= 1 && num(r.rank) <= 3; })
                          .sort(function (a, b) { return num(a.rank) - num(b.rank); });
-    if (!top.length) { stopRotate(); state.overallSig = ''; applyChip(null); return; }
+    state.top = top;
+    sizeSlot(top);
+    if (!top.length) { stopRotate(); state.overallSig = ''; applyChip(null, false); return; }
     var sig = top.map(function (r) { return [r.rank, r.display_name, r.total_points].join('|'); }).join('~');
-    if (sig !== state.overallSig) { state.overallSig = sig; state.rotateIndex = 0; startRotate(top); }
+    if (sig !== state.overallSig) {
+      state.overallSig = sig; state.rotateIndex = 0;
+      startRotate(top);
+      applyChip(top[0], false);
+      return;
+    }
     if (state.rotateIndex >= top.length) state.rotateIndex = 0;
-    applyChip(top[state.rotateIndex]);
+    applyChip(top[state.rotateIndex], false);
   }
   function refreshOverall(force) {
     var now = Date.now();
@@ -26640,6 +26733,12 @@ function opsOnOpen(){
       .catch(function () { /* 게임 플레이는 계속 */ });
   };
 
+  /* 마우스를 올리고 있는 동안은 롤링을 멈춰 클릭이 편하게. 벗어나면 그때부터 3초 다시 */
+  chip.addEventListener('mouseenter', function () { state.hovered = true; stopRotate(); });
+  chip.addEventListener('mouseleave', function () {
+    state.hovered = false;
+    if (state.top && state.top.length > 1) startRotate(state.top);
+  });
   chip.addEventListener('click', openRanking);
   if (closeBtn) closeBtn.addEventListener('click', closeRanking);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeRanking(); });
