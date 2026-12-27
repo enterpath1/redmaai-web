@@ -7836,9 +7836,12 @@ body.sk-lock{overflow:hidden}
         <button type="button" class="side-sub-btn" data-atab="4" onclick="switchAdminTab(4)">📰 보드판·공지</button>
         <button type="button" class="side-sub-btn" data-atab="5" onclick="switchAdminTab(5)">💬 레드마 라운지·신고</button>
       </div>
-      <button class="side-btn active" data-atab="1" onclick="switchAdminTab(1)"><span class="num">02</span>🎯 픽 관리</button>
-      <button class="side-btn" data-atab="2" onclick="switchAdminTab(2)"><span class="num">03</span>🏆 매니저·전문위원</button>
-      <button class="side-btn" data-atab="3" onclick="switchAdminTab(3)"><span class="num">04</span>👥 회원·구독</button>
+      <button class="side-btn" id="svcTreeBtn" data-atab-group="svc" onclick="adminSvcBtnClick()" aria-controls="svcSubNav" aria-expanded="false"><span class="num">💼</span>서비스 관리<span class="ai-tree-chev" id="svcTreeChev" aria-hidden="true">▸</span></button>
+      <div class="ai-sub ai-sub-tree" id="svcSubNav" role="group" aria-label="서비스 관리 하위 메뉴" hidden>
+        <button type="button" class="side-sub-btn" data-atab="1" onclick="switchAdminTab(1)">🎯 픽 관리</button>
+        <button type="button" class="side-sub-btn" data-atab="2" onclick="switchAdminTab(2)">🏆 매니저·전문위원</button>
+        <button type="button" class="side-sub-btn" data-atab="3" onclick="switchAdminTab(3)">👥 회원·구독</button>
+      </div>
       <button class="side-btn" data-atab="6" onclick="switchAdminTab(6)"><span class="num">07</span>📞 전화 픽 (T-8)</button>
       <button class="side-btn" data-atab="12" onclick="adminJraBtnClick()" aria-controls="jraSubNav" aria-expanded="false"><span class="num">08</span>🇯🇵 JRA 경주 관리<span class="ai-tree-chev" id="jraTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="jraSubNav" role="group" aria-label="JRA 경주 관리 하위 메뉴" hidden>
@@ -7883,6 +7886,11 @@ body.sk-lock{overflow:hidden}
       <button type="button" class="side-sub-btn side-sub-chip" data-atab="10" onclick="switchAdminTab(10)">📡 고객 레이더</button>
       <button type="button" class="side-sub-btn side-sub-chip" data-atab="7" onclick="switchAdminTab(7)">📘 사용 설명서</button>
       <button type="button" class="side-sub-btn side-sub-chip" data-atab="8" onclick="switchAdminTab(8)">🔑 아이디 개설하기</button>
+    </div>
+    <div class="ai-sub ai-sub-chips" id="svcSubChips" role="group" aria-label="서비스 관리 하위 메뉴" hidden>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="1" onclick="switchAdminTab(1)">🎯 픽 관리</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="2" onclick="switchAdminTab(2)">🏆 매니저·전문위원</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="3" onclick="switchAdminTab(3)">👥 회원·구독</button>
     </div>
     <div class="side-foot">
       <div class="side-note"><b>실시간 저장</b>모든 수정 사항은 Supabase DB(redma_*)에 즉시 저장되어 웹 화면에 반영됩니다. 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>
@@ -10584,6 +10592,29 @@ function adminInfoBtnClick(){
   }
   switchAdminTab(4);
 }
+/* 💼 서비스 관리 버튼: 다른 탭에서 누르면 탭 1(픽 관리) 열기 + 트리 펼침, 이미 탭 1/2/3이면 트리 접기/펴기 */
+function svcTabOn(){
+  var sec = document.querySelector('#adminView .atab.active');
+  if(!sec || !($('#adminView') && !$('#adminView').hidden)) return false;
+  var id = sec.id || '';
+  return id === 'atab-1' || id === 'atab-2' || id === 'atab-3';
+}
+function setSvcTreeOpen(open){
+  var tree = document.getElementById('svcSubNav');
+  var btn = document.getElementById('svcTreeBtn');
+  var chev = document.getElementById('svcTreeChev');
+  if(tree) tree.hidden = !open;
+  if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(chev) chev.textContent = open ? '▾' : '▸';
+  return open;
+}
+function adminSvcBtnClick(){
+  if(svcTabOn()){
+    var tree = document.getElementById('svcSubNav');
+    if(tree){ setSvcTreeOpen(!!tree.hidden); return; }
+  }
+  switchAdminTab(1);
+}
 function openAdmin(tab){
   tab = Math.min(12, Math.max(1, Number(tab) || 1));
   if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
@@ -10657,6 +10688,18 @@ function switchAdminTab(n, skipAutoLoad){
   var _infoChips = document.getElementById('infoSubChips');
   if(_infoChips) _infoChips.hidden = !_infoOn;
   setInfoTreeOpen(_infoOn);
+  /* 💼 서비스 관리 좌측 트리 — 1 픽 관리 · 2 매니저·전문위원 · 3 회원·구독 (탭 1/2/3일 때만 펼치고, 다른 탭으로 가면 접는다) */
+  var _svcOn = (n === 1 || n === 2 || n === 3);
+  var _svcBtn = document.getElementById('svcTreeBtn');
+  if(_svcBtn) _svcBtn.classList.toggle('active', _svcOn);
+  Array.prototype.forEach.call(document.querySelectorAll('#svcSubNav .side-sub-btn[data-atab], #svcSubChips .side-sub-btn[data-atab]'), function(b){
+    var on = _svcOn && Number(b.getAttribute('data-atab')) === n;
+    b.classList.toggle('active', on);
+    if(on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  var _svcChips = document.getElementById('svcSubChips');
+  if(_svcChips) _svcChips.hidden = !_svcOn;
+  setSvcTreeOpen(_svcOn);
   try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : (n === 12 ? jraAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n)))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
