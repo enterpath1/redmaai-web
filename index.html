@@ -6767,6 +6767,12 @@ body.sk-lock{overflow:hidden}
         </div>
         <div class="sec-meta">4경주 기준</div>
       </div>
+<!-- REDMA_MOB_BAR_START -->
+      <div class="mobar rdm-bar" id="redmaMobBar" role="group" aria-label="경주 목록 전환">
+        <button type="button" class="mobar-btn is-on" id="redmaMobRemain" aria-pressed="true" onclick="redmaMobList('remain', event)">◀ 핵심·남은 경주</button>
+        <button type="button" class="mobar-btn" id="redmaMobAll" aria-pressed="false" onclick="redmaMobList('all', event)">전체 경주 ▶</button>
+      </div>
+<!-- REDMA_MOB_BAR_END -->
 
       <div class="race-grid" id="raceGrid"></div>
       <div class="data-note">※ 본 정보는 참고용 데이터이며 적중·수익을 보장하지 않습니다. 베팅·마권 판매·알선 및 해외 베팅 유도는 하지 않습니다. (만 20세 이상 이용 · 도박문제 상담 1336) · 1일 무료 체험은 원하는 픽 1종의 딱 1경주에만 적용됩니다.</div>
@@ -6927,6 +6933,13 @@ body.sk-lock{overflow:hidden}
                     <!-- ============ VIEW: 레드마 예상지 ============ -->
     <section class="view" id="view-live" aria-labelledby="paperTitle">
       <div class="paper" id="paperSheet" data-paper-meet="cross">
+<!-- PAPER_MOB_BAR_START -->
+<div class="pmbar" id="paperMobBar" role="group" aria-label="경주 이전·다음 전환">
+  <button type="button" class="pmbar-btn pmbar-prev" id="paperMobPrev" onclick="paperSlide(-1)" aria-label="이전 경주"><span class="pmbar-ico" aria-hidden="true">◀</span><span>이전 경주</span></button>
+  <span class="pmbar-cur" id="paperMobCur" aria-live="polite">표지</span>
+  <button type="button" class="pmbar-btn pmbar-next" id="paperMobNext" onclick="paperSlide(1)" aria-label="다음 경주"><span>다음 경주</span><span class="pmbar-ico" aria-hidden="true">▶</span></button>
+</div>
+<!-- PAPER_MOB_BAR_END -->
 <header class="mpm"><div class="mpm-top"><span class="mpm-issue">제1호</span><span class="mpm-date">2026년 12월 27일 (일)</span><span class="mpm-ed">서울 / 부경 전 경주</span></div><h2 class="mpm-title" id="paperTitle"><span class="mpm-a">레드마</span><span class="mpm-b">예상지</span></h2><div class="mpm-bottom"><span>한국마사회 출전표 실데이터</span><span class="mpm-dot">·</span><span>공개 예상·인기도 컨센서스 집계</span><span class="mpm-dot">·</span><span>서울 10경주 · 부경 7경주 · 모두 17경주 185두</span></div></header>
 <div class="plead"><span class="plead-tag">오늘의 톱뉴스</span><ol class="plead-news" id="paperTopNews"><li><span class="pnews-k">오늘 일정</span><span class="pnews-v">12/27(일) 총 17경주 · 서울 10R(10:35~17:55) · 부경 7R(11:25~16:55)</span></li><li><span class="pnews-k">핵심 변수</span><span class="pnews-v">기온 -9.3~2.7℃ · 강수 최대 0.1mm · 취소 1두</span></li><li><span class="pnews-k">오늘 주목</span><span class="pnews-v">서울 3R 2번 플라잉우노(이동하) · 1순위 신마(부경 2R) 주의 · 신마 다수(서울 2R) 주의</span></li></ol></div>
 <div class="psum"><div class="psum-stats"><div class="pstat"><b>17</b><span>오늘 경주</span></div><div class="pstat"><b>185</b><span>출주 두수</span></div><div class="pstat"><b>1</b><span>말취소 표기</span></div><div class="pstat"><b>17</b><span>컨센서스 집계 경주</span></div></div><div class="psum-cols"><section class="pscol pscol-wx"><h3 class="psh">오늘의 경마장 날씨 <small>발주 시각 예보 · Open-Meteo</small></h3><div class="wx-grid"><div class="wx"><div class="wx-h"><b>서울</b><span>10경주 · 11두씩 · 10:35~17:55</span></div><dl class="wx-dl"><div><dt>기온</dt><dd>-9.3~-0.7℃</dd></div><div><dt>습도</dt><dd>55~77%</dd></div><div><dt>강수</dt><dd>0.05mm</dd></div><div><dt>풍속</dt><dd>2.3~3.9m/s</dd></div></dl></div><div class="wx"><div class="wx-h"><b>부경</b><span>7경주 · 9~11두 · 11:25~16:55</span></div><dl class="wx-dl"><div><dt>기온</dt><dd>-2.0~2.7℃</dd></div><div><dt>습도</dt><dd>50~59%</dd></div><div><dt>강수</dt><dd>0mm</dd></div><div><dt>풍속</dt><dd>2.0~3.9m/s</dd></div></dl></div></div></section><section class="pscol pscol-star"><h3 class="psh">오늘의 주목마 <small>컨센서스 최다 합의 상위 4두</small></h3><ol class="star-list"><li><span class="sl-no">1</span><div class="sl-b"><div class="sl-h"><b>서울 3R 2번 플라잉우노</b><i>이동하</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 2전 0승 · 최근 2·6</div></div></li><li><span class="sl-no">2</span><div class="sl-b"><div class="sl-h"><b>서울 2R 6번 모닝벨</b><i>마이아</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 1전 0승 · 최근 2</div></div></li><li><span class="sl-no">3</span><div class="sl-b"><div class="sl-h"><b>서울 4R 4번 루움축제</b><i>정정희</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 6전 1승 · 최근 1·2·6·5·9</div></div></li><li><span class="sl-no">4</span><div class="sl-b"><div class="sl-h"><b>서울 4R 10번 글로벌카드</b><i>유승완</i></div><div class="sl-v">합의 <b>100%</b> (15/15곳) · 통산 9전 1승 · 최근 4·1·3·5·8</div></div></li></ol></section><section class="pscol pscol-who"><h3 class="psh">다승 기수 · 조교사 <small>2026 시즌 1/1~12/25 성적</small></h3><ul class="who-list"><li><span class="wl-k">기수 다승 1위</span><b>서승운</b><span class="wl-v">146승 <i>(740전)</i></span></li><li><span class="wl-k">조교사 다승 1위</span><b>이태용</b><span class="wl-v">113승</span></li><li><span class="wl-k">오늘 최다 기승</span><b>서승운</b><span class="wl-v">7경주</span></li><li><span class="wl-k">오늘 최다 출전</span><b>조교사 김동균</b><span class="wl-v">7두</span></li><li><span class="wl-k">오늘 최고 레이팅</span><b>그대만있다면</b><span class="wl-v">80 <i>서울 10R 8번</i></span></li></ul></section></div></div>
@@ -6956,6 +6969,13 @@ body.sk-lock{overflow:hidden}
         <button type="button" class="rk-daytab active" role="tab" aria-selected="true" data-rkday="main" id="rkDayTabMain" onclick="rkDayShow('main')"><b>2026-12-27 (일) · 7 / 17 확정</b><span>다음 경마일</span></button>
         <button type="button" class="rk-daytab" role="tab" aria-selected="false" data-rkday="prev" id="rkDayTabPrev" onclick="rkDayShow('prev')"><b>12/26(토) 최종 성적 보기</b><span>17 / 17 확정</span></button>
       </div>
+<!-- RANKING_MOB_BAR_START -->
+      <div class="mobar rkm-bar" id="rkMobBar" role="group" aria-label="랭킹 섹션 전환">
+        <button type="button" class="mobar-btn" id="rkMobPrev" aria-label="이전 섹션" title="이전 섹션" onclick="rkMobStep(-1)">◀</button>
+        <span class="mobar-label" id="rkMobLabel" aria-live="polite">1 / 4 · 🎙️ 전문위원 순</span>
+        <button type="button" class="mobar-btn" id="rkMobNext" aria-label="다음 섹션" title="다음 섹션" onclick="rkMobStep(1)">▶</button>
+      </div>
+<!-- RANKING_MOB_BAR_END -->
       <div class="rk-day-panel" id="rkDayMain">
 <div class="rk-banner ok" id="rkTopBanner"><span class="rk-banner-ico">🏁</span><div><b>13:50 KST 기준 · 오늘 공식 결과가 확정된 7경주(서울 1·2·3·4R · 부경 1·2·3R) 대조 결과</b> — 나머지 10경주는 발주 전 / 결과 대기입니다. 결과가 확정되는 대로 자동 집계됩니다. 세 랭킹 모두 <b>복승(Quinella · 1·2착 순서 무관)</b> 기준으로 정렬하며, 각 카드의 <b>쌍승 배지</b>와 펼침 상세의 <b>쌍승 적중·쌍승 환수율</b>은 1순위→2순위가 1착→2착으로 순서까지 일치한 <b>쌍승(Exacta)</b> 대조 결과입니다. 정보 사이트 순은 상위 2두가 공개돼 복승 집계가 되는 7곳만 반영했고, 전문위원 순(검빛경마)은 공개 표에 쌍승 구분이 없어 복승만 집계합니다. 전문위원 순은 12/27 공개 실시간 적중내역(13:50 KST 수집 · 오늘 공식 확정 7경주 기준)을 반영했습니다.</div></div>
       <div class="rk-cols" id="rkColsMain">
@@ -7006,13 +7026,19 @@ body.sk-lock{overflow:hidden}
       <div class="page-hero">
         <div style="position:relative;z-index:1">
           <div class="eyebrow">LIVE TALK</div>
-          <h2>레드마 라운지</h2>
+          <h2>레드마 라운지</h2><i class="lmt-br" aria-hidden="true"></i>
 <!-- LOUNGE_STATS_BTN_START -->
 <!-- 통계 예상 붙박이 표시 — LIVE TALK 레드마 라운지 제목 오른쪽 (인트로 도중에 누르면 바로 통계 예상으로 · 닫기 없음) -->
           <button type="button" class="lounge-stats-btn is-on" id="loungeStatsBtn" aria-pressed="true" aria-controls="loungeStats" aria-label="통계 예상" title="오늘의 경주 통계 예상 (붙박이 표시)" onclick="toggleLoungeStats(event)"><svg class="lsb-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="1.5" y="8.5" width="3.2" height="6" rx="1" fill="currentColor" opacity=".45"/><rect x="6.4" y="5.5" width="3.2" height="9" rx="1" fill="currentColor" opacity=".72"/><rect x="11.3" y="1.5" width="3.2" height="13" rx="1" fill="currentColor"/></svg><span>통계 예상</span></button>
 <!-- LOUNGE_STATS_BTN_END -->
           <p>회원들이 함께 경주를 읽는 실시간 라운지. 지금 통합 라운지에서 <b>1,284명</b>이 대화 중입니다.</p>
         </div>
+<!-- LOUNGE_MOB_TOGGLE_START -->
+        <span class="lmt-group" id="loungeMobToggle" role="group" aria-label="통계 예상 · 실시간 채팅 전환">
+          <button type="button" class="mobar-btn lmt-btn is-on" id="loungeMobStats" aria-pressed="true" aria-label="통계 예상 보기" title="통계 예상 보기" onclick="loungeMobView('stats', event)">◀</button>
+          <button type="button" class="mobar-btn lmt-btn" id="loungeMobChat" aria-pressed="false" aria-label="실시간 채팅 보기" title="실시간 채팅 보기" onclick="loungeMobView('chat', event)">▶</button>
+        </span>
+<!-- LOUNGE_MOB_TOGGLE_END -->
         <div class="ph-stats">
 <!-- LOUNGE_HERO_ROOM_PILLS_START -->
           <div class="hero-org-cards" id="loungeHeroOrgCards" role="group" aria-label="KRA · JRA">
@@ -9341,7 +9367,10 @@ body.sk-lock{overflow:hidden}
         <div class="sa-eyebrow"><span class="dot"></span>MY PAGE · 마이페이지</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:34px">
           <h3 class="sa-title" id="myPageTitle" style="margin:0">마이페이지</h3>
-          <button type="button" class="btn btn-dark btn-sm" id="mypTopLogoutBtn" onclick="mypLogout()" style="border-color:rgba(248,113,113,.45);color:#fca5a5;font-weight:800">🚪 로그아웃</button>
+          <span class="myp-head-acts">
+            <button type="button" class="btn btn-sm myp-chatai-btn" id="mypChatAiBtn" onclick="mypOpenChatAI(event)" title="실시간 상담AI 열기">🤖 실시간 상담AI</button>
+            <button type="button" class="btn btn-dark btn-sm" id="mypTopLogoutBtn" onclick="mypLogout()" style="border-color:rgba(248,113,113,.45);color:#fca5a5;font-weight:800">🚪 로그아웃</button>
+          </span>
         </div>
         <p class="sa-sub">내 정보 · 포인트 내역 · 전화번호 · 비밀번호를 관리합니다.</p>
       </div>
@@ -10512,7 +10541,8 @@ function renderPublicRaces(){
   renderTrackChips();
   if(typeof pubRolloverBanner === 'function') pubRolloverBanner();
   const isCross = pubTrack === PUB_CROSS_TRACK;
-  const list = pubRaceList(pubTrack);      /* 🗂️ 남은(미확정) 경주만 */
+  const _mobAll = (window.REDMA_MOB_MODE === 'all');   /* 2026-12-27 모바일 ◀ 핵심·남은 경주 ↔ 전체 경주 ▶ */
+  const list = _mobAll ? pubRaceListAll(pubTrack) : pubRaceList(pubTrack);      /* 🗂️ 남은(미확정) 경주만 */
   const hadRaces = pubRaceListAll(pubTrack).length > 0;   /* 오늘 편성(활성 경마일)이 있었는지(휴장과 종료 구분용) */
   const _ai = activeRaceDay(Date.now());
   const _isToday = _ai.mode === 'today';
@@ -10525,12 +10555,16 @@ function renderPublicRaces(){
     const parts = KR_TRACKS.filter(t => by[t]).map(t => t + ' ' + by[t] + '경주').join(' · ');
     $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · 교차경주';
     $('#raceSecSub').textContent = list.length
-      ? (_dw + ' 남은 교차경주 ' + list.length + '경주' + (parts ? ' (' + parts + ')' : '') + ' · 발주 시각순 — 카드를 누르면 상세·패스 선택 창이 열립니다')
+      ? (_mobAll
+          ? (_dw + ' 교차경주 전체 ' + list.length + '경주 · 종료 경주 포함' + (parts ? ' (' + parts + ')' : '') + ' · 발주 시각순')
+          : (_dw + ' 남은 교차경주 ' + list.length + '경주' + (parts ? ' (' + parts + ')' : '') + ' · 발주 시각순 — 카드를 누르면 상세·패스 선택 창이 열립니다'))
       : (hadRaces ? (_dw + ' 교차경주는 모두 종료되었습니다 · 다음 경마일 편성 대기 중') : (_dwEun + ' 교차경주가 없습니다 — 다른 지역 경마장을 확인해 보세요'));
   } else {
     $('#raceSecTitle').textContent = '🤖 레드마 AI 픽 · ' + pubTrack + ' 경마장';
     $('#raceSecSub').textContent = list.length
-      ? (pubTrack + ' 남은 ' + list.length + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다')
+      ? (_mobAll
+          ? ((_isToday ? '오늘 ' : _dw + ' ') + pubTrack + ' 전체 ' + list.length + '경주 · 종료 경주 포함')
+          : (pubTrack + ' 남은 ' + list.length + '경주 · 카드를 누르면 상세·패스 선택 창이 열립니다'))
       : (hadRaces ? ((_isToday ? '오늘 ' : _dw + ' ') + pubTrack + ' 경마는 모두 종료되었습니다 · 다음 경마일 편성 대기 중') : (_dwEun + ' ' + pubTrack + ' 경주가 없습니다 (휴장)'));
   }
   if(grid) grid.classList.toggle('is-cross', isCross);
@@ -10541,6 +10575,7 @@ function renderPublicRaces(){
       ? '<div class="race-empty race-empty-done" role="status"><b>' + ((isCross ? _dw + ' 교차경주가 모두 종료되었습니다' : (_isToday ? '오늘 ' : _dw + ' ') + pubTrack + ' 경주가 모두 종료되었습니다')) + '</b><span>다음 경마일 편성 대기 중</span></div>'
       : '<div class="race-empty" role="status"><b>' + _dw + ' 남은 경주가 없습니다.</b></div>';
     updateRaceDemoResetBtn();
+    try{ if(typeof window.redmaSyncMobBar === 'function') window.redmaSyncMobBar(); }catch(e){}
     return;
   }
   if(grid) grid.innerHTML = list.map(race => {
@@ -10549,9 +10584,10 @@ function renderPublicRaces(){
     const revealed = isRaceRevealed(tr, race);
     const isOpen = revealed;
     const openLabel = isTrial ? '무료 체험 공개' : '공개';
-    return raceCardHTML(tr, race, {isOpen: isOpen, trial: isTrial, demoUnlocked: (!isTrial && revealed), openLabel: openLabel, clickable: true});
+    return raceCardHTML(tr, race, {isOpen: isOpen, trial: isTrial, demoUnlocked: (!isTrial && revealed), openLabel: openLabel, clickable: !(_mobAll && race.status === 'done')});
   }).join('');
   updateRaceDemoResetBtn();
+  try{ if(typeof window.redmaSyncMobBar === 'function') window.redmaSyncMobBar(); }catch(e){}
 }
 function setTrack(track){
   if(track !== PUB_CROSS_TRACK && KR_TRACKS.indexOf(track) === -1) return;
@@ -20768,6 +20804,7 @@ function radarRenderModeBar(){
     <span class="rcai-launch-txt">실시간 상담AI</span>
     <span class="rcai-launch-dot" aria-hidden="true"></span>
   </button>
+  <button type="button" id="rcaiDismiss" class="rcai-dismiss" aria-label="실시간 상담AI 숨기기" title="실시간 상담AI 숨기기">✕</button>
   <section id="rcaiPanel" class="rcai-panel" role="dialog" aria-modal="false" aria-labelledby="rcaiTitle" hidden>
     <header class="rcai-head">
       <div class="rcai-head-ico" aria-hidden="true">🤖</div>
@@ -20807,9 +20844,14 @@ function radarRenderModeBar(){
   var form = document.getElementById('rcaiForm');
   var input = document.getElementById('rcaiInput');
   var closeBtn = document.getElementById('rcaiClose');
+  var dismissBtn = document.getElementById('rcaiDismiss');
 
   var isOpen = false;
   var inqSeq = 0;
+  /* 2026-12-27 — 런처 ✕ 닫기: 이번 세션 동안만 숨김(sessionStorage). 마이페이지 🤖 버튼으로 다시 열면 해제 */
+  var DISMISS_KEY = 'redma_rcai_dismissed_v1';
+  var dismissed = false;
+  try { dismissed = sessionStorage.getItem(DISMISS_KEY) === '1'; } catch (e) {}
 
   /* ─────────────── 유틸 ─────────────── */
   function esc(s) {
@@ -21274,8 +21316,42 @@ function radarRenderModeBar(){
     try { launch.focus({ preventScroll: true }); } catch (e) {}
   }
 
+  /* ✕ 버튼을 런처 알약 오른쪽 위 모서리에 붙인다 (알약 크기에 맞춰 좌표 계산) */
+  function placeDismiss() {
+    if (!dismissBtn) return;
+    var lr = launch.getBoundingClientRect();
+    var rr = root.getBoundingClientRect();
+    if (!lr.width || !lr.height) return;
+    var sz = dismissBtn.offsetWidth || 26;
+    dismissBtn.style.left = Math.round(lr.right - rr.left - sz + 6) + 'px';
+    dismissBtn.style.top = Math.round(lr.top - rr.top - 7) + 'px';
+  }
+  function dismissFloating(e) {
+    if (e) { e.stopPropagation(); e.preventDefault(); }
+    dismissed = true;
+    try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch (e2) {}
+    if (isOpen) closePanelSilent();
+    root.classList.add('rcai-off');
+    root.setAttribute('data-dismissed', 'true');
+  }
+  window.rcaiOpenFromMyPage = function () {
+    dismissed = false;
+    try { sessionStorage.removeItem(DISMISS_KEY); } catch (e2) {}
+    root.classList.remove('rcai-off');
+    root.setAttribute('data-dismissed', 'false');
+    placeDismiss();
+    openPanel();
+  };
+  window.rcaiIsDismissed = function () { return dismissed; };
+
   launch.addEventListener('click', function () { if (isOpen) closePanel(); else openPanel(); });
   closeBtn.addEventListener('click', closePanel);
+  if (dismissBtn) dismissBtn.addEventListener('click', dismissFloating);
+  placeDismiss();
+  setTimeout(placeDismiss, 200);
+  setTimeout(placeDismiss, 900);
+  window.addEventListener('resize', placeDismiss);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeDismiss); } catch (e) {}
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isOpen) closePanel();
   });
@@ -21317,7 +21393,7 @@ function radarRenderModeBar(){
     return false;
   }
   function syncSuppression() {
-    var off = overlayOpen();
+    var off = overlayOpen() || dismissed;
     var has = root.classList.contains('rcai-off');
     if (off === has) return;
     root.classList.toggle('rcai-off', off);
@@ -22262,6 +22338,132 @@ tr.ls-cancel td{opacity:.55}
 [data-theme="light"] .ls-rd.down{color:#BE123C}
 </style>
 <!-- LOUNGE_CHAT_DENSITY_STYLE_END -->
+<!-- MOBILE_MOB_BAR_STYLE_START -->
+<style id="mobileMobBarStyle">
+/* ============ 📱 모바일 전용 ◀ ▶ 전환 바 (≤900px) — 2026-12-27 ============
+   PC(>900px)는 100% 그대로 — 새 요소는 모두 900px 이하에서만 보인다. */
+.mobar{display:none}
+.mobar[hidden]{display:none !important}
+.mobar-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:38px;height:36px;padding:0 11px;border-radius:999px;border:1px solid rgba(148,163,184,.46);background:linear-gradient(180deg,rgba(148,163,184,.20),rgba(148,163,184,.08));color:#E2E8F0;font-family:inherit;font-size:13px;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:filter .15s ease,border-color .15s ease,background .15s ease,color .15s ease,transform .08s ease}
+.mobar-btn:hover:not(:disabled){filter:brightness(1.12);border-color:rgba(245,185,66,.72)}
+.mobar-btn:active:not(:disabled){transform:translateY(1px)}
+.mobar-btn:focus-visible{outline:2px solid #FCD34D;outline-offset:2px}
+.mobar-btn:disabled{opacity:.34;cursor:default}
+.mobar-btn.is-on,.mobar-btn[aria-pressed="true"]{border-color:#F5B942;background:linear-gradient(180deg,#FCD34D,#F5B942);color:#1A1205;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 rgba(120,72,0,.5)}
+.mobar-n{display:inline-block;margin:0 1px;padding:1px 5px;border-radius:999px;background:rgba(3,7,15,.24);font-size:11.5px;font-weight:900;line-height:1.3;font-variant-numeric:tabular-nums}
+.mobar-btn.is-on .mobar-n,.mobar-btn[aria-pressed="true"] .mobar-n{background:rgba(26,18,5,.16)}
+.mobar-label{flex:1 1 auto;min-width:0;text-align:center;font-size:13.5px;font-weight:900;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text,#F3F6FB);font-variant-numeric:tabular-nums}
+[data-theme="light"] .mobar-btn{border-color:rgba(15,23,42,.24);background:linear-gradient(180deg,#FFFFFF,#EEF2F7);color:#334155;box-shadow:0 1px 0 rgba(15,23,42,.08)}
+[data-theme="light"] .mobar-btn:hover:not(:disabled){filter:none;border-color:rgba(180,83,9,.6);color:#78350F;background:linear-gradient(180deg,#FFFFFF,#FDEBD0)}
+[data-theme="light"] .mobar-btn.is-on,[data-theme="light"] .mobar-btn[aria-pressed="true"]{border-color:#B45309;background:linear-gradient(180deg,#C2410C,#B45309);color:#FFFFFF}
+[data-theme="light"] .mobar-label{color:#0F172A}
+
+@media (max-width:900px){
+  .mobar{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;margin:8px 0 0;padding:6px 7px;border-radius:16px;border:1px solid var(--line-2,rgba(148,163,184,.26));background:var(--panel,#0E1524);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 0 rgba(0,0,0,.22)}
+  .mobar-btn{flex:0 0 auto}
+  .mobar-label{flex:1 1 auto}
+  .mobar-oneline .mobar-btn{height:34px;padding:0 10px;font-size:12.5px}
+}
+
+/* ── 1) 레드마 라운지 — 히어로 ◀ ▶ 토글 + 모바일 단일 패널(통계 ↔ 채팅) ── */
+.lmt-group{display:none}
+.lmt-br{display:none}
+@media (max-width:900px){
+  #view-talk .page-hero{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px 8px;margin-top:0;padding:8px 12px;border-radius:14px}
+  #view-talk .page-hero > div:first-child{display:contents}
+  #view-talk .page-hero .eyebrow{font-size:11.5px;letter-spacing:.06em;white-space:nowrap;flex:0 0 auto}
+  #view-talk .page-hero h2{font-size:22px;line-height:1.15;margin:0;white-space:nowrap;flex:0 0 auto}
+  #view-talk .page-hero > div:first-child > p{display:none !important}
+  #view-talk .page-hero .lounge-stats-btn{flex:0 0 auto}
+  #view-talk .page-hero .hero-org-cards{display:none !important}
+  #view-talk .page-hero .ph-stats{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;flex:0 0 auto;width:auto;max-width:none;margin:0}
+  #view-talk .page-hero .ph-stat.ph-stat-live{display:inline-flex !important;flex-direction:row;align-items:baseline;gap:5px;height:auto;min-height:0;padding:4px 9px;border-radius:9px;overflow:visible}
+  #view-talk .page-hero .ph-stat.ph-stat-live .ph-live-value{display:inline-flex;align-items:baseline;justify-content:flex-start;gap:1px}
+  #view-talk .page-hero .ph-stat.ph-stat-live .ph-live-value b{font-size:15px;line-height:1.1}
+  #view-talk .page-hero .ph-stat.ph-stat-live .ph-live-label{display:inline;font-size:11.5px;line-height:1.1}
+  #view-talk .page-hero .ph-stat.ph-stat-live .ph-live-unit{font-size:11.5px;line-height:1.1}
+  .lmt-group{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+  .lmt-group .lmt-btn{width:36px;min-width:36px;height:36px;padding:0;border-radius:999px;font-size:15px}
+  /* 관측 폭(390 등)에서는 제목 줄 ↔ 상태 pill·◀▶·실시간 접속 줄로 정돈 */
+  #view-talk .page-hero .lmt-br{display:block;flex:0 0 100%;height:0;margin:0;padding:0}
+  /* 라운지 본문: 휴대폰에서는 한 번에 한 패널만 (◀ = 통계 예상 / ▶ = 실시간 채팅) */
+  #view-talk .talk-layout{display:block;margin-top:10px}
+  #view-talk .talk-layout > .talk-aside{display:none !important}
+  #view-talk .talk-layout > .lounge-placeholder{display:none !important}
+  #view-talk .talk-layout > .lounge-main-stage{display:block;position:relative;min-height:0;width:100%}
+  #view-talk .talk-layout > .lounge-main-stage > .lounge-stats{position:relative;inset:auto;z-index:1}
+  #view-talk:not(.lounge-stats-on):not(.lounge-stage-on) .talk-layout > .lounge-main-stage{display:none}
+  #view-talk.lounge-stage-on .talk-layout > .lounge-main-stage{display:block;min-height:320px}
+  #view-talk .talk-layout > .lounge-card:not(.lounge-max){display:none;width:100%}
+  #view-talk.lounge-mob-chat .talk-layout > .lounge-main-stage{display:none !important}
+  #view-talk.lounge-mob-chat .talk-layout > .lounge-card:not(.lounge-max){display:block}
+}
+@media (min-width:560px) and (max-width:900px){
+  #view-talk .page-hero .lmt-br{display:none}
+}
+
+/* ── 2) 분석 랭킹 — ◀ 1/4 🎙️ 전문위원 순 ▶ 섹션 전환 바 (sticky) ── */
+@media (max-width:900px){
+  #rkMobBar{position:sticky;top:var(--mob-hdr-h,0px);z-index:44;margin:8px 0 2px}
+  #view-ranking.rk-msec-1 .rk-day-panel > .rk-cols > .rk-col:not(:nth-child(1)),
+  #view-ranking.rk-msec-2 .rk-day-panel > .rk-cols > .rk-col:not(:nth-child(2)),
+  #view-ranking.rk-msec-3 .rk-day-panel > .rk-cols > .rk-col:not(:nth-child(3)),
+  #view-ranking.rk-msec-4 .rk-day-panel > .rk-cols{display:none !important}
+  #view-ranking:not(.rk-msec-4) .rk-day-panel > details.rk-more,
+  #view-ranking:not(.rk-msec-4) .rk-day-panel > .rk-live-note,
+  #view-ranking:not(.rk-msec-4) .rk-day-panel > .rules-note,
+  #view-ranking:not(.rk-msec-4) .rk-day-panel > .rk-acc-toolbar{display:none !important}
+  #view-ranking .rk-day-panel > .rk-cols{margin-top:10px}
+}
+
+/* ── 3) 예상지 — 상단 고정 ◀ 이전 경주 · 현재 경주명 · 다음 경주 ▶ (신문 스타일) ── */
+.pmbar{display:none}
+@media (max-width:900px){
+  .pmbar{display:flex;align-items:center;gap:6px;position:sticky;top:var(--paper-hdr-h,var(--mob-hdr-h,0px));z-index:44;margin:-14px -15px 10px;padding:7px 10px;background:var(--pp-bg2);border-bottom:2px solid var(--pp-rule);box-shadow:0 6px 10px -8px var(--pp-shadow)}
+  .pmbar-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;height:36px;padding:0 11px;border:1.5px solid var(--pp-rule);border-radius:6px;background:var(--pp-bg);color:var(--pp-ink);font-family:inherit;font-size:13px;font-weight:900;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+  .pmbar-btn:hover:not(:disabled){background:var(--pp-ink);color:var(--pp-bg);border-color:var(--pp-ink)}
+  .pmbar-btn:active:not(:disabled){transform:translateY(1px)}
+  .pmbar-btn:disabled{opacity:.32;cursor:default}
+  .pmbar-btn:focus-visible{outline:2px solid var(--pp-blue);outline-offset:1px}
+  .pmbar-ico{font-size:12px;line-height:1}
+  .pmbar-cur{flex:1 1 auto;min-width:0;text-align:center;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:var(--pp-ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+}
+@media (min-width:761px) and (max-width:900px){
+  .pmbar{margin:-20px -30px 12px;padding:7px 30px}
+}
+@media (max-width:900px){
+  /* 새 경주 바가 맨 위에 고정되므로 기존 빠른이동 바(.paper-nav)는 그 아래로 내린다 (겹침 방지) */
+  .paper{--pmbar-h:52px}
+  .pmbar{z-index:46}
+  .paper-nav{top:calc(var(--paper-hdr-h,0px) + var(--pmbar-h))}
+  .psl-arrow,.psl-cover-arrow{top:calc(var(--paper-hdr-h,0px) + var(--paper-nav-h,0px) + var(--pmbar-h) + 14px)}
+  /* 새 경주 바가 현재 경주명·◀▶ 를 대신하므로 기존 위치 줄(.pn-pos)은 모바일에서 숨긴다 */
+  #paperNav .pn-pos{display:none !important}
+}
+
+/* ── 4) 레드마AI — ◀ 핵심·남은 경주 ↔ 전체 경주 ▶ ── */
+@media (max-width:900px){
+  #redmaMobBar{margin:8px 0 10px}
+  #redmaMobBar .mobar-btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:12.5px}
+}
+
+/* ── 5) 실시간 상담AI 런처 ✕ 닫기 · 마이페이지 🤖 버튼 ── */
+.rcai-dismiss{position:absolute;z-index:3;right:-3px;top:-78px;display:flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border-radius:50%;border:1.5px solid #FCD34D;background:#0E1524;color:#FDE68A;font-family:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
+.rcai-dismiss:hover{background:#E11D48;border-color:#FFF3C4;color:#FFFFFF}
+.rcai-dismiss:active{transform:scale(.94)}
+.rcai-dismiss:focus-visible{outline:3px solid #FCD34D;outline-offset:2px}
+[data-theme="light"] .rcai-dismiss{background:#FFFFFF;color:#BE123C;border-color:#BE123C;box-shadow:0 2px 6px rgba(15,23,42,.24)}
+[data-theme="light"] .rcai-dismiss:hover{background:#E11D48;color:#FFFFFF;border-color:#9F1239}
+@media (max-width:720px){
+  .rcai-dismiss{width:24px;height:24px;font-size:11px;top:-64px}
+}
+.myp-head-acts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.myp-chatai-btn{border:1px solid rgba(252,211,77,.72)!important;background:linear-gradient(180deg,#FF3D64 0%,#E11D48 58%,#9F1239 100%)!important;color:#FFFFFF!important;font-weight:900!important;text-shadow:0 1px 1px rgba(60,8,18,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 rgba(107,14,36,.9)!important}
+.myp-chatai-btn:hover{filter:brightness(1.07)}
+.myp-chatai-btn:active{transform:translateY(1px)}
+.myp-chatai-btn:focus-visible{outline:2px solid #FCD34D;outline-offset:2px}
+</style>
+<!-- MOBILE_MOB_BAR_STYLE_END -->
 <script id="loungeMaxScript">
 /* ============ 레드마 라운지 · ⛶ 화면 최대화 팝업 (2026-12-26) ============ */
 var loungeMaxScrollY = 0;
@@ -27894,5 +28096,180 @@ function opsOnOpen(){
   }
 })();
 </script>
+<!-- MOBILE_MOB_BAR_SCRIPT_START -->
+<script id="mobileMobBarScript">
+/* ============ 📱 모바일 전용 ◀ ▶ 전환 바 + 실시간 상담AI ✕ · 마이페이지 🤖 (2026-12-27) ============ */
+(function(){
+  'use strict';
+  /* 헤더 높이 → sticky 바의 top 기준 */
+  function setHdrH(){
+    var h = document.querySelector('.site-header');
+    var hh = h ? Math.round(h.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--mob-hdr-h', hh + 'px');
+  }
+  setHdrH();
+  window.addEventListener('resize', setHdrH);
+  window.addEventListener('load', setHdrH);
+  setTimeout(setHdrH, 400);
+
+  /* ---------- 1) 레드마 라운지: ◀ 통계 예상 ↔ ▶ 실시간 채팅 ---------- */
+  var talk = document.getElementById('view-talk');
+  var bStats = document.getElementById('loungeMobStats');
+  var bChat = document.getElementById('loungeMobChat');
+  function loungeMobSync(chat){
+    if(!bStats || !bChat) return;
+    bStats.classList.toggle('is-on', !chat);
+    bStats.setAttribute('aria-pressed', chat ? 'false' : 'true');
+    bChat.classList.toggle('is-on', chat);
+    bChat.setAttribute('aria-pressed', chat ? 'true' : 'false');
+  }
+  window.loungeMobView = function(which, ev){
+    if(ev && ev.stopPropagation){ try{ ev.stopPropagation(); }catch(e){} }
+    if(!talk) return;
+    var chat = (which === 'chat');
+    if(chat){
+      try{ if(typeof window.finishLoungeStageIntro === 'function') window.finishLoungeStageIntro(); }catch(e){}
+      try{ if(typeof window.closeLoungeStats === 'function') window.closeLoungeStats(); }catch(e){}
+      talk.classList.add('lounge-mob-chat');
+    } else {
+      talk.classList.remove('lounge-mob-chat');
+      try{ if(typeof window.skipLoungeStageIntro === 'function') window.skipLoungeStageIntro(); }catch(e){}
+      try{ if(typeof window.openLoungeStats === 'function') window.openLoungeStats(); }catch(e){}
+    }
+    loungeMobSync(chat);
+  };
+  if(talk && bStats && bChat){
+    if(typeof window.goView === 'function'){
+      var _gv = window.goView;
+      window.goView = function(v){
+        var r = _gv.apply(this, arguments);
+        try{ if(v !== 'talk'){ talk.classList.remove('lounge-mob-chat'); loungeMobSync(false); } }catch(e){}
+        return r;
+      };
+    }
+    if(typeof window.toggleLoungeStats === 'function'){
+      var _tls = window.toggleLoungeStats;
+      window.toggleLoungeStats = function(ev){
+        var wasChat = talk.classList.contains('lounge-mob-chat');
+        var r = _tls.apply(this, arguments);
+        try{ if(wasChat){ talk.classList.remove('lounge-mob-chat'); loungeMobSync(false); } }catch(e){}
+        return r;
+      };
+    }
+    loungeMobSync(talk.classList.contains('lounge-mob-chat'));
+  }
+
+  /* ---------- 2) 분석 랭킹: ◀ ▶ 섹션 전환 (전문위원 → 정보 사이트 → 퀀트 → 대조표·참고) ---------- */
+  var rkView = document.getElementById('view-ranking');
+  var rkBar = document.getElementById('rkMobBar');
+  var rkLab = document.getElementById('rkMobLabel');
+  var RK_LABELS = ['🎙️ 전문위원 순', '🏆 정보 사이트 순', '🥇 퀀트 매니저 순', '📊 대조표·참고'];
+  var rkSec = 1;
+  function rkMobApply(){
+    if(!rkView) return;
+    for(var i = 1; i <= RK_LABELS.length; i++) rkView.classList.toggle('rk-msec-' + i, i === rkSec);
+    if(rkLab) rkLab.textContent = rkSec + ' / ' + RK_LABELS.length + ' · ' + RK_LABELS[rkSec - 1];
+  }
+  window.rkMobStep = function(d){
+    rkSec = ((rkSec - 1 + (Number(d) || 0) + RK_LABELS.length) % RK_LABELS.length) + 1;
+    rkMobApply();
+    if(rkBar){
+      try{
+        var top = rkBar.getBoundingClientRect().top;
+        var hh = (document.querySelector('.site-header') || {getBoundingClientRect: function(){ return {height: 0}; }}).getBoundingClientRect().height || 0;
+        if(top < hh) window.scrollBy(0, top - hh);
+      }catch(e){}
+    }
+  };
+  window.rkMobSet = function(n){ rkSec = Math.max(1, Math.min(RK_LABELS.length, Number(n) || 1)); rkMobApply(); };
+  if(rkView && rkBar) rkMobApply();
+
+  /* ---------- 3) 예상지: 상단 고정 ◀ 이전 경주 · 현재 경주명 · 다음 경주 ▶ ---------- */
+  var pBar = document.getElementById('paperMobBar');
+  var pPrev = document.getElementById('paperMobPrev');
+  var pNext = document.getElementById('paperMobNext');
+  var pCur = document.getElementById('paperMobCur');
+  var pPos = document.getElementById('paperPos');
+  function paperMobSync(){
+    if(!pBar || !pCur || !pPos) return;
+    var txt = String(pPos.textContent || '').trim();
+    var m = txt.match(/^표지\s*\/\s*(\d+)/);
+    if(m) pCur.textContent = '표지 · 총 ' + m[1] + '경주';
+    else if(/^0\s*\/\s*0/.test(txt)) pCur.textContent = '남은 경주 없음';
+    else pCur.textContent = txt.replace(/\s*\/\s*/g, '/');
+    var pt = document.getElementById('paperPrevTop');
+    var nt = document.getElementById('paperNextTop');
+    if(pPrev) pPrev.disabled = pt ? !!pt.disabled : true;
+    if(pNext) pNext.disabled = nt ? !!nt.disabled : true;
+    pBar.classList.toggle('is-cover', /^표지/.test(txt));
+  }
+  window.paperMobSync = paperMobSync;
+  if(pBar){
+    try{
+      if(pPos){
+        new MutationObserver(paperMobSync).observe(pPos, {childList: true, characterData: true, subtree: true});
+      }
+      ['paperPrevTop', 'paperNextTop'].forEach(function(id){
+        var b = document.getElementById(id);
+        if(b) new MutationObserver(paperMobSync).observe(b, {attributes: true, attributeFilter: ['disabled']});
+      });
+    }catch(e){}
+    if(typeof window.goView === 'function'){
+      var _gv2 = window.goView;
+      window.goView = function(v){
+        var r = _gv2.apply(this, arguments);
+        try{ if(v === 'live') setTimeout(paperMobSync, 60); }catch(e){}
+        return r;
+      };
+    }
+    paperMobSync();
+    setTimeout(paperMobSync, 600);
+  }
+
+  /* ---------- 4) 레드마AI: ◀ 핵심·남은 경주 ↔ 전체 경주 ▶ ---------- */
+  window.REDMA_MOB_MODE = 'remain';
+  window.redmaMobList = function(mode, ev){
+    if(ev && ev.stopPropagation){ try{ ev.stopPropagation(); }catch(e){} }
+    window.REDMA_MOB_MODE = (mode === 'all') ? 'all' : 'remain';
+    try{ if(typeof renderPublicRaces === 'function') renderPublicRaces(); }catch(e){}
+  };
+  window.redmaSyncMobBar = function(){
+    var bar = document.getElementById('redmaMobBar');
+    var bR = document.getElementById('redmaMobRemain');
+    var bA = document.getElementById('redmaMobAll');
+    if(!bar || !bR || !bA) return;
+    var all = 0, rem = 0;
+    try{ all = pubRaceListAll(pubTrack).length; rem = pubRaceList(pubTrack).length; }catch(e){}
+    var allMode = (window.REDMA_MOB_MODE === 'all');
+    bar.hidden = (all === 0);
+    bR.innerHTML = '◀ 핵심·남은 경주 <b class="mobar-n">' + rem + '</b>';
+    bA.innerHTML = '전체 경주 <b class="mobar-n">' + all + '</b> ▶';
+    bR.classList.toggle('is-on', !allMode);
+    bR.setAttribute('aria-pressed', allMode ? 'false' : 'true');
+    bA.classList.toggle('is-on', allMode);
+    bA.setAttribute('aria-pressed', allMode ? 'true' : 'false');
+    bR.disabled = false;
+    bA.disabled = (all === 0);
+  };
+  if(typeof window.goView === 'function'){
+    var _gv3 = window.goView;
+    window.goView = function(v){
+      var r = _gv3.apply(this, arguments);
+      try{ if(v === 'redma') setTimeout(function(){ if(typeof window.redmaSyncMobBar === 'function') window.redmaSyncMobBar(); }, 80); }catch(e){}
+      return r;
+    };
+  }
+  setTimeout(function(){ try{ if(typeof window.redmaSyncMobBar === 'function') window.redmaSyncMobBar(); }catch(e){} }, 500);
+  setTimeout(function(){ try{ if(typeof window.redmaSyncMobBar === 'function') window.redmaSyncMobBar(); }catch(e){} }, 1800);
+
+  /* ---------- 5) 마이페이지 🤖 실시간 상담AI 버튼 ---------- */
+  window.mypOpenChatAI = function(ev){
+    if(ev && ev.stopPropagation){ try{ ev.stopPropagation(); }catch(e){} }
+    try{ if(typeof closeMyPage === 'function') closeMyPage(); }catch(e){}
+    try{ if(typeof window.rcaiOpenFromMyPage === 'function') window.rcaiOpenFromMyPage(); }catch(e){}
+  };
+})();
+</script>
+<!-- MOBILE_MOB_BAR_SCRIPT_END -->
 </body>
 </html>
