@@ -21152,7 +21152,7 @@ function radarRenderModeBar(){
     }
     var sk = document.getElementById('stakesNoticeModal');
     if (sk && !sk.hidden) return true;
-    if (document.querySelector('#wtbRoot .wtb-modal')) return true;
+    if (document.querySelector('#wtbRoot .wtb-modal:not([hidden])')) return true;
     return false;
   }
   function syncSuppression() {
