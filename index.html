@@ -2879,6 +2879,16 @@ body::before{
 #rvPanel .panel-head > div:first-child{min-width:0}
 #rvPanel .panel-head{align-items:flex-start}
 .ab-rv-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 🔀 2026-12-27 일별 결과 브리핑 보기 전환 탭 (📊 요약 | 📅 오늘 결과) — DOM·내용은 그대로 두고 보이기(display)만 전환 */
+.ab-rv-tabsw{display:inline-flex;align-items:center;padding:3px;gap:3px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);flex:0 0 auto}
+[data-theme="light"] .ab-rv-tabsw{background:#F1F5F9}
+.ab-rv-tabsw .ab-rv-tab{border:none;background:transparent;color:var(--muted);padding:7px 13px;border-radius:8px;font-family:inherit;font-size:15px;font-weight:900;line-height:1.2;cursor:pointer;white-space:nowrap;min-height:38px;transition:all .15s ease}
+.ab-rv-tabsw .ab-rv-tab:hover{color:var(--text)}
+.ab-rv-tabsw .ab-rv-tab:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.ab-rv-tabsw .ab-rv-tab.active{background:linear-gradient(135deg,#E11D48,#BE123C);color:#fff;box-shadow:0 4px 12px rgba(225,29,72,.3)}
+.ab-rv-tabsw .ab-rv-tab.active[data-rvtab-btn="summary"]{background:linear-gradient(135deg,#F7C455,#D99A1F);color:#1B1303;box-shadow:0 4px 12px rgba(245,185,66,.32)}
+#rvContent[data-rvtab="summary"] > #rvDay{display:none}
+#rvContent[data-rvtab="day"] > #rvLiveSummary,#rvContent[data-rvtab="day"] > #rvQ3Hist{display:none}
 .ab-rv-cum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ab-rv-cum .ab-rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ab-rv-cum-card{border-radius:14px;padding:12px 14px;min-width:0;background:linear-gradient(180deg,#172136 0%,#111A2C 100%);border:1px solid rgba(148,163,184,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 rgba(3,6,12,.92), 0 5px 8px rgba(0,0,0,.40)}
@@ -9234,6 +9244,10 @@ body.sk-lock{overflow:hidden}
               <span class="badge b-gray" id="rvGenBadge">생성 —</span>
               <input type="file" id="rvFileInput" accept=".json,application/json" onchange="rvOnFile(this)" hidden>
               <button type="button" class="btn btn-dark btn-sm" onclick="document.getElementById('rvFileInput').click()">📂 JSON 파일로 불러오기(미리보기)</button>
+              <div class="ab-rv-tabsw" id="rvTabSw" role="tablist" aria-label="일별 결과 브리핑 보기 전환">
+                <button type="button" class="ab-rv-tab" id="rvTabSummary" role="tab" aria-selected="false" data-rvtab-btn="summary" onclick="rvSetTab('summary')">📊 요약</button>
+                <button type="button" class="ab-rv-tab active" id="rvTabDay" role="tab" aria-selected="true" data-rvtab-btn="day" onclick="rvSetTab('day')">📅 오늘 결과</button>
+              </div>
             </div>
           </div>
           <div class="panel-body ab-rv-body">
@@ -15068,7 +15082,7 @@ function aiBoosterReloadAuto(){ aibLoadAuto(); }
 
 /* ---------- ⑥ 일별 결과 브리핑 (자동 복기 · 로컬 미리보기) ---------- */
 var RV_URL = 'data/ai_booster_reviews.json';
-var RV = { data: null, source: 'auto', fileLabel: '', loading: false, tried: false, error: null, sel: null, total: false };
+var RV = { data: null, source: 'auto', fileLabel: '', loading: false, tried: false, error: null, sel: null, total: false, tab: null };
 
 function rvEl(id){ return document.getElementById(id); }
 function rvWon(n){
@@ -15360,8 +15374,71 @@ function rvCumNoteHTML(bc, races){
     (note ? escHTML(' · ' + note) : '') + '</span></div>';
 }
 
-function rvSelect(date){ RV.sel = String(date); RV.total = false; rvRenderDay(); }
-function rvSelectTotal(){ RV.total = true; rvRenderDay(); }
+/* ---------- 🔀 보기 전환 탭 (📊 요약 | 📅 오늘 결과) — 2026-12-27 ----------
+   DOM·데이터·산식은 100% 그대로 두고 보이기(display)만 전환한다.
+   · 📊 요약      : #rvLiveSummary + 🗓️ 날짜 선택 + #rvQ3Hist 만 표시 (#rvDay 숨김)
+   · 📅 오늘 결과 : 🗓️ 날짜 선택 + #rvDay 만 표시 (#rvLiveSummary · #rvQ3Hist 숨김) — 스크롤 없이 맨 위에서 확인 */
+var RV_TAB_KEY = 'redma_rv_tab';
+function rvTodayISO(){
+  var n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+}
+function rvStoredTab(){
+  try{ var v = sessionStorage.getItem(RV_TAB_KEY); return (v === 'summary' || v === 'day') ? v : null; }catch(e){ return null; }
+}
+function rvTabDayLabel(){
+  if(RV.total) return '📊 토탈 승율';
+  var days = (RV.data && RV.data.days) || [], iso = '';
+  for(var i = 0; i < days.length; i++){
+    if(String(days[i].date) === String(RV.sel)){
+      var ds = String(days[i].date);
+      iso = String(days[i].date_iso || (ds.slice(0, 4) + '-' + ds.slice(4, 6) + '-' + ds.slice(6, 8)));
+      break;
+    }
+  }
+  if(!iso) return '📅 오늘 결과';
+  var mm = Number(iso.slice(5, 7)), dd = Number(iso.slice(8, 10));
+  if(iso === rvTodayISO()) return '📅 오늘 결과 (' + mm + '/' + dd + ')';
+  return '📅 ' + mm + '/' + dd + ' 결과';
+}
+function rvApplyTab(){
+  var tab = (RV.tab === 'summary') ? 'summary' : 'day';
+  var content = rvEl('rvContent');
+  if(content) content.setAttribute('data-rvtab', tab);
+  var bs = rvEl('rvTabSummary'), bd = rvEl('rvTabDay');
+  if(bs){ bs.classList.toggle('active', tab === 'summary'); bs.setAttribute('aria-selected', tab === 'summary' ? 'true' : 'false'); }
+  if(bd){ bd.classList.toggle('active', tab === 'day'); bd.setAttribute('aria-selected', tab === 'day' ? 'true' : 'false'); bd.textContent = rvTabDayLabel(); }
+}
+function rvSetTab(tab){
+  RV.tab = (tab === 'summary') ? 'summary' : 'day';
+  try{ sessionStorage.setItem(RV_TAB_KEY, RV.tab); }catch(e){}
+  rvApplyTab();
+}
+function rvScrollPanelTop(){
+  try{
+    var p = rvEl('rvPanel'); if(!p) return;
+    var bar = document.querySelector('.admin-top');
+    var off = (bar ? bar.getBoundingClientRect().height : 0) + 12;
+    var y = p.getBoundingClientRect().top + window.scrollY - off;
+    window.scrollTo(0, Math.max(0, y));
+  }catch(e){}
+}
+function rvSelect(date){
+  RV.sel = String(date); RV.total = false;
+  var fromSummary = (RV.tab === 'summary');
+  if(fromSummary) rvSetTab('day'); else rvApplyTab();
+  rvRenderDay();
+  if(fromSummary) rvScrollPanelTop(); /* 요약 비교표의 날짜 줄을 누르면 그 날 상세 카드가 바로 보이도록 패널 맨 위로 */
+}
+function rvSelectTotal(){
+  RV.total = true;
+  var fromSummary = (RV.tab === 'summary');
+  if(fromSummary) rvSetTab('day'); else rvApplyTab();
+  rvRenderDay();
+  if(fromSummary) rvScrollPanelTop();
+}
+RV.tab = rvStoredTab() || 'day';
+rvApplyTab();
 
 /* ---------- 📊 토탈 승율 — 2026-12-12 이후 실전 누적(동적 합산) ----------
    RV.data.days 안에서 date >= RV_TOTAL_FROM 인 날짜의 '완료(status === "done")' 핵심 4경주만 그때그때 합산한다.
@@ -15810,6 +15887,7 @@ function rvRender(){
       var em = rvEl('rvEmptyMsg');
       if(em && RV.error) em.textContent = 'data/ai_booster_reviews.json 을 불러오지 못했습니다 (' + RV.error + '). 위 [JSON 파일로 불러오기(미리보기)]로 파일을 골라 미리 볼 수 있습니다. 확인되지 않은 결과는 지어내지 않고 비워 둡니다.';
     }
+    rvApplyTab();
     return;
   }
   if(empty) empty.hidden = true;
@@ -15818,6 +15896,7 @@ function rvRender(){
   var lsBox = rvEl('rvLiveSummary');
   if(lsBox) lsBox.innerHTML = rvLiveSummaryHTML();
   rvRenderDay();
+  rvApplyTab();
 }
 
 function rvLoad(){
