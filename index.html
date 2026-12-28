@@ -4767,6 +4767,12 @@ body::before{
 /* ===== 🔒 로그인 게이트 (비로그인 회원 전용 콘텐츠 차단) ===== */
 /* 새로고침 직후 첫 페인트 — localStorage 에 Supabase 토큰이 있으면 세션 복원 전까지 게이트를 숨긴다 (1초 깜빡임 방지) */
 html.has-auth-hint #view-gate{display:none!important}
+/* 게이트만 숨기면 세션 복원(약 1~2초) 전까지 #view-redma 가 .active 가 아니어서 화면 가운데(슬라이드·메인)가 비어 보이므로,
+   첫 페인트부터 레드마AI 메인을 즉시 보여 준다 (2026-12-29)
+   · 세션이 실제로 없으면(만료·무효) supaHandleSession 이 has-auth-hint 를 제거한 뒤 #view-gate 로 전환한다
+   · viewIn 애니메이션은 #view-redma 자체 규칙으로 고정한다 — 게이트→메인 전환 때 .active 가 붙어도 애니메이션이 재시작(0.25초 페이드)되지 않게 */
+html.has-auth-hint #view-redma{display:block!important}
+#view-redma{animation:viewIn .25s ease}
 #view-gate{width:100%}
 .gate-card{max-width:640px;margin:40px auto;padding:44px 36px 38px;border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 44px rgba(3,6,12,.45);text-align:center}
 .gate-lock{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--red-soft);border:1px solid rgba(225,29,72,.35)}
@@ -20154,9 +20160,12 @@ async function supaHandleSession(session){
     await supaAdminLoadAll();
     renderAdminAll();
   }
-  /* 🔒 세션 확인 완료 — 첫 페인트용 힌트 해제(세션이 없으면 이때 #view-gate 가 드러난다) */
-  document.documentElement.classList.remove('has-auth-hint');
+  /* 🔒 세션 확인 완료 — 첫 페인트용 힌트 해제(세션이 없으면 이때 #view-gate 가 드러난다)
+     · 전환 순서: 먼저 화면 전환(gateApplyAuth→goView)으로 #view-redma 에 .active 를 붙인 뒤 힌트를 뺀다.
+       힌트를 먼저 빼면 goView 안의 레이아웃 재계산 순간 #view-redma 가 잠깐 display:none 이 되어
+       viewIn 애니메이션이 처음부터 다시 실행(0.25초 페이드)되기 때문 (2026-12-29) */
   if(typeof gateApplyAuth === 'function') gateApplyAuth();
+  document.documentElement.classList.remove('has-auth-hint');
   renderAuth();
 }
 
