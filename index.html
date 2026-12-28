@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>레드마 AI · 레이스픽 전문</title>
 <meta name="description" content="레드마 AI 공식 웹 서비스 — AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼">
+<link rel="prefetch" href="/sports/">
 <link rel="icon" type="image/png" href="assets/favicon-256.png">
 <style>
 @font-face{
@@ -30027,7 +30028,7 @@ function opsOnOpen(){
      B 크림슨(rotateX(70deg) rotateY(22deg) · 역방향) / C 시안(rotateX(52deg)) + 혜성 꼬리·궤도 입자
    + 로고 뒤→앞 깊이 레이어(뒤쪽 반고리 흐리게 · 앞쪽 반고리 선명하게) + 원본 sports/rs-logo.webp(무수정)
    + 홀로그램 라이트 스윕 1회 + 부유 호흡 + 깊이 펄스 링 + REDMA SPORTS + AI QUANT · PROBABILITY · EV.
-   총 3.0초(3000ms): 0~2.45 등장·유지 → 2.45~3.0 페이드아웃 → sports/ 이동. 건너뛰기 없음. */
+   총 3.0초(3000ms): 0~3.0 등장·유지 → 오버레이 완전 불투명 상태에서 곧장 /sports/ 이동(이동 전 페이드아웃 없음 — redmaai 화면 비침 0). 건너뛰기 없음. */
 .redma-sports-intro{
   --rsi-logo:clamp(156px, 20vmin, 190px);
   --rsi-wm:calc(var(--rsi-logo) * .164); --rsi-sub:calc(var(--rsi-logo) * .07);
@@ -30217,7 +30218,6 @@ function opsOnOpen(){
 }
 .redma-sports-intro.is-playing .rsi-wordmark{animation:rsiWordIn .42s cubic-bezier(.2,.8,.25,1) .46s both}
 .redma-sports-intro.is-playing .rsi-sub{animation:rsiSubIn .42s ease-out .66s both}
-.redma-sports-intro.is-leaving{pointer-events:none; animation:rsiOut .55s cubic-bezier(.4,0,.25,1) forwards}
 
 @keyframes rsiIn{from{opacity:0}to{opacity:1}}
 @keyframes rsiBgIn{from{opacity:0}to{opacity:1}}
@@ -30238,7 +30238,6 @@ function opsOnOpen(){
 @keyframes rsiScanSweep{0%{transform:translateY(-110%);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translateY(700%);opacity:0}}
 @keyframes rsiWordIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rsiSubIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes rsiOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.045)}}
 
 @media (max-width:720px){
   .redma-sports-intro{--rsi-logo:128px; --rsi-persp:620px}
@@ -30377,17 +30376,18 @@ function opsOnOpen(){
 <!-- SPORTS_INTRO_HTML_END -->
 <!-- SPORTS_INTRO_SCRIPT_START -->
 <script id="sportsIntroScript">
-/* ============ 06 · 레드마 스포츠 진입 인트로 (RS 3D 홀로그램 · 3.0초, 2026-12-27) ============
-   - 06 카드 '입장 하기 →' · PC 메가메뉴 / 모바일 아코디언 '06 레드마 스포츠' → 오버레이 재생 후 sports/ 이동
-   - 총 3000ms: 0~2450 등장·유지 → 2450~3000 페이드아웃 → 이동. 무조건 끝까지 재생(클릭·Esc 건너뛰기 없음)
+/* ============ 06 · 레드마 스포츠 진입 인트로 (RS 3D 홀로그램 · 3.0초, 2026-12-27 / 2026-12-29 깜빡임 수정) ============
+   - 06 카드 '입장 하기 →' · PC 메가메뉴 / 모바일 아코디언 '06 레드마 스포츠' → 오버레이 재생 후 /sports/ 이동
+   - 총 3000ms: 0~3000 등장·유지 → 오버레이 완전 불투명(opacity 1, #0B111E) 상태에서 곧장 /sports/ 이동.
+     이동 전 페이드아웃·오버레이 숨김 없음 — 아래 redmaai 화면(로그인 게이트)이 비치지 않는다. 무조건 끝까지 재생(클릭·Esc 건너뛰기 없음)
    - 재생 중 재클릭·중복 호출은 무시(isIntroPlaying/navigating 가드 — 타이머 중첩·조기 이동 없음)
    - prefers-reduced-motion: reduce → 인트로 없이 바로 이동
    - bfcache: pagehide 때 타이머 정리, pageshow(persisted) 때 오버레이 초기화(뒤로가기로 돌아와도 깨끗) */
 (function(){
   var OV = document.getElementById('sportsIntroOverlay');
-  var URL = 'sports/';
-  var FADE_AT = 2450, TOTAL_MS = 3000;
-  var tFade = null, tEnd = null;
+  var URL = '/sports/';
+  var TOTAL_MS = 3000;
+  var tEnd = null;
   var isIntroPlaying = false, navigating = false;
 
   function prefersReduced(){
@@ -30395,7 +30395,6 @@ function opsOnOpen(){
     catch(e){ return false; }
   }
   function clearTimers(){
-    if(tFade){ clearTimeout(tFade); tFade = null; }
     if(tEnd){ clearTimeout(tEnd); tEnd = null; }
   }
   function reset(){
@@ -30403,7 +30402,7 @@ function opsOnOpen(){
     isIntroPlaying = false; navigating = false;
     if(OV){
       OV.hidden = true;
-      OV.classList.remove('is-playing', 'is-leaving');
+      OV.classList.remove('is-playing');
       OV.setAttribute('aria-hidden', 'true');
     }
   }
@@ -30411,19 +30410,19 @@ function opsOnOpen(){
     if(navigating) return;
     navigating = true;
     clearTimers();
-    window.location.href = URL;
+    /* 오버레이는 손대지 않는다 — 완전 불투명 상태 그대로 /sports/ 로 이동해야 아래 화면이 안 비친다 */
+    window.location.assign(URL);
   }
   function openSportsIntro(){
     if(isIntroPlaying || navigating) return;        /* 3초 재생 중 다시 눌러도 무시 — 타이머 중첩·조기 이동 0 */
-    if(prefersReduced() || !OV){ navigating = true; window.location.href = URL; return; }
+    if(prefersReduced() || !OV){ navigating = true; window.location.assign(URL); return; }
     isIntroPlaying = true;
     clearTimers();
-    OV.classList.remove('is-leaving', 'is-playing');
+    OV.classList.remove('is-playing');
     OV.hidden = false;
     OV.setAttribute('aria-hidden', 'false');
     void OV.offsetWidth;                            /* 리플로우 강제 — 매번 처음부터 재생 */
     OV.classList.add('is-playing');
-    tFade = setTimeout(function(){ tFade = null; if(OV && !OV.hidden) OV.classList.add('is-leaving'); }, FADE_AT);
     tEnd  = setTimeout(function(){ tEnd = null; if(isIntroPlaying) go(); }, TOTAL_MS);
   }
   window.openSportsIntro = openSportsIntro;
