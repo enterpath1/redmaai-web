@@ -5,6 +5,24 @@
   const $ = id => document.getElementById(id);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+  /* 전체 템포 — 한 곳에서 관리 */
+  const TIMING = {
+    aiThink: 780,      /* 내 턴 종료 → AI 낼 패 결정 */
+    aiSelect: 620,     /* AI 바닥 2장 중 선택 */
+    aiDecide: 650,     /* AI 고/스톱 고민 */
+    playFly: 390,      /* 손패(또는 AI 손패) → 바닥 */
+    pinchIn: 95,       /* 내 패 클릭 → 엄지·검지 손끝이 휙 날아와 집기 */
+    pinchFly: 235,     /* 집은 채 카드와 함께 바닥으로 */
+    handExit: 135,     /* 도착 후 손끝이 튕겨 퇴장 */
+    flip: 340,         /* 중앙 더미 3D 뒤집기 */
+    flipHold: 400,     /* 앞면 확인 정지 */
+    drawnFly: 300,     /* 뒤집은 패 → 바닥 짝 */
+    matchHold: 560,    /* 짝 금본 하이라이트 정지 */
+    captureFly: 860,   /* 먹은 패 곡선 비행 */
+    stripPulse: 560,   /* 먹은 패 구역 도착 펄스 */
+    banner: 720        /* 이벤트 배너 */
+  };
+
   const DIFF_BASE = { 초급: 20, 중급: 35, 고급: 50, 프로: 80 };
   const DIFF_DESC = {
     초급: '초급 — 가끔 엉뚱한 패를 냅니다. 승리 +20P',
@@ -62,7 +80,6 @@
   }
   let backHTML = null;
   function backInner() { if (!backHTML) backHTML = Art.backSVG(); return backHTML; }
-  function thumbHTML(id) { return `<div class="thumb" data-id="${id}" title="${D.byId[id].name}">${cardInner(id)}</div>`; }
 
   // ---------- 정렬 ----------
   const KIND_ORDER = { gwang: 0, yeolk: 1, tti: 2, pi: 3, dpi: 3 };
@@ -76,24 +93,63 @@
   }
 
   // ---------- 렌더 ----------
-  function chipsHTML(ev) {
-    const c = [];
-    c.push(`<span class="chip ${ev.gwangCount ? '' : 'dim'}">광 <b>${ev.gwangCount}</b></span>`);
-    if (ev.gwangScore > 0) c.push(`<span class="chip done">${ev.gwangLabel} <b>+${ev.gwangScore}</b></span>`);
-    c.push(`<span class="chip ${ev.yeolkCount ? '' : 'dim'}">열끗 <b>${ev.yeolkCount}</b></span>`);
-    if (ev.godori) c.push(`<span class="chip done">고도리 <b>+5</b></span>`);
-    else c.push(`<span class="chip ${ev.godoriMonths.length ? '' : 'dim minor'}">고도리 <b>${ev.godoriMonths.length}/3</b></span>`);
-    c.push(`<span class="chip ${ev.ttiCount ? '' : 'dim'}">띠 <b>${ev.ttiCount}</b></span>`);
-    const hongHave = ev.ttiCards.filter(id => D.byId[id].sub === 'hong').length;
-    const cheongHave = ev.ttiCards.filter(id => D.byId[id].sub === 'cheong').length;
-    const choHave = ev.ttiCards.filter(id => D.byId[id].sub === 'cho').length;
-    c.push(`<span class="chip ${ev.hongdan ? 'done' : (hongHave ? '' : 'dim minor')}">홍단 <b>${ev.hongdan ? '+3' : hongHave + '/3'}</b></span>`);
-    c.push(`<span class="chip ${ev.cheongdan ? 'done' : (cheongHave ? '' : 'dim minor')}">청단 <b>${ev.cheongdan ? '+3' : cheongHave + '/3'}</b></span>`);
-    c.push(`<span class="chip ${ev.chodan ? 'done' : (choHave ? '' : 'dim minor')}">초단 <b>${ev.chodan ? '+3' : choHave + '/3'}</b></span>`);
-    if (ev.piScore > 0) c.push(`<span class="chip done">피 ${ev.piCount} <b>+${ev.piScore}</b></span>`);
-    else c.push(`<span class="chip ${ev.piCount ? '' : 'dim'}">피 <b>${ev.piCount}/10</b></span>`);
-    if (ev.hasGukjini) c.push(`<span class="chip">국진 <b>${ev.gukjiniAsPi ? '쌍피 2' : '열끗'}</b></span>`);
-    return c.join('');
+  /* 먹은 패 족보별 고정 칸 (나 · 레드마 AI 공통) — 빈 칸도 자리를 잡아 두어 어디로 들어오는지 바로 보인다 */
+  const CAP_SLOTS = [
+    { key: 'gwang', label: '광' },
+    { key: 'godori', label: '고도리' },
+    { key: 'yeolk', label: '열끗' },
+    { key: 'hong', label: '홍단' },
+    { key: 'cheong', label: '청단' },
+    { key: 'cho', label: '초단' },
+    { key: 'bi', label: '기타띠' },
+    { key: 'pi', label: '피' }
+  ];
+  function capGroupOf(id, who) {
+    const c = D.byId[id];
+    if (c.kind === 'gwang') return 'gwang';
+    if (c.kind === 'yeolk') {
+      if (id === 'm09-yeolk' && state.gukjiniAsPi[who]) return 'pi';
+      return c.godori ? 'godori' : 'yeolk';
+    }
+    if (c.kind === 'tti') return c.sub === 'hong' ? 'hong' : c.sub === 'cheong' ? 'cheong' : c.sub === 'cho' ? 'cho' : 'bi';
+    return 'pi';   /* 피 · 쌍피 */
+  }
+  let slotPulseUntil = { user: {}, ai: {} };
+  let justInUntil = {};   /* 방금 합류한 먹은 패 → renderAll 뒤에도 강조 스케일 유지 */
+  function pulseSlot(who, key) {
+    slotPulseUntil[who][key] = Date.now() + TIMING.stripPulse + 120;
+    const slotsEl = who === 'user' ? $('myCapSlots') : $('aiCapSlots');
+    const el = slotsEl && slotsEl.querySelector(`.cap-slot[data-slot="${key}"]`);
+    if (el) el.classList.add('slot-pulse');
+    const until = slotPulseUntil[who][key];
+    setTimeout(() => {
+      if (slotPulseUntil[who][key] === until) delete slotPulseUntil[who][key];
+      document.querySelectorAll(`.cap-slot[data-slot="${key}"].slot-pulse`).forEach(e => { if (Date.now() >= until) e.classList.remove('slot-pulse'); });
+    }, TIMING.stripPulse + 150);
+  }
+  function capSlotsHTML(who) {
+    const ev = E.evaluate(state, who);
+    const groups = {};
+    CAP_SLOTS.forEach(s => { groups[s.key] = []; });
+    state.captured[who].forEach(id => { const g = capGroupOf(id, who); if (groups[g]) groups[g].push(id); });
+    const doneMap = { gwang: ev.gwangScore > 0, godori: ev.godori, hong: ev.hongdan, cheong: ev.cheongdan, cho: ev.chodan, pi: ev.piScore > 0 };
+    return CAP_SLOTS.map(s => {
+      const ids = sortCards(groups[s.key]);
+      const done = !!doneMap[s.key] && ids.length > 0;
+      let cnt;
+      if (s.key === 'pi') cnt = ev.piCount + '장';
+      else if (s.key === 'godori' || s.key === 'hong' || s.key === 'cheong' || s.key === 'cho') cnt = Math.min(ids.length, 3) + '/3';
+      else cnt = String(ids.length);
+      const pulsing = !!(slotPulseUntil[who][s.key] && Date.now() < slotPulseUntil[who][s.key]);
+      const cls = 'cap-slot ' + s.key + (done ? ' done' : '') + (ids.length ? '' : ' empty') + (pulsing ? ' slot-pulse' : '');
+      const tnow = Date.now();
+      const thumbs = ids.map(id => `<div class="thumb${(justInUntil[id] && justInUntil[id] > tnow) ? ' just-in' : ''}" data-id="${id}" title="${D.byId[id].name}">${cardInner(id)}</div>`).join('');
+      return `<div class="${cls}" data-slot="${s.key}">` +
+        `<div class="slot-head"><span class="slot-lbl">${s.label}</span></div>` +
+        `<b class="slot-cnt"${ids.length ? '' : ' hidden'}>${cnt}</b>` +
+        `<div class="slot-strip" data-slot-strip="${s.key}">${ids.length ? thumbs : '<span class="slot-ph"></span>'}</div>` +
+        `</div>`;
+    }).join('');
   }
 
   function goTagsHTML(who) {
@@ -110,9 +166,7 @@
   function renderAI() {
     const ev = E.evaluate(state, 'ai');
     $('aiHand').innerHTML = state.hands.ai.map(() => `<div class="back">${backInner()}</div>`).join('');
-    $('aiChips').innerHTML = chipsHTML(ev);
-    const strip = $('aiCapStrip');
-    strip.innerHTML = state.captured.ai.length ? sortCards(state.captured.ai).map(thumbHTML).join('') : '<span class="cap-empty">획득한 패 없음</span>';
+    $('aiCapSlots').innerHTML = capSlotsHTML('ai');
     const g = state.goCount.ai;
     $('aiScoreText').innerHTML = '기본 <b>' + ev.basic + '</b>점' + (g ? ' · ' + g + '고' : '') + (state.shakes.ai ? ' · ×' + Math.pow(2, state.shakes.ai) : '');
     $('aiGoTags').innerHTML = goTagsHTML('ai');
@@ -121,13 +175,12 @@
 
   function renderMe() {
     const ev = E.evaluate(state, 'user');
-    $('myChips').innerHTML = chipsHTML(ev);
-    const strip = $('myCapStrip');
-    strip.innerHTML = state.captured.user.length ? sortCards(state.captured.user).map(thumbHTML).join('') : '<span class="cap-empty">획득한 패 없음</span>';
+    $('myCapSlots').innerHTML = capSlotsHTML('user');
     const g = state.goCount.user;
     const bd = ev.breakdown.map(b => `<span class="bd">${b.label} <b>+${b.pts}</b></span>`).join('');
+    const myTurn = state.phase === 'user-turn' || state.phase === 'user-select' || state.phase === 'user-decide';
     $('scorePanel').innerHTML =
-      `<div class="score-main"><span class="lbl">기본</span><b>${ev.basic}</b><span class="unit">점</span>${g ? `<span class="go-add">${g}고${g === 1 ? ' +1' : g === 2 ? ' +2' : ' +3'}</span>` : ''}${state.shakes.user ? `<span class="go-add">흔들기 ×${Math.pow(2, state.shakes.user)}</span>` : ''}</div>
+      `${myTurn ? '<span class="turn-badge me on">내 차례</span>' : ''}<div class="score-main"><span class="lbl">기본</span><b>${ev.basic}</b><span class="unit">점</span>${g ? `<span class="go-add">${g}고${g === 1 ? ' +1' : g === 2 ? ' +2' : ' +3'}</span>` : ''}${state.shakes.user ? `<span class="go-add">흔들기 ×${Math.pow(2, state.shakes.user)}</span>` : ''}</div>
        <div class="bd-list">${bd || '<span class="bd none">아직 모은 족보 없음</span>'}</div>`;
   }
 
@@ -184,6 +237,8 @@
     if (state.deck.length === 0 && state.phase !== 'gameover') text += ' · 마지막 패';
     el.textContent = text;
     el.className = 'turn-hint' + (ai ? ' ai' : '');
+    const ab = $('aiTurnBadge');
+    if (ab) ab.classList.toggle('on', ai && state.phase !== 'gameover');
   }
 
   function renderStatus() {
@@ -280,6 +335,14 @@
     return r2(r);
   }
 
+  function arcFrames(dx, dy, arc, rot, scale) {
+    return [
+      { transform: 'translate(0px,0px) rotate(0deg) scale(1)', offset: 0, easing: 'cubic-bezier(.25,.05,.35,1)' },
+      { transform: `translate(${(dx * 0.5).toFixed(1)}px, ${(dy * 0.5 - arc).toFixed(1)}px) rotate(${(rot * 0.55).toFixed(1)}deg) scale(${(1 + (scale - 1) * 0.5).toFixed(3)})`, offset: 0.5, easing: 'cubic-bezier(.4,0,.6,1)' },
+      { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${rot}deg) scale(${scale.toFixed(3)})`, offset: 1 }
+    ];
+  }
+
   async function animateFloat(el, to, o) {
     o = o || {};
     const from = reanchor(el);
@@ -288,13 +351,53 @@
     const arc = (o.arc != null) ? o.arc : Math.min(110, Math.max(26, Math.abs(dx) * 0.1 + Math.abs(dy) * 0.2));
     const rot = o.rot || 0;
     const dur = o.duration || 280;
-    const anim = el.animate([
-      { transform: 'translate(0px,0px) rotate(0deg) scale(1)', offset: 0, easing: 'cubic-bezier(.25,.05,.35,1)' },
-      { transform: `translate(${(dx * 0.5).toFixed(1)}px, ${(dy * 0.5 - arc).toFixed(1)}px) rotate(${(rot * 0.55).toFixed(1)}deg) scale(${(1 + (scale - 1) * 0.5).toFixed(3)})`, offset: 0.5, easing: 'cubic-bezier(.4,0,.6,1)' },
-      { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${rot}deg) scale(${scale.toFixed(3)})`, offset: 1 }
-    ], { duration: dur, fill: 'forwards' });
+    const anim = el.animate(arcFrames(dx, dy, arc, rot, scale), { duration: dur, fill: 'forwards' });
     try { await anim.finished; } catch (e) { /* noop */ }
     return r2(el.getBoundingClientRect());
+  }
+
+  // ---------- 엄지·검지 손끝 핀치 (내 패 클릭 시 집어서 던지기) ----------
+  const HAND_SIZE = 92, HAND_AX = 20 / 120, HAND_AY = 88 / 120;
+  const PINCH_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<defs><linearGradient id="ph-sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d6b0"/><stop offset="1" stop-color="#e3ab78"/></linearGradient></defs>' +
+    '<g stroke="#2b1a10" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="url(#ph-sk)">' +
+    '<path d="M120 10 C98 10 70 26 42 52 C30 63 18 74 18 84 C18 94 30 98 40 92 C52 84 70 66 90 52 C102 44 112 42 120 42 Z"/>' +
+    '<path d="M120 84 C98 80 72 74 44 80 C32 83 22 88 22 96 C22 104 34 108 46 104 C66 98 92 100 120 104 Z" fill="#e8b280"/>' +
+    '</g>' +
+    '<path d="M27 79 C32 73 39 75 42 81" fill="none" stroke="#c1855a" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M31 97 C36 94 41 95 44 99" fill="none" stroke="#c1855a" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M76 46 C80 50 82 55 84 61" fill="none" stroke="#b97e54" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
+    '<path d="M78 86 C82 86 86 87 90 89" fill="none" stroke="#b97e54" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
+    '</svg>';
+
+  function makePinchHand(anchor) {
+    const el = document.createElement('div');
+    el.className = 'pinch-hand';
+    el.innerHTML = PINCH_SVG;
+    el.style.left = (anchor.x - HAND_SIZE * HAND_AX) + 'px';
+    el.style.top = (anchor.y - HAND_SIZE * HAND_AY) + 'px';
+    el.style.opacity = '0';
+    animLayerEl().appendChild(el);
+    return el;
+  }
+
+  function handIn(hand) {
+    const a = hand.animate([
+      { transform: 'translate(74px,-64px) rotate(-16deg) scale(.86)', opacity: 0, offset: 0, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: 'translate(0px,0px) rotate(0deg) scale(1.05)', opacity: 1, offset: .78, easing: 'cubic-bezier(.3,.1,.4,1)' },
+      { transform: 'translate(-2px,2px) rotate(2deg) scale(.97)', opacity: 1, offset: 1 }
+    ], { duration: TIMING.pinchIn, fill: 'forwards' });
+    return a.finished.catch(() => {});
+  }
+
+  function handOut(hand) {
+    reanchor(hand);
+    const ex = hand.animate([
+      { transform: 'translate(0px,0px) rotate(0deg) scale(1)', opacity: 1, offset: 0, easing: 'cubic-bezier(.35,0,.8,.5)' },
+      { transform: 'translate(58px,74px) rotate(20deg) scale(.86)', opacity: 0, offset: 1 }
+    ], { duration: TIMING.handExit, fill: 'forwards' });
+    const kill = () => { try { hand.remove(); } catch (e) { /* noop */ } };
+    try { ex.finished.then(kill).catch(kill); } catch (e) { kill(); }
   }
 
   /* 한 스텝의 카드 이동을 처음부터 끝까지 연속으로 보여 준다.
@@ -340,7 +443,7 @@
       const lastC = floorCards.length ? floorCards[floorCards.length - 1].getBoundingClientRect() : null;
       const cw = firstC ? firstC.width : 78, ch = firstC ? firstC.height : 117;
       const gap = 8;
-      const jobs = [];
+      const items = [];
       for (let i = 0; i < handLost.length; i++) {
         const id = handLost[i];
         if (!srcRects[i]) continue;
@@ -361,11 +464,30 @@
           to = { left: flRect.left + flRect.width / 2 - cw / 2 + (i - (handLost.length - 1) / 2) * (cw * 0.7), top: flRect.top + flRect.height / 2 - ch / 2, width: cw, height: ch };
         }
         el.style.zIndex = String(30 + i);
-        jobs.push((async () => { if (i) await sleep(i * 55); await animateFloat(el, to, { duration: 280, arc: 24 + i * 6, rot: (i % 2 ? -7 : 7) }); })());
+        items.push({ id, el, to, i });
       }
       srcEls.forEach(e => e.classList.add('leaving'));
-      await Promise.all(jobs);
-      Snd.playSlap();
+      if (actor === 'user' && items.length === 1) {
+        /* 내 패 클릭: 엄지·검지 손끝이 패 우상단을 휙 집어(95ms) → 집은 채 함께 바닥으로(235ms) 착! → 튕겨 퇴장(135ms) */
+        const cardEl = items[0].el, to = items[0].to;
+        const sr = srcRects[0];
+        const hand = makePinchHand({ x: sr.left + sr.width * 0.86, y: sr.top + sr.height * 0.09 });
+        await handIn(hand);
+        const from = reanchor(cardEl);
+        const dx = to.left - from.left, dy = to.top - from.top;
+        const scale = to.width / from.width;
+        const arc = 26, rot = 4;
+        const ca = cardEl.animate(arcFrames(dx, dy, arc, rot, scale), { duration: TIMING.pinchFly, fill: 'forwards' });
+        const ha = hand.animate(arcFrames(dx, dy, arc, rot, 1), { duration: TIMING.pinchFly, fill: 'forwards' });
+        try { await Promise.all([ca.finished, ha.finished]); } catch (e) { /* noop */ }
+        Snd.playSlap();
+        reanchor(cardEl);
+        handOut(hand);
+      } else {
+        const jobs = items.map(it => (async () => { if (it.i) await sleep(it.i * 70); await animateFloat(it.el, it.to, { duration: TIMING.playFly, arc: 30 + it.i * 6, rot: (it.i % 2 ? -7 : 7) }); })());
+        await Promise.all(jobs);
+        Snd.playSlap();
+      }
     }
 
     // 2) 중앙 더미 3D 뒤집기(rotateY 180→0) → 앞면 확인 → 바닥으로 이동
@@ -377,11 +499,11 @@
       el.style.zIndex = '36';
       const flip = el.querySelector('.flip3d');
       if (flip) {
-        const fa = flip.animate([{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }], { duration: 320, easing: 'cubic-bezier(.3,.1,.4,1)', fill: 'forwards' });
+        const fa = flip.animate([{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }], { duration: TIMING.flip, easing: 'cubic-bezier(.3,.1,.4,1)', fill: 'forwards' });
         try { await fa.finished; } catch (e) { /* noop */ }
       } else { await sleep(200); }
       Snd.play('flip');
-      await sleep(130);   // 앞면 확인 텀
+      await sleep(TIMING.flipHold);   // 앞면 확인 정지
       const flRect = floorEl.getBoundingClientRect();
       const floorCards = Array.from(floorEl.querySelectorAll('.card:not(.leaving)'));
       const firstC = floorCards[0] ? floorCards[0].getBoundingClientRect() : null;
@@ -407,7 +529,7 @@
         }
       }
       el.style.zIndex = '38';
-      await animateFloat(el, to, { duration: 260, arc: 46, rot: 6 });
+      await animateFloat(el, to, { duration: TIMING.drawnFly, arc: 46, rot: 6 });
     }
 
     // 3) 짝 맞음 : 밝은 금빛 테두리 + 살짝 확대(1.12)로 ~420ms 정지 + 쪽!/짝!
@@ -415,7 +537,7 @@
       : (capturedNow.length >= 2 && !evTypes.some(t => t === 'shake' || t === 'bomb') ? capturedNow.slice() : []);
     const hlSet = new Set(highlightIds);
     if (hlSet.size) {
-      await sleep(90);
+      await sleep(140);
       hlSet.forEach(id => {
         const fl = floats.get(id);
         if (fl) fl.classList.add('match-glow');
@@ -425,20 +547,18 @@
       else if (evTypes.includes('ddadak')) { Snd.playMatch(); info.preSounded.add('ddadak'); info.matchSounded = true; }
       else if (pendingGroup) { Snd.playMatch(); info.matchSounded = true; }
       else if (!evTypes.some(t => t === 'jappuk' || t === 'ppeokTake')) { Snd.playMatch(); info.matchSounded = true; }
-      await sleep(420);
+      await sleep(TIMING.matchHold);
     }
 
-    // 4) 먹은 패(2~4장 + 뺏은 피) → 내 / 레드마 AI 먹은 패 구역으로 곡선 비행 → 쏙!
+    // 4) 먹은 패(2~4장 + 뺏은 피) → 족보별 제 칸(광/고도리/열끗/홍단/청단/초단/기타띠/피)으로 곡선 비행 → 쏙!
     const flyOrder = capturedNow.concat(stolen);
     if (flyOrder.length) {
-      const stripEl = actor === 'user' ? $('myCapStrip') : $('aiCapStrip');
-      const sr = stripEl.getBoundingClientRect();
+      const slotsEl = actor === 'user' ? $('myCapSlots') : $('aiCapSlots');
+      const sr0 = slotsEl.getBoundingClientRect();
       const cs = getComputedStyle(document.documentElement);
       const tw = parseFloat(cs.getPropertyValue('--cap-w')) || 34;
       const th = tw * 1.5;
-      const existing = stripEl.querySelectorAll('.thumb').length;
-      const maxLeft = Math.max(sr.left, sr.right - tw - 2);
-      const total = flyOrder.length;
+      const seenInSlot = {};
       const jobs = [];
       flyOrder.forEach((id, i) => {
         let el = floats.get(id);
@@ -447,7 +567,7 @@
           let src = null;
           if (dc) { src = r2(dc.getBoundingClientRect()); dc.classList.add('leaving'); }
           else if (vis.captured[other].includes(id)) {
-            const os = (other === 'user' ? $('myCapStrip') : $('aiCapStrip')).getBoundingClientRect();
+            const os = (other === 'user' ? $('myCapSlots') : $('aiCapSlots')).getBoundingClientRect();
             src = { left: os.left + 8, top: os.top + (os.height - th) / 2, width: tw, height: th };
           }
           if (!src) return;
@@ -456,18 +576,23 @@
         }
         el.classList.remove('match-glow');
         el.style.zIndex = String(50 + i);
-        const step = tw * 0.86;
-        let left = sr.left + (existing + i) * step;
-        if (left > maxLeft) left = Math.max(sr.left, maxLeft - (total - 1 - i) * (tw * 0.5));
-        const to = { left, top: sr.top + (sr.height - th) / 2, width: tw, height: th };
+        const key = capGroupOf(id, actor);
+        const slotEl = slotsEl.querySelector(`.cap-slot[data-slot="${key}"]`);
+        const slotStrip = slotEl ? slotEl.querySelector('.slot-strip') : null;
+        const sr = slotStrip ? slotStrip.getBoundingClientRect() : sr0;
+        const existing = slotStrip ? slotStrip.querySelectorAll('.thumb').length : 0;
+        const k = seenInSlot[key] || 0;
+        seenInSlot[key] = k + 1;
+        const maxLeft = Math.max(sr.left, sr.right - tw - 1);
+        let left = sr.left + (existing + k) * (tw * 0.86);
+        if (left > maxLeft) left = Math.max(sr.left, maxLeft - Math.min(k, 2) * (tw * 0.4));
+        const to = { left, top: sr.top + Math.max(0, (sr.height - th) / 2), width: tw, height: th };
         jobs.push((async () => {
-          if (i) await sleep(i * 55);
-          await animateFloat(el, to, { duration: 680, arc: 70 + i * 14, rot: (i % 2 ? -12 : 12) });
+          if (i) await sleep(i * 70);
+          await animateFloat(el, to, { duration: TIMING.captureFly, arc: 90 + i * 16, rot: (i % 2 ? -12 : 12) });
         })());
       });
       await Promise.all(jobs);
-      stripEl.classList.remove('cap-pulse'); void stripEl.offsetWidth; stripEl.classList.add('cap-pulse');
-      setTimeout(() => stripEl.classList.remove('cap-pulse'), 560);
       Snd.play('select');
       info.landedIds = flyOrder.slice();
     }
@@ -492,14 +617,31 @@
   }
 
   function markLanded(anim) {
+    const end = Date.now() + 900;
+    anim.landedIds.forEach(id => { justInUntil[id] = end; });
     anim.landedIds.forEach(id => {
       document.querySelectorAll(`.thumb[data-id="${id}"]`).forEach(el => {
         el.classList.remove('just-in'); void el.offsetWidth; el.classList.add('just-in');
-        setTimeout(() => el.classList.remove('just-in'), 900);
       });
     });
+    setTimeout(() => { anim.landedIds.forEach(id => { if (justInUntil[id] === end) delete justInUntil[id]; }); }, 940);
     const sp = anim.actor === 'user' ? $('scorePanel') : $('aiScoreText');
     if (sp) { sp.classList.remove('bump'); void sp.offsetWidth; sp.classList.add('bump'); setTimeout(() => sp.classList.remove('bump'), 700); }
+  }
+
+  /* 점수 변화 시 "+N점" 살짝 팝 */
+  function showScorePop(actor, delta) {
+    if (!delta) return;
+    const anchor = actor === 'user' ? $('scorePanel') : $('aiScoreText');
+    if (!anchor) return;
+    const r = anchor.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'score-pop ' + (actor === 'user' ? 'me' : 'ai');
+    el.textContent = '+' + delta + '점';
+    el.style.left = Math.round(r.left + r.width / 2) + 'px';
+    el.style.top = Math.round(actor === 'user' ? r.top - 4 : r.bottom + 18) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => { try { el.remove(); } catch (e) { /* noop */ } }, 1150);
   }
 
   // ---------- 고(GO) 연출 ----------
@@ -539,7 +681,7 @@
       if (!m) continue;
       if (!preSounded || !preSounded.has(ev.type)) Snd.play(m[1]);
       if (ev.type === 'bomb') { shakeTable(2); }
-      await bannerHTML(m[0], 720, ev.type === 'godori' ? 'small go-2' : 'small');
+      await bannerHTML(m[0], TIMING.banner, ev.type === 'godori' ? 'small go-2' : 'small');
     }
   }
 
@@ -551,7 +693,18 @@
     });
     renderAll();
     cleanupAnim(anim);
-    if (anim && anim.landedIds && anim.landedIds.length) markLanded(anim);
+    if (anim && anim.landedIds && anim.landedIds.length) {
+      /* 도착한 카드가 들어간 족보 칸(광/고도리/열끗/홍단/청단/초단/기타띠/피)에 골드·에메랄드 펄스 */
+      new Set(anim.landedIds.map(id => capGroupOf(id, anim.actor))).forEach(key => pulseSlot(anim.actor, key));
+      markLanded(anim);
+    }
+    if (anim && anim.actor) {
+      const delta = after[anim.actor].basic - beforeEval[anim.actor].basic;
+      if (delta > 0) {
+        if (!(anim.landedIds && anim.landedIds.length)) markLanded(anim);
+        showScorePop(anim.actor, delta);
+      }
+    }
     /* 같은 그림 맞음(일반 획득) — 애니메이션이 이미 쪽!/짝! 소리를 냈으면 건너뛴다 */
     if (capsBefore && !(anim && anim.matchSounded)) {
       const gained = state.captured.user.length > capsBefore.user || state.captured.ai.length > capsBefore.ai;
@@ -598,7 +751,7 @@
   async function aiTurn() {
     aiLock = true;
     renderAll();
-    await sleep(620);
+    await sleep(TIMING.aiThink);
     if (!state || state.phase !== 'ai-turn') { aiLock = false; return; }
     const mv = AI.chooseMove(state);
     if (!mv) { aiLock = false; return; }
@@ -617,7 +770,7 @@
 
   async function aiSelect() {
     aiLock = true;
-    await sleep(420);
+    await sleep(TIMING.aiSelect);
     const pick = AI.chooseFloor(state);
     const vis = visSnapshot();
     const before = evalAll();
@@ -629,7 +782,7 @@
 
   async function aiDecide() {
     aiLock = true;
-    await sleep(520);
+    await sleep(TIMING.aiDecide);
     const choice = AI.chooseGoStop(state);
     const before = evalAll();
     try { E.decideGoStop(state, 'ai', choice); } catch (err) { console.error(err); }

@@ -47,19 +47,20 @@
   </header>
 
   <main class="table" id="table">
+    <div class="felt-watermark" aria-hidden="true"><img src="assets/ra-logo.png" alt="" draggable="false"></div>
     <div class="edge-flash" id="edgeFlash"></div>
 
     <section class="seat seat-ai">
       <div class="seat-head">
         <div class="who"><span class="dot ai"></span>레드마 AI <em id="aiDiffTag">중급</em></div>
         <div class="go-tags" id="aiGoTags"></div>
+        <span class="turn-badge ai" id="aiTurnBadge">레드마 AI 차례</span>
         <div class="pts" id="aiScoreText">기본 0점</div>
       </div>
       <div class="row-ai">
         <div class="hand-back" id="aiHand"></div>
         <div class="cap-zone">
-          <div class="chips" id="aiChips"></div>
-          <div class="cap-strip" id="aiCapStrip"></div>
+          <div class="cap-slots" id="aiCapSlots"></div>
         </div>
       </div>
     </section>
@@ -81,8 +82,7 @@
     <section class="seat seat-me">
       <div class="row-me">
         <div class="cap-zone">
-          <div class="chips" id="myChips"></div>
-          <div class="cap-strip" id="myCapStrip"></div>
+          <div class="cap-slots" id="myCapSlots"></div>
         </div>
         <div class="score-panel" id="scorePanel"></div>
       </div>
