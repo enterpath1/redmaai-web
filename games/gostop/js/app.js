@@ -198,6 +198,7 @@
   function renderAI() {
     const ev = E.evaluate(state, 'ai');
     $('aiHand').innerHTML = state.hands.ai.map(() => `<div class="back">${backInner()}</div>`).join('');
+    const hn = $('aiHandN'); if (hn) hn.textContent = state.hands.ai.length;
     $('aiCapSlots').innerHTML = capSlotsHTML('ai');
     const g = state.goCount.ai;
     $('aiScoreText').innerHTML = '기본 <b>' + ev.basic + '</b>점' + (g ? ' · ' + g + '고' : '') + (state.shakes.ai ? ' · ×' + Math.pow(2, state.shakes.ai) : '');
@@ -314,6 +315,7 @@
   function renderStatus() {
     const p = loadPoints();
     $('todayPts').textContent = p.earned + 'P';
+    const mc = $('todayPtsChip'); if (mc) mc.innerHTML = '오늘 <b>' + p.earned + 'P</b>/150P';
     const last = state.log.length ? state.log[state.log.length - 1] : null;
     $('logLine').textContent = last ? onlineLogText(last.text) : '';
   }
@@ -321,10 +323,11 @@
   function renderAll() {
     if (!state) return;
     renderAI(); renderMe(); renderFloor(); renderDeck(); renderHand(); renderActionBar(); renderTurnHint(); renderStatus();
+    fitLayout();
   }
 
   // ---------- 오버레이 ----------
-  function openOverlay(id) { $(id).classList.add('open'); }
+  function openOverlay(id) { const mp = $('menuPop'); if (mp) mp.hidden = true; const mb = $('btnMenu'); if (mb) mb.setAttribute('aria-expanded', 'false'); $(id).classList.add('open'); }
   function closeOverlay(id) { $(id).classList.remove('open'); }
   function closeAllOverlays() { ['ovSelect', 'ovDecide', 'ovResult', 'ovRule', 'ovDiff', 'ovQuit', 'ovBye', 'ovLobby', 'ovLeft'].forEach(closeOverlay); }
 
@@ -1305,7 +1308,7 @@
 
   // ---------- 그만하기 / 작별 ----------
   /* 나가기·그만하기 계열 버튼 — 이걸 첫 클릭하면 입장 나팔을 울리지 않고 즉시 취소한다 */
-  const QUIT_CANCEL_SEL = '#btnQuit, #btnBackHub, #btnQuitConfirm, #btnQuitCancel, #ovQuit, #btnLeaveRoom, #btnResultQuit';
+  const QUIT_CANCEL_SEL = '#btnQuit, #btnBackHub, #btnQuitConfirm, #btnQuitCancel, #ovQuit, #btnLeaveRoom, #btnResultQuit, #menuQuit, #menuPop';
   function cancelEntryBugle() {
     entryBuglePending = false;
     entryBugleWaiting = false;
@@ -1413,11 +1416,103 @@
   });
   $('btnQuit').addEventListener('click', () => { cancelEntryBugle(); openQuit(); Snd.play('click'); });
 
+  // ---------- ☰ 메뉴 (모바일·폴드: 테마 · 규칙 · 그만하기) ----------
+  function setMenuOpen(open) {
+    const mp = $('menuPop'), mb = $('btnMenu');
+    if (mp) mp.hidden = !open;
+    if (mb) mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  $('btnMenu').addEventListener('click', (e) => {
+    e.stopPropagation();
+    Snd.play('click');
+    setMenuOpen($('menuPop').hidden);
+  });
+  $('menuTheme').addEventListener('click', () => { setMenuOpen(false); $('btnTheme').click(); });
+  $('menuRule').addEventListener('click', () => { setMenuOpen(false); $('btnRule').click(); });
+  $('menuQuit').addEventListener('click', () => { setMenuOpen(false); cancelEntryBugle(); openQuit(); Snd.play('click'); });
+  document.addEventListener('pointerdown', (e) => {
+    const mp = $('menuPop'), mb = $('btnMenu');
+    if (!mp || mp.hidden) return;
+    if (mp.contains(e.target) || (mb && mb.contains(e.target))) return;
+    setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (e) => { const mp = $('menuPop'); if (e.key === 'Escape' && mp && !mp.hidden) setMenuOpen(false); });
+
+  // ---------- 화면 높이 맞춤 (모바일·폴드·짧은 화면) ----------
+  /* 좌석/바닥/손패가 서로 겹치거나 잘리지 않도록 컴팩트 치수를 단계적으로 줄이고,
+     그래도 안 들어가면 is-scroll 로 자연 스크롤(모든 패 온전히 표시)로 전환한다. */
+  const FIT_VARS = ['--cap-w', '--hand-w', '--floor-w', '--gap-hand', '--gap-floor'];
+  function layoutFits() {
+    const table = $('table'), ai = $('aiZone'), me = $('myZone'), floorEl = $('floor'), hint = $('turnHint'), center = document.querySelector('.center');
+    if (!table || !ai || !me || !floorEl || !hint || !center) return true;
+    const R = el => el.getBoundingClientRect();
+    const a = R(ai), m = R(me), f = R(floorEl), h = R(hint), c = R(center), t = R(table);
+    if (a.bottom > c.top + 0.5) return false;
+    if (f.top < c.top - 0.5 || h.bottom > c.bottom + 0.5) return false;
+    if (f.bottom > h.top + 0.5) return false;
+    if (h.bottom > m.top + 0.5) return false;
+    if (a.bottom > m.top + 0.5) return false;
+    if (floorEl.scrollHeight > floorEl.clientHeight + 1) return false;
+    if (table.scrollHeight > table.clientHeight + 1) return false;
+    const cards = floorEl.querySelectorAll('.card');
+    for (let i = 0; i < cards.length; i++) {
+      const r = R(cards[i]);
+      if (r.top < f.top - 0.6 || r.bottom > f.bottom + 0.6 || r.left < f.left - 0.6 || r.right > f.right + 0.6) return false;
+    }
+    return true;
+  }
+  function applyWmSize() {
+    const centerEl = document.querySelector('.center');
+    const wm = centerEl && centerEl.querySelector('.wm-inner');
+    if (!centerEl || !wm) return;
+    const ch = centerEl.clientHeight, cw = centerEl.clientWidth;
+    if (ch <= 0) return;
+    const w = Math.max(72, Math.min(340, Math.round(Math.min(ch * 0.62, cw * 0.42))));
+    wm.style.setProperty('--wm-w', w + 'px');
+  }
+  function fitLayout() {
+    const root = document.documentElement;
+    if (!$('table')) return;
+    document.body.classList.remove('is-scroll');
+    FIT_VARS.forEach(v => root.style.removeProperty(v));
+    const compact = window.matchMedia('(max-width: 900px), (max-height: 760px)').matches;
+    if (compact) {
+      const cs = getComputedStyle(root);
+      const base = {};
+      FIT_VARS.forEach(v => { base[v] = parseFloat(cs.getPropertyValue(v)); });
+      fitFloor();
+      if (!layoutFits()) {
+        let ok = false;
+        for (let k = 0.96; k >= 0.70 - 1e-9; k -= 0.04) {
+          FIT_VARS.forEach(v => {
+            const b = base[v]; if (!isFinite(b)) return;
+            const isGap = (v === '--gap-hand' || v === '--gap-floor');
+            root.style.setProperty(v, (isGap ? Math.max(2, Math.round(b * k)) : Math.round(b * k)) + 'px');
+          });
+          fitFloor();
+          if (layoutFits()) { ok = true; break; }
+        }
+        if (!ok) {
+          /* 극단적으로 공간이 부족 — 겹침/잘림 대신 자연 스크롤 */
+          FIT_VARS.forEach(v => root.style.removeProperty(v));
+          document.body.classList.add('is-scroll');
+          fitFloor();
+        }
+      }
+    } else {
+      fitFloor();
+    }
+    applyWmSize();
+  }
+
   function applyTheme() {
     document.body.dataset.theme = theme;
     const b = $('btnTheme');
     b.querySelector('.ic').textContent = theme === 'dark' ? '🌙' : '☀️';
     b.querySelector('.lbl').textContent = theme === 'dark' ? '다크' : '라이트';
+    const mi = $('menuThemeIc'), mt = $('menuThemeTxt');
+    if (mi) mi.textContent = theme === 'dark' ? '☀️' : '🌙';
+    if (mt) mt.textContent = theme === 'dark' ? '라이트 모드' : '다크 모드';
     document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#04100b' : '#ecdfc6');
   }
   function applySoundUI() {
@@ -1555,11 +1650,14 @@
     if (mode === 'online' && online.active && !online.ended) {
       info.hidden = false;
       info.textContent = '방 ' + online.code + ' · ' + (online.myNick || '나') + ' vs ' + (online.oppNick || '상대');
+      const rc = $('roomChip'); if (rc) { rc.hidden = false; rc.textContent = '방 ' + online.code; }
     } else if (mode === 'online' && online.code && online.role === 'host' && online.session) {
       info.hidden = false;
       info.textContent = '방 ' + online.code + ' · 입장 대기 중';
+      const rc = $('roomChip'); if (rc) { rc.hidden = false; rc.textContent = '방 ' + online.code; }
     } else {
       info.hidden = true; info.textContent = '';
+      const rc = $('roomChip'); if (rc) { rc.hidden = true; rc.textContent = ''; }
     }
     const bt = $('btnLobbyTxt');
     if (bt) bt.textContent = (mode === 'online' && online.code) ? ('방 ' + online.code) : '방·매칭';
@@ -2332,7 +2430,7 @@
     get busy() { return !!animBusy; },
     setMode, openLobby, startQuickMatch,
     resetDemo() { window.GostopGallop.stop(); const el = $('banner'); el.className = ''; el.innerHTML = ''; },
-    fitFloor
+    fitFloor, fitLayout, layoutFits
   };
 
   // ---------- 부팅 ----------
@@ -2353,7 +2451,11 @@
   /* 페이지 이탈·백그라운드 전환 시 재생 중인 입장 나팔 즉시 정지 */
   window.addEventListener('pagehide', cancelEntryBugle);
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelEntryBugle(); });
-  window.addEventListener('resize', () => { if (window.GostopGallop) window.GostopGallop.resize(); fitFloor(); });
+  window.addEventListener('resize', () => { if (window.GostopGallop) window.GostopGallop.resize(); fitLayout(); });
+  window.addEventListener('orientationchange', () => setTimeout(fitLayout, 120));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitLayout);
+  window.addEventListener('load', fitLayout);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLayout); } catch (e) { /* noop */ }
   startRound();
   applyUrlParams();
 })();
