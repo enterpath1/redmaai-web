@@ -4765,6 +4765,8 @@ body::before{
 }
 
 /* ===== 🔒 로그인 게이트 (비로그인 회원 전용 콘텐츠 차단) ===== */
+/* 새로고침 직후 첫 페인트 — localStorage 에 Supabase 토큰이 있으면 세션 복원 전까지 게이트를 숨긴다 (1초 깜빡임 방지) */
+html.has-auth-hint #view-gate{display:none!important}
 #view-gate{width:100%}
 .gate-card{max-width:640px;margin:40px auto;padding:44px 36px 38px;border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 44px rgba(3,6,12,.45);text-align:center}
 .gate-lock{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--red-soft);border:1px solid rgba(225,29,72,.35)}
@@ -5309,6 +5311,9 @@ body::before{
 <script>
   /* 다크/라이트 테마: 기본은 라이트, 깜빡임 방지를 위해 본문 렌더 전에 저장값을 적용 */
   (function(){try{if(localStorage.getItem('redmaai-theme')!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+  /* 🔒 로그인 세션 힌트: Supabase auth 토큰(sb-*-auth-token)이 저장돼 있으면 첫 페인트부터 <html class="has-auth-hint"> 로 #view-gate 를 숨긴다.
+     실제 세션 확인(supaHandleSession) 뒤 세션이 없으면 그때 클래스가 제거되어 게이트가 정상 표시된다. */
+  (function(){try{var h=false;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-.*-auth-token$/.test(k)){h=true;break;}}if(h)document.documentElement.classList.add('has-auth-hint');}catch(e){}})();
 </script>
 <!-- Supabase JS v2 (공개 CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -20055,6 +20060,7 @@ async function authSubmit(){
   }
 }
 async function authLogout(){
+  document.documentElement.classList.remove('has-auth-hint');   /* 🔒 로그아웃 즉시 게이트 표시 허용 */
   if(sb) await sb.auth.signOut();
   authPendingAdminTab = null;
   await supaHandleSession(null);
@@ -20148,13 +20154,15 @@ async function supaHandleSession(session){
     await supaAdminLoadAll();
     renderAdminAll();
   }
+  /* 🔒 세션 확인 완료 — 첫 페인트용 힌트 해제(세션이 없으면 이때 #view-gate 가 드러난다) */
+  document.documentElement.classList.remove('has-auth-hint');
   if(typeof gateApplyAuth === 'function') gateApplyAuth();
   renderAuth();
 }
 
 /* ---------- 초기화 ---------- */
 (async function initRedmaSupa(){
-  if(!sb){ console.warn('supabase-js not loaded — static fallback'); return; }
+  if(!sb){ document.documentElement.classList.remove('has-auth-hint'); console.warn('supabase-js not loaded — static fallback'); return; }
   try{
     const _rgDirect = /^#\/?redgame$/.test(location.hash || '');   /* 🔒 레드겜 해시로 첫 진입 — 세션 복원 뒤 관리자만 연다 (2026-12-27) */
     await supaLoadPublicData();
@@ -20176,7 +20184,7 @@ async function supaHandleSession(session){
     });
     supaBindRealtime();
     SUPA.ready = true;
-  }catch(e){ console.warn('supa init error', e); }
+  }catch(e){ document.documentElement.classList.remove('has-auth-hint'); console.warn('supa init error', e); }
 })();
 /* ---------- 이용 안내 모달 (사용자 매뉴얼) ---------- */
 /* 이용 안내 아코디언 (2026-12-25) — 기본 전부 접힘, 누른 항목만 펼침 */
