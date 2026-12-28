@@ -167,6 +167,13 @@
     font-size: 12px; font-weight: 800; color: var(--ink-2); border: 1.5px solid var(--border-soft);
     background: var(--card); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
   }
+  .fresh-pill {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 900;
+    color: var(--teal); border: 1.5px solid var(--teal); background: var(--teal-bg);
+    border-radius: 999px; padding: 3px 9px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    transition: color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .fresh-pill.done { color: var(--accent-strong); border-color: var(--accent-border); background: var(--accent-bg); }
   .hud { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
   .hud b { color: var(--ink); font-variant-numeric: tabular-nums; }
   .hud-sep { opacity: .5; }
@@ -404,6 +411,12 @@
   .res-stat.res-pts b { color: var(--accent-strong); }
   .res-note { margin: 0 0 15px; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
   .res-note b { color: var(--accent-strong); }
+  .res-cycle {
+    margin: -7px 0 14px; padding: 8px 11px; border-radius: 11px;
+    background: var(--teal-bg); border: 1.5px solid var(--teal); color: var(--teal);
+    font-size: 12.5px; font-weight: 900; line-height: 1.45;
+  }
+  .res-cycle[hidden] { display: none; }
   .res-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .res-btn {
     height: 50px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--card-2);
@@ -465,6 +478,7 @@
     .stage-head { min-height: 28px; }
     .sh-title { font-size: 13.5px; }
     .hint-tag { display: none; }
+    .fresh-pill { font-size: 11px; padding: 2px 8px; }
     .hud { font-size: 12.5px; }
     .board-wrap { flex: 0 0 auto; }
     .board { border-radius: 14px; }
@@ -523,6 +537,7 @@
         <div class="sh-left">
           <span class="sh-title">🏇 질주 화보</span>
           <span class="photo-pill" id="photoPill">화보 1 / 3</span>
+          <span class="fresh-pill" id="freshPill">남은 새 그림 3장</span>
           <span class="hint-tag" id="hintTag">3×2 · 6조각</span>
         </div>
         <div class="hud">
@@ -584,7 +599,7 @@
               <li><span class="num">4</span><span><b>⏱ 제한 시간</b>은 초급 <b>0:25</b> · 중급 <b>0:40</b> · 고급 <b>0:55</b> · 프로 <b>1:20</b>! 마지막 10초는 빨간 불이 깜빡이며 째깍째깍 울려요.</span></li>
               <li><span class="num">5</span><span>제한 시간 안에 완성하지 못하면 <b>탈락</b>! → <b>다시 풀기</b>(같은 화보) 또는 <b>새 판으로</b>(다른 화보)를 골라요. 잃는 포인트는 <b>0P</b>예요.</span></li>
               <li><span class="num">6</span><span>막히면 <b>👁 원본 3초 엿보기</b>로 잠깐 보고 이어서 맞춰요.</span></li>
-              <li><span class="num">7</span><span><b>매 판마다 새 화보!</b> 난이도마다 화보 3장이 돌아가고, 끝내고 다시 해도 같은 사진은 연달아 나오지 않아요.</span></li>
+              <li><span class="num">7</span><span><b>한 번 푼 화보는 다시 안 나와요!</b> 난이도마다 화보 3장을 모두 풀면 새 바퀴로 다시 섞이고, 직전 화보는 연달아 나오지 않아요. 시간 초과로 못 푼 화보는 다시 나와요.</span></li>
             </ul>
           </div></div>
         </div>
@@ -625,6 +640,7 @@
       <div class="res-stat res-pts"><span>획득 포인트</span><b id="resPts">+15P</b></div>
     </div>
     <p class="res-note">일일 상한 150P · 오늘 적립 <b id="resToday">+15P</b> · 현금 구매/환전 불가 · 적립 전용 · 틀려도 차감 0</p>
+    <p class="res-cycle" id="resCycle" hidden></p>
     <div class="res-actions">
       <button type="button" class="res-btn primary" id="resAgain">🔄 다시 하기</button>
       <button type="button" class="res-btn" id="resNext">다음 단계 →</button>
@@ -677,14 +693,14 @@
   var slotsEl = $('slots'), placedLayer = $('placedLayer'), peekLayer = $('peekLayer'), peekImg = $('peekImg');
   var peekCount = $('peekCount'), fxLayer = $('fxLayer'), toastEl = $('toast');
   var tray = $('tray'), trayEmpty = $('trayEmpty'), dragLayer = $('dragLayer');
-  var photoPill = $('photoPill'), hintTag = $('hintTag');
+  var photoPill = $('photoPill'), hintTag = $('hintTag'), freshPill = $('freshPill');
   var hudTime = $('hudTime'), hudMoves = $('hudMoves'), progFill = $('progFill'), progTxt = $('progTxt');
   var timerPill = $('timerPill'), timerBar = $('timerBar'), timerTrack = $('timerTrack');
   var peekBtn = $('peekBtn'), peekTopBtn = $('peekTopBtn'), numBtn = $('numBtn');
   var soundBtn = $('soundBtn'), soundIco = $('soundIco'), soundTxt = $('soundTxt');
   var themeBtn = $('themeBtn'), themeIco = $('themeIco'), themeTxt = $('themeTxt');
   var diffRow = $('diffRow'), backBtn = $('backBtn');
-  var resultBackdrop = $('resultBackdrop'), resSub = $('resSub'), resTime = $('resTime'), resMoves = $('resMoves'), resPts = $('resPts'), resToday = $('resToday');
+  var resultBackdrop = $('resultBackdrop'), resSub = $('resSub'), resTime = $('resTime'), resMoves = $('resMoves'), resPts = $('resPts'), resToday = $('resToday'), resCycle = $('resCycle');
   var resAgain = $('resAgain'), resNext = $('resNext'), resQuit = $('resQuit'), confettiEl = $('confetti');
   var outBackdrop = $('outBackdrop'), outSub = $('outSub'), outPlaced = $('outPlaced'), outTime = $('outTime'), outMoves = $('outMoves');
   var outAgain = $('outAgain'), outNew = $('outNew'), outQuit = $('outQuit');
@@ -706,34 +722,88 @@
   });
 
   /* ============================================================
-     화보 덱 — 끝내고 다시 해도 같은 사진이 연달아 나오지 않음
+     화보 이력 — 한 번 풀어서 완성한 화보는 다음 판에 다시 안 나옴 (난이도별)
+     저장: localStorage[redgame_jigsaw_solved_v1] = { rookie:{ solved:[0,2], last:2 }, ... }
+     - 완성(클리어)한 화보만 solved에 영구 저장 · 실패/시간 초과는 저장하지 않음
+     - 아직 안 푼 화보가 있으면 그중에서만 출제
+     - 그 난이도 화보를 전부 풀었을 때만 새 바퀴로 초기화(직전 화보만 연속 회피)
   ============================================================ */
-  var DECK_KEY = 'redgame_jigsaw_deck_v1';
-  function loadDeck() {
-    try { var d = JSON.parse(localStorage.getItem(DECK_KEY) || '{}'); return (d && typeof d === 'object') ? d : {}; } catch (e) { return {}; }
+  var SOLVED_KEY = 'redgame_jigsaw_solved_v1';
+  var LEGACY_DECK_KEY = 'redgame_jigsaw_deck_v1';
+  function loadSolved() {
+    try {
+      var d = JSON.parse(localStorage.getItem(SOLVED_KEY) || '{}');
+      return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+    } catch (e) { return {}; }
   }
-  function saveDeck(d) { try { localStorage.setItem(DECK_KEY, JSON.stringify(d)); } catch (e) {} }
-  function drawPhoto(tier) {
+  function saveSolved(st) { try { localStorage.setItem(SOLVED_KEY, JSON.stringify(st)); } catch (e) {} }
+  function tierHistory(st, tier) {
     var count = TIERS[tier].photos;
-    var st = loadDeck();
-    var d = (st[tier] && Array.isArray(st[tier].deck)) ? st[tier] : { deck: [], last: null };
-    d.deck = d.deck.filter(function (v) { return typeof v === 'number' && v >= 0 && v < count; });
-    if (!d.deck.length) {
-      var arr = [];
-      for (var i = 0; i < count; i++) arr.push(i);
-      for (var k = arr.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var tmp = arr[k]; arr[k] = arr[j]; arr[j] = tmp; }
-      if (arr[0] === d.last) {
-        var alt = -1;
-        for (var m = 1; m < arr.length; m++) { if (arr[m] !== d.last) { alt = m; break; } }
-        if (alt > 0) { var tt = arr[0]; arr[0] = arr[alt]; arr[alt] = tt; }
-      }
-      d.deck = arr;
+    var h = (st[tier] && typeof st[tier] === 'object' && !Array.isArray(st[tier])) ? st[tier] : {};
+    var solved = Array.isArray(h.solved) ? h.solved.filter(function (v, i, a) {
+      return typeof v === 'number' && Math.floor(v) === v && v >= 0 && v < count && a.indexOf(v) === i;
+    }) : [];
+    var last = (typeof h.last === 'number' && Math.floor(h.last) === h.last && h.last >= 0 && h.last < count) ? h.last : null;
+    return { solved: solved, last: last };
+  }
+  /* 구버전 '화보 덱'의 last만 이어받아 업데이트 직후에도 직전 화보가 바로 다시 나오지 않게 */
+  (function migrateLegacyDeck() {
+    try {
+      if (localStorage.getItem(SOLVED_KEY) !== null) return;
+      var old = JSON.parse(localStorage.getItem(LEGACY_DECK_KEY) || 'null');
+      if (!old || typeof old !== 'object') return;
+      var st = {}, any = false;
+      TIER_ORDER.forEach(function (t) {
+        var h = tierHistory({}, t);
+        var o = old[t];
+        if (o && typeof o === 'object' && typeof o.last === 'number' && o.last >= 0 && o.last < TIERS[t].photos) { h.last = o.last; any = true; }
+        st[t] = h;
+      });
+      if (any) saveSolved(st);
+    } catch (e) {}
+  })();
+  function freshLeft(tier) {
+    return TIERS[tier].photos - tierHistory(loadSolved(), tier).solved.length;
+  }
+  function updateFreshPill() {
+    var left = freshLeft(G.tier);
+    freshPill.textContent = '남은 새 그림 ' + left + '장';
+    freshPill.classList.toggle('done', left === 0);
+  }
+  /* 다음 화보 뽑기: 안 푼 화보 중에서만. 전부 풀었을 때만 새 바퀴(직전 화보 연속 회피) */
+  function pickPhoto(tier, avoid) {
+    var count = TIERS[tier].photos;
+    var st = loadSolved();
+    var h = tierHistory(st, tier);
+    var pool = [], i;
+    for (i = 0; i < count; i++) { if (h.solved.indexOf(i) < 0) pool.push(i); }
+    var cycled = false;
+    if (!pool.length) {
+      h.solved = [];
+      cycled = true;
+      for (i = 0; i < count; i++) { if (i !== h.last) pool.push(i); }
+      if (!pool.length) { for (i = 0; i < count; i++) pool.push(i); }
     }
-    var n = d.deck.shift();
-    d.last = n;
-    st[tier] = { deck: d.deck, last: n };
-    saveDeck(st);
-    return n;
+    /* 직전 화보(last)와 직전 판 화보(avoid)는 다른 후보가 있으면 피한다 */
+    var cand = pool.filter(function (v) { return v !== h.last && v !== avoid; });
+    if (!cand.length) cand = pool.filter(function (v) { return v !== avoid; });
+    if (!cand.length) cand = pool.slice();
+    var n = cand[Math.floor(Math.random() * cand.length)];
+    h.last = n;
+    st[tier] = h;
+    saveSolved(st);
+    return { photo: n, cycled: cycled };
+  }
+  /* 완성(클리어)한 화보를 이력에 영구 저장 — 이 난이도 화보를 모두 풀었으면 true */
+  function markPhotoSolved(tier, photo) {
+    var count = TIERS[tier].photos;
+    var st = loadSolved();
+    var h = tierHistory(st, tier);
+    if (h.solved.indexOf(photo) < 0) h.solved.push(photo);
+    h.last = photo;
+    st[tier] = h;
+    saveSolved(st);
+    return h.solved.length >= count;
   }
 
   /* ============================================================
@@ -825,7 +895,7 @@
     boardW: 0, boardH: 0,
     placed: 0, moves: 0, elapsed: 0, totalMs: 25000, remainingMs: 25000, deadline: 0, timerId: 0, tickedSec: 0, ticks: 0,
     selected: -1, peeking: false, finished: false, out: false, roundGen: 0,
-    peekT: 0, peekInt: 0, toastT: 0, resultT: 0, outT: 0
+    peekT: 0, peekInt: 0, toastT: 0, resultT: 0, outT: 0, cycleT: 0
   };
 
   /* ============================================================
@@ -984,23 +1054,21 @@
     var token = ++roundToken;
     var T = TIERS[tier];
     var keepPhoto = !!(opts && opts.keepPhoto) && G.tier === tier;
-    var prevPhoto = G.photo;
+    var prevPhoto = G.photo, sameTier = (G.roundGen > 0) && (G.tier === tier);
+    var cycled = false;
     G.tier = tier; G.cols = T.cols; G.rows = T.rows; G.pts = T.pts;
     if (keepPhoto) {
       G.photo = prevPhoto;
     } else {
-      G.photo = drawPhoto(tier);
-      /* 덱이 어떤 이유로든 같은 사진을 뽑았다면 한 번 더 뽑아 다른 화보 보장 */
-      if (G.photo === prevPhoto && T.photos > 1) {
-        var again = drawPhoto(tier);
-        if (again !== prevPhoto) G.photo = again;
-      }
+      var pick = pickPhoto(tier, sameTier ? prevPhoto : null);
+      G.photo = pick.photo;
+      cycled = pick.cycled;
     }
     G.placed = 0; G.moves = 0; G.elapsed = 0; G.selected = -1; G.finished = false; G.out = false;
     G.totalMs = T.sec * 1000; G.remainingMs = G.totalMs; G.deadline = 0; G.tickedSec = 0; G.ticks = 0;
     G.roundGen++;
-    clearTimeout(G.resultT); clearTimeout(G.peekT); clearInterval(G.peekInt); clearTimeout(G.outT);
-    G.peekT = 0; G.peekInt = 0; G.outT = 0;
+    clearTimeout(G.resultT); clearTimeout(G.peekT); clearInterval(G.peekInt); clearTimeout(G.outT); clearTimeout(G.cycleT);
+    G.peekT = 0; G.peekInt = 0; G.outT = 0; G.cycleT = 0;
     if (G.timerId) { clearInterval(G.timerId); G.timerId = 0; }
     resultBackdrop.hidden = true; outBackdrop.hidden = true;
     board.classList.remove('revealing', 'locked');
@@ -1013,6 +1081,7 @@
     /* 탭/표시 갱신 */
     photoPill.textContent = '화보 ' + (G.photo + 1) + ' / ' + T.photos;
     hintTag.textContent = T.cols + '×' + T.rows + ' · ' + (T.cols * T.rows) + '조각';
+    updateFreshPill();
     hudMoves.textContent = '0';
     updateTimerUI();
     progTxt.textContent = '0 / ' + (T.cols * T.rows); progFill.style.width = '0%';
@@ -1072,6 +1141,11 @@
       renderAll();
       updateTimerUI();
       startCountdown();
+      if (cycled) {
+        G.cycleT = setTimeout(function () {
+          if (token === roundToken && !G.finished) toast('새 그림 모두 완료! 다시 섞었어요');
+        }, 260);
+      }
     };
     if (img.complete && img.naturalWidth) {
       if (img.decode) img.decode().then(ready, ready); else ready();
@@ -1412,6 +1486,8 @@
     var pts = T.pts, moves = G.moves;
     var score = Math.max(0, Math.round(1000 - secs * 4 - moves * 10));
     var daily = addDaily(pts);
+    var tierAllDone = markPhotoSolved(G.tier, G.photo);
+    updateFreshPill();
     G.lastScore = { score: score, points: pts, secs: secs, moves: moves };
     clearTimeout(G.resultT);
     G.resultT = setTimeout(function () {
@@ -1421,6 +1497,8 @@
       resMoves.textContent = moves + '회';
       resPts.textContent = '+' + pts + 'P';
       resToday.textContent = '+' + daily.added + 'P (' + daily.total + ' / ' + DAILY_CAP + 'P)';
+      resCycle.hidden = !tierAllDone;
+      resCycle.textContent = tierAllDone ? '🎉 ' + T.label + ' 화보 ' + T.photos + '장 모두 완료! 다음 판은 새 바퀴로 다시 섞여요' : '';
       resNext.style.display = (G.tier === 'pro') ? 'none' : '';
       resultBackdrop.hidden = false;
       postRgScore(score, pts);
@@ -1605,6 +1683,8 @@
         pieces: G.pieces.map(function (p) { return { idx: p.idx, r: p.r, c: p.c, state: p.state }; }),
         trayOrder: Array.prototype.map.call(tray.children, function (w) { return Number(w.dataset.idx); }),
         photoSrc: photoSrc(G.tier, G.photo),
+        freshLeft: freshLeft(G.tier),
+        solvedPhotos: tierHistory(loadSolved(), G.tier).solved.slice(),
         board: { w: G.boardW, h: G.boardH },
         lastScore: G.lastScore || null
       };
@@ -1633,7 +1713,8 @@
         pillAnim: cp.animationName, aria: timerPill.getAttribute('aria-label')
       };
     },
-    deckState: function () { return loadDeck(); }
+    solvedState: function () { return loadSolved(); },
+    deckState: function () { return loadSolved(); }
   };
 
   startRound('rookie');
