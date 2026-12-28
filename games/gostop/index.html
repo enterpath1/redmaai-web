@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#04100b">
+<title>레드마 고스톱 · 정통 2인 맞고</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+<script>
+/* 첫 화면 깜빡임 방지: 허브(?embed=1&theme=light|dark) 테마를 그리기 전에 body 에 먼저 반영 */
+(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')document.body.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+
+<!-- 공용 SVG 필터 (카드 아트 입체 그림자) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="ds-x" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="1.7" stdDeviation="1.4" flood-color="#000" flood-opacity="0.4"/>
+  </filter>
+</defs></svg>
+
+<div id="app">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="back-link" id="btnBackHub" href="../../index.html#redgame" aria-label="레드겜 목록으로 돌아가기"><span aria-hidden="true">←</span> 레드겜 목록</a>
+      <div class="brand">
+        <div class="brand-seal">光</div>
+        <div class="brand-text">
+          <h1>레드마 고스톱</h1>
+          <span>정통 2인 맞고 · 포인트 전용</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="diff-seg" id="diffSeg" role="group" aria-label="난이도">
+        <button type="button" data-diff="초급">초급</button>
+        <button type="button" data-diff="중급">중급</button>
+        <button type="button" data-diff="고급">고급</button>
+        <button type="button" data-diff="프로">프로</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSound" aria-label="소리 켜기/끄기"><span class="ic">🔊</span><span class="lbl">소리</span></button>
+      <button type="button" class="icon-btn" id="btnTheme" aria-label="다크 라이트 전환"><span class="ic">🌙</span><span class="lbl">다크</span></button>
+      <button type="button" class="icon-btn" id="btnRule">규칙</button>
+      <button type="button" class="icon-btn danger" id="btnQuit">그만하기</button>
+    </div>
+  </header>
+
+  <main class="table" id="table">
+    <div class="edge-flash" id="edgeFlash"></div>
+
+    <section class="seat seat-ai">
+      <div class="seat-head">
+        <div class="who"><span class="dot ai"></span>레드마 AI <em id="aiDiffTag">중급</em></div>
+        <div class="go-tags" id="aiGoTags"></div>
+        <div class="pts" id="aiScoreText">기본 0점</div>
+      </div>
+      <div class="row-ai">
+        <div class="hand-back" id="aiHand"></div>
+        <div class="cap-zone">
+          <div class="chips" id="aiChips"></div>
+          <div class="cap-strip" id="aiCapStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="center">
+      <div class="floor" id="floor"></div>
+      <div class="deck-wrap">
+        <div class="deck" id="deck">
+          <div class="back" id="deckBack1"></div>
+          <div class="back" id="deckBack2"></div>
+          <div class="back" id="deckBack3"></div>
+          <span class="deck-count" id="deckCount">20</span>
+        </div>
+        <div class="deck-label">더미</div>
+      </div>
+      <div class="turn-hint" id="turnHint">내 차례</div>
+    </section>
+
+    <section class="seat seat-me">
+      <div class="row-me">
+        <div class="cap-zone">
+          <div class="chips" id="myChips"></div>
+          <div class="cap-strip" id="myCapStrip"></div>
+        </div>
+        <div class="score-panel" id="scorePanel"></div>
+      </div>
+      <div class="hand" id="myHand"></div>
+      <div class="action-bar" id="actionBar"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div class="status-row">
+      <div class="pts-info">오늘 적립 <b id="todayPts">0P</b><span>/ 150P</span><i>· 1P = 1원 가치 · 현금 환전 불가 · 구독 전용</i></div>
+      <div class="logline" id="logLine"></div>
+    </div>
+    <div class="credit-line">화투 패 일러스트: Louie Mantia, Jr. · Marcus Richert · Spenĉjo — Wikimedia Commons <i>Category:SVG Hwatu</i> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  </footer>
+</div>
+
+<canvas id="gallopCanvas" aria-hidden="true"></canvas>
+<div id="banner" aria-hidden="true"></div>
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<!-- 바닥 2장 중 선택 -->
+<div class="overlay" id="ovSelect">
+  <div class="modal">
+    <h2>가져올 패를 고르세요</h2>
+    <p class="muted">뒤집은 패와 같은 월이 바닥에 2장 있습니다. 한 장을 골라 가져갑니다.</p>
+    <div class="sel-row" id="selRow"></div>
+  </div>
+</div>
+
+<!-- 고 / 스톱 -->
+<div class="overlay" id="ovDecide">
+  <div class="modal">
+    <h2 id="decideTitle">고! 아니면 스톱!</h2>
+    <div class="decide-score"><b id="decideScore">7</b><span>점</span></div>
+    <div class="decide-bd" id="decideBd"></div>
+    <div class="decide-note" id="decideNote"></div>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn-go" id="btnGo">고! <small>계속해서 더 모은다</small></button>
+      <button type="button" class="btn-stop" id="btnStop">스톱! <small>지금 이긴다</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- 결과 -->
+<div class="overlay" id="ovResult">
+  <div class="modal" id="resultModal"></div>
+</div>
+
+<!-- 규칙 -->
+<div class="overlay" id="ovRule">
+  <div class="modal" id="ruleModal"></div>
+</div>
+
+<!-- 난이도 -->
+<div class="overlay" id="ovDiff">
+  <div class="modal">
+    <h2>난이도 선택</h2>
+    <p class="muted">레드마 AI의 실력과 승리 포인트가 달라집니다.</p>
+    <div class="diff-pick" id="diffPick"></div>
+    <div class="diff-desc" id="diffDesc"></div>
+    <div class="actions"><button type="button" class="act-btn small" id="btnDiffCancel">취소</button></div>
+  </div>
+</div>
+
+<!-- 그만하기 -->
+<div class="overlay" id="ovQuit">
+  <div class="modal">
+    <h2>그만하시겠어요?</h2>
+    <p id="quitMsg">진행 중인 판은 저장되지 않습니다.</p>
+    <div class="actions">
+      <button type="button" class="act-btn primary" id="btnQuitCancel">계속하기</button>
+      <button type="button" class="act-btn warn" id="btnQuitConfirm">그만하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 작별 -->
+<div class="overlay" id="ovBye">
+  <div class="modal">
+    <div class="bye-box">
+      <h2>레드마 고스톱</h2>
+      <div class="big" id="byeMsg">오늘도 수고하셨습니다!</div>
+      <p class="muted" id="byeSub"></p>
+      <div class="actions"><button type="button" class="act-btn primary" id="btnRestart">새로 시작</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/deck.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/gallop.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

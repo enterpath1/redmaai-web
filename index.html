@@ -2189,6 +2189,14 @@ body::before{
     --hdr-date-fs:15.5px;
   }
 }
+/* ===== 🏟️ 레드마 스포츠 RS 로고 버튼 (2026-12-28) — [아이디·포인트 배지]와 [☰] 사이 · 두 버튼과 같은 높이 ===== */
+.hdr-rs-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;align-self:stretch;aspect-ratio:1/1;width:auto;min-width:0;min-height:var(--hdr-menu-size);border-radius:var(--hdr-btn-radius);overflow:hidden;border:1px solid rgba(0,229,155,.62);background:#04120D;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(2,4,9,.86), 0 3px 6px rgba(0,0,0,.35);transition:filter .15s ease, transform .1s ease, border-color .15s ease, box-shadow .15s ease}
+.hdr-rs-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;pointer-events:none}
+.hdr-rs-btn:hover{filter:brightness(1.12);border-color:#00E59B;box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(2,4,9,.86), 0 0 12px rgba(0,229,155,.45)}
+.hdr-rs-btn:active{transform:translateY(1px)}
+.hdr-rs-btn:focus-visible{outline:2px solid #00E59B;outline-offset:2px}
+[data-theme="light"] .hdr-rs-btn{border-color:rgba(0,150,108,.62);box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.24), 0 3px 5px rgba(15,23,42,.12)}
+[data-theme="light"] .hdr-rs-btn:hover{border-color:#008766;box-shadow:inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(15,23,42,.24), 0 0 10px rgba(0,180,130,.28)}
 /* ===== 헤더 우측 [☰] 메뉴 박스 (2026-12-25) — 이용 안내 · 라이트/다크를 한 버튼 드롭다운으로 압축 ===== */
 .hdr-menu-wrap{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
 .hdr-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--hdr-menu-size);height:var(--hdr-menu-size);min-width:var(--hdr-menu-size);padding:0 !important;border-radius:var(--hdr-btn-radius) !important;cursor:pointer;border:1px solid rgba(148,163,184,.45);background:linear-gradient(180deg,#2A3650 0%,#1B253A 100%);color:#EAF0FA;font-family:inherit;font-size:20px;font-weight:800;line-height:1;transition:all .15s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 2px 0 rgba(3,6,12,.92), 0 3px 5px rgba(0,0,0,.35)}
@@ -6218,6 +6226,48 @@ body.sk-lock{overflow:hidden}
 .t06 .rgh-reward { background: linear-gradient(90deg, rgba(0, 229, 155, .13) 0%, rgba(0, 229, 155, .06) 48%, rgba(255, 42, 58, .09) 100%); border-color: rgba(0, 229, 155, .48); }
 [data-theme="light"] .t06 .rgh-reward { background: linear-gradient(90deg, rgba(0, 229, 155, .10) 0%, rgba(0, 229, 155, .04) 48%, rgba(255, 42, 58, .06) 100%); border-color: rgba(0, 143, 104, .42); }
 .t06 .rgh-reward-lv b:nth-of-type(2) { color: var(--b); }
+/* 06 · 레드마 고스톱 — 펠트 그린(#0C3324) × 진홍(#E23B3B) × 금(#E8C372) (2026-12-28) */
+.t06g{--a:#E8C372;--a2:#C99A3C;--b:#FF6B6B;--c:#FFE7A8;--glow:rgba(232,195,114,.50);--tint:rgba(232,195,114,.14);
+  --btn1:#F7D47E;--btn2:#C9993B;--btn-ink:#2A1604;--badge1:#EF4444;--badge2:#A8181F;--badge-ink:#FFFFFF;}
+[data-theme="light"] .t06g{--a:#9A6B12;--a2:#7A4F0A;--b:#C41E2A;--c:#1F2937;--glow:rgba(180,120,30,.22);--tint:rgba(180,120,30,.07);--btn2:#B9832A;--btn-ink:#2A1604;--badge2:#B91C1C;}
+.rg-g-ttgold,.rg-g-ttred{-webkit-background-clip:text;background-clip:text;color:transparent}
+.rg-g-ttgold{background-image:linear-gradient(180deg,#FFF7DE 0%,#F7DFA0 24%,#E8C372 52%,#B98A32 82%,#F1D48A 100%)}
+.rg-g-ttred{background-image:linear-gradient(180deg,#FFE1E1 0%,#FF8F8F 22%,#E23B3B 52%,#8E1218 82%,#FF6B6B 100%)}
+[data-theme="light"] .rg-g-ttgold{background-image:linear-gradient(180deg,#C9993B 0%,#9A6B12 38%,#7A4F0A 78%,#93651A 100%)}
+[data-theme="light"] .rg-g-ttred{background-image:linear-gradient(180deg,#E23B3B 0%,#C41E2A 40%,#8E1218 82%,#A8181F 100%)}
+.rgh-open.t06g{border:1px solid transparent;
+  background:
+    radial-gradient(115% 78% at 0% 0%, rgba(232,195,114,.16) 0%, transparent 58%),
+    radial-gradient(105% 78% at 100% 4%, rgba(226,59,59,.17) 0%, transparent 62%),
+    linear-gradient(165deg, #0C3324 0%, #08261B 48%, #051A12 100%) padding-box,
+    linear-gradient(135deg, #E23B3B 0%, rgba(226,59,59,.56) 26%, rgba(232,195,114,.42) 70%, #E8C372 100%) border-box;
+  box-shadow: 0 22px 40px -26px rgba(232,195,114,.40), 0 18px 34px -22px rgba(226,59,59,.32), 0 16px 30px -24px rgba(0,0,0,.7);}
+.rgh-open.t06g::before{background:linear-gradient(90deg, transparent, #E23B3B 18%, #FF7A7A 38%, #E8C372 68%, #FFF0C2 88%, transparent); opacity:1;}
+[data-theme="light"] .rgh-open.t06g{
+  background:
+    radial-gradient(115% 78% at 0% 0%, rgba(232,195,114,.16) 0%, transparent 58%),
+    radial-gradient(105% 78% at 100% 4%, rgba(226,59,59,.10) 0%, transparent 62%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBF7EE 100%) padding-box,
+    linear-gradient(135deg, #C41E2A 0%, rgba(196,30,42,.42) 26%, rgba(154,107,18,.36) 70%, #9A6B12 100%) border-box;
+  box-shadow: 0 16px 30px -24px rgba(154,107,18,.32), 0 12px 24px -20px rgba(196,30,42,.20);}
+.t06g .rgh-banner{
+  background:
+    radial-gradient(70% 130% at 0% 0%, rgba(232,195,114,.24) 0%, transparent 60%),
+    radial-gradient(70% 130% at 100% 100%, rgba(226,59,59,.26) 0%, transparent 62%),
+    linear-gradient(145deg, #0E3A29 0%, #082418 100%);
+  border-color: rgba(232,195,114,.42);}
+[data-theme="light"] .t06g .rgh-banner{
+  background:
+    radial-gradient(70% 130% at 0% 0%, rgba(232,195,114,.26) 0%, transparent 60%),
+    radial-gradient(70% 130% at 100% 100%, rgba(226,59,59,.12) 0%, transparent 62%),
+    linear-gradient(145deg, #FBF4E2 0%, #F4EEE0 100%);
+  border-color: rgba(154,107,18,.32);}
+.t06g .rgh-emblem{width:56px;height:84px;border-radius:9px;object-fit:cover;z-index:1;
+  filter: drop-shadow(0 6px 9px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(232,195,114,.38));
+  box-shadow: 0 0 0 1px rgba(232,195,114,.55), 0 0 14px rgba(232,195,114,.22);}
+[data-theme="light"] .t06g .rgh-emblem{filter: drop-shadow(0 5px 7px rgba(15,23,42,.22)); box-shadow: 0 0 0 1px rgba(154,107,18,.45), 0 0 10px rgba(154,107,18,.18);}
+.t06g .rgh-reward{background:linear-gradient(90deg, rgba(232,195,114,.14) 0%, rgba(232,195,114,.06) 48%, rgba(226,59,59,.10) 100%); border-color:rgba(232,195,114,.50);}
+[data-theme="light"] .t06g .rgh-reward{background:linear-gradient(90deg, rgba(232,195,114,.18) 0%, rgba(232,195,114,.08) 48%, rgba(226,59,59,.07) 100%); border-color:rgba(154,107,18,.42);}
 .rgh-play-go { text-decoration: none; }
 
 .rgh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 0 2px; margin-bottom: 9px; }
@@ -6274,6 +6324,11 @@ body.sk-lock{overflow:hidden}
 .rgh-t06 .rgh-title > .rg-g-sportsteel { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .5)) drop-shadow(0 0 9px rgba(0, 229, 155, .48)); }
 [data-theme="light"] .rgh-t06 .rgh-title > .rg-g-sportred { filter: drop-shadow(0 2px 3px rgba(190, 18, 60, .20)); }
 [data-theme="light"] .rgh-t06 .rgh-title > .rg-g-sportsteel { filter: drop-shadow(0 2px 3px rgba(4, 120, 87, .20)); }
+/* 06 · 레드마 고스톱 — 전통 명조 (RG-Cinema) 금 + 진홍 */
+.rgh-t06g .rgh-title { font-family: 'RG-Cinema', serif; font-weight: 800; font-size: 30px; letter-spacing: .01em; }
+.rgh-t06g .rgh-title > .rg-g-ttgold { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px rgba(232, 195, 114, .42)); }
+.rgh-t06g .rgh-title > .rg-g-ttred { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px rgba(226, 59, 59, .45)); }
+[data-theme="light"] .rgh-t06g .rgh-title > span { filter: drop-shadow(0 2px 3px rgba(15, 23, 42, .14)); }
 
 /* 02 · 로열 블루 · 아이스 화이트 낱말 타일 조판 */
 .rg-tiles { display: flex; flex-direction: column; gap: 3px; align-items: center; }
@@ -6359,6 +6414,7 @@ body.sk-lock{overflow:hidden}
   .rgh-stage.is-ladder .rgh-frame-wrap { max-width: 1120px; }
   .rgh-stage.is-blind .rgh-frame-wrap { max-width: 1220px; }
   .rgh-stage.is-jigsaw .rgh-frame-wrap { max-width: 1180px; }
+  .rgh-stage.is-gostop .rgh-frame-wrap { max-width: 1080px; }
 }
 
 @media (max-width: 1024px) {
@@ -6379,6 +6435,8 @@ body.sk-lock{overflow:hidden}
   .rgh-t04 .rgh-title { font-size: 26px; }
   .rgh-t05 .rgh-title { font-size: 23px; }
   .rgh-t06 .rgh-title { font-size: 26px; }
+  .rgh-t06g .rgh-title { font-size: 25px; }
+  .t06g .rgh-emblem { width: 48px; height: 72px; }
   .rg-tile { width: 22px; height: 22px; border-radius: 6px; }
   .rg-tile b { font-size: 13.5px; }
   .rgh-en { font-size: 9px; letter-spacing: .12em; }
@@ -6398,6 +6456,8 @@ body.sk-lock{overflow:hidden}
   .rgh-t04 .rgh-title { font-size: 29px; }
   .rgh-t05 .rgh-title { font-size: 25px; }
   .rgh-t06 .rgh-title { font-size: 28px; }
+  .rgh-t06g .rgh-title { font-size: 27px; }
+  .t06g .rgh-emblem { width: 50px; height: 75px; }
   .rg-tile { width: 25px; height: 25px; border-radius: 6px; }
   .rg-tile b { font-size: 15px; }
   .rgh-desc { font-size: 13.5px; margin: 9px 2px 8px; }
@@ -6417,6 +6477,8 @@ body.sk-lock{overflow:hidden}
   .rgh-t04 .rgh-title { font-size: 25px; }
   .rgh-t05 .rgh-title { font-size: 22px; }
   .rgh-t06 .rgh-title { font-size: 25px; }
+  .rgh-t06g .rgh-title { font-size: 24px; }
+  .t06g .rgh-emblem { width: 46px; height: 69px; }
   .rg-tile { width: 22px; height: 22px; border-radius: 5px; }
   .rg-tile b { font-size: 13.5px; }
   .rgh-en { font-size: 8.5px; letter-spacing: .12em; }
@@ -6882,6 +6944,8 @@ body.sk-lock{overflow:hidden}
       </nav>
       <div class="header-right">
         <button type="button" class="admin-btn auth-btn" id="authBtn" onclick="authBtnClick()">👤 로그인 / 회원가입</button>
+        <!-- 🏟️ 레드마 스포츠 바로가기 — [아이디·포인트 배지]와 [☰ 마이페이지] 사이 (2026-12-28) -->
+        <a class="hdr-rs-btn" id="hdrSportsBtn" href="sports/" aria-label="레드마 스포츠" title="레드마 스포츠"><img src="sports/rs-logo.webp" alt="" width="256" height="256" draggable="false"></a>
         <!-- 🧭 헤더 우측 메뉴 압축(2026-12-25): 독립 [📖 이용 안내]·[☀️/🌙] 버튼 → 작은 [☰] 드롭다운 박스 -->
         <div class="hdr-menu-wrap">
           <button type="button" class="hdr-menu-btn" id="hdrMenuBtn" onclick="toggleHdrMenu(event)" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="hdrMenuPop" title="메뉴"><span aria-hidden="true">☰</span></button>
@@ -7280,7 +7344,6 @@ body.sk-lock{overflow:hidden}
           <div class="eyebrow">🇯🇵 JAPAN RACING · JRA / NAR / 반에이</div>
           <h2>JRA AI</h2>
           <p class="jra-hero-sub">일본 경마 데이터 기반 AI 분석 (비공식)</p>
-          <p>일본 중앙·지방 경마 12개 구장의 경주별 추천 마번. 도쿄·나카야마·한신·교토·주쿄·니가타·고쿠라·삿포로·오이·가와사키·후나바시·오비히로(반에이)까지 한 곳에서 확인하세요.</p>
         </div>
         <div class="ph-stats">
           <div class="ph-stat"><b>7일</b><span style="color:var(--gold-2)">런칭 무료</span></div>
@@ -7311,7 +7374,6 @@ body.sk-lock{overflow:hidden}
       <div class="sec-head">
         <div>
           <div class="sec-title" id="japanSecTitle">🇯🇵 도쿄 경마장 · 1R ~ 12R</div>
-          <div class="sec-sub" id="japanSecSub">일본 중앙·지방 경마 · 12개 구장 · 카드를 누르면 상세 분석</div>
         </div>
         <div class="sec-meta">4경주 기준</div>
       </div>
@@ -7734,25 +7796,25 @@ body.sk-lock{overflow:hidden}
             <button type="button" class="rgh-play" id="redgamePlayBtn05" onclick="openRedgameJigsaw()">플레이 하기 <span aria-hidden="true">→</span></button>
           </article>
 
-          <!-- 06 · 레드마 스포츠 (패밀리 · 오픈) -->
-          <article class="rgh-card rgh-open t06 rgh-t06" data-slot="06" data-game="sports" aria-label="레드마 스포츠 — 패밀리 · 오픈">
+          <!-- 06 · 레드마 고스톱 (지금 플레이 · 2026-12-28) -->
+          <article class="rgh-card rgh-open t06g rgh-t06g" data-slot="06" data-game="gostop" aria-label="레드마 고스톱 — 지금 플레이">
             <div class="rgh-top">
               <span class="rgh-no">06</span>
-              <span class="rgh-badge rgh-badge-open">패밀리 · 오픈</span>
+              <span class="rgh-badge rgh-badge-open">지금 플레이</span>
             </div>
             <div class="rgh-banner">
-              <img class="rgh-emblem" src="sports/rs-logo.webp" alt="" width="256" height="256">
+              <img class="rgh-emblem" src="games/gostop/assets/cards/gwang-01.webp" alt="" width="420" height="630">
               <div class="rgh-lock">
-                <h3 class="rgh-h3 rgh-title"><span class="rg-g-sportred">레드마</span><span class="rg-wsp"></span><span class="rg-g-sportsteel">스포츠</span></h3>
-                <span class="rgh-en">REDMA SPORTS · QUANT AI</span>
+                <h3 class="rgh-h3 rgh-title"><span class="rg-g-ttgold">레드마</span><span class="rg-wsp"></span><span class="rg-g-ttred">고스톱</span></h3>
+                <span class="rgh-en">REDMA GOSTOP · HWATU</span>
               </div>
             </div>
-            <p class="rgh-desc">축구 · 야구 · 농구 · 배구 AI 확률 · 기댓값(EV) 분석 · 실시간 토론 라운지</p>
-            <div class="rgh-reward" aria-label="AI 확률 · EV 분석 · 모의 베팅">
-              <span class="rgh-reward-lv"><b>AI 확률</b> · <b>EV 분석</b> · <b>모의 베팅</b></span>
+            <p class="rgh-desc">정통 2인 맞고 · 쪽·뻑·따닥·싹쓸이 · 3D 광 5장 · 초급~프로</p>
+            <div class="rgh-reward" aria-label="난이도별 포인트 보상: 초급 +20P, 중급 +35P, 고급 +50P, 프로 +80P">
+              <span class="rgh-reward-lv">초급 <b>+20P</b> · 중급 <b>+35P</b><br>고급 <b>+50P</b> · 프로 <b>+80P</b></span>
             </div>
-            <p class="rgh-reward-note">무료 오픈 · 광고 0개</p>
-            <a class="rgh-play rgh-play-go" href="sports/">입장 하기 <span aria-hidden="true">→</span></a>
+            <p class="rgh-reward-note">하루 최대 150P · 5광 +50P · 고도리 +30P · 3고 +40P</p>
+            <button type="button" class="rgh-play" id="redgamePlayBtn06" onclick="openRedgameGostop()">플레이 하기 <span aria-hidden="true">→</span></button>
           </article>
         </div>
 
@@ -12483,19 +12545,6 @@ function renderJapanRaces(){
   /* 🗂️ 확정(종료) 경주는 숨기고 남은 경주만 — 레드마 AI 픽과 같은 규칙 */
   const races = all.filter(pubRaceIsRemaining);
   $('#japanSecTitle').textContent = '🇯🇵 ' + japanTrack + ' 경마장 · 1R ~ 12R';
-  /* 데이터 기준일 메모 — 일본 편성이 아직 갱신되지 않았으면 기준일을 분명히 적는다 */
-  const subEl = document.getElementById('japanSecSub');
-  if(subEl){
-    const jpDates = {};
-    all.forEach(r => { if(r && r.race_date) jpDates[String(r.race_date).slice(0, 10)] = 1; });
-    const jk = Object.keys(jpDates).sort();
-    let jt = '일본 중앙·지방 경마 · 12개 구장 · 카드를 누르면 상세 분석';
-    if(jk.length){
-      const lastK = jk[jk.length - 1];
-      if(lastK !== pubKstTodayKey()) jt += ' · 데이터 기준 ' + pubDayLabel(lastK) + ' (최신 일본 편성 미갱신 — 오늘 카운트다운 미표시)';
-    }
-    subEl.textContent = jt;
-  }
   const grid = $('#japanGrid');
   if(!races.length){
     /* 🗂️ 남은 경주 0개 — "오늘 남은 경주가 없습니다." 안내 박스만 (버튼 없음) */
@@ -28706,7 +28755,8 @@ function opsOnOpen(){
     crossword: { src: 'games/crossword/index.html', title: '경마 가로세로 낱말퍼즐', opener: 'redgamePlayBtn02', fn: 'openRedgameCrossword' },
     ladder: { src: 'games/ladder/index.html', title: '레드마 사다리', opener: 'redgamePlayBtn03', fn: 'openRedgameLadder' },
     mario: { src: 'games/mario/index.html', title: '🏇 레드마리오', opener: 'redgamePlayBtn04', fn: 'openRedgameMario' },
-    jigsaw: { src: 'games/jigsaw/index.html', title: '🧩 경마 질주조각', opener: 'redgamePlayBtn05', fn: 'openRedgameJigsaw' }
+    jigsaw: { src: 'games/jigsaw/index.html', title: '🧩 경마 질주조각', opener: 'redgamePlayBtn05', fn: 'openRedgameJigsaw' },
+    gostop: { src: 'games/gostop/index.html', title: '🃏 레드마 고스톱', opener: 'redgamePlayBtn06', fn: 'openRedgameGostop' }
   };
   var openerId = 'redgamePlayBtn';
   var viewRedgame = document.getElementById('view-redgame');
@@ -28738,6 +28788,7 @@ function opsOnOpen(){
     stage.classList.toggle('is-ladder', key === 'ladder');
     stage.classList.toggle('is-blind', key === 'blind-race');
     stage.classList.toggle('is-jigsaw', key === 'jigsaw');
+    stage.classList.toggle('is-gostop', key === 'gostop');
     openerId = g.opener;
     frame.title = g.title;
     if (frame.dataset.game !== key) {
@@ -28770,6 +28821,7 @@ function opsOnOpen(){
     stage.classList.remove('is-ladder');
     stage.classList.remove('is-blind');
     stage.classList.remove('is-jigsaw');
+    stage.classList.remove('is-gostop');
     stage.classList.remove('rg-fs');
     if (viewRedgame) viewRedgame.classList.remove('rg-game-open');
     document.body.classList.remove('rg-fs-open');
@@ -28891,7 +28943,7 @@ function opsOnOpen(){
     };
   }
   /* 2) 허브에서 게임(메가메뉴 하위 항목 포함)을 열거나 닫으면 인트로는 즉시 정리 — 게임 위에 겹치거나 남지 않는다 */
-  ['openRedgameBlindRace','openRedgameCrossword','openRedgameLadder','openRedgameMario','openRedgameJigsaw'].forEach(function(fn){
+  ['openRedgameBlindRace','openRedgameCrossword','openRedgameLadder','openRedgameMario','openRedgameJigsaw','openRedgameGostop'].forEach(function(fn){
     if(typeof window[fn] === 'function'){
       var orig = window[fn];
       window[fn] = function(){
@@ -29409,7 +29461,7 @@ function opsOnOpen(){
       { num:'03', label:'레드마 사다리', act:'game:ladder', open:true },
       { num:'04', label:'레드마리오', act:'game:mario', open:true },
       { num:'05', label:'경마 질주조각', act:'game:jigsaw', open:true },
-      { num:'06', label:'레드마 스포츠', act:'game:sports', open:true, isNew:true }
+      { num:'06', label:'레드마 고스톱', act:'game:gostop', open:true, isNew:true }
     ]}
   ];
 
@@ -29493,7 +29545,7 @@ function opsOnOpen(){
     if(kind === 'game'){
       if(arg === 'sports'){ if(typeof window.openSportsIntro === 'function'){ window.openSportsIntro(); return; } location.href = 'sports/'; return; }
       if(!isAdmin()){ demoToast('레드겜은 오픈 준비 중입니다.'); return; }
-      var GAME_FN = { 'blind-race': 'openRedgameBlindRace', crossword: 'openRedgameCrossword', ladder: 'openRedgameLadder', mario: 'openRedgameMario', jigsaw: 'openRedgameJigsaw' };
+      var GAME_FN = { 'blind-race': 'openRedgameBlindRace', crossword: 'openRedgameCrossword', ladder: 'openRedgameLadder', mario: 'openRedgameMario', jigsaw: 'openRedgameJigsaw', gostop: 'openRedgameGostop' };
       if(GAME_FN[arg]){
         goView('redgame');
         if(!activeView('redgame')) return;
@@ -30377,10 +30429,10 @@ function opsOnOpen(){
   window.openSportsIntro = openSportsIntro;
   window.resetSportsIntro = reset;
 
-  /* 1) 카드 06 '입장 하기 →' (a.rgh-play-go[href="sports/"]) 클릭 가로채기 (새 탭/우클릭은 그대로) */
+  /* 1) 헤더 우측 RS 로고 버튼 (a.hdr-rs-btn[href="sports/"]) 클릭 가로채기 (새 탭/우클릭은 그대로) — 2026-12-28 06카드 → 헤더 이동 */
   document.addEventListener('click', function(e){
     if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target && e.target.closest ? e.target.closest('a.rgh-play-go[href="sports/"]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a.hdr-rs-btn[href="sports/"], a.rgh-play-go[href="sports/"]') : null;
     if(!a) return;
     e.preventDefault();
     openSportsIntro();
