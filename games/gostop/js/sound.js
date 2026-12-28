@@ -11,12 +11,18 @@
     if (!ctx) {
       const AC = root.AudioContext || root.webkitAudioContext;
       if (!AC) return null;
-      ctx = new AC();
+      try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { ctx = new AC(); }
       master = ctx.createGain();
-      master.gain.value = 0.85;
-      master.connect(ctx.destination);
+      master.gain.value = 0.9;
+      /* 여러 겹의 타격음을 찰지게 유지하되 찌그러지지 않도록 리미터 컴프레서 */
+      try {
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -9; comp.knee.value = 14; comp.ratio.value = 4;
+        comp.attack.value = 0.002; comp.release.value = 0.14;
+        master.connect(comp); comp.connect(ctx.destination);
+      } catch (e) { master.connect(ctx.destination); }
     }
-    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* noop */ } }
+    if (ctx.state !== 'running') { try { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* noop */ } }
     return ctx;
   }
 
@@ -57,17 +63,54 @@
     click() { tone(720, 0.05, 'triangle', 0.08, 520); },
     select() { tone(880, 0.06, 'triangle', 0.09, 1100); },
     flip() { noise(0.09, 2400, 0.8, 0.12, null, 'highpass'); tone(420, 0.05, 'sine', 0.05, 300); },
-    place() { noise(0.07, 900, 1.2, 0.16); tone(180, 0.09, 'sine', 0.12, 110); },
-    capture() {
-      noise(0.045, 2600, 1.6, 0.34);
-      tone(260, 0.08, 'square', 0.1, 120);
-      noise(0.09, 1200, 1.0, 0.16, now() + 0.045);
+    /* 화투장 내리치기 — 딱! / 쫙! (짧은 bandpass 크랙 + 낮은 우드 쿵 + 클릭 트랜지언트) */
+    slap() {
+      if (!ensure()) return;
+      const t0 = now();
+      // 딱! — 날카로운 클릭 트랜지언트
+      noise(0.018, 5400, 0.7, 0.55, t0, 'highpass');
+      tone(2900, 0.012, 'square', 0.22, 1400, t0);
+      // 쫙! — 플라스틱 화투가 매트를 때리는 밴드패스 크랙
+      noise(0.06, 2300, 1.1, 0.66, t0, 'bandpass');
+      noise(0.15, 1150, 0.6, 0.44, t0 + 0.012, 'bandpass');
+      // 묵직한 우드 쿵
+      tone(155, 0.17, 'sine', 0.58, 56, t0);
+      tone(250, 0.07, 'triangle', 0.22, 110, t0);
+      // 카드가 살짝 튀는 두 번째 미세 타격
+      noise(0.03, 3600, 1.4, 0.24, t0 + 0.05, 'bandpass');
     },
+    place() { SFX.slap(); },
+    /* 같은 그림 맞았을 때 — 경쾌하고 찰진 쪽! / 짝! (피치 슬라이드 팝 + 밝은 더블 클릭 + 고음 포인트) */
+    match() {
+      if (!ensure()) return;
+      const t0 = now();
+      // 짝! — 첫 타격
+      noise(0.022, 4400, 0.9, 0.5, t0, 'highpass');
+      tone(560, 0.095, 'triangle', 0.5, 1080, t0);
+      tone(940, 0.07, 'sine', 0.28, 1560, t0);
+      // 쪽! — 살짝 늦게 오는 두 번째 팝
+      noise(0.028, 3500, 1.0, 0.44, t0 + 0.078, 'highpass');
+      tone(1280, 0.085, 'triangle', 0.32, 1820, t0 + 0.078);
+      // 살짝 울리는 고음 포인트
+      tone(2093, 0.24, 'sine', 0.15, 2637, t0 + 0.09);
+      tone(1568, 0.16, 'triangle', 0.1, null, t0 + 0.11);
+    },
+    capture() { SFX.match(); },
+    /* 쪽 룰(빈 바닥 짝 + 더미 뒤집기 짝) — 한층 더 강렬한 쪽!! */
     jjeok() {
-      noise(0.04, 3200, 2.0, 0.36);
-      tone(660, 0.09, 'triangle', 0.16, 900);
-      noise(0.05, 2600, 2.0, 0.3, now() + 0.085);
-      tone(990, 0.12, 'triangle', 0.16, 1320, now() + 0.085);
+      if (!ensure()) return;
+      const t0 = now();
+      // 묵직한 임팩트
+      tone(165, 0.2, 'sine', 0.62, 60, t0);
+      noise(0.026, 5400, 0.8, 0.58, t0, 'highpass');
+      // 쪽! — 강렬한 피치 슬라이드 팝
+      tone(520, 0.11, 'triangle', 0.6, 1260, t0 + 0.01);
+      tone(790, 0.1, 'square', 0.2, 1580, t0 + 0.01);
+      // 쪽-쪽! — 두 번째 팝과 고음 울림
+      noise(0.03, 3900, 1.0, 0.5, t0 + 0.09, 'highpass');
+      tone(1120, 0.11, 'triangle', 0.42, 1800, t0 + 0.09);
+      tone(2093, 0.34, 'sine', 0.2, 3136, t0 + 0.12);
+      tone(1760, 0.2, 'triangle', 0.14, null, t0 + 0.14);
     },
     ddadak() {
       for (let i = 0; i < 3; i++) { noise(0.045, 2800 + i * 500, 2.0, 0.3, now() + i * 0.075); tone(520 + i * 180, 0.08, 'triangle', 0.12, null, now() + i * 0.075); }
@@ -193,12 +236,29 @@
     }
   };
 
+  function fire(name, a, b) {
+    if (!enabled) return;
+    try { if (SFX[name]) SFX[name](a, b); } catch (e) { /* audio must never break the game */ }
+  }
+
   root.GostopSound = {
-    play(name, a, b) {
-      if (!enabled) return;
-      try { if (SFX[name]) SFX[name](a, b); } catch (e) { /* audio must never break the game */ }
+    play(name, a, b) { fire(name, a, b); },
+    playSlap() { fire('slap'); },
+    playMatch() { fire('match'); },
+    playJjok() { fire('jjeok'); },
+    unlock() {
+      unlocked = true;
+      const c = ensure();
+      if (!c) return;
+      if (c.state !== 'running') { try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* noop */ } }
+      /* 무음 버퍼를 한 번 흘려보내 Android/iOS 오디오 파이프라인을 확실히 깨운다 */
+      try {
+        const b = c.createBuffer(1, 1, 22050);
+        const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0);
+      } catch (e) { /* noop */ }
     },
-    unlock() { unlocked = true; const c = ensure(); if (c && c.state === 'suspended') { try { c.resume(); } catch (e) { /* noop */ } } },
+    isUnlocked() { return unlocked; },
+    state() { return ctx ? ctx.state : 'none'; },
     setEnabled(v) { enabled = !!v; },
     isEnabled() { return enabled; }
   };
