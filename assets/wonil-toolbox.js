@@ -1,7 +1,8 @@
 /*!
  * wonil-toolbox.js — WONIL 공통 🧰 내 도구 박스 (관리자·직원 전용)
- * v1.6.0 · zero dependency · namespaced wtb- · 글래스 명령 도크 + [핀] 번호 점 격자·연결 화살표 + 전체 핀 격자 통째 드래그 + 닫힌 영역 실시간 컬러 미리보기(화살표 방향 무관) + 20×10 (200) 극정밀 격자 + 화살표 거리(px·cm) 표시 + 200 점 넉넉한 호버·클릭 히트 영역
+ * v1.6.1 · zero dependency · namespaced wtb- · 글래스 명령 도크 + [핀] 번호 점 격자·연결 화살표 + 전체 핀 격자 통째 드래그 + 닫힌 영역 실시간 컬러 미리보기(화살표 방향 무관) + 20×10 (200) 극정밀 격자 + 화살표 거리(px·cm) 표시 + 200 점 넉넉한 호버·클릭 히트 영역
  * v1.6.0 추가 — 별도 슬림 팝업 창 분리: pc 도크를 window.open 팝업 창으로 띄워 메인 페이지를 새로고침(F5)·이동해도 도구 창과 🔴 영상 수정(getDisplayMedia) 녹화가 끊기지 않는다. 팝업 ↔ 메인은 BroadcastChannel('wonil-toolbox-sync') 양방향 연동 · 팝업 차단·모바일은 인라인 독 폴백 + localStorage 열림 상태 복원.
+ * v1.6.1 — 🔴 영상 수정을 인라인·팝업 모두 실제 화면 캡처(getDisplayMedia + MediaRecorder) 우선으로 바꿈(DOM 스냅샷은 <video> 픽셀을 못 그려 빈 박스·티커 overflow 로 찌그러졌음) · getDisplayMedia 미지원 환경만 DOM 캔버스로 폴백 + 안내 · 📸 화면 캡처 캔버스 폭을 documentElement.clientWidth 로 잘라 가로 overflow 에 안 찌그러짐
  *
  * ── 쓰는 법 ────────────────────────────────────────────────────────────────
  *   <script src="/assets/wonil-toolbox.js"></script>
@@ -36,7 +37,7 @@
 
   if (global.WonilToolbox && global.WonilToolbox.__isWonilToolbox) return;
 
-  var VERSION = '1.6.0';
+  var VERSION = '1.6.1';
   var ROOT_ID = 'wtbRoot';
   var BOX_POS_KEY = 'wtb_box_pos_v1';
   var PIN_BAR_POS_KEY = 'wtb_pin_bar_pos_v1';
@@ -121,7 +122,8 @@
   var rec = {
     on: false, mr: null, chunks: [], timer: null, frameTimer: null, start: 0, url: '',
     penOn: false, color: '#EF4444', tool: 'free', strokes: [], cur: null,
-    vpW: 480, vpH: 720, ctx: null, drawing: false, silent: false
+    vpW: 480, vpH: 720, ctx: null, drawing: false, silent: false,
+    stream: null, mime: '', mode: ''
   };
 
   // 화면 위에 바로 그리는 상시 펜 (녹화 없이도 동작, 녹화 중에도 같은 캔버스)
@@ -1246,7 +1248,10 @@
       try {
         var rootRect = rootEl.getBoundingClientRect();
         var docEl = document.documentElement;
-        var w = Math.max(320, Math.round(rootRect.width || global.innerWidth || 360));
+        /* v1.6.0 — 가로 overflow(공지 티커 등 화면 밖으로 뻗은 요소) 때문에 캔버스 폭이 늘어나 찌그러지지 않게
+           화면 보이는 폭(documentElement.clientWidth)을 넘지 않도록 자른다. 화면 밖 부분은 캔버스 밖으로 자동 클립된다. */
+        var vpW = Math.max(320, Math.round((docEl && docEl.clientWidth) || global.innerWidth || 360));
+        var w = Math.max(320, Math.min(Math.round(rootRect.width || vpW), vpW));
         var fullH = Math.max(
           rootEl.scrollHeight || 0,
           document.body ? document.body.scrollHeight : 0,
@@ -1896,6 +1901,65 @@
     syncRecUndoUI();
   }
 
+  /* v1.6.0 — 🔴 영상 수정은 실제 브라우저 화면 캡처(getDisplayMedia)가 우선.
+     · 화면에 보이는 <video>·애니메이션·스크롤 그대로 녹화된다 (DOM 스냅샷은 <video> 픽셀을 못 그려 빈 박스가 되고, 가로 overflow 티커에 폭이 늘어나 찌그러졌다)
+     · getDisplayMedia 를 지원하지 않는 환경(모바일 일부)에서만 예전 DOM 캔버스 녹화로 폴백 + 안내 */
+  function hasDisplayCapture() {
+    try {
+      return !!(navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function'
+        && typeof MediaRecorder !== 'undefined');
+    } catch (e) { return false; }
+  }
+
+  function recMimePick() {
+    var mime = '';
+    var cands = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+    for (var i = 0; i < cands.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(cands[i])) { mime = cands[i]; break; } } catch (e) {}
+    }
+    return mime || 'video/webm';
+  }
+
+  function stopRecTracks() {
+    try {
+      if (rec.stream && rec.stream.getTracks) {
+        var ts = rec.stream.getTracks();
+        for (var i = 0; i < ts.length; i++) { try { ts[i].stop(); } catch (e) {} }
+      }
+    } catch (e) {}
+    rec.stream = null;
+  }
+
+  function recTick() {
+    if (!rec.on) return;
+    var btn = $('wtbRecBtn');
+    var sec = Math.floor((Date.now() - rec.start) / 1000);
+    if (btn) {
+      var rl = btn.querySelector('[data-wtb-label]');
+      if (rl) rl.textContent = (sec < 10 ? '0' : '') + Math.floor(sec / 60) + ':' + (sec % 60 < 10 ? '0' : '') + (sec % 60);
+    }
+  }
+
+  function recFinish() {
+    stopRecTracks();
+    var type = rec.mime || 'video/webm';
+    if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch (e) {} }
+    var blob = new Blob(rec.chunks, { type: type });
+    rec.url = URL.createObjectURL(blob);
+    if (rec.silent) { rec.silent = false; return; }
+    var v = $('wtbRecVideo');
+    if (v) {
+      v.src = rec.url;
+      v.onloadeddata = function () { try { if (v.currentTime === 0) v.currentTime = 0.1; } catch (e) {} };
+    }
+    rec.strokes = []; rec.cur = null; rec.penOn = false;
+    setRecPen(false);
+    syncRecUndoUI();
+    var m = $('wtbRecModal');
+    if (m) m.hidden = false;
+    showToast('녹화를 마쳤어요', 1800);
+  }
+
   function stopRecording(silent) {
     if (!rec.on && !rec.mr) return;
     rec.on = false;
@@ -1918,9 +1982,14 @@
     if (lbar) lbar.hidden = true;
     syncLiveUndoUI();
     if (rbtn) { rbtn.classList.remove('is-recording'); var rlbl = rbtn.querySelector('[data-wtb-label]'); if (rlbl) rlbl.textContent = '영상 수정'; }
+    var stopped = false;
     try {
-      if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop();
-    } catch (e) {}
+      if (rec.mr && rec.mr.state !== 'inactive') { rec.mr.stop(); stopped = true; }
+    } catch (e) { stopped = false; }
+    if (!stopped) {
+      if (rec.silent) { rec.silent = false; stopRecTracks(); }
+      else recFinish();
+    }
   }
 
   function toggleRecord() {
@@ -1930,6 +1999,50 @@
       showToast('이 브라우저에서는 영상 녹화가 지원되지 않아요 (Chrome·Edge 최신 버전)', 2800);
       return;
     }
+    if (hasDisplayCapture()) { startDisplayRec(); return; }
+    startDomRec();
+  }
+
+  /* 실제 화면 캡처(getDisplayMedia) 녹화 — 화면에 보이는 그대로 (동영상·애니메이션 포함) */
+  function startDisplayRec() {
+    var btn = $('wtbRecBtn');
+    var p;
+    try { p = navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 30 } }, audio: false }); }
+    catch (e) { showToast('화면 녹화를 시작할 수 없어요', 2400); return; }
+    Promise.resolve(p).then(function (stream) {
+      try {
+        var mime = recMimePick();
+        rec.chunks = [];
+        rec.silent = false;
+        rec.stream = stream;
+        rec.mime = mime;
+        rec.mode = 'display';
+        rec.vpW = 0; rec.vpH = 0; rec.ctx = null;
+        rec.mr = new MediaRecorder(stream, { mimeType: mime });
+        rec.mr.ondataavailable = function (e) { if (e.data && e.data.size > 0) rec.chunks.push(e.data); };
+        rec.mr.onstop = recFinish;
+        var vt = stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+        if (vt) vt.addEventListener('ended', function () { if (rec.on) stopRecording(false); });
+        rec.on = true;
+        rec.start = Date.now();
+        rec.strokes = []; rec.cur = null;
+        syncLiveUndoUI();
+        if (btn) { btn.classList.add('is-recording'); var rl0 = btn.querySelector('[data-wtb-label]'); if (rl0) rl0.textContent = '00:00'; }
+        rec.mr.start(250);
+        rec.timer = setInterval(recTick, 400);
+        showToast('화면을 실제 그대로 녹화해요 — 펜으로 표시할 수 있어요', 2400);
+      } catch (e) {
+        rec.on = false;
+        stopRecTracks();
+        if (btn) { btn.classList.remove('is-recording'); var rl1 = btn.querySelector('[data-wtb-label]'); if (rl1) rl1.textContent = '영상 수정'; }
+        showToast('녹화를 시작할 수 없어요', 2400);
+      }
+    }, function () { showToast('화면 공유를 취소했어요', 2200); });
+  }
+
+  /* 폴백 — getDisplayMedia 가 없는 환경에서만: DOM 스냅샷을 캔버스에 그려 녹화 (동영상 픽셀은 비어 보일 수 있음) */
+  function startDomRec() {
+    var btn = $('wtbRecBtn');
     var rc = document.createElement('canvas');
     var probe = document.createElement('canvas');
     if (typeof probe.captureStream !== 'function') {
@@ -1943,37 +2056,18 @@
     rc.width = vpW; rc.height = vpH;
     var rctx = rc.getContext('2d');
 
-    var mime = '';
-    var cands = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
-    for (var i = 0; i < cands.length; i++) {
-      try { if (MediaRecorder.isTypeSupported(cands[i])) { mime = cands[i]; break; } } catch (e) {}
-    }
+    var mime = recMimePick();
     try {
       rec.chunks = [];
       rec.silent = false;
+      rec.stream = null;
+      rec.mime = mime;
+      rec.mode = 'dom';
       rec.vpW = vpW; rec.vpH = vpH; rec.ctx = rctx;
       var stream = rc.captureStream ? rc.captureStream(8) : probe.captureStream(8);
       rec.mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
       rec.mr.ondataavailable = function (e) { if (e.data && e.data.size > 0) rec.chunks.push(e.data); };
-      rec.mr.onstop = function () {
-        var type = mime || 'video/webm';
-        var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
-        if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch (e) {} }
-        var blob = new Blob(rec.chunks, { type: type });
-        rec.url = URL.createObjectURL(blob);
-        if (rec.silent) { rec.silent = false; return; }
-        var v = $('wtbRecVideo');
-        if (v) {
-          v.src = rec.url;
-          v.onloadeddata = function () { try { if (v.currentTime === 0) v.currentTime = 0.1; } catch (e) {} };
-        }
-        rec.strokes = []; rec.cur = null; rec.penOn = false;
-        setRecPen(false);
-        syncRecUndoUI();
-        var m = $('wtbRecModal');
-        if (m) m.hidden = false;
-        showToast('녹화를 마쳤어요', 1800);
-      };
+      rec.mr.onstop = recFinish;
 
       var drawFrame = function () {
         if (!rec.on || rec.drawing) return;
@@ -2009,12 +2103,8 @@
       drawFrame();
       rec.mr.start(250);
       rec.frameTimer = setInterval(drawFrame, 450);
-      rec.timer = setInterval(function () {
-        if (!rec.on) return;
-        var sec = Math.floor((Date.now() - rec.start) / 1000);
-        if (btn) { var rlblT = btn.querySelector('[data-wtb-label]'); if (rlblT) rlblT.textContent = (sec < 10 ? '0' : '') + Math.floor(sec / 60) + ':' + (sec % 60 < 10 ? '0' : '') + (sec % 60); }
-      }, 400);
-      showToast('화면 녹화를 시작했어요. 펜으로 표시할 수 있어요', 2400);
+      rec.timer = setInterval(recTick, 400);
+      showToast('화면 공유 녹화를 지원하지 않아 페이지 캡처 방식으로 녹화해요 — 동영상 영역은 비어 보일 수 있어요', 3600);
     } catch (e) {
       rec.on = false;
       showToast('녹화를 시작할 수 없어요', 2400);
@@ -3896,6 +3986,7 @@
       rec.silent = true;
       try { clearInterval(rec.timer); clearInterval(rec.frameTimer); } catch (e) {}
       try { if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop(); } catch (e) {}
+      stopRecTracks();
       rec.on = false; rec.mr = null;
       if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch (e) {} rec.url = ''; }
     }
