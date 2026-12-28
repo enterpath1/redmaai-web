@@ -6,6 +6,20 @@
   let enabled = true;
   let unlocked = false;
 
+  /* ---- 말울음 효과음 (CC0 실제 말 녹음 MP3 · WebAudio 버퍼) ----
+     첫 사용자 제스처(unlock) 때 미리 fetch + decodeAudioData 해 둔다.
+     로딩 실패·미지원이면 버퍼가 비어 있는 채로 남고, 호출부가 기존 WebAudio 합성음으로 폴백한다. */
+  const HORSE_FILES = {
+    goNeigh: 'assets/sfx/go-neigh.mp3',        /* GO! 1고~3고+ · 5광/고도리/홍단·청단·초단 */
+    shortWhinny: 'assets/sfx/short-whinny.mp3', /* 싹쓸이 · 따닥 · 폭탄 */
+    ppukSnort: 'assets/sfx/ppuk-snort.mp3',     /* 뻑! (playbackRate 0.85) */
+    stopWin: 'assets/sfx/stop-win.mp3'          /* 스톱! 승리 / 판 승리 */
+  };
+  const horseBuf = {};
+  const horseFailed = {};
+  const horsePlays = { goNeigh: 0, shortWhinny: 0, ppukSnort: 0, stopWin: 0 };
+  let horseLoading = false;
+
   function ensure() {
     if (!unlocked) return null;
     if (!ctx) {
@@ -57,6 +71,47 @@
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     src.connect(f); f.connect(g); g.connect(dest || master);
     src.start(t0);
+  }
+
+  function loadHorseBuffers() {
+    if (horseLoading) return;
+    const c = ensure();
+    if (!c || typeof fetch !== 'function' || typeof c.decodeAudioData !== 'function') return;
+    horseLoading = true;
+    Object.keys(HORSE_FILES).forEach(key => {
+      if (horseBuf[key] !== undefined || horseFailed[key]) return;
+      horseBuf[key] = null;   /* 로딩 중 표시 */
+      try {
+        fetch(HORSE_FILES[key], { cache: 'force-cache' })
+          .then(r => { if (!r || !r.ok) throw new Error('http ' + (r && r.status)); return r.arrayBuffer(); })
+          .then(ab => new Promise((res, rej) => {
+            let done = false;
+            const ok = buf => { if (!done) { done = true; res(buf); } };
+            const no = () => { if (!done) { done = true; rej(new Error('decode')); } };
+            try { const p = c.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); } catch (e) { no(); }
+          }))
+          .then(buf => { if (buf) horseBuf[key] = buf; else { horseBuf[key] = null; horseFailed[key] = true; } })
+          .catch(() => { horseBuf[key] = null; horseFailed[key] = true; });
+      } catch (e) { horseBuf[key] = null; horseFailed[key] = true; }
+    });
+  }
+
+  function playHorse(key, gain, rate) {
+    if (!enabled) return false;
+    if (!ensure()) return false;
+    const buf = horseBuf[key];
+    if (!buf) return false;
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      if (rate && src.playbackRate) src.playbackRate.value = rate;
+      const g = ctx.createGain();
+      g.gain.value = gain == null ? 0.92 : gain;
+      src.connect(g); g.connect(master);
+      src.start(0);
+      horsePlays[key] = (horsePlays[key] || 0) + 1;
+      return true;
+    } catch (e) { return false; }
   }
 
   const SFX = {
@@ -250,6 +305,7 @@
       unlocked = true;
       const c = ensure();
       if (!c) return;
+      loadHorseBuffers();
       if (c.state !== 'running') { try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* noop */ } }
       /* 무음 버퍼를 한 번 흘려보내 Android/iOS 오디오 파이프라인을 확실히 깨운다 */
       try {
@@ -259,6 +315,17 @@
     },
     isUnlocked() { return unlocked; },
     state() { return ctx ? ctx.state : 'none'; },
+    /* 말울음 MP3 훅 — 재생했으면 true, 로딩 실패/꺼짐이면 false (호출부가 합성음으로 폴백) */
+    playGoNeigh() { return playHorse('goNeigh', 0.92, 1); },
+    playShortWhinny() { return playHorse('shortWhinny', 0.9, 1); },
+    playPpukSnort() { return playHorse('ppukSnort', 0.95, 0.85); },
+    playStopWin() { return playHorse('stopWin', 0.95, 1); },
+    horseState() {
+      const o = {};
+      Object.keys(HORSE_FILES).forEach(k => { o[k] = !!horseBuf[k]; });
+      return { loaded: o, failed: Object.keys(horseFailed), plays: Object.assign({}, horsePlays) };
+    },
+    preloadHorse() { loadHorseBuffers(); },
     setEnabled(v) { enabled = !!v; },
     isEnabled() { return enabled; }
   };

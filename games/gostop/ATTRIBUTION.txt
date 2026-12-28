@@ -64,3 +64,14 @@ m11-dpi-2.svg    <- Hwatu November Kasu 2.svg  (https://upload.wikimedia.org/wik
 m12-yeolk.svg    <- Hwatu December Tane.svg  (https://upload.wikimedia.org/wikipedia/commons/1/17/Hwatu_December_Tane.svg)
 m12-tti.svg      <- Hwatu December Tanzaku.svg  (https://upload.wikimedia.org/wikipedia/commons/1/19/Hwatu_December_Tanzaku.svg)
 m12-dpi.svg      <- Hwatu December Kasu.svg  (https://upload.wikimedia.org/wikipedia/commons/6/61/Hwatu_December_Kasu.svg)
+
+========================================================
+말울음 효과음 출처 (assets/sfx/ · CC0 1.0 Public Domain)
+========================================================
+모두 실제 말 녹음(CC0 / Public Domain · 출처 표기 의무 없음)에서 말울음 구간만 잘라
+70Hz 하이패스 + 페이드 + 피크 −1dB 정규화 후 96kbps 모노 MP3로 변환했습니다.
+
+- assets/sfx/go-neigh.mp3     <- archive.org 'Horse Sound Effects' — Horse Sound Effects.wav (0.185–1.985초 구간) · CC0
+- assets/sfx/short-whinny.mp3 <- archive.org 'Red Library: Animals Horses 1' — R12-55 Small Horse Whinnies.wav 1번째 (0.76–1.40초 구간) · CC0 (USC Cinema / Sunset Editorial Collection)
+- assets/sfx/ppuk-snort.mp3   <- archive.org 'Horse Sound Effects' — mixkit-hard-big-horse-snort-80.wav (0.25–1.00초 구간) · CC0 / 원본 Mixkit License(상업 무료)
+- assets/sfx/stop-win.mp3     <- 복싱벨(CC0 · freesound.org/people/Mateusz_Chenc/sounds/520998, 9.27–10.42초) + 말울음(CC0 · archive.org 'Horse Sound Effects' ANMLHors_Neighing horse 2 ID 0859, 0.19–1.86초) 합성

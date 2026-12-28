@@ -230,13 +230,13 @@
       case 'user-decide': text = '고! 아니면 스톱!'; break;
       case 'ai-turn': text = '레드마 AI가 패를 고르는 중…'; ai = true; break;
       case 'ai-select': text = '레드마 AI가 패를 고르는 중…'; ai = true; break;
-      case 'ai-decide': text = '레드마 AI가 고민 중…'; ai = true; break;
+      case 'ai-decide': text = '🤔 레드마 AI가 고/스톱 고민 중…'; ai = true; break;
       case 'gameover': text = '판 종료'; ai = true; break;
       default: text = '';
     }
     if (state.deck.length === 0 && state.phase !== 'gameover') text += ' · 마지막 패';
     el.textContent = text;
-    el.className = 'turn-hint' + (ai ? ' ai' : '');
+    el.className = 'turn-hint' + (ai ? ' ai' : '') + (state.phase === 'ai-decide' ? ' thinking' : '');
     const ab = $('aiTurnBadge');
     if (ab) ab.classList.toggle('on', ai && state.phase !== 'gameover');
   }
@@ -652,6 +652,7 @@
     shakeTable(lv >= 3 ? 3 : lv === 2 ? 2 : 1);
     if (lv >= 3) edgeFlash();
     Snd.play('go', lv);
+    Snd.playGoNeigh();   /* GO! 말울음 — 버퍼가 없으면 위 go() 합성음이 그대로 폴백 */
     const small = lv === 1 ? '+1점' : lv === 2 ? '+2점' : '×' + Math.pow(2, lv - 2) + '배';
     const lead = lv === 1 ? '1 GO!' : lv === 2 ? '2 GO!' : lv >= 3 && lv <= 4 ? lv + ' GO' + (lv === 3 ? '!!' : '!!!') : lv + ' GO!!!!';
     const text = `${lead}<small>${small}</small>`;
@@ -677,10 +678,20 @@
     };
     for (const ev of events) {
       if (ev.type === 'go') { await playGoSpectacle(ev.level, ev.actor); continue; }
+      if (ev.type === 'bigjunk') {
+        /* 5광 · 홍단/청단/초단 큰 족보 — 말울음 (버퍼 실패 시 고도리 합성 팡파레 폴백) */
+        if (!Snd.playGoNeigh()) Snd.play('godori');
+        await bannerHTML(ev.text, TIMING.banner, 'small go-2');
+        continue;
+      }
       const m = simple[ev.type];
       if (!m) continue;
       if (!preSounded || !preSounded.has(ev.type)) Snd.play(m[1]);
       if (ev.type === 'bomb') { shakeTable(2); }
+      /* 말울음 훅 — 소리 OFF·로딩 실패면 위 기존 합성음이 그대로 폴백 */
+      if (ev.type === 'godori') Snd.playGoNeigh();
+      else if (ev.type === 'sweep' || ev.type === 'ddadak' || ev.type === 'bomb') Snd.playShortWhinny();
+      else if (ev.type === 'ppuk') Snd.playPpukSnort();
       await bannerHTML(m[0], TIMING.banner, ev.type === 'godori' ? 'small go-2' : 'small');
     }
   }
@@ -691,6 +702,17 @@
     ['user', 'ai'].forEach(who => {
       if (after[who].godori && !beforeEval[who].godori) events.push({ type: 'godori', actor: who });
     });
+    /* 5광 · 홍단/청단/초단 완성 — 큰 족보 말울음 (고도리와 같이 나면 한 번만) */
+    if (!events.some(e => e.type === 'godori')) {
+      const big = [];
+      ['user', 'ai'].forEach(who => {
+        if (after[who].gwangCount === 5 && beforeEval[who].gwangCount < 5) big.push('5광! +15점');
+        if (after[who].hongdan && !beforeEval[who].hongdan) big.push('홍단! +3점');
+        if (after[who].cheongdan && !beforeEval[who].cheongdan) big.push('청단! +3점');
+        if (after[who].chodan && !beforeEval[who].chodan) big.push('초단! +3점');
+      });
+      if (big.length) events.push({ type: 'bigjunk', text: big[0] });
+    }
     renderAll();
     cleanupAnim(anim);
     if (anim && anim.landedIds && anim.landedIds.length) {
@@ -782,11 +804,20 @@
 
   async function aiDecide() {
     aiLock = true;
-    await sleep(TIMING.aiDecide);
+    renderAll();   /* 상단 상태 배지: 🤔 레드마 AI가 고/스톱 고민 중… (펄스 강조) */
+    /* 3점 기준 고/스톱 고민 — 최소 ~1초(950~1100ms)는 고민 배지를 보여 준다 (TIMING 값은 그대로) */
+    await sleep(Math.max(TIMING.aiDecide, 1000));
+    if (!state || state.phase !== 'ai-decide') { aiLock = false; return; }
     const choice = AI.chooseGoStop(state);
     const before = evalAll();
     try { E.decideGoStop(state, 'ai', choice); } catch (err) { console.error(err); }
     aiLock = false;
+    if (choice === 'stop') {
+      /* AI 스톱! — 배너 후 결과 모달 */
+      Snd.play('stop');
+      await bannerHTML('스톱!', TIMING.banner, 'small');
+    }
+    /* AI 가 고를 골랐으면 lastEvents의 go 이벤트 → presentEvents → playGoSpectacle(level, 'ai') */
     await afterStep(before);
   }
 
@@ -834,11 +865,26 @@
   }
 
   // ---------- 고/스톱 모달 ----------
+  /* 팝업 안 상대(레드마 AI) 요약 카드 — 흐린 배경 뒤 상대 상태 + 박 위험 배지 */
+  function decideOppHTML(me) {
+    if (!state) return '';
+    const op = E.evaluate(state, 'ai');
+    const goN = state.goCount.ai;
+    const line = `상대(레드마 AI): ${op.basic}점 · 광 ${op.gwangCount} · 열 ${op.yeolkCount} · 띠 ${op.ttiCount} · 피 ${op.piCount}장` + (goN ? ` · ${goN}고` : '');
+    const risks = [];
+    if (me.gwangScore > 0 && op.gwangCount === 0) risks.push('광박 가능');
+    if (me.piScore > 0 && op.piCount >= 1 && op.piCount <= 7) risks.push('피박 가능');
+    if (goN > 0) risks.push('고박 주의');
+    return `<div class="opp-line">${line}</div>` +
+      (risks.length ? `<div class="opp-risk">${risks.map(r => `<span class="opp-badge">${r}</span>`).join('')}</div>` : '');
+  }
+
   function showDecideModal() {
     const ev = E.evaluate(state, 'user');
     const g = state.goCount.user;
     $('decideScore').textContent = ev.basic;
     $('decideBd').innerHTML = ev.breakdown.map(b => `<span class="bd">${b.label} <b>+${b.pts}</b></span>`).join('') || '<span class="bd none">족보 없음</span>';
+    $('decideOppInfo').innerHTML = decideOppHTML(ev);
     $('decideTitle').textContent = g === 0 ? '고! 아니면 스톱!' : g + '고! — 또 갈까요, 이번에 스톱?';
     const nextG = g + 1;
     const nextBonus = Math.min(nextG, 3);
@@ -847,8 +893,8 @@
     const stopTotal = (ev.basic + Math.min(g, 3)) * (g >= 3 ? Math.pow(2, g - 2) : 1);
     $('btnStop').innerHTML = `스톱! <small>지금 이기면 ${stopTotal}점${g ? ' (' + g + '고 반영)' : ''}</small>`;
     $('decideNote').textContent = g === 0
-      ? '스톱하면 바로 승리합니다. 고를 부르면 배수·가산이 커지지만, 한 번 더 점수를 올려야 다시 고/스톱을 고를 수 있습니다.'
-      : '지금 기본점수가 직전 고(' + state.lastGoBase.user + '점)보다 높아야 다시 고/스톱을 고를 수 있습니다. 상대가 먼저 스톱하면 고박 ×2!';
+      ? '기본 3점 이상이면 고/스톱! 스톱하면 바로 승리합니다. 고를 부르면 배수·가산이 커지지만, 한 번 더 점수를 올려야 다시 고/스톱을 고를 수 있습니다.'
+      : '기본 3점 이상 · 지금 기본점수가 직전 고(' + state.lastGoBase.user + '점)보다 높아야 다시 고/스톱을 고를 수 있습니다. 상대가 먼저 스톱하면 고박 ×2!';
     openOverlay('ovDecide');
   }
 
@@ -862,7 +908,6 @@
   $('btnStop').addEventListener('click', async () => {
     if (!state || state.phase !== 'user-decide') return;
     closeOverlay('ovDecide');
-    Snd.play('stop');
     const before = evalAll();
     try { E.decideGoStop(state, 'user', 'stop'); } catch (err) { console.error(err); }
     await afterStep(before);
@@ -905,7 +950,8 @@
       else { meta.starter = r.winner; meta.nagariCarry = false; }
       meta._pts = awardPoints(r);
       if (!r.nagari) {
-        if (r.winner === 'user') Snd.play('win'); else Snd.play('lose');
+        /* 스톱! 승리 / 판 승리 — 벨+말울음 (버퍼 실패 시 기존 win 합성음 폴백), 패배는 기존 lose */
+        if (r.winner === 'user') { if (!Snd.playStopWin()) Snd.play('win'); } else Snd.play('lose');
       } else Snd.play('nagari');
       if (meta._pts.awarded > 0) setTimeout(() => Snd.play('coin'), 650);
     }
@@ -1044,7 +1090,7 @@
             <li>정통 2인 맞고 · 화투 48장(광 5 · 열끗 9 · 띠 10 · 피 24). 피 24장에는 11월 쌍피 2장·12월 쌍피 1장이 들어 있고, 쌍피는 피 2장으로 셉니다.</li>
             <li>나 10장 · 레드마 AI 10장 · 바닥 8장 · 더미 20장으로 시작합니다. 내 턴에 손패 1장을 내고(바닥 같은 월이 2장이면 가져올 1장을 고릅니다) 더미 1장을 뒤집습니다.</li>
             <li>바닥 같은 월 3장이 한꺼번에 모이면 뻑으로 남고, 남은 4번째 패를 가져가는 사람이 4장을 모두 획득합니다.</li>
-            <li>기본 점수 <b>7점 이상</b>이면 턴이 끝날 때마다 <b>고</b>(계속) 또는 <b>스톱</b>(승리)을 고릅니다. 더미와 손패가 모두 떨어지면 마지막 행동자의 점수가 7점 이상일 때만 승리, 아니면 나가리(다음 판 ×2)입니다.</li>
+            <li>기본 점수 <b>3점 이상</b>이면 턴이 끝날 때마다 <b>고</b>(계속) 또는 <b>스톱</b>(승리)을 고릅니다. 더미와 손패가 모두 떨어지면 마지막 행동자의 점수가 3점 이상일 때만 승리, 아니면 나가리(다음 판 ×2)입니다.</li>
           </ul>
         </section>
         <section>
@@ -1066,7 +1112,7 @@
           <h3>특수 규칙</h3>
           <ul>
             <li><span class="kbd">쪽</span> 바닥 같은 월 2장에 손패 1장을 붙여 3장을 한꺼번에 먹거나, 바닥에 그 월이 없는데 낸 패와 뒤집은 패가 같은 월이 되면 <b>상대 피 1장을 뺏습니다.</b></li>
-            <li><span class="kbd">뻑</span> 바닥 1장 + 손패 1장으로 먹은 뒤 뒤집은 패가 같은 월이면 3장을 바닥에 남깁니다. <span class="kbd">자뻑</span>은 뻑을 낸 사람이 그 4번째 패를 가져가 <b>피 2장</b>, 남이 가져가면(<span class="kbd">뻑 먹기</span>) <b>피 1장</b>을 뺏습니다. 뻑을 3번 내면 <b>3뻑 승리</b>(7점 기준)입니다.</li>
+            <li><span class="kbd">뻑</span> 바닥 1장 + 손패 1장으로 먹은 뒤 뒤집은 패가 같은 월이면 3장을 바닥에 남깁니다. <span class="kbd">자뻑</span>은 뻑을 낸 사람이 그 4번째 패를 가져가 <b>피 2장</b>, 남이 가져가면(<span class="kbd">뻑 먹기</span>) <b>피 1장</b>을 뺏습니다. 뻑을 3번 내면 <b>3뻑 승리</b>(기본 7점)입니다.</li>
             <li><span class="kbd">따닥</span> 바닥 2장 + 손패 1장(쪽)에 이어 뒤집은 패까지 같은 월이면 4장 모두 가져오고 <b>피 1장을 더 뺏습니다.</b></li>
             <li><span class="kbd">싹쓸이</span> 내 차례에 바닥을 모두 비우면 <b>상대 피 1장</b>을 더 뺏습니다.</li>
             <li><span class="kbd">흔들기</span> 손에 같은 월 3장이 있고 바닥에 그 월이 없을 때 선언 → 3장을 모두 내 획득 패로 가져오고(뒤집기 없이 턴 종료) 승리 시 <b>×2</b>.</li>
@@ -1077,7 +1123,7 @@
         <section>
           <h3>고 · 스톱과 박</h3>
           <ul>
-            <li>1고 <b>+1점</b> · 2고 <b>+2점</b> · 3고 이상 <b>+3점</b>에 <b>×2^(고−2)</b> (3고 ×2 · 4고 ×4 · 5고 ×8).</li>
+            <li>기본 <b>3점 이상</b>부터 턴이 끝날 때마다 고/스톱을 고르며, 1고 <b>+1점</b> · 2고 <b>+2점</b> · 3고 이상 <b>+3점</b>에 <b>×2^(고−2)</b> (3고 ×2 · 4고 ×4 · 5고 ×8).</li>
             <li>고를 부른 뒤에는 직전 고 때보다 기본 점수가 <b>더 높아야</b> 다시 고/스톱을 고를 수 있고, 상대가 먼저 스톱하면 <b>고박 ×2</b>.</li>
             <li><b>피박 ×2</b> 피로 점수를 냈고 상대 피가 1~7장 · <b>광박 ×2</b> 광 점수가 있고 상대 광이 0장 · <b>멍박 ×2</b> 열끗 7장 이상.</li>
             <li><b>흔들기/폭탄 ×2</b>(횟수만큼) · <b>고박 ×2</b> · <b>나가리 이월 ×2</b>. 모든 배수는 곱합니다.</li>

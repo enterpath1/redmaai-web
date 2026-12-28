@@ -184,10 +184,11 @@
     };
   }
 
-  // ---------- 고/스톱 가능 여부 ----------
+  // ---------- 고/스톱 가능 여부 (기본 3점 이상 · 유저/AI 공통) ----------
+  const GO_THRESHOLD = 3;
   function canDecide(state, who) {
     const ev = evaluate(state, who);
-    if (ev.basic < 7) return false;
+    if (ev.basic < GO_THRESHOLD) return false;
     if (state.goCount[who] === 0) return true;
     return ev.basic > state.lastGoBase[who];
   }
@@ -314,7 +315,7 @@
   }
 
   function endOfCards(state, lastActor) {
-    // 마지막까지 패를 다 쓴 뒤: 마지막 행동자가 7점 이상이고 고/스톱을 선언할 수 있으면 스톱 승리, 아니면 나가리
+    // 마지막까지 패를 다 쓴 뒤: 마지막 행동자가 3점 이상이고 고/스톱을 선언할 수 있으면 스톱 승리, 아니면 나가리
     if (canDecide(state, lastActor)) {
       settle(state, lastActor, 'stop');
     } else {
@@ -550,6 +551,7 @@
   function decideGoStop(state, actor, choice) {
     if (state.turn !== actor || !canDecide(state, actor)) throw new Error('지금은 고/스톱을 고를 수 없습니다');
     if (state.phase !== 'user-decide' && state.phase !== 'ai-decide') throw new Error('결정 단계가 아닙니다');
+    state.lastEvents = [];   /* 직전 턴 이벤트 재생 방지 — 이번 결정의 이벤트만 남긴다 */
     if (choice === 'stop') {
       log(state, actor, actorName(actor) + ' · 스톱!', 'major');
       settle(state, actor, 'stop');
@@ -620,6 +622,7 @@
 
   return {
     newGame, cloneState, evaluate, canDecide, legalInfo,
+    GO_THRESHOLD,
     playCard, chooseFloorCard, declareShake, declareBomb, playBombTurn, toggleGukjini,
     decideGoStop, settle,
     OTHER, other, rand, shuffle,

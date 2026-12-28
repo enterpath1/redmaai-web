@@ -236,6 +236,12 @@ body[data-theme="light"] .cap-slot.cho.done .slot-head { color: #14744a; }
   padding: 4px 14px; border-radius: 20px; min-height: 26px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
 }
 .turn-hint.ai { color: var(--muted); }
+/* 🤔 레드마 AI 고/스톱 고민 중 — 펄스 강조 */
+.turn-hint.thinking { color: var(--gold); border-color: var(--gold); animation: thinkpulse .58s ease-in-out infinite alternate; }
+@keyframes thinkpulse {
+  from { transform: scale(1); box-shadow: 0 0 0 0 rgba(232,195,114,0); }
+  to { transform: scale(1.07); box-shadow: 0 0 16px 4px rgba(232,195,114,.6); }
+}
 
 /* ---------------- Cards ---------------- */
 .card {
@@ -370,6 +376,20 @@ body[data-theme="light"] .cap-slot.cho.done .slot-head { color: #14744a; }
 .decide-score span { font-size: 16px; font-weight: 800; color: var(--gold); }
 .decide-bd { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
 .decide-bd .bd { font-size: 13px; padding: 3px 10px; }
+/* 상대(레드마 AI) 요약 카드 — 내 점수 아래 · 버튼 위 */
+.decide-opp {
+  margin: 0 0 10px; padding: 8px 12px; border-radius: 12px;
+  background: var(--panel-2); border: 1px solid var(--panel-line);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.decide-opp:empty { display: none; }
+.decide-opp .opp-line { font-size: 13px; font-weight: 800; line-height: 1.45; color: var(--text); text-align: center; letter-spacing: .1px; word-break: keep-all; }
+.decide-opp .opp-risk { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.decide-opp .opp-badge {
+  font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 20px; white-space: nowrap;
+  background: rgba(200,60,40,.22); border: 1px solid rgba(255,140,110,.55); color: #ffb59a;
+}
+body[data-theme="light"] .decide-opp .opp-badge { color: #a02a1a; background: rgba(200,60,40,.10); border-color: rgba(190,70,50,.45); }
 .decide-note { font-size: 12.5px; color: var(--muted); text-align: center; margin-bottom: 4px; }
 .btn-go {
   flex: 1 1 180px; min-height: 62px; border-radius: 16px; border: 2px solid #ffcf7a; cursor: pointer;
@@ -470,7 +490,7 @@ body[data-theme="light"] .mult { background: rgba(200,60,40,.12); }
 .score-panel.bump, .pts.bump { animation: scorebump .62s ease-out; }
 @keyframes scorebump { 0% { transform: scale(1); } 30% { transform: scale(1.1); box-shadow: 0 0 28px 8px rgba(255,205,90,.9); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .float-card, .float-card .card, .thumb, .score-panel, .pts, .cap-slot, .floor .card, .pinch-hand { animation: none !important; transition: none !important; }
+  .float-card, .float-card .card, .thumb, .score-panel, .pts, .cap-slot, .floor .card, .pinch-hand, .turn-hint.thinking { animation: none !important; transition: none !important; }
 }
 
 /* ---------------- Responsive ---------------- */
@@ -541,6 +561,9 @@ body[data-theme="light"] .mult { background: rgba(200,60,40,.12); }
   .res-title { font-size: 34px; }
   .res-score b { font-size: 30px; }
   .btn-go, .btn-stop { min-height: 56px; font-size: 18px; flex-basis: 140px; }
+  .decide-opp { padding: 6px 9px; margin-bottom: 8px; gap: 4px; }
+  .decide-opp .opp-line { font-size: 12px; line-height: 1.4; }
+  .decide-opp .opp-badge { font-size: 11px; padding: 2px 8px; }
   .sel-card, .sel-card .card { width: 82px; }
   .sel-card .card { height: 123px; }
   .sel-drawn, .sel-drawn .card { width: 66px; }

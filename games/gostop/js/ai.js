@@ -32,8 +32,8 @@
     let v = me.basic;
     v += 0.1 * me.piCount + 0.04 * me.yeolkCount + 0.04 * me.ttiCount;
     v -= 0.42 * op.basic + 0.07 * op.piCount;
-    if (me.basic >= 7) v += 1.6;
-    if (op.basic >= 7) v -= 1.2;
+    if (me.basic >= 3) v += 1.6;
+    if (op.basic >= 3) v -= 1.2;
     if (sim.result && sim.result.winner === actor) v += 25;
     if (sim.result && sim.result.winner === opp) v -= 25;
     // 흔들기/폭탄 배수 가치
@@ -204,30 +204,42 @@
     const deckLeft = state.deck.length;
     const oppEv = E.evaluate(state, 'user');
     const pot = estimatePotential(state, who);
+    const gone = state.goCount[who];
 
+    /* 3점 기준 고/스톱 — 낮은 점수면 더 모을 여지(pot · 남은 더미)를 보고 고, 충분히 쌓였으면 스톱.
+       이미 고를 부른 뒤에는 한 단계 더 신중하게 판단한다. */
     if (level === '초급') {
-      if (ev.basic >= 10 && deckLeft > 6 && Math.random() < 0.4) return 'go';
+      if (deckLeft <= 4) return 'stop';
+      if (ev.basic >= 7) return 'stop';
+      if (ev.basic <= 5 && deckLeft > 8 && Math.random() < 0.55) return 'go';
+      if (ev.basic <= 6 && pot >= 0.9 && Math.random() < 0.3) return 'go';
       return 'stop';
     }
     if (level === '중급') {
-      if (deckLeft <= 5) return 'stop';
-      if (ev.basic >= 10) return 'stop';
-      if (ev.basic <= 8 && pot >= 0.9) return 'go';
-      if (ev.basic === 9 && state.goCount[who] === 0 && pot >= 1.5) return 'go';
+      if (deckLeft <= 4) return 'stop';
+      if (ev.basic >= 8) return 'stop';
+      if (gone >= 2) return 'stop';
+      if (ev.basic <= 5 && deckLeft >= 6 && pot >= 0.7 && Math.random() < 0.7) return 'go';
+      if (ev.basic <= 6 && pot >= 1.15 && oppEv.basic < 3 && Math.random() < 0.45) return 'go';
+      if (ev.basic <= 4 && deckLeft >= 10 && gone === 0 && Math.random() < 0.6) return 'go';
       return 'stop';
     }
     if (level === '고급') {
-      if (deckLeft <= 7) return 'stop';
-      if (ev.basic >= 11) return 'stop';
-      if (ev.basic <= 8 && deckLeft >= 10) return 'go';
-      if (ev.basic <= 10 && pot >= 1.15 && oppEv.basic < 5) return 'go';
+      if (deckLeft <= 6) return 'stop';
+      if (ev.basic >= 10) return 'stop';
+      if (gone >= 3 && ev.basic < 10) return 'stop';
+      if (ev.basic <= 5 && pot >= 0.6 && deckLeft >= 10 && Math.random() < 0.85) return 'go';
+      if (ev.basic <= 6 && deckLeft >= 8 && Math.random() < 0.7) return 'go';
+      if (ev.basic <= 8 && pot >= 1.0 && oppEv.basic < 5 && Math.random() < 0.5) return 'go';
       return 'stop';
     }
     // 프로
-    if (deckLeft <= 6) return 'stop';
-    if (ev.basic >= 12) return 'stop';
-    if (ev.basic <= 8 && deckLeft >= 8) return 'go';
-    if (ev.basic <= 10 && pot >= 1.35) return 'go';
+    if (deckLeft <= 5) return 'stop';
+    if (ev.basic >= 11) return 'stop';
+    if (gone >= 3 && ev.basic < 11) return 'stop';
+    if (ev.basic <= 6 && deckLeft >= 7 && Math.random() < 0.8) return 'go';
+    if (ev.basic <= 7 && pot >= 0.7 && oppEv.basic < 4 && Math.random() < 0.6) return 'go';
+    if (ev.basic <= 9 && pot >= 1.15 && Math.random() < 0.45) return 'go';
     return 'stop';
   }
 
