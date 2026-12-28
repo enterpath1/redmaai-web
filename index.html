@@ -7385,7 +7385,7 @@ body.sk-lock{overflow:hidden}
 
       <div class="sec-head">
         <div>
-          <div class="sec-title" id="japanSecTitle">🇯🇵 도쿄 경마장 · 1R ~ 12R</div>
+          <div class="sec-title" id="japanSecTitle">🇯🇵 일본 경마</div>
         </div>
         <div class="sec-meta">4경주 기준</div>
       </div>
@@ -10404,7 +10404,7 @@ const won = n => n.toLocaleString('ko-KR');
 /* ===== 실서버(Supabase) 연동 상태 — 아래 'SUPABASE REAL INTEGRATION' 스크립트에서 채운다 ===== */
 var sb = null;
 var SUPA = window.SUPA || {
-  ready: false, session: null, profile: null, isAdmin: false, allRacesUnlocked: false,
+  ready: false, racesLoaded: false, session: null, profile: null, isAdmin: false, allRacesUnlocked: false,
   unlockedRaces: new Set(), unlockedManagers: new Set(), unlockedExperts: new Set(), dailyTrial: null,
   lastCore4: null, pointsSummary: null,
   subscriptions: [], myLikes: new Set(), managerPicks: {}, expertPicks: {}, quantSlots: {}, quantMyPicks: {}, quantRaceDate: '', managerFollowerCounts: null, settings: {}, loungeRows: [],
@@ -11613,7 +11613,7 @@ function passOptionsHTML(kind){
 /* ===== 🎁 1일 무료 체험 카드 (레드마 AI · JRA AI 공통 · 2026-12-26) =====
    · 아직 안 받았으면: 누르면 startDailyFreeTrial(region) → RPC → 오늘 픽 1경주 자동 공개
    · 오늘 이미 받았으면: '오늘 무료 체험 완료 (내일 경마일 재제공)' (1인 1일 1경주 · 지역 통합) */
-function raceModalRegion(track){ return JAPAN_TRACKS.some(t => t.name === track) ? 'jp' : 'kr'; }
+function raceModalRegion(track){ return isJapanTrackName(track) ? 'jp' : 'kr'; }
 function dailyTrialUsedToday(){
   const dt = (typeof SUPA !== 'undefined' && SUPA) ? SUPA.dailyTrial : null;
   return !!(dt && String(dt.trial_date || '').slice(0, 10) === pubKstTodayKey());
@@ -12523,41 +12523,62 @@ const JAPAN_TRACKS = [
   {name:'후나바시', label:'후나바시(지방)'},
   {name:'오비히로', label:'오비히로(반에이)'}
 ];
-function genJapanRaces(track){
-  const dists = ['1200m','1400m','1600m','1800m','2000m','2400m'];
-  const grades = ['신마','미승리','1승','2승','3승','오픈'];
-  const arr = [];
-  for(let r=1; r<=12; r++){
-    const mins = 9 * 60 + 50 + (r - 1) * 30;
-    const hh = String(Math.floor(mins / 60)).padStart(2,'0');
-    const mm = String(mins % 60).padStart(2,'0');
-    const g1 = ((r*5 + 1) % 10) + 1, g2 = ((r*5 + 4) % 10) + 1, g3 = ((r*5 + 7) % 10) + 1;
-    const conf = 70 + ((r*11) % 23);
-    arr.push({
-      r, time: hh + ':' + mm, dist: dists[(r-1) % dists.length],
-      grade: grades[Math.min(grades.length-1, Math.floor((r-1)/2))],
-      status: r <= 2 ? 'done' : r === 3 ? 'live' : 'soon',
-      st: r <= 2 ? '확정' : r === 3 ? '발주 임박' : hh + ':' + mm + ' 발주',
-      title: track + ' ' + r + 'R ' + (r === 12 ? '메인 경주' : '일반 경주'),
-      ai: null, conf, open: false
-    });
-  }
-  return arr;
-}
-let japanTrack = '도쿄';
+let japanTrack = '';
 let japanRaceCache = {};
-JAPAN_TRACKS.forEach(t => { if(!RACES[t.name]) RACES[t.name] = genJapanRaces(t.name); });
+/* 🇯🇵 JRA AI 공개 화면 — 실제 DB(redma_races)에 등록된 일본 경기가 있는 경기장만 동적으로 표출한다.
+   · 고정 경주장 버튼 없음: 어드민에서 경기를 올린 경기장만 생기고, 경기가 사라지면 버튼도 사라진다.
+   · JAPAN_TRACKS(12곳)는 어드민 경기 등록용 선택지로만 남겨 둔다. */
+function japanDbRaces(track){
+  return (RACES[track] || []).filter(r => r && (r.id != null || r.country === 'JP'));
+}
+function isJapanTrackName(name){
+  if(JAPAN_TRACKS.some(t => t.name === name)) return true;
+  try{ if((JAPAN_TRACKS_25 || []).some(t => t.name === name)) return true; }catch(e){}
+  return false;
+}
+function japanRegisteredTracks(){
+  var order = [];
+  try{ order = (JAPAN_TRACKS_25 || []).map(t => t.name); }catch(e){}
+  if(!order.length) order = JAPAN_TRACKS.map(t => t.name);
+  var out = [];
+  order.forEach(name => { if(japanDbRaces(name).length && out.indexOf(name) < 0) out.push(name); });
+  Object.keys(RACES).forEach(name => {
+    if(out.indexOf(name) < 0 && (RACES[name] || []).some(r => r && r.country === 'JP')) out.push(name);
+  });
+  return out;
+}
+function japanTrackLabel(name){
+  return name + '(' + japanDbRaces(name).length + 'R)';
+}
 function renderJapanTracks(){
-  $('#japanTracks').innerHTML = JAPAN_TRACKS.map(t =>
-    '<button class="chip' + (t.name === japanTrack ? ' active' : '') + '" onclick="selectJapanTrack(\'' + t.name + '\')">' + t.label + '</button>'
+  var el = $('#japanTracks');
+  if(!el) return [];
+  var list = japanRegisteredTracks();
+  if(list.indexOf(japanTrack) < 0) japanTrack = list.length ? list[0] : '';
+  el.style.display = list.length ? '' : 'none';
+  el.innerHTML = list.map(name =>
+    '<button class="chip' + (name === japanTrack ? ' active' : '') + '" data-jp-track="' + escHTML(name) + '" onclick="selectJapanTrack(this.getAttribute(\'data-jp-track\'))">' + escHTML(japanTrackLabel(name)) + '</button>'
   ).join('');
+  return list;
 }
 function renderJapanRaces(){
-  const all = RACES[japanTrack] || [];
+  renderJapanTracks();
+  const titleEl = $('#japanSecTitle');
+  const grid = $('#japanGrid');
+  if(!japanTrack){
+    if(titleEl) titleEl.textContent = '🇯🇵 일본 경마';
+    /* 등록된 일본 경기 0건 — 경주장 버튼 없이 안내 1줄만 (첫 DB 조회 전에는 비워 둔다) */
+    if(grid) grid.innerHTML = SUPA.racesLoaded ? '<div class="race-empty" role="status"><b>등록된 일본 경기가 없습니다.</b></div>' : '';
+    return;
+  }
+  const all = japanDbRaces(japanTrack);
   /* 🗂️ 확정(종료) 경주는 숨기고 남은 경주만 — 레드마 AI 픽과 같은 규칙 */
   const races = all.filter(pubRaceIsRemaining);
-  $('#japanSecTitle').textContent = '🇯🇵 ' + japanTrack + ' 경마장 · 1R ~ 12R';
-  const grid = $('#japanGrid');
+  const nums = all.map(r => Number(r.r)).filter(n => Number.isFinite(n));
+  const minR = nums.length ? Math.min.apply(null, nums) : 0;
+  const maxR = nums.length ? Math.max.apply(null, nums) : 0;
+  const rangeTxt = maxR ? (minR === maxR ? minR + 'R' : minR + 'R ~ ' + maxR + 'R') : '';
+  if(titleEl) titleEl.textContent = '🇯🇵 ' + japanTrack + ' 경마장' + (rangeTxt ? ' · ' + rangeTxt : '');
   if(!races.length){
     /* 🗂️ 남은 경주 0개 — "오늘 남은 경주가 없습니다." 안내 박스만 (버튼 없음) */
     if(grid) grid.innerHTML = '<div class="race-empty" role="status"><b>오늘 남은 경주가 없습니다.</b></div>';
@@ -12570,8 +12591,8 @@ function renderJapanRaces(){
   }).join('');
 }
 function selectJapanTrack(name){
+  if(japanRegisteredTracks().indexOf(name) < 0) return;
   japanTrack = name;
-  renderJapanTracks();
   renderJapanRaces();
 }
 /* ---------- quant live ---------- */
@@ -19404,6 +19425,7 @@ function supaApplyRaceRows(raceRows, picks){
   JAPAN_TRACKS.forEach(t => { if(byTrack[t.name]) RACES[t.name] = byTrack[t.name]; });
   Object.keys(byTrack).forEach(t => { if(!RACES[t]) RACES[t] = byTrack[t]; });
   KR_TRACKS.forEach(t => { if(TRACK_META[t] && RACES[t]) TRACK_META[t].total = RACES[t].length; });
+  SUPA.racesLoaded = true;
   if(typeof pubResetRaceCache === 'function') pubResetRaceCache();
 }
 function supaPickMapFromRows(rows){
@@ -19929,7 +19951,7 @@ function renderAuth(){
       }
       const keys = s.race_keys || [];
       const kr = keys.filter(k => KR_TRACKS.includes(k.split(':')[0]));
-      const jp = keys.filter(k => JAPAN_TRACKS.some(t => t.name === k.split(':')[0]));
+      const jp = keys.filter(k => isJapanTrackName(k.split(':')[0]));
       if(!keys.length) return '경주 · ' + keyLabel(s.target_key);
       const parts = [];
       if(kr.length) parts.push('경주 · ' + kr.map(keyLabel).join(', '));
@@ -20313,7 +20335,7 @@ function mypSubKinds(s){
   };
   const keys = s.race_keys || [];
   const kr = keys.filter(k => KR_TRACKS.includes(k.split(':')[0]));
-  const jp = keys.filter(k => JAPAN_TRACKS.some(t => t.name === k.split(':')[0]));
+  const jp = keys.filter(k => isJapanTrackName(k.split(':')[0]));
   if(!keys.length) return '경주 · ' + keyLabel(s.target_key);
   const parts = [];
   if(kr.length) parts.push('경주 · ' + kr.map(keyLabel).join(', '));
