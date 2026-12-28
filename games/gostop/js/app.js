@@ -60,6 +60,7 @@
   function freshOnline() {
     return {
       active: false, role: null, code: '', myNick: '', oppNick: '', oppCid: null,
+      accountKey: '', oppAccountKey: '', presence: [],
       seq: 0, gameId: 0, queue: [], applying: false, sending: false, ended: false,
       session: null, lobby: null, joinTimer: null, ackTimer: null, startInfo: null, acked: false,
       round: 0, timerKey: '', deadline: 0, timeoutFired: false, turnTimer: null,
@@ -1623,6 +1624,75 @@
     return v;
   }
 
+  /* ===== 계정 식별 키 (온라인 1:1 — 같은 계정으로 접속한 두 기기의 자기 대전 차단) =====
+     우선순위: 로그인 고유 ID(user.id) → 이메일(email) → (비로그인) 정규화한 닉네임/아이디.
+     - 닉네임은 앞뒤·연속 공백과 대소문자를 정리해 비교한다 (' EnterPath1 ' == 'enterpath1').
+     - '손님'·'guest' 같은 공용 기본값은 계정으로 보지 않는다 — 서로 다른 두 사람이 막히지 않게. */
+  const GENERIC_NICKS = { '': 1, '손님': 1, '게스트': 1, 'guest': 1, '플레이어': 1, 'player': 1, '익명': 1, 'anonymous': 1, 'unknown': 1 };
+  const ACCOUNT_BLOCK_MSG = '같은 계정끼리는 대전할 수 없어요. 다른 계정으로 접속해 주세요.';
+  function normalizeNickKey(n) {
+    return String(n == null ? '' : n).replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function readAuthAccount() {
+    let uid = '', email = '';
+    const take = (u, e) => {
+      if (!uid && u) uid = String(u).trim();
+      if (!email && e) email = String(e).trim().toLowerCase();
+    };
+    /* 1) 허브(redmaai.com) 부모 창이 들고 있는 로그인 세션/프로필 */
+    try {
+      if (IS_EMBED && window.parent && window.parent !== window) {
+        const S = window.parent.SUPA;
+        if (S) {
+          const u = S.session && S.session.user;
+          if (u) take(u.id, u.email);
+          if (S.profile) take(S.profile.user_id, S.profile.email);
+        }
+      }
+    } catch (e) { /* noop */ }
+    /* 2) 같은 출처 localStorage 의 Supabase auth 토큰 (단독 접속·새로고침 뒤에도 동일) */
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && /^sb-.*-auth-token$/.test(k)) keys.push(k);
+      }
+      const known = 'sb-ggblsbarjqlquujqvfdw-auth-token';
+      keys.sort((a, b) => (a === known ? -1 : 0) - (b === known ? -1 : 0));
+      for (let i = 0; i < keys.length && !uid && !email; i++) {
+        try {
+          const o = JSON.parse(localStorage.getItem(keys[i]) || 'null');
+          const u = o && o.user;
+          if (u) take(u.id, u.email);
+        } catch (e) { /* noop */ }
+      }
+    } catch (e) { /* noop */ }
+    if (uid) return 'id:' + uid;
+    if (email) return 'email:' + email;
+    return '';
+  }
+  /* 계정 키는 공개 채널(presence·broadcast)로 오가므로 이메일·user.id 원문 대신 단방향 해시만 싣는다 */
+  function hashAccountRaw(raw) {
+    let h1 = 2166136261, h2 = 5381;
+    for (let i = 0; i < raw.length; i++) {
+      const c = raw.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 16777619);
+      h2 = (Math.imul(h2, 33) ^ c) >>> 0;
+    }
+    return 'g1-' + (h1 >>> 0).toString(36) + '-' + (h2 >>> 0).toString(36);
+  }
+  function myAccountKey() {
+    const auth = readAuthAccount();
+    if (auth) return hashAccountRaw(auth);
+    const n = normalizeNickKey(readNick());
+    if (GENERIC_NICKS[n]) return '';
+    return hashAccountRaw('nick:' + n);
+  }
+  function sameAccountKey(a, b) {
+    a = String(a || '').trim(); b = String(b || '').trim();
+    return !!(a && b && a === b);
+  }
+
   function lobbyMsg(text, cls) {
     const el = $('lobbyMsg');
     if (!el) return;
@@ -1783,6 +1853,7 @@
     opts = opts || {};
     await leaveRoomSession();
     online.role = 'host'; online.code = code; online.myNick = readNick(); online.oppNick = ''; online.oppCid = null;
+    online.accountKey = myAccountKey(); online.oppAccountKey = ''; online.presence = [];
     online.acked = false; online.startInfo = null; online.gameId = 0; online.active = false; online.ended = false;
     $('roomCodeText').textContent = code;
     $('roomWaitText').textContent = '상대 입장 대기 중…';
@@ -1791,7 +1862,7 @@
     lobbyMsg('방 연결 중…');
     syncLobbyPanes(); renderOnlineInfo();
     const sess = await window.GostopNet.openRoom({
-      code, role: 'host', nick: online.myNick, cid: window.GostopNet.getCid(),
+      code, role: 'host', nick: online.myNick, cid: window.GostopNet.getCid(), accountKey: online.accountKey,
       onMessage: handleRoomMessage, onPresence: handleRoomPresence,
       onStatus: (st) => { if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') lobbyMsg('방 연결에 실패했습니다 — 다시 시도해 주세요.', 'err'); }
     });
@@ -1822,10 +1893,11 @@
     if (!window.GostopNet.validCode(code)) { lobbyMsg('영문·숫자 4자리 방 코드를 입력해 주세요.', 'err'); return; }
     await leaveRoomSession();
     online.role = 'guest'; online.code = code; online.myNick = readNick(); online.oppNick = ''; online.oppCid = null;
+    online.accountKey = myAccountKey(); online.oppAccountKey = ''; online.presence = [];
     online.active = false; online.ended = false; online.gameId = 0; online.queue = [];
     lobbyMsg('방 ' + code + ' 에 입장하는 중…');
     const sess = await window.GostopNet.openRoom({
-      code, role: 'guest', nick: online.myNick, cid: window.GostopNet.getCid(),
+      code, role: 'guest', nick: online.myNick, cid: window.GostopNet.getCid(), accountKey: online.accountKey,
       onMessage: handleRoomMessage, onPresence: handleRoomPresence
     });
     if (!sess) {
@@ -1836,9 +1908,12 @@
     }
     if (online.role !== 'guest' || online.code !== code) { try { sess.leave(); } catch (e) {} return; }
     online.session = sess;
+    /* ① 같은 계정(다른 기기)이 방 주인이면 입장 즉시 차단 — 방 상태는 건드리지 않고 게스트만 로비로 복귀 */
+    const hostNow = (sess.presence ? sess.presence() : []);
+    if (hostNow.some(e => sameAccountKey(e.accountKey, online.accountKey))) { blockSameAccountJoin(); return; }
     let tries = 0;
     stopJoinTimer();
-    const sendJoin = () => { if (online.session && online.code === code) online.session.send('join', { nick: online.myNick, cid: window.GostopNet.getCid() }); };
+    const sendJoin = () => { if (online.session && online.code === code) online.session.send('join', { nick: online.myNick, cid: window.GostopNet.getCid(), accountKey: online.accountKey }); };
     sendJoin();
     online.joinTimer = setInterval(() => {
       if (online.active || !online.session || online.code !== code) { stopJoinTimer(); return; }
@@ -1848,6 +1923,17 @@
       if (tries >= 20) { stopJoinTimer(); lobbyMsg('방을 찾을 수 없습니다 — 코드를 확인해 주세요.', 'err'); }
     }, 700);
     lobbyMsg('방 ' + code + ' 에 입장 — 상대 시작을 기다리는 중…');
+    renderOnlineInfo(); syncLobbyPanes();
+  }
+
+  /* 같은 계정 차단 — 게스트는 방에서 빠져나와 안내 문구를 띄우고 로비로 복귀 (호스트의 방·대기 상태는 유지) */
+  async function blockSameAccountJoin() {
+    if (online.role !== 'guest' || online.active) return;
+    stopJoinTimer();
+    await leaveRoomSession();
+    online.role = null; online.code = ''; online.oppNick = ''; online.oppCid = null; online.oppAccountKey = ''; online.presence = [];
+    lobbyMsg(ACCOUNT_BLOCK_MSG, 'err');
+    toast(ACCOUNT_BLOCK_MSG);
     renderOnlineInfo(); syncLobbyPanes();
   }
 
@@ -1872,7 +1958,8 @@
       type: 'start', gameId, seed,
       starter: opts.starter || 'host',
       nagariCarry: !!opts.nagariCarry,
-      hostNick: online.myNick || '호스트', guestNick: online.oppNick || '게스트'
+      hostNick: online.myNick || '호스트', guestNick: online.oppNick || '게스트',
+      hostAccountKey: online.accountKey || '', guestAccountKey: online.oppAccountKey || ''
     };
     online.startInfo = info; online.acked = false;
     online.session.send('start', info);
@@ -1932,7 +2019,10 @@
       if (online.role !== 'guest' || !online.session) return;
       if (online.active && online.gameId === msg.gameId) { online.session.send('ack', { gameId: msg.gameId }); return; }
       if (typeof msg.seed !== 'number' || !msg.gameId) return;
+      /* ③ 게스트 이중 방어 — 방 주인이 같은 계정이면 시작을 받지 않는다 */
+      if (!online.active && sameAccountKey(msg.hostAccountKey, online.accountKey)) { blockSameAccountJoin(); return; }
       online.oppNick = window.GostopNet.sanitizeNick(msg.hostNick) || online.oppNick || '호스트';
+      online.oppAccountKey = msg.hostAccountKey || online.oppAccountKey || '';
       online.session.send('ack', { gameId: msg.gameId });
       startOnlineRound(msg);
       return;
@@ -1943,11 +2033,25 @@
     }
     if (t === 'join') {
       if (online.role === 'host' && !online.active && online.session) {
+        /* ③ 호스트 이중 방어 — 같은 계정의 join 은 즉시 거절(join_reject)하고 방·대기 상태는 그대로 둔다 */
+        const gKey = String(msg.accountKey || ((online.presence || []).find(e => e.cid === msg.cid) || {}).accountKey || '');
+        if (sameAccountKey(gKey, online.accountKey)) {
+          online.session.send('join_reject', { reason: 'same_account', toCid: msg.cid || '', gameId: 0 });
+          lobbyMsg(ACCOUNT_BLOCK_MSG, 'err');
+          return;
+        }
         const n = window.GostopNet.sanitizeNick(msg.nick);
         if (n) online.oppNick = n;
         if (msg.cid) online.oppCid = msg.cid;
+        online.oppAccountKey = gKey;
         if (!online.active) hostStartNewRound({ starter: 'host' });
       }
+      return;
+    }
+    if (t === 'join_reject') {
+      if (online.role !== 'guest' || online.active) return;
+      if (msg.toCid && msg.toCid !== window.GostopNet.getCid()) return;
+      if (msg.reason === 'same_account') blockSameAccountJoin();
       return;
     }
     if (t === 'action') { handleRemoteAction(msg); return; }
@@ -1969,11 +2073,26 @@
   function handleRoomPresence(list) {
     if (!online.session || !window.GostopNet) return;
     const others = (list || []).filter(e => e.cid !== window.GostopNet.getCid());
+    online.presence = others;
+    /* ① 게스트 대기 중 — 방 주인이 같은 계정이면 입장 즉시 차단 */
+    if (online.role === 'guest' && !online.active) {
+      if (others.some(e => sameAccountKey(e.accountKey, online.accountKey))) blockSameAccountJoin();
+      return;
+    }
     if (online.role === 'host' && !online.active) {
       if (others.length) {
-        const g = others[0];
+        /* ③ 같은 계정의 다른 기기는 거절 — 방은 그대로 열어 두고 다른 계정의 입장을 계속 기다린다 */
+        const sameOnes = others.filter(e => sameAccountKey(e.accountKey, online.accountKey));
+        const okOnes = others.filter(e => !sameAccountKey(e.accountKey, online.accountKey));
+        if (sameOnes.length) {
+          sameOnes.forEach(g => { if (online.session) online.session.send('join_reject', { reason: 'same_account', toCid: g.cid, gameId: 0 }); });
+          lobbyMsg(ACCOUNT_BLOCK_MSG, 'err');
+        }
+        if (!okOnes.length) return;
+        const g = okOnes[0];
         online.oppNick = window.GostopNet.sanitizeNick(g.nick) || online.oppNick || '게스트';
         online.oppCid = g.cid;
+        online.oppAccountKey = g.accountKey || '';
         $('roomWaitText').textContent = online.oppNick + ' 입장 — 시작합니다!';
         hostStartNewRound({ starter: 'host' });
       }
@@ -2292,18 +2411,29 @@
     if (online.active) return;
     stopMatch();
     online.myNick = readNick();
+    online.accountKey = myAccountKey();
     const token = ++online.matchToken;
     lobbyMsg('빠른 매칭으로 상대를 찾는 중…');
     $('matchStatus').hidden = false; $('matchStatus').textContent = '상대를 찾는 중… (최대 15초)';
     $('matchActions').hidden = true;
     const lobby = await window.GostopNet.openLobby({
-      nick: online.myNick, cid: window.GostopNet.getCid(), timeoutMs: 15000,
-      onCount: (n) => { if (online.matchToken !== token) return; $('matchStatus').textContent = '상대를 찾는 중… 대기 ' + Math.max(1, n) + '명 (최대 15초)'; },
+      nick: online.myNick, cid: window.GostopNet.getCid(), accountKey: online.accountKey, timeoutMs: 15000,
+      onCount: (n, skipped) => { if (online.matchToken !== token) return;
+        $('matchStatus').textContent = skipped
+          ? ('같은 계정으로 접속한 다른 기기는 매칭에서 제외돼요 · 대기 ' + Math.max(1, n) + '명 (최대 15초)')
+          : ('상대를 찾는 중… 대기 ' + Math.max(1, n) + '명 (최대 15초)'); },
       onPair: (p) => {
         if (online.matchToken !== token) return;
         online.matchToken++;
         online.lobby = null;
         $('matchStatus').hidden = true; $('matchActions').hidden = true;
+        /* ② 이중 방어 — 같은 계정과는 절대 매칭하지 않는다 */
+        if (sameAccountKey(p.oppAccountKey, online.accountKey)) {
+          lobbyMsg(ACCOUNT_BLOCK_MSG, 'err');
+          toast(ACCOUNT_BLOCK_MSG);
+          return;
+        }
+        online.oppAccountKey = p.oppAccountKey || '';
         lobbyMsg('매칭 성공! 방 코드 ' + p.code + ' — 곧 시작합니다.', 'ok');
         if (p.role === 'host') hostCreateRoom(p.code, { quick: true });
         else guestJoinRoom(p.code);
@@ -2426,6 +2556,7 @@
     get mode() { return mode; },
     get online() { return online; },
     get oppName() { return oppName(); },
+    get accountKey() { return myAccountKey(); },
     get timing() { return TIMING; },
     get busy() { return !!animBusy; },
     setMode, openLobby, startQuickMatch,

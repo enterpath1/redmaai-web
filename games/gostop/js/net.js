@@ -90,23 +90,26 @@
     try { st = ch.presenceState() || {}; } catch (e) { st = {}; }
     Object.keys(st).forEach((key) => {
       const arr = st[key] || [];
-      const meta = arr[0] || {};
+      const meta = arr[0];
+      if (!meta) return;   /* 메타가 비어 있는 프레즌스 항목(떠나는 중)은 참가자로 보지 않는다 */
       if (!includeMe && key === myCid) return;
-      out.push({ cid: key, nick: meta.nick || '', role: meta.role || '', seeking: !!meta.seeking, ts: Number(meta.ts) || 0 });
+      out.push({ cid: key, nick: meta.nick || '', role: meta.role || '', seeking: !!meta.seeking, ts: Number(meta.ts) || 0, accountKey: meta.accountKey || '' });
     });
     return out;
   }
 
   /* ---------- 방 채널 ---------- */
   function openRoom(opt) {
-    const code = opt.code, role = opt.role, nick = opt.nick, cid = opt.cid;
+    const code = opt.code, role = opt.role, nick = opt.nick, cid = opt.cid, accountKey = opt.accountKey || '';
     return getClient().then((c) => new Promise((resolve) => {
       const ch = c.channel(ROOM_PREFIX + code, {
         config: { broadcast: { ack: true, self: false }, presence: { key: cid } }
       });
       let done = false;
       const sess = {
-        code, role, cid, status: 'joining', joined: false, channel: ch,
+        code, role, cid, accountKey, status: 'joining', joined: false, channel: ch,
+        /* 지금 이 방에 보이는 다른 참가자 목록 (계정 키 포함) */
+        presence() { return presenceList(ch, cid, false); },
         send(type, payload) {
           try {
             const p = Object.assign({ from: role }, payload || {}, { type });
@@ -131,7 +134,7 @@
         ch.subscribe(async (status) => {
           sess.status = status;
           if (status === 'SUBSCRIBED') {
-            try { await ch.track({ nick, role }); } catch (e) { /* noop */ }
+            try { await ch.track({ nick, role, accountKey }); } catch (e) { /* noop */ }
             if (opt.onStatus) { try { opt.onStatus('SUBSCRIBED'); } catch (e) { /* noop */ } }
             if (!done) { done = true; clearTimeout(timer); sess.joined = true; resolve(sess); }
             push();
@@ -150,7 +153,7 @@
   /* 대기 중인 사람들을 (대기 시작 시각, cid) 순으로 줄 세워 앞의 두 명이 짝이 된다.
      방장 = 앞사람, 방 코드 = pairCode(두 cid) — 서로 메시지를 주고받지 않아도 같은 방이 정해진다. */
   function openLobby(opt) {
-    const nick = opt.nick, cid = opt.cid;
+    const nick = opt.nick, cid = opt.cid, accountKey = opt.accountKey || '';
     const timeoutMs = opt.timeoutMs || 15000;
     return getClient().then((c) => new Promise((resolve) => {
       const ch = c.channel(LOBBY_TOPIC, { config: { broadcast: { ack: false, self: false }, presence: { key: cid } } });
@@ -169,22 +172,23 @@
         async leave() { await closeCh(); },
         cancelTimer() { clearTimeout(timer); clearTimeout(timeoutTimer); clearInterval(seekTimer); }
       };
-      const sendSeek = () => { try { ch.send({ type: 'broadcast', event: 'mp', payload: { type: 'seek', id: cid, nick, ts } }); } catch (e) { /* noop */ } };
+      const sameAcct = (a, b) => { a = String(a || ''); b = String(b || ''); return !!(a && b && a === b); };
+      const sendSeek = () => { try { ch.send({ type: 'broadcast', event: 'mp', payload: { type: 'seek', id: cid, nick, ts, accountKey } }); } catch (e) { /* noop */ } };
       const collect = () => {
         const now = Date.now();
         const map = new Map();
         let pres = [];
         try { pres = presenceList(ch, cid, true); } catch (e) { pres = []; }
-        pres.forEach(e => { if (e.seeking && e.cid) map.set(e.cid, { cid: e.cid, nick: e.nick, ts: e.ts }); });
+        pres.forEach(e => { if (e.seeking && e.cid) map.set(e.cid, { cid: e.cid, nick: e.nick, ts: e.ts, accountKey: e.accountKey || '' }); });
         bseen.forEach((e, k) => { if (now - e.last < 4500) { if (!map.has(k)) map.set(k, e); } else bseen.delete(k); });
-        map.set(cid, { cid, nick, ts });
+        map.set(cid, { cid, nick, ts, accountKey });
         return Array.from(map.values());
       };
       const finishPair = (pair, code) => {
         paired = true; sess.paired = true;
         clearTimeout(timer); clearTimeout(timeoutTimer); clearInterval(seekTimer);
         const host = pair[0], guest = pair[1];
-        const payload = { type: 'pair', code, a: { cid: host.cid, nick: host.nick }, b: { cid: guest.cid, nick: guest.nick } };
+        const payload = { type: 'pair', code, a: { cid: host.cid, nick: host.nick, accountKey: host.accountKey || '' }, b: { cid: guest.cid, nick: guest.nick, accountKey: guest.accountKey || '' } };
         /* 같은 짝을 못 본 상대에게도 방 코드를 방송으로 알려 준다 (presence 전파 지연 보완) */
         try { ch.send({ type: 'broadcast', event: 'mp', payload }); } catch (e) { /* noop */ }
         setTimeout(() => { try { ch.send({ type: 'broadcast', event: 'mp', payload }); } catch (e) { /* noop */ } }, 380);
@@ -195,16 +199,29 @@
             code,
             role: host.cid === cid ? 'host' : 'guest',
             hostNick: host.nick || '플레이어',
-            guestNick: guest.nick || '플레이어'
+            guestNick: guest.nick || '플레이어',
+            oppAccountKey: (host.cid === cid ? (guest.accountKey || '') : (host.accountKey || ''))
           });
         } catch (e) { /* noop */ }
+      };
+      /* 대기 순서대로 앞에서부터 '서로 다른 계정' 두 명을 고른다 — 계정 키가 같은 대기자는 절대 짝이 되지 않는다 */
+      const pickPair = (list) => {
+        for (let i = 0; i < list.length; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            if (sameAcct(list[i].accountKey, list[j].accountKey)) continue;
+            return [list[i], list[j]];
+          }
+        }
+        return null;
       };
       const evaluate = () => {
         if (paired) return;
         const list = collect().sort((a, b) => (a.ts - b.ts) || (a.cid < b.cid ? -1 : a.cid > b.cid ? 1 : 0));
-        if (opt.onCount) { try { opt.onCount(list.length); } catch (e) { /* noop */ } }
+        const eligible = list.filter(e => e.cid === cid || !sameAcct(e.accountKey, accountKey));
+        if (opt.onCount) { try { opt.onCount(eligible.length, list.length - eligible.length); } catch (e) { /* noop */ } }
         if (list.length < 2) return;
-        const pair = list.slice(0, 2);
+        const pair = pickPair(list);
+        if (!pair) return;
         const mine = pair.find(e => e.cid === cid);
         if (!mine) return;
         finishPair(pair, pairCode(pair[0].cid, pair[1].cid));
@@ -213,10 +230,12 @@
         const p = msg && msg.payload;
         if (!p) return;
         if (p.type === 'seek' && p.id && p.id !== cid) {
-          bseen.set(p.id, { cid: p.id, nick: p.nick || '', ts: Number(p.ts) || 0, last: Date.now() });
+          bseen.set(p.id, { cid: p.id, nick: p.nick || '', ts: Number(p.ts) || 0, accountKey: p.accountKey || '', last: Date.now() });
           evaluate();
         } else if (p.type === 'pair' && !paired && p.code && p.a && p.b && (p.a.cid === cid || p.b.cid === cid)) {
           const host = p.a, guest = p.b;
+          const other = host.cid === cid ? guest : host;
+          if (sameAcct(other.accountKey, accountKey)) return;   /* 같은 계정끼리는 매칭하지 않는다 (구버전 클라이언트 페어 방송도 무시) */
           finishPair([host, guest], p.code);
         }
       });
@@ -226,7 +245,7 @@
       try {
         ch.subscribe(async (status) => {
           if (status === 'SUBSCRIBED') {
-            try { await ch.track({ nick, seeking: true, ts }); } catch (e) { /* noop */ }
+            try { await ch.track({ nick, seeking: true, ts, accountKey }); } catch (e) { /* noop */ }
             sess.joined = true;
             if (!done) { done = true; resolve(sess); }
             sendSeek();
