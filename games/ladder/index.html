@@ -1290,6 +1290,20 @@
       tone(t, { f: pitch || 1200, type: 'triangle', dur: 0.09, vol: 0.08, atk: 0.002, rel: 0.05 });
     }
 
+    // 결승 순간 — 짧은 만세 환호 (소리 ON일 때만)
+    function cheer(hit) {
+      if (!G.soundOn) return;
+      if (!init()) return;
+      resume();
+      const t = ctx.currentTime + 0.02;
+      noiz(t, { dur: hit ? 1.5 : 0.95, vol: hit ? 0.20 : 0.11, type: 'bandpass', f: 480, f2: 980, q: 0.7, atk: 0.12 });
+      noiz(t + 0.05, { dur: hit ? 1.2 : 0.75, vol: hit ? 0.09 : 0.045, type: 'highpass', f: 2600, q: 0.5, atk: 0.10 });
+      if (hit) {
+        tone(t + 0.02, { f: 520, f2: 760, type: 'triangle', dur: 0.5, vol: 0.05, lp: 1800, atk: 0.08, rel: 0.25, pan: -0.25 });
+        tone(t + 0.10, { f: 640, f2: 900, type: 'triangle', dur: 0.45, vol: 0.045, lp: 2000, atk: 0.08, rel: 0.22, pan: 0.28 });
+      }
+    }
+
     function playRace(race, hit) {
       if (!init()) return;
       resume();
@@ -1505,7 +1519,7 @@
     }
 
     return {
-      init, resume, setOn, blip, tick, playRace, scheduleScore, wire,
+      init, resume, setOn, blip, tick, playRace, scheduleScore, wire, cheer,
       isOn: () => G.soundOn,
       info: () => (ctx ? { state: ctx.state, master: master ? master.gain.value : null, time: ctx.currentTime, hasScore: !!scoreGain } : null),
     };
@@ -1576,22 +1590,31 @@
 
     const N = laneCount();
     const badgeTop = 54, badgeBot = 56;
+    // 관중석 3면(위·좌·우) 프레임 — 트랙은 이 안쪽(inner)에만 그리고 관중은 바깥 3면에만 그린다
+    const small = W < 560;
+    // 관중석 확대(PC ×1.28 · 모바일 ×1.2) — 위 관중석 높이·좌우 관중석 폭을 함께 넓힌다
+    const padT = small ? clamp(Math.round(H * 0.126), 52, 62) : clamp(Math.round(H * 0.155), 92, 116);
+    const padLR = small ? 30 : clamp(Math.round(W * 0.152), 104, 130);
     const cx = W / 2;
-    const sideM = N === 4 ? 46 : N === 3 ? 44 : 40;
-    const maxSep = N > 1 ? (W - sideM * 2) / (N - 1) : W * 0.4;
+    const innerW = W - padLR * 2;
+    const sideM = N === 4 ? (small ? 46 : 58) : N === 3 ? (small ? 44 : 58) : (small ? 40 : 44);
+    const maxSep = N > 1 ? (innerW - sideM * 2) / (N - 1) : innerW * 0.4;
     const laneSep = N > 1 ? clamp(maxSep, 56, 360) : 0;
     const sp = clamp(laneSep / 168, 0.54, 1.42);
-    const yTop = badgeTop + 30 * sp;
+    const yTop = padT + badgeTop + 30 * sp;
     const yBot = H - badgeBot - 6;
 
     lay = {
       W: W, H: H, cx: cx, N: N, laneSep: laneSep, sp: sp,
+      padT: padT, padL: padLR, padR: padLR,
       yTop: yTop, yBot: Math.max(yTop + 60, yBot),
       rowH: Math.max(6, (Math.max(yTop + 60, yBot) - yTop) / CFG.NROWS),
       trailOff: clamp(laneSep * 0.055, 2.4, 7.5),
       railW: clamp(laneSep * 0.055, 5, 12),
     };
+    topLabels.style.top = (padT + (small ? 3 : 4)) + 'px';
     layoutBadges();
+    buildCrowd();
   }
   const xOf = (laneFloat) => (lay.N > 1 ? lay.cx + (laneFloat - (lay.N - 1) / 2) * lay.laneSep : lay.cx);
   const yOf = (v) => lay.yTop + v * (lay.yBot - lay.yTop);
@@ -2103,6 +2126,634 @@
   }
 
   /* ============================================================
+     관중석 — 위 · 좌 · 우 3면 환호 관중 (트랙 바깥 프레임 전용)
+     · 트랙(사다리·가로목·배지·말·결승선)은 inner 박스에만 clip 해서 그리고,
+       관중은 3개 zone 으로 clip 해서 그린다 → 서로 1px도 침범하지 않는다.
+  ============================================================ */
+  const CR = {
+    key: '', zones: [], fans: [],
+    bubbles: [], parts: [],
+    energy: 0.24, inCheer: false, cheerStart: 0, cheerHit: false,
+    finishSeen: false, lastSpark: 0, lastBubble: 0,
+    reduced: false,
+  };
+  try { CR.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  try {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onMq = () => { CR.reduced = !!mq.matches; };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  } catch (e) {}
+
+  const FAN_PAL = {
+    dark:  ['#FB7185', '#F87171', '#60A5FA', '#38BDF8', '#FBBF24', '#F59E0B', '#34D399', '#2DD4BF', '#A78BFA', '#F472B6', '#E879F9', '#FB923C', '#64748B', '#818CF8', '#94A3B8'],
+    light: ['#E11D48', '#DC2626', '#2563EB', '#0284C7', '#D97706', '#EA580C', '#059669', '#0D9488', '#7C3AED', '#DB2777', '#C026D3', '#F97316', '#475569', '#4F46E5', '#64748B'],
+  };
+  const FLAG_PAL = {
+    dark:  ['#FB7185', '#60A5FA', '#FBBF24', '#34D399'],
+    light: ['#E11D48', '#2563EB', '#F59E0B', '#10B981'],
+  };
+  const SKINS = ['#F6D2AE', '#EDBE90', '#D9A273', '#C08757', '#FADFC4'];
+  const HAIRS = ['#2A1C12', '#3A281B', '#1D1814', '#5A3B22', '#8B5E34', '#B98A4A'];
+  const CAP_COLS = ['#EF4444', '#3B82F6', '#F59E0B', '#10B981', '#8B5CF6', '#EC4899', '#06B6D4', '#FFF4D6'];
+  const LED_COLS = ['#FB7185', '#60A5FA', '#FBBF24', '#34D399', '#F472B6', '#38BDF8'];
+  const CHEER_TEXT = ['와아아!!', '달려라!', '가자!!', '이겨라!', '꺄아아!', '최고!!'];
+  const RACE_TEXT = ['달려라!', '가자!!', '이겨라!', '질주!!'];
+
+  const _rgbaCache = {};
+  function rgba(hex, a) {
+    const k = hex + '|' + a;
+    let v = _rgbaCache[k];
+    if (!v) {
+      const n = parseInt(hex.slice(1), 16);
+      v = 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+      _rgbaCache[k] = v;
+    }
+    return v;
+  }
+
+  function makeFan(zone, x, y, s, row, idx, rng) {
+    const r0 = rng();
+    const prop = r0 < 0.48 ? 'stick' : r0 < 0.76 ? 'flag' : 'none';
+    let armStyle;
+    if (prop === 'none') armStyle = rng() < 0.42 ? 0 : (rng() < 0.5 ? 1 : 2);
+    else armStyle = rng() < 0.5 ? 1 : 2;
+    return {
+      zone: zone, x: x, y: y, s: s, row: row, wi: idx,
+      ph: rng() * TAU, spd: rng(), rand: rng(),
+      ci: Math.floor(rng() * 15),
+      skin: SKINS[Math.floor(rng() * SKINS.length)],
+      hair: HAIRS[Math.floor(rng() * HAIRS.length)],
+      cap: rng() < 0.6 ? CAP_COLS[Math.floor(rng() * CAP_COLS.length)] : null,
+      band: rng() < 0.5,
+      prop: prop,
+      flagCi: Math.floor(rng() * 4),
+      armStyle: armStyle,
+    };
+  }
+
+  function buildCrowd() {
+    if (!lay) return;
+    const key = [W, H, lay.padT, lay.padL, lay.padR].join('|');
+    if (key === CR.key) return;
+    CR.key = key;
+    CR.bubbles.length = 0;
+    CR.parts.length = 0;
+    const rng = makeRng(0x5EED1234);
+    const padT = lay.padT, padL = lay.padL, padR = lay.padR;
+    const small = W < 560;
+    const top = { id: 'top', x: 0, y: 0, w: W, h: padT, fans: [], rowYs: [] };
+    const sideBottom = H - 6;
+    const left = { id: 'left', x: 0, y: padT, w: padL, h: sideBottom - padT, fans: [], rowYs: [] };
+    const right = { id: 'right', x: W - padR, y: padT, w: padR, h: sideBottom - padT, fans: [], rowYs: [] };
+    CR.zones = [top, left, right];
+    CR.fans = [];
+
+    // ── 위쪽 관중석: 2~3열 (크기·간격 모두 CS배로 확대) ──
+    const CS = small ? 1.20 : 1.28;   // 관중 확대 배율 (PC 1.28× · 모바일 1.20×)
+    const rowN = padT >= 72 ? 3 : 2;
+    const rowS = (rowN === 3 ? [0.74, 0.87, 1.0] : [0.68, 0.82]).map((v) => +(v * CS).toFixed(3));
+    const rowF = rowN === 3 ? [0.36, 0.64, 0.92] : [0.40, 0.88];
+    const baseStep = (small ? 14.2 : 17.2) * CS;
+    for (let r = 0; r < rowN; r++) {
+      const ry = Math.round(padT * rowF[r]);
+      top.rowYs.push(ry);
+      const st = baseStep * (0.84 + 0.16 * r);
+      const n = Math.max(4, Math.round(W / st));
+      const cell = W / n;
+      for (let i = 0; i < n; i++) {
+        const x = (i + 0.5) * cell + (rng() - 0.5) * cell * 0.3;
+        if (r === 0 && rng() < 0.12) continue;
+        const f = makeFan('top', x, ry, rowS[r], r, i, rng);
+        top.fans.push(f); CR.fans.push(f);
+      }
+    }
+
+    // ── 좌/우 관중석: 세로 열 (PC 3열 빽빽 · 모바일 1열) ──
+    const colN = padL >= 96 ? 3 : (padL >= 78 ? 2 : 1);
+    const colS = colN === 3 ? [0.98, 1.10, 1.22] : (colN === 2 ? [1.0, 1.22] : [0.744]);
+    const colX = colN === 3 ? [padL * 0.19, padL * 0.50, padL * 0.80] : (colN === 2 ? [padL * 0.30, padL * 0.72] : [padL * 0.5]);
+    const yStep = (small ? 19.5 : 21.5) * CS;
+    for (const side of [left, right]) {
+      for (let c = 0; c < colN; c++) {
+        const st = yStep * (0.94 + 0.03 * c);
+        let idx = 0;
+        for (let y = padT + st * (0.72 + c * 0.30); y < sideBottom - 3; y += st) {
+          const x = side.x + colX[c] + (rng() - 0.5) * 3.2;
+          const f = makeFan(side.id, x, y + (rng() - 0.5) * 2.4, colS[c], c, idx++, rng);
+          side.fans.push(f); CR.fans.push(f);
+        }
+        if (c === colN - 1) {
+          for (let y = padT + yStep * 0.9; y < sideBottom; y += yStep) side.rowYs.push(y);
+        }
+      }
+    }
+  }
+
+  function drawZoneBg(z, t, energy, th) {
+    const dark = th === 'dark';
+    const tf = CR.reduced ? 0 : t;
+    if (z.id === 'top') {
+      const g = ctx.createLinearGradient(0, z.y, 0, z.y + z.h);
+      if (dark) { g.addColorStop(0, '#13213B'); g.addColorStop(0.55, '#0E1A2E'); g.addColorStop(1, '#0A1220'); }
+      else { g.addColorStop(0, '#FFF9EA'); g.addColorStop(0.55, '#F8ECD2'); g.addColorStop(1, '#EFDDB9'); }
+      ctx.fillStyle = g; ctx.fillRect(z.x, z.y, z.w, z.h);
+      for (let i = 0; i < z.rowYs.length; i++) {
+        const ry = z.rowYs[i];
+        ctx.fillStyle = dark ? 'rgba(125,165,225,.07)' : 'rgba(160,120,55,.09)';
+        ctx.fillRect(z.x, ry - 5, z.w, 8);
+      }
+      if (dark) {
+        // 야간 경마장 — 플러드라이트
+        for (let i = 0; i < 4; i++) {
+          const lx = z.w * (0.13 + i * 0.246), ly = 4;
+          const rg = ctx.createRadialGradient(lx, ly, 0, lx, ly, 46);
+          rg.addColorStop(0, 'rgba(190,226,255,.30)');
+          rg.addColorStop(0.35, 'rgba(130,180,255,.10)');
+          rg.addColorStop(1, 'rgba(130,180,255,0)');
+          ctx.fillStyle = rg; ctx.fillRect(lx - 46, 0, 92, z.h);
+          ctx.fillStyle = '#ECF5FF'; ctx.beginPath(); ctx.arc(lx, ly + 1, 2, 0, TAU); ctx.fill();
+        }
+      } else {
+        // 낮 경마장 — 햇살 + 알록달록 가랜드
+        const rg = ctx.createRadialGradient(z.w * 0.87, 0, 0, z.w * 0.87, 0, Math.min(z.w * 0.5, 210));
+        rg.addColorStop(0, 'rgba(255,205,105,.40)');
+        rg.addColorStop(0.5, 'rgba(255,222,156,.15)');
+        rg.addColorStop(1, 'rgba(255,222,156,0)');
+        ctx.fillStyle = rg; ctx.fillRect(z.x, z.y, z.w, z.h);
+        if (z.h >= 70) {
+          let k = 0;
+          for (let x = 5; x < z.w - 8; x += 17, k++) {
+            const sway = Math.sin(tf * 2.2 + x * 0.05) * 1.1;
+            ctx.fillStyle = CAP_COLS[k % 7];
+            ctx.beginPath();
+            ctx.moveTo(x, 0); ctx.lineTo(x + 9.5, 0); ctx.lineTo(x + 4.75 + sway, 8.5);
+            ctx.closePath(); ctx.fill();
+          }
+        }
+      }
+    } else {
+      const g = ctx.createLinearGradient(z.x, 0, z.x + z.w, 0);
+      const cOuter = dark ? '#13203A' : '#FBF1DB';
+      const cInner = dark ? '#0B1322' : '#F2E3C4';
+      g.addColorStop(0, z.id === 'left' ? cOuter : cInner);
+      g.addColorStop(1, z.id === 'left' ? cInner : cOuter);
+      ctx.fillStyle = g; ctx.fillRect(z.x, z.y, z.w, z.h);
+      for (let i = 0; i < z.rowYs.length; i++) {
+        const ry = z.rowYs[i];
+        ctx.fillStyle = dark ? 'rgba(125,165,225,.06)' : 'rgba(160,120,55,.08)';
+        ctx.fillRect(z.x, ry - 5, z.w, 8);
+      }
+      if (dark) {
+        const lx = z.x + z.w * 0.5, ly = z.y + 4;
+        const rg = ctx.createRadialGradient(lx, ly, 0, lx, ly, 60);
+        rg.addColorStop(0, 'rgba(190,226,255,.25)');
+        rg.addColorStop(1, 'rgba(130,180,255,0)');
+        ctx.fillStyle = rg; ctx.fillRect(z.x, z.y, z.w, 80);
+      }
+    }
+  }
+
+  function ledBar(x0, y0, x1, y1, t, w, glow) {
+    const dx = x1 - x0, dyv = y1 - y0;
+    const L = Math.hypot(dx, dyv);
+    if (L < 4) return;
+    const ux = dx / L, uy = dyv / L;
+    const seg = 13, gap = 3.5;
+    const phase = (t * 26) % (seg + gap);
+    const baseIdx = Math.floor((t * 26) / (seg + gap));
+    ctx.lineCap = 'round';
+    for (let d = -seg; d < L + seg; d += seg + gap) {
+      const a = Math.max(0, d + phase), b = Math.min(L, d + phase + seg);
+      if (b <= a) continue;
+      const ci = (((Math.round(d / (seg + gap)) + baseIdx) % LED_COLS.length) + LED_COLS.length) % LED_COLS.length;
+      const c = LED_COLS[ci];
+      if (glow) {
+        ctx.strokeStyle = rgba(c, 0.25); ctx.lineWidth = w * 2.8;
+        ctx.beginPath(); ctx.moveTo(x0 + ux * a, y0 + uy * a); ctx.lineTo(x0 + ux * b, y0 + uy * b); ctx.stroke();
+      }
+      ctx.strokeStyle = c; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(x0 + ux * a, y0 + uy * a); ctx.lineTo(x0 + ux * b, y0 + uy * b); ctx.stroke();
+    }
+  }
+
+  function drawZoneBarrier(z, t, energy, th) {
+    const dark = th === 'dark';
+    const tf = CR.reduced ? 0 : t;
+    if (z.id === 'top') {
+      const y = z.y + z.h;
+      const h = 6;
+      ctx.fillStyle = dark ? '#1B2740' : '#FFFDF6';
+      ctx.fillRect(z.x, y - h, z.w, h);
+      ctx.fillStyle = dark ? 'rgba(148,183,235,.5)' : 'rgba(120,95,55,.45)';
+      ctx.fillRect(z.x, y - h, z.w, 1.2);
+      ctx.fillStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(90,70,35,.25)';
+      ctx.fillRect(z.x, y - 1, z.w, 1);
+      ledBar(z.x + 4, y - h / 2, z.x + z.w - 4, y - h / 2, tf, 2.6, dark);
+    } else {
+      const w = 6;
+      const x = z.id === 'left' ? z.x + z.w - w : z.x;
+      const y0 = z.y, y1 = z.y + z.h;
+      ctx.fillStyle = dark ? '#1B2740' : '#FFFDF6';
+      ctx.fillRect(x, y0, w, y1 - y0);
+      ctx.fillStyle = dark ? 'rgba(148,183,235,.45)' : 'rgba(120,95,55,.4)';
+      ctx.fillRect(z.id === 'left' ? x : x + w - 1.2, y0, 1.2, y1 - y0);
+      ctx.fillStyle = dark ? 'rgba(0,0,0,.45)' : 'rgba(90,70,35,.22)';
+      ctx.fillRect(z.id === 'left' ? x + w - 1 : x, y0, 1, y1 - y0);
+      const cx0 = x + w / 2;
+      ledBar(cx0, y0 + 4, cx0, y1 - 4, tf, 2.6, dark);
+    }
+  }
+
+  function drawFan(f, now, t, energy, th) {
+    const dark = th === 'dark';
+    const reduced = CR.reduced;
+    const s = f.s;
+    const e = clamp01(energy * (0.86 + 0.28 * f.rand));
+    const ph = f.ph;
+
+    // 파도타기 — 대기·질주 때 천천히 지나가는 들썩임
+    const wvRaw = reduced ? 0 : Math.sin(t * 1.55 - f.wi * (f.zone === 'top' ? 0.3 : 0.5));
+    const wv = Math.max(0, wvRaw);
+    const wv2 = wv * wv;
+
+    // 상하 움직임 — 환호 피크에선 전원 점프, 평소엔 잔잔한 들썩임
+    let dy = 0;
+    const hopping = e > 0.56;
+    if (!reduced) {
+      if (hopping) {
+        const j = Math.abs(Math.sin(t * (6.4 + f.spd * 1.8) + ph * 1.7));
+        const amp = (2.4 + 11 * (e - 0.56) / 0.44) * s * (0.82 + 0.36 * f.rand);
+        dy = -j * amp;
+      } else {
+        dy = (Math.sin(t * (2.4 + f.spd * 1.2) + ph) * (0.7 + 1.7 * e) - wv2 * 2.6) * s;
+      }
+    }
+    const bx = f.x;
+    const by = f.y + dy;
+    const col = FAN_PAL[th][f.ci];
+
+    // ── 몸통 ──
+    const tw = 13.5 * s;
+    const bh = 15 * s;
+    ctx.fillStyle = col;
+    rr(bx - tw / 2, by - 13.5 * s, tw, bh + 5.5 * s, 5.5 * s);
+    ctx.fill();
+
+    // ── 팔 ──
+    const armL = 10.5 * s;
+    const sw = reduced ? 0 : Math.sin(t * (5 + f.spd * 1.5) + ph * 1.4);
+    const sw2 = reduced ? 0 : Math.sin(t * (4.6 + f.spd * 1.3) + ph * 0.9 + 1.2);
+    const up = hopping || (wv2 > 0.85 && f.prop !== 'none');
+    let aR, aL;
+    if (up) {
+      aR = -Math.PI / 2 + 0.36 + sw * 0.34;
+      aL = -Math.PI / 2 - 0.36 + sw2 * 0.34;
+    } else {
+      const dR = Math.PI / 2 - 0.62 + sw * 0.14;
+      const dL = Math.PI / 2 - 0.62 - sw2 * 0.14;
+      aR = f.armStyle === 1 ? -Math.PI / 2 + 0.42 + sw * 0.4 : dR;
+      aL = f.armStyle === 2 ? -Math.PI / 2 - 0.42 + sw2 * 0.4 : dL;
+    }
+    const shX = 5.1 * s, shY = by - 10.5 * s;
+    const hRx = bx + shX + Math.cos(aR) * armL, hRy = shY + Math.sin(aR) * armL;
+    const hLx = bx - shX + Math.cos(aL) * armL, hLy = shY + Math.sin(aL) * armL;
+    ctx.strokeStyle = col; ctx.lineWidth = 3.1 * s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(bx - shX, shY); ctx.lineTo(hLx, hLy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx + shX, shY); ctx.lineTo(hRx, hRy); ctx.stroke();
+    ctx.fillStyle = f.skin;
+    ctx.beginPath(); ctx.arc(hLx, hLy, 1.8 * s, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(hRx, hRy, 1.8 * s, 0, TAU); ctx.fill();
+
+    // ── 머리 ──
+    const hy = by - 20.5 * s;
+    const hr = 5 * s;
+    ctx.fillStyle = f.hair;
+    ctx.beginPath(); ctx.arc(bx, hy - 0.5 * s, hr + 0.9 * s, 0, TAU); ctx.fill();
+    ctx.fillStyle = f.skin;
+    ctx.beginPath(); ctx.arc(bx, hy + 0.8 * s, hr, 0, TAU); ctx.fill();
+    if (!dark && f.cap) {
+      // 낮 경마장 — 알록달록 모자
+      ctx.fillStyle = f.cap;
+      ctx.beginPath(); ctx.arc(bx, hy + 0.6 * s, hr + 1.4 * s, Math.PI, TAU); ctx.closePath(); ctx.fill();
+      const bd = f.rand > 0.5 ? 1 : -1;
+      ctx.beginPath(); ctx.ellipse(bx + bd * hr * 0.95, hy - 1.4 * s, hr * 0.95, 1.7 * s, 0, 0, TAU); ctx.fill();
+    }
+    if (dark && f.band) {
+      // 야간 경마장 — LED 머리띠
+      const lc = LED_COLS[(f.ci + 3) % LED_COLS.length];
+      ctx.fillStyle = rgba(lc, 0.28);
+      ctx.beginPath(); ctx.arc(bx, hy - hr - 0.2 * s, 2.8 * s, 0, TAU); ctx.fill();
+      ctx.strokeStyle = lc; ctx.lineWidth = 1.25 * s;
+      ctx.beginPath(); ctx.arc(bx, hy + 0.4 * s, hr + 0.7 * s, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
+    }
+    // 눈·입
+    ctx.fillStyle = 'rgba(24,18,12,.82)';
+    ctx.beginPath(); ctx.arc(bx - 1.8 * s, hy + 0.5 * s, 0.62 * s, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(bx + 1.8 * s, hy + 0.5 * s, 0.62 * s, 0, TAU); ctx.fill();
+    if (hopping) {
+      ctx.fillStyle = 'rgba(130,32,32,.92)';
+      ctx.beginPath(); ctx.ellipse(bx, hy + 2.7 * s, 1.25 * s, 1.55 * s, 0, 0, TAU); ctx.fill();
+    }
+
+    // ── 소품 — 응원봉 / 말 색깔 깃발 ──
+    if (f.prop !== 'none') {
+      const useLeft = f.armStyle === 2;
+      const px = useLeft ? hLx : hRx;
+      const py = useLeft ? hLy : hRy;
+      const ang = useLeft ? aL : aR;
+      const dx = Math.cos(ang), dyv = Math.sin(ang);
+      if (f.prop === 'stick') {
+        const len = 9 * s;
+        const tx = px + dx * len, ty = py + dyv * len;
+        ctx.strokeStyle = dark ? '#D5DCE8' : '#8A8070';
+        ctx.lineWidth = 1.6 * s;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(tx, ty); ctx.stroke();
+        const sc = FAN_PAL[th][(f.ci + 5) % 15];
+        if (dark) {
+          const twk = reduced ? 1 : 0.78 + 0.22 * Math.sin(t * 11 + ph * 3);
+          ctx.fillStyle = rgba(sc, 0.30);
+          ctx.beginPath(); ctx.arc(tx, ty, 5.4 * s * twk, 0, TAU); ctx.fill();
+          ctx.fillStyle = sc;
+          ctx.beginPath(); ctx.arc(tx, ty, 2.5 * s, 0, TAU); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,.92)';
+          ctx.beginPath(); ctx.arc(tx, ty, 1.05 * s, 0, TAU); ctx.fill();
+        } else {
+          ctx.fillStyle = sc;
+          ctx.beginPath(); ctx.arc(tx, ty, 2.8 * s, 0, TAU); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,.78)';
+          ctx.beginPath(); ctx.arc(tx - 0.7 * s, ty - 0.7 * s, 0.95 * s, 0, TAU); ctx.fill();
+        }
+      } else {
+        // 깃발 — 말 색깔(레드마·블루마·골드마·그린마)
+        const len = 14.5 * s;
+        const tx = px + dx * len, ty = py + dyv * len;
+        ctx.strokeStyle = dark ? '#CBB890' : '#7A5C2E';
+        ctx.lineWidth = 1.5 * s;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(tx, ty); ctx.stroke();
+        const fc = FLAG_PAL[th][f.flagCi];
+        const dir = useLeft ? -1 : 1;
+        const fl = reduced ? 0 : Math.sin(t * 8.5 + ph * 2.2) * 1.6 * s * (0.5 + 0.9 * e);
+        ctx.fillStyle = fc;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 0.5 * s);
+        ctx.quadraticCurveTo(tx + dir * 5 * s, ty + 0.6 * s + fl, tx + dir * 10.5 * s, ty + 2.6 * s + fl);
+        ctx.quadraticCurveTo(tx + dir * 5.5 * s, ty + 4 * s + fl * 0.4, tx + dir * 0.4 * s, ty + 6.2 * s);
+        ctx.closePath(); ctx.fill();
+        if (dark) {
+          ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 0.9 * s;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + dir * 9 * s, ty + 2.2 * s + fl); ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function crowdBurst(zoneId, n, now) {
+    const z = CR.zones.find((q) => q.id === zoneId);
+    if (!z) return;
+    for (let i = 0; i < n; i++) {
+      let x, y, vx, vy, g, life;
+      if (zoneId === 'top') {
+        x = z.x + 8 + Math.random() * (z.w - 16);
+        y = z.y + z.h - 8 - Math.random() * 14;
+        const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.0;
+        const sp = 70 + Math.random() * 150;
+        vx = Math.cos(a) * sp; vy = Math.sin(a) * sp; g = 300;
+        life = 0.75 + Math.random() * 0.75;
+      } else {
+        const leftSide = zoneId === 'left';
+        x = z.x + z.w * (0.25 + Math.random() * 0.55);
+        y = z.y + z.h - 8 - Math.random() * (z.h * 0.22);
+        const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.0 + (leftSide ? -0.16 : 0.16);
+        const sp = 150 + Math.random() * 250;
+        vx = Math.cos(a) * sp; vy = Math.sin(a) * sp; g = 220;
+        life = 0.9 + Math.random() * 0.9;
+      }
+      CR.parts.push({
+        zone: zoneId, kind: 'confetti',
+        x0: x, y0: y, vx: vx, vy: vy, g: g,
+        w: 5 + Math.random() * 4.5, h: 3.5 + Math.random() * 3.5,
+        rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 14,
+        color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
+        t0: now, life: life,
+      });
+    }
+    if (CR.parts.length > 600) CR.parts.splice(0, CR.parts.length - 600);
+  }
+
+  function crowdSpark(z, now) {
+    if (!z.fans.length) return;
+    const fan = z.fans[Math.floor(Math.random() * z.fans.length)];
+    CR.parts.push({
+      zone: z.id, kind: 'spark',
+      x0: fan.x + (Math.random() - 0.5) * 12, y0: fan.y - (24 + Math.random() * 12) * fan.s,
+      vx: (Math.random() - 0.5) * 18, vy: -20 - Math.random() * 30, g: 20,
+      w: 2.4 + Math.random() * 1.7, h: 2.4,
+      rot: 0, vr: 0, color: Math.random() < 0.5 ? '#FCD34D' : '#FFFFFF',
+      t0: now, life: 0.35 + Math.random() * 0.3,
+    });
+  }
+
+  function crowdBubble(fan, text, now, hold) {
+    const z = CR.zones.find((q) => q.id === fan.zone);
+    if (!z) return;
+    const half = Math.min(44, Math.max(0, z.w / 2 - 4));
+    const bx = clamp(fan.x, z.x + half, z.x + z.w - half);
+    const by = clamp(fan.y - 32 * fan.s, z.y + 34, z.y + z.h - 8);
+    // 이미 떠 있는 말풍선과 겹치면 새로 띄우지 않는다
+    for (let i = 0; i < CR.bubbles.length; i++) {
+      const b = CR.bubbles[i];
+      if (b.zone === fan.zone && Math.abs(b.x - bx) < 78 && Math.abs(b.y - by) < 30) return;
+    }
+    CR.bubbles.push({ zone: fan.zone, x: bx, y: by, text: text, t0: now, life: hold || 1.5 });
+    if (CR.bubbles.length > 16) CR.bubbles.shift();
+  }
+
+  function crowdCheerBurst(now) {
+    if (CR.reduced) return;
+    crowdBurst('top', 58, now);
+    crowdBurst('left', 46, now);
+    crowdBurst('right', 46, now);
+    const cand = CR.zones.filter((z) => z.w >= 64 && z.h >= 46 && z.fans.length);
+    if (!cand.length) return;
+    const texts = CHEER_TEXT.slice().sort(() => Math.random() - 0.5);
+    let ti = 0;
+    for (const z of cand) {
+      // 말풍선이 서로 엲키지 않게 zone 안에 균등 배치 (모바일 상단은 줄여서 4개)
+      const n = z.id === 'top' ? (z.w < 480 ? 4 : 3) : 2;
+      for (let j = 0; j < n; j++) {
+        let fan;
+        if (z.id === 'top') {
+          const tx = z.x + z.w * ((j + 0.5) / n) + (Math.random() - 0.5) * z.w * 0.05;
+          fan = z.fans.reduce((b, f) => (Math.abs(f.x - tx) < Math.abs(b.x - tx) ? f : b), z.fans[0]);
+        } else {
+          const ty = z.y + z.h * ((j + 0.5) / n) + (Math.random() - 0.5) * z.h * 0.06;
+          fan = z.fans.reduce((b, f) => (Math.abs(f.y - ty) < Math.abs(b.y - ty) ? f : b), z.fans[0]);
+        }
+        crowdBubble(fan, texts[ti++ % texts.length], now, 1.7 + Math.random() * 0.5);
+      }
+    }
+  }
+
+  function drawParts(zoneId, now) {
+    for (let i = 0; i < CR.parts.length; i++) {
+      const p = CR.parts[i];
+      if (p.zone !== zoneId) continue;
+      const age = (now - p.t0) / 1000;
+      if (age < 0 || age > p.life) continue;
+      const k = age / p.life;
+      const x = p.x0 + p.vx * age;
+      const y = p.y0 + p.vy * age + 0.5 * p.g * age * age;
+      ctx.save();
+      ctx.globalAlpha = k > 0.7 ? Math.max(0, (1 - k) / 0.3) : 1;
+      ctx.translate(x, y);
+      if (p.kind === 'spark') {
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(0, 0, p.w * (0.55 + 0.6 * Math.sin(Math.PI * k)), 0, TAU); ctx.fill();
+      } else {
+        ctx.rotate(p.rot + p.vr * age);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.5 + 0.5 * Math.abs(Math.sin(age * 10 + p.rot))));
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawBubbles(zoneId, now) {
+    for (let i = 0; i < CR.bubbles.length; i++) {
+      const b = CR.bubbles[i];
+      if (b.zone !== zoneId) continue;
+      const age = (now - b.t0) / 1000;
+      if (age < 0 || age > b.life) continue;
+      const pop = age < 0.16 ? 0.55 + 0.45 * (age / 0.16) * 1.25 : (age < 0.26 ? 1.1 - 0.1 * (age - 0.16) / 0.1 : 1);
+      const alpha = age > b.life - 0.3 ? Math.max(0, (b.life - age) / 0.3) : 1;
+      const rise = age * 10;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(b.x, b.y - rise);
+      ctx.scale(pop, pop);
+      ctx.font = '900 15.5px "Pretendard Variable", Pretendard, sans-serif';
+      const tw = ctx.measureText(b.text).width;
+      const pw = tw + 21, ph = 26;
+      ctx.fillStyle = 'rgba(0,0,0,.38)';
+      rr(-pw / 2 + 1.5, -ph + 2.5, pw, ph, 10.5); ctx.fill();
+      ctx.fillStyle = '#FFFBF0';
+      rr(-pw / 2, -ph, pw, ph, 10.5); ctx.fill();
+      ctx.strokeStyle = '#231409'; ctx.lineWidth = 1.9;
+      rr(-pw / 2, -ph, pw, ph, 10.5); ctx.stroke();
+      ctx.fillStyle = '#FFFBF0';
+      ctx.beginPath(); ctx.moveTo(-5.5, -1.5); ctx.lineTo(5.5, -1.5); ctx.lineTo(0, 6.8); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#231409'; ctx.lineWidth = 1.9; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(-5.5, -0.5); ctx.lineTo(0, 6.8); ctx.lineTo(5.5, -0.5); ctx.stroke();
+      ctx.fillStyle = '#B3123A';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(b.text, 0, -ph / 2 + 0.5);
+      ctx.restore();
+    }
+  }
+
+  function drawCrowd(now, P, th) {
+    if (!lay || !CR.zones.length) return;
+    const t = now / 1000;
+    const race = G.race;
+    let energy = 0.24;
+
+    if (G.state === 'ready') {
+      energy = 0.24;
+      CR.finishSeen = false; CR.inCheer = false; CR.cheerStart = 0;
+    } else {
+      if (G.state === 'racing' && race) {
+        const tw = Math.max(0.01, race.tWinner);
+        energy = 0.30 + 0.40 * clamp01(G.raceT / tw);
+        if (G.raceT >= race.tSpurt) {
+          const spr = clamp01((G.raceT - race.tSpurt) / Math.max(0.01, tw - race.tSpurt));
+          energy = Math.max(energy, 0.70 + 0.28 * spr);
+        }
+      } else {
+        energy = 0.42;
+      }
+      if (G.finishFx) {
+        if (!CR.finishSeen) {
+          CR.finishSeen = true;
+          CR.cheerStart = now;
+          CR.cheerHit = !!(G.lastResult && G.lastResult.hit);
+          crowdCheerBurst(now);
+        }
+        const dt = (now - CR.cheerStart) / 1000;
+        const dur = CR.cheerHit ? 5.4 : 4.2;
+        if (dt < dur) {
+          CR.inCheer = true;
+          energy = dt < dur - 1.3 ? 1 : Math.max(0.55, 1 - ((dt - (dur - 1.3)) / 1.3) * 0.45);
+        } else {
+          CR.inCheer = false;
+          energy = Math.max(energy, CR.cheerHit ? 0.55 : 0.42);
+        }
+      } else {
+        CR.finishSeen = false; CR.inCheer = false;
+      }
+    }
+    CR.energy = energy;
+
+    // 만료 파티클·말풍선 정리
+    if (CR.parts.length) CR.parts = CR.parts.filter((p) => (now - p.t0) / 1000 < p.life);
+    if (CR.bubbles.length) CR.bubbles = CR.bubbles.filter((b) => (now - b.t0) / 1000 < b.life);
+
+    // 질주 중·대환호 중 연출 스폰
+    if (!CR.reduced) {
+      if (G.state === 'racing' && !G.finishFx) {
+        if (now - CR.lastBubble > 1500) {
+          CR.lastBubble = now;
+          const cands = CR.zones.filter((z) => z.w >= 64 && z.h >= 46 && z.fans.length);
+          if (cands.length) {
+            const z = Math.random() < 0.55 ? cands[0] : cands[Math.floor(Math.random() * cands.length)];
+            crowdBubble(z.fans[Math.floor(Math.random() * z.fans.length)], RACE_TEXT[Math.floor(Math.random() * RACE_TEXT.length)], now, 1.25);
+          }
+        }
+        if (now - CR.lastSpark > 170) {
+          CR.lastSpark = now;
+          crowdSpark(CR.zones[Math.floor(Math.random() * CR.zones.length)], now);
+        }
+      } else if (CR.inCheer) {
+        if (now - CR.lastBubble > 450) {
+          CR.lastBubble = now;
+          const cands = CR.zones.filter((z) => z.w >= 64 && z.h >= 46 && z.fans.length);
+          if (cands.length) {
+            const z = cands[Math.floor(Math.random() * cands.length)];
+            let fan;
+            if (z.id === 'top') {
+              const slots = z.w < 480 ? 4 : 6;
+              CR.bslot = ((CR.bslot || 0) + 1) % slots;
+              const tx = z.x + z.w * ((CR.bslot + 0.5) / slots);
+              fan = z.fans.reduce((b, f) => (Math.abs(f.x - tx) < Math.abs(b.x - tx) ? f : b), z.fans[0]);
+            } else {
+              fan = z.fans[Math.floor(Math.random() * z.fans.length)];
+            }
+            crowdBubble(fan, CHEER_TEXT[Math.floor(Math.random() * CHEER_TEXT.length)], now, 1.35);
+          }
+        }
+        if (now - CR.lastSpark > 210) {
+          CR.lastSpark = now;
+          crowdBurst(Math.random() < 0.5 ? 'left' : 'right', 6, now);
+          crowdBurst('top', 8, now);
+        }
+      }
+    }
+
+    for (let zi = 0; zi < CR.zones.length; zi++) {
+      const z = CR.zones[zi];
+      if (z.w < 2 || z.h < 2) continue;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(z.x, z.y, z.w, z.h); ctx.clip();
+      drawZoneBg(z, t, energy, th);
+      for (let i = 0; i < z.fans.length; i++) drawFan(z.fans[i], now, t, energy, th);
+      drawParts(z.id, now);
+      drawBubbles(z.id, now);
+      ctx.restore();
+      drawZoneBarrier(z, t, energy, th);
+    }
+  }
+
+  /* ============================================================
      렌더
   ============================================================ */
   function render(now) {
@@ -2124,6 +2775,12 @@
     bg.addColorStop(0, P.bgTop); bg.addColorStop(1, P.bgBot);
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
+    // 관중석 — 트랙 바깥 프레임(위·좌·우)에만 그린다
+    drawCrowd(now, P, th);
+
+    // 트랙은 inner 박스에만 그린다 — 관중석과 서로 1px도 침범하지 않게
+    ctx.save();
+    ctx.beginPath(); ctx.rect(lay.padL, lay.padT, W - lay.padL - lay.padR, H - lay.padT); ctx.clip();
     const sh = shakeOffset(now);
     ctx.save();
     ctx.translate(sh.x, sh.y);
@@ -2225,6 +2882,7 @@
     }
 
     ctx.restore();
+    ctx.restore(); // 트랙 inner clip
 
     if (G.flashT0) {
       const fdt = (now - G.flashT0) / 1000;
@@ -2369,6 +3027,7 @@
       G.confettiSpawnMs = now;
       const res = G.lastResult;
       if (res && res.hit) spawnSparks(xOf(winnerLane), yOf(1) - 10, 14);
+      if (G.soundOn) Sound.cheer(res && res.hit);
     }
     if (!G.bannerShown && G.raceT >= race.tLast + CFG.BANNER_DELAY) finishRace(now);
   }
@@ -3033,6 +3692,15 @@
     setTier: setTier, setMode: setMode, tapHorse: tapHorse, tapSlot: tapSlot,
     beginRace: beginRace, prepareRace: prepareRace, replay: replay,
     getLayout: function () { return lay; },
+    getCrowd: function () {
+      return {
+        count: CR.fans.length,
+        zones: CR.zones.map(function (z) { return { id: z.id, x: z.x, y: z.y, w: z.w, h: z.h, fans: z.fans.length }; }),
+        pads: lay ? { t: lay.padT, l: lay.padL, r: lay.padR } : null,
+        energy: +CR.energy.toFixed(2), cheer: CR.inCheer, cheerHit: CR.cheerHit,
+        bubbles: CR.bubbles.length, parts: CR.parts.length, reduced: CR.reduced,
+      };
+    },
     getState: function () {
       const racing = G.state === 'racing' || G.state === 'result';
       return {
