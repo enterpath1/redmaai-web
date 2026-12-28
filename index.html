@@ -132,6 +132,7 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
   position:relative;min-width:100%;height:var(--hero-slide-h);
   background-size:cover;background-position:center;
   display:flex;align-items:center;padding:0 var(--hero-slide-px);
+  transition:height .55s cubic-bezier(.22,.8,.24,1);
 }
 .hero-slide.s5{background-position:72% center}
 .hero-slide.s3{background-position:right center}
@@ -961,6 +962,18 @@ body::before{
   .hero-slide.s5 .benefit-pills{margin-top:8px;gap:4px}
   .hero-slide.s5 .benefit-pill{font-size:13px;padding:4px 8px}
   .hero-slide.s5 .hero-cta{margin-top:10px}
+}
+/* ── 오프닝 영상 슬라이드(2026-12-29 추가): v6 감독판 15초 · 문구·배지 없이 영상만 · 소리 토글 우하단 ── */
+.hero-slide.hero-slide-video{padding:0;background:#02040a}
+.hero-slide.hero-slide-video::before{display:none}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:#02040a}
+.hero-video-snd{position:absolute;right:16px;bottom:48px;z-index:4;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.30);background:rgba(6,10,18,.62);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent}
+.hero-video-snd:hover{background:rgba(225,29,72,.85);border-color:transparent}
+.hero-video-snd .ico-on{display:none}
+.hero-video-snd.on .ico-on{display:block}
+.hero-video-snd.on .ico-muted{display:none}
+@media (max-width:540px){
+  .hero-video-snd{right:12px;bottom:42px;width:32px;height:32px}
 }
 .benefit-pill{
   background:rgba(6,10,18,.88);
@@ -7085,6 +7098,14 @@ body.sk-lock{overflow:hidden}
     <section class="view" id="view-redma">
       <div class="hero" id="hero">
         <div class="hero-track" id="heroTrack">
+          <!-- 0. 오프닝 (2026-12-29 추가 — v6 감독판 15초 · 다 재생된 뒤 다음 슬라이드로) -->
+          <div class="hero-slide hero-slide-video" data-video="1">
+            <video class="hero-video" id="heroOpeningVideo" src="assets/slides/redma-opening-v6-15s.mp4" poster="assets/slides/redma-opening-v6-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <button type="button" class="hero-video-snd" id="heroVideoSnd" onclick="heroVideoToggleSound()" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기">
+              <svg class="ico-muted" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+              <svg class="ico-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            </button>
+          </div>
           <!-- 1. RA 로고 -->
           <div class="hero-slide s1" style="background-image:url('assets/slide1.webp')">
             <div class="hero-content">
@@ -7174,15 +7195,16 @@ body.sk-lock{overflow:hidden}
         <button class="hero-arrow next" onclick="heroStep(1)" aria-label="다음 슬라이드">›</button>
         <div class="hero-controls">
           <div class="hero-dots" id="heroDots">
-            <button class="hero-dot active" onclick="setHero(0)" aria-label="1번 슬라이드"></button>
+            <button class="hero-dot active" data-fixed="1" onclick="setHero(0)" aria-label="1번 슬라이드 — 오프닝 영상"></button>
             <button class="hero-dot" onclick="setHero(1)" aria-label="2번 슬라이드"></button>
             <button class="hero-dot" onclick="setHero(2)" aria-label="3번 슬라이드"></button>
             <button class="hero-dot" onclick="setHero(3)" aria-label="4번 슬라이드"></button>
             <button class="hero-dot" onclick="setHero(4)" aria-label="5번 슬라이드"></button>
             <button class="hero-dot" onclick="setHero(5)" aria-label="6번 슬라이드"></button>
+            <button class="hero-dot" onclick="setHero(6)" aria-label="7번 슬라이드"></button>
           </div>
         </div>
-        <div class="hero-count" id="heroCount">01 / 06</div>
+        <div class="hero-count" id="heroCount">01 / 07</div>
       </div>
 
       <div class="rollover-banner" id="rolloverBanner" hidden role="status" aria-live="polite">
@@ -10922,16 +10944,98 @@ function switchAdminTab(n, skipAutoLoad){
 
 /* ---------- hero carousel ---------- */
 let heroIndex = 0;
-const HERO_LEN = 6;
+const HERO_SLIDES = $$('#heroTrack .hero-slide');
+const HERO_LEN = HERO_SLIDES.length;                                                 /* 2026-12-29: 맨 앞 오프닝 영상 포함(6 → 7) */
+const HERO_VIDEO_IDX = HERO_SLIDES.findIndex(el => el.hasAttribute('data-video'));    /* 0 = v6 감독판 오프닝 영상 */
+const HERO_INTERVAL_MS = 6500;
 let heroTimer = null;
+let heroVideoPoll = null, heroVideoEnteredAt = 0, heroVideoStartedAt = 0, heroVideoEndAt = 0;
+function heroVideoEl(){ const el = HERO_SLIDES[HERO_VIDEO_IDX]; return el ? el.querySelector('video') : null; }
+/* 오프닝 영상 슬라이드: 영상이 16:9 그대로(잘리지 않고) 보이도록 히어로 높이를 영상 비율에 맞춘다 */
+function heroSyncVideoHeight(){
+  const hero = $('#hero'), v = heroVideoEl();
+  if(!hero || !v) return;
+  const w = hero.clientWidth; if(!w) return;
+  const ratio = (v.videoWidth && v.videoHeight) ? (v.videoHeight / v.videoWidth) : (720 / 1280);
+  const h = Math.round(w * ratio) + 'px';
+  if(hero.style.getPropertyValue('--hero-slide-h') !== h) hero.style.setProperty('--hero-slide-h', h);
+}
+function heroVideoSyncSoundBtn(){
+  const v = heroVideoEl(), b = document.getElementById('heroVideoSnd');
+  if(!v || !b) return;
+  const on = !v.muted;
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+  b.title = on ? '소리 끄기' : '소리 켜기';
+}
+function heroVideoToggleSound(){
+  const v = heroVideoEl(); if(!v) return;
+  v.muted = !v.muted;
+  heroVideoSyncSoundBtn();
+  if(!v.muted){ try{ if(heroIndex === HERO_VIDEO_IDX && v.paused) v.play(); }catch(e){} }
+}
+function heroVideoPlay(v){
+  try{
+    const p = v.play();
+    if(p && typeof p.catch === 'function') p.catch(()=>{
+      /* 자동재생이 막히면(소리 켠 채 재진입 등) 기본 음소거로 되돌려 다시 재생 */
+      if(!v.muted){ v.muted = true; heroVideoSyncSoundBtn(); try{ v.play(); }catch(e){} }
+    });
+  }catch(e){}
+}
+function heroStopVideoWatch(){ if(heroVideoPoll){ clearInterval(heroVideoPoll); heroVideoPoll = null; } }
+function heroVideoAdvance(){
+  heroStopVideoWatch();
+  if(heroIndex === HERO_VIDEO_IDX) setHero(heroIndex + 1, true);
+}
+/* 오프닝 영상은 15초 끝(색이 빠지는 엔딩)까지 다 재생된 뒤에만 다음 슬라이드로 넘어간다(중간에 잘리지 않음) */
+function heroVideoTick(){
+  if(heroIndex !== HERO_VIDEO_IDX){ heroStopVideoWatch(); return; }
+  const v = heroVideoEl(); if(!v){ heroVideoAdvance(); return; }
+  const now = Date.now();
+  if(v.error){ if(now - heroVideoEnteredAt > 4000) heroVideoAdvance(); return; }
+  const dur = (isFinite(v.duration) && v.duration > 1) ? v.duration : 15.04;
+  if(!heroVideoStartedAt && !v.paused && v.currentTime > 0.05){
+    /* 처음 재생이 확인된 시점의 남은 재생 시간으로 영상 끝 시각을 계산(정확) */
+    heroVideoStartedAt = now; heroVideoEndAt = now + Math.max(0, dur - v.currentTime) * 1000;
+  }
+  if(v.ended || v.currentTime >= dur - 0.12){ heroVideoAdvance(); return; }
+  if(heroVideoEndAt && now >= heroVideoEndAt - 40){ heroVideoAdvance(); return; }   /* loop로 되감기기 전에 영상 끝 시각 기준으로 확정 */
+  if(!heroVideoStartedAt && now - heroVideoEnteredAt > 9000){ heroVideoAdvance(); return; }   /* 자동재생 차단 등 재생 불가 시 */
+  if(heroVideoEndAt && now > heroVideoEndAt + 2000){ heroVideoAdvance(); return; }
+}
+function heroSyncVideo(){
+  const v = heroVideoEl(); if(!v) return;
+  const hero = $('#hero');
+  if(heroIndex === HERO_VIDEO_IDX){
+    if(hero) heroSyncVideoHeight();
+    heroVideoEnteredAt = Date.now(); heroVideoStartedAt = 0; heroVideoEndAt = 0;
+    try{ v.currentTime = 0; }catch(e){}
+    heroVideoPlay(v);
+    heroVideoSyncSoundBtn();
+    heroStopVideoWatch();
+    heroVideoPoll = setInterval(heroVideoTick, 200);
+  } else {
+    heroStopVideoWatch();
+    try{ v.pause(); v.currentTime = 0; }catch(e){}
+    if(hero) hero.style.removeProperty('--hero-slide-h');
+  }
+}
+if(typeof ResizeObserver === 'function' && $('#hero')){
+  try{ new ResizeObserver(function(){ if(heroIndex === HERO_VIDEO_IDX) heroSyncVideoHeight(); }).observe($('#hero')); }catch(e){}
+}
 function setHero(i, restart=true){
   heroIndex = (i + HERO_LEN) % HERO_LEN;
   $('#heroTrack').style.transform = 'translateX(-' + (heroIndex * 100) + '%)';
   $$('#heroDots .hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === heroIndex));
   $('#heroCount').textContent = String(heroIndex + 1).padStart(2,'0') + ' / 0' + HERO_LEN;
+  heroSyncVideo();
   if(restart){
-    clearInterval(heroTimer);
-    heroTimer = setInterval(()=>setHero(heroIndex + 1, false), 6500);
+    clearInterval(heroTimer); heroTimer = null;
+    if(heroIndex !== HERO_VIDEO_IDX) heroTimer = setInterval(()=>setHero(heroIndex + 1, false), HERO_INTERVAL_MS);
+  } else if(heroIndex === HERO_VIDEO_IDX){
+    clearInterval(heroTimer); heroTimer = null;   /* 영상 슬라이드로 들어오면 기존 6.5초 타이머를 끈다 — 영상이 끝날 때까지 유지 */
   }
 }
 function heroStep(d){ setHero(heroIndex + d); }
@@ -19557,7 +19661,9 @@ function heroNormText(t){ return String(t == null ? '' : t).replace(/[\s·!！?�
 function applyHeroSlides(){
   const slides = SUPA.settings.slides;
   if(!Array.isArray(slides) || !slides.length) return;
-  $$('#heroTrack .hero-slide').forEach((el, i) => {
+  /* 관리자 '슬라이드' 설정(DB slides 6개)은 이미지 슬라이드에만 대응 — 맨 앞 오프닝 영상 슬라이드는 건너뛴다(2026-12-29) */
+  const slideEls = $$('#heroTrack .hero-slide').filter(el => !el.hasAttribute('data-video'));
+  slideEls.forEach((el, i) => {
     const s = slides[i]; if(!s) return;
     const content = el.querySelector('.hero-content');
     if(content) content.style.display = (s.on !== false) ? '' : 'none';
@@ -19600,7 +19706,9 @@ function applyHeroSlides(){
       if(sub) sub.textContent = desc;
     }
   });
-  $$('#heroDots .hero-dot').forEach((d, i) => { const s = slides[i]; if(s) d.style.display = (s.on !== false) ? '' : 'none'; });
+  const dotEls = $$('#heroDots .hero-dot').filter(d => !d.hasAttribute('data-fixed'));
+  $$('#heroDots .hero-dot').forEach(d => { if(d.hasAttribute('data-fixed')) d.style.display = ''; });
+  dotEls.forEach((d, i) => { const s = slides[i]; if(s) d.style.display = (s.on !== false) ? '' : 'none'; });
 }
 
 /* ---------- 공개 데이터 로드 ---------- */
