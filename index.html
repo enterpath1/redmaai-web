@@ -23774,29 +23774,27 @@ main.site-main{padding-top:8px}
     display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;
     gap:0;padding:5px 12px;border-radius:10px;line-height:1.15;white-space:nowrap;overflow:hidden;
   }
+  /* KRA · JRA 필 — '실시간 접속' 카드(.ph-stat-live)와 완전히 같은 차분한 단색 톤 (2026-12-29 요청: 알록달록한 그라데이션 제거) */
   #view-talk .page-hero .hero-org-card{
     -webkit-appearance:none;appearance:none;font-family:inherit;text-align:center;cursor:pointer;
-    width:104px;border:1px solid rgba(255,255,255,.30);color:#FFFFFF;
-    transition:box-shadow .18s ease,filter .18s ease,border-color .18s ease;
+    width:104px;transition:border-color .18s ease;
   }
-  #view-talk .page-hero .hero-org-card:not(.is-active){filter:saturate(.94) brightness(.93)}
-  #view-talk .page-hero .hero-org-card:not(.is-active):hover{filter:saturate(1) brightness(1.04)}
+  #view-talk .page-hero .hero-org-card:hover{border-color:rgba(148,163,184,.46)}
   #view-talk .page-hero .hero-org-card:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
-  /* 선택된 방 필: 빛 번짐 0 — 깔끔한 2px 골드 테두리만 (그림자·글로우 없음) */
-  #view-talk .page-hero .hero-org-card.is-active{
-    border:2px solid #F5B942;filter:brightness(1.05);
-    box-shadow:none !important;
-  }
+  /* 선택된 방 필: 배경색 없이 — 1px 테두리 밝기만 아주 미세하게(중립 강조선) + 라벨 밑줄 */
+  #view-talk .page-hero .hero-org-card.is-active{border-color:rgba(226,232,240,.58)}
 
-  /* 라벨 줄 (위): 실시간 접속(작은 muted) / KRA · JRA(작은 흰색 대문자) */
+  /* 라벨 줄 (위): 실시간 접속(작은 muted) / KRA · JRA(작은 대문자) */
   #view-talk .page-hero .ph-stat-live .ph-live-label,
   #view-talk .page-hero .hero-org-card .hoc-code{
     display:block;margin:0;font-size:11.5px;font-weight:800;line-height:1.15;letter-spacing:.02em;
   }
   #view-talk .page-hero .ph-stat-live .ph-live-label{color:var(--muted)}
   #view-talk .page-hero .hero-org-card .hoc-code{
-    color:#FFFFFF;font-weight:900;letter-spacing:.16em;padding-left:.16em;
-    text-shadow:0 1px 1px rgba(0,0,0,.55);
+    color:var(--muted);font-weight:900;letter-spacing:.16em;padding-left:.16em;
+  }
+  #view-talk .page-hero .hero-org-card.is-active .hoc-code{
+    color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;
   }
 
   /* 수 줄 (아래): 1,284명 / —명 — 같은 크기·굵기 */
@@ -23815,46 +23813,30 @@ main.site-main{padding-top:8px}
   #view-talk .page-hero .ph-stat-live .ph-live-value b,
   #view-talk .page-hero .ph-stat-live .ph-live-unit{color:var(--text)}
   #view-talk .page-hero .hero-org-card .hoc-value b,
-  #view-talk .page-hero .hero-org-card .hoc-unit{color:#FFFFFF;text-shadow:0 1px 1px rgba(0,0,0,.55)}
-
-  /* KRA 필 — 로열 블루 → 에메랄드 잔디 · 잔디 깎기 줄무늬 · 트랙 타원 링 · 유리 광택 */
-  #view-talk .page-hero .org-kra{
-    border-color:rgba(140,205,255,.44);
-    background:
-      linear-gradient(104deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 52%),
-      radial-gradient(ellipse 58px 32px at 86% 122%,rgba(255,255,255,0) 52%,rgba(190,228,255,.40) 56%,rgba(190,228,255,.40) 60%,rgba(255,255,255,0) 64%),
-      radial-gradient(120% 150% at 10% -30%,rgba(120,180,255,.48) 0%,rgba(120,180,255,0) 56%),
-      repeating-linear-gradient(115deg,rgba(255,255,255,.075) 0 2px,rgba(255,255,255,0) 2px 11px),
-      linear-gradient(132deg,#0A2A63 0%,#103F8E 40%,#0B5646 74%,#0E6B4E 100%);
-    box-shadow:0 2px 10px rgba(3,10,30,.45),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(0,0,0,.28);
-  }
-  /* JRA 필 — 크림슨 → 골드 · 잔디 줄무늬 · 붉은 해 · 트랙 타원 링 · 유리 광택 */
-  #view-talk .page-hero .org-jra{
-    border-color:rgba(255,200,140,.48);
-    background:
-      linear-gradient(104deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 52%),
-      radial-gradient(ellipse 58px 32px at 14% 122%,rgba(255,255,255,0) 52%,rgba(255,226,170,.38) 56%,rgba(255,226,170,.38) 60%,rgba(255,255,255,0) 64%),
-      radial-gradient(52px 52px at 86% 2%,rgba(255,232,165,.46) 0%,rgba(255,200,110,.14) 50%,rgba(255,200,110,0) 78%),
-      repeating-linear-gradient(115deg,rgba(255,255,255,.065) 0 2px,rgba(255,255,255,0) 2px 11px),
-      linear-gradient(132deg,#6F1028 0%,#A3173A 42%,#8A2B12 74%,#9C430D 100%);
-    box-shadow:0 2px 10px rgba(30,3,8,.45),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.28);
-  }
-  /* 글자 뒤 은은한 딥 셰이드 — 흰 글씨 대비 확보 */
-  #view-talk .page-hero .hero-org-card::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 60% 86% at 50% 52%,rgba(3,7,16,.34) 0%,rgba(3,7,16,.14) 58%,rgba(3,7,16,0) 88%);
-  }
+  #view-talk .page-hero .hero-org-card .hoc-unit{color:var(--text)}
   #view-talk .page-hero .hero-org-card .hoc-code,
   #view-talk .page-hero .hero-org-card .hoc-value{position:relative;z-index:1}
 }
 
-/* 화이트(라이트) 모드 — 필 그림자·활성 링 톤 */
-[data-theme="light"] #view-talk .page-hero .hero-org-card{
-  box-shadow:0 2px 8px rgba(15,23,42,.20),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.22);
+/* 화이트(라이트) 모드 — KRA · JRA 필도 '실시간 접속' 카드와 같은 중립 톤 */
+[data-theme="light"] #view-talk .page-hero .hero-org-card:hover{border-color:rgba(15,23,42,.34)}
+[data-theme="light"] #view-talk .page-hero .hero-org-card.is-active{border-color:rgba(15,23,42,.52)}
+
+/* KRA · JRA 필 기본 톤(모든 폭 공통) — '실시간 접속' 카드(.ph-stat-live)와 같은 중립 배경·테두리·그림자·글자색
+   (모바일 ≤767px에서는 필 자체를 숨기는 기존 설계 그대로 — 숨김 상태의 계산 스타일도 중립 톤으로 통일) */
+#view-talk .page-hero .hero-org-card{
+  -webkit-appearance:none;appearance:none;font-family:inherit;text-align:center;cursor:pointer;color:var(--text);
+  background:linear-gradient(180deg,#0C1322 0%,#080D18 100%);
+  border:1px solid rgba(148,163,184,.26);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.50), 0 1px 0 rgba(255,255,255,.08);
 }
-[data-theme="light"] #view-talk .page-hero .hero-org-card.is-active{
-  border:2px solid #B45309;
-  box-shadow:none !important;
+#view-talk .page-hero .hero-org-card .hoc-code{color:var(--muted);text-shadow:none}
+#view-talk .page-hero .hero-org-card .hoc-value b,
+#view-talk .page-hero .hero-org-card .hoc-unit{color:var(--text);text-shadow:none}
+[data-theme="light"] #view-talk .page-hero .hero-org-card{
+  background:linear-gradient(180deg,#EAEFF6 0%,#F3F6FA 100%);
+  border-color:rgba(15,23,42,.18);
+  box-shadow:inset 0 2px 3px rgba(15,23,42,.10), 0 1px 0 #FFFFFF;
 }
 
 /* JRA 채팅방 빈 상태 — 가짜 메시지 없이 안내 문구만 */
