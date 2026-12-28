@@ -10477,6 +10477,8 @@ function gateLockedView(v){
   if(!VIEWS.includes(v)) v = 'redma';
   window.authPendingView = v;          // 로그인 성공 직후 열어 줄 원래 탭
   currentView = v;
+  /* 🔇 로그인 게이트 화면에서는 홈 오프닝 영상을 멈춘다 (#80204) */
+  if(typeof stopHeroOpeningVideo === 'function'){ try{ stopHeroOpeningVideo(); }catch(e){} }
   $$('#siteView .view').forEach(el => el.classList.toggle('active', el.id === 'view-gate'));
   $$('#siteNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   try{ history.replaceState(null, '', v === 'redma' ? location.pathname + location.search : '#' + v); }catch(e){}
@@ -10515,8 +10517,12 @@ function goView(v){
   if(siteIsLocked()){ gateLockedView(v); return; }
   window.authPendingView = null;
   currentView = v;
+  /* 🔇 오프닝 영상(#heroOpeningVideo)은 레드마AI 홈(#view-redma)에서만 재생한다 — 다른 화면으로 나가면 즉시 정지·음소거 (#80204) */
+  if(v !== 'redma'){ if(typeof stopHeroOpeningVideo === 'function'){ try{ stopHeroOpeningVideo(); }catch(e){} } }
   $$('#siteView .view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
   $$('#siteNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  /* 홈으로 돌아오면 무음(muted) 상태로만 재개한다 — 소리는 사용자가 버튼을 누를 때만 */
+  if(v === 'redma'){ if(typeof resumeHeroOpeningVideo === 'function'){ try{ resumeHeroOpeningVideo(); }catch(e){} } }
   try{ history.replaceState(null, '', v === 'redma' ? location.pathname + location.search : '#' + v); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(v === 'live'){ setLiveMode(liveMode); if(typeof paperMeasure === 'function') paperMeasure(); }
@@ -10853,6 +10859,8 @@ function openAdmin(tab){
     return;
   }
   if(typeof window.closeRedgameGame === 'function'){ try{ window.closeRedgameGame(true); }catch(e){} }
+  /* 🔇 ADMIN 콘솔로 들어가면 홈 오프닝 영상을 즉시 정지·음소거 (#80204) */
+  if(typeof stopHeroOpeningVideo === 'function'){ try{ stopHeroOpeningVideo(); }catch(e){} }
   $('#siteView').style.display = 'none';
   $('#adminView').hidden = false;
   document.body.style.background = 'var(--bg)';
@@ -10950,6 +10958,7 @@ const HERO_VIDEO_IDX = HERO_SLIDES.findIndex(el => el.hasAttribute('data-video')
 const HERO_INTERVAL_MS = 6500;
 let heroTimer = null;
 let heroVideoPoll = null, heroVideoEnteredAt = 0, heroVideoStartedAt = 0, heroVideoEndAt = 0;
+let heroStoppedByView = false;   /* 🔇 홈 밖으로 나가거나 탭이 숨겨져 오프닝 영상을 멈춰 둔 상태 (#80204) */
 function heroVideoEl(){ const el = HERO_SLIDES[HERO_VIDEO_IDX]; return el ? el.querySelector('video') : null; }
 /* 오프닝 영상 슬라이드: 영상이 16:9 그대로(잘리지 않고) 보이도록 히어로 높이를 영상 비율에 맞춘다 */
 function heroSyncVideoHeight(){
@@ -10985,6 +10994,29 @@ function heroVideoPlay(v){
   }catch(e){}
 }
 function heroStopVideoWatch(){ if(heroVideoPoll){ clearInterval(heroVideoPoll); heroVideoPoll = null; } }
+/* 🔇 #80204 — 홈(#view-redma) 밖으로 나갈 때 오프닝 영상을 즉시 정지·음소거하고 자동 넘김 타이머를 끈다.
+   소리 버튼 상태도 음소거로 맞춰, 홈에 돌아왔을 때 갑자기 소리가 나지 않게 한다. */
+function stopHeroOpeningVideo(){
+  heroStoppedByView = true;
+  if(heroTimer){ clearInterval(heroTimer); heroTimer = null; }
+  heroStopVideoWatch();
+  heroVideoEnteredAt = 0; heroVideoStartedAt = 0; heroVideoEndAt = 0;
+  const v = heroVideoEl();
+  if(v){
+    try{ v.pause(); }catch(e){}
+    try{ v.muted = true; }catch(e){}
+  }
+  heroVideoSyncSoundBtn();
+}
+/* 홈으로 돌아왔을 때 — 무음(muted = true) 상태로만 다시 시작한다(소리는 사용자가 버튼을 누를 때만). */
+function resumeHeroOpeningVideo(){
+  if(!heroStoppedByView) return;
+  heroStoppedByView = false;
+  const v = heroVideoEl(); if(!v) return;
+  try{ v.muted = true; }catch(e){}
+  heroVideoSyncSoundBtn();
+  setHero(heroIndex, true);
+}
 function heroVideoAdvance(){
   heroStopVideoWatch();
   if(heroIndex === HERO_VIDEO_IDX) setHero(heroIndex + 1, true);
@@ -11018,7 +11050,8 @@ function heroSyncVideo(){
     heroVideoPoll = setInterval(heroVideoTick, 200);
   } else {
     heroStopVideoWatch();
-    try{ v.pause(); v.currentTime = 0; }catch(e){}
+    try{ v.pause(); v.currentTime = 0; v.muted = true; }catch(e){}
+    heroVideoSyncSoundBtn();   /* 🔇 2~7번 슬라이드로 넘어가면 pause + muted (#80204) */
     if(hero) hero.style.removeProperty('--hero-slide-h');
   }
 }
@@ -11030,6 +11063,12 @@ function setHero(i, restart=true){
   $('#heroTrack').style.transform = 'translateX(-' + (heroIndex * 100) + '%)';
   $$('#heroDots .hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === heroIndex));
   $('#heroCount').textContent = String(heroIndex + 1).padStart(2,'0') + ' / 0' + HERO_LEN;
+  /* 🔇 1번(오프닝 영상)이 아닌 슬라이드로 넘어가면 즉시 pause + muted (#80204) */
+  if(heroIndex !== HERO_VIDEO_IDX){
+    const _hv = heroVideoEl();
+    if(_hv){ try{ _hv.pause(); }catch(e){} try{ _hv.muted = true; }catch(e){} }
+    heroVideoSyncSoundBtn();
+  }
   heroSyncVideo();
   if(restart){
     clearInterval(heroTimer); heroTimer = null;
@@ -11039,6 +11078,22 @@ function setHero(i, restart=true){
   }
 }
 function heroStep(d){ setHero(heroIndex + d); }
+/* 🔇 탭이 숨겨지거나 페이지를 떠날 때도 오프닝 영상을 즉시 정지·음소거 (#80204) */
+function heroHomeShowing(){
+  var rv = document.getElementById('view-redma'), av = document.getElementById('adminView');
+  return !!(currentView === 'redma' && rv && rv.classList.contains('active') && (!av || av.hidden) && !document.hidden);
+}
+document.addEventListener('visibilitychange', function(){
+  try{
+    if(document.hidden) stopHeroOpeningVideo();
+    else if(heroHomeShowing()) resumeHeroOpeningVideo();
+  }catch(e){}
+});
+window.addEventListener('pagehide', function(){ try{ stopHeroOpeningVideo(); }catch(e){} });
+window.addEventListener('beforeunload', function(){ try{ stopHeroOpeningVideo(); }catch(e){} });
+window.addEventListener('pageshow', function(ev){
+  try{ if(ev && ev.persisted && heroHomeShowing()) resumeHeroOpeningVideo(); }catch(e){}
+});
 
 /* ---------- race data ---------- */
 const RACES = {
@@ -28958,6 +29013,8 @@ function opsOnOpen(){
   function openRedgameGame(key) {
     var g = GAMES[key];
     if (!g) return;
+    /* 🔇 홈 오프닝 영상이 게임 뒤에서 계속 재생·소리 나지 않게 즉시 정지·음소거 (#80204) */
+    if (typeof stopHeroOpeningVideo === 'function') { try { stopHeroOpeningVideo(); } catch (e) {} }
     if (key !== 'gostop' && gostopBugleEl) { try { gostopBugleEl.pause(); gostopBugleEl.currentTime = 0; } catch (e) {} }
     var wasOpen = !stage.hidden;
     if (!wasOpen) { savedScrollY = window.scrollY || window.pageYOffset || 0; }
