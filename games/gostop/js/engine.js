@@ -38,6 +38,8 @@
       phase: 'idle', pending: null, turnCtx: null, result: null,
       log: [], lastEvents: [], turnNo: 0,
       nagariCarry: !!opts.nagariCarry,
+      /* AI 대전: true(기본) — AI가 9월 국진을 자동 선택. 온라인 유저 대전: false — 양쪽 모두 직접 전환 */
+      autoGukjini: opts.autoGukjini !== false,
       history: []
     };
 
@@ -75,7 +77,7 @@
       gukjiniAsPi: Object.assign({}, s.gukjiniAsPi), ppeokCount: Object.assign({}, s.ppeokCount),
       phase: s.phase, pending: s.pending ? JSON.parse(JSON.stringify(s.pending)) : null,
       turnCtx: null, result: null, log: [], lastEvents: [], turnNo: s.turnNo,
-      nagariCarry: s.nagariCarry, history: []
+      nagariCarry: s.nagariCarry, autoGukjini: s.autoGukjini !== false, history: []
     };
   }
 
@@ -229,6 +231,7 @@
 
   function autoGukjiniForAI(state) {
     // AI가 9월 국진을 보유 시 열끗/쌍피 중 점수가 높은 쪽 자동 선택
+    if (state.autoGukjini === false) return;   /* 온라인 유저 대전 — 자동 전환 없음 */
     if (state.captured.ai.includes('m09-yeolk')) {
       state.gukjiniAsPi.ai = false; const a = evaluate(state, 'ai').basic;
       state.gukjiniAsPi.ai = true; const b = evaluate(state, 'ai').basic;

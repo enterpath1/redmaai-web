@@ -21,6 +21,33 @@
   const horsePlays = { goNeigh: 0, shortWhinny: 0, ppukSnort: 0, stopWin: 0, entryBugle: 0 };
   let horseLoading = false;
 
+  /* 입장 나팔 — HTMLAudioElement 자동재생 즉시 시도 (제스처 없이 허용되는 환경/허브 iframe).
+     자동재생이 막히면 Promise<false> → 호출부가 기존 WebAudio(unlock 후) 경로로 폴백한다. */
+  let entryAudioEl = null;
+  let entryAudioBusy = false;
+  let entryAudioPlays = 0;
+  function playEntryBugleImmediate() {
+    if (!enabled) return Promise.resolve(false);
+    if (entryAudioBusy) return Promise.resolve(false);
+    try {
+      if (!entryAudioEl) {
+        entryAudioEl = new Audio('assets/sfx/entry-bugle.mp3');
+        entryAudioEl.preload = 'auto';
+        entryAudioEl.volume = 0.95;
+      }
+      try { entryAudioEl.currentTime = 0; } catch (e) { /* noop */ }
+      entryAudioBusy = true;
+      const p = entryAudioEl.play();
+      if (!p || typeof p.then !== 'function') { entryAudioBusy = false; entryAudioPlays++; return Promise.resolve(true); }
+      return p.then(() => { entryAudioBusy = false; entryAudioPlays++; return true; })
+        .catch(() => { entryAudioBusy = false; return false; });
+    } catch (e) { entryAudioBusy = false; return Promise.resolve(false); }
+  }
+  function stopEntryAudio() {
+    try { if (entryAudioEl) { entryAudioEl.pause(); entryAudioEl.currentTime = 0; } } catch (e) { /* noop */ }
+    entryAudioBusy = false;
+  }
+
   function ensure() {
     if (!unlocked) return null;
     if (!ctx) {
@@ -323,13 +350,16 @@
     playStopWin() { return playHorse('stopWin', 0.95, 1); },
     /* 입장 나팔 훅 — 소리 OFF·미로딩이면 조용히 false */
     playEntryBugle() { return playHorse('entryBugle', 0.95, 1); },
+    /* 입장 나팔 HTMLAudioElement 즉시 재생 시도 — Promise<boolean> */
+    playEntryBugleImmediate,
+    entryAudioBusy() { return entryAudioBusy; },
     horseState() {
       const o = {};
       Object.keys(HORSE_FILES).forEach(k => { o[k] = !!horseBuf[k]; });
-      return { loaded: o, failed: Object.keys(horseFailed), plays: Object.assign({}, horsePlays) };
+      return { loaded: o, failed: Object.keys(horseFailed), plays: Object.assign({}, horsePlays), audioPlays: entryAudioPlays };
     },
     preloadHorse() { loadHorseBuffers(); },
-    setEnabled(v) { enabled = !!v; },
+    setEnabled(v) { enabled = !!v; if (!enabled) stopEntryAudio(); },
     isEnabled() { return enabled; }
   };
 })(typeof window !== 'undefined' ? window : this);
