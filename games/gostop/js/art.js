@@ -11,7 +11,7 @@
   'use strict';
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const GWANG_SRC = m => 'assets/cards/gwang-' + String(m).padStart(2, '0') + '.webp';
+  const GWANG_SRC = m => 'assets/cards/gwang-' + String(m).padStart(2, '0') + '.webp?v=4';
   const HWATU_SRC = id => 'assets/cards/hwatu/' + id + '.svg';
 
   // 카드 DOM용 HTML — 광은 3D WebP, 나머지 43장은 정통 화투 SVG 원본 <img>
