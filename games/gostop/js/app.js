@@ -1146,8 +1146,62 @@
     $('btnRuleClose').addEventListener('click', () => { closeOverlay('ovRule'); Snd.play('click'); });
   }
 
+  // ---------- 전체화면 / 원래대로(ESC) ----------
+  /* 진짜 Fullscreen API 우선 — 미지원(아이폰 Safari 등)이나 iframe 권한 없음이면 CSS 풀스크린 fallback */
+  let fsFallback = false;
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function isFsActive() { return !!fsEl() || fsFallback; }
+  function applyFsUI() {
+    const b = $('btnFs'); if (!b) return;
+    const on = isFsActive();
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? '전체화면 해제' : '전체화면');
+    b.setAttribute('title', on ? '원래대로 (ESC)' : '전체화면');
+  }
+  function setFsFallback(on) {
+    fsFallback = !!on;
+    document.body.classList.toggle('is-fs-fallback', fsFallback);
+    applyFsUI();
+  }
+  function exitFs() {
+    if (fsEl()) {
+      try {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); }
+      } catch (e) { /* noop */ }
+    }
+    if (fsFallback) setFsFallback(false);
+    applyFsUI();
+  }
+  function enterFs() {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    const enabled = document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
+    if (typeof req === 'function' && enabled) {
+      let p = null;
+      try { p = req.call(el); } catch (e) { setFsFallback(true); return; }
+      if (p && typeof p.then === 'function') {
+        p.then(() => applyFsUI()).catch(() => setFsFallback(true));
+      } else {
+        setTimeout(() => { if (!fsEl() && !fsFallback) setFsFallback(true); applyFsUI(); }, 260);
+      }
+      return;
+    }
+    setFsFallback(true);   /* 미지원/iframe 제한 → CSS 풀스크린 */
+  }
+  function toggleFs() { if (isFsActive()) exitFs(); else enterFs(); }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
+    if (!fsEl() && fsFallback) setFsFallback(false);   /* ESC 등으로 API 전체화면 해제 → 상태 동기화 */
+    applyFsUI();
+  }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && fsFallback) { e.preventDefault(); exitFs(); }   /* fallback에서도 ESC로 원래대로 */
+  });
+
   // ---------- 그만하기 / 작별 ----------
   function leaveToHub() {
+    exitFs();
     try { window.GostopGallop.stop(); } catch (e) {}
     try { window.parent.postMessage({ source: 'redgame-gostop', type: 'rg-back' }, '*'); } catch (e) {}
     /* 허브로 복귀 + 다음 입장 때 새 판이 준비되도록 게임 화면 초기화 */
@@ -1162,6 +1216,7 @@
   }
   $('btnQuitCancel').addEventListener('click', () => { closeOverlay('ovQuit'); Snd.play('click'); });
   $('btnQuitConfirm').addEventListener('click', () => {
+    exitFs();
     closeAllOverlays();
     window.GostopGallop.stop();
     if (IS_EMBED) { leaveToHub(); return; }   /* 허브 안에서는 그만하기 → 레드겜 목록 복귀 */
@@ -1211,10 +1266,12 @@
   });
   const backHub = $('btnBackHub');
   if (backHub) backHub.addEventListener('click', (ev) => {
+    exitFs();
     if (!IS_EMBED) return;                      /* 단독 페이지: ../../index.html#redgame 로 바로 이동 */
     ev.preventDefault();
     leaveToHub();
   });
+  $('btnFs').addEventListener('click', () => { Snd.play('click'); toggleFs(); });
   window.addEventListener('message', (ev) => {
     const d = ev.data;
     if (!d || typeof d !== 'object') return;
@@ -1299,6 +1356,9 @@
     get meta() { return meta; },
     get points() { return loadPoints(); },
     get entryBuglePending() { return entryBuglePending; },
+    get fsActive() { return isFsActive(); },
+    get fsFallback() { return fsFallback; },
+    exitFs,
     awardPoints,
     resetDemo() { window.GostopGallop.stop(); const el = $('banner'); el.className = ''; el.innerHTML = ''; }
   };

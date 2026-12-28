@@ -95,6 +95,18 @@ body[data-theme="light"] {
 .icon-btn .ic { font-size: 15px; line-height: 1; }
 .icon-btn.off { opacity: .62; }
 
+/* 전체화면 / 원래대로(축소) 아이콘 버튼 */
+#btnFs { flex: 0 0 auto; width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+#btnFs .ic { display: inline-flex; width: 19px; height: 19px; }
+#btnFs .ic svg { width: 19px; height: 19px; display: block; }
+#btnFs .ic svg.ic-fs-collapse { display: none; }
+#btnFs.on .ic svg.ic-fs-expand { display: none; }
+#btnFs.on .ic svg.ic-fs-collapse { display: block; }
+#btnFs.on { background: var(--primary-bg); color: var(--primary-text); border-color: var(--gold); }
+#btnFs:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* CSS 풀스크린 fallback — Fullscreen API 미지원(아이폰 Safari) 또는 iframe 제한 시 */
+body.is-fs-fallback { position: fixed; inset: 0; width: 100dvw; height: 100dvh; z-index: 9999; }
+
 /* ---------------- Table mat ---------------- */
 .table {
   position: relative; z-index: 2; margin: 0 14px 6px; border-radius: 24px; min-height: 0;
@@ -515,6 +527,8 @@ body[data-theme="light"] .mult { background: rgba(200,60,40,.12); }
   .diff-seg button { padding: 4px 8px; font-size: 12px; min-height: 44px; }
   .icon-btn { padding: 5px 9px; min-height: 44px; font-size: 12px; }
   .icon-btn .lbl { display: none; }
+  /* 모바일: 한 줄을 더 차지하지 않도록 1행 오른쪽(브랜드 옆 빈 자리)에 아이콘 버튼으로 */
+  #btnFs { position: absolute; top: 5px; right: 10px; width: 44px; padding: 0; }
   .table { margin: 0 6px 4px; border-radius: 18px; padding: 5px 7px 6px; }
   .who { font-size: 13px; }
   .pts { font-size: 12px; padding: 2px 8px; border-radius: 9px; }
