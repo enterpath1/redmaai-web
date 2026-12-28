@@ -330,6 +330,32 @@
   .res-quit:hover { background: var(--card); }
   .res-note { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-3); }
 
+  /* ---------- 완주 → 다음 단계 자동 출발 (3초 카운트다운) ---------- */
+  .res-auto {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 8px; padding: 5px 6px 6px 12px; border-radius: 13px;
+    background: var(--red-bg); border: 2px solid var(--red-border); text-align: left;
+  }
+  .res-auto-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .res-auto-txt { font-size: 14.5px; font-weight: 900; color: var(--ink); line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .res-auto-txt b { color: var(--red); font-weight: 900; }
+  .res-auto-bar { display: block; height: 5px; border-radius: 999px; background: var(--card); border: 1px solid var(--border-soft); overflow: hidden; }
+  .res-auto-bar i { display: block; height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #F08A3C, #EF3B45); transform-origin: left center; }
+  .res-go {
+    flex: 0 0 auto; height: 40px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+    border: 2px solid #8A5A10; background: linear-gradient(180deg, #FCD34D, #EFA92B); color: #1B1815;
+    font-size: 15.5px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 3px 0 #8A5A10;
+  }
+  .res-go:hover { filter: brightness(1.05); }
+  .res-go:active { transform: translateY(2px); box-shadow: 0 1px 0 #8A5A10; }
+  .res-again.small {
+    height: 46px; border: 2px solid var(--border-strong); background: var(--card-2); color: var(--ink);
+    box-shadow: none; font-size: 16px; border-radius: 13px;
+  }
+  .res-again.small:hover { background: var(--card); filter: none; }
+  .res-again.small:active { transform: translateY(1px); box-shadow: none; }
+  .result-card.auto-on .res-quit { height: 46px; }
+
   /* ============ 안내 카드 ============ */
   .info-grid { display: grid; grid-template-columns: 1.08fr 1.22fr .94fr; gap: 12px; margin-top: 12px; align-items: stretch; }
   .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 11px 14px 12px; box-shadow: var(--shadow); }
@@ -447,6 +473,12 @@
     .res-actions { margin-top: 8px; }
     .res-again { height: 50px; font-size: 18.5px; }
     .res-quit { height: 50px; min-width: 88px; font-size: 15px; padding: 0 10px; }
+    .res-auto { margin-top: 6px; padding: 4px 5px 5px 10px; border-radius: 11px; gap: 6px; }
+    .res-auto-txt { font-size: 12.5px; }
+    .res-go { height: 36px; font-size: 13.5px; padding: 0 9px; border-radius: 9px; }
+    .res-again.small { height: 40px; font-size: 14.5px; border-radius: 11px; }
+    .result-card.auto-on .res-quit { height: 40px; font-size: 14px; min-width: 76px; }
+    .result-card.auto-on .res-lv-lbl, .result-card.auto-on .res-lv { display: none; }
     .res-note { display: none; }
     .card { padding: 10px 12px 11px; }
     .card h3 { font-size: 14.5px; }
@@ -475,6 +507,11 @@
     .res-again, .res-quit { height: 46px; }
     .res-again { font-size: 18px; }
     .res-quit { min-width: 92px; font-size: 15px; padding: 0 10px; }
+    .res-auto { margin-top: 5px; padding: 3px 4px 4px 9px; }
+    .res-auto-txt { font-size: 12.5px; }
+    .res-go { height: 34px; font-size: 13px; padding: 0 8px; }
+    .res-again.small { height: 38px; font-size: 14px; }
+    .result-card.auto-on .res-quit { height: 38px; font-size: 14px; }
     .res-lv-lbl { margin: 5px 0 3px; font-size: 11px; }
     .res-lv button { height: 32px; font-size: 12px; }
     .res-note { display: none; }
@@ -525,7 +562,7 @@
           <div class="start-card" role="dialog" aria-label="레드마리오 시작">
             <div class="sc-badge">레드겜 4호 · 질주 액션</div>
             <h1 class="sc-title"><span aria-hidden="true">🏇</span> <span class="red">레드</span>마리오</h1>
-            <p class="sc-sub"><b>4단계 난이도</b> · 1,000m 한 판! 맨홀·허들을 뛰어넘고 <b>황금 편자</b>를 모으세요</p>
+            <p class="sc-sub"><b>4단계 난이도</b> · 1,000m 한 판! 맨홀·허들·건초·통나무를 뛰어넘고 <b>황금 편자</b>를 모으세요</p>
             <div class="sc-hint">
               <div class="hint-line"><span class="tap-ico" aria-hidden="true">👆</span> 화면 어디든 <b>톡!</b> = <b class="jump">점프!</b></div>
               <div class="hint-line second">한 번 더 <b>톡!</b> = <b class="djump">2단 점프!</b> <span class="key-chip">Space</span><span class="key-chip">↑</span></div>
@@ -534,6 +571,7 @@
             <div class="sc-chips">
               <span class="sc-chip"><i>🕳</i>맨홀 점프!</span>
               <span class="sc-chip"><i>🚧</i>허들 점프!</span>
+              <span class="sc-chip"><i>🌾</i>건초·통나무 점프!</span>
               <span class="sc-chip"><i>🐎</i>라이벌 마 추월!</span>
               <span class="sc-chip gold"><i>✨</i>황금 편자 획득</span>
             </div>
@@ -548,6 +586,13 @@
             <div class="res-badge" id="resBadge">🏁 1,000m 완주!</div>
             <h2 class="res-title" id="resTitle">완주!</h2>
             <p class="res-sub" id="resSub">1,000m를 모두 달렸어요!</p>
+            <div class="res-auto" id="resAuto" hidden>
+              <div class="res-auto-main">
+                <div class="res-auto-txt" id="resAutoTxt"><b id="resAutoSec">3초</b> 뒤 <b id="resAutoLv">중급</b> 자동 출발!</div>
+                <div class="res-auto-bar" aria-hidden="true"><i id="resAutoBar"></i></div>
+              </div>
+              <button type="button" class="res-go" id="nextBtn">바로 출발 ▶</button>
+            </div>
             <div class="res-total"><span>이번 판 포인트</span><b id="resTotal">+0P</b></div>
             <ul class="res-break" id="resBreak"></ul>
             <div class="res-daily" id="resDaily">오늘 모은 포인트 <b>0P</b> / 150P</div>
@@ -570,8 +615,9 @@
           <ol class="how">
             <li><span class="num">1</span><div><b>화면 어디든 톡!</b> = 점프 (키보드 <b>Space</b> · <b>↑</b>)</div></li>
             <li><span class="num">2</span><div><b>공중에서 한 번 더 톡!</b> = 2단 점프 → 🌿 <b>높은 2단 허들</b>도 가뿐!</div></li>
-            <li><span class="num">3</span><div>🕳 <b>맨홀</b> · 🚧 <b>허들</b> · 💧 <b>물웅덩이</b>를 넘고 ✨ <b>황금 편자</b>는 점프로 받아요!</div></li>
+            <li><span class="num">3</span><div>🕳 <b>맨홀</b> · 🚧 <b>허들</b> · 🌾 <b>건초 더미</b> · 🪵 <b>통나무</b> · 💧 <b>물웅덩이</b>를 넘고 ✨ <b>황금 편자</b>는 점프로 받아요!</div></li>
             <li><span class="num">4</span><div>🐎 맞불로 달려오는 <b>라이벌 마</b>는 뛰어넘어 <b>추월</b>! (초급은 라이벌이 없어요)</div></li>
+            <li><span class="num">5</span><div>🏁 <b>완주하면 3초 뒤 다음 단계로 자동 출발!</b> 초급 → 중급 → 고급 → 프로 · 원치 않으면 <b>그만하기</b>로 멈춰요</div></li>
           </ol>
         </div></div></div>
       </div>
@@ -629,8 +675,8 @@
   const DAILY_CAP = 150;
   const FOOT_H = 0.26;        // 판정 발바닥 반폭 (관대한 판정)
   const PIT_Y = 0.10;
-  const HURDLE_H = { hurdle: 0.62, tall: 1.18 };
-  const W_SEC = { hurdle: 0.09, tall: 0.08, m_small: 0.26, m_wide: 0.38, puddle: 0.24 };
+  const HURDLE_H = { hurdle: 0.62, tall: 1.18, hay: 0.58, log: 0.48 };
+  const W_SEC = { hurdle: 0.09, tall: 0.08, m_small: 0.26, m_wide: 0.38, puddle: 0.24, hay: 0.17, hay_wide: 0.25, log: 0.19 };
   const DOUBLE_GAP = 0.26;
   const SHOE_LOW = 1.55, SHOE_HIGH = 2.60, SHOE_R = 0.72, BODY_CY = 0.55;
   // 점프 물리 (단위: H = 말 키) — 네 단계 공통
@@ -655,6 +701,14 @@
     mWide:   { els: [{ kind: 'manhole', size: 'wide' }], span: 0, after: 0 },
     mWideL:  { els: [{ kind: 'manhole', size: 'wide' }], span: 0, after: 0, arc: 'low' },
     puddle:  { els: [{ kind: 'puddle' }], span: 0, after: 0 },
+    hay:     { els: [{ kind: 'hay' }], span: 0, after: 0 },
+    hayL:    { els: [{ kind: 'hay' }], span: 0, after: 0, arc: 'low' },
+    hayH:    { els: [{ kind: 'hay' }], span: 0, after: 0, arc: 'high' },
+    hayWide: { els: [{ kind: 'hay', size: 'wide' }], span: 0, after: 0 },
+    hayWideL:{ els: [{ kind: 'hay', size: 'wide' }], span: 0, after: 0, arc: 'low' },
+    log:     { els: [{ kind: 'log' }], span: 0, after: 0 },
+    logL:    { els: [{ kind: 'log' }], span: 0, after: 0, arc: 'low' },
+    logH:    { els: [{ kind: 'log' }], span: 0, after: 0, arc: 'high' },
     double:  { els: [{ kind: 'hurdle', double: 1 }, { kind: 'hurdle', double: 2, dt: DOUBLE_GAP }], span: DOUBLE_GAP, after: 1.2 },
     doubleH: { els: [{ kind: 'hurdle', double: 1 }, { kind: 'hurdle', double: 2, dt: DOUBLE_GAP }], span: DOUBLE_GAP, after: 1.2, arc: 'high' },
     m2:      { els: [{ kind: 'manhole', size: 'wide' }, { kind: 'manhole', size: 'small', dt: 1.3 }], span: 1.3, after: 1.05 },
@@ -668,20 +722,20 @@
     {
       key: 'beginner', name: '초급', icon: '🌱', pips: 1,
       tag: '약 78초 · 입문',
-      desc: '느긋한 페이스 · 넉넉한 간격',
-      pace: [11.5, 12.5, 13.5], viewMul: 0.92, seed: 101,
+      desc: '느긋한 페이스 · 다양한 장애물 · 넉넉한 간격',
+      pace: [11.5, 12.5, 13.5], viewMul: 0.92, seed: 108,
       gap: [3.05, 3.65], firstT: 4.2, endPad: 2.6, highArc: 0, bigEvery: 0, midShoeChance: 0.5,
-      bag: ['hurdleL', 'mSmallL', 'puddle', 'hurdle', 'mSmall', 'hurdleL', 'mSmall'],
+      bag: ['hurdleL', 'mSmallL', 'puddle', 'hayL', 'logL', 'hurdleL', 'mWideL', 'puddle', 'hayL', 'logL'],
       rivals: [],
       rewards: { m300: 5, m600: 10, fin: 25, combo: 5, shoe: 1, big: 2, rival: 0 },
     },
     {
       key: 'mid', name: '중급', icon: '⚡', pips: 2,
       tag: '약 61초 · 도전',
-      desc: '빨라진 페이스 · 넓은 맨홀 · 라이벌',
-      pace: [14.2, 16.2, 18.2], viewMul: 1.0, seed: 202,
+      desc: '빨라진 페이스 · 갖가지 조합 · 라이벌',
+      pace: [14.2, 16.2, 18.2], viewMul: 1.0, seed: 213,
       gap: [2.3, 2.8], firstT: 3.7, endPad: 2.5, highArc: 0.3, bigEvery: 0, midShoeChance: 0.35,
-      bag: ['hurdleL', 'mWideL', 'hurdle', 'mSmallH', 'puddle', 'tallH', 'mWide', 'hurdleH', 'mSmallL', 'tall'],
+      bag: ['hurdleL', 'tallH', 'mSmallL', 'mWideL', 'puddle', 'hayL', 'logL', 'mSmallH', 'mWide', 'hayH', 'logH', 'puddle', 'hm', 'double', 'tall'],
       rivals: [{ t: 0.30, v: 1.8 }, { t: 0.70, v: 2.2 }],
       rewards: { m300: 8, m600: 14, fin: 40, combo: 8, shoe: 2, big: 3, rival: 2 },
     },
@@ -777,6 +831,8 @@
         if (el.kind === 'hurdle') ob = pushObs('hurdle', et, W_SEC.hurdle, { h: HURDLE_H.hurdle, double: el.double || 0 });
         else if (el.kind === 'tall') ob = pushObs('tall', et, W_SEC.tall, { h: HURDLE_H.tall });
         else if (el.kind === 'manhole') ob = pushObs('manhole', et, el.size === 'wide' ? W_SEC.m_wide : W_SEC.m_small, { size: el.size });
+        else if (el.kind === 'hay') ob = pushObs('hay', et, el.size === 'wide' ? W_SEC.hay_wide : W_SEC.hay, { h: HURDLE_H.hay, size: el.size || 'small' });
+        else if (el.kind === 'log') ob = pushObs('log', et, W_SEC.log, { h: HURDLE_H.log });
         else ob = pushObs('puddle', et, W_SEC.puddle);
         made.push(ob);
       });
@@ -1461,7 +1517,7 @@
       if (ob.d0 > dist + fm + 0.5) break;
       if (dist - fm > ob.d1) { ob.resolved = true; onObstaclePassed(ob); continue; }
       if (state.invincible > 0 || state.falling) continue;
-      if (ob.kind === 'hurdle' || ob.kind === 'tall') {
+      if (ob.kind === 'hurdle' || ob.kind === 'tall' || ob.kind === 'hay' || ob.kind === 'log') {
         if (state.y < ob.h) { hitHurdle(ob); if (state.mode !== 'running') break; }
       } else if (ob.kind === 'manhole') {
         if (state.y <= PIT_Y) { fallInPit(ob); if (state.mode !== 'running') break; }
@@ -1571,6 +1627,47 @@
     }
   }
 
+  /* ===== 완주 → 다음 단계 자동 출발 (3초 카운트다운 · 2026-12-28) ===== */
+  const AUTO_ADVANCE_MS = 3000;
+  let autoGo = null, autoStartFlash = false;
+  const resAutoEl = $('#resAuto'), resAutoSecEl = $('#resAutoSec'), resAutoLvEl = $('#resAutoLv'), resAutoBarEl = $('#resAutoBar');
+  const nextBtnEl = $('#nextBtn'), resultCardEl = $('.result-card');
+  function clearAutoAdvance() {
+    if (autoGo) { clearInterval(autoGo.timer); autoGo = null; }
+    if (resAutoBarEl) resAutoBarEl.style.transform = 'scaleX(1)';
+  }
+  function nextLevelOfCurrent() {
+    const idx = LEVELS.indexOf(LV);
+    return idx >= 0 && idx < LEVELS.length - 1 ? LEVELS[idx + 1] : null;
+  }
+  function advanceToNext() {
+    if (state.mode !== 'result') return;
+    const nx = nextLevelOfCurrent();
+    if (!nx) return;
+    clearAutoAdvance();
+    autoStartFlash = true;
+    Sound.play('click');
+    selectLevel(nx.def.key, true);
+  }
+  function startAutoAdvance() {
+    clearAutoAdvance();
+    const nx = nextLevelOfCurrent();
+    if (!nx || state.mode !== 'result' || state.reason !== 'finish') return;
+    resAutoLvEl.textContent = nx.def.icon + ' ' + nx.def.name;
+    resAutoSecEl.textContent = Math.ceil(AUTO_ADVANCE_MS / 1000) + '초';
+    resAutoBarEl.style.transform = 'scaleX(1)';
+    const endAt = performance.now() + AUTO_ADVANCE_MS;
+    autoGo = { nextKey: nx.def.key, endAt: endAt, timer: 0 };
+    autoGo.timer = setInterval(() => {
+      if (!autoGo) return;
+      const left = Math.max(0, autoGo.endAt - performance.now());
+      resAutoBarEl.style.transform = 'scaleX(' + (left / AUTO_ADVANCE_MS).toFixed(3) + ')';
+      const secTxt = Math.ceil(left / 1000) + '초';
+      if (resAutoSecEl.textContent !== secTxt) resAutoSecEl.textContent = secTxt;
+      if (left <= 0) advanceToNext();
+    }, 90);
+  }
+
   function openResult() {
     state.mode = 'result';
     const earned = state.pts;
@@ -1588,6 +1685,22 @@
     $('#resSub').innerHTML = finished
       ? lvIco + ' <b>' + lvName + '</b> 코스 1,000m를 모두 달렸어요! <b>완주 보너스 +' + rw.fin + 'P</b>까지 받았어요.'
       : lvIco + ' <b>' + lvName + '</b> 코스 <b>' + Math.min(1000, Math.floor(state.dist)) + 'm</b> 지점까지 달렸어요. 하트를 다 써도 <b>모은 포인트는 그대로!</b>';
+    /* 완주 → 다음 단계 자동 출발 준비 (초급→중급→고급→프로 / 프로 완주는 최종 정복) */
+    const nextLv = finished ? nextLevelOfCurrent() : null;
+    const againEl = $('#againBtn');
+    resultCardEl.classList.toggle('auto-on', !!nextLv);
+    resAutoEl.hidden = !nextLv;
+    againEl.classList.toggle('small', !!nextLv);
+    if (finished && !nextLv) {
+      badge.textContent = '👑 4단계 정복!';
+      $('#resTitle').textContent = '🏆 프로 완주! 전 단계 정복!';
+      $('#resSub').innerHTML = '👑 <b>프로</b> 코스까지 1,000m 완주! 초급·중급·고급·프로 <b>4단계를 모두 정복했어요!</b> 완주 보너스 <b>+' + rw.fin + 'P</b>까지 받았어요.';
+      againEl.textContent = '🔄 다시 도전';
+    } else if (nextLv) {
+      againEl.textContent = '↺ 이 단계 다시';
+    } else {
+      againEl.textContent = '🔄 다시 달리기!';
+    }
     $('#resTotal').textContent = '+' + earned + 'P';
     const rows = [];
     if (state.ptsMs > 0) {
@@ -1607,7 +1720,8 @@
     $('#resDaily').innerHTML = daily;
     renderResultLevels(finished);
     resultOverlay.hidden = false;
-    setTimeout(() => { try { $('#againBtn').focus({ preventScroll: true }); } catch (e) {} }, 80);
+    if (nextLv) startAutoAdvance(); else clearAutoAdvance();
+    setTimeout(() => { try { (nextLv ? nextBtnEl : againEl).focus({ preventScroll: true }); } catch (e) {} }, 80);
     updateHud();
   }
 
@@ -1636,6 +1750,7 @@
   }
   function startRun() {
     if (state.mode === 'running' || state.mode === 'ending') return;
+    clearAutoAdvance();
     if (state.mode === 'ready' && SPR.loaded < SPR.total) {
       /* 스프라이트 사전 로드가 끝나기 전 클릭해도 깜빡임 없이 바로 시작되도록 잠깐 기다린다 */
       if (!startRun._waiting) {
@@ -1661,7 +1776,8 @@
     Sound.unlock();
     Sound.play('start');
     Sound.musicStart();
-    showPop('출발! 🏇', 'gold', M.W / 2, M.H * 0.30, 1.1);
+    showPop(autoStartFlash ? (LV.def.icon + ' ' + LV.def.name + ' 출발! 🏇') : '출발! 🏇', 'gold', M.W / 2, M.H * 0.30, 1.1);
+    autoStartFlash = false;
   }
 
   function airTilt() {
@@ -1803,6 +1919,8 @@
         pitRimA: '#F5BE0B', pitRimB: '#0A0B0F', pitEdge: '#FFE08A',
         cone: '#F97316', coneStripe: '#FFFFFF',
         puddleA: '#6FD0FF', puddleB: '#1E6BC4', puddleEdge: '#BDEBFF', puddleHi: 'rgba(255,255,255,.85)',
+        hayA: '#E8B94A', hayB: '#B8862B', hayHi: '#FFE08A', hayTwine: '#C9432F',
+        logA: '#7A4E2E', logB: '#4E2E18', logHi: '#A8703F', logRing: '#E0B077', logLeaf: '#4F9159',
         hurdlePost: '#DCE4F0', tallPost: '#E8B84A', railA: '#E23A44', railB: '#FFF8EC',
         objShadow: 'rgba(0,0,0,.42)', outline: '#0A0D13',
         hintBg: '#2A2213', hintBorder: '#E0A84E', hintInk: '#FFD98A',
@@ -1832,6 +1950,8 @@
       pitRimA: '#F5BE0B', pitRimB: '#1C1D21', pitEdge: '#FFE08A',
       cone: '#F97316', coneStripe: '#FFFFFF',
       puddleA: '#9FE0FF', puddleB: '#2E86D8', puddleEdge: '#E8F7FF', puddleHi: 'rgba(255,255,255,.92)',
+      hayA: '#F5C542', hayB: '#D19A1E', hayHi: '#FFEAA0', hayTwine: '#C9432F',
+      logA: '#9A6A3E', logB: '#6E4524', logHi: '#C08C55', logRing: '#F0C894', logLeaf: '#4E8C5A',
       hurdlePost: '#7A5220', tallPost: '#D9941A', railA: '#DC3540', railB: '#FFFDF7',
       objShadow: 'rgba(30,50,25,.28)', outline: '#3A1F12',
       hintBg: '#FFF4D6', hintBorder: '#C88A1A', hintInk: '#7A4307',
@@ -2274,8 +2394,82 @@
     }
   }
 
+  function drawHay(ob) {
+    const u = M.u, hh = M.horseH;
+    const x0 = sx(ob.d0), x1 = sx(ob.d1);
+    if (x1 < -90 || x0 > M.W + 90) return;
+    const gy = M.groundY, h = ob.h * hh;
+    const pad = 0.09 * hh;
+    const w = Math.max(x1 - x0 + pad * 2, 16 * u);
+    const cx = (x0 + x1) / 2, left = cx - w / 2, top = gy - h;
+    g.fillStyle = PAL.objShadow; g.beginPath(); g.ellipse(cx, gy + 3 * u, w * 0.62, 5 * u, 0, 0, TAU); g.fill();
+    // 건초 더미 (둥근 베일)
+    g.fillStyle = PAL.hayB; rr(g, left, top, w, h, h * 0.34); g.fill();
+    g.fillStyle = PAL.hayA; rr(g, left + 2 * u, top + 2 * u, w - 4 * u, h - 5 * u, h * 0.30); g.fill();
+    g.save(); rr(g, left + 2 * u, top + 2 * u, w - 4 * u, h - 5 * u, h * 0.30); g.clip();
+    // 짚 결
+    g.strokeStyle = PAL.hayB; g.lineWidth = 1.7 * u; g.lineCap = 'round';
+    for (let i = 0; i < 5; i++) {
+      const xx = left + w * (0.14 + i * 0.18);
+      g.beginPath(); g.moveTo(xx, top + h * 0.96); g.lineTo(xx + 5 * u, top + h * 0.16); g.stroke();
+    }
+    g.strokeStyle = PAL.hayHi; g.lineWidth = 1.3 * u;
+    for (let i = 0; i < 4; i++) {
+      const xx = left + w * (0.24 + i * 0.18);
+      g.beginPath(); g.moveTo(xx, top + h * 0.9); g.lineTo(xx + 4 * u, top + h * 0.22); g.stroke();
+    }
+    g.fillStyle = PAL.hayHi; g.globalAlpha = 0.55; rr(g, left + w * 0.12, top + h * 0.10, w * 0.76, h * 0.15, h * 0.075); g.fill(); g.globalAlpha = 1;
+    g.restore();
+    // 묶는 끈
+    g.strokeStyle = PAL.hayTwine; g.lineWidth = 2.4 * u;
+    g.beginPath(); g.moveTo(cx - w * 0.26, top + 1.5 * u); g.lineTo(cx - w * 0.26, gy - 1.5 * u); g.moveTo(cx + w * 0.26, top + 1.5 * u); g.lineTo(cx + w * 0.26, gy - 1.5 * u); g.stroke();
+    // 외곽선
+    g.strokeStyle = PAL.outline; g.lineWidth = 1.8 * u; rr(g, left, top, w, h, h * 0.34); g.stroke();
+    // 위로 삐져나온 짚
+    g.strokeStyle = PAL.hayA; g.lineWidth = 1.6 * u; g.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      const xx = left + w * (0.2 + i * 0.2), dir = i % 2 ? 1 : -1;
+      g.beginPath(); g.moveTo(xx, top + 2 * u); g.lineTo(xx + dir * 4 * u, top - 4 * u); g.stroke();
+    }
+  }
+
+  function drawLog(ob) {
+    const u = M.u, hh = M.horseH;
+    const x0 = sx(ob.d0), x1 = sx(ob.d1);
+    if (x1 < -90 || x0 > M.W + 90) return;
+    const gy = M.groundY, h = ob.h * hh;
+    const pad = 0.1 * hh;
+    const w = Math.max(x1 - x0 + pad * 2, 18 * u);
+    const cx = (x0 + x1) / 2, left = cx - w / 2, top = gy - h;
+    const rad = h * 0.44, bodyY = top + h * 0.10, bodyH = h * 0.90;
+    g.fillStyle = PAL.objShadow; g.beginPath(); g.ellipse(cx, gy + 3 * u, w * 0.60, 5 * u, 0, 0, TAU); g.fill();
+    // 통나무 몸통
+    g.fillStyle = PAL.logB; rr(g, left, bodyY, w, bodyH, rad); g.fill();
+    g.fillStyle = PAL.logA; rr(g, left + 2 * u, bodyY + 2 * u, w - 4 * u, bodyH - 4 * u, rad * 0.9); g.fill();
+    g.save(); rr(g, left + 2 * u, bodyY + 2 * u, w - 4 * u, bodyH - 4 * u, rad * 0.9); g.clip();
+    // 나뭇결
+    g.strokeStyle = PAL.logB; g.lineWidth = 1.6 * u; g.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const yy = bodyY + bodyH * (0.30 + i * 0.21);
+      g.beginPath(); g.moveTo(left + w * 0.16, yy); g.quadraticCurveTo(cx, yy + (i % 2 ? 3 : -3) * u, left + w * 0.82, yy); g.stroke();
+    }
+    g.fillStyle = PAL.logHi; g.globalAlpha = 0.6; rr(g, left + w * 0.10, bodyY + bodyH * 0.14, w * 0.80, bodyH * 0.13, 3 * u); g.fill(); g.globalAlpha = 1;
+    g.restore();
+    // 잘린 단면 (나이테)
+    const ex = left + w - rad * 0.58, ey = bodyY + bodyH * 0.50;
+    g.fillStyle = PAL.logRing; g.beginPath(); g.ellipse(ex, ey, rad * 0.52, bodyH * 0.44, 0, 0, TAU); g.fill();
+    g.strokeStyle = PAL.logB; g.lineWidth = 1.5 * u; g.beginPath(); g.ellipse(ex, ey, rad * 0.30, bodyH * 0.26, 0, 0, TAU); g.stroke();
+    g.beginPath(); g.ellipse(ex, ey, rad * 0.13, bodyH * 0.11, 0, 0, TAU); g.stroke();
+    // 외곽선
+    g.strokeStyle = PAL.outline; g.lineWidth = 1.8 * u; rr(g, left, bodyY, w, bodyH, rad); g.stroke();
+    // 이끼 잎 두 장
+    g.fillStyle = PAL.logLeaf;
+    g.beginPath(); g.ellipse(cx - w * 0.14, top + h * 0.10, 6 * u, 3 * u, -0.5, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(cx + w * 0.10, top + h * 0.08, 6 * u, 3 * u, 0.45, 0, TAU); g.fill();
+  }
+
   function drawObstacles() {
-    // 평평한 것 (물웅덩이 · 맨홀) 먼저, 세로 장애물(허들) 나중
+    // 평평한 것 (물웅덩이 · 맨홀) 먼저, 세로 장애물(허들 · 건초 · 통나무) 나중
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 0; i < course.obstacles.length; i++) {
         const ob = course.obstacles[i];
@@ -2283,6 +2477,8 @@
         if (x1 < -120 || x0 > M.W + 120) continue;
         if (pass === 0) { if (ob.kind === 'puddle') drawPuddle(ob); else if (ob.kind === 'manhole') drawPit(ob); }
         else if (ob.kind === 'hurdle' || ob.kind === 'tall') drawHurdle(ob);
+        else if (ob.kind === 'hay') drawHay(ob);
+        else if (ob.kind === 'log') drawLog(ob);
       }
     }
   }
@@ -2697,6 +2893,7 @@
   }
   function selectLevel(key, restart) {
     if (!LEVEL_MAP[key]) return;
+    clearAutoAdvance();
     const changed = LV.def.key !== key;
     LV = LEVEL_MAP[key]; course = LV.course;
     computeMetrics();
@@ -2776,11 +2973,13 @@
     if (state.mode === 'ready' || state.mode === 'result') { e.preventDefault(); startRun(); }
   });
   $('#startBtn').addEventListener('click', (e) => { e.stopPropagation(); startRun(); });
-  $('#againBtn').addEventListener('click', (e) => { e.stopPropagation(); Sound.play('click'); startRun(); });
+  $('#againBtn').addEventListener('click', (e) => { e.stopPropagation(); clearAutoAdvance(); Sound.play('click'); startRun(); });
+  nextBtnEl.addEventListener('click', (e) => { e.stopPropagation(); advanceToNext(); });
   resultOverlay.addEventListener('pointerdown', (e) => { if (e.target === resultOverlay) e.stopPropagation(); });
 
   /* 허브(iframe) 안에서는 ← 레드겜 목록 · 그만하기 → 허브로 복귀 (postMessage) */
   function leaveToHub() {
+    clearAutoAdvance();
     try { Sound.stopMusic(0.05); } catch (e) {}
     try { window.parent.postMessage({ source: 'redgame-mario', type: 'rg-back' }, '*'); } catch (e) {}
     /* 허브로 복귀 + 다음 입장 때 새 판이 준비되도록 게임 화면 초기화 */
@@ -2792,6 +2991,7 @@
   });
   const quitBtnEl = document.getElementById('quitBtn');
   if (quitBtnEl) quitBtnEl.addEventListener('click', (ev) => {
+    clearAutoAdvance();
     if (IS_EMBED) { ev.preventDefault(); leaveToHub(); }
   });
   window.addEventListener('message', (ev) => {
@@ -2805,12 +3005,17 @@
       if (e.repeat) { e.preventDefault(); return; }
       const ae = document.activeElement;
       if (ae && ae.tagName === 'A') return;
+      if (state.mode === 'result' && ae && ae.tagName === 'BUTTON') return;   /* 결과 화면 버튼은 기본 클릭에 맡김 */
       e.preventDefault();
       if (state.mode === 'running') pressJump();
       else if (state.mode === 'ready') startRun();
     } else if (e.code === 'Enter') {
       if (state.mode === 'ready') startRun();
-      else if (state.mode === 'result' && document.activeElement !== $('#againBtn') && document.activeElement !== $('#quitBtn')) startRun();
+      else if (state.mode === 'result') {
+        const ae = document.activeElement;
+        if (ae && (ae.tagName === 'BUTTON' || ae.tagName === 'A')) return;   /* 버튼·링크는 기본 클릭(Enter)에 맡김 */
+        if (autoGo) advanceToNext(); else startRun();
+      }
     } else if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3' || e.code === 'Digit4') {
       if (state.mode === 'ready' || state.mode === 'result') {
         const idx = +e.code.slice(-1) - 1;
@@ -2885,6 +3090,7 @@
         msIdx: state.msIdx, phase: state.phase, reason: state.reason, finishBroken: state.finishBroken, paused: state.paused,
         timeScale: state.timeScale, autoOn: autoOn, soundOn: soundOn, theme: theme, particles: particles.length,
         level: LV.def.key, levelName: LV.def.name, djT: state.djT, stretch: state.stretch, camPop: state.camPop, ghosts: ghosts.length,
+        autoLeft: autoGo ? Math.max(0, autoGo.endAt - performance.now()) / 1000 : 0, autoNext: autoGo ? autoGo.nextKey : '',
       };
     },
     getLevel() {
@@ -2903,6 +3109,8 @@
         manholes: l.course.obstacles.filter((o) => o.kind === 'manhole').length,
         wides: l.course.obstacles.filter((o) => o.kind === 'manhole' && o.size === 'wide').length,
         puddles: l.course.obstacles.filter((o) => o.kind === 'puddle').length,
+        hays: l.course.obstacles.filter((o) => o.kind === 'hay').length,
+        logs: l.course.obstacles.filter((o) => o.kind === 'log').length,
         rivals: l.course.rivals.length, shoes: l.course.shoes.length, bigShoes: l.course.shoes.filter((s) => s.big).length,
         rewards: Object.assign({}, l.def.rewards),
       }));
