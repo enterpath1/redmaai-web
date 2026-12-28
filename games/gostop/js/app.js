@@ -221,6 +221,33 @@
   function renderFloor() {
     const ids = sortCards(state.floor);
     $('floor').innerHTML = ids.map(id => `<div class="card" data-floor="${id}" aria-label="${D.byId[id].name}">${cardInner(id)}</div>`).join('');
+    fitFloor();
+  }
+  /* 바닥 패가 2줄 이상으로 늘어나도 #turnHint 위 · 상대 구역 아래에 온전히 들어오도록 카드 폭을 자동 축소 */
+  function fitFloor() {
+    const floor = $('floor');
+    if (!floor) return;
+    floor.style.removeProperty('--floor-w');
+    const n = floor.children.length;
+    if (!n) return;
+    const cs = getComputedStyle(floor);
+    const base = parseFloat(cs.getPropertyValue('--floor-w')) || 78;
+    const gap = parseFloat(cs.columnGap) || 8;
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const availH = floor.clientHeight - padY;
+    const availW = floor.clientWidth - padX;
+    if (availH <= 0 || availW <= 0) return;
+    let w = base;
+    for (let guard = 0; guard < 30; guard++) {
+      const perRow = Math.max(1, Math.floor((availW + gap) / (w + gap)));
+      const rows = Math.ceil(n / perRow);
+      const h = w * 1.5;
+      if (rows * h + (rows - 1) * gap <= availH + 0.5) break;
+      w -= 2;
+      if (w <= 30) { w = 30; break; }
+    }
+    if (w < base) floor.style.setProperty('--floor-w', w + 'px');
   }
 
   function renderDeck() {
@@ -1277,7 +1304,15 @@
   });
 
   // ---------- 그만하기 / 작별 ----------
+  /* 나가기·그만하기 계열 버튼 — 이걸 첫 클릭하면 입장 나팔을 울리지 않고 즉시 취소한다 */
+  const QUIT_CANCEL_SEL = '#btnQuit, #btnBackHub, #btnQuitConfirm, #btnQuitCancel, #ovQuit, #btnLeaveRoom, #btnResultQuit';
+  function cancelEntryBugle() {
+    entryBuglePending = false;
+    entryBugleWaiting = false;
+    try { if (Snd.stopEntryBugle) Snd.stopEntryBugle(); } catch (e) { /* noop */ }
+  }
   function leaveToHub() {
+    cancelEntryBugle();
     exitFs();
     try { window.GostopGallop.stop(); } catch (e) {}
     try { window.parent.postMessage({ source: 'redgame-gostop', type: 'rg-back' }, '*'); } catch (e) {}
@@ -1285,6 +1320,7 @@
     setTimeout(() => { try { location.replace(location.pathname + location.search); } catch (e) { try { location.reload(); } catch (e2) {} } }, 60);
   }
   function openQuit() {
+    cancelEntryBugle();
     const p = loadPoints();
     if (mode === 'online' && online.active && !online.ended) {
       $('quitMsg').textContent = '대전에서 나가면 상대가 승리로 처리됩니다. 방을 나갈까요?';
@@ -1301,6 +1337,7 @@
   }
   $('btnQuitCancel').addEventListener('click', () => { closeOverlay('ovQuit'); Snd.play('click'); });
   $('btnQuitConfirm').addEventListener('click', () => {
+    cancelEntryBugle();
     exitFs();
     closeAllOverlays();
     window.GostopGallop.stop();
@@ -1352,6 +1389,7 @@
   });
   const backHub = $('btnBackHub');
   if (backHub) backHub.addEventListener('click', (ev) => {
+    cancelEntryBugle();
     exitFs();
     if (!IS_EMBED) return;                      /* 단독 페이지: ../../index.html#redgame 로 바로 이동 */
     ev.preventDefault();
@@ -1373,7 +1411,7 @@
     applySoundUI(); saveSettings();
     if (soundOn) Snd.play('click');
   });
-  $('btnQuit').addEventListener('click', () => { openQuit(); Snd.play('click'); });
+  $('btnQuit').addEventListener('click', () => { cancelEntryBugle(); openQuit(); Snd.play('click'); });
 
   function applyTheme() {
     document.body.dataset.theme = theme;
@@ -2293,7 +2331,8 @@
     get timing() { return TIMING; },
     get busy() { return !!animBusy; },
     setMode, openLobby, startQuickMatch,
-    resetDemo() { window.GostopGallop.stop(); const el = $('banner'); el.className = ''; el.innerHTML = ''; }
+    resetDemo() { window.GostopGallop.stop(); const el = $('banner'); el.className = ''; el.innerHTML = ''; },
+    fitFloor
   };
 
   // ---------- 부팅 ----------
@@ -2301,12 +2340,20 @@
   Snd.setEnabled(soundOn);
   applyTheme(); applySoundUI(); updateDiffUI();
   initOnlineUI(); syncModeUI();
-  const onFirstGesture = () => { Snd.unlock(); waitEntryBugleUnlock(); };
+  const onFirstGesture = (ev) => {
+    /* 입장 직후 그만하기·레드겜 목록·나가기 버튼을 바로 누르면 나팔을 울리지 않는다 */
+    const t = ev && ev.target;
+    if (t && t.closest && t.closest(QUIT_CANCEL_SEL)) { cancelEntryBugle(); return; }
+    Snd.unlock(); waitEntryBugleUnlock();
+  };
   document.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
   ['touchstart', 'mousedown', 'click', 'keydown'].forEach(ev =>
     document.addEventListener(ev, onFirstGesture, { capture: true, passive: true })
   );
-  window.addEventListener('resize', () => { if (window.GostopGallop) window.GostopGallop.resize(); });
+  /* 페이지 이탈·백그라운드 전환 시 재생 중인 입장 나팔 즉시 정지 */
+  window.addEventListener('pagehide', cancelEntryBugle);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelEntryBugle(); });
+  window.addEventListener('resize', () => { if (window.GostopGallop) window.GostopGallop.resize(); fitFloor(); });
   startRound();
   applyUrlParams();
 })();

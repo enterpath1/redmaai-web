@@ -26,6 +26,10 @@
   let entryAudioEl = null;
   let entryAudioBusy = false;
   let entryAudioPlays = 0;
+  /* WebAudio 버퍼로 재생 중인 입장 나팔 노드 — stopEntryBugle() 이 즉시 끊을 수 있게 보관 */
+  let entrySrc = null;
+  let entrySrcGain = null;
+  let entryStops = 0;
   function playEntryBugleImmediate() {
     if (!enabled) return Promise.resolve(false);
     if (entryAudioBusy) return Promise.resolve(false);
@@ -44,8 +48,26 @@
     } catch (e) { entryAudioBusy = false; return Promise.resolve(false); }
   }
   function stopEntryAudio() {
-    try { if (entryAudioEl) { entryAudioEl.pause(); entryAudioEl.currentTime = 0; } } catch (e) { /* noop */ }
+    let wasPlaying = false;
+    try {
+      if (entryAudioEl && !entryAudioEl.paused) { wasPlaying = true; entryAudioEl.pause(); }
+      if (entryAudioEl) entryAudioEl.currentTime = 0;
+    } catch (e) { /* noop */ }
     entryAudioBusy = false;
+    return wasPlaying;
+  }
+  /* 입장 나팔 완전 정지 — HTMLAudio 재생분 + WebAudio 버퍼 노드 모두 즉시 끊는다 (그만하기·화면 이탈 시) */
+  function stopEntryBugle() {
+    if (stopEntryAudio()) entryStops++;
+    const s = entrySrc, g = entrySrcGain;
+    entrySrc = null; entrySrcGain = null;
+    if (s) {
+      try { s.onended = null; } catch (e) { /* noop */ }
+      try { s.stop(0); } catch (e) { /* noop */ }
+      try { s.disconnect(); } catch (e) { /* noop */ }
+      entryStops++;
+    }
+    if (g) { try { g.disconnect(); } catch (e) { /* noop */ } }
   }
 
   function ensure() {
@@ -136,6 +158,14 @@
       const g = ctx.createGain();
       g.gain.value = gain == null ? 0.92 : gain;
       src.connect(g); g.connect(master);
+      if (key === 'entryBugle') {
+        /* 이전에 남아 있던 입장 나팔 노드는 먼저 끊고 새 노드를 추적한다 */
+        const old = entrySrc, oldG = entrySrcGain;
+        if (old) { try { old.onended = null; old.stop(0); old.disconnect(); } catch (e) { /* noop */ } }
+        if (oldG) { try { oldG.disconnect(); } catch (e) { /* noop */ } }
+        entrySrc = src; entrySrcGain = g;
+        src.onended = () => { if (entrySrc === src) { entrySrc = null; entrySrcGain = null; } };
+      }
       src.start(0);
       horsePlays[key] = (horsePlays[key] || 0) + 1;
       return true;
@@ -352,14 +382,20 @@
     playEntryBugle() { return playHorse('entryBugle', 0.95, 1); },
     /* 입장 나팔 HTMLAudioElement 즉시 재생 시도 — Promise<boolean> */
     playEntryBugleImmediate,
+    /* 입장 나팔 정지 — 그만하기·복귀·화면 이탈 시 즉시 끊는다 */
+    stopEntryBugle,
     entryAudioBusy() { return entryAudioBusy; },
+    entryBuglePlaying() {
+      const a = !!(entryAudioEl && !entryAudioEl.paused && !entryAudioEl.ended);
+      return a || !!entrySrc;
+    },
     horseState() {
       const o = {};
       Object.keys(HORSE_FILES).forEach(k => { o[k] = !!horseBuf[k]; });
-      return { loaded: o, failed: Object.keys(horseFailed), plays: Object.assign({}, horsePlays), audioPlays: entryAudioPlays };
+      return { loaded: o, failed: Object.keys(horseFailed), plays: Object.assign({}, horsePlays), audioPlays: entryAudioPlays, stops: entryStops };
     },
     preloadHorse() { loadHorseBuffers(); },
-    setEnabled(v) { enabled = !!v; if (!enabled) stopEntryAudio(); },
+    setEnabled(v) { enabled = !!v; if (!enabled) stopEntryBugle(); },
     isEnabled() { return enabled; }
   };
 })(typeof window !== 'undefined' ? window : this);
