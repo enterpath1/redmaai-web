@@ -45,6 +45,11 @@
   let scoredResult = null;
   let aiLock = false;
   let pendingDiffStart = false;
+  /* 입장 나팔(경마장 Call to the Post) — 입장 · 새 판 시작 때 1회.
+     브라우저 자동재생 제한으로 아직 AudioContext가 잠겨 있으면 entryBuglePending에 걸어 두고
+     첫 클릭/터치(unlock) 순간 버퍼 로딩을 기다렸다가 딱 1회 재생한다. */
+  let entryBuglePending = false;
+  let entryBugleWaiting = false;
 
   // ---------- localStorage ----------
   function todayStr() {
@@ -1056,12 +1061,17 @@
     $('diffPick').innerHTML = ['초급', '중급', '고급', '프로'].map(d =>
       `<button type="button" class="diff-card ${d === difficulty ? 'on' : ''}" data-d="${d}"><b>${d}</b><span>승리 +${DIFF_BASE[d]}P</span></button>`).join('');
     $('diffDesc').textContent = DIFF_DESC[difficulty];
+    /* 한 번 클릭/탭 = 바로 선택·적용·닫기 (결과 화면에서 열렸으면 그 난이도로 새 판 시작) */
     $('diffPick').querySelectorAll('.diff-card').forEach(b => {
       b.addEventListener('click', () => {
-        setDifficulty(b.dataset.d);
-        $('diffPick').querySelectorAll('.diff-card').forEach(x => x.classList.toggle('on', x.dataset.d === difficulty));
-        $('diffDesc').textContent = DIFF_DESC[difficulty];
+        const d = b.dataset.d;
+        setDifficulty(d);
         Snd.play('click');
+        closeOverlay('ovDiff');
+        const startNow = pendingDiffStart;
+        pendingDiffStart = false;
+        if (startNow && state) { closeOverlay('ovResult'); startRound(); }
+        toast('난이도 ' + difficulty + ' · 승리 +' + DIFF_BASE[difficulty] + 'P');
       });
     });
     openOverlay('ovDiff');
@@ -1069,13 +1079,6 @@
   $('btnDiffCancel').addEventListener('click', () => {
     closeOverlay('ovDiff');
     if (pendingDiffStart && state) { openOverlay('ovResult'); }
-    pendingDiffStart = false;
-  });
-  // 난이도 카드 더블클릭/확정: 카드 클릭은 선택, 아래 확인 버튼 역할을 위해 diff 카드 재클릭 시 시작
-  $('diffPick').addEventListener('dblclick', e => {
-    const b = e.target.closest('.diff-card'); if (!b) return;
-    closeOverlay('ovDiff');
-    if (pendingDiffStart) { closeOverlay('ovResult'); startRound(); }
     pendingDiffStart = false;
   });
 
@@ -1223,6 +1226,7 @@
   $('btnSound').addEventListener('click', () => {
     soundOn = !soundOn;
     Snd.setEnabled(soundOn);
+    if (!soundOn) entryBuglePending = false;   /* 소리 OFF — 대기 중인 입장 나팔도 취소 */
     applySoundUI(); saveSettings();
     if (soundOn) Snd.play('click');
   });
@@ -1256,7 +1260,35 @@
     state = E.newGame({ starter: meta.starter, difficulty, seed, nagariCarry: meta.nagariCarry });
     renderAll();
     Snd.play('flip');
+    playEntryBugleOnce();
     drive();
+  }
+
+  // ---------- 입장 나팔 ----------
+  function playEntryBugleOnce() {
+    if (!soundOn) { entryBuglePending = false; return; }
+    if (Snd.isUnlocked() && Snd.horseState().loaded.entryBugle && Snd.playEntryBugle()) { entryBuglePending = false; return; }
+    entryBuglePending = true;
+    waitEntryBugleUnlock();
+  }
+  function waitEntryBugleUnlock() {
+    if (!entryBuglePending || entryBugleWaiting) return;
+    if (!soundOn) { entryBuglePending = false; return; }
+    if (!Snd.isUnlocked()) return;   /* 아직 잠김 — 첫 클릭/터치에서 다시 불린다 */
+    entryBugleWaiting = true;
+    let tries = 0;
+    (function tick() {
+      tries++;
+      if (!entryBuglePending) { entryBugleWaiting = false; return; }
+      if (!soundOn) { entryBuglePending = false; entryBugleWaiting = false; return; }
+      if (Snd.horseState().loaded.entryBugle) {
+        if (Snd.playEntryBugle()) entryBuglePending = false;
+        entryBugleWaiting = false;
+        return;
+      }
+      if (tries > 100) { entryBugleWaiting = false; entryBuglePending = false; return; }   /* 로딩 실패 → 조용히 포기 */
+      setTimeout(tick, 40);
+    })();
   }
 
   // ---------- 내부 검증/연출 트리거 ----------
@@ -1266,6 +1298,7 @@
     startRound, setDifficulty, playGoSpectacle, render: renderAll,
     get meta() { return meta; },
     get points() { return loadPoints(); },
+    get entryBuglePending() { return entryBuglePending; },
     awardPoints,
     resetDemo() { window.GostopGallop.stop(); const el = $('banner'); el.className = ''; el.innerHTML = ''; }
   };
@@ -1274,9 +1307,10 @@
   loadSettings();
   Snd.setEnabled(soundOn);
   applyTheme(); applySoundUI(); updateDiffUI();
-  document.addEventListener('pointerdown', () => Snd.unlock(), { capture: true, passive: true });
+  const onFirstGesture = () => { Snd.unlock(); waitEntryBugleUnlock(); };
+  document.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
   ['touchstart', 'mousedown', 'click', 'keydown'].forEach(ev =>
-    document.addEventListener(ev, () => Snd.unlock(), { capture: true, passive: true })
+    document.addEventListener(ev, onFirstGesture, { capture: true, passive: true })
   );
   window.addEventListener('resize', () => { if (window.GostopGallop) window.GostopGallop.resize(); });
   startRound();

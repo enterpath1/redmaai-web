@@ -13,11 +13,12 @@
     goNeigh: 'assets/sfx/go-neigh.mp3',        /* GO! 1고~3고+ · 5광/고도리/홍단·청단·초단 */
     shortWhinny: 'assets/sfx/short-whinny.mp3', /* 싹쓸이 · 따닥 · 폭탄 */
     ppukSnort: 'assets/sfx/ppuk-snort.mp3',     /* 뻑! (playbackRate 0.85) */
-    stopWin: 'assets/sfx/stop-win.mp3'          /* 스톱! 승리 / 판 승리 */
+    stopWin: 'assets/sfx/stop-win.mp3',         /* 스톱! 승리 / 판 승리 */
+    entryBugle: 'assets/sfx/entry-bugle.mp3'    /* 입장 나팔 — 경마장 Call to the Post (CC0) */
   };
   const horseBuf = {};
   const horseFailed = {};
-  const horsePlays = { goNeigh: 0, shortWhinny: 0, ppukSnort: 0, stopWin: 0 };
+  const horsePlays = { goNeigh: 0, shortWhinny: 0, ppukSnort: 0, stopWin: 0, entryBugle: 0 };
   let horseLoading = false;
 
   function ensure() {
@@ -320,6 +321,8 @@
     playShortWhinny() { return playHorse('shortWhinny', 0.9, 1); },
     playPpukSnort() { return playHorse('ppukSnort', 0.95, 0.85); },
     playStopWin() { return playHorse('stopWin', 0.95, 1); },
+    /* 입장 나팔 훅 — 소리 OFF·미로딩이면 조용히 false */
+    playEntryBugle() { return playHorse('entryBugle', 0.95, 1); },
     horseState() {
       const o = {};
       Object.keys(HORSE_FILES).forEach(k => { o[k] = !!horseBuf[k]; });

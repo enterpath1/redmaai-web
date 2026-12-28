@@ -75,3 +75,4 @@ m12-dpi.svg      <- Hwatu December Kasu.svg  (https://upload.wikimedia.org/wikip
 - assets/sfx/short-whinny.mp3 <- archive.org 'Red Library: Animals Horses 1' — R12-55 Small Horse Whinnies.wav 1번째 (0.76–1.40초 구간) · CC0 (USC Cinema / Sunset Editorial Collection)
 - assets/sfx/ppuk-snort.mp3   <- archive.org 'Horse Sound Effects' — mixkit-hard-big-horse-snort-80.wav (0.25–1.00초 구간) · CC0 / 원본 Mixkit License(상업 무료)
 - assets/sfx/stop-win.mp3     <- 복싱벨(CC0 · freesound.org/people/Mateusz_Chenc/sounds/520998, 9.27–10.42초) + 말울음(CC0 · archive.org 'Horse Sound Effects' ANMLHors_Neighing horse 2 ID 0859, 0.19–1.86초) 합성
+- assets/sfx/entry-bugle.mp3  <- Suffolk Downs Call to the Post — freesound.org/people/jasoneweber/sounds/165932 (jasoneweber) · CC0 1.0 (입장 나팔 · 클라이맥스 3.2초 구간 01B)
