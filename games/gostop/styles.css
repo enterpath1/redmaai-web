@@ -739,16 +739,16 @@ body.mp-idle #table .seat, body.mp-idle #table .center { opacity: 0; pointer-eve
   #btnFs { width: 44px; min-height: 44px; padding: 0; }
 }
 
-/* ================= 펠트 워터마크: RA 로고 + '레드마 AI' (공통) ================= */
+/* ================= 펠트 워터마크: RA 로고 + 'REDMA AI' (공통) ================= */
 .felt-watermark .wm-inner {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: clamp(6px, 1.4vmin, 14px); transform: translateY(-8%);
+  gap: calc(var(--wm-w, 128px) * 0.10); transform: translateY(-8%);
   pointer-events: none; user-select: none;
 }
 .felt-watermark .wm-inner img { width: var(--wm-w, clamp(128px, 30vmin, 340px)); height: auto; }
 .felt-watermark .wm-text {
   font-family: 'Noto Serif KR', 'Noto Serif CJK KR', serif; font-weight: 900;
-  font-size: calc(var(--wm-w, 128px) * 0.095); letter-spacing: .34em; padding-left: .34em;
+  font-size: calc(var(--wm-w, 128px) * 0.125); letter-spacing: .34em; padding-left: .34em;
   color: var(--gold); opacity: .30; line-height: 1; white-space: nowrap;
   text-shadow: 0 1px 10px rgba(0,0,0,.35);
 }
@@ -899,7 +899,7 @@ body.is-scroll .floor { overflow-y: visible; }
   .hand { padding-top: 8px; }
 }
 
-/* 워터마크를 가운데(바닥) 구역 기준으로 — RA 로고 + 그 아래 '레드마 AI', 카드보다 뒤 */
+/* 워터마크를 가운데(바닥) 구역 기준으로 — RA 로고 + 그 아래 'REDMA AI', 카드보다 뒤 */
 .center { position: relative; }
 .center > .felt-watermark { border-radius: 14px; }
 .floor { position: relative; z-index: 1; }
