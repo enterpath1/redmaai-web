@@ -923,3 +923,20 @@ body.is-scroll .floor { overflow-y: visible; }
 .floor { position: relative; z-index: 1; }
 .turn-hint { position: relative; z-index: 1; }
 .deck-wrap { z-index: 2; }
+
+/* ---------------- AI 대전 초급·중급: 먹을 수 있는 손패 살짝 올림 + 은은한 금빛 포인트 ---------------- */
+.hand.has-match { padding-top: 14px; }
+@media (max-width: 620px) {
+  .hand.has-match { row-gap: 14px; }   /* 5×2 손패: 둘째 줄 올린 패가 윗줄 패와 겹치지 않게 */
+}
+.hand .card.can-match {
+  transform: translateY(-12px);
+  box-shadow: 0 0 0 2px #F59E0B, 0 0 0 3px rgba(252,211,77,.42), 0 0 16px 2px rgba(252,211,77,.42), 0 8px 16px rgba(0,0,0,.42);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.hand .card.can-match:hover { transform: translateY(-17px); }
+.hand .card.can-match:active { transform: translateY(-14px) scale(.95); }
+@media (prefers-reduced-motion: reduce) {
+  .hand .card.can-match { transition: none !important; }
+  .hand .card.can-match:hover, .hand .card.can-match:active { transform: translateY(-12px); }
+}

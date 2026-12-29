@@ -275,13 +275,30 @@
     });
   }
 
+  /* AI 대전 초급·중급 — 내 차례(선택 대기)에만 바닥 같은 월을 먹을 수 있는 손패를 살짝 올려 표시 */
+  const HINT_DIFFS = { '초급': true, '중급': true };
+  function handMatchMonths() {
+    if (mode !== 'ai') return null;                       /* 유저 대전(online) 제외 */
+    if (!HINT_DIFFS[difficulty]) return null;             /* 고급·프로 제외 */
+    if (!state || state.turn !== 'user' || state.phase !== 'user-turn') return null;
+    const months = new Set();
+    state.floor.forEach(id => { const c = D.byId[id]; if (c) months.add(c.month); });
+    return months.size ? months : null;
+  }
+
   function renderHand() {
     const locked = state.phase !== 'user-turn';
     const ids = sortCards(state.hands.user);
-    if (!ids.length) { $('myHand').innerHTML = '<div class="hand-empty">손에 남은 패가 없습니다</div>'; return; }
-    $('myHand').innerHTML = ids.map(id =>
-      `<button type="button" class="card ${locked ? 'locked' : ''}" data-card="${id}" aria-label="${D.byId[id].name} — 눌러서 내기"${locked ? ' disabled' : ''}>${cardInner(id)}</button>`
-    ).join('');
+    const matchMonths = ids.length ? handMatchMonths() : null;
+    const handEl = $('myHand');
+    if (!ids.length) { handEl.classList.remove('has-match'); handEl.innerHTML = '<div class="hand-empty">손에 남은 패가 없습니다</div>'; return; }
+    let anyMatch = false;
+    handEl.innerHTML = ids.map(id => {
+      const canMatch = !!(matchMonths && matchMonths.has(D.byId[id].month));
+      if (canMatch) anyMatch = true;
+      return `<button type="button" class="card ${locked ? 'locked' : ''}${canMatch ? ' can-match' : ''}" data-card="${id}" aria-label="${D.byId[id].name} — 눌러서 내기"${locked ? ' disabled' : ''}>${cardInner(id)}</button>`;
+    }).join('');
+    handEl.classList.toggle('has-match', anyMatch);
   }
 
   function renderActionBar() {
@@ -1196,7 +1213,10 @@
   function setDifficulty(d) {
     if (!DIFF_BASE[d]) return;
     difficulty = d;
-    if (state && state.phase !== 'gameover') state.difficulty = d;
+    if (state && state.phase !== 'gameover') {
+      state.difficulty = d;
+      if (state.phase === 'user-turn') renderHand();   /* 난이도 변경 즉시 먹을 패 힌트 갱신 */
+    }
     updateDiffUI(); saveSettings();
   }
   function openDiff(startAfter) {
