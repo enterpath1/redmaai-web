@@ -65,9 +65,9 @@
 
     // 피 / 쌍피
     if (m === 11) {
-      add(p2 + '-pi', m, 'pi', { short: '피' });
-      add(p2 + '-dpi-1', m, 'dpi', { short: '쌍피' });
-      add(p2 + '-dpi-2', m, 'dpi', { short: '쌍피' });
+      add(p2 + '-pi-1', m, 'pi', { short: '피' });
+      add(p2 + '-pi-2', m, 'pi', { short: '피' });
+      add(p2 + '-dpi', m, 'dpi', { short: '쌍피' });
     } else if (m === 12) {
       add(p2 + '-dpi', m, 'dpi', { short: '쌍피' });
     } else {

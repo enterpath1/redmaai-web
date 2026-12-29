@@ -1,6 +1,6 @@
 /* 레드마 고스톱 · 화투 패 아트
  * - 광(光) 5장 (1·3·8·11·12월): 레드마 고스톱 3D WebP (assets/cards/gwang-{월}.webp)
- * - 나머지 43장 (열끗 9 · 띠 10 · 피 21 · 쌍피 3): Wikimedia Commons Category:SVG Hwatu
+ * - 나머지 43장 (열끗 9 · 띠 10 · 피 22 · 쌍피 2): Wikimedia Commons Category:SVG Hwatu
  *   정통 한국식 화투 SVG 원본 (assets/cards/hwatu/{카드id}.svg) — CC BY-SA 4.0
  *   출처·라이선스: ATTRIBUTION.txt 참고
  */
