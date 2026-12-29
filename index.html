@@ -2289,6 +2289,74 @@ body::before{
   .acc-form{grid-template-columns:1fr}
   .acc-kpi-grid{grid-template-columns:1fr 1fr}
 }
+/* ===== 🛡️ ADMIN 보안관리 · 로그 기록 ===== */
+.log-bar-panel{padding:13px 15px;margin-bottom:12px}
+.log-filter{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.log-date-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.log-date{width:158px;padding:7px 9px;font-weight:800;font-variant-numeric:tabular-nums;color-scheme:dark}
+[data-theme="light"] .log-date{color-scheme:light}
+.log-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1 1 240px;justify-content:flex-end}
+.log-search{flex:1 1 170px;min-width:0;max-width:260px;padding:7px 10px}
+.log-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.log-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.35;background:rgba(148,163,184,.10);border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.log-chip b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--text)}
+.log-chip.is-on{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.36);color:#99F6E4}
+.log-chip.is-on b{color:#5EEAD4}
+.log-chip.is-done{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.34);color:#BFDBFE}
+.log-chip.is-done b{color:#93C5FD}
+.log-idle-panel{padding:11px 15px;margin-bottom:14px}
+.log-idle-row{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.log-idle-title{font-size:16px;font-weight:900;color:var(--text);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.log-idle-desc{font-size:14px;color:var(--muted);flex:1 1 200px;min-width:0}
+.log-idle-row .mini-select{padding:6px 26px 6px 10px;font-size:14.5px;font-weight:800}
+.log-table td{padding:9px 14px}
+.log-table .log-id{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-weight:900;font-size:15.5px}
+.log-table .log-time{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.01em}
+.log-table .log-time-sub{font-size:13px;color:var(--dim);font-weight:700;margin-left:5px}
+.log-table .log-dur{font-variant-numeric:tabular-nums;font-weight:700;color:var(--strong)}
+.log-table .log-empty{padding:36px 16px;text-align:center;color:var(--dim);font-size:15.5px;font-weight:700}
+.log-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:13.5px;font-weight:900;line-height:1.3;white-space:nowrap;border:1px solid transparent}
+.log-badge.is-on{background:rgba(45,212,191,.14);color:#5EEAD4;border-color:rgba(45,212,191,.38)}
+.log-badge.is-idle{background:rgba(245,158,11,.18);color:#FCD34D;border-color:rgba(245,158,11,.58);box-shadow:0 0 0 2px rgba(245,158,11,.08)}
+.log-badge.is-muted{background:rgba(148,163,184,.12);color:#94A3B8;border-color:rgba(148,163,184,.26)}
+.log-badge.is-logout{background:rgba(96,165,250,.12);color:#93C5FD;border-color:rgba(96,165,250,.32)}
+.log-device{display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:13.5px;font-weight:800;background:rgba(148,163,184,.10);border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.log-device.is-mobile{background:rgba(167,139,250,.13);border-color:rgba(167,139,250,.34);color:#C4B5FD}
+.log-device.is-pc{background:rgba(96,165,250,.10);border-color:rgba(96,165,250,.30);color:#BFDBFE}
+[data-theme="light"] .log-chip{background:#F1F5F9;border-color:rgba(15,23,42,.16);color:#475569}
+[data-theme="light"] .log-chip b{color:#0F172A}
+[data-theme="light"] .log-chip.is-on{background:#CCFBF1;border-color:rgba(13,148,136,.34);color:#0F766E}
+[data-theme="light"] .log-chip.is-on b{color:#0F766E}
+[data-theme="light"] .log-chip.is-done{background:#DBEAFE;border-color:rgba(37,99,235,.30);color:#1D4ED8}
+[data-theme="light"] .log-chip.is-done b{color:#1D4ED8}
+[data-theme="light"] .log-badge.is-on{background:#CCFBF1;color:#0F766E;border-color:rgba(13,148,136,.36)}
+[data-theme="light"] .log-badge.is-idle{background:#FEF3C7;color:#92400E;border-color:rgba(180,83,9,.50);box-shadow:none}
+[data-theme="light"] .log-badge.is-muted{background:#F1F5F9;color:#64748B;border-color:rgba(15,23,42,.16)}
+[data-theme="light"] .log-badge.is-logout{background:#DBEAFE;color:#1D4ED8;border-color:rgba(37,99,235,.26)}
+[data-theme="light"] .log-device{background:#F1F5F9;color:#475569;border-color:rgba(15,23,42,.16)}
+[data-theme="light"] .log-device.is-pc{background:#EFF6FF;color:#1D4ED8;border-color:rgba(37,99,235,.26)}
+[data-theme="light"] .log-device.is-mobile{background:#EDE9FE;color:#5B21B6;border-color:rgba(109,40,217,.26)}
+@media (max-width:640px){
+  .log-filter{align-items:stretch}
+  .log-date-group{width:100%}
+  .log-date{flex:1 1 130px}
+  .log-tools{flex:1 1 100%;justify-content:stretch}
+  .log-search{max-width:none;flex:1 1 auto}
+  .log-idle-desc{flex-basis:100%}
+}
+/* ===== ⏲️ 유휴 자동 로그아웃 경고 모달 (다크 톤) ===== */
+.race-modal .idle-card{width:min(92vw,420px);border-radius:20px;border:1px solid rgba(245,158,11,.55);background:radial-gradient(110% 70% at 0% 0%, rgba(245,158,11,.16), transparent 58%),linear-gradient(180deg,#172136 0%,#0B1120 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -3px 0 rgba(0,0,0,.45), 0 6px 0 #03060C, 0 26px 70px rgba(0,0,0,.72);color:#F3F6FB;overflow:hidden;animation:promoIn .24s ease-out}
+.idle-card-in{padding:24px 22px 20px;text-align:center}
+.idle-ico{width:52px;height:52px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:26px;background:rgba(245,158,11,.18);border:1.5px solid rgba(245,158,11,.55);box-shadow:0 0 0 6px rgba(245,158,11,.07)}
+.idle-title{margin:0;font-size:21px;font-weight:900;letter-spacing:-.01em;color:#FFF7E6}
+.idle-msg{margin:8px auto 0;font-size:16px;font-weight:700;line-height:1.55;color:#E2E8F0;word-break:keep-all}
+.idle-msg b{font-size:19px;font-weight:900;color:#FCD34D;font-variant-numeric:tabular-nums}
+.idle-bar{height:7px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden;margin:15px 0 17px;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.idle-bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#F5B942,#F97316);transition:width .45s linear}
+.idle-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.idle-actions .btn{flex:1 1 150px;justify-content:center;padding:11px 14px;font-size:15.5px;border-radius:11px;min-height:46px}
+.idle-actions .btn-dark{background:rgba(255,255,255,.08);color:#E2E8F0;border:1px solid rgba(148,163,184,.36)}
+.idle-actions .btn-dark:hover{background:rgba(255,255,255,.14)}
 /* ===== ADMIN ⑨ 레드마 AI 분석 (T-10 모드 · 로컬 미리보기) ===== */
 .ab-t10-bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:11px 15px;border-radius:12px;margin-bottom:14px;background:linear-gradient(135deg,rgba(225,29,72,.18),rgba(245,185,66,.10));border:1px solid rgba(245,185,66,.45);color:#FDE68A;font-size:15px;font-weight:800;line-height:1.5}
 [data-theme="light"] .ab-t10-bar{background:#FFF8E6;border-color:rgba(180,83,9,.4);color:#7C2D12}
@@ -8217,7 +8285,11 @@ body.sk-lock{overflow:hidden}
       <div class="ai-sub ai-sub-tree" id="custSubNav" role="group" aria-label="고객 관리 하위 메뉴" hidden>
         <button type="button" class="side-sub-btn" data-atab="10" onclick="switchAdminTab(10)">📡 고객 레이더</button>
         <button type="button" class="side-sub-btn" data-atab="7" onclick="switchAdminTab(7)">📘 사용 설명서</button>
-        <button type="button" class="side-sub-btn" data-atab="8" onclick="switchAdminTab(8)">🔑 아이디 개설하기</button>
+      </div>
+      <button class="side-btn" id="secTreeBtn" data-atab-group="sec" onclick="adminSecBtnClick()" aria-controls="secSubNav" aria-expanded="false"><span class="num">🛡️</span>보안관리<span class="ai-tree-chev" id="secTreeChev" aria-hidden="true">▸</span></button>
+      <div class="ai-sub ai-sub-tree" id="secSubNav" role="group" aria-label="보안관리 하위 메뉴" hidden>
+        <button type="button" class="side-sub-btn" data-atab="8" onclick="switchAdminTab(8)">1. 아이디 개설하기</button>
+        <button type="button" class="side-sub-btn" data-atab="13" onclick="switchAdminTab(13)">2. 로그 기록</button>
       </div>
     </nav>
     <div class="ai-sub ai-sub-chips" id="aiSubChips" role="group" aria-label="레드마 AI 분석 하위 메뉴" hidden>
@@ -8240,7 +8312,10 @@ body.sk-lock{overflow:hidden}
     <div class="ai-sub ai-sub-chips" id="custSubChips" role="group" aria-label="고객 관리 하위 메뉴" hidden>
       <button type="button" class="side-sub-btn side-sub-chip" data-atab="10" onclick="switchAdminTab(10)">📡 고객 레이더</button>
       <button type="button" class="side-sub-btn side-sub-chip" data-atab="7" onclick="switchAdminTab(7)">📘 사용 설명서</button>
-      <button type="button" class="side-sub-btn side-sub-chip" data-atab="8" onclick="switchAdminTab(8)">🔑 아이디 개설하기</button>
+    </div>
+    <div class="ai-sub ai-sub-chips" id="secSubChips" role="group" aria-label="보안관리 하위 메뉴" hidden>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="8" onclick="switchAdminTab(8)">1. 아이디 개설하기</button>
+      <button type="button" class="side-sub-btn side-sub-chip" data-atab="13" onclick="switchAdminTab(13)">2. 로그 기록</button>
     </div>
     <div class="ai-sub ai-sub-chips" id="svcSubChips" role="group" aria-label="서비스 관리 하위 메뉴" hidden>
       <button type="button" class="side-sub-btn side-sub-chip" data-atab="1" onclick="switchAdminTab(1)">🎯 픽 관리</button>
@@ -8941,7 +9016,7 @@ body.sk-lock{overflow:hidden}
             <ul class="gd-ul">
             <li><strong>왼쪽 사이드바(관리 메뉴)</strong> — 8개:</li>
             </li></ul>
-            <p class="gd-p">- <span class="gd-ui">01 📋 운영 제도</span> (정책 허브 — 포인트 제도 · 구독·이용권 · 리플레이 패스 · 퀀트매니저 대회 · 라운지·상담 응대 + 💎 포인트 관리)<br>- <span class="gd-ui">02 🎯 픽 관리</span><br>- <span class="gd-ui">03 🏆 매니저·전문위원</span><br>- <span class="gd-ui">04 👥 회원·구독</span><br>- <span class="gd-ui">05 📰 보드판·공지</span><br>- <span class="gd-ui">06 💬 레드마 라운지·신고</span><br>- <span class="gd-ui">07 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">📘 사용 설명서</span> (지금 보고 있는 이 설명서가 콘솔 안에 그대로 나옵니다)<br>- <span class="gd-ui">🔑 아이디 개설하기</span> (테스트 기간에 로그인할 아이디를 관리자가 직접 개설 · 정지 · 삭제합니다)</p>
+            <p class="gd-p">- <span class="gd-ui">01 📋 운영 제도</span> (정책 허브 — 포인트 제도 · 구독·이용권 · 리플레이 패스 · 퀀트매니저 대회 · 라운지·상담 응대 + 💎 포인트 관리)<br>- <span class="gd-ui">ℹ️ 인포 관리</span> (📰 보드판·공지 · 💬 레드마 라운지·신고)<br>- <span class="gd-ui">💼 서비스 관리</span> (🎯 픽 관리 · 🏆 매니저·전문위원 · 👥 회원·구독)<br>- <span class="gd-ui">07 📞 전화 픽 (T-8)</span><br>- <span class="gd-ui">08 🇯🇵 JRA 경주 관리</span> (교차 경주 관리 · 경기장 관리 · 픽 관리)<br>- <span class="gd-ui">🤖 레드마 AI 분석</span> (📖 사용 가이드 · 📊 백테스트 요약 · 🏇 경주 예측 번호 · ⏱️ 현장 T-10 체크 · ⚙️ 변수·설정 · 📋 일별 결과 브리핑)<br>- <span class="gd-ui">👤 고객 관리</span> (📡 고객 레이더 · 📘 사용 설명서)<br>- <span class="gd-ui">🛡️ 보안관리</span> (1. 아이디 개설하기 · 2. 로그 기록)</p>
             <ul class="gd-ul">
             <li><strong>위쪽 맨줄</strong> — 왼쪽에 <strong>← 사이트로 돌아가기</strong> 와 "ADMIN 콘솔", 오른쪽에 <span class="gd-ui">⚡ 실시간 반영</span> 표시, 관리자 이름, <strong>☀️ 라이트 / 🌙 다크</strong> 버튼, 관리자 아이콘이 있습니다.</li>
             <li>공개 사이트에서 바꾼 내용은 <strong>저장하는 순간 바로</strong> 공개 사이트에 반영됩니다. 공개 사이트를 새로고침하면 확실히 확인할 수 있습니다.</li>
@@ -9212,6 +9287,80 @@ body.sk-lock{overflow:hidden}
             </table>
           </div>
           <div class="panel-foot">※ 목록은 Supabase Auth에 실제로 등록된 계정입니다. 정지는 로그인 차단(ban)으로 처리되며, 삭제는 되돌릴 수 없습니다.</div>
+        </div>
+      </section>
+
+      <!-- ===== 🛡️ 보안관리 · 2. 로그 기록 (atab-13 · data-atab=13) ===== -->
+      <section class="atab" id="atab-13">
+        <div class="a-head">
+          <div>
+            <h2>2. 로그 기록</h2>
+            <p>날짜를 골라 그날 로그인·로그아웃 기록과 접속 상태를 확인합니다.</p>
+          </div>
+          <div class="a-head-actions">
+            <span class="badge b-gray" id="logDateBadge">—</span>
+          </div>
+        </div>
+
+        <div class="panel log-bar-panel">
+          <div class="log-filter">
+            <div class="log-date-group">
+              <button type="button" class="btn btn-dark btn-sm" onclick="logShiftDate(-1)">◀ 어제</button>
+              <input type="date" class="mini-input log-date" id="logDate" onchange="onLogDateChange()" aria-label="로그 날짜 선택">
+              <button type="button" class="btn btn-dark btn-sm" onclick="logGoToday()">오늘</button>
+              <button type="button" class="btn btn-dark btn-sm" onclick="logShiftDate(1)">내일 ▶</button>
+            </div>
+            <div class="log-tools">
+              <input type="search" class="mini-input log-search" id="logSearch" oninput="renderSecurityLogs()" placeholder="아이디 / 이름 검색" aria-label="아이디 또는 이름 검색" autocomplete="off">
+              <button type="button" class="btn btn-primary btn-sm" id="logRefreshBtn" onclick="loadSecurityLogs()">🔄 새로고침</button>
+            </div>
+          </div>
+          <div class="log-chips" id="logSummary" aria-live="polite">
+            <span class="log-chip">로그인 <b id="logSumTotal">0</b>건</span>
+            <span class="log-chip is-on">접속 중 <b id="logSumActive">0</b></span>
+            <span class="log-chip is-done">로그아웃 완료 <b id="logSumDone">0</b></span>
+          </div>
+        </div>
+
+        <div class="panel log-idle-panel">
+          <div class="log-idle-row">
+            <div class="log-idle-title">⏲️ 자동 로그아웃</div>
+            <div class="log-idle-desc">일정 시간 움직임이 없으면 자동으로 로그아웃됩니다. (모든 아이디 적용)</div>
+            <select class="mini-select" id="idleTimeoutSel" aria-label="자동 로그아웃 시간">
+              <option value="15">15분</option>
+              <option value="30">30분</option>
+              <option value="60">60분</option>
+              <option value="120">120분</option>
+              <option value="0">사용 안 함</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="idleSaveBtn" onclick="saveIdleTimeoutSetting()">저장</button>
+            <span class="badge b-gray" id="idleSaveBadge">현재 30분</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🗂 로그 기록</div>
+              <div class="panel-sub" id="logDateLabel">—</div>
+            </div>
+            <span class="badge b-gray" id="logCountBadge">0건</span>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table log-table">
+              <thead>
+                <tr>
+                  <th>아이디 / 이름</th>
+                  <th>권한</th>
+                  <th>로그인 시각</th>
+                  <th>로그아웃 시각</th>
+                  <th>체류 시간</th>
+                  <th>접속 기기</th>
+                </tr>
+              </thead>
+              <tbody id="logListBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -10303,6 +10452,22 @@ body.sk-lock{overflow:hidden}
   </div>
 </div>
 
+<!-- ===== ⏲️ 유휴 자동 로그아웃 경고 모달 ===== -->
+<div class="race-modal" id="idleWarnModal" role="dialog" aria-modal="true" aria-labelledby="idleWarnTitle" hidden>
+  <div class="rm-card idle-card" role="document">
+    <div class="idle-card-in">
+      <div class="idle-ico" aria-hidden="true">⏲️</div>
+      <h3 class="idle-title" id="idleWarnTitle">자동 로그아웃 안내</h3>
+      <p class="idle-msg" id="idleWarnMsg">오랫동안 움직임이 없어 <b id="idleWarnSec">60</b>초 뒤 자동 로그아웃됩니다.</p>
+      <div class="idle-bar"><i id="idleBarFill"></i></div>
+      <div class="idle-actions">
+        <button type="button" class="btn btn-primary" id="idleContinueBtn" onclick="idleContinue()">계속 이용하기</button>
+        <button type="button" class="btn btn-dark" id="idleLogoutBtn" onclick="idleLogoutNow()">지금 로그아웃</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 👤 마이페이지 모달 (2026-12-25) — [☰] 메뉴 맨 위 '마이페이지'(로그인 시)에서 열림 ===== -->
 <div class="race-modal" id="myPageModal" role="dialog" aria-modal="true" aria-labelledby="myPageTitle" hidden>
   <div class="rm-card myp-card" id="myPageCard">
@@ -10912,12 +11077,12 @@ function adminAiBtnClick(){
   }, true);
 })();
 
-/* 👤 고객 관리 버튼: 다른 탭에서 누르면 탭 10(고객 레이더) 열기 + 트리 펼침, 이미 탭 10/7/8이면 트리 접기/펴기 */
+/* 👤 고객 관리 버튼: 다른 탭에서 누르면 탭 10(고객 레이더) 열기 + 트리 펼침, 이미 탭 10/7이면 트리 접기/펴기 */
 function custTabOn(){
   var sec = document.querySelector('#adminView .atab.active');
   if(!sec || !($('#adminView') && !$('#adminView').hidden)) return false;
   var id = sec.id || '';
-  return id === 'atab-10' || id === 'atab-7' || id === 'atab-8';
+  return id === 'atab-10' || id === 'atab-7';
 }
 function setCustTreeOpen(open){
   var tree = document.getElementById('custSubNav');
@@ -10974,6 +11139,75 @@ function adminCustBtnClick(){
       if(custTreeHoverPinned) return;
       custTreeHoverOpenedByHover = false;
       if(custTreeIsOpen()) setCustTreeOpen(false);
+    }, 200);
+  }
+  [btn, tree].forEach(function(el){
+    el.addEventListener('mouseenter', enter);
+    el.addEventListener('mouseleave', leave);
+  });
+})();
+/* 🛡️ 보안관리 버튼: 다른 탭에서 누르면 탭 8(아이디 개설하기) 열기 + 트리 펼침, 이미 탭 8/13이면 트리 접기/펴기 */
+function secTabOn(){
+  var sec = document.querySelector('#adminView .atab.active');
+  if(!sec || !($('#adminView') && !$('#adminView').hidden)) return false;
+  var id = sec.id || '';
+  return id === 'atab-8' || id === 'atab-13';
+}
+function setSecTreeOpen(open){
+  var tree = document.getElementById('secSubNav');
+  var btn = document.getElementById('secTreeBtn');
+  var chev = document.getElementById('secTreeChev');
+  if(tree) tree.hidden = !open;
+  if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(chev) chev.textContent = open ? '▾' : '▸';
+  return open;
+}
+/* 🖱️ [🛡️ 보안관리] 좌측 트리 호버 미리보기 — 🤖 레드마 AI 분석과 같은 방식. 마우스 포인터 기기에서만 */
+var secTreeHoverCloseTimer = null, secTreeHoverPinned = false, secTreeHoverOpenedByHover = false;
+function secTreeHoverCapable(){
+  try{ return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); }catch(e){ return false; }
+}
+function secTreeIsOpen(){ var t = document.getElementById('secSubNav'); return !!(t && !t.hidden); }
+function secTreeHoverClearTimer(){ if(secTreeHoverCloseTimer){ clearTimeout(secTreeHoverCloseTimer); secTreeHoverCloseTimer = null; } }
+function secTreeHoverPin(){ secTreeHoverClearTimer(); secTreeHoverPinned = true; secTreeHoverOpenedByHover = false; }
+function adminSecBtnClick(){
+  if(secTabOn()){
+    var tree = document.getElementById('secSubNav');
+    if(tree){
+      /* 호버로 펼쳐진 트리의 첫 클릭은 접지 않고 '고정'만 한다 — 호버→클릭 깜빡임 방지 */
+      if(secTreeHoverCapable() && secTreeHoverOpenedByHover && !secTreeHoverPinned){ secTreeHoverPin(); return; }
+      secTreeHoverClearTimer(); secTreeHoverPinned = false; secTreeHoverOpenedByHover = false;
+      setSecTreeOpen(!!tree.hidden); return;
+    }
+  }
+  secTreeHoverPin();   /* 탭 이동으로 연 트리는 명시적으로 연 것이므로 마우스가 벗어나도 유지 */
+  switchAdminTab(8);
+}
+/* 🖱️ 호버 이벤트: '🛡️ 보안관리' 버튼/트리에 들어오면 펼침, 둘 다 벗어나면 200ms 유예 뒤 접힘 — 🤖 레드마 AI 분석과 동일 */
+(function(){
+  var wrap = document.getElementById('sideNav');
+  if(!wrap) return;
+  var btn = wrap.querySelector('#secTreeBtn'), tree = document.getElementById('secSubNav');
+  if(!btn || !tree) return;
+  function enter(){
+    if(!secTreeHoverCapable()) return;
+    secTreeHoverClearTimer();
+    if(!secTreeIsOpen()){
+      setSecTreeOpen(true);
+      tree.classList.remove('ai-tree-in'); void tree.offsetWidth; tree.classList.add('ai-tree-in');
+      secTreeHoverOpenedByHover = true; secTreeHoverPinned = false;
+    } else if(!secTreeHoverOpenedByHover){
+      secTreeHoverPinned = true;   /* 클릭·탭 이동으로 이미 열린 트리는 벗어나도 닫지 않는다 */
+    }
+  }
+  function leave(){
+    if(!secTreeHoverCapable() || secTreeHoverPinned) return;
+    secTreeHoverClearTimer();
+    secTreeHoverCloseTimer = setTimeout(function(){
+      secTreeHoverCloseTimer = null;
+      if(secTreeHoverPinned) return;
+      secTreeHoverOpenedByHover = false;
+      if(secTreeIsOpen()) setSecTreeOpen(false);
     }, 200);
   }
   [btn, tree].forEach(function(el){
@@ -11120,7 +11354,7 @@ function adminSvcBtnClick(){
   });
 })();
 function openAdmin(tab){
-  tab = Math.min(12, Math.max(1, Number(tab) || 1));
+  tab = Math.min(13, Math.max(1, Number(tab) || 1));
   if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
     window.authPendingAdminTab = tab;
     if(typeof openAuth === 'function') openAuth('login', '🔐 ADMIN 콘솔은 관리자 계정(redma_profiles.role = admin)으로 로그인해야 열립니다.');
@@ -11146,7 +11380,7 @@ function closeAdmin(){
   goView(currentView);
 }
 function switchAdminTab(n, skipAutoLoad){
-  n = Math.min(12, Math.max(1, Number(n) || 1));
+  n = Math.min(13, Math.max(1, Number(n) || 1));
   $$('.atab').forEach(el => el.classList.toggle('active', el.id === 'atab-' + n));
   $$('#sideNav .side-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.atab) === n));
   if(n === 9){
@@ -11172,8 +11406,8 @@ function switchAdminTab(n, skipAutoLoad){
   if(_jraChips) _jraChips.hidden = (n !== 12);
   setJraTreeOpen(n === 12);
   if(typeof jraTreeHoverClearTimer === 'function'){ jraTreeHoverClearTimer(); jraTreeHoverPinned = (n === 12); jraTreeHoverOpenedByHover = false; }
-  /* 👤 고객 관리 좌측 트리 — 10 고객 레이더 · 7 사용 설명서 · 8 아이디 개설하기 (탭 10/7/8일 때만 펼치고, 다른 탭으로 가면 접는다) */
-  var _custOn = (n === 10 || n === 7 || n === 8);
+  /* 👤 고객 관리 좌측 트리 — 10 고객 레이더 · 7 사용 설명서 (탭 10/7일 때만 펼치고, 다른 탭으로 가면 접는다) */
+  var _custOn = (n === 10 || n === 7);
   var _custBtn = document.getElementById('custTreeBtn');
   if(_custBtn) _custBtn.classList.toggle('active', _custOn);
   Array.prototype.forEach.call(document.querySelectorAll('#custSubNav .side-sub-btn[data-atab], #custSubChips .side-sub-btn[data-atab]'), function(b){
@@ -11185,6 +11419,19 @@ function switchAdminTab(n, skipAutoLoad){
   if(_custChips) _custChips.hidden = !_custOn;
   setCustTreeOpen(_custOn);
   if(typeof custTreeHoverClearTimer === 'function'){ custTreeHoverClearTimer(); custTreeHoverPinned = _custOn; custTreeHoverOpenedByHover = false; }
+  /* 🛡️ 보안관리 좌측 트리 — 1 아이디 개설하기(8) · 2 로그 기록(13) (탭 8/13일 때만 펼치고, 다른 탭으로 가면 접는다) */
+  var _secOn = (n === 8 || n === 13);
+  var _secBtn = document.getElementById('secTreeBtn');
+  if(_secBtn) _secBtn.classList.toggle('active', _secOn);
+  Array.prototype.forEach.call(document.querySelectorAll('#secSubNav .side-sub-btn[data-atab], #secSubChips .side-sub-btn[data-atab]'), function(b){
+    var on = _secOn && Number(b.getAttribute('data-atab')) === n;
+    b.classList.toggle('active', on);
+    if(on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  var _secChips = document.getElementById('secSubChips');
+  if(_secChips) _secChips.hidden = !_secOn;
+  setSecTreeOpen(_secOn);
+  if(typeof secTreeHoverClearTimer === 'function'){ secTreeHoverClearTimer(); secTreeHoverPinned = _secOn; secTreeHoverOpenedByHover = false; }
   /* ℹ️ 인포 관리 좌측 트리 — 4 보드판·공지 · 5 레드마 라운지·신고 (탭 4/5일 때만 펼치고, 다른 탭으로 가면 접는다) */
   var _infoOn = (n === 4 || n === 5);
   var _infoBtn = document.getElementById('infoTreeBtn');
@@ -11214,6 +11461,7 @@ function switchAdminTab(n, skipAutoLoad){
   try{ history.replaceState(null, '', n === 9 ? aiAdminHash() : (n === 12 ? jraAdminHash() : ('#admin' + (n === 1 ? '' : '-' + n)))); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
   if(!skipAutoLoad && n === 8 && SUPA.isAdmin && typeof loadAdminAccounts === 'function') loadAdminAccounts();
+  if(!skipAutoLoad && n === 13 && SUPA.isAdmin && typeof loadSecurityLogs === 'function') loadSecurityLogs();
   if(n === 9 && typeof aiBoosterOnOpen === 'function') aiBoosterOnOpen();
   if(n === 10 && typeof radarOnOpen === 'function') radarOnOpen();
   if(n === 11 && typeof opsOnOpen === 'function') opsOnOpen();
@@ -16364,6 +16612,294 @@ async function deleteAcc(id){
   }catch(e){ demoToast('⚠️ 삭제 실패: ' + (e && e.message ? e.message : e)); }
 }
 
+/* ---------- 🛡️ 보안관리 · 2. 로그 기록 (redma_auth_logs) ---------- */
+var SLOG = { rows: [], loading: false, date: '', req: 0 };
+function logKstToday(){ return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+function logShiftDateStr(str, delta){
+  var t = Date.parse(str + 'T00:00:00Z');
+  if(isNaN(t)) t = Date.parse(logKstToday() + 'T00:00:00Z');
+  return new Date(t + delta * 86400000).toISOString().slice(0, 10);
+}
+function logKstDateLabel(str){
+  var t = Date.parse(str + 'T00:00:00Z');
+  if(isNaN(t)) return str || '—';
+  var d = new Date(t), wd = ['일','월','화','수','목','금','토'][d.getUTCDay()];
+  return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 (' + wd + ')';
+}
+function logKstHMS(iso){
+  var t = Date.parse(iso);
+  if(isNaN(t)) return '—';
+  var d = new Date(t + 9 * 3600000), p = function(n){ return String(n).padStart(2, '0'); };
+  return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds());
+}
+function logLoginId(email){
+  var v = String(email || '').trim().toLowerCase();
+  if(!v) return '—';
+  if(v === 'admin@redmaai.com') return 'admin';
+  if(v.slice(-14) === '@redmaai.local') return v.slice(0, -14);
+  return v;
+}
+function logFmtDuration(ms){
+  if(!isFinite(ms) || ms < 0) return '—';
+  var total = Math.round(ms / 1000), h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+  var p = function(n){ return String(n).padStart(2, '0'); };
+  if(h > 0) return h + '시간 ' + p(m) + '분 ' + p(s) + '초';
+  if(m > 0) return m + '분 ' + p(s) + '초';
+  return s + '초';
+}
+function logRoleBadge(label){
+  var v = String(label || '회원');
+  var cls = v === '관리자' ? 'b-pro' : (v === '직원' ? 'b-data' : 'b-gray');
+  return '<span class="badge ' + cls + '">' + escHTML(v) + '</span>';
+}
+function logDeviceHtml(device){
+  var v = String(device || '').toLowerCase();
+  if(!v) return '—';
+  if(v === 'mobile' || v === '모바일') return '<span class="log-device is-mobile">모바일</span>';
+  return '<span class="log-device is-pc">PC</span>';
+}
+function logLogoutCell(r){
+  if(r.logout_at){
+    var time = logKstHMS(r.logout_at);
+    if(r.end_reason === 'idle_timeout') return '<span class="log-badge is-idle">자동 로그아웃</span><span class="log-time-sub" style="margin-left:6px">' + time + '</span>';
+    if(r.end_reason === 'close') return '<b class="log-time">' + time + '</b><span class="log-time-sub">창 닫힘</span>';
+    return '<span class="log-badge is-logout">로그아웃</span><span class="log-time-sub" style="margin-left:6px">' + time + '</span>';
+  }
+  if(r.end_reason === 'close') return '<span class="log-badge is-muted">종료 미기록</span>';
+  return '<span class="log-badge is-on">접속 중</span>';
+}
+function logDurationCell(r){
+  var start = Date.parse(r.login_at);
+  if(isNaN(start)) return '—';
+  if(r.logout_at) return '<span class="log-dur">' + logFmtDuration(Date.parse(r.logout_at) - start) + '</span>';
+  if(r.end_reason === 'close' && r.last_seen_at) return '<span class="log-dur">' + logFmtDuration(Date.parse(r.last_seen_at) - start) + '</span><div class="sub">마지막 활동 기준</div>';
+  return '—';
+}
+function logMatchesSearch(r, q){
+  if(!q) return true;
+  var hay = [r.email || '', logLoginId(r.email), r.nickname || '', r.role_label || '', r.user_id || ''].join(' ').toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+function renderSecurityLogs(){
+  var body = document.getElementById('logListBody'); if(!body) return;
+  var all = SLOG.rows || [];
+  var active = 0, done = 0;
+  all.forEach(function(r){ if(!r.logout_at && r.end_reason !== 'close') active++; else done++; });
+  var setTxt = function(id, v){ var el = document.getElementById(id); if(el) el.textContent = String(v); };
+  setTxt('logSumTotal', all.length); setTxt('logSumActive', active); setTxt('logSumDone', done);
+  var qEl = document.getElementById('logSearch');
+  var q = qEl ? String(qEl.value || '').trim().toLowerCase() : '';
+  var list = all.filter(function(r){ return logMatchesSearch(r, q); });
+  var cnt = document.getElementById('logCountBadge'); if(cnt) cnt.textContent = (q ? '검색 ' : '') + list.length + '건';
+  if(!list.length){
+    body.innerHTML = '<tr><td colspan="6" class="log-empty">' + (q ? '검색 결과가 없습니다.' : '해당 날짜의 로그 기록이 없습니다.') + '</td></tr>';
+    return;
+  }
+  body.innerHTML = list.map(function(r){
+    return '<tr>' +
+      '<td><b class="log-id">' + escHTML(logLoginId(r.email)) + '</b><div class="sub">' + escHTML(r.nickname || '—') + '</div></td>' +
+      '<td>' + logRoleBadge(r.role_label) + '</td>' +
+      '<td class="num"><b class="log-time">' + logKstHMS(r.login_at) + '</b></td>' +
+      '<td class="num">' + logLogoutCell(r) + '</td>' +
+      '<td class="num">' + logDurationCell(r) + '</td>' +
+      '<td>' + logDeviceHtml(r.device) + '</td>' +
+    '</tr>';
+  }).join('');
+}
+function onLogDateChange(){ loadSecurityLogs(); }
+function logShiftDate(delta){
+  var el = document.getElementById('logDate');
+  var cur = (el && el.value) || logKstToday();
+  if(el) el.value = logShiftDateStr(cur, delta);
+  loadSecurityLogs();
+}
+function logGoToday(){
+  var el = document.getElementById('logDate'); if(el) el.value = logKstToday();
+  loadSecurityLogs();
+}
+async function loadSecurityLogs(){
+  var dateEl = document.getElementById('logDate');
+  if(dateEl && !dateEl.value) dateEl.value = logKstToday();
+  var d = (dateEl && dateEl.value) || logKstToday();
+  SLOG.date = d;
+  var badge = document.getElementById('logDateBadge'); if(badge) badge.textContent = logKstDateLabel(d);
+  var lab = document.getElementById('logDateLabel'); if(lab) lab.textContent = logKstDateLabel(d) + ' · 한국시간(KST) 기준';
+  if(typeof idleLoadSetting === 'function'){ try{ idleLoadSetting(); }catch(e){} }
+  var body = document.getElementById('logListBody');
+  var seq = ++SLOG.req;
+  SLOG.loading = true;
+  if(body) body.innerHTML = '<tr><td colspan="6" class="log-empty">불러오는 중…</td></tr>';
+  var rows = [];
+  if(sb && SUPA.isAdmin){
+    try{
+      var startMs = Date.parse(d + 'T00:00:00+09:00');
+      var start = new Date(startMs).toISOString();
+      var end = new Date(startMs + 86400000).toISOString();
+      var res = await sb.from('redma_auth_logs').select('*').gte('login_at', start).lt('login_at', end).order('login_at', { ascending: false });
+      if(res.error) throw res.error;
+      rows = res.data || [];
+    }catch(e){ console.warn('security logs load', e); rows = []; }
+  }
+  if(seq !== SLOG.req) return;
+  SLOG.rows = rows;
+  SLOG.loading = false;
+  renderSecurityLogs();
+}
+
+/* ---------- ⏲️ 유휴 자동 로그아웃 (모든 로그인 아이디 공통) ---------- */
+const IDLE_ACTIVITY_KEY = 'redma_idle_last_activity_v1';
+const IDLE_SETTING_KEY = 'redma_idle_timeout_minutes_v1';
+const IDLE_CHOICES = [0, 15, 30, 60, 120];
+const IDLE_ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click', 'pointerdown'];
+const IDLE_THROTTLE_MS = 5000;
+var IDLE = { minutes: 30, lastMem: 0, lastWrite: 0, warnOpen: false, busy: false, timer: null, bound: false };
+function idleNormMinutes(v){ var n = Number(v); return IDLE_CHOICES.indexOf(n) >= 0 ? n : 30; }
+function idleTimeoutMs(){
+  try{ var testMs = Number(window.__REDMA_IDLE_TIMEOUT_MS__ || 0); if(testMs > 0) return testMs; }catch(e){}
+  return IDLE.minutes ? IDLE.minutes * 60000 : 0;
+}
+function idleWarnLeadMs(totalMs){ return totalMs <= 120000 ? Math.max(1000, Math.round(totalMs / 2)) : 60000; }
+function idleNow(){ return Date.now(); }
+function idleStoredLast(){ try{ return Number(localStorage.getItem(IDLE_ACTIVITY_KEY)) || 0; }catch(e){ return 0; } }
+function idleWriteActivity(now){
+  IDLE.lastMem = now; IDLE.lastWrite = now;
+  try{ localStorage.setItem(IDLE_ACTIVITY_KEY, String(now)); }catch(e){}
+}
+function idleOnActivity(){
+  if(!SUPA.session || IDLE.busy || IDLE.warnOpen) return;
+  if(idleTimeoutMs() <= 0) return;
+  var now = idleNow();
+  if(now - IDLE.lastWrite < IDLE_THROTTLE_MS) return;   /* 5초 throttle */
+  idleWriteActivity(now);
+}
+function idleEnsureBound(){
+  if(IDLE.bound) return;
+  IDLE.bound = true;
+  try{ IDLE_ACTIVITY_EVENTS.forEach(function(ev){ document.addEventListener(ev, idleOnActivity, { capture: true, passive: true }); }); }
+  catch(e){ IDLE_ACTIVITY_EVENTS.forEach(function(ev){ document.addEventListener(ev, idleOnActivity, true); }); }
+}
+function idleSyncSettingUI(){
+  var sel = document.getElementById('idleTimeoutSel');
+  if(sel) sel.value = String(idleNormMinutes(IDLE.minutes));
+  var badge = document.getElementById('idleSaveBadge');
+  if(badge) badge.textContent = '현재 ' + (IDLE.minutes ? IDLE.minutes + '분' : '사용 안 함');
+}
+function idleInitLocalSetting(){
+  try{
+    var raw = localStorage.getItem(IDLE_SETTING_KEY);
+    if(raw !== null && raw !== '') IDLE.minutes = idleNormMinutes(raw);
+  }catch(e){}
+  idleSyncSettingUI();
+}
+async function idleLoadSetting(){
+  try{
+    var raw = localStorage.getItem(IDLE_SETTING_KEY);
+    if(raw !== null && raw !== '') IDLE.minutes = idleNormMinutes(raw);   /* 오프라인·마이그레이션 전 fallback */
+  }catch(e){}
+  /* DB 설정(redma_security_settings 1행)이 있으면 우선 적용. 아직 테이블이 없으면 위 로컬 값 그대로 사용 */
+  if(sb && SUPA.session){
+    try{
+      var res = await sb.from('redma_security_settings').select('idle_timeout_minutes').eq('id', 1).maybeSingle();
+      if(!res.error && res.data && res.data.idle_timeout_minutes != null) IDLE.minutes = idleNormMinutes(res.data.idle_timeout_minutes);
+    }catch(e){}
+  }
+  idleSyncSettingUI();
+}
+async function saveIdleTimeoutSetting(){
+  var sel = document.getElementById('idleTimeoutSel'); if(!sel) return;
+  var val = idleNormMinutes(sel.value);
+  IDLE.minutes = val;
+  try{ localStorage.setItem(IDLE_SETTING_KEY, String(val)); }catch(e){}
+  idleWriteActivity(idleNow());
+  if(IDLE.warnOpen) idleHideWarning();
+  idleSyncSettingUI();
+  if(sb && SUPA.session && SUPA.isAdmin){
+    try{ await sb.from('redma_security_settings').upsert({ id: 1, idle_timeout_minutes: val, updated_at: new Date().toISOString() }, { onConflict: 'id' }); }catch(e){}
+  }
+  demoToast(val ? ('⏲️ 자동 로그아웃을 ' + val + '분으로 저장했습니다.') : '⏲️ 자동 로그아웃을 사용 안 함으로 저장했습니다.');
+}
+function idleShowWarning(remainMs, totalMs){
+  var modal = document.getElementById('idleWarnModal'); if(!modal) return;
+  var sec = Math.max(0, Math.ceil(remainMs / 1000));
+  var secEl = document.getElementById('idleWarnSec'); if(secEl) secEl.textContent = String(sec);
+  var lead = idleWarnLeadMs(totalMs || idleTimeoutMs());
+  var fill = document.getElementById('idleBarFill');
+  if(fill) fill.style.width = Math.max(0, Math.min(100, Math.round(remainMs / lead * 100))) + '%';
+  if(!IDLE.warnOpen){
+    IDLE.warnOpen = true;
+    modal.hidden = false; modal.classList.add('open');
+    try{ document.body.style.overflow = 'hidden'; }catch(e){}
+    var btn = document.getElementById('idleContinueBtn');
+    if(btn){ try{ btn.focus({ preventScroll: true }); }catch(e){} }
+  }
+}
+function idleHideWarning(){
+  var modal = document.getElementById('idleWarnModal');
+  if(modal){ modal.classList.remove('open'); modal.hidden = true; }
+  if(IDLE.warnOpen){
+    IDLE.warnOpen = false;
+    try{ if(!document.querySelector('.race-modal.open, .promo-modal.open')) document.body.style.overflow = ''; }catch(e){}
+  }
+}
+function idleContinue(){
+  idleWriteActivity(idleNow());
+  idleHideWarning();
+}
+async function idleLogoutNow(){
+  idleHideWarning();
+  if(IDLE.busy) return;
+  IDLE.busy = true;
+  try{ await authLogout('logout'); demoToast('로그아웃되었습니다.'); }
+  catch(e){ console.warn('idle logout now', e); }
+  finally{ IDLE.busy = false; }
+}
+async function idleRunAutoLogout(){
+  if(IDLE.busy) return;
+  IDLE.busy = true;
+  idleHideWarning();
+  try{
+    await authLogout('idle_timeout');
+    demoToast('장시간 활동이 없어 자동 로그아웃되었습니다.');
+  }catch(e){ console.warn('idle auto logout', e); }
+  finally{ IDLE.busy = false; }
+}
+function idleTick(){
+  if(!SUPA.session){ if(IDLE.warnOpen) idleHideWarning(); return; }
+  if(IDLE.busy) return;
+  var totalMs = idleTimeoutMs();
+  if(totalMs <= 0){ if(IDLE.warnOpen) idleHideWarning(); return; }
+  var now = idleNow();
+  var stored = idleStoredLast();
+  if(stored > IDLE.lastMem){      /* 다른 탭에서 활동함 → 만료 연장 */
+    IDLE.lastMem = stored;
+    if(IDLE.warnOpen) idleHideWarning();
+  }
+  if(!IDLE.lastMem){ idleWriteActivity(now); return; }
+  var remain = totalMs - (now - IDLE.lastMem);
+  var lead = idleWarnLeadMs(totalMs);
+  if(remain <= 0){ idleHideWarning(); idleRunAutoLogout(); return; }
+  if(remain <= lead) idleShowWarning(remain, totalMs);
+  else if(IDLE.warnOpen) idleHideWarning();
+}
+function idleOnSession(session){
+  if(session){
+    idleEnsureBound();
+    if(!IDLE.timer){
+      IDLE.timer = setInterval(idleTick, 500);
+      idleWriteActivity(idleNow());
+    } else if(!IDLE.lastMem){
+      IDLE.lastMem = Math.max(idleStoredLast(), idleNow());
+    }
+    idleLoadSetting();
+  } else {
+    if(IDLE.timer){ clearInterval(IDLE.timer); IDLE.timer = null; }
+    idleHideWarning();
+    try{ localStorage.removeItem(IDLE_ACTIVITY_KEY); }catch(e){}
+    IDLE.lastMem = 0; IDLE.lastWrite = 0;
+  }
+}
+idleInitLocalSetting();
+
 /* ---------- ⑨ 레드마 AI 분석 (T-10 모드 · 로컬 미리보기) ---------- */
 /* 보안(#2): 공개 data/ai_booster_latest.json 폐기 → Supabase DB(관리자 전용 RLS)에서만 읽는다 */
 const AIB_DOC_TABLE = 'redma_ai_booster_docs';
@@ -20261,6 +20797,7 @@ async function supaAdminOnOpen(tab){
   await supaAdminLoadAll();
   renderAdminAll();
   if(tab === 8 && typeof loadAdminAccounts === 'function') await loadAdminAccounts();
+  if(tab === 13 && typeof loadSecurityLogs === 'function') await loadSecurityLogs();
 }
 async function supaSaveSetting(key, value){
   if(!sb || !SUPA.isAdmin){ demoToast('관리자만 저장할 수 있습니다.'); return false; }
@@ -20555,6 +21092,7 @@ async function authSubmit(){
     const _gatePendingView = window.authPendingView;
     const { data: sd } = await sb.auth.getSession();
     await supaHandleSession(sd.session);
+    if(authMsgOk && SUPA.session){ try{ await authLogStart(); }catch(e){} }
     if(authMsgOk && SUPA.session && authPendingAdminTab != null && SUPA.isAdmin){
       const t = authPendingAdminTab; authPendingAdminTab = null;
       closeAuth();
@@ -20575,8 +21113,9 @@ async function authSubmit(){
     renderAuth();
   }
 }
-async function authLogout(){
+async function authLogout(endReason){
   document.documentElement.classList.remove('has-auth-hint');   /* 🔒 로그아웃 즉시 게이트 표시 허용 */
+  try{ await authLogFinish(endReason === 'idle_timeout' ? 'idle_timeout' : 'logout'); }catch(e){}
   if(sb) await sb.auth.signOut();
   authPendingAdminTab = null;
   await supaHandleSession(null);
@@ -20585,6 +21124,58 @@ async function authLogout(){
   supaUpdateHeaderBtn();
   renderAuth();
 }
+
+/* ---------- 🗂 로그인·로그아웃 기록 (redma_auth_logs) ---------- */
+const AUTH_LOG_ID_KEY = 'redma_auth_log_id_v1';
+function authLogSessionId(){ try{ return sessionStorage.getItem(AUTH_LOG_ID_KEY) || ''; }catch(e){ return ''; } }
+function authLogClearId(){ try{ sessionStorage.removeItem(AUTH_LOG_ID_KEY); }catch(e){} }
+function authLogDevice(){ try{ return /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'pc'; }catch(e){ return 'pc'; } }
+function authLogSessionKey(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+async function authLogStart(){
+  if(!sb || !SUPA.session) return;
+  try{
+    var u = SUPA.session.user || {};
+    var prof = SUPA.profile || {};
+    var nowIso = new Date().toISOString();
+    var res = await sb.from('redma_auth_logs').insert({
+      user_id: u.id || null,
+      email: prof.email || u.email || '',
+      nickname: prof.nickname || '',
+      role_label: (typeof ACC_ROLE_LABEL !== 'undefined' && ACC_ROLE_LABEL[prof.role]) || '회원',
+      login_at: nowIso,
+      last_seen_at: nowIso,
+      device: authLogDevice(),
+      session_key: authLogSessionKey()
+    }).select('id').single();
+    if(res.error) throw res.error;
+    if(res.data && res.data.id != null){ try{ sessionStorage.setItem(AUTH_LOG_ID_KEY, String(res.data.id)); }catch(e){} }
+  }catch(e){ console.warn('auth log start', e); }
+}
+async function authLogFinish(reason){
+  var id = authLogSessionId();
+  if(!id) return;
+  var nowIso = new Date().toISOString();
+  try{
+    if(sb) await sb.from('redma_auth_logs').update({ logout_at: nowIso, last_seen_at: nowIso, end_reason: reason || 'logout' }).eq('id', id);
+  }catch(e){ console.warn('auth log finish', e); }
+  authLogClearId();
+}
+function authLogTouch(close){
+  var id = authLogSessionId();
+  if(!id || !SUPA.session || !SUPA.session.access_token) return;
+  var body = { last_seen_at: new Date().toISOString() };
+  if(close) body.end_reason = 'close';
+  try{
+    fetch(SUPA_URL + '/rest/v1/redma_auth_logs?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH', keepalive: true,
+      headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA.session.access_token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(body)
+    }).catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', function(){ if(document.hidden && SUPA.session) authLogTouch(false); });
+window.addEventListener('pagehide', function(){ if(SUPA.session) authLogTouch(true); });
+
 async function saveNickname(){
   if(!SUPA.session) return;
   const v = ((document.getElementById('authNickname') || {}).value || '').trim();
@@ -20661,6 +21252,7 @@ async function buyConfirm(){
 /* ---------- 세션 처리 ---------- */
 async function supaHandleSession(session){
   SUPA.session = session || null;
+  if(typeof idleOnSession === 'function'){ try{ idleOnSession(SUPA.session); }catch(e){} }
   if(!SUPA.session) closeMyPage();
   /* 🎬 로그아웃(세션 없음)이면 오프닝 영상 1회 재생 플래그를 초기화 — 재로그인 첫 진입 때 다시 1회 재생 (2026-12-29) */
   if(!session && typeof heroOpeningReset === 'function'){ try{ heroOpeningReset(); }catch(e){} }
