@@ -495,11 +495,11 @@ body[data-theme="light"] .mult { background: rgba(200,60,40,.12); }
 .float-card .card { width: 100%; height: 100%; opacity: 1; will-change: transform; box-shadow: 0 12px 26px rgba(0,0,0,.6), 0 0 0 2px rgba(232,195,114,.55); transition: transform .18s ease, box-shadow .18s ease; }
 .float-card .card .card-img { width: 100%; height: 100%; display: block; }
 /* 엄지·검지 손끝 핀치 — 실제 화투장을 쥐는 손 (플로팅 카드 바로 위 레이어) */
-.pinch-hand { position: fixed; z-index: 46; width: calc(var(--hand-w) * 1.8); height: calc(var(--hand-w) * 2.7); pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+.pinch-hand { position: fixed; z-index: 46; width: calc(var(--hand-w) * 2.05); aspect-ratio: 516 / 675; height: auto; pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
 .pinch-hand .pinch-rot { width: 100%; height: 100%; }
-/* 상대(AI) 손 — 기준점(손톱 끝 27.5% 4.1667%) 축으로 위아래를 뒤집어 위에서 내려오게 */
-.pinch-hand.ai .pinch-rot { transform: scaleY(-1); transform-origin: 27.5% 4.1667%; }
-.pinch-hand svg { width: 100%; height: 100%; display: block; overflow: visible; }
+/* 상대(AI) 손 — 기준점(엄지 손톱 끝 21.932% 0.889%) 축으로 위아래를 뒤집어 위에서 내려오게 */
+.pinch-hand.ai .pinch-rot { transform: scaleY(-1); transform-origin: 21.932% 0.889%; }
+.pinch-hand img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 .flip3d { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .flip3d .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip3d .face.back { transform: rotateY(180deg); }

@@ -458,150 +458,18 @@
     return r2(el.getBoundingClientRect());
   }
 
-  // ---------- 엄지·검지 손끝 핀치 (패를 집어서 던지기 · 내 손 / 상대 손) ----------
-  /* 실제 화투장을 쥐는 손 자세를 옮긴 SVG(200×300 · viewBox 0 0 200 300).
-     기준점 = 손톱 위 끝(55, 12.5). 이 점을 패의 우측 하단(내 손) · 우측 상단(상대 손)에 맞춰 배치한다.
+  // ---------- 실사풍 손 PNG 핀치 (패를 집어서 던지기 · 내 손 / 상대 손) ----------
+  /* 실제 화투장을 쥐는 손 사진을 누끼 딴 투명 PNG(516×675 · assets/hand_real.png).
+     기준점 = 엄지 손톱 끝(21.932%, 0.889%). 이 점을 패의 우측 하단(내 손) · 우측 상단(상대 손)에 맞춰 배치한다.
      상대(AI) 손은 .pinch-rot 을 기준점 축으로 위아래 뒤집어(scaleY(-1)) 위에서 내려오게 한다. */
-  const HAND_AX = 55 / 200, HAND_AY = 12.5 / 300;
-  const PINCH_SVG = `
-<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" class="ph" aria-hidden="true">
-  <defs>
-    <radialGradient id="ph-mass" cx=".62" cy=".16" r="1.0">
-      <stop offset="0" stop-color="#fbe4cc"/>
-      <stop offset=".26" stop-color="#f3d0ad"/>
-      <stop offset=".58" stop-color="#e5b58e"/>
-      <stop offset=".84" stop-color="#cb9772"/>
-      <stop offset="1" stop-color="#b17b57"/>
-    </radialGradient>
-    <linearGradient id="ph-thumb" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fce3c9"/>
-      <stop offset=".20" stop-color="#f6d2af"/>
-      <stop offset=".50" stop-color="#eec19b"/>
-      <stop offset=".78" stop-color="#e0aa82"/>
-      <stop offset="1" stop-color="#be8662"/>
-    </linearGradient>
-    <linearGradient id="ph-vert" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".05"/>
-      <stop offset=".30" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".62" stop-color="#5d3218" stop-opacity=".10"/>
-      <stop offset="1" stop-color="#5d3218" stop-opacity=".42"/>
-    </linearGradient>
-    <linearGradient id="ph-idx" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e9bb95"/>
-      <stop offset=".55" stop-color="#cf9d76"/>
-      <stop offset="1" stop-color="#a57250"/>
-    </linearGradient>
-    <linearGradient id="ph-nail" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fffbf7"/>
-      <stop offset=".15" stop-color="#fbece2"/>
-      <stop offset=".42" stop-color="#f4d6c9"/>
-      <stop offset=".78" stop-color="#edc3b3"/>
-      <stop offset="1" stop-color="#e5b5a4"/>
-    </linearGradient>
-    <linearGradient id="ph-nail-side" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
-      <stop offset=".26" stop-color="#fff" stop-opacity=".04"/>
-      <stop offset=".70" stop-color="#b57f6a" stop-opacity=".10"/>
-      <stop offset="1" stop-color="#8a5540" stop-opacity=".42"/>
-    </linearGradient>
-    <linearGradient id="ph-fadeg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset=".86" stop-color="#fff"/>
-      <stop offset="1" stop-color="#000"/>
-    </linearGradient>
-    <mask id="ph-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="230" height="300">
-      <rect x="0" y="0" width="230" height="300" fill="url(#ph-fadeg)"/>
-    </mask>
-    <filter id="ph-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>
-    <filter id="ph-soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2"/></filter>
-    <filter id="ph-grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.40  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.20 0" result="g"/>
-      <feComposite in="g" in2="SourceGraphic" operator="in"/>
-    </filter>
-  </defs>
-
-  <g mask="url(#ph-fade)">
-  <!-- ===== single hand silhouette (thumb tip → curled fingers → wrist) ===== -->
-  <path d="M 34 30
-           C 39 17 47 11 55 11 C 64 11 72 17 76 30
-           C 80 33 88 22 102 18 C 126 14 150 30 166 52
-           C 182 74 193 106 198 144 C 202 172 206 202 208 238
-           C 210 262 210 284 208 300 L 46 300
-           C 34 284 24 262 18 238 C 14 222 13 210 14 200
-           C 14 180 15 158 17 134 C 19 108 25 82 33 58
-           C 35 48 34 38 34 30 Z" fill="url(#ph-thumb)"/>
-
-  <!-- mass gradient overlay (right of the thumb crease) -->
-  <path d="M 76 30 C 80 33 88 22 102 18 C 126 14 150 30 166 52
-           C 182 74 193 106 198 144 C 202 172 206 202 208 238
-           C 210 262 210 284 208 300 L 126 300
-           C 124 266 122 232 118 200 C 115 164 110 134 104 108
-           C 99 88 92 72 84 60 C 80 44 78 36 76 30 Z" fill="url(#ph-mass)"/>
-  <!-- vertical depth -->
-  <path d="M 34 30 C 39 17 47 11 55 11 C 64 11 72 17 76 30 C 80 33 88 22 102 18 C 126 14 150 30 166 52 C 182 74 193 106 198 144 C 202 172 206 202 208 238 C 210 262 210 284 208 300 L 46 300 C 34 284 24 262 18 238 C 14 222 13 210 14 200 C 14 180 15 158 17 134 C 19 108 25 82 33 58 C 35 48 34 38 34 30 Z" fill="url(#ph-vert)"/>
-
-  <!-- ===== curled fingers / back of hand ===== -->
-  <!-- groove shadow between thumb and fist -->
-  <path d="M 77 38 C 85 52 93 72 100 96 C 107 122 112 152 116 182 C 119 212 122 248 126 300 L 146 300 C 140 252 134 212 128 176 C 122 140 114 108 104 84 C 96 64 86 46 78 34 Z" fill="#7c4827" opacity=".45" filter="url(#ph-soft)"/>
-  <!-- lower-right depth -->
-  <path d="M 150 152 C 172 166 190 208 196 300 L 152 300 C 152 246 148 190 142 152 Z" fill="#7a4626" opacity=".36" filter="url(#ph-soft)"/>
-  <!-- curled middle finger ridge: highlight + grooves -->
-  <path d="M 100 25 C 122 23 142 36 156 56 C 166 72 172 90 176 108" fill="none" stroke="#fff0dc" stroke-width="7" stroke-linecap="round" opacity=".42" filter="url(#ph-soft)"/>
-  <path d="M 92 46 C 110 42 128 50 142 66 C 150 76 156 88 160 100" fill="none" stroke="#9d6745" stroke-width="1.7" stroke-linecap="round" opacity=".5" filter="url(#ph-soft2)"/>
-  <path d="M 112 84 C 128 92 142 106 151 124 C 154 130 156 136 157 140" fill="none" stroke="#9d6745" stroke-width="1.5" stroke-linecap="round" opacity=".42"/>
-  <path d="M 118 134 C 134 142 148 156 157 174 C 160 180 162 186 163 190" fill="none" stroke="#9d6745" stroke-width="1.4" stroke-linecap="round" opacity=".34"/>
-  <path d="M 104 28 C 122 27 140 36 152 52 C 138 42 121 35 102 35 Z" fill="#fff3e2" opacity=".55" filter="url(#ph-soft2)"/>
-
-  <!-- ===== index fingertip peeking left of thumb ===== -->
-  <path d="M 6 96 C 4 88 7 79 15 75 C 23 71 30 72 33 77 L 34 102 L 16 104 Z" fill="url(#ph-idx)"/>
-  <path d="M 5 90 C 4 84 6 79 9 77 C 12 81 13 87 12 92 Z" fill="#f4e0d4" opacity=".8"/>
-  <path d="M 14 76 C 19 73 26 73 30 77" fill="none" stroke="#8a573a" stroke-width="1.4" opacity=".4" filter="url(#ph-soft2)"/>
-
-  <!-- ===== thumb shading ===== -->
-  <!-- right side cylinder shade -->
-  <path d="M 76 56 C 84 70 92 88 97 108 C 103 136 109 168 113 200 C 116 232 120 266 124 300 L 98 300 C 95 258 91 216 86 184 C 81 150 74 118 66 94 C 62 80 60 68 60 58 Z" fill="#8a4f2c" opacity=".40" filter="url(#ph-soft2)"/>
-  <!-- silhouette crease line -->
-  <path d="M 76 34 C 82 50 90 68 97 90 C 104 114 110 142 114 170 C 117 198 121 240 125 300" fill="none" stroke="#6b3a1c" stroke-width="2.4" stroke-linecap="round" opacity=".5" filter="url(#ph-soft2)"/>
-  <!-- thumb left rim light -->
-  <path d="M 29 68 C 23 96 20 132 18 172" fill="none" stroke="#fff1dc" stroke-width="4.5" stroke-linecap="round" opacity=".55" filter="url(#ph-soft)"/>
-  <!-- faint left contour -->
-  <path d="M 34 32 C 30 44 28 56 25 72 C 20 100 17 138 15 176 C 14 190 14 200 16 216" fill="none" stroke="#6b3a1c" stroke-width="1.3" stroke-linecap="round" opacity=".32"/>
-
-  <!-- ===== nail ===== -->
-  <path d="M 36 30 C 36 20 43 14 55 14 C 68 14 74 20 74 30 L 74 51 C 74 58 66 62 55 62 C 44 62 36 58 36 51 Z" fill="url(#ph-nail)"/>
-  <path d="M 36 30 C 36 20 43 14 55 14 C 68 14 74 20 74 30 L 74 51 C 74 58 66 62 55 62 C 44 62 36 58 36 51 Z" fill="url(#ph-nail-side)"/>
-  <path d="M 37 30 C 37 20 44 14 55 14 C 66 14 73 20 73 30 L 73 33 C 69 28 63 25 55 25 C 47 25 41 28 37 33 Z" fill="#fffaf5" opacity=".92"/>
-  <ellipse cx="56" cy="46" rx="14" ry="15" fill="#f0b1ab" opacity=".28" filter="url(#ph-soft2)"/>
-  <path d="M 43 25 C 41 35 41 47 44 57" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".6" filter="url(#ph-soft2)"/>
-  <path d="M 65 28 C 67 37 67 46 64 55" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".35" filter="url(#ph-soft2)"/>
-  <path d="M 50 20 C 50 30 50 44 51 57" fill="none" stroke="#ba836c" stroke-width=".7" opacity=".33"/>
-  <path d="M 59 19 C 59 31 59 45 59 57" fill="none" stroke="#ba836c" stroke-width=".7" opacity=".26"/>
-  <path d="M 37 54 C 42 60 48 63 55 63 C 62 63 69 60 73 54" fill="none" stroke="#8f5a3d" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-  <path d="M 33 50 C 33 61 43 67 55 67 C 67 67 77 61 77 50" fill="none" stroke="#c08a64" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
-  <path d="M 35 57 C 39 68 46 72 55 72 C 64 72 71 68 75 57" fill="none" stroke="#fbe4cc" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
-
-  <!-- ===== thumb knuckle wrinkles ===== -->
-  <path d="M 30 80 C 42 74 55 75 65 82" fill="none" stroke="#a26a48" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
-  <path d="M 26 90 C 39 84 56 86 70 93" fill="none" stroke="#a26a48" stroke-width="1.3" stroke-linecap="round" opacity=".42"/>
-  <path d="M 24 100 C 38 95 54 96 66 102" fill="none" stroke="#a26a48" stroke-width="1.2" stroke-linecap="round" opacity=".34"/>
-  <path d="M 52 76 C 54 86 52 96 48 106" fill="none" stroke="#a26a48" stroke-width="1.2" stroke-linecap="round" opacity=".4"/>
-  <path d="M 62 88 C 67 90 70 93 73 97" fill="none" stroke="#a26a48" stroke-width="1.1" stroke-linecap="round" opacity=".38"/>
-  <path d="M 32 83 C 43 78 55 79 64 85" fill="none" stroke="#ffe9d2" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-  <path d="M 28 93 C 40 88 55 90 67 96" fill="none" stroke="#ffe9d2" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>
-
-  <!-- contact shadow at the card top edge (subtle) -->
-  <path d="M 34 17 C 43 10 67 10 76 17" fill="none" stroke="#4c2413" stroke-width="2.2" stroke-linecap="round" opacity=".28" filter="url(#ph-soft2)"/>
-
-  <!-- soft skin grain -->
-  <path d="M 34 30 C 39 17 47 11 55 11 C 64 11 72 17 76 30 C 80 33 88 22 102 18 C 126 14 150 30 166 52 C 182 74 193 106 198 144 C 202 172 206 202 208 238 C 210 262 210 284 208 300 L 46 300 C 34 284 24 262 18 238 C 14 222 13 210 14 200 C 14 180 15 158 17 134 C 19 108 25 82 33 58 C 35 48 34 38 34 30 Z" fill="#e2ad86" filter="url(#ph-grain)" opacity=".95"/>
-  </g>
-</svg>`;
+  const HAND_AX = 0.21932, HAND_AY = 0.00889;
+  const HAND_IMG = 'assets/hand_real.png';
+  try { (new Image()).src = HAND_IMG; } catch (e) { /* 첫 핀치 전 미리 로드 */ }
 
   function makePinchHand(anchor, kind) {
     const el = document.createElement('div');
     el.className = 'pinch-hand' + (kind === 'ai' ? ' ai' : '');
-    el.innerHTML = '<div class="pinch-rot">' + PINCH_SVG + '</div>';
+    el.innerHTML = '<div class="pinch-rot"><img src="' + HAND_IMG + '" alt="" draggable="false"></div>';
     animLayerEl().appendChild(el);
     const w = el.offsetWidth, h = el.offsetHeight;
     el.style.left = (anchor.x - w * HAND_AX) + 'px';
@@ -738,6 +606,10 @@
       const el = makeFloatCard(drawnId, r2(dr), true);
       floats.set(drawnId, el);
       el.style.zIndex = '36';
+      /* 더미에서 패 뽑기: 손이 더미 위로 다가와(내 손=아래 / 상대 손=위) → 패를 집은 채 뒤집기·확인 → 바닥까지 함께 휙 내려놓고 퇴장 */
+      const isAiDraw = actor !== 'user';
+      const dhand = makePinchHand({ x: dr.left + dr.width * 0.69, y: dr.top + dr.height * (isAiDraw ? 0.37 : 0.63) }, isAiDraw ? 'ai' : 'user');
+      await handIn(dhand, isAiDraw);
       const flip = el.querySelector('.flip3d');
       if (flip) {
         const fa = flip.animate([{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }], { duration: TIMING.flip, easing: 'cubic-bezier(.3,.1,.4,1)', fill: 'forwards' });
@@ -770,7 +642,14 @@
         }
       }
       el.style.zIndex = '38';
-      await animateFloat(el, to, { duration: TIMING.drawnFly, arc: 46, rot: 6 });
+      const dFrom = reanchor(el);
+      const ddx = to.left - dFrom.left, ddy = to.top - dFrom.top;
+      const dScale = to.width / dFrom.width, dArc = 46, dRot = 6;
+      const dca = el.animate(arcFrames(ddx, ddy, dArc, dRot, dScale), { duration: TIMING.drawnFly, fill: 'forwards' });
+      const dha = dhand.animate(arcFrames(ddx, ddy, dArc, dRot, 1), { duration: TIMING.drawnFly, fill: 'forwards' });
+      try { await Promise.all([dca.finished, dha.finished]); } catch (e) { /* noop */ }
+      reanchor(el);
+      handOut(dhand, isAiDraw);
     }
 
     // 3) 짝 맞음 : 밝은 금빛 테두리 + 살짝 확대(1.12)로 ~420ms 정지 + 쪽!/짝!
