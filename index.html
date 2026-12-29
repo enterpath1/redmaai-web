@@ -5394,6 +5394,46 @@ html.has-auth-hint #view-redma{display:block!important}
   #jraCrossTable .mini-input.num, #jraPicksTable .mini-input.num{width:44px}
   #jraCrossTable th:nth-child(7), #jraCrossTable td:nth-child(7), #jraPicksTable th:nth-child(7), #jraPicksTable td:nth-child(7){min-width:225px}
 }
+/* ===== 🎮 레드겜 관리 (atab-14 · data-atab=14) — 2026-12-29 ===== */
+#atab-14 .rgadm-sum{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;margin-left:6px;font-size:15.5px;font-weight:900;color:var(--strong)}
+#atab-14 .rgadm-sum b{font-size:19px;font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums}
+#atab-14 #rgadmMode{white-space:normal;word-break:keep-all;max-width:100%;line-height:1.4}
+[data-theme="light"] #atab-14 .rgadm-sum b{color:#B45309}
+#atab-14 .rgadm-list{display:flex;flex-direction:column;gap:9px}
+#atab-14 .rgadm-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;border:1px solid var(--line-2);background:rgba(255,255,255,.025)}
+#atab-14 .rgadm-row.is-off{opacity:.66;border-style:dashed}
+[data-theme="light"] #atab-14 .rgadm-row{background:#FFFFFF;border-color:rgba(15,23,42,.14)}
+#atab-14 .rgadm-no{flex:none;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#1B1303;background:linear-gradient(135deg,#F7C455,#D99A1F);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+#atab-14 .rgadm-row.is-off .rgadm-no{background:rgba(148,163,184,.16);color:var(--muted);box-shadow:none}
+#atab-14 .rgadm-main{flex:1 1 auto;min-width:0}
+#atab-14 .rgadm-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:16.5px;font-weight:900;color:var(--strong);line-height:1.3}
+#atab-14 .rgadm-desc{margin-top:2px;font-size:14.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+#atab-14 .rgadm-path{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+#atab-14 .rgadm-ctrl{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+#atab-14 .rgadm-move{display:inline-flex;gap:5px}
+#atab-14 .rgadm-mv{width:36px;height:36px;border-radius:9px;border:1px solid var(--line-2);background:rgba(255,255,255,.06);color:var(--text);font-size:15px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit}
+#atab-14 .rgadm-mv:hover:not(:disabled){border-color:rgba(245,185,66,.7);color:var(--gold-2)}
+#atab-14 .rgadm-mv:disabled{opacity:.32;cursor:not-allowed}
+[data-theme="light"] #atab-14 .rgadm-mv{background:#F8FAFC;border-color:rgba(15,23,42,.16)}
+#atab-14 .rgadm-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;line-height:1.45;white-space:nowrap}
+#atab-14 .rgadm-tag.on{color:#059669;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.45)}
+#atab-14 .rgadm-tag.off{color:#94A3B8;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.30)}
+[data-theme="light"] #atab-14 .rgadm-tag.on{color:#047857;background:#D1FAE5;border-color:rgba(5,150,105,.38)}
+[data-theme="light"] #atab-14 .rgadm-tag.off{color:#64748B;background:#F1F5F9;border-color:rgba(100,116,139,.30)}
+#atab-14 .rgadm-warn{display:flex;align-items:flex-start;gap:7px;margin:0 0 11px;padding:10px 13px;border-radius:11px;border:1px solid rgba(245,185,66,.55);background:rgba(245,185,66,.10);color:var(--gold-2);font-size:14.5px;font-weight:800;line-height:1.45}
+#atab-14 .rgadm-warn[hidden]{display:none}
+[data-theme="light"] #atab-14 .rgadm-warn{color:#92400E;background:#FEF3C7;border-color:rgba(146,64,14,.38)}
+#atab-14 .rgadm-guide{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line-2);background:rgba(245,185,66,.06);font-size:14.5px;color:var(--muted);line-height:1.55}
+#atab-14 .rgadm-guide b{color:var(--strong)}
+#atab-14 .rgadm-guide ul{margin:6px 0 0;padding-left:18px}
+#atab-14 .rgadm-guide li{margin:2px 0}
+@media (max-width:900px){
+  #atab-14 .rgadm-row{flex-wrap:wrap}
+  #atab-14 .rgadm-no{width:38px;height:38px;font-size:15px}
+  #atab-14 .rgadm-ctrl{width:100%;justify-content:space-between}
+  #atab-14 .a-head-actions{width:100%}
+  #atab-14 .a-head-actions .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 
 <script>
@@ -8224,7 +8264,7 @@ body.sk-lock{overflow:hidden}
               <div class="rgrp-foot" id="rgRankPopFoot"></div>
             </div>
           </div>
-          <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span>6개 오픈</span>
+          <span class="rgh-status"><span class="rgh-status-dot" aria-hidden="true"></span><span id="rghStatusCount">6개 오픈</span></span>
         </header>
 
         <div class="rgh-grid" id="redgameGrid">
@@ -8460,6 +8500,7 @@ body.sk-lock{overflow:hidden}
         <button type="button" class="side-sub-btn" data-aisec="cfg" onclick="switchAiSection('cfg')">⚙️ 변수·설정</button>
         <button type="button" class="side-sub-btn" data-aisec="rv" onclick="switchAiSection('rv')">📋 일별 결과 브리핑</button>
       </div>
+      <button class="side-btn" id="redgameAdminBtn" data-atab="14" onclick="switchAdminTab(14)"><span class="num">🎮</span>레드겜 관리</button>
       <button class="side-btn" id="custTreeBtn" data-atab-group="cust" onclick="adminCustBtnClick()" aria-controls="custSubNav" aria-expanded="false"><span class="num">👤</span>고객 관리<span class="ai-tree-chev" id="custTreeChev" aria-hidden="true">▸</span></button>
       <div class="ai-sub ai-sub-tree" id="custSubNav" role="group" aria-label="고객 관리 하위 메뉴" hidden>
         <button type="button" class="side-sub-btn" data-atab="10" onclick="switchAdminTab(10)">📡 고객 레이더</button>
@@ -10294,6 +10335,43 @@ body.sk-lock{overflow:hidden}
         </div>
       </section>
 
+      <!-- ===== 🎮 레드겜 관리 (atab-14 · data-atab=14) — 2026-12-29 ===== -->
+      <section class="atab" id="atab-14" aria-labelledby="rgadmTitle">
+        <div class="a-head">
+          <div>
+            <h2 id="rgadmTitle">🎮 레드겜 관리</h2>
+            <p>홈페이지 <b>레드겜</b>에 올릴 게임과 노출 순서를 정합니다. 기본 6종 중 최대 6개까지만 홈페이지에 노출되며, OFF 한 게임은 홈페이지에서 숨겨집니다. 저장하면 홈페이지 레드겜 탭 · 상단 메가메뉴 레드겜 열 · 모바일 ☰ 레드겜 메뉴에 함께 반영됩니다.</p>
+          </div>
+          <div class="a-head-actions">
+            <button type="button" class="btn btn-dark btn-sm" onclick="redgameAdminReset()">↩ 기본 6종 복원</button>
+            <button type="button" class="btn btn-primary btn-sm" id="rgadmSaveBtn" onclick="redgameAdminSave()">💾 저장하고 홈페이지 반영</button>
+          </div>
+        </div>
+
+        <div class="panel" id="rgadmPanel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🎮 레드겜 게임 목록 <span class="rgadm-sum" id="rgadmCountText">홈페이지 노출 게임: <b id="rgadmCount">6</b> / 6개</span></div>
+              <div class="panel-sub">번호는 홈페이지에 보이는 순서(01~06)입니다. ▲ ▼ 로 순서를 바꾸고, 토글로 노출 ON/OFF를 정한 뒤 [💾 저장하고 홈페이지 반영]을 누르세요.</div>
+            </div>
+            <span class="badge b-gray" id="rgadmMode">저장 위치 확인 중</span>
+          </div>
+          <div class="panel-body">
+            <div class="rgadm-warn" id="rgadmWarn" role="alert" hidden></div>
+            <div class="rgadm-list" id="rgadmList" role="list" aria-label="레드겜 게임 목록"></div>
+            <div class="rgadm-guide">
+              <b>미리보기 안내</b>
+              <ul>
+                <li>저장하면 Supabase <b>redma_site_settings</b>(<b>redgame</b>)에 저장되고, 홈페이지 <b>레드겜 탭 카드</b> · <b>상단 메가메뉴 레드겜 열</b> · <b>모바일 ☰ 레드겜 메뉴</b>가 선택한 게임·순서대로 동시에 바뀝니다.</li>
+                <li>최대 <b>6개</b>까지만 홈페이지에 올릴 수 있습니다. 6개가 모두 켜진 상태에서 7번째를 켜면 안내가 나오고 켜지지 않습니다.</li>
+                <li>Supabase에 연결되지 않은 로컬 미리보기에서는 이 브라우저의 <b>localStorage</b>에 저장되어 바로 홈페이지에 반영됩니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel-foot">※ 게임을 추가하려면 <b>index.html</b>의 <b>REDGAME_CATALOG</b> 배열에 한 줄만 추가하면 이 목록에 바로 나타납니다. (DB 스키마 변경 없음 · 기존 <b>redma_site_settings</b>의 <b>redgame</b> 키 사용)</div>
+        </div>
+      </section>
+
       <!-- ===== ⑩ 고객 레이더 (실시간 집계 · redma_click_events) ===== -->
       <section class="atab" id="atab-10" aria-labelledby="rdTitle">
         <div class="a-head">
@@ -11533,7 +11611,7 @@ function adminSvcBtnClick(){
   });
 })();
 function openAdmin(tab){
-  tab = Math.min(13, Math.max(1, Number(tab) || 1));
+  tab = Math.min(14, Math.max(1, Number(tab) || 1));
   if(!SUPA.session || !SUPA.profile || SUPA.profile.role !== 'admin'){
     window.authPendingAdminTab = tab;
     if(typeof openAuth === 'function') openAuth('login', '🔐 ADMIN 콘솔은 관리자 계정(redma_profiles.role = admin)으로 로그인해야 열립니다.');
@@ -11559,7 +11637,7 @@ function closeAdmin(){
   goView(currentView);
 }
 function switchAdminTab(n, skipAutoLoad){
-  n = Math.min(13, Math.max(1, Number(n) || 1));
+  n = Math.min(14, Math.max(1, Number(n) || 1));
   $$('.atab').forEach(el => el.classList.toggle('active', el.id === 'atab-' + n));
   $$('#sideNav .side-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.atab) === n));
   if(n === 9){
@@ -11645,6 +11723,7 @@ function switchAdminTab(n, skipAutoLoad){
   if(n === 10 && typeof radarOnOpen === 'function') radarOnOpen();
   if(n === 11 && typeof opsOnOpen === 'function') opsOnOpen();
   if(n === 12 && typeof renderAdminJra === 'function') renderAdminJra();
+  if(n === 14 && typeof redgameAdminOnOpen === 'function') redgameAdminOnOpen();
 }
 
 /* ---------- hero carousel ---------- */
@@ -20495,6 +20574,7 @@ async function renderAdminAll(){
   renderAdminAccounts();
   if(typeof renderAdminOps === 'function') renderAdminOps();
   if(typeof renderAdminJra === 'function') renderAdminJra();
+  if(typeof renderRedgameAdmin === 'function') renderRedgameAdmin();
 }
 
 /* ---------- 활성 경마일 자동 전환 감지 (30초) ---------- */
@@ -20801,6 +20881,7 @@ async function supaLoadPublicData(){
   if(eRes.data && eRes.data.length){ EXPERTS.length = 0; eRes.data.forEach(e => EXPERTS.push(supaMapExpert(e))); }
   if(sRes.data){ sRes.data.forEach(row => { SUPA.settings[row.key] = row.value; }); }
   supaApplyPasses();
+  if(typeof applyRedgameSettings === 'function'){ try{ applyRedgameSettings(); }catch(e){} }
   await supaReloadRaces();
 }
 async function supaLoadLounge(){
@@ -21025,6 +21106,7 @@ function supaSettingsChanged(key){
   if(key === 'slides'){ applyHeroSlides(); if(typeof renderSlideList === 'function') renderSlideList(); }
   if(key === 'passes'){ supaApplyPasses(); if(typeof renderPassAdmin === 'function') renderPassAdmin(); }
   if(key === 'notices'){ if(typeof renderNotices === 'function') renderNotices(); }
+  if(key === 'redgame'){ try{ if(typeof applyRedgameSettings === 'function') applyRedgameSettings(); }catch(e){} try{ if(typeof renderRedgameAdmin === 'function') renderRedgameAdmin(); }catch(e){} }
 }
 function supaBindRealtime(){
   if(!sb || typeof sb.channel !== 'function') return;
@@ -30211,6 +30293,275 @@ function opsOnOpen(){
 })();
 </script>
 
+<script id="redgameSettingsScript">
+/* ============================================================
+   🎮 레드겜 노출 관리 — 어드민 '레드겜 관리'(atab-14) + 홈페이지 동적 노출 (2026-12-29)
+   · 카탈로그(REDGAME_CATALOG)에 1줄 추가 → 어드민 '레드겜 관리' 목록에 바로 표시
+   · 최대 REDGAME_MAX(6)개까지만 홈페이지 노출
+   · 저장: Supabase redma_site_settings.key = 'redgame' (DB 스키마 변경 0건) · 미연결/실패 시 localStorage fallback
+   · 반영: #redgameGrid 카드 · 상단 메가메뉴 레드겜 열 · 모바일 ☰ 레드겜 아코디언 · 'N개 오픈' 배지
+   ============================================================ */
+(function(){
+  'use strict';
+  var MAX = 6;
+  var SETTINGS_KEY = 'redgame';
+  var LS_KEY = 'redma_redgame_settings_v1';
+
+  /* 게임 카탈로그 — 게임 추가 시 이 배열에 한 줄만 추가하면 어드민 '레드겜 관리' 목록에 바로 뜬다.
+     · id     : 게임 키(카드 data-game · 메가메뉴 act 'game:<id>' · 게임 맵 키)
+     · name   : 어드민·카드 표시 이름
+     · nav    : 메가메뉴·모바일 ☰ 짧은 이름(없으면 name)
+     · desc   : 한 줄 소개
+     · path   : 게임 경로(iframe src)
+     · fn     : 여는 함수(기존 openRedgame* 전역 함수)
+     · isNew  : 메가메뉴 NEW 배지
+     · icon   : 카드 템플릿이 없을 때 쓰는 대표 아이콘 */
+  var CATALOG = [
+    { id:'blind-race', name:'블라인드 레이스', nav:'블라인드 레이스', desc:'날짜·이름·배당 ZERO · 공식 영상 + 레드마 AI 자료 7종 + AI 힌트', path:'games/blind-race/index.html', fn:'openRedgameBlindRace', isNew:true, icon:'🎬' },
+    { id:'crossword', name:'경마 가로세로 낱말퍼즐', nav:'경마 낱말퍼즐', desc:'옛 신문 보던 기분으로 톡톡 · 순수 경마 용어 · 천지인/PC 키보드 지원', path:'games/crossword/index.html', fn:'openRedgameCrossword', isNew:false, icon:'🧩' },
+    { id:'ladder', name:'레드마 사다리', nav:'레드마 사다리', desc:'정통 사다리타기 · 박진감 질주 · 사운드 ON/OFF · 무료/차감 0', path:'games/ladder/index.html', fn:'openRedgameLadder', isNew:false, icon:'🪜' },
+    { id:'mario', name:'레드마리오', nav:'레드마리오', desc:'1,000m · 약 60초 한 판! 맨홀·허들 점프 + 황금 편자', path:'games/mario/index.html', fn:'openRedgameMario', isNew:false, icon:'🏇' },
+    { id:'jigsaw', name:'경마 질주조각', nav:'경마 질주조각', desc:'진짜 직소 퍼즐 · 경마 화보 12장 · 매 판 새 화보 · 초급~프로 4단계', path:'games/jigsaw/index.html', fn:'openRedgameJigsaw', isNew:false, icon:'🗺️' },
+    { id:'gostop', name:'레드마 고스톱', nav:'레드마 고스톱', desc:'정통 2인 맞고 · 쪽·뻑·따닥·싹쓸이 · 3D 광 5장 · 초급~프로', path:'games/gostop/index.html', fn:'openRedgameGostop', isNew:true, icon:'🃏' }
+  ];
+  window.REDGAME_CATALOG = CATALOG;   /* 게임 추가(1줄)·검증용 참조 */
+
+  function catIds(){ return CATALOG.map(function(g){ return g.id; }); }
+  function catGet(id){ for(var i=0;i<CATALOG.length;i++) if(CATALOG[i].id===id) return CATALOG[i]; return null; }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  function defaultState(){
+    var on = {};
+    CATALOG.forEach(function(g, i){ on[g.id] = (i < MAX); });
+    return { order: catIds(), on: on };
+  }
+  /* 어떤 입력이 와도 카탈로그 기준으로 정리 — 순서 누락 보충 · 최대 6개 초과 ON 차단 */
+  function normalize(raw){
+    var ids = catIds(), order = [];
+    if(raw && Array.isArray(raw.order)){
+      raw.order.forEach(function(id){ id = String(id); if(ids.indexOf(id) >= 0 && order.indexOf(id) < 0) order.push(id); });
+    }
+    ids.forEach(function(id){ if(order.indexOf(id) < 0) order.push(id); });
+    var on = {}, count = 0;
+    order.forEach(function(id){
+      var v = (raw && raw.on && typeof raw.on[id] === 'boolean') ? raw.on[id] : true;
+      if(v && count >= MAX) v = false;
+      if(v) count++;
+      on[id] = v;
+    });
+    return { order: order, on: on };
+  }
+  function countsOn(state){ var n = 0; state.order.forEach(function(id){ if(state.on[id]) n++; }); return n; }
+  function visibleIds(state){ return state.order.filter(function(id){ return !!state.on[id]; }).slice(0, MAX); }
+
+  function readLocal(){
+    try{ var o = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); return (o && typeof o === 'object' && Array.isArray(o.order)) ? o : null; }catch(e){ return null; }
+  }
+  function writeLocal(state){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+  function dbState(){
+    try{ var v = (typeof SUPA !== 'undefined' && SUPA && SUPA.settings) ? SUPA.settings[SETTINGS_KEY] : null; return (v && typeof v === 'object' && Array.isArray(v.order)) ? v : null; }catch(e){ return null; }
+  }
+  /* 우선순위: DB(redma_site_settings.redgame) → localStorage(로컬 미리보기) → 기본 6종 */
+  function resolveState(){
+    var db = dbState(); if(db) return normalize(db);
+    var ls = readLocal(); if(ls) return normalize(ls);
+    return defaultState();
+  }
+
+  /* ---------- 홈페이지 렌더 ---------- */
+  var TPL = null;   /* 정적 카드 원본 노드 (data-game 별) — 클론하지 않고 그대로 옮겨 쓴다(ID·핸들러 유지) */
+  function captureTemplates(){
+    if(TPL) return;
+    TPL = {};
+    var grid = document.getElementById('redgameGrid');
+    if(!grid) return;
+    Array.prototype.forEach.call(grid.querySelectorAll('.rgh-card[data-game]'), function(el){
+      TPL[el.getAttribute('data-game')] = el;
+    });
+  }
+  function genericCard(g, idx){
+    var art = document.createElement('article');
+    art.className = 'rgh-card rgh-open t01';
+    art.setAttribute('data-game', g.id);
+    art.setAttribute('data-slot', pad2(idx + 1));
+    art.setAttribute('aria-label', g.name + ' — 지금 플레이');
+    art.innerHTML =
+      '<div class="rgh-top"><span class="rgh-no">' + pad2(idx + 1) + '</span><span class="rgh-badge rgh-badge-open">지금 플레이</span></div>' +
+      '<div class="rgh-banner"><span class="rgh-emblem" style="display:grid;place-items:center;font-size:38px;line-height:1">' + (g.icon || '🎮') + '</span>' +
+      '<div class="rgh-lock"><h3 class="rgh-h3 rgh-title"><span>' + esc(g.name) + '</span></h3><span class="rgh-en">REDGAME</span></div></div>' +
+      '<p class="rgh-desc">' + esc(g.desc || '') + '</p>' +
+      '<button type="button" class="rgh-play" onclick="redgameOpenById(\'' + esc(g.id) + '\')">플레이 하기 <span aria-hidden="true">→</span></button>';
+    return art;
+  }
+  function renderGrid(state){
+    var grid = document.getElementById('redgameGrid');
+    if(!grid) return;
+    captureTemplates();
+    var ids = visibleIds(state);
+    Array.prototype.slice.call(grid.childNodes).forEach(function(n){ grid.removeChild(n); });
+    ids.forEach(function(id, i){
+      var g = catGet(id); if(!g) return;
+      var el = TPL[id] || (TPL[id] = genericCard(g, i));
+      el.setAttribute('data-slot', pad2(i + 1));
+      var no = el.querySelector('.rgh-no'); if(no) no.textContent = pad2(i + 1);
+      grid.appendChild(el);
+    });
+    if(!ids.length){
+      var e = document.createElement('div');
+      e.className = 'rgh-card rgh-empty';
+      e.innerHTML = '<span class="rgh-empty-label">노출 중인 게임이 없습니다</span>';
+      grid.appendChild(e);
+    }
+    var st = document.getElementById('rghStatusCount');
+    if(st) st.textContent = ids.length + '개 오픈';
+  }
+  window.redgameOpenById = function(id){
+    var g = catGet(id); if(!g) return;
+    try{ if(g.fn && typeof window[g.fn] === 'function'){ window[g.fn](); return; } }catch(e){}
+    if(typeof demoToast === 'function') demoToast('준비중인 게임입니다.');
+  };
+  window.redgameNavItems = function(){
+    var state = window.REDGAME_STATE || resolveState();
+    return visibleIds(state).map(function(id, i){
+      var g = catGet(id) || { id:id, name:id, nav:id, isNew:false };
+      return { num: pad2(i + 1), label: g.nav || g.name, act: 'game:' + id, open: true, isNew: !!g.isNew };
+    });
+  };
+  window.redgameVisibleCount = function(){
+    return visibleIds(window.REDGAME_STATE || resolveState()).length;
+  };
+
+  function applyRedgameSettings(state){
+    state = state ? normalize(state) : resolveState();
+    window.REDGAME_STATE = state;
+    renderGrid(state);
+    if(typeof window.redgameNavRefresh === 'function'){ try{ window.redgameNavRefresh(); }catch(e){} }
+    if(typeof window.megaSyncAdmin === 'function'){ try{ window.megaSyncAdmin(); }catch(e){} }
+    return state;
+  }
+  window.applyRedgameSettings = applyRedgameSettings;
+
+  /* ---------- 어드민 '레드겜 관리' (atab-14) ---------- */
+  var draft = null;   /* 편집 중 상태 — [💾 저장하고 홈페이지 반영]을 눌러야 홈페이지·DB에 반영 */
+
+  function currentAdminState(){
+    if(!draft) draft = normalize(window.REDGAME_STATE || resolveState());
+    return draft;
+  }
+  function warnEl(){ return document.getElementById('rgadmWarn'); }
+  function showWarn(msg){
+    var w = warnEl(); if(!w) return;
+    w.textContent = msg; w.hidden = !msg;
+  }
+  function hideWarn(){ var w = warnEl(); if(w){ w.hidden = true; w.textContent = ''; } }
+
+  function renderRedgameAdmin(){
+    var box = document.getElementById('rgadmList'); if(!box) return;
+    var st = currentAdminState();
+    var vis = visibleIds(st);
+    var cntEl = document.getElementById('rgadmCount'); if(cntEl) cntEl.textContent = String(countsOn(st));
+    var modeEl = document.getElementById('rgadmMode');
+    if(modeEl){
+      var canDb = false;
+      try{ canDb = !!(typeof sb !== 'undefined' && sb && typeof SUPA !== 'undefined' && SUPA.isAdmin); }catch(e){ canDb = false; }
+      modeEl.textContent = canDb ? "☁️ Supabase 저장 · 'redgame'" : '💾 로컬 미리보기(localStorage)';
+    }
+    box.innerHTML = st.order.map(function(id, i){
+      var g = catGet(id); if(!g) return '';
+      var on = !!st.on[id];
+      var pos = on ? (vis.indexOf(id) + 1) : 0;
+      return '<div class="rgadm-row' + (on ? '' : ' is-off') + '" data-id="' + esc(id) + '" role="listitem">' +
+        '<span class="rgadm-no" aria-label="노출 순번 ' + (pos ? pad2(pos) : '없음') + '">' + (pos ? pad2(pos) : '–') + '</span>' +
+        '<div class="rgadm-main">' +
+          '<div class="rgadm-name">' + esc(g.name) + ' <span class="rgadm-tag ' + (on ? 'on' : 'off') + '">' + (on ? '홈페이지 노출 중' : '숨김') + '</span></div>' +
+          '<div class="rgadm-desc">' + esc(g.desc || '') + '</div>' +
+          '<div class="rgadm-path">' + esc(g.path || '') + '</div>' +
+        '</div>' +
+        '<div class="rgadm-ctrl">' +
+          '<label class="switch"><input type="checkbox" data-rgadm-toggle="' + esc(id) + '"' + (on ? ' checked' : '') + ' onchange="redgameAdminToggle(\'' + esc(id) + '\', this)"><span class="track"></span><span class="sw-label">' + (on ? '노출 ON' : '노출 OFF') + '</span></label>' +
+          '<div class="rgadm-move">' +
+            '<button type="button" class="rgadm-mv" onclick="redgameAdminMove(\'' + esc(id) + '\', -1)" aria-label="' + esc(g.name) + ' 위로 이동"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+            '<button type="button" class="rgadm-mv" onclick="redgameAdminMove(\'' + esc(id) + '\', 1)" aria-label="' + esc(g.name) + ' 아래로 이동"' + (i === st.order.length - 1 ? ' disabled' : '') + '>▼</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  window.renderRedgameAdmin = renderRedgameAdmin;
+
+  window.redgameAdminOnOpen = function(){
+    draft = normalize(window.REDGAME_STATE || resolveState());
+    hideWarn();
+    renderRedgameAdmin();
+  };
+  window.redgameAdminToggle = function(id, el){
+    var st = currentAdminState();
+    hideWarn();
+    if(el && el.checked){
+      if(countsOn(st) >= MAX){
+        el.checked = false;
+        var msg = '최대 6개까지만 홈페이지에 올릴 수 있습니다. 다른 게임을 먼저 해제해 주세요.';
+        showWarn('⚠️ ' + msg);
+        if(typeof demoToast === 'function') demoToast(msg);
+        return;
+      }
+      st.on[id] = true;
+    } else {
+      st.on[id] = false;
+    }
+    renderRedgameAdmin();
+  };
+  window.redgameAdminMove = function(id, dir){
+    var st = currentAdminState();
+    var i = st.order.indexOf(id), j = i + (Number(dir) || 0);
+    if(i < 0 || j < 0 || j >= st.order.length) return;
+    var t = st.order[i]; st.order[i] = st.order[j]; st.order[j] = t;
+    hideWarn();
+    renderRedgameAdmin();
+  };
+  window.redgameAdminReset = function(){
+    draft = defaultState();
+    hideWarn();
+    renderRedgameAdmin();
+    if(typeof demoToast === 'function') demoToast('기본 6종으로 되돌렸습니다 — [💾 저장하고 홈페이지 반영]을 누르면 적용됩니다.');
+  };
+  window.redgameAdminSave = async function(){
+    var st = normalize(currentAdminState());
+    var payload = { order: st.order.slice(), on: Object.assign({}, st.on) };
+    var triedDb = false, dbOk = false, dbErr = '';
+    if(typeof sb !== 'undefined' && sb && typeof SUPA !== 'undefined' && SUPA.isAdmin){
+      triedDb = true;
+      try{
+        var res = await sb.from('redma_site_settings').upsert({ key: SETTINGS_KEY, value: payload, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+        if(res && res.error) throw res.error;
+        dbOk = true;
+        SUPA.settings = SUPA.settings || {};
+        SUPA.settings[SETTINGS_KEY] = payload;
+      }catch(e){ dbErr = (e && e.message) || String(e); }
+    }
+    writeLocal(payload);
+    applyRedgameSettings(payload);
+    draft = normalize(payload);
+    hideWarn();
+    renderRedgameAdmin();
+    if(dbOk){
+      if(typeof demoToast === 'function') demoToast('💾 저장 완료 — 홈페이지 레드겜 · 메가메뉴 · 모바일 ☰ 메뉴에 반영되었습니다.');
+    } else if(triedDb){
+      if(typeof demoToast === 'function') demoToast('⚠️ DB 저장 실패 — 이 브라우저(localStorage)에만 저장했습니다.');
+      console.warn('redgame settings db save failed', dbErr);
+    } else {
+      if(typeof demoToast === 'function') demoToast('💾 로컬 미리보기 저장 완료 — 이 브라우저(localStorage)에서 홈페이지 레드겜에 반영됩니다.');
+    }
+    return dbOk;
+  };
+
+  /* 초기 반영(로컬/기본) — DB 설정은 supaLoadPublicData 가 불러온 뒤 applyRedgameSettings() 로 다시 적용 */
+  try{ applyRedgameSettings(); }catch(e){ console.warn('redgame settings init', e); }
+  try{ renderRedgameAdmin(); }catch(e){}
+})();
+</script>
+
 <script id="redgameIntroScript">
 /* ============ 레드겜 진입 인트로 (원본 RA 로고 · 2.4초, 2026-12-27) ============
    '레드마 라운지' 인트로와 같은 시간: OUT_AT=2000, END_AT=2400.
@@ -30799,14 +31150,9 @@ function opsOnOpen(){
       { label:'JRA 룸', act:'talk:jra' },
       { label:'통계 예상', act:'talk:stats' }
     ]},
-    { view:'redgame', label:'레드겜', title:'레드겜', en:'RED GAME', game:true, items:[
-      { num:'01', label:'블라인드 레이스', act:'game:blind-race', open:true, isNew:true },
-      { num:'02', label:'경마 낱말퍼즐', act:'game:crossword', open:true },
-      { num:'03', label:'레드마 사다리', act:'game:ladder', open:true },
-      { num:'04', label:'레드마리오', act:'game:mario', open:true },
-      { num:'05', label:'경마 질주조각', act:'game:jigsaw', open:true },
-      { num:'06', label:'레드마 고스톱', act:'game:gostop', open:true, isNew:true }
-    ]}
+    { view:'redgame', label:'레드겜', title:'레드겜', en:'RED GAME', game:true,
+      /* 🎮 레드겜 노출 게임·순서는 어드민 '레드겜 관리' 설정(REDGAME_CATALOG · 최대 6개)을 따른다 (2026-12-29) */
+      items:(typeof window.redgameNavItems === 'function' ? window.redgameNavItems() : []) }
   ];
 
   function isAdmin(){
@@ -30817,7 +31163,8 @@ function opsOnOpen(){
     var col = document.getElementById('megaColGame');
     if(col) col.classList.toggle('is-admin', adm);
     var st = document.getElementById('megaGameState');
-    if(st) st.textContent = adm ? '6개 오픈' : '오픈 준비 중';
+    var rgN = (typeof window.redgameVisibleCount === 'function') ? window.redgameVisibleCount() : 6;
+    if(st) st.textContent = adm ? (rgN + '개 오픈') : '오픈 준비 중';
     var note = document.getElementById('mobRedgameNote');
     if(note) note.hidden = adm;
     var locks = document.querySelectorAll('.mega-lock');
@@ -30910,6 +31257,7 @@ function opsOnOpen(){
 
   /* ---------- PC: 전체 가로 메가메뉴 바 ---------- */
   var megaBar = document.getElementById('megaBar');
+  var megaGameBox = null, mobGamePanel = null;
   var navBtns = Array.prototype.slice.call(document.querySelectorAll('#siteNav .nav-btn'));
   var hoverMq = (window.matchMedia) ? window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)') : null;
   function canHoverMega(){ return !!(hoverMq && hoverMq.matches); }
@@ -30927,6 +31275,7 @@ function opsOnOpen(){
       if(g.game){
         col.id = 'megaColGame';
         var box = document.createElement('div'); box.className = 'mega-game-box';
+        megaGameBox = box;
         var bh = document.createElement('div'); bh.className = 'mega-game-head';
         bh.innerHTML = '<span class="mega-col-t mega-game-t">' + g.label + '</span><span class="mega-game-en">' + g.en + '</span><span class="mega-game-state" id="megaGameState">오픈 준비 중</span>';
         box.appendChild(bh);
@@ -31130,6 +31479,7 @@ function opsOnOpen(){
       head.innerHTML = '<span class="macc-label">' + g.label + '</span><span class="macc-chev" aria-hidden="true">▾</span>';
       var panel = document.createElement('div'); panel.className = 'macc-panel'; panel.id = 'maccPanel' + i; panel.hidden = true;
       if(g.game){
+        mobGamePanel = panel;
         var note = document.createElement('div'); note.className = 'macc-game-note'; note.id = 'mobRedgameNote'; note.textContent = '🔒 레드겜은 오픈 준비 중입니다.';
         panel.appendChild(note);
       }
@@ -31171,6 +31521,32 @@ function opsOnOpen(){
   }
   buildMobile();
   syncAdminUi();
+
+  /* 🎮 레드겜 노출 설정이 바뀌면(어드민 저장·DB 실시간) 메가메뉴·모바일 ☰ 레드겜 항목만 다시 그린다 (2026-12-29) */
+  function redgameItemBtn(it, mobile){
+    var b = document.createElement('button'); b.type = 'button';
+    b.className = mobile ? 'macc-item macc-game-item' : 'mega-item mega-game-item is-open-game';
+    b.setAttribute('data-act', it.act);
+    if(it.open) b.setAttribute('data-mega-open-game', '');
+    b.innerHTML = '<span class="mega-num">' + it.num + '</span>' + (mobile ? '<span class="macc-item-t">' + it.label + '</span>' : '<span class="mega-glabel">' + it.label + '</span>') + (it.isNew ? '<span class="mega-new">NEW</span>' : '') + (it.open ? '<span class="mega-lock" aria-hidden="true" hidden>🔒</span>' : '');
+    return b;
+  }
+  function refreshRedgameNav(){
+    var items = (typeof window.redgameNavItems === 'function') ? window.redgameNavItems() : null;
+    if(!items) return;
+    for(var i = 0; i < NAV.length; i++){ if(NAV[i].game) NAV[i].items = items; }
+    if(megaGameBox){
+      Array.prototype.slice.call(megaGameBox.querySelectorAll('.mega-game-item')).forEach(function(el){ el.remove(); });
+      items.forEach(function(it){ megaGameBox.appendChild(redgameItemBtn(it, false)); });
+    }
+    if(mobGamePanel){
+      Array.prototype.slice.call(mobGamePanel.querySelectorAll('.macc-game-item')).forEach(function(el){ el.remove(); });
+      items.forEach(function(it){ mobGamePanel.appendChild(redgameItemBtn(it, true)); });
+    }
+    syncAdminUi();
+    if(megaIsOpen) layoutMega();
+  }
+  window.redgameNavRefresh = refreshRedgameNav;
 
   /* ☰ 메뉴가 열릴 때(클릭·호버 어느 쪽이든) 관리자 상태를 다시 읽는다 */
   var pop = document.getElementById('hdrMenuPop');
