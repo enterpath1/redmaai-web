@@ -436,15 +436,16 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
 
 /* ============ footer ============ */
 .site-footer{border-top:1px solid var(--line);background:rgba(4,7,13,.72);margin-top:auto}
-.footer-inner{max-width:var(--maxw);margin:0 auto;padding:34px 24px 26px;display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:28px}
+.footer-inner{max-width:var(--maxw);margin:0 auto;padding:22px 24px 16px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(200px,1.05fr) minmax(0,1.25fr) minmax(204px,1fr);gap:20px}
 .f-brand{display:flex;align-items:center;gap:10px;border:none;background:transparent;color:inherit;font-family:inherit;text-align:left;padding:0;cursor:pointer}
-.f-desc{font-size:15px;color:var(--muted);line-height:1.65;margin:12px 0 0;max-width:360px}
-.f-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.f-col h5{margin:0 0 10px;font-size:14.5px;font-weight:800;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
-.f-link{display:block;border:none;background:none;padding:4px 0;color:var(--muted);font-size:16px;cursor:pointer;text-align:left}
+.f-desc{font-size:15px;color:var(--muted);line-height:1.55;margin:8px 0 0;max-width:none}
+.f-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.f-col h5{margin:0 0 6px;font-size:14.5px;font-weight:800;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.f-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+.f-link{display:block;border:none;background:none;padding:3px 0;color:var(--muted);font-size:16px;cursor:pointer;text-align:left}
 .f-link:hover{color:#fff}
-.f-col p{margin:0 0 6px;font-size:15px;color:var(--muted);line-height:1.55}
-.footer-bottom{max-width:var(--maxw);margin:0 auto;padding:14px 24px 22px;border-top:1px solid rgba(148,163,184,.09);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--dim);line-height:1.6}
+.f-col p{margin:0 0 4px;font-size:15px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.footer-bottom{max-width:var(--maxw);margin:0 auto;padding:10px 24px 14px;border-top:1px solid rgba(148,163,184,.09);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--dim);line-height:1.6}
 
 /* ============ admin console ============ */
 .admin{display:flex;min-height:100vh;background:#060912;position:relative}
@@ -625,8 +626,8 @@ main.site-main{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:22p
   .expert-grid{grid-template-columns:1fr}
   .live-layout,.talk-layout,.split-2{grid-template-columns:1fr}
   .vod-grid{grid-template-columns:1fr}
-  .footer-inner{grid-template-columns:1fr 1fr;padding:26px 16px 18px;gap:20px}
-  .footer-bottom{padding:12px 16px 20px}
+  .footer-inner{grid-template-columns:1fr 1fr;padding:20px 16px 14px;gap:16px}
+  .footer-bottom{padding:10px 16px 14px}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .admin{flex-direction:column}
   .admin-side{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line);padding:12px 14px;gap:10px}
@@ -1285,7 +1286,7 @@ body::before{
 [data-theme="light"] .toast{box-shadow:0 3px 0 rgba(15,23,42,.22), 0 8px 12px rgba(15,23,42,.18)}
 
 /* ---------- 9. 작은 정리 ---------- */
-.f-link{border-radius:6px;padding:4px 6px;margin:0 -6px}
+.f-link{border-radius:6px;padding:3px 6px;margin:0 -6px}
 .f-link:hover{background:rgba(255,255,255,.06)}
 [data-theme="light"] .f-link:hover{background:#EEF2F7}
 .data-table td.roi,.admin-table td.roi{text-shadow:none}
@@ -7418,8 +7419,8 @@ body.sk-lock{overflow:hidden}
         <button class="nav-btn" data-view="expert" onclick="goView('expert')">전문위원</button>
         -->
         <button class="nav-btn" data-view="japan" onclick="goView('japan')">JRA AI</button>
-        <button class="nav-btn" data-view="radar" onclick="goView('radar')">경주 레이더</button>
         <button class="nav-btn" data-view="quant" onclick="goView('quant')">퀀트매니저</button>
+        <button class="nav-btn" data-view="radar" onclick="goView('radar')">경주 레이더</button>
         <button class="nav-btn" data-view="live" onclick="goView('live')">예상지</button>
         <button class="nav-btn" data-view="ranking" onclick="goView('ranking')">분석 랭킹</button>
         <button class="nav-btn" data-view="talk" onclick="goView('talk')">레드마 라운지</button>
@@ -8381,19 +8382,21 @@ body.sk-lock{overflow:hidden}
             <span class="brand-sub">레이스픽 전문</span>
           </span>
         </button>
-        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼. 레드마AI · JRA AI · 경주 레이더 · 퀀트매니저 · 예상지 · 분석 랭킹 · 레드마 라운지 · 레드겜.</p>
+        <p class="f-desc">AI 전개 분석과 퀀트 데이터로 레이스픽을 제공하는 스포츠 데이터 플랫폼.</p>
         <div class="f-tags"><span class="badge b-data">⚡ AI 전개 분석</span><span class="badge b-gray">4경주 기준</span></div>
       </div>
       <div class="f-col">
         <h5>서비스 메뉴</h5>
-        <button class="f-link" onclick="goView('redma')">레드마AI</button>
-        <button class="f-link" onclick="goView('japan')">JRA AI</button>
-        <button class="f-link" onclick="goView('radar')">경주 레이더</button>
-        <button class="f-link" onclick="goView('quant')">퀀트매니저</button>
-        <button class="f-link" onclick="goView('live')">예상지</button>
-        <button class="f-link" onclick="goView('ranking')">분석 랭킹</button>
-        <button class="f-link" onclick="goView('talk')">레드마 라운지</button>
-        <button class="f-link" onclick="goView('redgame')">레드겜</button>
+        <div class="f-menu">
+          <button class="f-link" onclick="goView('redma')">레드마AI</button>
+          <button class="f-link" onclick="goView('japan')">JRA AI</button>
+          <button class="f-link" onclick="goView('quant')">퀀트매니저</button>
+          <button class="f-link" onclick="goView('radar')">경주 레이더</button>
+          <button class="f-link" onclick="goView('live')">예상지</button>
+          <button class="f-link" onclick="goView('ranking')">분석 랭킹</button>
+          <button class="f-link" onclick="goView('talk')">레드마 라운지</button>
+          <button class="f-link" onclick="goView('redgame')">레드겜</button>
+        </div>
       </div>
       <div class="f-col">
         <h5>이용 안내</h5>
@@ -30772,13 +30775,13 @@ function opsOnOpen(){
       { label:'1일 무료 체험', act:'trial' }
     ]},
     { view:'japan', label:'JRA AI', title:'JRA AI', en:'JAPAN RACING', items:[] },
-    { view:'radar', label:'경주 레이더', title:'경주 레이더', en:'RACE RADAR', items:[
-      { label:'KRA 국내', act:'radar:kr' },
-      { label:'JRA 일본', act:'radar:jp' }
-    ]},
     { view:'quant', label:'퀀트매니저', title:'퀀트매니저', en:'QUANT MANAGER', items:[
       { label:'전체 매니저 랭킹', act:'quantAll' },
       { label:'대회 참가 신청', act:'quantApply' }
+    ]},
+    { view:'radar', label:'경주 레이더', title:'경주 레이더', en:'RACE RADAR', items:[
+      { label:'KRA 국내', act:'radar:kr' },
+      { label:'JRA 일본', act:'radar:jp' }
     ]},
     { view:'live', label:'예상지', title:'예상지', en:'REDMA PAPER', items:[
       { label:'교차경주', act:'paper:cross' },
