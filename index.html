@@ -7216,6 +7216,16 @@ body.sk-lock{overflow:hidden}
 #view-radar .rr-lockmid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #view-radar .rr-lockmid span{padding:5px 11px;border-radius:999px;border:1px solid var(--rr-line-2);background:rgba(11,16,24,.62);font-size:12.5px;font-weight:800;color:#fff}
 [data-theme="light"] #view-radar .rr-lockmid span{background:rgba(255,255,255,.9);color:#0F172A}
+#view-radar .rr-corelock{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:170px;padding:18px 14px;border:1px solid var(--rr-line);border-radius:11px;background:var(--rr-inset);text-align:center}
+#view-radar .rr-corelock b{font-size:14.5px;font-weight:800;color:var(--rr-ink);line-height:1.4;word-break:keep-all}
+#view-radar .rr-corelock .rr-cta{width:auto;min-width:210px;max-width:280px}
+#view-radar .rrp-span .rr-corelock{min-height:110px}
+#view-radar .rr-preres{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:16px;border:1px dashed var(--rr-line-2);border-radius:12px;background:var(--rr-chip);text-align:center}
+#view-radar .rr-preres-ico{font-size:24px;line-height:1}
+#view-radar .rr-preres b{font-size:16px;font-weight:800;color:var(--rr-ink)}
+#view-radar .rr-preres-time{font-size:13px;font-weight:700;color:var(--rr-mut);font-variant-numeric:tabular-nums}
+#view-radar .rr-mode-note{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:7px 11px;border:1px solid var(--rr-line);border-radius:10px;background:var(--rr-chip);font-size:12.5px;font-weight:700;color:var(--rr-mut)}
+#view-radar .rr-mode-note[hidden]{display:none}
 #view-radar .rr-sk-t{width:36%;height:12px;margin-bottom:12px;border-radius:6px;background:var(--rr-bar)}
 #view-radar .rr-sk-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 #view-radar .rr-sk-row span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--rr-bar)}
@@ -7735,6 +7745,7 @@ body.sk-lock{overflow:hidden}
         <div class="rr-chips rr-races" id="rrRaces" role="group" aria-label="경주 선택"></div>
       </div>
       <div class="rr-racebar" id="rrRacebar"></div>
+      <div class="rr-mode-note" id="rrModeNote" hidden></div>
       <div class="rr-panel" id="rrPanelAll" data-rrpanel="all">
         <div class="rr-grid">
           <section class="rr-card rr-stats" id="rrStats" aria-label="능력치"></section>
@@ -31991,6 +32002,7 @@ function opsOnOpen(){
     }catch(e){}
     loadMetrics();
     loadPro();
+    loadCore4();
     try{ renderRadar(); }catch(e){}
   };
   window.radarOnData = function(){
@@ -32001,9 +32013,9 @@ function opsOnOpen(){
   /* ---------- 카드 조각 ---------- */
   var CARD_TIPS = {
     '능력치': '해당 경주 출전마 기준 상대 백분위(0~100)로 표시합니다. 초반(S1F)·뒷심(종반 200·600m)·기수/조교(최근 90일·조교)·최근 폼(3착률)·배당 가치(단승 기준).',
-    '전개도': '최근 5전 기록(초반 S1F · 코너 순위 · 종반 200m)으로 계산한 예상 전개 흐름입니다.',
+    '전개도': '최근 5전 기록(초반 S1F · 코너 순위 · 종반 200m)으로 계산한 전개 흐름입니다.',
     '주요 변수': '최근 성적, 거리 증감, 조교 횟수, 휴양 주기, 레이팅 변동 등 당일 눈에 띄는 호재·주의·변수 신호를 자동 정리합니다.',
-    '결과': '경주 확정 후 1~3착 순위, 기록, 확정 배당(단·복·쌍·삼복승) 및 예상 적중 여부를 표시합니다.',
+    '결과': '경주 확정 후 1~3착 순위, 기록, 확정 배당(단·복·쌍·삼복승)과 복기 결과를 표시합니다. 경기 시작 전에는 집계 전 상태를 보여 줍니다.',
     '게이트별 승률': '최근 3개월(2026.10.02~12.26) 서울·부경 경주에서 출발 게이트 번호별 성적입니다. 색이 밝을수록 복승률(2착 안)이 높고, 30전 미만 게이트는 표본 부족으로 색을 칠하지 않습니다.',
     '각질별 우승 비중': '서울 4코너 통과 순위 기준으로 선행(필드 상위 25%)·선입(60% 이내)·추입(그 외)을 나눠 우승 비중을 계산했습니다. 부경은 코너 통과 순위가 제공되지 않습니다.',
     '거리별 게이트 유불리': '거리대별로 안쪽(1~3번)·중간(4~7번)·바깥쪽(8번+) 게이트의 복승률을 비교합니다. 점선은 해당 경마장 전체 평균 복승률입니다.',
@@ -32045,7 +32057,7 @@ function opsOnOpen(){
       '</div>';
   }
   function lockedResultHTML(){
-    return cardHead('예상', '<span class="rr-state-chip is-pre">경기 전</span>') +
+    return cardHead('결과', '<span class="rr-state-chip is-pre">경기 전</span>') +
       '<div class="rr-lockwrap">' +
         '<div class="rr-blur" aria-hidden="true">' + skeletonHTML('res') + '</div>' +
         '<div class="rr-shade" aria-hidden="true"></div>' +
@@ -32056,6 +32068,28 @@ function opsOnOpen(){
         '</div>' +
       '</div>';
   }
+  /* 🎯 핵심 4경주 잠금 — 마번·말 이름·각질·그래프·배당·신뢰도 0건, 잠금 문구 + 구매 버튼만 */
+  function coreLockBoxHTML(){
+    return '<div class="rr-corelock">' +
+      '<b>🔒 핵심 4경주 · 유료 픽 구매 후 열람</b>' +
+      '<button type="button" class="rr-cta" onclick="radarSubscribe()">구독하고 전체 보기</button>' +
+    '</div>';
+  }
+  function coreLockCardHTML(title){
+    return cardHead(title, '') + coreLockBoxHTML();
+  }
+  /* 경기 시작 전 · 미집계 (일반 경주 발주 전 · 미구독 결과 카드) */
+  function preResultHTML(ctx){
+    var rk = ctx.rk || {};
+    var time = String(rk.time || '').trim();
+    if(!/^\d{1,2}:\d{2}$/.test(time)) time = '';
+    return cardHead('결과', '<span class="rr-state-chip is-pre">경기 전</span>') +
+      '<div class="rr-preres">' +
+        '<span class="rr-preres-ico" aria-hidden="true">⏳</span>' +
+        '<b>경기 시작 전 · 미집계</b>' +
+        (time ? '<span class="rr-preres-time">발주 예정 ' + esc(time) + '</span>' : '') +
+      '</div>';
+  }
 
   /* ---------- 실데이터 지표 (data/radar-metrics.json · KRA 경주성적정보) ---------- */
   var AXES = [
@@ -32064,6 +32098,14 @@ function opsOnOpen(){
     { key: 'jockey', label: '기수/조교',   unit: '90일 승률·복승률' },
     { key: 'form',   label: '최근 폼',     unit: '최근 3착률' },
     { key: 'odds',   label: '배당 가치',   unit: '확정 단승' }
+  ];
+  /* radar-metrics.json이 아직 없는 경주(발주 전 등) — 공개 출전표(컨센서스) 데이터만으로 만든 객관 지표 축 */
+  var CONS_AXES = [
+    { key: 'form',   label: '최근 폼', unit: '최근 3착률' },
+    { key: 'rating', label: '레이팅',   unit: '출전표 레이팅' },
+    { key: 'win',    label: '승률',     unit: '통산 승률' },
+    { key: 'place',  label: '3착률',   unit: '통산 3착률' },
+    { key: 'trng',   label: '조교',     unit: '조교 횟수' }
   ];
   function loadMetrics(){
     if(RADAR.metricsState === 'loading' || RADAR.metricsState === 'done') return;
@@ -32090,6 +32132,128 @@ function opsOnOpen(){
   }
   function secText(v){ var n = Number(v); return (isFinite(n) && n > 0) ? (Math.round(n * 10) / 10).toFixed(1) + '초' : ''; }
   function pctText(v){ var n = Number(v); return isFinite(n) ? Math.round(n) + '%' : ''; }
+
+  /* ---------- 🎯 핵심 4경주 판별 — 공개 data/ai_booster_reviews.json · days[].core4 [meet · rc_no] ----------
+     · 사용자가 보는 건 '어느 경주가 핵심 4경주인가' 목록뿐. 픽·마번은 절대 읽지 않는다.
+     · 그날 core4 목록이 없는 날짜(또는 JRA)는 안전하게 'unknown'(잠금)으로 둔다. */
+  var RR_CORE4 = { state: 'idle', map: {}, dates: {} };
+  function core4DateStr(v){ return String(v || '').replace(/[^0-9]/g, '').slice(0, 8); }
+  function applyCore4Data(raw){
+    var map = {}, dates = {};
+    if(raw && Array.isArray(raw.days)){
+      raw.days.forEach(function(day){
+        if(!day) return;
+        var d = core4DateStr(day.date_iso || day.date);
+        if(d.length !== 8) return;
+        dates[d] = true;
+        (day.core4 || []).forEach(function(c){
+          if(!c) return;
+          var meet = String(c.meet || c.track || '');
+          var no = Number(c.rc_no !== undefined ? c.rc_no : c.race_no);
+          if(!meet || !isFinite(no)) return;
+          map[d + '|' + meet + '|' + no] = true;
+        });
+      });
+    }
+    RR_CORE4.map = map; RR_CORE4.dates = dates;
+  }
+  function loadCore4(){
+    if(RR_CORE4.state === 'loading' || RR_CORE4.state === 'done') return;
+    try{
+      if(typeof RV !== 'undefined' && RV && RV.data && Array.isArray(RV.data.days)){
+        applyCore4Data(RV.data); RR_CORE4.state = 'done'; return;
+      }
+    }catch(e){}
+    RR_CORE4.state = 'loading';
+    try{
+      fetch('data/ai_booster_reviews.json', { cache: 'no-cache' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(j){ applyCore4Data(j); RR_CORE4.state = 'done'; if(radarIsCurrent()) renderRadar(); })
+        .catch(function(){ RR_CORE4.state = 'done'; if(radarIsCurrent()) renderRadar(); });
+    }catch(e){ RR_CORE4.state = 'done'; }
+  }
+  function core4StatusOf(track, race, region){
+    if(region !== 'kr' || !race) return 'unknown';
+    var d = core4DateStr(race.race_date);
+    /* 명시적으로 핵심 4경주가 확인된 경우(4경주 패스 구매 응답 · 관리자 AI 분석 데이터) */
+    try{
+      if(typeof SUPA !== 'undefined' && SUPA && Array.isArray(SUPA.lastCore4) && SUPA.lastCore4.some(function(x){ return x && String(x.track) === String(track) && Number(x.race_no) === Number(race.r); })) return 'core';
+    }catch(e){}
+    try{
+      if(typeof AIB !== 'undefined' && AIB && AIB.data && Array.isArray(AIB.data.live_predictions) && AIB.data.live_predictions.some(function(p){ return p && p.core4_selected === true && String(p.meet) === String(track) && Number(p.rc_no) === Number(race.r) && core4DateStr(p.rc_date) === d; })) return 'core';
+    }catch(e){}
+    if(RR_CORE4.state !== 'done') return 'unknown';
+    if(d.length !== 8 || !RR_CORE4.dates[d]) return 'unknown';
+    return RR_CORE4.map[d + '|' + String(track) + '|' + Number(race.r)] ? 'core' : 'general';
+  }
+
+  /* ---------- 일반 경주 객관 출전마 데이터 (race.ai 미참조 · KRA 성적 지표 / 출전표만) ---------- */
+  function pctRanks(vals){
+    var out = {}, ks = Object.keys(vals).filter(function(k){ return num(vals[k]) !== null; });
+    ks.forEach(function(k){
+      var v = num(vals[k]), better = 0, equal = 0;
+      ks.forEach(function(j){ var w = num(vals[j]); if(w > v) better++; else if(w === v) equal++; });
+      out[k] = (ks.length === 1) ? 50 : (100 * (1 - (better + (equal - 1) / 2) / (ks.length - 1)));
+    });
+    return out;
+  }
+  function buildConsensusMetrics(cRace){
+    var hs = (cRace && Array.isArray(cRace.horses)) ? cRace.horses : [];
+    if(!hs.length) return null;
+    var raw = { form: {}, rating: {}, win: {}, place: {}, trng: {} };
+    hs.forEach(function(h){
+      var no = Number(h.chul_no); if(!isFinite(no)) return;
+      var starts = num(h.starts), wins = num(h.wins), sec = num(h.seconds), thr = num(h.thirds);
+      raw.form[no] = num(h.recent_rate);
+      raw.rating[no] = num(h.rating);
+      raw.win[no] = (starts && starts > 0) ? ((wins || 0) / starts * 100) : null;
+      raw.place[no] = (starts && starts > 0) ? (((wins || 0) + (sec || 0) + (thr || 0)) / starts * 100) : null;
+      raw.trng[no] = num(h.trng_tcnt);
+    });
+    var pct = {};
+    Object.keys(raw).forEach(function(k){ pct[k] = pctRanks(raw[k]); });
+    var horses = {};
+    hs.forEach(function(h){
+      var no = Number(h.chul_no); if(!isFinite(no)) return;
+      var axes = {};
+      ['form', 'rating', 'win', 'place', 'trng'].forEach(function(k){
+        axes[k] = { v: (pct[k] && pct[k][no] !== undefined) ? pct[k][no] : null, raw: raw[k][no] };
+      });
+      horses[String(no)] = { hr_name: h.hr_name || '', jk_name: h.jk_name || '', tr_name: h.tr_name || '', axes: axes, flow: null };
+    });
+    return { horses: horses };
+  }
+  function objectiveTrio(ctx){
+    var mRace = ctx.mRace, ax = ctx.metricAxes || AXES, list = [];
+    if(mRace && mRace.horses){
+      Object.keys(mRace.horses).forEach(function(k){
+        var hm = mRace.horses[k], no = Number(k);
+        if(!isFinite(no) || !hm) return;
+        var vals = ax.map(function(a){ return axisVal(hm, a.key); }).filter(function(v){ return v !== null; });
+        if(!vals.length) return;
+        var avg = vals.reduce(function(a, b){ return a + b; }, 0) / vals.length;
+        list.push({ no: no, name: hm.hr_name || '', jk: hm.jk_name || '', avg: avg, cnt: vals.length });
+      });
+    }
+    if(!list.length && ctx.cRace && Array.isArray(ctx.cRace.horses)){
+      ctx.cRace.horses.forEach(function(h){
+        var no = Number(h.chul_no); if(!isFinite(no)) return;
+        var rate = num(h.recent_rate), rat = num(h.rating), st = num(h.starts), wn = num(h.wins);
+        var sc = 0, cnt = 0;
+        if(rate !== null){ sc += rate; cnt++; }
+        if(rat !== null){ sc += rat; cnt++; }
+        if(st && st > 0 && wn !== null){ sc += (wn / st * 100); cnt++; }
+        list.push({ no: no, name: h.hr_name || '', jk: h.jk_name || '', avg: cnt ? (sc / cnt) : -1, cnt: cnt });
+      });
+    }
+    list.sort(function(a, b){ return (b.avg - a.avg) || (b.cnt - a.cnt) || (a.no - b.no); });
+    return list.slice(0, 3).map(function(x, i){
+      var t = makeTrio(x.no, i, ctx.cRace, null, '지표 ' + (i + 1) + '위', false);
+      if(!t.name && x.name) t.name = x.name;
+      if(!t.jk && x.jk) t.jk = x.jk;
+      return t;
+    });
+  }
 
   /* ---------- 레이더 SVG ---------- */
   function radarSVG(axes, series){
@@ -32217,15 +32381,16 @@ function opsOnOpen(){
       return '<span><i style="background:' + t.color + '"></i>' + t.no + ' ' + esc(t.name || '—') + ' <em>' + esc(t.role) + '</em></span>';
     }).join('');
     var hms = trio.map(function(t){ return horseMetrics(ctx.mRace, t.no); });
-    var axes = AXES.map(function(ax){
+    var mAxes = ctx.metricAxes || AXES;
+    var axes = mAxes.map(function(ax){
       var ok = hms.some(function(hm){ return axisVal(hm, ax.key) !== null; });
       return { key: ax.key, label: ax.label, unit: ax.unit, status: ok ? 'ok' : 'na' };
     });
     var series = trio.map(function(t, i){
       var hm = hms[i], v = {};
-      AXES.forEach(function(ax){ v[ax.key] = axisVal(hm, ax.key); });
+      mAxes.forEach(function(ax){ v[ax.key] = axisVal(hm, ax.key); });
       return { color: t.color, no: t.no, v: v };
-    }).filter(function(se){ return AXES.some(function(ax){ return se.v[ax.key] !== null; }); });
+    }).filter(function(se){ return mAxes.some(function(ax){ return se.v[ax.key] !== null; }); });
     var svg = radarSVG(axes, series);
 
     var h = '', naList = [];
@@ -32245,7 +32410,10 @@ function opsOnOpen(){
           raw = (t.jk || (hm && hm.jk_name) || '');
           if(A.jk_win !== null && A.jk_win !== undefined) raw += ' ' + pctText(A.jk_win) + '·' + pctText(A.jk_place);
         }
-        else if(ax.key === 'form') raw = pctText(A.v);
+        else if(ax.key === 'form') raw = pctText((A.raw !== null && A.raw !== undefined) ? A.raw : A.v);
+        else if(ax.key === 'rating') raw = (A.raw !== null && A.raw !== undefined) ? String(Math.round(Number(A.raw) * 10) / 10) : '';
+        else if(ax.key === 'win' || ax.key === 'place') raw = pctText(A.raw);
+        else if(ax.key === 'trng') raw = (A.raw !== null && A.raw !== undefined) ? (Math.round(Number(A.raw)) + '회') : '';
         else if(ax.key === 'odds') raw = (A.win ? fmtOdds(A.win) : '');
         var w = Math.max(0, Math.min(100, v));
         block += '<div class="rr-bar-row" style="--hc:' + t.color + '"><span class="rr-hn">' + t.no + '</span><div class="rr-bar-t"><div class="rr-bar-f" style="width:' + w + '%"></div></div><span class="rr-bar-v">' + esc(raw) + '</span></div>';
@@ -32859,7 +33027,8 @@ function opsOnOpen(){
 
   function gateRaceHTML(m, ctx){
     var head = cardHead('선택 경주 게이트 판정', '<span class="rrp-scope">' + esc(m.meet) + ' 기준</span>');
-    if(ctx.locked) return head + '<div class="rrp-locked">🔒 멤버십 전용 — 경주 공개 후 확인할 수 있습니다.</div>';
+    if(ctx.coreLocked) return head + coreLockBoxHTML();
+    if(ctx.memberLocked) return head + '<div class="rrp-locked">🔒 멤버십 전용 — 경주 공개 후 확인할 수 있습니다.</div>';
     if(!ctx.trio || !ctx.trio.length) return head + '<div class="rr-empty">자료 없음</div>';
     var rd = rrpRaceData(ctx);
     var chips = ctx.trio.map(function(t){
@@ -32878,7 +33047,7 @@ function opsOnOpen(){
   /* ---------- 탭 3 · 기수·조교사 궁합 ---------- */
   function rrpPickMap(m, ctx){
     var map = {};
-    if(ctx && !ctx.locked && ctx.trio){
+    if(ctx && !ctx.coreLocked && !ctx.memberLocked && ctx.trio){
       var rd = rrpRaceData(ctx);
       ctx.trio.forEach(function(t, i){
         var h = (rd && rd.horses) ? rd.horses[String(t.no)] : null;
@@ -32956,7 +33125,7 @@ function opsOnOpen(){
     s += nonPick + pickS + '</svg>';
     // 범례
     var lg = '<div class="rrp-slegend">';
-    if(ctx && ctx.trio && !ctx.locked){
+    if(ctx && ctx.trio && ctx.trio.length && !ctx.coreLocked && !ctx.memberLocked){
       ctx.trio.forEach(function(t){
         var h = (rrpRaceData(ctx) || {}).horses ? rrpRaceData(ctx).horses[String(t.no)] : null;
         if(!h) return;
@@ -32988,14 +33157,13 @@ function opsOnOpen(){
     /* 열: 이 기수들이 가장 많이 호흡한 조교사 6명 (선택 경주 3두 조교사는 반드시 포함) */
     var trSum = {};
     pairs.forEach(function(p){ if(seenJ[p.jk]) trSum[p.tr] = (trSum[p.tr] || 0) + p.n; });
-    var cols = Object.keys(trSum).sort(function(a, b){ return (trSum[b] - trSum[a]) || (a < b ? -1 : 1); }).slice(0, 6);
+    /* 선택 3두 조교사는 먼저 확보하고, 남은 자리는 호흡 많은 순 → 6열 (이전에는 pop()이 먼저 넣은 선택 조교사를 지웠다) */
+    var pickTrs = [];
     Object.keys(picks).forEach(function(k){
       var pr = k.split('|');
-      if(rows.indexOf(pr[0]) >= 0 && cols.indexOf(pr[1]) < 0){
-        if(cols.length >= 6) cols.pop();
-        cols.push(pr[1]);
-      }
+      if(rows.indexOf(pr[0]) >= 0 && pickTrs.indexOf(pr[1]) < 0) pickTrs.push(pr[1]);
     });
+    var cols = pickTrs.concat(Object.keys(trSum).sort(function(a, b){ return (trSum[b] - trSum[a]) || (a < b ? -1 : 1); }).filter(function(tr){ return pickTrs.indexOf(tr) < 0; })).slice(0, Math.max(6, pickTrs.length));
     var hh = '<div class="rrp-heat" style="--hcols:' + cols.length + '">';
     hh += '<div class="rrp-hcorner">조교사</div>';
     cols.forEach(function(tr){ hh += '<div class="rrp-hhead">' + esc(tr) + '</div>'; });
@@ -33021,7 +33189,8 @@ function opsOnOpen(){
 
   function comboRaceHTML(m, ctx){
     var head = cardHead('선택 경주 기수·조교사 조합', '<span class="rrp-scope">' + esc(m.meet) + ' 기준</span>');
-    if(ctx.locked) return head + '<div class="rrp-locked">🔒 멤버십 전용 — 경주 공개 후 확인할 수 있습니다.</div>';
+    if(ctx.coreLocked) return head + coreLockBoxHTML();
+    if(ctx.memberLocked) return head + '<div class="rrp-locked">🔒 멤버십 전용 — 경주 공개 후 확인할 수 있습니다.</div>';
     if(!ctx.trio || !ctx.trio.length) return head + '<div class="rr-empty">자료 없음</div>';
     var rd = rrpRaceData(ctx);
     var cards = ctx.trio.map(function(t){
@@ -33189,17 +33358,12 @@ function opsOnOpen(){
     var revealed = false;
     try{ revealed = !!(typeof isRaceRevealed === 'function' && isRaceRevealed(track, race)); }catch(e){}
     var aiNums = (Array.isArray(race.ai) && race.ai.length === 3) ? race.ai.map(Number) : null;
-    var locked = !done && !(revealed && aiNums);
-    var trio = [];
-    if(done){
-      if(parsed && parsed.order){
-        trio = parsed.order.map(function(no, i){ return makeTrio(no, i, cRace, rRace, ['1착', '2착', '3착'][i], true); });
-      } else if(rRace && Array.isArray(rRace.result)){
-        trio = rRace.result.slice(0, 3).map(function(x, i){ return makeTrio(x.chul_no, i, cRace, rRace, ['1착', '2착', '3착'][i], true); });
-      }
-    } else if(!locked){
-      trio = aiNums.map(function(no, i){ return makeTrio(no, i, cRace, rRace, ['1순위', '2순위', '3순위'][i], false); });
-    }
+    /* 상태: done(종료) · pickOpen(발주 전 구독/무료체험 공개) · coreLocked(핵심 4경주 잠금) · generalPre(일반 경주 발주 전 무료) · memberLocked(미확인 잠금) */
+    var pickOpen = !done && revealed && !!aiNums;
+    var coreStatus = done ? 'done' : core4StatusOf(track, race, region);
+    var coreLocked = !pickOpen && coreStatus === 'core';
+    var generalPre = !pickOpen && coreStatus === 'general';
+    var memberLocked = !pickOpen && coreStatus === 'unknown';
     var entryCount = null;
     if(cRace){
       entryCount = num(cRace.n_entries);
@@ -33207,12 +33371,28 @@ function opsOnOpen(){
     }
     var tempC = (cRace && cRace.weather) ? num(cRace.weather.temperature_c) : null;
     var mRace = raceMetrics(track, race);
+    var metricAxes = AXES;
+    if(!mRace){ mRace = buildConsensusMetrics(cRace); metricAxes = CONS_AXES; }
+    var trio = [];
+    if(done){
+      if(parsed && parsed.order){
+        trio = parsed.order.map(function(no, i){ return makeTrio(no, i, cRace, rRace, ['1착', '2착', '3착'][i], true); });
+      } else if(rRace && Array.isArray(rRace.result)){
+        trio = rRace.result.slice(0, 3).map(function(x, i){ return makeTrio(x.chul_no, i, cRace, rRace, ['1착', '2착', '3착'][i], true); });
+      }
+    } else if(pickOpen){
+      trio = aiNums.map(function(no, i){ return makeTrio(no, i, cRace, rRace, ['1순위', '2순위', '3순위'][i], false); });
+    } else if(generalPre){
+      /* 일반 경주 발주 전 · 미구독 — race.ai 절대 미참조. 공개 지표·출전표만으로 상위 3두 */
+      trio = objectiveTrio({ cRace: cRace, mRace: mRace, metricAxes: metricAxes });
+    }
 
     if(el('rrRacebar')) el('rrRacebar').innerHTML = racebarHTML(sel, { done: done, entryCount: entryCount, tempC: tempC });
 
     var ctx = {
       region: region, sel: sel, rk: race, done: done, parsed: parsed, cRace: cRace, rRace: rRace,
-      trio: trio, locked: locked, entryCount: entryCount, mRace: mRace,
+      trio: trio, locked: (coreLocked || memberLocked), coreLocked: coreLocked, memberLocked: memberLocked,
+      generalPre: generalPre, pickOpen: pickOpen, entryCount: entryCount, mRace: mRace, metricAxes: metricAxes,
       hasHc: trio.some(function(t){ return !!t.hc; }),
       hasForm: trio.some(function(t){ return t.hc && num(t.hc.recent_rate) !== null; })
     };
@@ -33221,23 +33401,38 @@ function opsOnOpen(){
     try{ renderGateTab(ctx); }catch(e){}
     try{ renderComboTab(ctx); }catch(e){}
 
-    if(locked){
+    var noteEl = el('rrModeNote');
+    if(noteEl){
+      if(generalPre){ noteEl.hidden = false; noteEl.innerHTML = '<span aria-hidden="true">📊</span>출전마 데이터 비교 · 경기 전'; }
+      else { noteEl.hidden = true; noteEl.textContent = ''; }
+    }
+
+    if(coreLocked){
+      el('rrStats').innerHTML = coreLockCardHTML('능력치');
+      el('rrFlow').innerHTML = coreLockCardHTML('전개도');
+      el('rrVars').innerHTML = coreLockCardHTML('주요 변수');
+      el('rrResult').innerHTML = coreLockCardHTML('결과');
+      return;
+    }
+    if(memberLocked){
       el('rrStats').innerHTML = lockedCardHTML('능력치', 'stats');
       el('rrFlow').innerHTML = lockedCardHTML('전개도', 'flow');
       el('rrVars').innerHTML = lockedCardHTML('주요 변수', 'vars');
       el('rrResult').innerHTML = lockedResultHTML();
       return;
     }
-    el('rrStats').innerHTML = ctx.hasHc ? statsCardHTML(ctx) : (cardHead('능력치', '') + '<div class="rr-empty">자료 없음</div>');
+    var canStats = trio.length > 0 && (ctx.hasHc || !!ctx.mRace);
+    el('rrStats').innerHTML = canStats ? statsCardHTML(ctx) : (cardHead('능력치', '') + '<div class="rr-empty">자료 없음</div>');
     el('rrFlow').innerHTML = flowCardHTML(ctx);
-    el('rrVars').innerHTML = ctx.hasHc ? varsCardHTML(ctx) : (cardHead('주요 변수', '') + '<div class="rr-empty">자료 없음</div>');
-    el('rrResult').innerHTML = done ? resultCardHTML(ctx) : preCardHTML(ctx);
+    el('rrVars').innerHTML = trio.length ? varsCardHTML(ctx) : (cardHead('주요 변수', '') + '<div class="rr-empty">자료 없음</div>');
+    el('rrResult').innerHTML = done ? resultCardHTML(ctx) : (pickOpen ? preCardHTML(ctx) : preResultHTML(ctx));
   }
 
   initRadarTip();
   if(radarIsCurrent()){
     loadMetrics();
     loadPro();
+    loadCore4();
     try{ renderRadar(); }catch(e){}
   }
 })();
