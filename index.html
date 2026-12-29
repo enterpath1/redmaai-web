@@ -7138,8 +7138,11 @@ body.sk-lock{overflow:hidden}
 #view-radar .rr-track .trk-in{fill:none;stroke:var(--rr-inset);stroke-width:24}
 #view-radar .rr-track .trk-dash{fill:none;stroke:var(--rr-line-2);stroke-width:1.2;stroke-dasharray:3 9}
 #view-radar .rr-track .rr-fl-tail{fill:none;stroke-linecap:round;stroke-width:5.2;opacity:.5}
-#view-radar .rr-track .rr-fl-arr,#view-radar .rr-track .rr-fl-pills{transition:opacity .22s ease}
+#view-radar .rr-track .rr-fl-arr,#view-radar .rr-track .rr-fl-pills,#view-radar .rr-track .rr-fl-mkp{transition:opacity .22s ease}
 #view-radar .rr-track.is-anim .rr-fl-arr,#view-radar .rr-track.is-anim .rr-fl-pills{opacity:0}
+#view-radar .rr-track .rr-fl-mkp{opacity:0}
+#view-radar .rr-track.is-anim .rr-fl-mkp{opacity:1}
+#view-radar .rr-track .rr-fl-mkp-t{font-weight:800}
 [data-theme="light"] #view-radar .rr-track .trk-in{stroke:#FFFFFF}
 #view-radar .rr-track-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;pointer-events:none;text-align:center}
 #view-radar .rr-track-ov b{font-size:24px;font-weight:800;color:var(--rr-ink);letter-spacing:.01em}
@@ -32158,7 +32161,12 @@ function opsOnOpen(){
         arr += '<polygon points="' + end.toFixed(1) + ',' + y + ' ' + (end - 9).toFixed(1) + ',' + (y - 4.4) + ' ' + (end - 9).toFixed(1) + ',' + (y + 4.4) + '" style="fill:' + st.c + '"/>';
       }
       if(canAnim) tails += '<path class="rr-fl-tail" data-mi="' + mi + '" d="" style="stroke:' + m.color + '"/>';
-      dots += '<g class="rr-fl-mk" data-mi="' + mi + '"><circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="19" style="fill:' + m.color + ';stroke:var(--rr-card-b);stroke-width:2.2"/><text class="rr-fl-num" x="' + x.toFixed(1) + '" y="' + (y + 6.5) + '" text-anchor="middle" style="fill:#fff">' + esc(String(m.no)) + '</text></g>';
+      var mkp = '';
+      if(canAnim){
+        var mc = rrMkpCfg();
+        mkp = '<g class="rr-fl-mkp" aria-hidden="true"><rect x="0" y="0" width="' + mc.w + '" height="' + mc.h + '" rx="' + mc.r + '" style="fill:var(--rr-card-b);stroke:' + st.c + ';stroke-width:1.3"/><text class="rr-fl-mkp-t" x="0" y="0" text-anchor="middle" font-size="' + mc.fs + '" style="fill:' + st.c + '">' + esc(m.style) + '</text></g>';
+      }
+      dots += '<g class="rr-fl-mk" data-mi="' + mi + '"><circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="19" style="fill:' + m.color + ';stroke:var(--rr-card-b);stroke-width:2.2"/><text class="rr-fl-num" x="' + x.toFixed(1) + '" y="' + (y + 6.5) + '" text-anchor="middle" style="fill:#fff">' + esc(String(m.no)) + '</text>' + mkp + '</g>';
       pills += '<rect x="' + (x - 27).toFixed(1) + '" y="266" width="54" height="26" rx="13" style="fill:var(--rr-card-b);stroke:' + st.c + ';stroke-width:1.2"/>';
       pills += '<text class="rr-fl-pill" x="' + x.toFixed(1) + '" y="283.5" text-anchor="middle" style="fill:' + st.c + '">' + esc(m.style) + '</text>';
     });
@@ -32196,7 +32204,7 @@ function opsOnOpen(){
   }
 
   /* ---------- 전개 재생 (실데이터: 초반 S1F → 코너 각질 → 종반 뒷심) ---------- */
-  var RR_ANIM = { raf: 0, start: 0, state: 'idle', timer: 0 };
+  var RR_ANIM = { raf: 0, start: 0, state: 'idle', timer: 0, sides: [] };
   var RR_DUR = 5800;
   function rrReduced(){ try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
   function rrSmooth(u){ u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
@@ -32219,9 +32227,63 @@ function opsOnOpen(){
   function rrFlowMark(mi, x, y){
     var els = rrFlowEls(); if(!els || !els.svg) return;
     var g = els.svg.querySelector('.rr-fl-mk[data-mi="' + mi + '"]'); if(!g) return;
-    var c = g.querySelector('circle'), t = g.querySelector('text');
+    var c = g.querySelector('circle'), t = g.querySelector('.rr-fl-num');
     if(c){ c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); }
     if(t){ t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', (y + 6.5).toFixed(1)); }
+  }
+  /* 전개 재생 중 각질 배지(선행/선입/추입) — 마커 원에 붙어 함께 이동, 다른 마커·화면 밖과 겹치지 않는 방향을 매 프레임 선택 */
+  var RR_MKP_DIRS = [[0, 1], [0.7071, 0.7071], [-0.7071, 0.7071], [1, 0], [-1, 0], [0.7071, -0.7071], [-0.7071, -0.7071], [0, -1]];
+  var RR_MKP_VB = [2, 26, 518, 296];
+  function rrMkpCfg(){
+    var sm = false; try{ sm = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches); }catch(e){}
+    return sm ? { w: 44, h: 21, r: 10.5, fs: 16 } : { w: 34, h: 16, r: 8, fs: 11.5 };
+  }
+  function rrMkpRect(cx, cy, d, cfg){
+    var dist = 19 + 3 + Math.abs(d[0]) * cfg.w / 2 + Math.abs(d[1]) * cfg.h / 2;
+    var px = cx + d[0] * dist, py = cy + d[1] * dist;
+    return [px - cfg.w / 2, py - cfg.h / 2, px + cfg.w / 2, py + cfg.h / 2];
+  }
+  function rrRectHitCircle(r, c, rad){
+    var nx = Math.min(Math.max(c[0], r[0]), r[2]), ny = Math.min(Math.max(c[1], r[1]), r[3]);
+    return (nx - c[0]) * (nx - c[0]) + (ny - c[1]) * (ny - c[1]) < rad * rad;
+  }
+  function rrRectHit(a, b){ return !(a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1]); }
+  function rrFlowPills(pts, cfg){
+    var els = rrFlowEls(); if(!els || !els.svg) return;
+    var n = pts.length, NC = RR_MKP_DIRS.length, i, c, j;
+    var groups = [], rects = [], valid = [];
+    for(i = 0; i < n; i++){
+      groups.push(els.svg.querySelector('.rr-fl-mk[data-mi="' + i + '"] .rr-fl-mkp'));
+      rects.push([]); valid.push([]);
+      for(c = 0; c < NC; c++){
+        var r = rrMkpRect(pts[i][0], pts[i][1], RR_MKP_DIRS[c], cfg);
+        rects[i][c] = r;
+        var ok = r[0] >= RR_MKP_VB[0] + 0.5 && r[1] >= RR_MKP_VB[1] + 0.5 && r[2] <= RR_MKP_VB[2] - 0.5 && r[3] <= RR_MKP_VB[3] - 0.5;
+        if(ok) for(j = 0; j < n; j++){ if(j !== i && rrRectHitCircle(r, pts[j], 19)){ ok = false; break; } }
+        valid[i][c] = ok;
+      }
+    }
+    var prev = RR_ANIM.sides || [], pick = null, best = 1e9;
+    (function rec(ix, cur, cost){
+      if(ix === n){ best = cost; pick = cur.slice(); return; }
+      for(var cc = 0; cc < NC; cc++){
+        if(!valid[ix][cc]) continue;
+        var nc = cost + cc + (prev[ix] === cc ? 0 : 2.5);
+        if(nc >= best) continue;
+        var cl = true;
+        for(var jj = 0; jj < ix; jj++){ if(rrRectHit(rects[jj][cur[jj]], rects[ix][cc])){ cl = false; break; } }
+        if(cl){ cur.push(cc); rec(ix + 1, cur, nc); cur.pop(); }
+      }
+    })(0, [], 0);
+    if(!pick){ pick = []; for(i = 0; i < n; i++) pick.push(prev[i] === undefined ? 0 : prev[i]); }
+    RR_ANIM.sides = pick;
+    for(i = 0; i < n; i++){
+      var g = groups[i]; if(!g) continue;
+      var rc = g.querySelector('rect'), tx = g.querySelector('text'), rr = rects[i][pick[i]];
+      var mx = (rr[0] + rr[2]) / 2, my = (rr[1] + rr[3]) / 2;
+      if(rc){ rc.setAttribute('x', rr[0].toFixed(1)); rc.setAttribute('y', rr[1].toFixed(1)); rc.setAttribute('width', cfg.w); rc.setAttribute('height', cfg.h); rc.setAttribute('rx', cfg.r); }
+      if(tx){ tx.setAttribute('x', mx.toFixed(1)); tx.setAttribute('y', (my + cfg.fs * 0.36).toFixed(1)); tx.setAttribute('font-size', cfg.fs); }
+    }
   }
   function rrFlowTail(mi, d){
     var els = rrFlowEls(); if(!els || !els.svg) return;
@@ -32231,6 +32293,7 @@ function opsOnOpen(){
   function rrFlowRest(){
     var flow = RADAR.flow; if(!flow) return;
     flow.marks.forEach(function(m, i){ rrFlowMark(i, m.bx, 245); rrFlowTail(i, ''); });
+    RR_ANIM.sides = [];
     var els = rrFlowEls(); if(!els) return;
     if(els.svg) els.svg.classList.remove('is-anim');
     if(els.ov) els.ov.textContent = flow.ovText;
@@ -32254,11 +32317,12 @@ function opsOnOpen(){
     var ex = ps[ord[n - 1]] - 1;
     if(ex > 0) ord.forEach(function(i){ ps[i] -= ex; });
     ps = ps.map(function(v){ return Math.max(0, Math.min(1, v)); });
+    var pts = marks.map(function(m, i){ return rrTrkPoint(ps[i], m.lane || 0); });
     marks.forEach(function(m, i){
-      var pt = rrTrkPoint(ps[i], m.lane || 0);
-      rrFlowMark(i, pt[0], pt[1]);
+      rrFlowMark(i, pts[i][0], pts[i][1]);
       rrFlowTail(i, rrTailD(ps[i], m.lane || 0, 26));
     });
+    rrFlowPills(pts, rrMkpCfg());
     var els = rrFlowEls();
     if(els && els.ov){
       var lab = b < 0.30 ? '출발' : (b < 0.66 ? '코너' : (b < 0.90 ? '직선' : '결승'));
@@ -32286,6 +32350,7 @@ function opsOnOpen(){
     var flow = RADAR.flow; if(!flow || !flow.canAnim) return;
     var els = rrFlowEls(); if(!els || !els.svg || !els.btn) return;
     rrFlowCancel();
+    RR_ANIM.sides = [];
     RR_ANIM.state = 'playing';
     els.svg.classList.add('is-anim');
     rrFlowButton('■ 정지', 'is-playing');
