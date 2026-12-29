@@ -7223,6 +7223,115 @@ body.sk-lock{overflow:hidden}
 #view-radar .rr-sk-oval{width:78%;height:120px;margin:16px auto;border:14px solid var(--rr-bar);border-radius:60px}
 #view-radar .rr-sk-pay{height:38px;margin-top:10px;border-radius:8px;background:var(--rr-bar)}
 
+
+/* ===== 📊 경주 레이더 서브 탭 — 게이트·주로 / 기수·조교사 궁합 (2026-12-29) ===== */
+#view-radar .rr-subtabs{display:flex;align-items:stretch;gap:4px;margin:0 0 9px;padding:4px;border:1px solid var(--rr-line);border-radius:12px;background:var(--rr-card-b);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+#view-radar .rr-subtabs::-webkit-scrollbar{display:none}
+#view-radar .rr-subtabs[hidden]{display:none}
+#view-radar .rr-subtab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:0;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--rr-mut);font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1;cursor:pointer;transition:background .12s ease,color .12s ease}
+#view-radar .rr-subtab:hover{color:var(--rr-ink)}
+#view-radar .rr-subtab.is-on{background:linear-gradient(180deg,#F43F5E,#E11D48);color:#fff;box-shadow:0 4px 12px rgba(225,29,72,.30)}
+#view-radar .rr-subtab:focus-visible{outline:2px solid var(--rr-gold);outline-offset:1px}
+[data-theme="light"] #view-radar .rr-subtab.is-on{background:linear-gradient(180deg,#E11D48,#BE123C);color:#fff}
+#view-radar .rr-panel[hidden]{display:none}
+#view-radar .rr-card[hidden]{display:none}
+
+#view-radar .rrp-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:10px 12px;align-items:stretch}
+#view-radar .rrp-span{grid-column:1/-1}
+#view-radar .rrp-scope{flex:none;padding-top:3px;font-size:11.5px;font-weight:700;color:var(--rr-dim);white-space:nowrap;letter-spacing:.005em}
+#view-radar .rrp-svg{display:block;width:100%;height:auto}
+#view-radar .rrp-scrollx{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+
+#view-radar .rrp-hlegend{display:inline-flex;align-items:center;gap:5px;padding-top:4px;font-size:11px;font-weight:700;color:var(--rr-dim);white-space:nowrap}
+#view-radar .rrp-hlegend i{display:block;flex:none;width:56px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(100,116,139),rgb(190,18,60),rgb(245,197,99))}
+#view-radar .rrp-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:3px 11px;padding-top:3px}
+#view-radar .rrp-legend span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--rr-ink);white-space:nowrap}
+#view-radar .rrp-legend i{display:block;flex:none;width:9px;height:9px;border-radius:3px}
+#view-radar .rrp-legend i.is-line{width:16px;height:0;border-radius:0;border-top:2px dashed var(--rr-gold)}
+
+#view-radar .rrp-donut-body{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+#view-radar .rrp-donut{flex:0 0 46%;max-width:250px;min-width:0}
+#view-radar .rrp-donut svg{display:block;width:100%;height:auto}
+#view-radar .rrp-dlist{flex:1;min-width:0;display:flex;flex-direction:column}
+#view-radar .rrp-drow{display:flex;align-items:center;gap:7px;min-width:0;padding:7px 0;border-bottom:1px solid var(--rr-line)}
+#view-radar .rrp-drow:last-child{border-bottom:0}
+#view-radar .rrp-drow>i{flex:none;width:10px;height:10px;border-radius:50%}
+#view-radar .rrp-dname{flex:none;font-size:15px;font-weight:800;color:var(--rr-ink);white-space:nowrap}
+#view-radar .rrp-dsub{flex:1;min-width:0;font-size:11.5px;font-weight:600;color:var(--rr-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-radar .rrp-dshare{flex:none;text-align:right;font-size:17px;font-weight:800;color:var(--rr-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#view-radar .rrp-na-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:1;min-height:190px}
+#view-radar .rrp-na-ring{width:160px;max-width:62%}
+#view-radar .rrp-na-ring svg{display:block;width:100%;height:auto}
+#view-radar .rrp-na-line{font-size:14px;font-weight:800;color:var(--rr-mut);text-align:center;letter-spacing:-.01em}
+
+#view-radar .rrp-gchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#view-radar .rrp-gchip{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 11px;border:1px solid var(--rr-line);border-radius:12px;background:var(--rr-chip)}
+#view-radar .rrp-gno{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--hc);color:#fff;font-size:15px;font-weight:800;line-height:1}
+#view-radar .rrp-gmain{flex:1;min-width:0}
+#view-radar .rrp-gmain b{display:block;font-size:14.5px;font-weight:800;color:var(--rr-ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-radar .rrp-gmain span{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--rr-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-radar .rrp-verd{flex:none;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+#view-radar .rrp-verd.is-good{color:var(--rr-good);border-color:var(--rr-good-bd);background:var(--rr-good-bg)}
+#view-radar .rrp-verd.is-mid{color:var(--rr-mut);border-color:var(--rr-line-2);background:var(--rr-chip)}
+#view-radar .rrp-verd.is-risk{color:var(--rr-risk);border-color:var(--rr-risk-bd);background:var(--rr-risk-bg)}
+#view-radar .rrp-locked{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px;border:1px dashed var(--rr-line-2);border-radius:12px;background:var(--rr-chip);font-size:14px;font-weight:700;color:var(--rr-mut);text-align:center}
+
+#view-radar .rrp-heat{display:grid;grid-template-columns:50px repeat(var(--hcols,6),minmax(0,1fr));gap:3px;min-width:0}
+#view-radar .rrp-hcorner{display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:10px;font-weight:700;color:var(--rr-dim);white-space:nowrap}
+#view-radar .rrp-hhead{display:flex;align-items:center;justify-content:center;min-width:0;padding:2px 0 4px;font-size:11.5px;font-weight:800;color:var(--rr-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-radar .rrp-hrow{display:flex;align-items:center;justify-content:flex-end;min-width:0;padding-right:4px;font-size:12.5px;font-weight:800;color:var(--rr-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-radar .rrp-hcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;height:46px;border-radius:7px;font-variant-numeric:tabular-nums;overflow:hidden}
+#view-radar .rrp-hcell b{font-size:14px;font-weight:800;line-height:1.05;white-space:nowrap}
+#view-radar .rrp-hcell span{font-size:10.5px;font-weight:700;line-height:1.05;opacity:.82;white-space:nowrap}
+#view-radar .rrp-hcell.is-none{background:transparent;box-shadow:inset 0 0 0 1px var(--rr-line);color:var(--rr-dim)}
+#view-radar .rrp-hcell.is-pick{box-shadow:inset 0 0 0 2px var(--hc)}
+
+#view-radar .rrp-clist{display:flex;flex-direction:column;gap:8px;flex:1}
+#view-radar .rrp-ccard{padding:9px 11px;border:1px solid var(--rr-line);border-left:3px solid var(--hc);border-radius:11px;background:var(--rr-chip)}
+#view-radar .rrp-cc-top{display:flex;align-items:center;gap:9px;min-width:0}
+#view-radar .rrp-cc-id{flex:1;min-width:0}
+#view-radar .rrp-cc-id b{display:block;font-size:14.5px;font-weight:800;color:var(--rr-ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-radar .rrp-cc-id span{display:block;font-size:11.5px;font-weight:600;color:var(--rr-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-radar .rrp-chg{flex:none;display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;border:1px solid;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
+#view-radar .rrp-chg.is-up{color:var(--rr-good);border-color:var(--rr-good-bd);background:var(--rr-good-bg)}
+#view-radar .rrp-chg.is-keep{color:var(--rr-mut);border-color:var(--rr-line-2);background:var(--rr-chip)}
+#view-radar .rrp-chg.is-down{color:var(--rr-risk);border-color:var(--rr-risk-bd);background:var(--rr-risk-bg)}
+#view-radar .rrp-cstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:7px;padding-top:6px;border-top:1px solid var(--rr-line)}
+#view-radar .rrp-cstat{display:flex;flex-direction:column;gap:1px;min-width:0}
+#view-radar .rrp-cstat i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--rr-dim);white-space:nowrap}
+#view-radar .rrp-cstat b{font-size:13px;font-weight:800;color:var(--rr-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#view-radar .rrp-cjk{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--rr-mut)}
+#view-radar .rrp-cjk b{font-weight:800;color:var(--rr-ink)}
+#view-radar .rrp-cjk i{font-style:normal;font-weight:600;color:var(--rr-dim)}
+#view-radar .rrp-cjk .rrp-ar{font-weight:800;color:var(--rr-dim)}
+#view-radar .rrp-cc-none{margin-top:7px;padding-top:6px;border-top:1px solid var(--rr-line);font-size:12px;font-weight:700;color:var(--rr-dim)}
+
+#view-radar .rrp-slegend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:5px}
+#view-radar .rrp-slegend span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--rr-ink);white-space:nowrap}
+#view-radar .rrp-slegend i{display:block;flex:none;width:9px;height:9px;border-radius:50%}
+#view-radar .rrp-slegend em{font-style:normal;font-weight:600;color:var(--rr-dim);font-size:11.5px}
+
+@media (max-width:1023px){
+  #view-radar .rrp-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  #view-radar .rr-subtab{flex:1 1 0;height:36px;padding:0 5px;font-size:13.5px}
+  #view-radar .rrp-donut-body{flex-direction:column;gap:8px}
+  #view-radar .rrp-donut{flex:none;width:100%;max-width:225px;margin:0 auto}
+  #view-radar .rrp-dlist{width:100%}
+  #view-radar .rrp-gchips{grid-template-columns:1fr}
+  #view-radar .rrp-heat{grid-template-columns:40px repeat(var(--hcols,6),minmax(0,1fr));gap:2.5px}
+  #view-radar .rrp-hcell{height:42px}
+  #view-radar .rrp-hcell b{font-size:12px}
+  #view-radar .rrp-hcell span{font-size:9.5px}
+  #view-radar .rrp-hrow{font-size:11.5px;padding-right:3px}
+  #view-radar .rrp-hhead{font-size:10.5px}
+  #view-radar .rrp-cstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 4px}
+  #view-radar .rrp-hlegend i{width:42px}
+  #view-radar .rrp-legend{gap:2px 8px}
+  #view-radar .rrp-legend span{font-size:11px}
+}
+
 @media (max-width:1023px){
   #view-radar .rr-grid{grid-template-columns:1fr}
   #view-radar .rr-radar{flex-basis:40%}
@@ -7616,18 +7725,42 @@ body.sk-lock{overflow:hidden}
         </div>
         <span class="rr-date" id="rrDate"></span>
       </div>
+      <div class="rr-subtabs" role="tablist" aria-label="경주 레이더 구분">
+        <button type="button" class="rr-subtab is-on" id="rrTabAll" data-rrtab="all" role="tab" aria-selected="true" aria-controls="rrPanelAll" onclick="radarSetTab('all')">종합 레이더</button>
+        <button type="button" class="rr-subtab" id="rrTabGate" data-rrtab="gate" role="tab" aria-selected="false" aria-controls="rrPanelGate" onclick="radarSetTab('gate')">게이트·주로</button>
+        <button type="button" class="rr-subtab" id="rrTabCombo" data-rrtab="combo" role="tab" aria-selected="false" aria-controls="rrPanelCombo" onclick="radarSetTab('combo')">기수·조교사 궁합</button>
+      </div>
       <div class="rr-picker">
         <div class="rr-chips rr-tracks" id="rrTracks" role="group" aria-label="경마장 선택"></div>
         <div class="rr-chips rr-races" id="rrRaces" role="group" aria-label="경주 선택"></div>
       </div>
       <div class="rr-racebar" id="rrRacebar"></div>
-      <div class="rr-grid">
-        <section class="rr-card rr-stats" id="rrStats" aria-label="능력치"></section>
-        <section class="rr-card rr-flow" id="rrFlow" aria-label="전개도"></section>
-        <section class="rr-card rr-vars" id="rrVars" aria-label="주요 변수"></section>
-        <section class="rr-card rr-result" id="rrResult" aria-label="결과"></section>
+      <div class="rr-panel" id="rrPanelAll" data-rrpanel="all">
+        <div class="rr-grid">
+          <section class="rr-card rr-stats" id="rrStats" aria-label="능력치"></section>
+          <section class="rr-card rr-flow" id="rrFlow" aria-label="전개도"></section>
+          <section class="rr-card rr-vars" id="rrVars" aria-label="주요 변수"></section>
+          <section class="rr-card rr-result" id="rrResult" aria-label="결과"></section>
+        </div>
+        <div class="rr-none" id="rrNone" hidden>등록된 경기가 없습니다.</div>
       </div>
-      <div class="rr-none" id="rrNone" hidden>등록된 경기가 없습니다.</div>
+      <div class="rr-panel" id="rrPanelGate" data-rrpanel="gate" hidden>
+        <div class="rrp-grid">
+          <section class="rr-card rrp-span" id="rrGateHeat" aria-label="게이트별 승률"></section>
+          <section class="rr-card" id="rrGateStyle" aria-label="각질별 우승 비중"></section>
+          <section class="rr-card" id="rrGateDist" aria-label="거리별 게이트 유불리"></section>
+          <section class="rr-card rrp-span" id="rrGateRace" aria-label="선택 경주 게이트 판정"></section>
+        </div>
+        <div class="rr-none" id="rrGateNone" hidden>게이트·주로 통계가 없습니다.</div>
+      </div>
+      <div class="rr-panel" id="rrPanelCombo" data-rrpanel="combo" hidden>
+        <div class="rrp-grid">
+          <section class="rr-card rrp-span" id="rrComboScatter" aria-label="호흡 성적 분포"></section>
+          <section class="rr-card" id="rrComboHeat" aria-label="기수·조교사 호흡 격자"></section>
+          <section class="rr-card" id="rrComboRace" aria-label="선택 경주 기수·조교사 조합"></section>
+        </div>
+        <div class="rr-none" id="rrComboNone" hidden>기수·조교사 통계가 없습니다.</div>
+      </div>
     </section>
 
     <!-- ============ VIEW: 퀀트매니저 ============ -->
@@ -31652,7 +31785,7 @@ function opsOnOpen(){
    · 근거 없는 지표는 '자료 없음'. 경기 전 미결제·비공개 경주는 유료 픽을 DOM에 넣지 않고 잠금 티저만 그린다. */
 (function(){
   'use strict';
-  var RADAR = { region: 'kr', track: '', key: '', fileCache: {}, metrics: null, metricsState: 'idle' };
+  var RADAR = { region: 'kr', track: '', key: '', fileCache: {}, metrics: null, metricsState: 'idle', pro: null, proState: 'idle', tab: 'all' };
   window.__RADAR = RADAR;
   var COLORS = ['var(--rr-c1)', 'var(--rr-c2)', 'var(--rr-c3)'];
 
@@ -31857,6 +31990,7 @@ function opsOnOpen(){
       }
     }catch(e){}
     loadMetrics();
+    loadPro();
     try{ renderRadar(); }catch(e){}
   };
   window.radarOnData = function(){
@@ -31869,7 +32003,14 @@ function opsOnOpen(){
     '능력치': '해당 경주 출전마 기준 상대 백분위(0~100)로 표시합니다. 초반(S1F)·뒷심(종반 200·600m)·기수/조교(최근 90일·조교)·최근 폼(3착률)·배당 가치(단승 기준).',
     '전개도': '최근 5전 기록(초반 S1F · 코너 순위 · 종반 200m)으로 계산한 예상 전개 흐름입니다.',
     '주요 변수': '최근 성적, 거리 증감, 조교 횟수, 휴양 주기, 레이팅 변동 등 당일 눈에 띄는 호재·주의·변수 신호를 자동 정리합니다.',
-    '결과': '경주 확정 후 1~3착 순위, 기록, 확정 배당(단·복·쌍·삼복승) 및 예상 적중 여부를 표시합니다.'
+    '결과': '경주 확정 후 1~3착 순위, 기록, 확정 배당(단·복·쌍·삼복승) 및 예상 적중 여부를 표시합니다.',
+    '게이트별 승률': '최근 3개월(2026.10.02~12.26) 서울·부경 경주에서 출발 게이트 번호별 성적입니다. 색이 밝을수록 복승률(2착 안)이 높고, 30전 미만 게이트는 표본 부족으로 색을 칠하지 않습니다.',
+    '각질별 우승 비중': '서울 4코너 통과 순위 기준으로 선행(필드 상위 25%)·선입(60% 이내)·추입(그 외)을 나눠 우승 비중을 계산했습니다. 부경은 코너 통과 순위가 제공되지 않습니다.',
+    '거리별 게이트 유불리': '거리대별로 안쪽(1~3번)·중간(4~7번)·바깥쪽(8번+) 게이트의 복승률을 비교합니다. 점선은 해당 경마장 전체 평균 복승률입니다.',
+    '선택 경주 게이트 판정': '선택한 경주 3두가 실제로 출발하는 게이트 번호를 최근 3개월 해당 경마장 평균 복승률과 비교합니다. 평균보다 2%p 이상 높으면 유리, 2%p 이상 낮으면 불리, 그 외 보통입니다.',
+    '호흡 성적 분포': '최근 3개월 같은 경마장에서 기수와 조교사가 함께 뛴 호흡 횟수(가로)와 복승률(세로)입니다. 출주가 많은 상위 40개 조합과 선택 경주 3두를 표시하며, 원 크기는 평균 단승 배당, 오른쪽 위 강조 영역은 다출전·고복승 구간입니다.',
+    '기수·조교사 호흡 격자': '주요 기수(행)와 그 기수들이 자주 호흡한 조교사(열)의 최근 3개월 복승률과 호흡 횟수입니다. 색이 밝을수록 복승률이 높고, 선택 경주 3두의 기수·조교사 조합은 테두리로 강조합니다.',
+    '선택 경주 기수·조교사 조합': '선택한 경주 3두의 기수·조교사 최근 3개월 호흡 성적과 평균 단승 배당입니다. 직전 경주 기수 승률과 이번 기수 승률을 비교해 상향·유지·하향을 판정합니다(±1.5%p 기준).'
   };
   function cardHead(title, right, afterTitle){
     var tip = CARD_TIPS[title];
@@ -32527,6 +32668,441 @@ function opsOnOpen(){
       '<span class="rr-rb-right">' + chips + state + '</span>';
   }
 
+
+  /* ============ 📊 서브 탭: 게이트·주로 · 기수·조교사 궁합 (data/radar-pro.json · KRA 3개월 실데이터) ============ */
+  var RR_TAB = 'all';
+  var RR_GRP_COL = { '안쪽': '#E11D48', '중간': '#38BDF8', '바깥쪽': '#F5C563' };
+  var RR_STYLE_COL = { '선행': '#E11D48', '선입': '#38BDF8', '추입': '#10B981' };
+  function rrpIsMobile(){ try{ return window.innerWidth <= 760; }catch(e){ return false; } }
+  function rrpTabKey(t){ return t === 'gate' ? 'Gate' : (t === 'combo' ? 'Combo' : 'All'); }
+  function applyRadarTab(){
+    var view = el('view-radar'); if(!view) return;
+    ['all', 'gate', 'combo'].forEach(function(t){
+      var b = view.querySelector('.rr-subtab[data-rrtab="' + t + '"]');
+      if(b){ var on = (t === RR_TAB); b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
+      var p = el('rrPanel' + rrpTabKey(t));
+      if(p) p.hidden = (t !== RR_TAB);
+    });
+  }
+  window.radarSetTab = function(tab){
+    if(tab !== 'gate' && tab !== 'combo') tab = 'all';
+    RR_TAB = tab; RADAR.tab = tab;
+    applyRadarTab();
+    if(RR_TIP.cur) rrTipHide();
+  };
+  function loadPro(){
+    if(RADAR.proState === 'loading' || RADAR.proState === 'done') return;
+    RADAR.proState = 'loading';
+    try{
+      fetch('data/radar-pro.json', { cache: 'no-cache' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(j){ RADAR.pro = j; RADAR.proState = 'done'; if(radarIsCurrent()) renderRadar(); })
+        .catch(function(){ RADAR.proState = 'done'; });
+    }catch(e){ RADAR.proState = 'done'; }
+  }
+  function rrpMeet(ctx){
+    if(!RADAR.pro || RADAR.proState !== 'done') return null;
+    if(!ctx || ctx.region !== 'kr' || !ctx.sel) return null;
+    return (RADAR.pro.meets && RADAR.pro.meets[ctx.sel.track]) || null;
+  }
+  function rrpRaceData(ctx){
+    if(!RADAR.pro || !RADAR.pro.races || !ctx || !ctx.sel) return null;
+    return RADAR.pro.races[ctx.sel.track + '|' + String(ctx.rk.race_date || '') + '|' + Number(ctx.rk.r)] || null;
+  }
+  function rrpMix(a, b, t){ return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
+  function rrpHeat(v, lo, hi){
+    var t = (hi > lo) ? (v - lo) / (hi - lo) : 0.5;
+    t = Math.max(0, Math.min(1, t));
+    var c = (t < 0.5) ? rrpMix([100, 116, 139], [190, 18, 60], t * 2) : rrpMix([190, 18, 60], [245, 197, 99], (t - 0.5) * 2);
+    var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+    return { bg: 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')', ink: lum > 0.62 ? '#0F172A' : '#FFFFFF' };
+  }
+  function rrpSigned(v){ if(v === null || v === undefined) return '—'; var s = (v > 0 ? '+' : (v < 0 ? '−' : '')); return s + Math.abs(v).toFixed(1); }
+  function rrpPct1(v){ return (v === null || v === undefined) ? '—' : v.toFixed(1) + '%'; }
+
+  /* ---------- 탭 2 · 게이트·주로 ---------- */
+  function gateHeatHTML(m, ctx){
+    var gates = m.gates || [];
+    if(!gates.length) return cardHead('게이트별 승률', '') + '<div class="rr-empty">자료 없음</div>';
+    var mob = rrpIsMobile();
+    var cols = mob ? Math.ceil(gates.length / 2) : gates.length;
+    var rows = Math.ceil(gates.length / cols);
+    var W = mob ? 420 : 1180;
+    var gap = mob ? 4 : 8, pad = 2;
+    var cw = (W - pad * 2 - gap * (cols - 1)) / cols;
+    var bh = mob ? 104 : 136;
+    var rgap = mob ? 8 : 0;
+    var H = pad * 2 + rows * bh + (rows - 1) * rgap;
+    var ok = gates.filter(function(g){ return g.n >= 30 && g.place_pct !== null; });
+    var lo = 999, hi = -999;
+    ok.forEach(function(g){ lo = Math.min(lo, g.place_pct); hi = Math.max(hi, g.place_pct); });
+    if(!ok.length){ lo = 0; hi = 1; }
+    var f = mob ? { no: 19, cap: 10.5, val: 16.5, plc: 11.5, n: 11.5 } : { no: 22, cap: 11.5, val: 20, plc: 13.5, n: 12.5 };
+    var s = '<svg class="rrp-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="출발 게이트별 승률">';
+    var counts = {};
+    for(var ri = 0; ri < rows; ri++){ counts[ri] = Math.min(cols, gates.length - ri * cols); }
+    gates.forEach(function(g, i){
+      var r = Math.floor(i / cols), c = i % cols;
+      var off = ((cols - counts[r]) * (cw + gap)) / 2;
+      var x = pad + off + c * (cw + gap), y = pad + r * (bh + rgap);
+      var cx = x + cw / 2;
+      var small = g.n < 30;
+      var col = small ? { bg: 'rgb(100,116,139)', ink: '#FFFFFF' } : rrpHeat(g.place_pct || 0, lo, hi);
+      var tip = g.label + ' · ' + g.n + '전 · 승률 ' + (g.win_pct === null ? '—' : g.win_pct + '%') + ' · 복승률 ' + (g.place_pct === null ? '—' : g.place_pct + '%') + ' · 평균 착순 ' + (g.avg_ord === null ? '—' : g.avg_ord + '위');
+      s += '<g class="rrp-lane rr-has-tip" data-tip="' + esc(tip) + '">';
+      s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + bh + '" rx="10" fill="' + col.bg + '"' + (small ? ' stroke="rgba(148,163,184,.6)" stroke-width="1" stroke-dasharray="4 4"' : '') + '/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (y + (mob ? 25 : 27)).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.no + 'px;font-weight:900">' + esc(g.label) + '</text>';
+      if(mob){
+        if(small){
+          s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 58).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.plc + 'px;font-weight:700">표본 부족</text>';
+        } else {
+          s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 54).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.val + 'px;font-weight:900">' + (g.win_pct === null ? '—' : g.win_pct + '%') + '</text>';
+          s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 70).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.cap + 'px;font-weight:700;opacity:.78">승률</text>';
+        }
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 89).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.n + 'px;font-weight:700;opacity:.85">' + g.n + '전</text>';
+      } else {
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 61).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.val + 'px;font-weight:900;font-variant-numeric:tabular-nums">' + (g.win_pct === null ? '—' : g.win_pct + '%') + '</text>';
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 76).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.cap + 'px;font-weight:700;opacity:.78">승률</text>';
+        if(small){
+          s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 101).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.plc + 'px;font-weight:700">표본 부족</text>';
+        } else {
+          s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 100).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.plc + 'px;font-weight:700;opacity:.94">복승 ' + (g.place_pct === null ? '—' : g.place_pct + '%') + '</text>';
+        }
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (y + 121).toFixed(1) + '" text-anchor="middle" style="fill:' + col.ink + ';font-size:' + f.n + 'px;font-weight:700;opacity:.82">' + g.n + '전</text>';
+      }
+      s += '</g>';
+    });
+    s += '</svg>';
+    var right = '<div class="rrp-hlegend" aria-hidden="true"><span>낮음</span><i></i><span>높음</span></div>';
+    return cardHead('게이트별 승률', right, '<span class="rrp-scope">' + esc(m.meet) + ' · ' + m.races + '경주</span>') + '<div class="rrp-scrollx">' + s + '</div>';
+  }
+
+  function styleDonutHTML(m, ctx){
+    var st = m.styles || {};
+    if(!st.available){
+      var ring = '<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="각질별 우승 비중 자료 없음">' +
+        '<circle cx="110" cy="110" r="78" fill="none" stroke="var(--rr-bar)" stroke-width="30"/>' +
+        '<text x="110" y="103" text-anchor="middle" style="fill:var(--rr-mut);font-size:21px;font-weight:900">각질 통계</text>' +
+        '<text x="110" y="130" text-anchor="middle" style="fill:var(--rr-dim);font-size:16px;font-weight:700">자료 없음</text></svg>';
+      return cardHead('각질별 우승 비중', '<span class="rrp-scope">' + esc(m.meet) + ' 기준</span>') +
+        '<div class="rrp-na-body"><div class="rrp-na-ring">' + ring + '</div><div class="rrp-na-line">코너 기록 미제공 · 게이트 통계 기준</div></div>';
+    }
+    var rows = st.rows || [];
+    var C = 2 * Math.PI * 78;
+    var acc = 0, segs = '';
+    rows.forEach(function(r){
+      var frac = (r.wins || 0) / Math.max(1, st.total_wins);
+      var len = C * frac;
+      var dash = Math.max(0, len - 2.5);
+      var col = RR_STYLE_COL[r.key] || '#94A3B8';
+      var tip = r.key + ' · ' + r.n + '전 · ' + r.wins + '승(승률 ' + rrpPct1(r.win_pct) + ') · 우승 비중 ' + rrpPct1(r.win_share);
+      segs += '<circle class="rr-has-tip" data-tip="' + esc(tip) + '" cx="110" cy="110" r="78" fill="none" stroke="' + col + '" stroke-width="30" stroke-dasharray="' + dash.toFixed(2) + ' ' + (C - dash).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 110 110)"/>';
+      acc += len;
+    });
+    var svg = '<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="각질별 우승 비중">' + segs +
+      '<text x="110" y="106" text-anchor="middle" style="fill:var(--rr-ink);font-size:32px;font-weight:900;letter-spacing:-.02em">' + (st.races || 0) + '</text>' +
+      '<text x="110" y="131" text-anchor="middle" style="fill:var(--rr-mut);font-size:15px;font-weight:700">총 경주 수</text></svg>';
+    var list = rows.map(function(r){
+      var col = RR_STYLE_COL[r.key] || '#94A3B8';
+      return '<div class="rrp-drow"><i style="background:' + col + '"></i><span class="rrp-dname">' + esc(r.key) + '</span>' +
+        '<span class="rrp-dsub">' + r.wins + '승 / ' + r.n + '전 · 승률 ' + rrpPct1(r.win_pct) + '</span>' +
+        '<span class="rrp-dshare">' + rrpPct1(r.win_share) + '</span></div>';
+    }).join('');
+    return cardHead('각질별 우승 비중', '<span class="rrp-scope">' + esc(m.meet) + ' · 4코너 통과 순위</span>') +
+      '<div class="rrp-donut-body"><div class="rrp-donut">' + svg + '</div><div class="rrp-dlist">' + list + '</div></div>';
+  }
+
+  function distBarsHTML(m, ctx){
+    var bands = m.bands || [];
+    if(!bands.length) return cardHead('거리별 게이트 유불리', '') + '<div class="rr-empty">자료 없음</div>';
+    var mob = rrpIsMobile();
+    var W = mob ? 400 : 560, H = mob ? 276 : 292;
+    var x0 = mob ? 34 : 42, x1 = W - 8, yTop = 16, yBase = H - (mob ? 46 : 50);
+    var maxV = 0;
+    bands.forEach(function(b){ ['안쪽', '중간', '바깥쪽'].forEach(function(g){ var v = b.groups[g] && b.groups[g].place_pct; if(v !== null && v !== undefined) maxV = Math.max(maxV, v); }); });
+    var step = 5, axisMax = Math.max(step, Math.ceil((maxV + 0.01) / step) * step);
+    var plotW = x1 - x0, bandW = plotW / bands.length;
+    var fs = mob ? { tick: 11.5, val: 12.5, band: 13, n: 11.5 } : { tick: 12.5, val: 14, band: 14.5, n: 12 };
+    function Y(v){ return yBase - (v / axisMax) * (yBase - yTop); }
+    var s = '<svg class="rrp-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="거리별 게이트 유불리">';
+    for(var tv = 0; tv <= axisMax; tv += step){
+      var yy = Y(tv);
+      s += '<line x1="' + x0 + '" y1="' + yy.toFixed(1) + '" x2="' + x1 + '" y2="' + yy.toFixed(1) + '" style="stroke:var(--rr-line);stroke-width:1' + (tv === 0 ? '' : ';stroke-dasharray:2 5;opacity:.75') + '"/>';
+      s += '<text x="' + (x0 - 6) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" style="fill:var(--rr-dim);font-size:' + fs.tick + 'px;font-weight:700">' + tv + '%</text>';
+    }
+    if(m.avg_place_pct !== null && m.avg_place_pct !== undefined){
+      var ya = Y(m.avg_place_pct);
+      s += '<line x1="' + x0 + '" y1="' + ya.toFixed(1) + '" x2="' + x1 + '" y2="' + ya.toFixed(1) + '" style="stroke:var(--rr-gold);stroke-width:1.5;stroke-dasharray:5 4;opacity:.9"/>';
+    }
+    bands.forEach(function(b, bi){
+      var bx = x0 + bi * bandW;
+      var slot = bandW / 3;
+      var bw = Math.min(mob ? 28 : 34, slot - (mob ? 8 : 12));
+      ['안쪽', '중간', '바깥쪽'].forEach(function(g, gi){
+        var gd = b.groups[g] || {};
+        var v = gd.place_pct || 0;
+        var cx = bx + slot * (gi + 0.5);
+        var yv = Y(v);
+        var tip = b.key + ' · ' + g + ' ' + (g === '안쪽' ? '1~3번' : g === '중간' ? '4~7번' : '8번+') + ' · ' + gd.n + '전 · 복승률 ' + rrpPct1(gd.place_pct) + ' · 승률 ' + rrpPct1(gd.win_pct);
+        s += '<g class="rr-has-tip" data-tip="' + esc(tip) + '">';
+        s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + yv.toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, yBase - yv).toFixed(1) + '" rx="4" fill="' + RR_GRP_COL[g] + '" fill-opacity=".92"/>';
+        s += '<text x="' + cx.toFixed(1) + '" y="' + (yv - 4).toFixed(1) + '" text-anchor="middle" style="fill:var(--rr-ink);font-size:' + fs.val + 'px;font-weight:800;font-variant-numeric:tabular-nums">' + rrpPct1(gd.place_pct) + '</text>';
+        s += '</g>';
+      });
+      s += '<text x="' + (bx + bandW / 2).toFixed(1) + '" y="' + (yBase + 20).toFixed(1) + '" text-anchor="middle" style="fill:var(--rr-ink);font-size:' + fs.band + 'px;font-weight:800">' + esc(b.key) + '</text>';
+      s += '<text x="' + (bx + bandW / 2).toFixed(1) + '" y="' + (yBase + 36).toFixed(1) + '" text-anchor="middle" style="fill:var(--rr-dim);font-size:' + fs.n + 'px;font-weight:700">' + b.n + '전</text>';
+    });
+    s += '</svg>';
+    var legend = '<div class="rrp-legend"><span><i style="background:#E11D48"></i>안쪽 1~3번</span><span><i style="background:#38BDF8"></i>중간 4~7번</span><span><i style="background:#F5C563"></i>바깥쪽 8번+</span><span><i class="is-line"></i>평균 ' + rrpPct1(m.avg_place_pct) + '</span></div>';
+    return cardHead('거리별 게이트 유불리', legend) + s;
+  }
+
+  function gateRaceHTML(m, ctx){
+    var head = cardHead('선택 경주 게이트 판정', '<span class="rrp-scope">' + esc(m.meet) + ' 기준</span>');
+    if(ctx.locked) return head + '<div class="rrp-locked">🔒 멤버십 전용 — 경주 공개 후 확인할 수 있습니다.</div>';
+    if(!ctx.trio || !ctx.trio.length) return head + '<div class="rr-empty">자료 없음</div>';
+    var rd = rrpRaceData(ctx);
+    var chips = ctx.trio.map(function(t){
+      var h = (rd && rd.horses) ? rd.horses[String(t.no)] : null;
+      if(!h) return '<div class="rrp-gchip" style="--hc:' + t.color + '"><span class="rrp-gno">' + t.no + '</span><div class="rrp-gmain"><b>' + esc(t.name || '—') + '</b><span>게이트 정보 자료 없음</span></div><span class="rrp-verd is-mid">자료 없음</span></div>';
+      var vc = h.verdict === '유리' ? 'is-good' : (h.verdict === '불리' ? 'is-risk' : 'is-mid');
+      var tip = h.chul_no + '번 게이트 · ' + h.group + ' · ' + h.gate_n + '전 · 승률 ' + (h.gate_win_pct === null ? '—' : h.gate_win_pct + '%') + ' · 복승률 ' + (h.gate_place_pct === null ? '—' : h.gate_place_pct + '%') + ' · ' + m.meet + ' 평균 ' + m.avg_place_pct + '% 대비 ' + rrpSigned(h.verdict_delta) + '%p';
+      return '<div class="rrp-gchip rr-has-tip" data-tip="' + esc(tip) + '" style="--hc:' + t.color + '">' +
+        '<span class="rrp-gno">' + h.chul_no + '</span>' +
+        '<div class="rrp-gmain"><b>' + esc(t.name || h.hr_name) + '</b><span>' + esc(t.role) + ' · ' + esc(h.group) + ' · 복승 ' + rrpPct1(h.gate_place_pct) + '</span></div>' +
+        '<span class="rrp-verd ' + vc + '">' + esc(h.verdict) + '</span></div>';
+    }).join('');
+    return head + '<div class="rrp-gchips">' + chips + '</div>';
+  }
+
+  /* ---------- 탭 3 · 기수·조교사 궁합 ---------- */
+  function rrpPickMap(m, ctx){
+    var map = {};
+    if(ctx && !ctx.locked && ctx.trio){
+      var rd = rrpRaceData(ctx);
+      ctx.trio.forEach(function(t, i){
+        var h = (rd && rd.horses) ? rd.horses[String(t.no)] : null;
+        if(h) map[h.jk_name + '|' + h.tr_name] = { i: i, color: t.color, no: h.chul_no, name: t.name || h.hr_name, h: h };
+      });
+    }
+    return map;
+  }
+
+  function comboScatterHTML(m, ctx){
+    var pairs = m.pairs || [];
+    if(!pairs.length) return cardHead('호흡 성적 분포', '') + '<div class="rr-empty">자료 없음</div>';
+    var picks = rrpPickMap(m, ctx);
+    var pts = [], seen = {};
+    pairs.forEach(function(p){
+      if(p.n < 6 || pts.length >= 40) return;
+      pts.push(p); seen[p.jk + '|' + p.tr] = true;
+    });
+    Object.keys(picks).forEach(function(k){
+      if(seen[k]) return;
+      var p = pairs.filter(function(z){ return z.jk + '|' + z.tr === k; })[0];
+      if(p && p.n > 0){ pts.push(p); seen[k] = true; }
+    });
+    var mob = rrpIsMobile();
+    var W = mob ? 400 : 1180, H = mob ? 330 : 392;
+    var padL = 52, padR = mob ? 10 : 18, padT = mob ? 16 : 18, padB = mob ? 44 : 46;
+    var pw = W - padL - padR, ph = H - padT - padB;
+    var nx = 0, ny = 0, odMin = 999, odMax = 0;
+    pts.forEach(function(p){ nx = Math.max(nx, p.n); ny = Math.max(ny, p.place_pct || 0); if(p.avg_odds){ odMin = Math.min(odMin, p.avg_odds); odMax = Math.max(odMax, p.avg_odds); } });
+    if(odMin > odMax){ odMin = 3; odMax = 20; }
+    if(odMax - odMin < 1) odMax = odMin + 1;
+    var xMax = Math.max(10, Math.ceil((nx + 0.01) / 10) * 10);
+    var yMax = Math.max(30, Math.ceil((ny + 0.01) / 10) * 10);
+    var zoneX = 10, zoneY = Math.min(20, Math.floor(yMax / 2));
+    function X(v){ return padL + (v / xMax) * pw; }
+    function Y(v){ return padT + ph - (v / yMax) * ph; }
+    var rMin = mob ? 3.4 : 4.8, rMax = mob ? 9.5 : 14.5;
+    function R(od){ if(!od) return rMin; var t = (od - odMin) / (odMax - odMin); t = Math.max(0, Math.min(1, t)); return rMin + Math.sqrt(t) * (rMax - rMin); }
+    var fs = mob ? { tick: 11.5, ax: 12.5, zone: 12 } : { tick: 12.5, ax: 13.5, zone: 13.5 };
+    var s = '<svg class="rrp-svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="호흡 성적 분포">';
+    var zx = X(zoneX), zy = Y(yMax), zw = X(xMax) - zx, zh = Y(zoneY) - Y(yMax);
+    s += '<rect x="' + zx.toFixed(1) + '" y="' + zy.toFixed(1) + '" width="' + zw.toFixed(1) + '" height="' + zh.toFixed(1) + '" rx="8" style="fill:rgba(245,197,99,.075);stroke:rgba(245,197,99,.5);stroke-width:1.2;stroke-dasharray:5 4"/>';
+    s += '<text x="' + (X(xMax) - 8).toFixed(1) + '" y="' + (zy + (mob ? 16 : 17)).toFixed(1) + '" text-anchor="end" style="fill:var(--rr-gold);font-size:' + fs.zone + 'px;font-weight:800">다출전 · 고복승</text>';
+    for(var xt = 0; xt <= xMax; xt += 10){
+      s += '<line x1="' + X(xt).toFixed(1) + '" y1="' + padT + '" x2="' + X(xt).toFixed(1) + '" y2="' + (padT + ph) + '" style="stroke:var(--rr-line);stroke-width:1;opacity:.7"/>';
+      s += '<text x="' + X(xt).toFixed(1) + '" y="' + (padT + ph + 15).toFixed(1) + '" text-anchor="middle" style="fill:var(--rr-dim);font-size:' + fs.tick + 'px;font-weight:700">' + xt + '</text>';
+    }
+    for(var yt = 0; yt <= yMax; yt += 10){
+      s += '<line x1="' + padL + '" y1="' + Y(yt).toFixed(1) + '" x2="' + (padL + pw) + '" y2="' + Y(yt).toFixed(1) + '" style="stroke:var(--rr-line);stroke-width:1;opacity:.7"/>';
+      s += '<text x="' + (padL - 6) + '" y="' + (Y(yt) + 4).toFixed(1) + '" text-anchor="end" style="fill:var(--rr-dim);font-size:' + fs.tick + 'px;font-weight:700">' + yt + '%</text>';
+    }
+    s += '<text x="' + (padL + pw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:var(--rr-mut);font-size:' + fs.ax + 'px;font-weight:700">호흡 횟수 (전)</text>';
+    var ylx = 14;
+    s += '<text transform="rotate(-90 ' + ylx + ' ' + (padT + ph / 2).toFixed(1) + ')" x="' + ylx + '" y="' + (padT + ph / 2).toFixed(1) + '" text-anchor="middle" style="fill:var(--rr-mut);font-size:' + fs.ax + 'px;font-weight:700">복승률 (%)</text>';
+    function drawPt(p){
+      var key = p.jk + '|' + p.tr;
+      var pk = picks[key];
+      var cx = X(p.n), cy = Y(p.place_pct || 0), r = R(p.avg_odds);
+      var tip = p.jk + ' × ' + p.tr + ' · 호흡 ' + p.n + '전 · 1착 ' + p.w + ' · 2착 안 ' + p.p + ' · 승률 ' + rrpPct1(p.win_pct) + ' · 복승률 ' + rrpPct1(p.place_pct) + ' · 평균 단승 ' + (p.avg_odds === null ? '—' : p.avg_odds.toFixed(1) + '배') + (pk ? ' · 선택 경주 ' + pk.no + '번' : '');
+      if(!pk){
+        return '<g class="rrp-bub rr-has-tip" data-tip="' + esc(tip) + '"><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#7C8DA6" fill-opacity=".5" stroke="#A9B8CB" stroke-opacity=".55" stroke-width="1"/></g>';
+      }
+      var rr = r + 1.6;
+      var out = '<g class="rrp-bub is-pick rr-has-tip" data-tip="' + esc(tip) + '"><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) + '" style="fill:' + pk.color + ';fill-opacity:.94;stroke:#FFFFFF;stroke-width:1.8"/>';
+      if(rr >= 10){
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (cy + rr * 0.36).toFixed(1) + '" text-anchor="middle" style="fill:#fff;font-size:' + Math.max(10, Math.min(17, rr * 1.05)).toFixed(1) + 'px;font-weight:900">' + pk.no + '</text></g>';
+      } else {
+        out += '</g><text x="' + cx.toFixed(1) + '" y="' + (cy - rr - 4).toFixed(1) + '" text-anchor="middle" style="fill:' + pk.color + ';font-size:' + (mob ? 12.5 : 13.5) + 'px;font-weight:900">' + pk.no + '</text>';
+      }
+      return out;
+    }
+    var nonPick = '', pickS = '';
+    pts.forEach(function(p){ var key = p.jk + '|' + p.tr; if(picks[key]) return; nonPick += drawPt(p); });
+    pts.forEach(function(p){ var key = p.jk + '|' + p.tr; if(!picks[key]) return; pickS += drawPt(p); });
+    s += nonPick + pickS + '</svg>';
+    // 범례
+    var lg = '<div class="rrp-slegend">';
+    if(ctx && ctx.trio && !ctx.locked){
+      ctx.trio.forEach(function(t){
+        var h = (rrpRaceData(ctx) || {}).horses ? rrpRaceData(ctx).horses[String(t.no)] : null;
+        if(!h) return;
+        if(h.pair && h.pair.n > 0) lg += '<span><i style="background:' + t.color + '"></i>' + h.chul_no + '번 ' + esc(t.name || h.hr_name) + ' <em>' + esc(h.jk_name) + ' × ' + esc(h.tr_name) + '</em></span>';
+        else lg += '<span><i style="background:' + t.color + ';opacity:.35"></i>' + h.chul_no + '번 ' + esc(t.name || h.hr_name) + ' <em>호흡 기록 없음</em></span>';
+      });
+    }
+    lg += '<span><i style="background:#7C8DA6"></i>주요 호흡 조합</span><span><em>원 크기 = 평균 단승 배당</em></span></div>';
+    return cardHead('호흡 성적 분포', '', '<span class="rrp-scope">' + esc(m.meet) + ' · ' + m.races + '경주</span>') + s + lg;
+  }
+
+  function comboHeatHTML(m, ctx){
+    var jkStats = m.jockeys || {}, pairs = m.pairs || [];
+    if(!Object.keys(jkStats).length || !pairs.length) return cardHead('기수·조교사 호흡 격자', '') + '<div class="rr-empty">자료 없음</div>';
+    var picks = rrpPickMap(m, ctx);
+    var pmap = {};
+    pairs.forEach(function(p){ pmap[p.jk + '|' + p.tr] = p; });
+    /* 행: 선택 경주 3두 기수 + 출주 많은 주요 기수 → 7명 */
+    var rows = [], seenJ = {};
+    Object.keys(picks).forEach(function(k){
+      var kj = k.split('|')[0];
+      if(!seenJ[kj] && jkStats[kj]){ seenJ[kj] = true; rows.push(kj); }
+    });
+    Object.keys(jkStats).sort(function(a, b){ return (jkStats[b].n - jkStats[a].n) || (a < b ? -1 : 1); }).forEach(function(jk){
+      if(rows.length >= 7 || seenJ[jk]) return;
+      seenJ[jk] = true; rows.push(jk);
+    });
+    rows = rows.slice(0, 7);
+    /* 열: 이 기수들이 가장 많이 호흡한 조교사 6명 (선택 경주 3두 조교사는 반드시 포함) */
+    var trSum = {};
+    pairs.forEach(function(p){ if(seenJ[p.jk]) trSum[p.tr] = (trSum[p.tr] || 0) + p.n; });
+    var cols = Object.keys(trSum).sort(function(a, b){ return (trSum[b] - trSum[a]) || (a < b ? -1 : 1); }).slice(0, 6);
+    Object.keys(picks).forEach(function(k){
+      var pr = k.split('|');
+      if(rows.indexOf(pr[0]) >= 0 && cols.indexOf(pr[1]) < 0){
+        if(cols.length >= 6) cols.pop();
+        cols.push(pr[1]);
+      }
+    });
+    var hh = '<div class="rrp-heat" style="--hcols:' + cols.length + '">';
+    hh += '<div class="rrp-hcorner">조교사</div>';
+    cols.forEach(function(tr){ hh += '<div class="rrp-hhead">' + esc(tr) + '</div>'; });
+    rows.forEach(function(jk){
+      hh += '<div class="rrp-hrow">' + esc(jk) + '</div>';
+      cols.forEach(function(tr){
+        var key = jk + '|' + tr;
+        var p = pmap[key];
+        var pk = picks[key];
+        if(!p || !p.n){
+          hh += '<div class="rrp-hcell is-none"><b>–</b><span>0전</span></div>';
+          return;
+        }
+        var col = rrpHeat(Math.min(60, p.place_pct), 0, 60);
+        var tip = jk + ' × ' + tr + ' · 호흡 ' + p.n + '전 · 1착 ' + p.w + ' · 승률 ' + rrpPct1(p.win_pct) + ' · 복승률 ' + rrpPct1(p.place_pct) + (p.avg_odds ? ' · 평균 단승 ' + p.avg_odds.toFixed(1) + '배' : '') + (pk ? ' · 선택 경주 ' + pk.no + '번' : '');
+        hh += '<div class="rrp-hcell rr-has-tip' + (pk ? ' is-pick' : '') + '" style="background:' + col.bg + ';' + (pk ? '--hc:' + pk.color : '') + '" data-tip="' + esc(tip) + '"><b style="color:' + col.ink + '">' + Math.round(p.place_pct) + '%</b><span style="color:' + col.ink + '">' + p.n + '전</span></div>';
+      });
+    });
+    hh += '</div>';
+    var legend = '<div class="rrp-hlegend" aria-hidden="true"><span>낮음</span><i></i><span>높음</span></div>';
+    return cardHead('기수·조교사 호흡 격자', legend, '<span class="rrp-scope">' + esc(m.meet) + ' 기준</span>') + hh;
+  }
+
+  function comboRaceHTML(m, ctx){
+    var head = cardHead('선택 경주 기수·조교사 조합', '<span class="rrp-scope">' + esc(m.meet) + ' 기준</span>');
+    if(ctx.locked) return head + '<div class="rrp-locked">🔒 멤버십 전용 — 경주 공개 후 확인할 수 있습니다.</div>';
+    if(!ctx.trio || !ctx.trio.length) return head + '<div class="rr-empty">자료 없음</div>';
+    var rd = rrpRaceData(ctx);
+    var cards = ctx.trio.map(function(t){
+      var h = (rd && rd.horses) ? rd.horses[String(t.no)] : null;
+      if(!h) return '<div class="rrp-ccard" style="--hc:' + t.color + '"><div class="rrp-cc-top"><span class="rrp-gno">' + t.no + '</span><div class="rrp-cc-id"><b>' + esc(t.name || '—') + '</b><span>자료 없음</span></div></div></div>';
+      var pair = h.pair || { n: 0 };
+      var chg = h.change || '자료 없음';
+      var cc = chg === '상향' ? 'is-up' : (chg === '하향' ? 'is-down' : 'is-keep');
+      var chgTxt = chg === '상향' ? '상향 ↑' : (chg === '하향' ? '하향 ↓' : (chg === '유지' ? '유지 →' : '자료 없음'));
+      var stats;
+      if(!pair.n){
+        stats = '<div class="rrp-cc-none">최근 3개월 호흡 기록 없음</div>';
+      } else {
+        stats = '<div class="rrp-cstats">' +
+          '<div class="rrp-cstat"><i>호흡</i><b>' + pair.n + '전</b></div>' +
+          '<div class="rrp-cstat"><i>1착</i><b>' + pair.w + '</b></div>' +
+          '<div class="rrp-cstat"><i>2착</i><b>' + Math.max(0, pair.p - pair.w) + '</b></div>' +
+          '<div class="rrp-cstat"><i>승률</i><b>' + rrpPct1(pair.win_pct) + '</b></div>' +
+          '<div class="rrp-cstat"><i>복승률</i><b>' + rrpPct1(pair.place_pct) + '</b></div>' +
+          '<div class="rrp-cstat"><i>평균 단승</i><b>' + (pair.avg_odds === null || pair.avg_odds === undefined ? '—' : pair.avg_odds.toFixed(1) + '배') + '</b></div>' +
+        '</div>';
+      }
+      var prevTxt = h.prev_jk
+        ? '<span>직전 기수 <b>' + esc(h.prev_jk) + '</b> <i>승률 ' + rrpPct1(h.prev_jk_win_pct) + '</i></span><span class="rrp-ar">→</span>'
+        : '<span>직전 기수 <b>기록 없음</b></span><span class="rrp-ar">→</span>';
+      var nowTxt = '<span>이번 기수 <b>' + esc(h.jk_name) + '</b> <i>승률 ' + rrpPct1(h.jk_win_pct) + '</i></span>';
+      return '<div class="rrp-ccard" style="--hc:' + t.color + '">' +
+        '<div class="rrp-cc-top"><span class="rrp-gno">' + h.chul_no + '</span>' +
+          '<div class="rrp-cc-id"><b>' + esc(t.name || h.hr_name) + '</b><span>' + esc(t.role) + ' · ' + esc(h.jk_name) + ' × ' + esc(h.tr_name) + '</span></div>' +
+          '<span class="rrp-chg ' + cc + '">' + chgTxt + '</span></div>' +
+        stats +
+        '<div class="rrp-cjk">' + prevTxt + nowTxt + '</div>' +
+      '</div>';
+    }).join('');
+    return head + '<div class="rrp-clist">' + cards + '</div>';
+  }
+
+  function rrpSetVisible(ids, on){ ids.forEach(function(id){ var c = el(id); if(c) c.hidden = !on; }); }
+  function renderGateTab(ctx){
+    if(!el('rrPanelGate')) return;
+    var ids = ['rrGateHeat', 'rrGateStyle', 'rrGateDist', 'rrGateRace'];
+    var noneEl = el('rrGateNone');
+    var m = rrpMeet(ctx);
+    if(!m){
+      rrpSetVisible(ids, false);
+      if(noneEl){ noneEl.hidden = false; noneEl.textContent = (RADAR.proState === 'done' ? '게이트·주로 통계는 KRA 서울·부경 경주만 제공합니다.' : '불러오는 중…'); }
+      return;
+    }
+    if(noneEl) noneEl.hidden = true;
+    rrpSetVisible(ids, true);
+    var fns = [gateHeatHTML, styleDonutHTML, distBarsHTML, gateRaceHTML];
+    ids.forEach(function(id, i){
+      var c = el(id); if(!c) return;
+      try{ c.innerHTML = fns[i](m, ctx); }catch(e){ c.innerHTML = ''; }
+    });
+  }
+  function renderComboTab(ctx){
+    if(!el('rrPanelCombo')) return;
+    var ids = ['rrComboScatter', 'rrComboHeat', 'rrComboRace'];
+    var noneEl = el('rrComboNone');
+    var m = rrpMeet(ctx);
+    if(!m){
+      rrpSetVisible(ids, false);
+      if(noneEl){ noneEl.hidden = false; noneEl.textContent = (RADAR.proState === 'done' ? '기수·조교사 통계는 KRA 서울·부경 경주만 제공합니다.' : '불러오는 중…'); }
+      return;
+    }
+    if(noneEl) noneEl.hidden = true;
+    rrpSetVisible(ids, true);
+    var fns = [comboScatterHTML, comboHeatHTML, comboRaceHTML];
+    ids.forEach(function(id, i){
+      var c = el(id); if(!c) return;
+      try{ c.innerHTML = fns[i](m, ctx); }catch(e){ c.innerHTML = ''; }
+    });
+  }
+  var RRP_RZ = 0;
+  window.addEventListener('resize', function(){
+    if(!radarIsCurrent()) return;
+    clearTimeout(RRP_RZ);
+    RRP_RZ = setTimeout(function(){ try{ if(RR_TAB !== 'all' && RADAR.proState === 'done') renderRadar(); }catch(e){} }, 220);
+  });
+
   /* ---------- 전체 렌더 ---------- */
   function renderRadar(){
     var view = el('view-radar');
@@ -32546,6 +33122,7 @@ function opsOnOpen(){
     var tracks = regionTracks(region);
     var pickerEl = view.querySelector('.rr-picker');
     var barEl = el('rrRacebar');
+    var subEl = view.querySelector('.rr-subtabs');
     if(!tracks.length){
       if(tracksEl) tracksEl.innerHTML = '';
       if(racesEl) racesEl.innerHTML = '';
@@ -32554,8 +33131,13 @@ function opsOnOpen(){
       if(el('rrDate')) el('rrDate').textContent = '';
       if(gridEl) gridEl.hidden = true;
       if(noneEl) noneEl.hidden = false;
+      if(subEl) subEl.hidden = true;
+      var pAll = el('rrPanelAll'); if(pAll) pAll.hidden = false;
+      ['rrPanelGate', 'rrPanelCombo'].forEach(function(id){ var p = el(id); if(p) p.hidden = true; });
+      rrpSetVisible(['rrGateHeat', 'rrGateStyle', 'rrGateDist', 'rrGateRace', 'rrComboScatter', 'rrComboHeat', 'rrComboRace'], false);
       return;
     }
+    if(subEl) subEl.hidden = false;
     if(pickerEl) pickerEl.hidden = false;
     if(barEl) barEl.hidden = false;
     if(gridEl) gridEl.hidden = false;
@@ -32567,6 +33149,9 @@ function opsOnOpen(){
       if(noneEl) noneEl.hidden = false;
       if(pickerEl) pickerEl.hidden = true;
       if(barEl){ barEl.innerHTML = ''; barEl.hidden = true; }
+      if(subEl) subEl.hidden = true;
+      var pAll2 = el('rrPanelAll'); if(pAll2) pAll2.hidden = false;
+      ['rrPanelGate', 'rrPanelCombo'].forEach(function(id){ var p = el(id); if(p) p.hidden = true; });
       return;
     }
     var race = sel.race, track = sel.track;
@@ -32632,6 +33217,10 @@ function opsOnOpen(){
       hasForm: trio.some(function(t){ return t.hc && num(t.hc.recent_rate) !== null; })
     };
 
+    applyRadarTab();
+    try{ renderGateTab(ctx); }catch(e){}
+    try{ renderComboTab(ctx); }catch(e){}
+
     if(locked){
       el('rrStats').innerHTML = lockedCardHTML('능력치', 'stats');
       el('rrFlow').innerHTML = lockedCardHTML('전개도', 'flow');
@@ -32648,6 +33237,7 @@ function opsOnOpen(){
   initRadarTip();
   if(radarIsCurrent()){
     loadMetrics();
+    loadPro();
     try{ renderRadar(); }catch(e){}
   }
 })();
