@@ -458,31 +458,12 @@
     return r2(el.getBoundingClientRect());
   }
 
-  // ---------- 실사풍 손 PNG 핀치 (패를 집어서 던지기 · 내 손 / 상대 손) ----------
-  /* 실제 화투장을 쥐는 손 사진을 누끼 딴 투명 PNG.
-     내 손 = 오른손(516×675 · assets/hand_real.png), 상대(AI) 손 = 태승님 왼손(479×854 · assets/hand_left.png).
-     기준점 = 각 손의 엄지 손톱 끝(오른손 21.932%, 0.889% · 왼손 83.194%, 0.585%).
-     이 점을 패의 우측 하단 끝자락(내 손 · 카드 높이 88%) · 우측 상단 끝자락(상대 손 · 카드 높이 2%)에 맞춰 배치한다.
-     (비행 중 카드가 1.2~1.9배 커지면서 기준점이 카드 안쪽으로 밀리므로, 캡처/그립 시점에 보이는 가림률이 내 손 85~90% · 상대 손 10~15%가 되도록 보정한 값)
-     상대(AI) 손은 .pinch-rot 을 왼손 기준점 축으로 회전시켜 위에서 내려오게 한다. */
-  const HAND_AX = 0.21932, HAND_AY = 0.00889;
-  const HAND_IMG = 'assets/hand_real.png';
-  const HAND_AI_AX = 0.83194, HAND_AI_AY = 0.00585;
-  const HAND_AI_IMG = 'assets/hand_left.png';
-  try { [HAND_IMG, HAND_AI_IMG].forEach(s => { (new Image()).src = s; }); } catch (e) { /* 첫 핀치 전 미리 로드 */ }
-
+  // ---------- 손 PNG 핀치 (패를 집어서 던지기) — 손 사진 표시 제거 ----------
+  /* 손 사진(hand_real.png / hand_left.png)은 화면에 그리지 않는다.
+     호출부(handIn · hand.animate · handOut)와 카드 비행 타이밍은 그대로 두고,
+     화면에 붙지 않는 빈 요소만 돌려준다. */
   function makePinchHand(anchor, kind) {
-    const isAi = kind === 'ai';
-    const ax = isAi ? HAND_AI_AX : HAND_AX, ay = isAi ? HAND_AI_AY : HAND_AY;
-    const el = document.createElement('div');
-    el.className = 'pinch-hand' + (isAi ? ' ai' : '');
-    el.innerHTML = '<div class="pinch-rot"><img src="' + (isAi ? HAND_AI_IMG : HAND_IMG) + '" alt="" draggable="false"></div>';
-    animLayerEl().appendChild(el);
-    const w = el.offsetWidth, h = el.offsetHeight;
-    el.style.left = (anchor.x - w * ax) + 'px';
-    el.style.top = (anchor.y - h * ay) + 'px';
-    el.style.opacity = '0';
-    return el;
+    return document.createElement('div');
   }
 
   function handIn(hand, fromTop) {
