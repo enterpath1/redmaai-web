@@ -196,9 +196,25 @@
     return t.join('');
   }
 
+  /* 상대 손패 — 남은 장수를 실제 화투 뒷면 패 뭉치처럼 겹쳐 보여 준다 (최대 7장).
+     맨 앞(마지막) 장은 반듯하게 두어, 집어 낼 때 그 패의 위치를 그대로 기준으로 삼는다. */
+  const AI_HAND_MAX = 7;
+  function aiHandHTML(n) {
+    const mob = !!(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+    const vis = Math.max(0, Math.min(n, mob ? 5 : AI_HAND_MAX));
+    let out = '';
+    for (let i = 0; i < vis; i++) {
+      const front = i === vis - 1;
+      const t = vis > 1 ? (i / (vis - 1)) * 2 - 1 : 0;
+      const style = front ? '' : ` style="--rot:${(t * 10).toFixed(1)}deg;--dy:${(Math.abs(t) * 2.2).toFixed(1)}px"`;
+      out += `<div class="back"${style}>${backInner()}</div>`;
+    }
+    return out;
+  }
+
   function renderAI() {
     const ev = E.evaluate(state, 'ai');
-    $('aiHand').innerHTML = state.hands.ai.map(() => `<div class="back">${backInner()}</div>`).join('');
+    $('aiHand').innerHTML = aiHandHTML(state.hands.ai.length);
     const hn = $('aiHandN'); if (hn) hn.textContent = state.hands.ai.length;
     $('aiCapSlots').innerHTML = capSlotsHTML('ai');
     const g = state.goCount.ai;
@@ -284,22 +300,33 @@
     bar.innerHTML = btns.join('');
   }
 
+  /* 폭탄 패(빈 턴) 안내 — 손패 없이 더미만 뒤집는 턴 동안 가운데 상태 줄에 잠깐 표시 */
+  let bombTurnNotice = null;   // { actor: 'user' | 'ai' }
+  function setBombTurnNotice(actor) { bombTurnNotice = { actor: actor === 'ai' ? 'ai' : 'user' }; renderTurnHint(); }
+  function clearBombTurnNotice() { bombTurnNotice = null; }
+
   function renderTurnHint() {
     const el = $('turnHint');
-    let text = '', ai = false;
-    switch (state.phase) {
-      case 'user-turn': text = state.hands.user.length ? '내 차례 — 낼 패를 누르세요' : '내 차례 — 뒤집기만 진행'; break;
-      case 'user-select': text = '가져올 패를 고르세요'; break;
-      case 'user-decide': text = '고! 아니면 스톱!'; break;
-      case 'ai-turn': text = mode === 'online' ? oppName() + ' 차례 — 패 고르는 중…' : '레드마 AI가 패를 고르는 중…'; ai = true; break;
-      case 'ai-select': text = mode === 'online' ? oppName() + ' 차례 — 패 고르는 중…' : '레드마 AI가 패를 고르는 중…'; ai = true; break;
-      case 'ai-decide': text = mode === 'online' ? oppName() + ' 고/스톱 고민 중…' : '🤔 레드마 AI가 고/스톱 고민 중…'; ai = true; break;
-      case 'gameover': text = '판 종료'; ai = true; break;
-      default: text = '';
+    let text = '', ai = false, extra = '';
+    if (bombTurnNotice) {
+      text = '폭탄 빈 턴 · 더미 뽑기';
+      ai = bombTurnNotice.actor === 'ai';
+      extra = ' bomb-turn';
+    } else {
+      switch (state.phase) {
+        case 'user-turn': text = state.hands.user.length ? '내 차례 — 낼 패를 누르세요' : '내 차례 — 뒤집기만 진행'; break;
+        case 'user-select': text = '가져올 패를 고르세요'; break;
+        case 'user-decide': text = '고! 아니면 스톱!'; break;
+        case 'ai-turn': text = mode === 'online' ? oppName() + ' 차례 — 패 고르는 중…' : '레드마 AI가 패를 고르는 중…'; ai = true; break;
+        case 'ai-select': text = mode === 'online' ? oppName() + ' 차례 — 패 고르는 중…' : '레드마 AI가 패를 고르는 중…'; ai = true; break;
+        case 'ai-decide': text = mode === 'online' ? oppName() + ' 고/스톱 고민 중…' : '🤔 레드마 AI가 고/스톱 고민 중…'; ai = true; break;
+        case 'gameover': text = '판 종료'; ai = true; break;
+        default: text = '';
+      }
+      if (state.deck.length === 0 && state.phase !== 'gameover') text += ' · 마지막 패';
     }
-    if (state.deck.length === 0 && state.phase !== 'gameover') text += ' · 마지막 패';
     el.textContent = text;
-    el.className = 'turn-hint' + (ai ? ' ai' : '') + (state.phase === 'ai-decide' && mode !== 'online' ? ' thinking' : '');
+    el.className = 'turn-hint' + (ai ? ' ai' : '') + extra + (!bombTurnNotice && state.phase === 'ai-decide' && mode !== 'online' ? ' thinking' : '');
     const ab = $('aiTurnBadge');
     if (ab) {
       ab.classList.toggle('on', ai && state.phase !== 'gameover');
@@ -377,6 +404,7 @@
       hands: { user: state.hands.user.slice(), ai: state.hands.ai.slice() },
       floor: state.floor.slice(),
       captured: { user: state.captured.user.slice(), ai: state.captured.ai.slice() },
+      bombTurns: { user: state.bombTurns.user, ai: state.bombTurns.ai },
       deckLen: state.deck.length,
       deckTop: state.deck[0] || null
     };
@@ -430,45 +458,178 @@
     return r2(el.getBoundingClientRect());
   }
 
-  // ---------- 엄지·검지 손끝 핀치 (내 패 클릭 시 집어서 던지기) ----------
-  const HAND_SIZE = 92, HAND_AX = 20 / 120, HAND_AY = 88 / 120;
-  const PINCH_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-    '<defs><linearGradient id="ph-sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d6b0"/><stop offset="1" stop-color="#e3ab78"/></linearGradient></defs>' +
-    '<g stroke="#2b1a10" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="url(#ph-sk)">' +
-    '<path d="M120 10 C98 10 70 26 42 52 C30 63 18 74 18 84 C18 94 30 98 40 92 C52 84 70 66 90 52 C102 44 112 42 120 42 Z"/>' +
-    '<path d="M120 84 C98 80 72 74 44 80 C32 83 22 88 22 96 C22 104 34 108 46 104 C66 98 92 100 120 104 Z" fill="#e8b280"/>' +
-    '</g>' +
-    '<path d="M27 79 C32 73 39 75 42 81" fill="none" stroke="#c1855a" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<path d="M31 97 C36 94 41 95 44 99" fill="none" stroke="#c1855a" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<path d="M76 46 C80 50 82 55 84 61" fill="none" stroke="#b97e54" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
-    '<path d="M78 86 C82 86 86 87 90 89" fill="none" stroke="#b97e54" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
-    '</svg>';
+  // ---------- 엄지·검지 손끝 핀치 (패를 집어서 던지기 · 내 손 / 상대 손) ----------
+  /* 실제 화투장을 쥐는 손 자세를 옮긴 SVG(200×300 · viewBox 0 0 200 300).
+     기준점 = 손톱 위 끝(55, 12.5). 이 점을 패의 우측 하단(내 손) · 우측 상단(상대 손)에 맞춰 배치한다.
+     상대(AI) 손은 .pinch-rot 을 기준점 축으로 위아래 뒤집어(scaleY(-1)) 위에서 내려오게 한다. */
+  const HAND_AX = 55 / 200, HAND_AY = 12.5 / 300;
+  const PINCH_SVG = `
+<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" class="ph" aria-hidden="true">
+  <defs>
+    <radialGradient id="ph-mass" cx=".62" cy=".16" r="1.0">
+      <stop offset="0" stop-color="#fbe4cc"/>
+      <stop offset=".26" stop-color="#f3d0ad"/>
+      <stop offset=".58" stop-color="#e5b58e"/>
+      <stop offset=".84" stop-color="#cb9772"/>
+      <stop offset="1" stop-color="#b17b57"/>
+    </radialGradient>
+    <linearGradient id="ph-thumb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fce3c9"/>
+      <stop offset=".20" stop-color="#f6d2af"/>
+      <stop offset=".50" stop-color="#eec19b"/>
+      <stop offset=".78" stop-color="#e0aa82"/>
+      <stop offset="1" stop-color="#be8662"/>
+    </linearGradient>
+    <linearGradient id="ph-vert" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".30" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#5d3218" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#5d3218" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="ph-idx" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9bb95"/>
+      <stop offset=".55" stop-color="#cf9d76"/>
+      <stop offset="1" stop-color="#a57250"/>
+    </linearGradient>
+    <linearGradient id="ph-nail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbf7"/>
+      <stop offset=".15" stop-color="#fbece2"/>
+      <stop offset=".42" stop-color="#f4d6c9"/>
+      <stop offset=".78" stop-color="#edc3b3"/>
+      <stop offset="1" stop-color="#e5b5a4"/>
+    </linearGradient>
+    <linearGradient id="ph-nail-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".26" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset=".70" stop-color="#b57f6a" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#8a5540" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="ph-fadeg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".86" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="ph-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="230" height="300">
+      <rect x="0" y="0" width="230" height="300" fill="url(#ph-fadeg)"/>
+    </mask>
+    <filter id="ph-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>
+    <filter id="ph-soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="ph-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.40  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.20 0" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
 
-  function makePinchHand(anchor) {
+  <g mask="url(#ph-fade)">
+  <!-- ===== single hand silhouette (thumb tip → curled fingers → wrist) ===== -->
+  <path d="M 34 30
+           C 39 17 47 11 55 11 C 64 11 72 17 76 30
+           C 80 33 88 22 102 18 C 126 14 150 30 166 52
+           C 182 74 193 106 198 144 C 202 172 206 202 208 238
+           C 210 262 210 284 208 300 L 46 300
+           C 34 284 24 262 18 238 C 14 222 13 210 14 200
+           C 14 180 15 158 17 134 C 19 108 25 82 33 58
+           C 35 48 34 38 34 30 Z" fill="url(#ph-thumb)"/>
+
+  <!-- mass gradient overlay (right of the thumb crease) -->
+  <path d="M 76 30 C 80 33 88 22 102 18 C 126 14 150 30 166 52
+           C 182 74 193 106 198 144 C 202 172 206 202 208 238
+           C 210 262 210 284 208 300 L 126 300
+           C 124 266 122 232 118 200 C 115 164 110 134 104 108
+           C 99 88 92 72 84 60 C 80 44 78 36 76 30 Z" fill="url(#ph-mass)"/>
+  <!-- vertical depth -->
+  <path d="M 34 30 C 39 17 47 11 55 11 C 64 11 72 17 76 30 C 80 33 88 22 102 18 C 126 14 150 30 166 52 C 182 74 193 106 198 144 C 202 172 206 202 208 238 C 210 262 210 284 208 300 L 46 300 C 34 284 24 262 18 238 C 14 222 13 210 14 200 C 14 180 15 158 17 134 C 19 108 25 82 33 58 C 35 48 34 38 34 30 Z" fill="url(#ph-vert)"/>
+
+  <!-- ===== curled fingers / back of hand ===== -->
+  <!-- groove shadow between thumb and fist -->
+  <path d="M 77 38 C 85 52 93 72 100 96 C 107 122 112 152 116 182 C 119 212 122 248 126 300 L 146 300 C 140 252 134 212 128 176 C 122 140 114 108 104 84 C 96 64 86 46 78 34 Z" fill="#7c4827" opacity=".45" filter="url(#ph-soft)"/>
+  <!-- lower-right depth -->
+  <path d="M 150 152 C 172 166 190 208 196 300 L 152 300 C 152 246 148 190 142 152 Z" fill="#7a4626" opacity=".36" filter="url(#ph-soft)"/>
+  <!-- curled middle finger ridge: highlight + grooves -->
+  <path d="M 100 25 C 122 23 142 36 156 56 C 166 72 172 90 176 108" fill="none" stroke="#fff0dc" stroke-width="7" stroke-linecap="round" opacity=".42" filter="url(#ph-soft)"/>
+  <path d="M 92 46 C 110 42 128 50 142 66 C 150 76 156 88 160 100" fill="none" stroke="#9d6745" stroke-width="1.7" stroke-linecap="round" opacity=".5" filter="url(#ph-soft2)"/>
+  <path d="M 112 84 C 128 92 142 106 151 124 C 154 130 156 136 157 140" fill="none" stroke="#9d6745" stroke-width="1.5" stroke-linecap="round" opacity=".42"/>
+  <path d="M 118 134 C 134 142 148 156 157 174 C 160 180 162 186 163 190" fill="none" stroke="#9d6745" stroke-width="1.4" stroke-linecap="round" opacity=".34"/>
+  <path d="M 104 28 C 122 27 140 36 152 52 C 138 42 121 35 102 35 Z" fill="#fff3e2" opacity=".55" filter="url(#ph-soft2)"/>
+
+  <!-- ===== index fingertip peeking left of thumb ===== -->
+  <path d="M 6 96 C 4 88 7 79 15 75 C 23 71 30 72 33 77 L 34 102 L 16 104 Z" fill="url(#ph-idx)"/>
+  <path d="M 5 90 C 4 84 6 79 9 77 C 12 81 13 87 12 92 Z" fill="#f4e0d4" opacity=".8"/>
+  <path d="M 14 76 C 19 73 26 73 30 77" fill="none" stroke="#8a573a" stroke-width="1.4" opacity=".4" filter="url(#ph-soft2)"/>
+
+  <!-- ===== thumb shading ===== -->
+  <!-- right side cylinder shade -->
+  <path d="M 76 56 C 84 70 92 88 97 108 C 103 136 109 168 113 200 C 116 232 120 266 124 300 L 98 300 C 95 258 91 216 86 184 C 81 150 74 118 66 94 C 62 80 60 68 60 58 Z" fill="#8a4f2c" opacity=".40" filter="url(#ph-soft2)"/>
+  <!-- silhouette crease line -->
+  <path d="M 76 34 C 82 50 90 68 97 90 C 104 114 110 142 114 170 C 117 198 121 240 125 300" fill="none" stroke="#6b3a1c" stroke-width="2.4" stroke-linecap="round" opacity=".5" filter="url(#ph-soft2)"/>
+  <!-- thumb left rim light -->
+  <path d="M 29 68 C 23 96 20 132 18 172" fill="none" stroke="#fff1dc" stroke-width="4.5" stroke-linecap="round" opacity=".55" filter="url(#ph-soft)"/>
+  <!-- faint left contour -->
+  <path d="M 34 32 C 30 44 28 56 25 72 C 20 100 17 138 15 176 C 14 190 14 200 16 216" fill="none" stroke="#6b3a1c" stroke-width="1.3" stroke-linecap="round" opacity=".32"/>
+
+  <!-- ===== nail ===== -->
+  <path d="M 36 30 C 36 20 43 14 55 14 C 68 14 74 20 74 30 L 74 51 C 74 58 66 62 55 62 C 44 62 36 58 36 51 Z" fill="url(#ph-nail)"/>
+  <path d="M 36 30 C 36 20 43 14 55 14 C 68 14 74 20 74 30 L 74 51 C 74 58 66 62 55 62 C 44 62 36 58 36 51 Z" fill="url(#ph-nail-side)"/>
+  <path d="M 37 30 C 37 20 44 14 55 14 C 66 14 73 20 73 30 L 73 33 C 69 28 63 25 55 25 C 47 25 41 28 37 33 Z" fill="#fffaf5" opacity=".92"/>
+  <ellipse cx="56" cy="46" rx="14" ry="15" fill="#f0b1ab" opacity=".28" filter="url(#ph-soft2)"/>
+  <path d="M 43 25 C 41 35 41 47 44 57" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".6" filter="url(#ph-soft2)"/>
+  <path d="M 65 28 C 67 37 67 46 64 55" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".35" filter="url(#ph-soft2)"/>
+  <path d="M 50 20 C 50 30 50 44 51 57" fill="none" stroke="#ba836c" stroke-width=".7" opacity=".33"/>
+  <path d="M 59 19 C 59 31 59 45 59 57" fill="none" stroke="#ba836c" stroke-width=".7" opacity=".26"/>
+  <path d="M 37 54 C 42 60 48 63 55 63 C 62 63 69 60 73 54" fill="none" stroke="#8f5a3d" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+  <path d="M 33 50 C 33 61 43 67 55 67 C 67 67 77 61 77 50" fill="none" stroke="#c08a64" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+  <path d="M 35 57 C 39 68 46 72 55 72 C 64 72 71 68 75 57" fill="none" stroke="#fbe4cc" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+
+  <!-- ===== thumb knuckle wrinkles ===== -->
+  <path d="M 30 80 C 42 74 55 75 65 82" fill="none" stroke="#a26a48" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+  <path d="M 26 90 C 39 84 56 86 70 93" fill="none" stroke="#a26a48" stroke-width="1.3" stroke-linecap="round" opacity=".42"/>
+  <path d="M 24 100 C 38 95 54 96 66 102" fill="none" stroke="#a26a48" stroke-width="1.2" stroke-linecap="round" opacity=".34"/>
+  <path d="M 52 76 C 54 86 52 96 48 106" fill="none" stroke="#a26a48" stroke-width="1.2" stroke-linecap="round" opacity=".4"/>
+  <path d="M 62 88 C 67 90 70 93 73 97" fill="none" stroke="#a26a48" stroke-width="1.1" stroke-linecap="round" opacity=".38"/>
+  <path d="M 32 83 C 43 78 55 79 64 85" fill="none" stroke="#ffe9d2" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+  <path d="M 28 93 C 40 88 55 90 67 96" fill="none" stroke="#ffe9d2" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>
+
+  <!-- contact shadow at the card top edge (subtle) -->
+  <path d="M 34 17 C 43 10 67 10 76 17" fill="none" stroke="#4c2413" stroke-width="2.2" stroke-linecap="round" opacity=".28" filter="url(#ph-soft2)"/>
+
+  <!-- soft skin grain -->
+  <path d="M 34 30 C 39 17 47 11 55 11 C 64 11 72 17 76 30 C 80 33 88 22 102 18 C 126 14 150 30 166 52 C 182 74 193 106 198 144 C 202 172 206 202 208 238 C 210 262 210 284 208 300 L 46 300 C 34 284 24 262 18 238 C 14 222 13 210 14 200 C 14 180 15 158 17 134 C 19 108 25 82 33 58 C 35 48 34 38 34 30 Z" fill="#e2ad86" filter="url(#ph-grain)" opacity=".95"/>
+  </g>
+</svg>`;
+
+  function makePinchHand(anchor, kind) {
     const el = document.createElement('div');
-    el.className = 'pinch-hand';
-    el.innerHTML = PINCH_SVG;
-    el.style.left = (anchor.x - HAND_SIZE * HAND_AX) + 'px';
-    el.style.top = (anchor.y - HAND_SIZE * HAND_AY) + 'px';
-    el.style.opacity = '0';
+    el.className = 'pinch-hand' + (kind === 'ai' ? ' ai' : '');
+    el.innerHTML = '<div class="pinch-rot">' + PINCH_SVG + '</div>';
     animLayerEl().appendChild(el);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = (anchor.x - w * HAND_AX) + 'px';
+    el.style.top = (anchor.y - h * HAND_AY) + 'px';
+    el.style.opacity = '0';
     return el;
   }
 
-  function handIn(hand) {
+  function handIn(hand, fromTop) {
+    const from = fromTop
+      ? 'translate(12px,-84px) rotate(7deg) scale(.9)'
+      : 'translate(14px,86px) rotate(-7deg) scale(.9)';
     const a = hand.animate([
-      { transform: 'translate(74px,-64px) rotate(-16deg) scale(.86)', opacity: 0, offset: 0, easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: from, opacity: 0, offset: 0, easing: 'cubic-bezier(.2,.8,.3,1)' },
       { transform: 'translate(0px,0px) rotate(0deg) scale(1.05)', opacity: 1, offset: .78, easing: 'cubic-bezier(.3,.1,.4,1)' },
-      { transform: 'translate(-2px,2px) rotate(2deg) scale(.97)', opacity: 1, offset: 1 }
+      { transform: 'translate(-1px,1px) rotate(1deg) scale(.97)', opacity: 1, offset: 1 }
     ], { duration: TIMING.pinchIn, fill: 'forwards' });
     return a.finished.catch(() => {});
   }
 
-  function handOut(hand) {
+  function handOut(hand, fromTop) {
     reanchor(hand);
+    const to = fromTop
+      ? 'translate(12px,-78px) rotate(-10deg) scale(.86)'
+      : 'translate(14px,84px) rotate(10deg) scale(.86)';
     const ex = hand.animate([
       { transform: 'translate(0px,0px) rotate(0deg) scale(1)', opacity: 1, offset: 0, easing: 'cubic-bezier(.35,0,.8,.5)' },
-      { transform: 'translate(58px,74px) rotate(20deg) scale(.86)', opacity: 0, offset: 1 }
+      { transform: to, opacity: 0, offset: 1 }
     ], { duration: TIMING.handExit, fill: 'forwards' });
     const kill = () => { try { hand.remove(); } catch (e) { /* noop */ } };
     try { ex.finished.then(kill).catch(kill); } catch (e) { kill(); }
@@ -490,10 +651,14 @@
     const drawnId = (vis.deckTop && vis.deckLen > 0 && finalHas(vis.deckTop) && !vis.floor.includes(vis.deckTop) && !vis.hands[actor].includes(vis.deckTop) && !vis.hands[other].includes(vis.deckTop)) ? vis.deckTop : null;
     const pendingNow = (state.pending && state.pending.kind === 'selectFloor' && state.phase === (actor === 'user' ? 'user-select' : 'ai-select')) ? state.pending : null;
     const pendingGroup = pendingNow ? [pendingNow.drawn, ...pendingNow.options] : null;
+    /* 폭탄 패(빈 턴) — 빈 턴 카드를 써서 손패 없이 더미만 뒤집는 턴 */
+    const bombTurn = !!(vis.bombTurns && (vis.bombTurns[actor] || 0) > (state.bombTurns[actor] || 0));
+    if (bombTurn) setBombTurnNotice(actor);
 
     if (REDUCED_MOTION) {
       if (stagedDrawn) clearAnimLayer();
       if (handLost.length) Snd.playSlap();
+      if (bombTurn) await sleep(750);
       return info;
     }
 
@@ -541,12 +706,14 @@
         items.push({ id, el, to, i });
       }
       srcEls.forEach(e => e.classList.add('leaving'));
-      if (actor === 'user' && items.length === 1) {
-        /* 내 패 클릭: 엄지·검지 손끝이 패 우상단을 휙 집어(95ms) → 집은 채 함께 바닥으로(235ms) 착! → 튕겨 퇴장(135ms) */
+      if (items.length === 1) {
+        /* 한 장만 낼 때(내 손 · 상대 손 모두): 손이 패 우측 하단(상대는 우측 상단)을 휙 집어(95ms)
+           → 집은 채 함께 바닥으로(235ms) 착! → 손이 아래(상대는 위)로 튕겨 퇴장(135ms) */
         const cardEl = items[0].el, to = items[0].to;
         const sr = srcRects[0];
-        const hand = makePinchHand({ x: sr.left + sr.width * 0.86, y: sr.top + sr.height * 0.09 });
-        await handIn(hand);
+        const isAi = actor !== 'user';
+        const hand = makePinchHand({ x: sr.left + sr.width * 0.69, y: sr.top + sr.height * (isAi ? 0.37 : 0.63) }, isAi ? 'ai' : 'user');
+        await handIn(hand, isAi);
         const from = reanchor(cardEl);
         const dx = to.left - from.left, dy = to.top - from.top;
         const scale = to.width / from.width;
@@ -556,7 +723,7 @@
         try { await Promise.all([ca.finished, ha.finished]); } catch (e) { /* noop */ }
         Snd.playSlap();
         reanchor(cardEl);
-        handOut(hand);
+        handOut(hand, isAi);
       } else {
         const jobs = items.map(it => (async () => { if (it.i) await sleep(it.i * 70); await animateFloat(it.el, it.to, { duration: TIMING.playFly, arc: 30 + it.i * 6, rot: (it.i % 2 ? -7 : 7) }); })());
         await Promise.all(jobs);
@@ -787,6 +954,7 @@
       });
       if (big.length) events.push({ type: 'bigjunk', text: big[0] });
     }
+    clearBombTurnNotice();
     renderAll();
     cleanupAnim(anim);
     if (anim && anim.landedIds && anim.landedIds.length) {

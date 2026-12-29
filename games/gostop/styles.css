@@ -173,9 +173,18 @@ body[data-theme="light"] .felt-watermark img { opacity: .1; mix-blend-mode: mult
 .pts b { font-family: 'Noto Serif KR', 'Noto Serif CJK KR', serif; font-size: 30px; font-weight: 900; color: var(--gold); line-height: 1; vertical-align: -4px; }
 
 .row-ai { display: flex; align-items: center; gap: 14px; }
-.hand-back { display: flex; gap: 3px; flex: 0 0 auto; }
+.ai-hand-wrap { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.hand-back { display: flex; align-items: center; flex: 0 0 auto; padding: 2px 6px 2px 8px; }
 .back { width: var(--back-w); height: calc(var(--back-w) * 1.5); border-radius: 5px; overflow: hidden; box-shadow: 0 3px 6px rgba(0,0,0,.45); flex: 0 0 auto; }
 .back svg { width: 100%; height: 100%; display: block; }
+/* 상대 손패 — 실제 화투 뒷면 패 뭉치처럼 겹쳐 든 부채꼴 (JS 가 --rot·--dy 로 살짝 폈다) */
+.hand-back .back {
+  width: var(--ai-back-w, var(--back-w)); height: calc(var(--ai-back-w, var(--back-w)) * 1.5);
+  margin-left: calc(var(--ai-back-w, var(--back-w)) * -0.56);
+  transform: translateY(var(--dy, 0px)) rotate(var(--rot, 0deg));
+  transform-origin: 50% 118%;
+}
+.hand-back .back:first-child { margin-left: 0; }
 .cap-zone { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; border-radius: 12px; }
 /* 먹은 패 족보별 고정 칸 (광 · 고도리 · 열끗 · 홍단 · 청단 · 초단 · 기타띠 · 피) — 나 · 레드마 AI 공통 */
 .cap-slots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; width: 100%; align-items: stretch; padding-top: 5px; }
@@ -253,6 +262,17 @@ body[data-theme="light"] .cap-slot.cho.done .slot-head { color: #14744a; }
 @keyframes thinkpulse {
   from { transform: scale(1); box-shadow: 0 0 0 0 rgba(232,195,114,0); }
   to { transform: scale(1.07); box-shadow: 0 0 16px 4px rgba(232,195,114,.6); }
+}
+/* 폭탄 빈 턴 — 손패 없이 더미만 뽑는 턴 안내 (잠깐 강조) */
+.turn-hint.bomb-turn, .turn-hint.bomb-turn.ai {
+  color: #2a1604; background: var(--primary-bg); border-color: #fbe7ad; font-weight: 900;
+  box-shadow: 0 0 18px rgba(232,195,114,.65), 0 2px 6px rgba(0,0,0,.35);
+  animation: bombturnpop .34s cubic-bezier(.2,1.3,.4,1);
+}
+@keyframes bombturnpop {
+  0% { transform: scale(.72); opacity: .25; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
 }
 
 /* ---------------- Cards ---------------- */
@@ -474,8 +494,11 @@ body[data-theme="light"] .mult { background: rgba(200,60,40,.12); }
 .float-card { position: fixed; will-change: transform; opacity: 1; z-index: 30; }
 .float-card .card { width: 100%; height: 100%; opacity: 1; will-change: transform; box-shadow: 0 12px 26px rgba(0,0,0,.6), 0 0 0 2px rgba(232,195,114,.55); transition: transform .18s ease, box-shadow .18s ease; }
 .float-card .card .card-img { width: 100%; height: 100%; display: block; }
-/* 엄지·검지 손끝 핀치 (플로팅 카드 바로 위 레이어) */
-.pinch-hand { position: fixed; z-index: 46; width: 92px; height: 92px; pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 5px 6px rgba(0,0,0,.5)); }
+/* 엄지·검지 손끝 핀치 — 실제 화투장을 쥐는 손 (플로팅 카드 바로 위 레이어) */
+.pinch-hand { position: fixed; z-index: 46; width: calc(var(--hand-w) * 1.8); height: calc(var(--hand-w) * 2.7); pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+.pinch-hand .pinch-rot { width: 100%; height: 100%; }
+/* 상대(AI) 손 — 기준점(손톱 끝 27.5% 4.1667%) 축으로 위아래를 뒤집어 위에서 내려오게 */
+.pinch-hand.ai .pinch-rot { transform: scaleY(-1); transform-origin: 27.5% 4.1667%; }
 .pinch-hand svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .flip3d { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .flip3d .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -502,7 +525,7 @@ body[data-theme="light"] .mult { background: rgba(200,60,40,.12); }
 .score-panel.bump, .pts.bump { animation: scorebump .62s ease-out; }
 @keyframes scorebump { 0% { transform: scale(1); } 30% { transform: scale(1.1); box-shadow: 0 0 28px 8px rgba(255,205,90,.9); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .float-card, .float-card .card, .thumb, .score-panel, .pts, .cap-slot, .floor .card, .pinch-hand, .turn-hint.thinking { animation: none !important; transition: none !important; }
+  .float-card, .float-card .card, .thumb, .score-panel, .pts, .cap-slot, .floor .card, .pinch-hand, .turn-hint.thinking, .turn-hint.bomb-turn { animation: none !important; transition: none !important; }
 }
 
 /* ---------------- Responsive ---------------- */
@@ -537,7 +560,6 @@ body[data-theme="light"] .mult { background: rgba(200,60,40,.12); }
   .turn-badge { font-size: 11px; padding: 2px 8px; }
   .felt-watermark img { width: min(62%, 300px); }
   .row-ai { flex-direction: column; align-items: stretch; gap: 4px; }
-  .hand-back { gap: 2px; }
   .cap-slots { gap: 2px; padding-top: 6px; }
   .cap-slot { padding: 0 0 2px; border-radius: 6px; }
   .cap-slot .slot-head { font-size: 9px; letter-spacing: 0; padding-top: 6px; }
@@ -776,18 +798,13 @@ body[data-theme="light"] .felt-watermark .wm-text { opacity: .36; }
 body[data-theme="light"] .menu-item.danger { color: #a0281e; }
 
 .hand-badge {
-  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  flex: 0 0 auto; width: 34px; padding: 3px 2px; border-radius: 8px;
-  background: rgba(0,0,0,.16); border: 1px solid var(--panel-line);
-  color: var(--muted); font-size: 9px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  flex: 0 0 auto; padding: 2px 9px; border-radius: 20px;
+  background: var(--chip-bg); border: 1px solid var(--chip-line);
+  color: var(--muted); font-size: 11px; font-weight: 800; line-height: 1.25; white-space: nowrap;
 }
-body[data-theme="light"] .hand-badge { background: rgba(120,80,30,.08); }
-.hand-badge .hb-ic {
-  width: 11px; height: 16px; border-radius: 2px; margin-bottom: 2px;
-  background: linear-gradient(135deg, #8f1f24, #5a0d12); border: 1px solid var(--gold);
-  box-shadow: 3px 0 0 -1px #6d151b, 3px 0 0 0 var(--gold);
-}
-.hand-badge b { color: var(--gold); font-size: 11px; }
+.hand-badge .hb-ic { display: none; }
+.hand-badge b { color: var(--gold); font-size: 13px; }
 
 .head-chips { display: none; }
 
@@ -822,10 +839,13 @@ body.is-scroll .floor { overflow-y: visible; }
   .menu-btn { display: inline-flex; }
   #btnFs .ic, #btnFs .ic svg { width: 19px; height: 19px; }
 
-  /* ② 상대 뒷면 패 → 초슬림 '손패 N장' 미니 배지 */
+  /* ② 상대 손패 → 작은 겹침 패 뭉치 + '손패 N장' 알약 배지 (한 칸으로 묶어 폭 절약) */
   .row-ai { flex-direction: row; align-items: stretch; gap: 5px; }
-  .row-ai .hand-back { display: none; }
-  .row-ai .hand-badge { display: flex; }
+  .ai-hand-wrap { flex-direction: column; justify-content: center; align-items: center; gap: 2px; --ai-back-w: 17px; }
+  .hand-back { padding: 1px 2px 0; }
+  .hand-back .back { margin-left: calc(var(--ai-back-w) * -0.5); }
+  .hand-badge { padding: 1px 5px; font-size: 8px; gap: 2px; }
+  .hand-badge b { font-size: 9.5px; }
 
   /* 컴팩트 치수 */
   :root { --hand-w: 54px; --floor-w: 64px; --back-w: 24px; --cap-w: 38px; --deck-w: 46px; --gap-hand: 6px; --gap-floor: 5px; }
@@ -839,7 +859,7 @@ body.is-scroll .floor { overflow-y: visible; }
   .turn-badge { font-size: 10.5px; padding: 1px 8px; }
   .go-tag { font-size: 10px; padding: 1px 6px; }
   .cap-zone { gap: 2px; }
-  .cap-slots { gap: 3px; padding-top: 5px; }
+  .cap-slots { gap: 2px; padding-top: 5px; }
   .cap-slot { padding: 0 0 2px; border-radius: 6px; }
   .cap-slot .slot-head { font-size: 9.5px; letter-spacing: 0; padding-top: 5px; }
   .cap-slot .slot-cnt { font-size: 8.5px; min-width: 14px; padding: 0 2px; top: -7px; right: -3px; }
@@ -881,7 +901,6 @@ body.is-scroll .floor { overflow-y: visible; }
   .hand .card { width: 100%; height: auto; aspect-ratio: 2 / 3; }
   .score-main b { font-size: 32px; }
   .floor { padding: 2px 40px; }
-  .hand-badge { width: 30px; }
 }
 
 /* 좁은 폰 + 짧은 높이(≤620px & ≤720px): 손패·먹은 패를 한 단계 더 줄여 바닥 패를 크게 */
@@ -894,8 +913,6 @@ body.is-scroll .floor { overflow-y: visible; }
 @media (min-width: 901px) and (max-height: 760px) {
   :root { --hand-w: 62px; --floor-w: 64px; --back-w: 34px; --cap-w: 36px; --deck-w: 46px; }
   .row-ai { gap: 5px; align-items: stretch; }
-  .row-ai .hand-back { display: none; }
-  .row-ai .hand-badge { display: flex; }
   .hand { padding-top: 8px; }
 }
 
