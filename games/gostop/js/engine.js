@@ -302,14 +302,17 @@
       return state.phase;
     }
 
-    if (canDecide(state, actor)) {
-      state.phase = actor === 'user' ? 'user-decide' : 'ai-decide';
-      state.turnCtx = null;
+    /* 마지막 장 — 낼 손패·뒤집을 더미가 모두 없으면 고/스톱 팝업 없이 곧바로 판 종료.
+       (3점 이상이면 자동 스톱 승리, 아니면 나가리) 팝업을 띄우면 '고!' 선택 시 자기 점수와
+       자기 자신을 비교해(canDecide false) 이긴 판이 나가리되는 버그가 생긴다. */
+    if (noCardsLeft(state)) {
+      endOfCards(state, actor);
       return state.phase;
     }
 
-    if (noCardsLeft(state)) {
-      endOfCards(state, actor);
+    if (canDecide(state, actor)) {
+      state.phase = actor === 'user' ? 'user-decide' : 'ai-decide';
+      state.turnCtx = null;
       return state.phase;
     }
 
@@ -371,12 +374,13 @@
     }
     sweepCheck(state, who, ctx);
     autoGukjiniForAI(state);
+    /* 마지막 장(뒤집기만 하던 턴 포함) — 팝업보다 판 종료를 먼저 검사 (finishAction 과 동일) */
+    if (noCardsLeft(state)) { endOfCards(state, who); return; }
     if (canDecide(state, who)) {
       state.phase = who === 'user' ? 'user-decide' : 'ai-decide';
       state.turnCtx = null;
       return;
     }
-    if (noCardsLeft(state)) { endOfCards(state, who); return; }
     continueAfter(state, who);
   }
 
@@ -561,6 +565,13 @@
       return state.phase;
     }
     if (choice === 'go') {
+      /* 이중 안전장치 — 낼 손패도 뒤집을 더미도 없는 마지막 상태에서 '고'가 들어오면
+         고를 막고 즉시 자동 스톱 승리 처리 (자기 자신 > 자기 자신 비교로 나가리되는 것 방지) */
+      if (noCardsLeft(state) || (state.hands[actor].length === 0 && state.deck.length === 0)) {
+        log(state, actor, actorName(actor) + ' · 스톱! (마지막 패 — 자동 스톱)', 'major');
+        settle(state, actor, 'stop');
+        return state.phase;
+      }
       const ev = evaluate(state, actor);
       state.goCount[actor]++;
       state.lastGoBase[actor] = ev.basic;
