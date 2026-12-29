@@ -8269,7 +8269,7 @@ body.sk-lock{overflow:hidden}
 
         <div class="rgh-grid" id="redgameGrid">
           <!-- 01 · 간판 (지금 플레이) -->
-          <article class="rgh-card rgh-open t01 rgh-t01" data-slot="01" data-game="blind-race" aria-label="블라인드 레이스 — 대표 · 지금 플레이">
+          <article class="rgh-card rgh-open t01 rgh-t01" data-slot="01" data-game="blind-race" aria-label="레드마컵 경마 — 대표 · 지금 플레이">
             <div class="rgh-top">
               <span class="rgh-no">01</span>
               <span class="rgh-badge rgh-badge-open">대표 · 지금 플레이</span>
@@ -8277,15 +8277,15 @@ body.sk-lock{overflow:hidden}
             <div class="rgh-banner">
               <img class="rgh-emblem" src="assets/redgame-logos/01-blind-race.webp" alt="" width="512" height="512">
               <div class="rgh-lock">
-                <h3 class="rgh-h3 rgh-title"><span class="rg-g-silver">블라인드</span><span class="rg-wsp"></span><span class="rg-g-crimson">레이스</span></h3>
-                <span class="rgh-en">BLIND RACE · CINEMA</span>
+                <h3 class="rgh-h3 rgh-title"><span class="rg-g-silver">레드마컵</span><span class="rg-wsp"></span><span class="rg-g-crimson">경마</span></h3>
+                <span class="rgh-en">REDMA CUP · 3D RACE</span>
               </div>
             </div>
-            <p class="rgh-desc">날짜·이름·배당 ZERO · 공식 영상 + 레드마 AI 자료 7종 + AI 힌트</p>
-            <div class="rgh-reward" aria-label="포인트 보상: +20P ~ +120P">
-              <span class="rgh-reward-lv"><b>+20P</b> ~ <b>+120P</b></span>
+            <p class="rgh-desc">30두·30기수 랜덤 10두 · 5분 × 10경주 3D 레이스 · 가상 레드 100만 참가</p>
+            <div class="rgh-reward" aria-label="시상: 1등 4경주 무료픽 · 2등 2경주 · 3등 1경주">
+              <span class="rgh-reward-lv"><b>1등</b> 4경주 무료픽</span>
             </div>
-            <p class="rgh-reward-note">하루 최대 150P · 차감 0</p>
+            <p class="rgh-reward-note">2등 2경주 · 3등 1경주 무료픽 · 참가비 무료</p>
             <button type="button" class="rgh-play" id="redgamePlayBtn" onclick="openRedgameBlindRace()">플레이 하기 <span aria-hidden="true">→</span></button>
           </article>
 
@@ -10682,7 +10682,7 @@ body.sk-lock{overflow:hidden}
     </div>
     <div class="rgr-tabs" id="rgRankTabs" role="tablist" aria-label="게임별 랭킹">
       <button type="button" class="rgr-tab active" role="tab" aria-selected="true" data-rg-tab="all">전체 합산</button>
-      <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="blind-race">블라인드</button>
+      <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="blind-race">레드마컵</button>
       <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="crossword">낱말퍼즐</button>
       <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="ladder">사다리</button>
       <button type="button" class="rgr-tab" role="tab" aria-selected="false" data-rg-tab="mario">레드마리오</button>
@@ -30109,14 +30109,14 @@ function opsOnOpen(){
 <!-- REDMA_POINTS_PHASE1_SCRIPT_END -->
 
 <script id="redgameHubScript">
-/* ===== 레드겜 3×2 허브 ↔ 게임 iframe 연결 (01 🎬 블라인드 레이스 · 02 경마 가로세로 낱말퍼즐 · 03 레드마 사다리 · 04 🏇 레드마리오 · 05 🧩 경마 질주조각) ===== */
+/* ===== 레드겜 3×2 허브 ↔ 게임 iframe 연결 (01 🏆 레드마컵 경마 · 02 경마 가로세로 낱말퍼즐 · 03 레드마 사다리 · 04 🏇 레드마리오 · 05 🧩 경마 질주조각) ===== */
 (function () {
   var hub = document.getElementById('redgameHub');
   var stage = document.getElementById('redgameStage');
   var frame = document.getElementById('redgameFrame');
   if (!hub || !stage || !frame) return;
   var GAMES = {
-    'blind-race': { src: 'games/blind-race/index.html', title: '🎬 블라인드 레이스', opener: 'redgamePlayBtn', fn: 'openRedgameBlindRace' },
+    'blind-race': { src: 'games/redmacup/index.html', title: '🏆 레드마컵 경마', opener: 'redgamePlayBtn', fn: 'openRedgameBlindRace' },
     crossword: { src: 'games/crossword/index.html', title: '경마 가로세로 낱말퍼즐', opener: 'redgamePlayBtn02', fn: 'openRedgameCrossword' },
     ladder: { src: 'games/ladder/index.html', title: '레드마 사다리', opener: 'redgamePlayBtn03', fn: 'openRedgameLadder' },
     mario: { src: 'games/mario/index.html', title: '🏇 레드마리오', opener: 'redgamePlayBtn04', fn: 'openRedgameMario' },
@@ -30317,7 +30317,7 @@ function opsOnOpen(){
      · isNew  : 메가메뉴 NEW 배지
      · icon   : 카드 템플릿이 없을 때 쓰는 대표 아이콘 */
   var CATALOG = [
-    { id:'blind-race', name:'블라인드 레이스', nav:'블라인드 레이스', desc:'날짜·이름·배당 ZERO · 공식 영상 + 레드마 AI 자료 7종 + AI 힌트', path:'games/blind-race/index.html', fn:'openRedgameBlindRace', isNew:true, icon:'🎬' },
+    { id:'blind-race', name:'레드마컵 경마', nav:'레드마컵 경마', desc:'30두·30기수 랜덤 10두 · 5분 × 10경주 3D 레이스 · 가상 레드 100만 참가', path:'games/redmacup/index.html', fn:'openRedgameBlindRace', isNew:true, icon:'🏆' },
     { id:'crossword', name:'경마 가로세로 낱말퍼즐', nav:'경마 낱말퍼즐', desc:'옛 신문 보던 기분으로 톡톡 · 순수 경마 용어 · 천지인/PC 키보드 지원', path:'games/crossword/index.html', fn:'openRedgameCrossword', isNew:false, icon:'🧩' },
     { id:'ladder', name:'레드마 사다리', nav:'레드마 사다리', desc:'정통 사다리타기 · 박진감 질주 · 사운드 ON/OFF · 무료/차감 0', path:'games/ladder/index.html', fn:'openRedgameLadder', isNew:false, icon:'🪜' },
     { id:'mario', name:'레드마리오', nav:'레드마리오', desc:'1,000m · 약 60초 한 판! 맨홀·허들 점프 + 황금 편자', path:'games/mario/index.html', fn:'openRedgameMario', isNew:false, icon:'🏇' },
@@ -30839,7 +30839,7 @@ function opsOnOpen(){
     });
   }
   function tabName(key) {
-    return ({ all: '전체 합산', 'blind-race': '블라인드 레이스', crossword: '낱말퍼즐', ladder: '사다리', mario: '레드마리오', jigsaw: '질주조각' })[key] || '전체 합산';
+    return ({ all: '전체 합산', 'blind-race': '레드마컵 경마', crossword: '낱말퍼즐', ladder: '사다리', mario: '레드마리오', jigsaw: '질주조각' })[key] || '전체 합산';
   }
   function rankCell(r) {
     var n = num(r);
