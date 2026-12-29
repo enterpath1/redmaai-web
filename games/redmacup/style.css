@@ -542,6 +542,74 @@ html[data-theme="dark"] .bd-row.rank-1 .bd-rank { color: #1B1408; }
   .sw-time { font-size: 30px; }
 }
 
+/* ============ 결승선 SLOW 0.25x 사진 판정 리플레이 ============ */
+.stage-pill[data-mode="replay"] { color: #FFE7A3; background: rgba(159,18,57,.42); border-color: rgba(243,198,119,.8); }
+.replay-ui { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.rp-badge {
+  position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px 0 8px; border-radius: 999px;
+  background: rgba(10, 6, 10, .78); border: 1.5px solid #F3C677; color: #FFE7A3;
+  font-size: 11.5px; font-weight: 900; letter-spacing: .02em; white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+.rp-dot { width: 8px; height: 8px; border-radius: 50%; background: #FF3B30; box-shadow: 0 0 8px #FF3B30; animation: rpBlink 0.9s steps(2, start) infinite; }
+@keyframes rpBlink { 50% { opacity: .25; } }
+.rp-skip {
+  position: absolute; right: 10px; top: 10px; pointer-events: auto; cursor: pointer;
+  height: 28px; padding: 0 11px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55);
+  background: rgba(10, 12, 20, .72); color: #FFFFFF; font-size: 11.5px; font-weight: 900; white-space: nowrap;
+}
+.rp-skip:hover { background: rgba(243,198,119,.92); color: #1B1408; border-color: #F3C677; }
+.rp-podium { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+.rp-prow {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 8px; border-radius: 999px;
+  background: rgba(8, 10, 18, .82); border: 1.5px solid rgba(255,255,255,.28); color: #FFFFFF;
+  font-size: 12px; font-weight: 900; box-shadow: 0 3px 12px rgba(0,0,0,.35);
+  animation: rpPop .34s cubic-bezier(.2, 1.5, .45, 1) both;
+}
+.rp-prow em { font-style: normal; font-size: 10.5px; font-weight: 900; color: #F3C677; }
+.rp-prow i {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--silk); color: #fff; font-style: normal;
+  font-size: 11.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 -1px rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.45);
+}
+.rp-prow b { font-size: 12.5px; font-weight: 900; }
+.rp-prow.place-1 { border-color: #F3C677; background: linear-gradient(180deg, rgba(64,42,8,.92), rgba(26,18,6,.92)); }
+.rp-prow.place-1 em { color: #FFD166; }
+.rp-prow.place-2 { border-color: #C9D4E4; }
+.rp-prow.place-2 em { color: #DCE5F2; }
+.rp-prow.place-3 { border-color: #D9A27A; }
+.rp-prow.place-3 em { color: #EDBA94; }
+@keyframes rpPop {
+  0% { opacity: 0; transform: translateY(8px) scale(.6); }
+  60% { opacity: 1; transform: translateY(0) scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.rp-flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; }
+.rp-flash.go { animation: rpFlash 0.24s ease-out forwards; }
+.rp-flash.go.soft { animation: rpFlashSoft 0.19s ease-out forwards; }
+@keyframes rpFlash { 0% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes rpFlashSoft { 0% { opacity: .36; } 100% { opacity: 0; } }
+
+/* 결과 창 버튼 줄 (결승 리플레이 + 다음 경주) */
+.sr-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 2px; }
+.sr-actions .sr-next { margin-top: 0; }
+.sr-replay {
+  height: 34px; padding: 0 12px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  background: rgba(243,198,119,.12); border: 1.5px solid rgba(243,198,119,.75); color: #F3C677;
+  font-size: 12.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px;
+}
+.sr-replay:hover { background: rgba(243,198,119,.28); color: #FFE7A3; }
+@media (max-width: 560px) {
+  .sr-actions { flex-wrap: wrap; }
+  .sr-replay { height: 31px; font-size: 12px; padding: 0 10px; }
+  .rp-badge { height: 23px; font-size: 10px; left: 6px; top: 6px; padding: 0 8px 0 6px; }
+  .rp-skip { height: 25px; font-size: 10.5px; right: 6px; top: 6px; padding: 0 9px; }
+  .rp-prow { height: 26px; font-size: 11px; padding: 0 9px 0 6px; }
+  .rp-prow b { font-size: 11.5px; }
+  .rp-podium { left: 6px; bottom: 6px; gap: 3px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

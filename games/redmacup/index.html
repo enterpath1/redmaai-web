@@ -83,6 +83,14 @@
             <div class="sw-sub" id="stageWaitSub">제1경주 · 출전 10두 · 예측 등록 후 출발</div>
           </div>
           <div class="stage-result" id="stageResult" hidden role="status" aria-live="polite"></div>
+
+          <!-- 결승선 SLOW 0.25x 사진 판정 리플레이 -->
+          <div class="replay-ui" id="replayUi" hidden aria-label="슬로우 결승 판정 리플레이">
+            <div class="rp-badge"><i class="rp-dot" aria-hidden="true"></i>SLOW 0.25x · 결승 판정</div>
+            <button type="button" class="rp-skip" id="replaySkipBtn">건너뛰기 →</button>
+            <div class="rp-podium" id="replayPodium" aria-live="polite"></div>
+            <div class="rp-flash" id="replayFlash" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
@@ -169,6 +177,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="data.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="track3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
