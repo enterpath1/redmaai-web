@@ -10518,7 +10518,11 @@ function goView(v){
   window.authPendingView = null;
   currentView = v;
   /* 🔇 오프닝 영상(#heroOpeningVideo)은 레드마AI 홈(#view-redma)에서만 재생한다 — 다른 화면으로 나가면 즉시 정지·음소거 (#80204) */
-  if(v !== 'redma'){ if(typeof stopHeroOpeningVideo === 'function'){ try{ stopHeroOpeningVideo(); }catch(e){} } }
+  if(v !== 'redma'){
+    /* 🎬 인트로 영상을 보다 다른 화면으로 이탈하면 '1회 재생'으로 친다 — 다시 홈에 와도 자동 재생하지 않는다 (2026-12-29) */
+    if(heroOpeningArmed) heroOpeningMarkPlayedOnce();
+    if(typeof stopHeroOpeningVideo === 'function'){ try{ stopHeroOpeningVideo(); }catch(e){} }
+  }
   $$('#siteView .view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
   $$('#siteNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   /* 홈으로 돌아오면 무음(muted) 상태로만 재개한다 — 소리는 사용자가 버튼을 누를 때만 */
@@ -10860,6 +10864,7 @@ function openAdmin(tab){
   }
   if(typeof window.closeRedgameGame === 'function'){ try{ window.closeRedgameGame(true); }catch(e){} }
   /* 🔇 ADMIN 콘솔로 들어가면 홈 오프닝 영상을 즉시 정지·음소거 (#80204) */
+  if(heroOpeningArmed) heroOpeningMarkPlayedOnce();
   if(typeof stopHeroOpeningVideo === 'function'){ try{ stopHeroOpeningVideo(); }catch(e){} }
   $('#siteView').style.display = 'none';
   $('#adminView').hidden = false;
@@ -10959,6 +10964,30 @@ const HERO_INTERVAL_MS = 6500;
 let heroTimer = null;
 let heroVideoPoll = null, heroVideoEnteredAt = 0, heroVideoStartedAt = 0, heroVideoEndAt = 0;
 let heroStoppedByView = false;   /* 🔇 홈 밖으로 나가거나 탭이 숨겨져 오프닝 영상을 멈춰 둔 상태 (#80204) */
+/* 🎬 오프닝 영상(1번 슬라이드)은 로그인 후 홈 첫 진입에서 딱 1번만 자동 재생한다 (2026-12-29)
+   · heroOpeningPlayedOnce = true 가 되면 자동 순환(타이머)은 0번(인트로 영상)을 건너뛰고 1~N-1 만 돈다
+   · 세션/탭 기준(sessionStorage + 메모리 플래그) — 로그아웃 시 초기화해 재로그인 첫 진입에서 다시 1회 재생 */
+const HERO_OPENING_ONCE_KEY = 'redma_hero_opening_played_v1';
+let heroOpeningPlayedOnce = false;
+let heroOpeningArmed = false;   /* 로그인 상태에서 홈 1번 슬라이드(인트로 영상) 재생을 실제로 시작한 상태 */
+try{ heroOpeningPlayedOnce = sessionStorage.getItem(HERO_OPENING_ONCE_KEY) === '1'; }catch(e){}
+function heroOpeningMarkPlayedOnce(){
+  heroOpeningArmed = false;
+  if(heroOpeningPlayedOnce) return;
+  heroOpeningPlayedOnce = true;
+  try{ sessionStorage.setItem(HERO_OPENING_ONCE_KEY, '1'); }catch(e){}
+}
+function heroOpeningReset(){
+  heroOpeningArmed = false;
+  heroOpeningPlayedOnce = false;
+  try{ sessionStorage.removeItem(HERO_OPENING_ONCE_KEY); }catch(e){}
+}
+function heroAutoNextIndex(from){
+  var n = (from + 1) % HERO_LEN;
+  /* 1회 재생이 끝난 뒤 자동 순환은 0번(인트로 영상)을 건너뛴다 */
+  if(heroOpeningPlayedOnce && HERO_LEN > 1 && n === HERO_VIDEO_IDX) n = (n + 1) % HERO_LEN;
+  return n;
+}
 function heroVideoEl(){ const el = HERO_SLIDES[HERO_VIDEO_IDX]; return el ? el.querySelector('video') : null; }
 /* 오프닝 영상 슬라이드: 영상이 16:9 그대로(잘리지 않고) 보이도록 히어로 높이를 영상 비율에 맞춘다 */
 function heroSyncVideoHeight(){
@@ -11015,11 +11044,19 @@ function resumeHeroOpeningVideo(){
   const v = heroVideoEl(); if(!v) return;
   try{ v.muted = true; }catch(e){}
   heroVideoSyncSoundBtn();
+  /* 🎬 아직 1회 재생 전이면(로그인 첫 진입·재로그인) 오프닝 영상부터 시작한다 (2026-12-29) */
+  if(!heroOpeningPlayedOnce && HERO_LEN > 1){ setHero(HERO_VIDEO_IDX, true); return; }
+  /* 1회 재생이 끝난 뒤 홈으로 돌아오면 인트로 영상을 다시 자동 재생하지 않는다 — 2번 슬라이드부터 */
+  if(heroOpeningPlayedOnce && heroIndex === HERO_VIDEO_IDX && HERO_LEN > 1){ setHero(heroAutoNextIndex(HERO_VIDEO_IDX), true); return; }
   setHero(heroIndex, true);
 }
 function heroVideoAdvance(){
   heroStopVideoWatch();
-  if(heroIndex === HERO_VIDEO_IDX) setHero(heroIndex + 1, true);
+  if(heroIndex === HERO_VIDEO_IDX){
+    /* 🎬 인트로 영상 1회 재생 완료 — 이제부터 자동 순환은 0번(인트로 영상)을 건너뛴다 (2026-12-29) */
+    heroOpeningMarkPlayedOnce();
+    setHero(heroIndex + 1, true);
+  }
 }
 /* 오프닝 영상은 15초 끝(색이 빠지는 엔딩)까지 다 재생된 뒤에만 다음 슬라이드로 넘어간다(중간에 잘리지 않음) */
 function heroVideoTick(){
@@ -11045,6 +11082,9 @@ function heroSyncVideo(){
     heroVideoEnteredAt = Date.now(); heroVideoStartedAt = 0; heroVideoEndAt = 0;
     try{ v.currentTime = 0; }catch(e){}
     heroVideoPlay(v);
+    /* 🎬 로그인 상태에서 홈 1번 슬라이드(인트로 영상)를 실제로 열어 재생을 시작하면 '사용 중'으로 표시 —
+       재생을 마치거나 다른 화면으로 이탈할 때 1회 재생 완료로 기록한다 (2026-12-29) */
+    if(!heroOpeningPlayedOnce && typeof SUPA !== 'undefined' && SUPA && SUPA.session && heroHomeShowing()) heroOpeningArmed = true;
     heroVideoSyncSoundBtn();
     heroStopVideoWatch();
     heroVideoPoll = setInterval(heroVideoTick, 200);
@@ -11072,7 +11112,7 @@ function setHero(i, restart=true){
   heroSyncVideo();
   if(restart){
     clearInterval(heroTimer); heroTimer = null;
-    if(heroIndex !== HERO_VIDEO_IDX) heroTimer = setInterval(()=>setHero(heroIndex + 1, false), HERO_INTERVAL_MS);
+    if(heroIndex !== HERO_VIDEO_IDX) heroTimer = setInterval(()=>setHero(heroAutoNextIndex(heroIndex), false), HERO_INTERVAL_MS);
   } else if(heroIndex === HERO_VIDEO_IDX){
     clearInterval(heroTimer); heroTimer = null;   /* 영상 슬라이드로 들어오면 기존 6.5초 타이머를 끈다 — 영상이 끝날 때까지 유지 */
   }
@@ -19495,7 +19535,8 @@ window.setInterval(function(){
 function boot(){
   initTheme();
   try{ PUB_LAST_ACTIVE = (typeof pubActiveKey === 'function') ? pubActiveKey() : null; }catch(e){}
-  setHero(0);
+  /* 🎬 이 탭에서 인트로 영상을 이미 1회 재생했으면 첫 화면부터 2번 슬라이드에서 시작한다 (2026-12-29) */
+  setHero(heroOpeningPlayedOnce ? heroAutoNextIndex(HERO_VIDEO_IDX) : HERO_VIDEO_IDX);
   renderPublicRaces();
   renderManagers();
   renderExperts();
@@ -20353,6 +20394,8 @@ async function buyConfirm(){
 async function supaHandleSession(session){
   SUPA.session = session || null;
   if(!SUPA.session) closeMyPage();
+  /* 🎬 로그아웃(세션 없음)이면 오프닝 영상 1회 재생 플래그를 초기화 — 재로그인 첫 진입 때 다시 1회 재생 (2026-12-29) */
+  if(!session && typeof heroOpeningReset === 'function'){ try{ heroOpeningReset(); }catch(e){} }
   await supaRefreshAccess();
   if (window.WonilToolbox) WonilToolbox.setAllowedForEmail(SUPA.session && SUPA.isAdmin ? ((SUPA.profile && SUPA.profile.email) || (SUPA.session.user && SUPA.session.user.email) || '') : '');
   renderPublicRaces(); renderManagers(); renderExperts(); renderJapanRaces();
