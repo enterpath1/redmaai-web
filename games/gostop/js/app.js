@@ -459,21 +459,28 @@
   }
 
   // ---------- 실사풍 손 PNG 핀치 (패를 집어서 던지기 · 내 손 / 상대 손) ----------
-  /* 실제 화투장을 쥐는 손 사진을 누끼 딴 투명 PNG(516×675 · assets/hand_real.png).
-     기준점 = 엄지 손톱 끝(21.932%, 0.889%). 이 점을 패의 우측 하단(내 손) · 우측 상단(상대 손)에 맞춰 배치한다.
-     상대(AI) 손은 .pinch-rot 을 기준점 축으로 위아래 뒤집어(scaleY(-1)) 위에서 내려오게 한다. */
+  /* 실제 화투장을 쥐는 손 사진을 누끼 딴 투명 PNG.
+     내 손 = 오른손(516×675 · assets/hand_real.png), 상대(AI) 손 = 태승님 왼손(479×854 · assets/hand_left.png).
+     기준점 = 각 손의 엄지 손톱 끝(오른손 21.932%, 0.889% · 왼손 83.194%, 0.585%).
+     이 점을 패의 우측 하단 끝자락(내 손 · 카드 높이 88%) · 우측 상단 끝자락(상대 손 · 카드 높이 2%)에 맞춰 배치한다.
+     (비행 중 카드가 1.2~1.9배 커지면서 기준점이 카드 안쪽으로 밀리므로, 캡처/그립 시점에 보이는 가림률이 내 손 85~90% · 상대 손 10~15%가 되도록 보정한 값)
+     상대(AI) 손은 .pinch-rot 을 왼손 기준점 축으로 회전시켜 위에서 내려오게 한다. */
   const HAND_AX = 0.21932, HAND_AY = 0.00889;
   const HAND_IMG = 'assets/hand_real.png';
-  try { (new Image()).src = HAND_IMG; } catch (e) { /* 첫 핀치 전 미리 로드 */ }
+  const HAND_AI_AX = 0.83194, HAND_AI_AY = 0.00585;
+  const HAND_AI_IMG = 'assets/hand_left.png';
+  try { [HAND_IMG, HAND_AI_IMG].forEach(s => { (new Image()).src = s; }); } catch (e) { /* 첫 핀치 전 미리 로드 */ }
 
   function makePinchHand(anchor, kind) {
+    const isAi = kind === 'ai';
+    const ax = isAi ? HAND_AI_AX : HAND_AX, ay = isAi ? HAND_AI_AY : HAND_AY;
     const el = document.createElement('div');
-    el.className = 'pinch-hand' + (kind === 'ai' ? ' ai' : '');
-    el.innerHTML = '<div class="pinch-rot"><img src="' + HAND_IMG + '" alt="" draggable="false"></div>';
+    el.className = 'pinch-hand' + (isAi ? ' ai' : '');
+    el.innerHTML = '<div class="pinch-rot"><img src="' + (isAi ? HAND_AI_IMG : HAND_IMG) + '" alt="" draggable="false"></div>';
     animLayerEl().appendChild(el);
     const w = el.offsetWidth, h = el.offsetHeight;
-    el.style.left = (anchor.x - w * HAND_AX) + 'px';
-    el.style.top = (anchor.y - h * HAND_AY) + 'px';
+    el.style.left = (anchor.x - w * ax) + 'px';
+    el.style.top = (anchor.y - h * ay) + 'px';
     el.style.opacity = '0';
     return el;
   }
@@ -580,7 +587,7 @@
         const cardEl = items[0].el, to = items[0].to;
         const sr = srcRects[0];
         const isAi = actor !== 'user';
-        const hand = makePinchHand({ x: sr.left + sr.width * 0.69, y: sr.top + sr.height * (isAi ? 0.37 : 0.63) }, isAi ? 'ai' : 'user');
+        const hand = makePinchHand({ x: sr.left + sr.width * 0.69, y: sr.top + sr.height * (isAi ? 0.02 : 0.88) }, isAi ? 'ai' : 'user');
         await handIn(hand, isAi);
         const from = reanchor(cardEl);
         const dx = to.left - from.left, dy = to.top - from.top;
@@ -608,7 +615,7 @@
       el.style.zIndex = '36';
       /* 더미에서 패 뽑기: 손이 더미 위로 다가와(내 손=아래 / 상대 손=위) → 패를 집은 채 뒤집기·확인 → 바닥까지 함께 휙 내려놓고 퇴장 */
       const isAiDraw = actor !== 'user';
-      const dhand = makePinchHand({ x: dr.left + dr.width * 0.69, y: dr.top + dr.height * (isAiDraw ? 0.37 : 0.63) }, isAiDraw ? 'ai' : 'user');
+      const dhand = makePinchHand({ x: dr.left + dr.width * 0.69, y: dr.top + dr.height * (isAiDraw ? 0.02 : 0.88) }, isAiDraw ? 'ai' : 'user');
       await handIn(dhand, isAiDraw);
       const flip = el.querySelector('.flip3d');
       if (flip) {
