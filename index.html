@@ -32507,44 +32507,54 @@ function opsOnOpen(){
   function secText(v){ var n = Number(v); return (isFinite(n) && n > 0) ? (Math.round(n * 10) / 10).toFixed(1) + '초' : ''; }
   function pctText(v){ var n = Number(v); return isFinite(n) ? Math.round(n) + '%' : ''; }
 
-  /* ---------- 🎯 핵심 4경주 판별 — 공개 data/ai_booster_reviews.json · days[].core4 [meet · rc_no] ----------
+  /* ---------- 🎯 핵심 4경주 판별 — 공개 data/redma_core4.json · dates[YYYY-MM-DD] [meet · rc_no] (+ 과거분 data/ai_booster_reviews.json days[].core4) ----------
      · 사용자가 보는 건 '어느 경주가 핵심 4경주인가' 목록뿐. 픽·마번은 절대 읽지 않는다.
+     · redma_core4.json 은 아침 갱신 때 그날 핵심 4경주를 기록하는 공개 목록이다(리뷰 JSON 은 지난 경마일만 있어 오늘 날짜가 없으면 전 경주가 잠기던 버그 수정 · 2027-01-01).
      · 그날 core4 목록이 없는 날짜(또는 JRA)는 안전하게 'unknown'(잠금)으로 둔다. */
   var RR_CORE4 = { state: 'idle', map: {}, dates: {} };
   function core4DateStr(v){ return String(v || '').replace(/[^0-9]/g, '').slice(0, 8); }
+  function core4Add(d, c){
+    if(!c || d.length !== 8) return false;
+    var meet = String(c.meet || c.track || '');
+    var no = Number(c.rc_no !== undefined ? c.rc_no : c.race_no);
+    if(!meet || !isFinite(no)) return false;
+    RR_CORE4.dates[d] = true;
+    RR_CORE4.map[d + '|' + meet + '|' + no] = true;
+    return true;
+  }
   function applyCore4Data(raw){
-    var map = {}, dates = {};
     if(raw && Array.isArray(raw.days)){
       raw.days.forEach(function(day){
         if(!day) return;
         var d = core4DateStr(day.date_iso || day.date);
-        if(d.length !== 8) return;
-        dates[d] = true;
-        (day.core4 || []).forEach(function(c){
-          if(!c) return;
-          var meet = String(c.meet || c.track || '');
-          var no = Number(c.rc_no !== undefined ? c.rc_no : c.race_no);
-          if(!meet || !isFinite(no)) return;
-          map[d + '|' + meet + '|' + no] = true;
-        });
+        (day.core4 || []).forEach(function(c){ core4Add(d, c); });
       });
     }
-    RR_CORE4.map = map; RR_CORE4.dates = dates;
+  }
+  function applyCore4Public(raw){
+    if(!raw || typeof raw !== 'object' || !raw.dates || typeof raw.dates !== 'object') return 0;
+    var n = 0;
+    Object.keys(raw.dates).forEach(function(k){
+      var d = core4DateStr(k);
+      var list = raw.dates[k];
+      if(!Array.isArray(list)) return;
+      list.forEach(function(c){ if(core4Add(d, c)) n++; });
+    });
+    return n;
   }
   function loadCore4(){
     if(RR_CORE4.state === 'loading' || RR_CORE4.state === 'done') return;
-    try{
-      if(typeof RV !== 'undefined' && RV && RV.data && Array.isArray(RV.data.days)){
-        applyCore4Data(RV.data); RR_CORE4.state = 'done'; return;
-      }
-    }catch(e){}
     RR_CORE4.state = 'loading';
-    try{
-      fetch('data/ai_booster_reviews.json', { cache: 'no-cache' })
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(j){ applyCore4Data(j); RR_CORE4.state = 'done'; if(radarIsCurrent()) renderRadar(); })
-        .catch(function(){ RR_CORE4.state = 'done'; if(radarIsCurrent()) renderRadar(); });
-    }catch(e){ RR_CORE4.state = 'done'; }
+    function getJson(url){
+      try{ return fetch(url, { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }catch(e){ return Promise.resolve(null); }
+    }
+    var pPub = getJson('data/redma_core4.json');
+    var pRev = (typeof RV !== 'undefined' && RV && RV.data && Array.isArray(RV.data.days)) ? Promise.resolve(RV.data) : getJson('data/ai_booster_reviews.json');
+    Promise.all([pPub, pRev]).then(function(arr){
+      applyCore4Public(arr[0]);
+      applyCore4Data(arr[1]);
+      RR_CORE4.state = 'done'; if(radarIsCurrent()) renderRadar();
+    }).catch(function(){ RR_CORE4.state = 'done'; if(radarIsCurrent()) renderRadar(); });
   }
   function core4StatusOf(track, race, region){
     if(region !== 'kr' || !race) return 'unknown';
