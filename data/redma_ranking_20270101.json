@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270101,
  "date_label": "2027년 1월 1일 (금)",
- "generated_at_kst": "2027-01-01 17:13:28",
- "updated_label": "17:13 KST",
- "result_fetched_at_kst": "2027-01-01 17:13:21",
+ "generated_at_kst": "2027-01-01 17:17:58",
+ "updated_label": "17:17 KST",
+ "result_fetched_at_kst": "2027-01-01 17:17:50",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 00:43 수집",
  "summary": {
@@ -1938,7 +1938,7 @@
      "chul_no": 7,
      "hr_name": "섀클선",
      "jk_name": "홍환웅",
-     "rc_time": 0.0,
+     "rc_time": 101.9,
      "win_odds": 4.9
     },
     {
@@ -1946,7 +1946,7 @@
      "chul_no": 10,
      "hr_name": "킹블랙",
      "jk_name": "이혁",
-     "rc_time": 0.0,
+     "rc_time": 101.9,
      "win_odds": 5.1
     },
     {
@@ -1954,7 +1954,7 @@
      "chul_no": 4,
      "hr_name": "부경트리플",
      "jk_name": "모준호",
-     "rc_time": 0.0,
+     "rc_time": 102.6,
      "win_odds": 22.9
     }
    ],
