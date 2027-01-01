@@ -2,8 +2,8 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270101",
  "date_label": "2027년 1월 1일 (금)",
- "collected_at_kst": "2027-01-01 11:43:57",
- "collected_label": "11:43 KST",
+ "collected_at_kst": "2027-01-01 11:58:10",
+ "collected_label": "11:58 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270101.json",
@@ -17,8 +17,8 @@
    "부경 2R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2027-01-01 11:23:13",
-  "qnl_races": 2
+  "odds_fetched_at_kst": "2027-01-01 11:58:00",
+  "qnl_races": 3
  },
  "sites": [
   {
@@ -188,16 +188,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "11:43 KST",
+   "collected_at_kst": "11:58 KST",
    "source": "live",
-   "source_html_sha256": "c64e9ddc1aa38e5aee4dd59a351aadcf64eda84462c1890228d8033aa997bd97",
+   "source_html_sha256": "d67bdff27fcee7520c8b9e09440ac6f5eb1b4ddc9f4fa1c422dc5ea237708b7d",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.6
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16664,
+    "races": 16665,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -409,10 +409,10 @@
      "hr_name": "퍼펙트아이",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
-     "site_win_odds": null
+     "site_final_rank": 1,
+     "site_top1_hit": true,
+     "site_top3_hit": true,
+     "site_win_odds": 3.5
     },
     {
      "race_id": 28498,
@@ -626,9 +626,9 @@
     }
    ],
    "site_flag_check": {
-    "agree": 2,
+    "agree": 3,
     "disagree": 0,
-    "site_unfinished": 15
+    "site_unfinished": 14
    }
   },
   {
@@ -647,15 +647,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "c64e9ddc1aa38e5aee4dd59a351aadcf64eda84462c1890228d8033aa997bd97",
-   "html_bytes": 135633
+   "html_sha256": "d67bdff27fcee7520c8b9e09440ac6f5eb1b4ddc9f4fa1c422dc5ea237708b7d",
+   "html_bytes": 138470
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "24499d38adf0d3fcfc97127bf4bf7b56f9534b80fc3db4cdab28e9386d08ecbf",
-   "html_bytes": 167634
+   "html_sha256": "1c1b395cfe2ed204643909f7e6c5aeac404b08b0853739eadc363c7f0c994a36",
+   "html_bytes": 167632
   }
  }
 }
