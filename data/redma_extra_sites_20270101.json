@@ -2,21 +2,21 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270101",
  "date_label": "2027년 1월 1일 (금)",
- "collected_at_kst": "2027-01-01 10:53:56",
- "collected_label": "10:53 KST",
+ "collected_at_kst": "2027-01-01 11:03:47",
+ "collected_label": "11:03 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270101.json",
-  "generated_at_kst": "2027-01-01 10:53:46",
-  "updated_label": "10:53 KST",
+  "generated_at_kst": "2027-01-01 10:58:13",
+  "updated_label": "10:58 KST",
   "races_total": 17,
   "races_finished": 1,
   "same_md_races": [
    "부경 1R"
   ],
-  "odds_source": null,
-  "odds_fetched_at_kst": null,
-  "qnl_races": 0
+  "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
+  "odds_fetched_at_kst": "2027-01-01 11:03:26",
+  "qnl_races": 1
  },
  "sites": [
   {
@@ -153,7 +153,7 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "10:53 KST",
+   "collected_at_kst": "11:03 KST",
    "source": "live",
    "source_html_sha256": "bad3b2bfd55b83578f5304eb034415633111d702f974d49030870ef83d519c51",
    "site_claim_ignored": {
@@ -627,8 +627,8 @@
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "b3dc0d27a74d86d59d88f5907a6822958452f6c978957ec49ff9dc7f39e85658",
-   "html_bytes": 177257
+   "html_sha256": "f38d7a3595b7740e615779a092de63b4f318725f9023f777f0b7d7b08867ac30",
+   "html_bytes": 177508
   }
  }
 }
