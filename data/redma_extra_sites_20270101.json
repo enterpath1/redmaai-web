@@ -2,8 +2,8 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270101",
  "date_label": "2027년 1월 1일 (금)",
- "collected_at_kst": "2027-01-01 11:18:47",
- "collected_label": "11:18 KST",
+ "collected_at_kst": "2027-01-01 11:23:29",
+ "collected_label": "11:23 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270101.json",
@@ -16,8 +16,8 @@
    "제주 1R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2027-01-01 11:03:26",
-  "qnl_races": 1
+  "odds_fetched_at_kst": "2027-01-01 11:23:13",
+  "qnl_races": 2
  },
  "sites": [
   {
@@ -171,7 +171,7 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "11:18 KST",
+   "collected_at_kst": "11:23 KST",
    "source": "live",
    "source_html_sha256": "11f44150e81d8b52ed85fc3803c1b5c8bf4edf1de1a5cf62e08c26b5c850377e",
    "site_claim_ignored": {
