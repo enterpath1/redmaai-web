@@ -7090,6 +7090,30 @@ body.sk-lock{overflow:hidden}
 [data-theme="light"] #view-radar .rr-chip.is-on{background:#FFE4E6;border-color:rgba(190,18,60,.45);color:#BE123C}
 #view-radar .rr-chip:focus-visible{outline:2px solid var(--rr-gold);outline-offset:1px}
 
+/* 교차경주 발주 시간순 버튼 바 (2027-01-01) */
+#view-radar .rr-crossbar{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0}
+#view-radar .rr-xlab{flex:none;display:inline-flex;align-items:center;font-size:12px;font-weight:800;color:#FDA4AF;letter-spacing:.01em;white-space:nowrap;font-family:inherit}
+[data-theme="light"] #view-radar .rr-xlab{color:#BE123C}
+#view-radar .rr-xchips{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0}
+#view-radar .rr-xchips::-webkit-scrollbar{display:none}
+#view-radar .rr-xchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:4px 10px;border:1px solid var(--rr-line);border-radius:999px;background:var(--rr-chip);color:var(--rr-mut);font-family:inherit;font-size:12.5px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;transition:all .12s ease}
+#view-radar .rr-xchip b{font-weight:800}
+#view-radar .rr-xchip .rr-xt{font-size:11px;font-weight:600;color:var(--rr-dim)}
+#view-radar .rr-xchip:hover{color:var(--rr-ink);border-color:var(--rr-line-2)}
+[data-theme="light"] #view-radar .rr-xchip:hover{border-color:rgba(15,23,42,.28)}
+#view-radar .rr-xchip.is-done{opacity:.55;border-style:dashed}
+#view-radar .rr-xchip.is-done:hover{opacity:.92}
+#view-radar .rr-xchip.is-now{color:var(--rr-ink);border-color:rgba(225,29,72,.58);box-shadow:inset 0 0 0 1px rgba(225,29,72,.18)}
+#view-radar .rr-xchip.is-on{background:rgba(225,29,72,.17);border-color:rgba(225,29,72,.56);border-style:solid;color:#FDA4AF;opacity:1}
+[data-theme="light"] #view-radar .rr-xchip.is-on{background:#FFE4E6;border-color:rgba(190,18,60,.45);color:#BE123C}
+#view-radar .rr-xchip.is-on .rr-xt{color:inherit;opacity:.72}
+#view-radar .rr-xchip:focus-visible{outline:2px solid var(--rr-gold);outline-offset:1px}
+#view-radar .rr-xchip .rr-xdot{width:6px;height:6px;border-radius:50%;background:#F43F5E;box-shadow:0 0 0 3px rgba(244,63,94,.18);flex:none}
+#view-radar .rr-xchip .rr-xchk{font-size:10px;font-weight:800;color:#34D399;flex:none;line-height:1}
+[data-theme="light"] #view-radar .rr-xchip .rr-xchk{color:#047857}
+#view-radar .rr-xchip .rr-xstar{font-size:10.5px;color:#F5B942;flex:none;line-height:1}
+[data-theme="light"] #view-radar .rr-xchip .rr-xstar{color:#B45309}
+
 #view-radar .rr-racebar{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 0;margin-bottom:8px;border:1px solid var(--rr-line);border-radius:12px;background:var(--rr-card-b);overflow:hidden}
 #view-radar .rr-rb-accent{width:5px;align-self:stretch;flex:none;background:linear-gradient(180deg,#F43F5E,#E11D48);margin-right:2px}
 #view-radar .rr-rb-track{flex:none;font-size:12.5px;font-weight:800;color:#FDA4AF;background:rgba(225,29,72,.16);border:1px solid rgba(225,29,72,.45);border-radius:6px;padding:3px 9px;line-height:1.2;white-space:nowrap}
@@ -7108,7 +7132,7 @@ body.sk-lock{overflow:hidden}
 #view-radar .rr-none{display:flex;align-items:center;justify-content:center;min-height:180px;border:1px solid var(--rr-line);border-radius:16px;background:var(--rr-card-b);font-size:15px;font-weight:700;color:var(--rr-dim)}
 
 #view-radar .rr-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:10px 12px;align-items:stretch}
-#view-radar .rr-grid[hidden], #view-radar .rr-none[hidden], #view-radar .rr-picker[hidden], #view-radar .rr-racebar[hidden]{display:none}
+#view-radar .rr-grid[hidden], #view-radar .rr-none[hidden], #view-radar .rr-picker[hidden], #view-radar .rr-racebar[hidden], #view-radar .rr-crossbar[hidden]{display:none}
 #view-radar .rr-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:13px 16px;border:1px solid var(--rr-line);border-radius:16px;background:linear-gradient(180deg,var(--rr-card-a) 0%,var(--rr-card-b) 100%);overflow:hidden}
 #view-radar .rr-card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,transparent,var(--rr-line-2),transparent)}
 [data-theme="light"] #view-radar .rr-card{box-shadow:0 6px 18px rgba(15,23,42,.06)}
@@ -7399,6 +7423,10 @@ body.sk-lock{overflow:hidden}
   #view-radar .rr-picker{flex-direction:column;align-items:stretch;gap:6px}
   #view-radar .rr-tracks,#view-radar .rr-races{flex:none}
   #view-radar .rr-races{padding-left:0;padding-top:6px;border-left:0;border-top:1px solid var(--rr-line)}
+  #view-radar .rr-crossbar{gap:6px;margin-bottom:6px}
+  #view-radar .rr-xlab{font-size:11px}
+  #view-radar .rr-xchip{min-height:29px;padding:4px 9px;font-size:12px}
+  #view-radar .rr-xchips{padding-right:48px}
   #view-radar .rr-racebar{flex-wrap:wrap;row-gap:6px;padding:8px 12px 8px 0;min-height:0}
   #view-radar .rr-rb-no{font-size:17px}
   #view-radar .rr-rb-meta{font-size:12px}
@@ -7785,6 +7813,7 @@ body.sk-lock{overflow:hidden}
         <div class="rr-chips rr-tracks" id="rrTracks" role="group" aria-label="경마장 선택"></div>
         <div class="rr-chips rr-races" id="rrRaces" role="group" aria-label="경주 선택"></div>
       </div>
+      <div class="rr-crossbar" id="rrCrossbar" role="group" aria-label="교차경주 발주 시간순" hidden></div>
       <div class="rr-racebar" id="rrRacebar"></div>
       <div class="rr-mode-note" id="rrModeNote" hidden></div>
       <div class="rr-panel" id="rrPanelAll" data-rrpanel="all">
@@ -26038,7 +26067,7 @@ function toggleLoungeMax(ev){
     try{
       if(typeof RACES === 'undefined' || !RACES) return null;
       var done = {}, found = 0;
-      ['서울', '부경'].forEach(function(meet){
+      ['서울', '부경', '제주'].forEach(function(meet){
         var rows = RACES[meet] || [];
         for(var i = 0; i < rows.length; i++){
           var row = rows[i]; if(!row) continue;
@@ -32301,7 +32330,7 @@ function opsOnOpen(){
    · 근거 없는 지표는 '자료 없음'. 경기 전 미결제·비공개 경주는 유료 픽을 DOM에 넣지 않고 잠금 티저만 그린다. */
 (function(){
   'use strict';
-  var RADAR = { region: 'kr', track: '', key: '', fileCache: {}, metrics: null, metricsState: 'idle', pro: null, proState: 'idle', tab: 'all' };
+  var RADAR = { region: 'kr', track: '', key: '', fileCache: {}, metrics: null, metricsState: 'idle', pro: null, proState: 'idle', tab: 'all', auto: true, nowKey: '' };
   window.__RADAR = RADAR;
   var COLORS = ['var(--rr-c1)', 'var(--rr-c2)', 'var(--rr-c3)'];
 
@@ -32411,7 +32440,7 @@ function opsOnOpen(){
     Promise.all([getJson('data/redma_consensus_' + dk + '.json'), getJson('data/redma_ranking_' + dk + '.json')])
       .then(function(arr){
         c.cons = arr[0] || null; c.rank = arr[1] || null; c.state = 'done';
-        if(radarIsCurrent()) renderRadar();
+        if(radarIsCurrent()){ try{ if(RADAR.auto) rrAutoSelect(true); }catch(e){} renderRadar(); }
       });
   }
   function findConsRace(cons, track, r){
@@ -32458,19 +32487,136 @@ function opsOnOpen(){
   function trimNum(v){ var n = Number(v); if(!isFinite(n)) return ''; return String(Math.round(n * 10) / 10); }
   function parseDistM(dist){ var m = String(dist || '').match(/(\d+)/); return m ? Number(m[1]) : null; }
 
+  /* ---------- 🕒 현재/다음 발주 경주 자동 선택 — 교차경주와 같은 기준 (2027-01-01) ----------
+     · 그날(지역 최신 경마일) 전 경주를 발주 시각 오름차순으로 세우고, 아직 종료되지 않은 첫 경주를 고른다.
+     · 종료 판정: redma_races.status='done' / status_text '종료…' → data/redma_ranking_YYYYMMDD.json finished_races → 없으면 KST 시각(+10분 유예).
+     · 오늘 경주가 모두 끝났으면 마지막 경주(가장 최근 종료 경주). */
+  var RR_LIVE_GRACE_MIN = 10;
+  var RR_TRACK_ORDER = { '서울': 0, '부경': 1, '제주': 2, '영천': 3 };
+  function rrKstMinutes(ms){
+    var d = new Date((ms == null ? Date.now() : ms) + 9 * 3600 * 1000);
+    return d.getUTCHours() * 60 + d.getUTCMinutes();
+  }
+  function rrMinOfTime(txt){
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(txt || '').trim());
+    return m ? (Number(m[1]) * 60 + Number(m[2])) : null;
+  }
+  /* 공식 교차 발주 시각(CROSS_STARTS_BY_DATE · 교차경주와 동일) → 없으면 경주 발주 시각 */
+  function rrStartTimeOf(x){
+    var rk = (x && x.race) || {};
+    var d = String(rk.race_date || '').slice(0, 10);
+    try{
+      var day = (typeof CROSS_STARTS_BY_DATE === 'object' && CROSS_STARTS_BY_DATE) ? CROSS_STARTS_BY_DATE[d] : null;
+      var key = x.track + ':' + Number(rk.r);
+      if(day && day[key]) return day[key];
+    }catch(e){}
+    return String(rk.time || rk.start_time || rk.st_time || rk.raceTime || '');
+  }
+  /* 그 지역 최신 경마일의 전 경주 */
+  function rrCrossEntries(region){
+    var all = allRaces().filter(function(x){ return x.region === region; });
+    if(!all.length) return [];
+    var latest = all.reduce(function(m, x){ var d = String(x.race.race_date || ''); return d > m ? d : m; }, '');
+    return all.filter(function(x){ return String(x.race.race_date || '') === latest; });
+  }
+  /* 발주 시각 오름차순 — 같은 시각이면 서울 → 부경 → 제주 → 영천 순, 경주번호 순 (교차경주와 동일) */
+  function rrCrossSort(list){
+    return list.slice().sort(function(a, b){
+      var ta = rrMinOfTime(rrStartTimeOf(a)), tb = rrMinOfTime(rrStartTimeOf(b));
+      if(ta !== tb){
+        if(ta == null) return 1;
+        if(tb == null) return -1;
+        return ta - tb;
+      }
+      if(a.track !== b.track){
+        var oa = (RR_TRACK_ORDER[a.track] == null ? 9 : RR_TRACK_ORDER[a.track]);
+        var ob = (RR_TRACK_ORDER[b.track] == null ? 9 : RR_TRACK_ORDER[b.track]);
+        if(oa !== ob) return oa - ob;
+        return a.track < b.track ? -1 : 1;
+      }
+      return Number(a.race.r) - Number(b.race.r);
+    });
+  }
+  /* data/redma_ranking_YYYYMMDD.json 의 finished_races(true)·pending_races(false) 맵 — 파일이 아직 없으면 null */
+  function rrRankDoneMap(region, raceDate){
+    if(region !== 'kr') return null;
+    var dk = dateKeyOf(raceDate);
+    if(!dk) return null;
+    loadFiles(dk);
+    var f = RADAR.fileCache[dk];
+    if(!f || f.state !== 'done' || !f.rank) return null;
+    var fin = f.rank.finished_races, pend = f.rank.pending_races;
+    if(!Array.isArray(fin) && !Array.isArray(pend)) return null;
+    var map = {};
+    (fin || []).forEach(function(x){ if(x && x.meet && x.rc_no != null) map[x.meet + '|' + Number(x.rc_no)] = true; });
+    (pend || []).forEach(function(x){ if(x && x.meet && x.rc_no != null) map[x.meet + '|' + Number(x.rc_no)] = false; });
+    return map;
+  }
+  function rrEntryIsDone(x, rankMap){
+    var rk = (x && x.race) || {};
+    if(String(rk.status || '').toLowerCase() === 'done') return true;
+    if(/^\s*종료/.test(String(rk.st || rk.status_text || ''))) return true;
+    if(rankMap && rankMap[x.track + '|' + Number(rk.r)] === true) return true;
+    return false;
+  }
+  function rrPickFromList(list, rankMap){
+    if(!list.length) return null;
+    var hasStatus = false;
+    for(var i = 0; i < list.length; i++){ if(list[i].race && (list[i].race.status || list[i].race.st)){ hasStatus = true; break; } }
+    if(hasStatus || rankMap){
+      for(var j = 0; j < list.length; j++){ if(!rrEntryIsDone(list[j], rankMap)) return list[j]; }
+      return list[list.length - 1];   /* 모두 종료 → 마지막 경주 */
+    }
+    /* 시각 기준 — 발주 시각 + LIVE_GRACE_MIN 이 지나지 않은 첫 경주 */
+    var nowMin = rrKstMinutes();
+    for(var m = 0; m < list.length; m++){
+      var mm = rrMinOfTime(rrStartTimeOf(list[m]));
+      if(mm != null && nowMin <= mm + RR_LIVE_GRACE_MIN) return list[m];
+    }
+    return list[list.length - 1];
+  }
+  function rrPickCurrentEntry(region){
+    var list = rrCrossSort(rrCrossEntries(region));
+    if(!list.length) return null;
+    var rankMap = null;
+    try{ rankMap = rrRankDoneMap(region, String(list[0].race.race_date || '')); }catch(e){}
+    return rrPickFromList(list, rankMap);
+  }
+  function rrPickCurrentOfTrack(region, track){
+    var list = rrCrossSort(rrCrossEntries(region).filter(function(x){ return x.track === track; }));
+    if(!list.length) return null;
+    var rankMap = null;
+    try{ rankMap = rrRankDoneMap(region, String(list[0].race.race_date || '')); }catch(e){}
+    return rrPickFromList(list, rankMap);
+  }
+  /* 자동 선택 — RADAR.auto 일 때만. true(force)면 강제. 선택했으면 true */
+  function rrAutoSelect(force){
+    if(!force && !RADAR.auto) return false;
+    var pick = rrPickCurrentEntry(RADAR.region);
+    if(!pick) return false;
+    RADAR.auto = true;
+    RADAR.track = pick.track;
+    RADAR.key = entryKey(pick);
+    return true;
+  }
+
   /* ---------- 경주 선택 ---------- */
   window.radarSetRegion = function(region){
     region = (region === 'jp') ? 'jp' : 'kr';
     RADAR.region = region;
-    var d = defaultForRegion(region);
-    RADAR.track = d ? d.track : '';
-    RADAR.key = d ? entryKey(d) : '';
+    RADAR.auto = true;
+    if(!rrAutoSelect(true)){
+      var d = defaultForRegion(region);
+      RADAR.track = d ? d.track : '';
+      RADAR.key = d ? entryKey(d) : '';
+    }
     renderRadar();
   };
   window.radarSelectTrack = function(track){
     var region = RADAR.region;
     if(regionTracks(region).indexOf(track) < 0) return;
-    var r = defaultRaceForTrack(region, track);
+    var r = rrPickCurrentOfTrack(region, track) || defaultRaceForTrack(region, track);
+    RADAR.auto = false;
     RADAR.track = track;
     RADAR.key = r ? entryKey(r) : '';
     renderRadar();
@@ -32481,6 +32627,7 @@ function opsOnOpen(){
       return x.region === region && x.track === track && Number(x.race.r) === Number(r) && (!date || String(x.race.race_date || '') === String(date));
     })[0];
     if(!hit) return;
+    RADAR.auto = false;
     RADAR.track = track; RADAR.key = entryKey(hit);
     renderRadar();
   };
@@ -32497,12 +32644,14 @@ function opsOnOpen(){
     try{
       if(!regionTracks(RADAR.region).length){
         var other = RADAR.region === 'jp' ? 'kr' : 'jp';
-        if(regionTracks(other).length){
-          RADAR.region = other;
-          var d = defaultForRegion(other);
-          RADAR.track = d ? d.track : '';
-          RADAR.key = d ? entryKey(d) : '';
-        }
+        if(regionTracks(other).length) RADAR.region = other;
+      }
+      /* 경주 레이더에 들어오면 항상 현재/다음 발주 경주로 자동 포커스 (교차경주와 같은 기준) */
+      RADAR.auto = true;
+      if(!rrAutoSelect(true)){
+        var d = defaultForRegion(RADAR.region);
+        RADAR.track = d ? d.track : '';
+        RADAR.key = d ? entryKey(d) : '';
       }
     }catch(e){}
     loadMetrics();
@@ -32512,6 +32661,8 @@ function opsOnOpen(){
   };
   window.radarOnData = function(){
     if(!radarIsCurrent()) return;
+    /* 자동 선택 상태(수동으로 경주를 고르지 않았을 때)면 데이터가 갱신될 때마다 현재/다음 발주 경주를 다시 고른다 */
+    try{ if(RADAR.auto) rrAutoSelect(true); }catch(e){}
     try{ renderRadar(); }catch(e){}
   };
 
@@ -33787,6 +33938,56 @@ function opsOnOpen(){
     RRP_RZ = setTimeout(function(){ try{ if(RR_TAB !== 'all' && RADAR.proState === 'done') renderRadar(); }catch(e){} }, 220);
   });
 
+  /* ---------- 🏇 교차경주 발주 시간순 버튼 바 (2027-01-01) ----------
+     · KR 최신 경마일 전 경주를 공식 발주 시각 오름차순으로 — 부경 1R → 제주 1R → 부경 2R → 제주 2R → …
+     · 종료 경주는 은은하게(✓ · 점선 · 흐림, 클릭해 복기 가능), 현재/다음 발주 경주는 빨간 점으로 강조,
+       핵심 4경주는 ★ (기존 잠금·표시는 그대로), 클릭하면 그 경주로 이동. 부경/제주 필터는 그대로 동작. */
+  var RR_X_TAG = { '서울': '서', '부경': '부', '제주': '제', '영천': '영' };
+  function rrCrossChipHTML(x, on, nowKey, rankMap){
+    var rk = x.race || {};
+    var done = rrEntryIsDone(x, rankMap);
+    var isNow = (entryKey(x) === nowKey);
+    var time = rrStartTimeOf(x);
+    var core = false;
+    if(!done && x.region === 'kr'){ try{ core = (core4StatusOf(x.track, rk, 'kr') === 'core'); }catch(e){} }
+    var tag = RR_X_TAG[x.track] || String(x.track || '').slice(0, 1);
+    var cls = 'rr-xchip' + (on ? ' is-on' : '') + (isNow ? ' is-now' : '') + (done ? ' is-done' : '');
+    var stateTxt = done ? '종료' : (isNow ? '현재/다음 발주 경주' : '발주 전');
+    var ttl = x.track + ' ' + Number(rk.r) + 'R · ' + (time || '') + ' · ' + stateTxt + (core ? ' · 핵심 4경주' : '');
+    var h = '';
+    if(isNow) h += '<span class="rr-xdot" aria-hidden="true"></span>';
+    if(done) h += '<span class="rr-xchk" aria-hidden="true">✓</span>';
+    if(core) h += '<span class="rr-xstar" aria-hidden="true">★</span>';
+    h += '<b>' + esc(tag) + Number(rk.r) + 'R</b>' + (time ? '<span class="rr-xt">' + esc(time) + '</span>' : '');
+    return '<button type="button" class="' + cls + '" data-rr-track="' + esc(x.track) + '" data-rr-r="' + esc(String(rk.r)) + '" data-rr-date="' + esc(String(rk.race_date || '')) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (isNow ? ' aria-current="true"' : '') + ' title="' + esc(ttl) + '" onclick="radarSelectRace(this.getAttribute(\'data-rr-track\'), this.getAttribute(\'data-rr-r\'), this.getAttribute(\'data-rr-date\'))">' + h + '</button>';
+  }
+  function renderCrossbar(region, sel){
+    var host = el('rrCrossbar');
+    if(!host) return;
+    if(region !== 'kr'){ host.hidden = true; host.innerHTML = ''; return; }
+    var list = rrCrossSort(rrCrossEntries('kr'));
+    if(!list.length){ host.hidden = true; host.innerHTML = ''; return; }
+    var nowEntry = rrPickCurrentEntry('kr');
+    var nowKey = nowEntry ? entryKey(nowEntry) : '';
+    RADAR.nowKey = nowKey;
+    var rankMap = null;
+    try{ rankMap = rrRankDoneMap('kr', String(list[0].race.race_date || '')); }catch(e){}
+    var selKey = sel ? entryKey(sel) : RADAR.key;
+    var chips = list.map(function(x){ return rrCrossChipHTML(x, entryKey(x) === selKey, nowKey, rankMap); }).join('');
+    host.hidden = false;
+    host.innerHTML = '<span class="rr-xlab" aria-hidden="true">교차 발주순</span><div class="rr-xchips" id="rrXchips" role="group" aria-label="오늘 전 경주 발주 시간순">' + chips + '</div>';
+    var row = el('rrXchips');
+    if(row){
+      var act = row.querySelector('.rr-xchip.is-on') || row.querySelector('.rr-xchip.is-now');
+      if(act && row.scrollWidth > row.clientWidth + 1){
+        /* 활성 칩이 줄 가운데에 오도록 가로 스크롤 (세로 스크롤은 건드리지 않음) */
+        var ar = act.getBoundingClientRect(), hr = row.getBoundingClientRect();
+        var tx = row.scrollLeft + (ar.left - hr.left) - (hr.width - ar.width) / 2;
+        row.scrollLeft = Math.max(0, Math.min(tx, row.scrollWidth - row.clientWidth));
+      }
+    }
+  }
+
   /* ---------- 전체 렌더 ---------- */
   function renderRadar(){
     var view = el('view-radar');
@@ -33810,6 +34011,7 @@ function opsOnOpen(){
     if(!tracks.length){
       if(tracksEl) tracksEl.innerHTML = '';
       if(racesEl) racesEl.innerHTML = '';
+      if(el('rrCrossbar')){ el('rrCrossbar').hidden = true; el('rrCrossbar').innerHTML = ''; }
       if(barEl){ barEl.innerHTML = ''; barEl.hidden = true; }
       if(pickerEl) pickerEl.hidden = true;
       if(el('rrDate')) el('rrDate').textContent = '';
@@ -33832,6 +34034,7 @@ function opsOnOpen(){
       if(gridEl) gridEl.hidden = true;
       if(noneEl) noneEl.hidden = false;
       if(pickerEl) pickerEl.hidden = true;
+      if(el('rrCrossbar')){ el('rrCrossbar').hidden = true; el('rrCrossbar').innerHTML = ''; }
       if(barEl){ barEl.innerHTML = ''; barEl.hidden = true; }
       if(subEl) subEl.hidden = true;
       var pAll2 = el('rrPanelAll'); if(pAll2) pAll2.hidden = false;
@@ -33860,6 +34063,7 @@ function opsOnOpen(){
       }).join('');
     }
     if(el('rrDate')) el('rrDate').textContent = dateLabel(race.race_date);
+    try{ renderCrossbar(region, sel); }catch(e){ var _xb = el('rrCrossbar'); if(_xb){ _xb.hidden = true; _xb.innerHTML = ''; } }
 
     var dk = dateKeyOf(race.race_date);
     var f = null;
