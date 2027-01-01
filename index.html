@@ -32777,6 +32777,12 @@ function opsOnOpen(){
     if(!RADAR.metrics || !RADAR.metrics.races) return null;
     return RADAR.metrics.races[track + '|' + String(race.race_date || '') + '|' + Number(race.r)] || null;
   }
+  /* radar-metrics.json 에 확정 배당(odds)이 있는 경주면 KRA 5축(AXES), 없으면 컨센서스 5축(CONS_AXES)으로 능력치 카드를 그린다.
+     (경기 전 경주는 배당이 없어 odds=null · 같은 파일에 컨센서스 축 form·rating·win·place·trng 를 함께 담는다) */
+  function metricsHasOdds(m){
+    if(!m || !m.horses) return false;
+    return Object.keys(m.horses).some(function(k){ return axisVal(m.horses[k], 'odds') !== null; });
+  }
   function horseMetrics(mRace, no){
     if(!mRace || !mRace.horses) return null;
     return mRace.horses[String(Number(no))] || null;
@@ -34092,6 +34098,7 @@ function opsOnOpen(){
     var mRace = raceMetrics(track, race);
     var metricAxes = AXES;
     if(!mRace){ mRace = buildConsensusMetrics(cRace); metricAxes = CONS_AXES; }
+    else if(!metricsHasOdds(mRace)) metricAxes = CONS_AXES;
     var trio = [];
     if(done){
       if(parsed && parsed.order){
