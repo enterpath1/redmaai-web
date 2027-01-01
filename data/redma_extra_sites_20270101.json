@@ -2,19 +2,20 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270101",
  "date_label": "2027년 1월 1일 (금)",
- "collected_at_kst": "2027-01-01 12:18:51",
- "collected_label": "12:18 KST",
+ "collected_at_kst": "2027-01-01 12:24:32",
+ "collected_label": "12:24 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270101.json",
-  "generated_at_kst": "2027-01-01 12:18:33",
-  "updated_label": "12:18 KST",
+  "generated_at_kst": "2027-01-01 12:23:39",
+  "updated_label": "12:23 KST",
   "races_total": 17,
-  "races_finished": 3,
+  "races_finished": 4,
   "same_md_races": [
    "부경 1R",
    "제주 1R",
-   "부경 2R"
+   "부경 2R",
+   "제주 2R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
   "odds_fetched_at_kst": "2027-01-01 11:58:00",
@@ -27,7 +28,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 3,
+   "n": 4,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -37,12 +38,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 33.3,
-   "place_hits": 1,
-   "place_pct": 33.3,
+   "win_pct": 25.0,
+   "place_hits": 2,
+   "place_pct": 50.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 116.7,
+   "return_pct": 87.5,
    "return_sum": 3.5,
    "races": [
     {
@@ -107,6 +108,27 @@
       "chul_no": 8,
       "hr_name": "슛돌이"
      }
+    },
+    {
+     "key": "jj-2",
+     "meet": "제주",
+     "rc_no": 2,
+     "st_time": "12:15",
+     "picks": [
+      9
+     ],
+     "pick_name": "올라운드",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": true,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 6,
+      "hr_name": "탐라강자"
+     }
     }
    ],
    "pending_races": [
@@ -147,11 +169,6 @@
     },
     {
      "meet": "제주",
-     "rc_no": 2,
-     "pick_name": "올라운드"
-    },
-    {
-     "meet": "제주",
      "rc_no": 3,
      "pick_name": "황태자"
     },
@@ -188,7 +205,7 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "12:18 KST",
+   "collected_at_kst": "12:24 KST",
    "source": "live",
    "source_html_sha256": "d67bdff27fcee7520c8b9e09440ac6f5eb1b4ddc9f4fa1c422dc5ea237708b7d",
    "site_claim_ignored": {
@@ -654,8 +671,8 @@
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "d892305634b6c5c21f79fd3ce9415338034964752d834cb9d0b03db72f64f80d",
-   "html_bytes": 167702
+   "html_sha256": "30aca6464bada337a96423eff38ab19f0fd32fd58740fa78b03c23f3ad12400a",
+   "html_bytes": 167615
   }
  }
 }
