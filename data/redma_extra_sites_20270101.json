@@ -2,15 +2,15 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270101",
  "date_label": "2027년 1월 1일 (금)",
- "collected_at_kst": "2027-01-01 17:48:22",
- "collected_label": "17:48 KST",
+ "collected_at_kst": "2027-01-01 18:03:20",
+ "collected_label": "18:03 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270101.json",
-  "generated_at_kst": "2027-01-01 17:38:12",
-  "updated_label": "17:38 KST",
+  "generated_at_kst": "2027-01-01 18:03:08",
+  "updated_label": "18:03 KST",
   "races_total": 17,
-  "races_finished": 16,
+  "races_finished": 17,
   "same_md_races": [
    "부경 1R",
    "제주 1R",
@@ -27,7 +27,8 @@
    "부경 7R",
    "제주 7R",
    "부경 8R",
-   "제주 8R"
+   "제주 8R",
+   "부경 9R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
   "odds_fetched_at_kst": "2027-01-01 17:48:10",
@@ -40,7 +41,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 16,
+   "n": 17,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -50,12 +51,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 4,
-   "win_pct": 25.0,
-   "place_hits": 8,
-   "place_pct": 50.0,
+   "win_pct": 23.5,
+   "place_hits": 9,
+   "place_pct": 52.9,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 61.3,
+   "return_pct": 57.6,
    "return_sum": 9.8,
    "races": [
     {
@@ -227,6 +228,27 @@
      }
     },
     {
+     "key": "bk-9",
+     "meet": "부경",
+     "rc_no": 9,
+     "st_time": "17:55",
+     "picks": [
+      1
+     ],
+     "pick_name": "와일드파크",
+     "pick_prob": 28.3,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": true,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 2,
+      "hr_name": "미스터프라임"
+     }
+    },
+    {
      "key": "jj-1",
      "meet": "제주",
      "rc_no": 1,
@@ -395,13 +417,7 @@
      }
     }
    ],
-   "pending_races": [
-    {
-     "meet": "부경",
-     "rc_no": 9,
-     "pick_name": "와일드파크"
-    }
-   ],
+   "pending_races": [],
    "identity_mismatch": [],
    "meets_covered": [
     "부경",
@@ -409,7 +425,7 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "17:48 KST",
+   "collected_at_kst": "18:03 KST",
    "source": "live",
    "source_html_sha256": "25509b42b1945f9d0033910560b1e170445ce398ea5a350bc883c701759687e9",
    "site_claim_ignored": {
@@ -875,8 +891,8 @@
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "cfc4b2fbe984c1a311fa373926fb332f2c5a58f171035bfd92b9fdb2d2fcd48e",
-   "html_bytes": 165293
+   "html_sha256": "5f5dffa163f0deddcf99d77738a36504c2c9a5e79cdbbfa6e85e6e5f30a9c8da",
+   "html_bytes": 160802
   }
  }
 }
