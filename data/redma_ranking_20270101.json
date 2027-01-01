@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270101,
  "date_label": "2027년 1월 1일 (금)",
- "generated_at_kst": "2027-01-01 13:53:04",
- "updated_label": "13:53 KST",
- "result_fetched_at_kst": "2027-01-01 13:52:56",
+ "generated_at_kst": "2027-01-01 13:58:02",
+ "updated_label": "13:58 KST",
+ "result_fetched_at_kst": "2027-01-01 13:57:55",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 00:43 수집",
  "summary": {
@@ -845,7 +845,7 @@
      "chul_no": 10,
      "hr_name": "성실시대",
      "jk_name": "이현종",
-     "rc_time": 0.0,
+     "rc_time": 76.5,
      "win_odds": 51.4
     },
     {
@@ -853,7 +853,7 @@
      "chul_no": 5,
      "hr_name": "로드투파이터",
      "jk_name": "모준호",
-     "rc_time": 0.0,
+     "rc_time": 76.5,
      "win_odds": 9.2
     },
     {
@@ -861,7 +861,7 @@
      "chul_no": 6,
      "hr_name": "와일드신기",
      "jk_name": "윤형석",
-     "rc_time": 0.0,
+     "rc_time": 76.7,
      "win_odds": 7.5
     }
    ],
