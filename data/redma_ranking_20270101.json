@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270101,
  "date_label": "2027년 1월 1일 (금)",
- "generated_at_kst": "2027-01-01 14:42:59",
- "updated_label": "14:42 KST",
- "result_fetched_at_kst": "2027-01-01 14:42:52",
+ "generated_at_kst": "2027-01-01 14:48:07",
+ "updated_label": "14:48 KST",
+ "result_fetched_at_kst": "2027-01-01 14:47:59",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 00:43 수집",
  "summary": {
@@ -1117,7 +1117,7 @@
      "chul_no": 8,
      "hr_name": "빅토리타임",
      "jk_name": "박재이",
-     "rc_time": 0.0,
+     "rc_time": 88.0,
      "win_odds": 1.8
     },
     {
@@ -1125,7 +1125,7 @@
      "chul_no": 6,
      "hr_name": "닥터에이스",
      "jk_name": "이혁",
-     "rc_time": 0.0,
+     "rc_time": 88.6,
      "win_odds": 16.7
     },
     {
@@ -1133,7 +1133,7 @@
      "chul_no": 4,
      "hr_name": "맥스레벨",
      "jk_name": "진겸",
-     "rc_time": 0.0,
+     "rc_time": 88.9,
      "win_odds": 3.5
     }
    ],
