@@ -30272,10 +30272,10 @@ function opsOnOpen(){
   if (!hub || !stage || !frame) return;
   var GAMES = {
     'blind-race': { src: 'games/redmacup/index.html', title: '🏆 레드마컵 경마', opener: 'redgamePlayBtn', fn: 'openRedgameBlindRace' },
-    crossword: { src: 'games/crossword/index.html', title: '경마 가로세로 낱말퍼즐', opener: 'redgamePlayBtn02', fn: 'openRedgameCrossword' },
+    crossword: { src: 'games/crossword/index.html?v=20270101', title: '경마 가로세로 낱말퍼즐', opener: 'redgamePlayBtn02', fn: 'openRedgameCrossword' },
     ladder: { src: 'games/ladder/index.html', title: '레드마 사다리', opener: 'redgamePlayBtn03', fn: 'openRedgameLadder' },
-    mario: { src: 'games/mario/index.html', title: '🏇 레드마리오', opener: 'redgamePlayBtn04', fn: 'openRedgameMario' },
-    jigsaw: { src: 'games/jigsaw/index.html', title: '🧩 경마 질주조각', opener: 'redgamePlayBtn05', fn: 'openRedgameJigsaw' },
+    mario: { src: 'games/mario/index.html?v=20270101', title: '🏇 레드마리오', opener: 'redgamePlayBtn04', fn: 'openRedgameMario' },
+    jigsaw: { src: 'games/jigsaw/index.html?v=20270101', title: '🧩 경마 질주조각', opener: 'redgamePlayBtn05', fn: 'openRedgameJigsaw' },
     gostop: { src: 'games/gostop/index.html', title: '🃏 레드마 고스톱', opener: 'redgamePlayBtn06', fn: 'openRedgameGostop' }
   };
   var openerId = 'redgamePlayBtn';
@@ -30351,7 +30351,7 @@ function opsOnOpen(){
     if (frame.dataset.game !== key) {
       frame.dataset.game = key;
       frame.dataset.loaded = '1';
-      var nextSrc = g.src + '?embed=1&theme=' + curTheme();
+      var nextSrc = g.src + (g.src.indexOf('?') >= 0 ? '&' : '?') + 'embed=1&theme=' + curTheme();   /* ?v= 캐시버스터가 있어도 쿼리 파라미터 안전 결합 (2027-01-01) */
       var navSeq = ++redgameNavSeq;
       var doNav = function (extra) {
         if (navSeq !== redgameNavSeq || frame.dataset.game !== key) return;
