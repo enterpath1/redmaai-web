@@ -2,24 +2,25 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270101",
  "date_label": "2027년 1월 1일 (금)",
- "collected_at_kst": "2027-01-01 12:29:02",
- "collected_label": "12:29 KST",
+ "collected_at_kst": "2027-01-01 13:13:47",
+ "collected_label": "13:13 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270101.json",
-  "generated_at_kst": "2027-01-01 12:23:39",
-  "updated_label": "12:23 KST",
+  "generated_at_kst": "2027-01-01 13:08:03",
+  "updated_label": "13:08 KST",
   "races_total": 17,
-  "races_finished": 4,
+  "races_finished": 5,
   "same_md_races": [
    "부경 1R",
    "제주 1R",
    "부경 2R",
-   "제주 2R"
+   "제주 2R",
+   "부경 3R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2027-01-01 12:28:19",
-  "qnl_races": 4
+  "odds_fetched_at_kst": "2027-01-01 13:13:20",
+  "qnl_races": 5
  },
  "sites": [
   {
@@ -28,7 +29,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 4,
+   "n": 5,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -37,14 +38,14 @@
    "combo_return_pct": null,
    "combo_return_sum": null,
    "combo_odds_missing": [],
-   "win_hits": 1,
-   "win_pct": 25.0,
-   "place_hits": 2,
-   "place_pct": 50.0,
+   "win_hits": 2,
+   "win_pct": 40.0,
+   "place_hits": 3,
+   "place_pct": 60.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 87.5,
-   "return_sum": 3.5,
+   "return_pct": 104.0,
+   "return_sum": 5.2,
    "races": [
     {
      "key": "bk-1",
@@ -86,6 +87,27 @@
      "official_winner": {
       "chul_no": 1,
       "hr_name": "퍼펙트아이"
+     }
+    },
+    {
+     "key": "bk-3",
+     "meet": "부경",
+     "rc_no": 3,
+     "st_time": "12:55",
+     "picks": [
+      1
+     ],
+     "pick_name": "타이거블루",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": true,
+     "combo": null,
+     "place": true,
+     "win_odds_hit": 1.7,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 1,
+      "hr_name": "타이거블루"
      }
     },
     {
@@ -132,11 +154,6 @@
     }
    ],
    "pending_races": [
-    {
-     "meet": "부경",
-     "rc_no": 3,
-     "pick_name": "타이거블루"
-    },
     {
      "meet": "부경",
      "rc_no": 4,
@@ -205,16 +222,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "12:29 KST",
+   "collected_at_kst": "13:13 KST",
    "source": "live",
-   "source_html_sha256": "d67bdff27fcee7520c8b9e09440ac6f5eb1b4ddc9f4fa1c422dc5ea237708b7d",
+   "source_html_sha256": "a37745c075754d11fa6f51010083ab4e3f34f368ddefc93f95c40496f26d9eb5",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.6
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16665,
+    "races": 16667,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -440,10 +457,10 @@
      "hr_name": "타이거블루",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
-     "site_win_odds": null
+     "site_final_rank": 1,
+     "site_top1_hit": true,
+     "site_top3_hit": true,
+     "site_win_odds": 1.7
     },
     {
      "race_id": 28499,
@@ -552,10 +569,10 @@
      "hr_name": "올라운드",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
-     "site_win_odds": null
+     "site_final_rank": 3,
+     "site_top1_hit": false,
+     "site_top3_hit": true,
+     "site_win_odds": 2.4
     },
     {
      "race_id": 28485,
@@ -643,9 +660,9 @@
     }
    ],
    "site_flag_check": {
-    "agree": 3,
+    "agree": 5,
     "disagree": 0,
-    "site_unfinished": 14
+    "site_unfinished": 12
    }
   },
   {
@@ -664,15 +681,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "d67bdff27fcee7520c8b9e09440ac6f5eb1b4ddc9f4fa1c422dc5ea237708b7d",
-   "html_bytes": 138470
+   "html_sha256": "a37745c075754d11fa6f51010083ab4e3f34f368ddefc93f95c40496f26d9eb5",
+   "html_bytes": 138583
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "408853d402631098229d0d152b9e867f2123e50bd1654005f89618c9c31d3638",
-   "html_bytes": 167644
+   "html_sha256": "d2bbc86a54b0e526b300597ae6bc3233759827d098a10b418ff6dc4d034b5209",
+   "html_bytes": 167454
   }
  }
 }
