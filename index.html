@@ -1478,6 +1478,17 @@ body::before{
 .rm-opt-desc{font-size:13.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
 .rm-opt-price{flex:0 0 auto;text-align:right;font-size:19px;font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
 .rm-opt-price small{display:block;font-size:11.5px;font-weight:800;color:var(--dim);margin-top:2px;letter-spacing:0}
+/* 🔒 REDMA_CORE4_LOCK — 핵심 4경주 마감 후 4경주 패스 옵션 비활성화 ('마감됨' · 🔄 리플레이 패스 안내는 그대로 유지) */
+.rm-opt.is-closed{cursor:not-allowed;border-style:dashed;border-color:rgba(148,163,184,.38);background:rgba(148,163,184,.07)}
+.rm-opt.is-closed:hover{border-color:rgba(148,163,184,.38);background:rgba(148,163,184,.07)}
+.rm-opt.is-closed:focus-within{outline:none}
+.rm-opt.is-closed .rm-radio{border-color:rgba(148,163,184,.45);background:rgba(3,7,15,.35);box-shadow:none}
+.rm-opt.is-closed .rm-opt-head{color:#94A3B8}
+.rm-opt.is-closed .rm-opt-desc{color:#7C8AA0}
+.rm-opt.is-closed .rm-opt-price{color:#94A3B8}
+.rm-opt.is-closed .rm-opt-price s{opacity:.8}
+.rm-opt.is-closed .rm-replay-pill{opacity:1}
+.rm-badge.closed{background:rgba(148,163,184,.2);color:#E2E8F0;border:1px solid rgba(148,163,184,.5)}
 .rm-note{margin-top:10px;font-size:13px;color:var(--dim);line-height:1.55;word-break:keep-all}
 .rm-note b{color:var(--muted)}
 /* ===== 🔄 리플레이 패스 (미리보기) — 패스 선택 모달 ===== */
@@ -1549,6 +1560,12 @@ body::before{
 [data-theme="light"] .rm-foot{background:#F8FAFC}
 [data-theme="light"] .rm-demo-tag{color:#92400E;border-color:rgba(180,83,9,.4);background:#FEF3C7}
 [data-theme="light"] .rm-badge.base{color:#0F766E;border-color:rgba(13,148,136,.35);background:#CCFBF1}
+[data-theme="light"] .rm-opt.is-closed{background:#F1F5F9;border-color:rgba(15,23,42,.22)}
+[data-theme="light"] .rm-opt.is-closed:hover{background:#F1F5F9;border-color:rgba(15,23,42,.22)}
+[data-theme="light"] .rm-opt.is-closed .rm-opt-head{color:#64748B}
+[data-theme="light"] .rm-opt.is-closed .rm-opt-desc{color:#64748B}
+[data-theme="light"] .rm-opt.is-closed .rm-opt-price{color:#64748B}
+[data-theme="light"] .rm-badge.closed{background:#E2E8F0;color:#334155;border-color:rgba(15,23,42,.25)}
 [data-theme="light"] .rm-conf-bar{background:rgba(15,23,42,.10);box-shadow:inset 0 1px 2px rgba(15,23,42,.15)}
 [data-theme="light"] .rm-summary{background:#F8FAFC;border-color:rgba(15,23,42,.14);box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
 [data-theme="light"] .rm-sum-row{border-bottom-color:rgba(15,23,42,.08);color:#334155}
@@ -12581,12 +12598,172 @@ function raceFlowSummary(race){
   ];
   return lines[(race.r - 1) % lines.length];
 }
-function raceModalPass(){ return RACE_PASSES.find(p => p.id === raceModalPassId) || RACE_PASSES[0]; }
+/* ===== 🔒 REDMA_CORE4_LOCK — 4경주 패스 마감 자동 잠금 (2027-01-01) =====
+   · data/redma_core4.json 의 활성 경마일 핵심 4경주(★1~4) 중 '마지막 경주의 발주 시각'이 지났거나
+     핵심 4경주가 전부 종료(확정)됐으면 4경주 패스(29,000원) 구매 옵션을 자동으로 '마감됨' 비활성화한다.
+     (🔄 리플레이 패스 안내는 그대로 유지 — 단일 경주 9,900원·이미 구매한 열람 권한은 건드리지 않는다.)
+   · 날짜·시각 하드코딩 없음 — 매번 활성 경마일의 core4 목록 + 당일 발주 시각(DB redma_races.start_time → 공개 편성 time)으로 계산.
+   · 핵심 4경주 목록이 없는 날(휴장일·다음 경마일 출전표 전)이나 발주 시각을 확인할 수 없으면 잠그지 않는다(안전). */
+var CORE4_PASS = { state: 'idle', lists: {}, fetchedAt: 0, timer: null, lastClosed: false };
+function core4PassDay(){ return (typeof pubActiveKey === 'function') ? pubActiveKey() : pubKstTodayKey(); }
+function core4PassHmToMs(day, hm){
+  var m = /^(\d{1,2}):(\d{2})/.exec(String(hm || '').trim());
+  var p = String(day || '').split('-');
+  if(!m || p.length < 3) return null;
+  return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]), Number(m[1]), Number(m[2])) - 9 * 3600 * 1000;
+}
+function core4PassApply(raw){
+  var lists = {};
+  if(raw && raw.dates && typeof raw.dates === 'object'){
+    Object.keys(raw.dates).forEach(function(k){
+      var arr = raw.dates[k];
+      if(!Array.isArray(arr)) return;
+      var items = arr.map(function(c){
+        var meet = String((c && (c.meet || c.track)) || '');
+        var no = Number(c && (c.rc_no !== undefined ? c.rc_no : c.race_no));
+        if(!meet || !isFinite(no)) return null;
+        return { meet: meet, rc_no: no, rank: Number(c.rank) || 0 };
+      }).filter(Boolean);
+      if(items.length) lists[String(k).slice(0, 10)] = items;
+    });
+  }
+  CORE4_PASS.lists = lists;
+  CORE4_PASS.fetchedAt = Date.now();
+}
+function core4PassLoad(force){
+  if(CORE4_PASS.state === 'loading') return;
+  if(CORE4_PASS.state === 'done' && !force) return;
+  CORE4_PASS.state = 'loading';
+  try{
+    fetch('data/redma_core4.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(raw){
+      core4PassApply(raw);
+      CORE4_PASS.state = 'done';
+      core4PassOnUpdate();
+    }).catch(function(){ CORE4_PASS.state = 'done'; core4PassOnUpdate(); });
+  }catch(e){ CORE4_PASS.state = 'done'; }
+}
+/* 그날 핵심 경주 1개의 발주 시각·종료 여부 — DB redma_races(RACES) → 오늘 공개 편성(병합 카드) → 내장 편성표 순서 */
+function core4PassRaceInfo(day, meet, no){
+  var info = { time: '', done: false };
+  try{
+    var rows = (typeof RACES !== 'undefined' && RACES && RACES[meet]) ? RACES[meet] : [];
+    for(var i = 0; i < rows.length; i++){
+      var x = rows[i];
+      if(!x || Number(x.r) !== Number(no)) continue;
+      if(x.race_date && String(x.race_date).slice(0, 10) !== day) continue;
+      if(!x.race_date && day !== pubKstTodayKey()) continue;   /* 날짜 없는 초기 시드는 오늘에만 */
+      var t = String(x.start_time || x.st_time || x.time || '');
+      if(t && !info.time) info.time = t;
+      info.done = (typeof pubRaceRowIsDone === 'function') ? pubRaceRowIsDone(x) : (x.status === 'done');
+      break;
+    }
+  }catch(e){}
+  try{
+    if(day === core4PassDay() && typeof pubTodaySchedule === 'function' && pubTodaySchedule() && typeof pubMergedList === 'function' && KR_TRACKS.indexOf(meet) !== -1){
+      var merged = pubMergedList(meet);
+      for(var j = 0; j < merged.length; j++){
+        if(merged[j] && Number(merged[j].r) === Number(no)){
+          if(!info.time && merged[j].time) info.time = String(merged[j].time);
+          if(merged[j].status === 'done') info.done = true;
+          break;
+        }
+      }
+    }
+  }catch(e){}
+  try{
+    var sch = (typeof PUB_KR_SCHEDULE_BY_DATE !== 'undefined' && PUB_KR_SCHEDULE_BY_DATE[day]) ? (PUB_KR_SCHEDULE_BY_DATE[day][meet] || []) : [];
+    for(var n = 0; n < sch.length; n++){
+      if(sch[n] && Number(sch[n].r) === Number(no)){
+        if(!info.time && sch[n].time) info.time = String(sch[n].time);
+        if(sch[n].status === 'done') info.done = true;
+        break;
+      }
+    }
+  }catch(e){}
+  return info;
+}
+function core4PassStatus(now){
+  now = (now == null) ? Date.now() : now;
+  var day = core4PassDay();
+  var st = { known: false, closed: false, day: day, lastTime: '', lastTs: null, doneCount: 0, total: 0, reason: '' };
+  if(CORE4_PASS.state !== 'done') return st;
+  var list = CORE4_PASS.lists[day];
+  if(!list || !list.length) return st;               /* 오늘 핵심 4경주 목록 없음 — 잠그지 않음 */
+  st.known = true; st.total = list.length;
+  var maxTs = null, maxTime = '', missing = 0, allDone = true;
+  list.forEach(function(c){
+    var info = core4PassRaceInfo(day, c.meet, c.rc_no);
+    if(info.done) st.doneCount++; else allDone = false;
+    var ts = core4PassHmToMs(day, info.time);
+    if(ts !== null){
+      if(maxTs === null || ts > maxTs){ maxTs = ts; maxTime = info.time; }
+    } else if(!info.done){ missing++; }
+  });
+  st.lastTs = maxTs; st.lastTime = maxTime;
+  if(allDone){ st.closed = true; st.reason = 'all-done'; return st; }
+  if(missing > 0) return st;                          /* 발주 시각 미확인 경주가 있으면 판정 보류 */
+  if(maxTs !== null && now >= maxTs){ st.closed = true; st.reason = 'last-start-passed'; }
+  return st;
+}
+function core4PassIsClosed(now){ try{ return !!core4PassStatus(now).closed; }catch(e){ return false; } }
+/* 지금 열린 패스 선택 모달에 이 잠금을 적용할지 — JRA AI(일본) 경주 모달은 국내 핵심 4경주 기준을 쓰지 않는다 */
+function core4PassModalClosed(){
+  try{
+    if(typeof raceModalKind !== 'undefined' && raceModalKind === 'race' && typeof isJapanTrackName === 'function' && isJapanTrackName(raceModalTrack)) return false;
+    return core4PassIsClosed();
+  }catch(e){ return false; }
+}
+/* 마감 상태가 바뀌면(발주 시각 도달·데이터 도착) 열려 있는 모달을 즉시 다시 그린다 */
+function core4PassOnUpdate(){
+  try{
+    var closed = core4PassModalClosed();
+    if(closed === CORE4_PASS.lastClosed) return;
+    CORE4_PASS.lastClosed = closed;
+    if(typeof raceModalOpen !== 'undefined' && raceModalOpen && (raceModalStep === 'select' || raceModalStep === 'confirm')){
+      if(closed){
+        if(raceModalPassId === 'p5') raceModalPassId = 'single';
+        if(raceModalStep === 'confirm') raceModalStep = 'select';
+        renderRaceModal();
+        if(typeof demoToast === 'function') demoToast('🔒 4경주 패스 판매가 마감되었습니다. (오늘 핵심 4경주 발주 완료)');
+      } else {
+        renderRaceModal();
+      }
+    }
+  }catch(e){}
+}
+function core4PassWatchStart(){
+  if(CORE4_PASS.timer) return;
+  CORE4_PASS.timer = setInterval(function(){ core4PassOnUpdate(); }, 1000);
+}
+window.__CORE4_PASS_LOCK = { status: core4PassStatus, closed: core4PassIsClosed, load: core4PassLoad, state: CORE4_PASS };
+core4PassWatchStart();
+core4PassLoad();
+function raceModalPass(){
+  /* 🔒 REDMA_CORE4_LOCK — 4경주 패스가 마감됐으면 선택은 단일 경주로 자동 대체 */
+  var effId = (raceModalPassId === 'p5' && core4PassModalClosed()) ? 'single' : raceModalPassId;
+  return RACE_PASSES.find(p => p.id === effId) || RACE_PASSES.find(p => p.id === raceModalPassId) || RACE_PASSES[0];
+}
 /* 패스 선택 2옵션 마크업 — 레드마AI·JRA AI 경주 모달과 퀀트매니저 팔로우 모달이 같은 CSS·컴포넌트를 쓴다.
    이름·가격·배지는 RACE_PASSES(=SUPA.settings.passes)에서 오고, '단일 경주' 설명만 대상에 맞게 바꾼다. */
 function passOptionsHTML(kind){
+  /* 🔒 REDMA_CORE4_LOCK — 오늘 핵심 4경주가 모두 마감되면 4경주 패스 옵션은 '마감됨' 비활성화(리플레이 패스 안내는 유지) */
+  const p5Closed = (typeof core4PassModalClosed === 'function') ? core4PassModalClosed() : false;
+  const effId = (p5Closed && raceModalPassId === 'p5') ? 'single' : raceModalPassId;
   return RACE_PASSES.map(p => {
-    const sel = p.id === raceModalPassId;
+    const closed = (p.id === 'p5' && p5Closed);
+    const sel = !closed && p.id === effId;
+    if(closed){
+      return '<label class="rm-opt is-closed" data-pass-closed="1" aria-disabled="true" title="오늘 핵심 4경주가 모두 마감되어 4경주 패스 판매가 종료되었습니다">' +
+        '<input type="radio" name="rmPass" value="' + escHTML(p.id) + '" disabled>' +
+        '<span class="rm-radio" aria-hidden="true"></span>' +
+        '<span class="rm-opt-main">' +
+          '<span class="rm-opt-head">' + escHTML(p.name) + '<span class="rm-badge closed">마감됨</span></span>' +
+          '<span class="rm-opt-desc">오늘 핵심 4경주가 모두 마감되어 4경주 패스 판매가 종료되었습니다</span>' +
+          '<span class="rm-replay-pill">🔄 리플레이 패스 · 복승 0적중 시 다음 경마일 무료 재이용권 1매</span>' +
+        '</span>' +
+        '<span class="rm-opt-price"><s>' + escHTML(p.price) + '</s><small>마감됨</small></span>' +
+      '</label>';
+    }
     const badges = (p.badges || []).map(b => '<span class="rm-badge ' + (b === '추천' ? 'rec' : 'base') + '">' + escHTML(b) + '</span>').join('');
     const desc = (kind === 'manager' && p.id === 'single') ? '선택한 매니저 픽 1경주 공개'
       : (kind === 'race' && p.id === 'p5') ? '오늘 핵심 4경주 전체 자동 오픈 · 4경주 기준'
@@ -12653,7 +12830,7 @@ function raceModalSelectHTML(track, race){
       chgListHTML(race, {locked: true, track: track, r: race.r}) +
       '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
     '</div>' +
-    '<div class="rm-replay-rules" id="rmReplayRules"' + (raceModalPassId === 'p5' ? '' : ' hidden') + '>' +
+    '<div class="rm-replay-rules" id="rmReplayRules"' + ((raceModalPassId === 'p5' || core4PassModalClosed()) ? '' : ' hidden') + '>' +
       '<div class="rm-replay-rules-h"><span class="rp-badge">🔄 리플레이 패스</span><span>복승 0적중 시 무료 재이용권 1매 제공 <em>(이용권 혜택 · 참고용 정보 서비스)</em></span></div>' +
       '<ul>' +
         '<li>유료 결제 4경주 패스 1회당 최대 1회 — 무료 재이용권·무료 체험·단일 경주 구매분은 제외</li>' +
@@ -12772,7 +12949,7 @@ function managerFollowSelectHTML(m){
       '<div class="rm-options" role="radiogroup" aria-label="요금 패스 선택">' + passOptionsHTML('manager') + '</div>' +
       '<div class="rm-note">※ 현재 베타 기간 중 실제 결제는 청구되지 않습니다.</div>' +
     '</div>' +
-    '<div class="rm-replay-rules" id="rmReplayRules"' + (raceModalPassId === 'p5' ? '' : ' hidden') + '>' +
+    '<div class="rm-replay-rules" id="rmReplayRules"' + ((raceModalPassId === 'p5' || core4PassModalClosed()) ? '' : ' hidden') + '>' +
       '<div class="rm-replay-rules-h"><span class="rp-badge">🔄 리플레이 패스</span><span>복승 0적중 시 무료 재이용권 1매 제공 <em>(이용권 혜택 · 참고용 정보 서비스)</em></span></div>' +
       '<ul>' +
         '<li>유료 결제 4경주 패스 1회당 최대 1회 — 무료 재이용권·무료 체험·단일 경주 구매분은 제외</li>' +
@@ -12892,7 +13069,8 @@ function openRaceModal(track, race){
   raceModalTrack = track;
   raceModalRace = race;
   SUPA.lastCore4 = null;
-  raceModalPassId = 'p5';
+  /* 🔒 REDMA_CORE4_LOCK — 4경주 패스가 마감됐으면 기본 선택은 단일 경주 */
+  raceModalPassId = core4PassModalClosed() ? 'single' : 'p5';
   /* 🗂️ 확정(종료) 경주는 구매·패스 선택 불가 — 목록에서 숨겨지므로 정상 흐름에선 열리지 않지만 방어 */
   raceModalStep = (pubRaceIsDone(race) && !isDailyTrialRace(race)) ? 'closed' : (isRaceRevealed(track, race) ? 'detail' : 'select');
   raceModalLastFocus = document.activeElement;
@@ -12910,7 +13088,8 @@ function openManagerFollowModal(m){
   if(!m) return;
   raceModalKind = 'manager'; raceModalManager = m;
   raceModalTrack = null; raceModalRace = null;
-  raceModalPassId = 'p5'; raceModalStep = 'select';
+  /* 🔒 REDMA_CORE4_LOCK — 4경주 패스가 마감됐으면 기본 선택은 단일 경주 */
+  raceModalPassId = core4PassModalClosed() ? 'single' : 'p5'; raceModalStep = 'select';
   raceModalLastFocus = document.activeElement;
   raceModalOpen = true;
   renderRaceModal();
@@ -12937,11 +13116,26 @@ function closeRaceModal(){
   if(raceModalLastFocus && document.contains(raceModalLastFocus)){ try{ raceModalLastFocus.focus({preventScroll:true}); }catch(e){} }
   raceModalLastFocus = null;
 }
-function raceModalGoConfirm(){ if(!raceModalOpen) return; raceModalStep = 'confirm'; renderRaceModal(); }
+function raceModalGoConfirm(){
+  if(!raceModalOpen) return;
+  /* 🔒 REDMA_CORE4_LOCK — 4경주 패스가 마감됐으면 확인 단계로 넘어가지 않는다 */
+  if(raceModalPassId === 'p5' && core4PassModalClosed()){
+    raceModalPassId = 'single'; raceModalStep = 'select'; renderRaceModal();
+    demoToast('🔒 4경주 패스는 오늘 핵심 4경주가 모두 마감되어 판매가 종료되었습니다.');
+    return;
+  }
+  raceModalStep = 'confirm'; renderRaceModal();
+}
 function raceModalBack(){ if(!raceModalOpen) return; raceModalStep = 'select'; renderRaceModal(); }
 let raceConfirmBusy = false;
 async function raceModalConfirm(){
   if(!raceModalOpen || raceConfirmBusy) return;
+  /* 🔒 REDMA_CORE4_LOCK — 마감된 4경주 패스는 서버 요청 전에 차단(단일 경주는 그대로 진행) */
+  if(raceModalPassId === 'p5' && core4PassModalClosed()){
+    raceModalPassId = 'single'; raceModalStep = 'select'; renderRaceModal();
+    demoToast('🔒 4경주 패스는 오늘 핵심 4경주가 모두 마감되어 판매가 종료되었습니다.');
+    return;
+  }
   const p = raceModalPass();
   if(typeof SUPA === 'undefined' || !SUPA.session){ closeRaceModal(); openAuth('login', '구독을 저장하려면 로그인이 필요합니다.'); return; }
   if(raceModalKind === 'manager'){
@@ -13055,7 +13249,8 @@ function trapRaceModalFocus(e){
           l.classList.toggle('selected', !!(inp && inp.checked));
         });
         const rpRules = document.getElementById('rmReplayRules');
-        if(rpRules) rpRules.hidden = (raceModalPassId !== 'p5');
+        /* 🔒 REDMA_CORE4_LOCK — 4경주 패스가 마감돼도 🔄 리플레이 패스 안내는 그대로 유지 */
+        if(rpRules) rpRules.hidden = (raceModalPassId !== 'p5' && !core4PassModalClosed());
       }
     });
   }
