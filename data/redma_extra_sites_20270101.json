@@ -2,15 +2,15 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270101",
  "date_label": "2027년 1월 1일 (금)",
- "collected_at_kst": "2027-01-01 16:32:44",
- "collected_label": "16:32 KST",
+ "collected_at_kst": "2027-01-01 16:53:23",
+ "collected_label": "16:53 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270101.json",
-  "generated_at_kst": "2027-01-01 16:22:58",
-  "updated_label": "16:22 KST",
+  "generated_at_kst": "2027-01-01 16:48:07",
+  "updated_label": "16:48 KST",
   "races_total": 17,
-  "races_finished": 13,
+  "races_finished": 14,
   "same_md_races": [
    "부경 1R",
    "제주 1R",
@@ -24,11 +24,12 @@
    "제주 5R",
    "부경 6R",
    "제주 6R",
-   "부경 7R"
+   "부경 7R",
+   "제주 7R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2027-01-01 16:32:31",
-  "qnl_races": 13
+  "odds_fetched_at_kst": "2027-01-01 16:53:09",
+  "qnl_races": 14
  },
  "sites": [
   {
@@ -37,7 +38,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 13,
+   "n": 14,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -47,12 +48,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 3,
-   "win_pct": 23.1,
+   "win_pct": 21.4,
    "place_hits": 7,
-   "place_pct": 53.8,
+   "place_pct": 50.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 50.0,
+   "return_pct": 46.4,
    "return_sum": 6.5,
    "races": [
     {
@@ -327,6 +328,27 @@
       "chul_no": 6,
       "hr_name": "무주영웅"
      }
+    },
+    {
+     "key": "jj-7",
+     "meet": "제주",
+     "rc_no": 7,
+     "st_time": "16:40",
+     "picks": [
+      5
+     ],
+     "pick_name": "천외천",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": false,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 2,
+      "hr_name": "일대왕자"
+     }
     }
    ],
    "pending_races": [
@@ -342,11 +364,6 @@
     },
     {
      "meet": "제주",
-     "rc_no": 7,
-     "pick_name": "천외천"
-    },
-    {
-     "meet": "제주",
      "rc_no": 8,
      "pick_name": "강철빛"
     }
@@ -358,9 +375,9 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "16:32 KST",
+   "collected_at_kst": "16:53 KST",
    "source": "live",
-   "source_html_sha256": "173fdd635130aa8b370fc07120de2bd1b80c4cf728db52ffb01a8ff3d96a0b48",
+   "source_html_sha256": "fdd86f68dd7921967e3f0aaabc865e6cba2bd00851cf02c1933cb258abc5f298",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.6
    },
@@ -775,10 +792,10 @@
      "hr_name": "천외천",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
+     "site_final_rank": 5,
      "site_top1_hit": null,
      "site_top3_hit": null,
-     "site_win_odds": null
+     "site_win_odds": 3.5
     },
     {
      "race_id": 28490,
@@ -817,15 +834,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "173fdd635130aa8b370fc07120de2bd1b80c4cf728db52ffb01a8ff3d96a0b48",
-   "html_bytes": 140088
+   "html_sha256": "fdd86f68dd7921967e3f0aaabc865e6cba2bd00851cf02c1933cb258abc5f298",
+   "html_bytes": 140085
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "b744af043bf19ed958fe07481b817e51169fbac3afaa12a42e39e670e22d8ee4",
-   "html_bytes": 166706
+   "html_sha256": "15612c06f6d94373df8f189dc384753fa16917eb21498c5fdb3ab7d734dbe59a",
+   "html_bytes": 166029
   }
  }
 }
