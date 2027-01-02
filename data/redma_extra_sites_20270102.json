@@ -2,13 +2,13 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270102",
  "date_label": "2027년 1월 2일 (토)",
- "collected_at_kst": "2027-01-02 14:39:34",
- "collected_label": "14:39 KST",
+ "collected_at_kst": "2027-01-02 14:45:01",
+ "collected_label": "14:45 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270102.json",
-  "generated_at_kst": "2027-01-02 14:39:21",
-  "updated_label": "14:39 KST",
+  "generated_at_kst": "2027-01-02 14:44:48",
+  "updated_label": "14:44 KST",
   "races_total": 17,
   "races_finished": 9,
   "same_md_races": [
@@ -290,16 +290,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "14:39 KST",
+   "collected_at_kst": "14:45 KST",
    "source": "live",
-   "source_html_sha256": "44f92e7f1da4c7e69e4ad312ee885f8a0e1e7bf982f85eb112783c903d1c633b",
+   "source_html_sha256": "14568105d7cc48a439bf66d8122d1ec7ee7f4ecf070269392ac9c80a4147550c",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.5
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16685,
+    "races": 16686,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -518,8 +518,8 @@
      "win_prob": null,
      "full_public": false,
      "site_final_rank": 1,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
+     "site_top1_hit": true,
+     "site_top3_hit": true,
      "site_win_odds": 5
     },
     {
@@ -629,10 +629,10 @@
      "hr_name": "라온더플루마",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
+     "site_final_rank": 1,
      "site_top1_hit": null,
      "site_top3_hit": null,
-     "site_win_odds": null
+     "site_win_odds": 2.6
     },
     {
      "race_id": 28511,
@@ -720,9 +720,9 @@
     }
    ],
    "site_flag_check": {
-    "agree": 3,
+    "agree": 4,
     "disagree": 0,
-    "site_unfinished": 11
+    "site_unfinished": 10
    }
   },
   {
@@ -741,15 +741,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "44f92e7f1da4c7e69e4ad312ee885f8a0e1e7bf982f85eb112783c903d1c633b",
-   "html_bytes": 138727
+   "html_sha256": "14568105d7cc48a439bf66d8122d1ec7ee7f4ecf070269392ac9c80a4147550c",
+   "html_bytes": 138844
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "c342bb340e7d4d3333925648ff87cc81ad664e7f3aa7436ac4f76c34cd650175",
-   "html_bytes": 173986
+   "html_sha256": "5a7003b0630794783acb57db2a8587550d7426ceb9f680f7e86d29a19ecac36e",
+   "html_bytes": 174001
   }
  }
 }
