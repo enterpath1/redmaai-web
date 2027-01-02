@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270102,
  "date_label": "2027년 1월 2일 (토)",
- "generated_at_kst": "2027-01-02 10:44:42",
- "updated_label": "10:44 KST",
- "result_fetched_at_kst": "2027-01-02 10:43:33",
+ "generated_at_kst": "2027-01-02 11:14:51",
+ "updated_label": "11:14 KST",
+ "result_fetched_at_kst": "2027-01-02 11:14:25",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 18:23 수집",
  "summary": {
@@ -33,7 +33,7 @@
      "chul_no": 1,
      "hr_name": "실버트러스",
      "jk_name": "장추열",
-     "rc_time": 0.0,
+     "rc_time": 75.4,
      "win_odds": 3.2
     },
     {
@@ -41,7 +41,7 @@
      "chul_no": 5,
      "hr_name": "쇼킹크라운",
      "jk_name": "임기원",
-     "rc_time": 0.0,
+     "rc_time": 75.5,
      "win_odds": 4.8
     },
     {
@@ -49,7 +49,7 @@
      "chul_no": 2,
      "hr_name": "사이버타이거",
      "jk_name": "마이아",
-     "rc_time": 0.0,
+     "rc_time": 75.7,
      "win_odds": 3.8
     }
    ],
@@ -173,7 +173,7 @@
    "rc_dist": 1300,
    "n_entries": 11,
    "rc_name": "일반",
-   "status": "발주 전"
+   "status": "결과 대기"
   },
   {
    "key": "sl-3",
