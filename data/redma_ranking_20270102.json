@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270102,
  "date_label": "2027년 1월 2일 (토)",
- "generated_at_kst": "2027-01-02 14:39:21",
- "updated_label": "14:39 KST",
- "result_fetched_at_kst": "2027-01-02 14:38:36",
+ "generated_at_kst": "2027-01-02 14:44:48",
+ "updated_label": "14:44 KST",
+ "result_fetched_at_kst": "2027-01-02 14:44:07",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 18:23 수집",
  "summary": {
@@ -1005,7 +1005,7 @@
      "chul_no": 1,
      "hr_name": "라온더플루마",
      "jk_name": "이동하",
-     "rc_time": 0.0,
+     "rc_time": 75.1,
      "win_odds": 2.6
     },
     {
@@ -1013,7 +1013,7 @@
      "chul_no": 4,
      "hr_name": "내길의여정",
      "jk_name": "이혁",
-     "rc_time": 0.0,
+     "rc_time": 75.1,
      "win_odds": 5.7
     },
     {
@@ -1021,7 +1021,7 @@
      "chul_no": 2,
      "hr_name": "마천월드",
      "jk_name": "정우주",
-     "rc_time": 0.0,
+     "rc_time": 75.4,
      "win_odds": 16.9
     }
    ],
