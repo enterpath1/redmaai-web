@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270102,
  "date_label": "2027년 1월 2일 (토)",
- "generated_at_kst": "2027-01-02 14:55:20",
- "updated_label": "14:55 KST",
- "result_fetched_at_kst": "2027-01-02 14:54:02",
+ "generated_at_kst": "2027-01-02 14:59:17",
+ "updated_label": "14:59 KST",
+ "result_fetched_at_kst": "2027-01-02 14:58:55",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 18:23 수집",
  "summary": {
@@ -1147,7 +1147,7 @@
      "chul_no": 3,
      "hr_name": "이안퍼스트",
      "jk_name": "안드레",
-     "rc_time": 0.0,
+     "rc_time": 111.4,
      "win_odds": 3.6
     },
     {
@@ -1155,7 +1155,7 @@
      "chul_no": 7,
      "hr_name": "용비신성",
      "jk_name": "유승완",
-     "rc_time": 0.0,
+     "rc_time": 111.6,
      "win_odds": 3.9
     },
     {
@@ -1163,7 +1163,7 @@
      "chul_no": 8,
      "hr_name": "슈퍼엑톤",
      "jk_name": "푸르칸",
-     "rc_time": 0.0,
+     "rc_time": 112.7,
      "win_odds": 62.1
     }
    ],
