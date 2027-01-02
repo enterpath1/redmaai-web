@@ -2,24 +2,26 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270102",
  "date_label": "2027년 1월 2일 (토)",
- "collected_at_kst": "2027-01-02 12:29:33",
- "collected_label": "12:29 KST",
+ "collected_at_kst": "2027-01-02 13:30:46",
+ "collected_label": "13:30 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270102.json",
-  "generated_at_kst": "2027-01-02 12:29:13",
-  "updated_label": "12:29 KST",
+  "generated_at_kst": "2027-01-02 13:30:30",
+  "updated_label": "13:30 KST",
   "races_total": 17,
-  "races_finished": 4,
+  "races_finished": 6,
   "same_md_races": [
    "서울 1R",
    "서울 2R",
    "서울 3R",
-   "제주 1R"
+   "제주 1R",
+   "서울 4R",
+   "서울 5R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2027-01-02 12:29:13",
-  "qnl_races": 4
+  "odds_fetched_at_kst": "2027-01-02 13:30:30",
+  "qnl_races": 6
  },
  "sites": [
   {
@@ -28,7 +30,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 4,
+   "n": 6,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -38,12 +40,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 25.0,
+   "win_pct": 16.7,
    "place_hits": 3,
-   "place_pct": 75.0,
+   "place_pct": 50.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 125.0,
+   "return_pct": 83.3,
    "return_sum": 5.0,
    "races": [
     {
@@ -129,13 +131,55 @@
       "chul_no": 9,
       "hr_name": "레전드매치"
      }
+    },
+    {
+     "key": "sl-4",
+     "meet": "서울",
+     "rc_no": 4,
+     "st_time": "12:40",
+     "picks": [
+      4
+     ],
+     "pick_name": "명성파티",
+     "pick_prob": 40,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": false,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 5,
+      "hr_name": "골든볼"
+     }
+    },
+    {
+     "key": "sl-5",
+     "meet": "서울",
+     "rc_no": 5,
+     "st_time": "13:10",
+     "picks": [
+      5
+     ],
+     "pick_name": "그린재킷",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": false,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 7,
+      "hr_name": "더클래식"
+     }
     }
    ],
    "pending_races": [
     {
      "meet": "제주",
      "rc_no": 2,
-     "pick_name": "전농볼트"
+     "pick_name": "대가람"
     },
     {
      "meet": "제주",
@@ -143,19 +187,9 @@
      "pick_name": "사군자"
     },
     {
-     "meet": "서울",
-     "rc_no": 4,
-     "pick_name": "명성파티"
-    },
-    {
      "meet": "제주",
      "rc_no": 4,
      "pick_name": "황해바람"
-    },
-    {
-     "meet": "서울",
-     "rc_no": 5,
-     "pick_name": "그린재킷"
     },
     {
      "meet": "제주",
@@ -205,16 +239,16 @@
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "12:29 KST",
+   "collected_at_kst": "13:30 KST",
    "source": "live",
-   "source_html_sha256": "9808b7843a692ab0cbe89c3e0b6a65cdcc01ae339eb2d538f3ac6a1f2499c679",
+   "source_html_sha256": "772b72a58a598cbeb8c18d8e64dc0c327fc1d2b20c681da061059c33eb885d0a",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.5
    },
    "payload_mode": "preview",
    "payload_trial": true,
    "site_record": {
-    "races": 16680,
+    "races": 16682,
     "top1Rate": 33.1,
     "top3Rate": 63.9,
     "favTop1Rate": 36.5,
@@ -419,8 +453,8 @@
      "win_prob": null,
      "full_public": false,
      "site_final_rank": 3,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
+     "site_top1_hit": false,
+     "site_top3_hit": true,
      "site_win_odds": 3.8
     },
     {
@@ -442,8 +476,8 @@
      "meet_raw": "제주",
      "meet": "제주",
      "rc_no": 2,
-     "chul_no": 2,
-     "hr_name": "전농볼트",
+     "chul_no": 8,
+     "hr_name": "대가람",
      "win_prob": null,
      "full_public": false,
      "site_final_rank": null,
@@ -460,10 +494,10 @@
      "hr_name": "로드투퍼펙트",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
-     "site_top1_hit": null,
-     "site_top3_hit": null,
-     "site_win_odds": null
+     "site_final_rank": 3,
+     "site_top1_hit": false,
+     "site_top3_hit": true,
+     "site_win_odds": 19.2
     },
     {
      "race_id": 28493,
@@ -635,9 +669,9 @@
     }
    ],
    "site_flag_check": {
-    "agree": 1,
+    "agree": 2,
     "disagree": 0,
-    "site_unfinished": 16
+    "site_unfinished": 14
    }
   },
   {
@@ -656,15 +690,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "9808b7843a692ab0cbe89c3e0b6a65cdcc01ae339eb2d538f3ac6a1f2499c679",
-   "html_bytes": 137245
+   "html_sha256": "772b72a58a598cbeb8c18d8e64dc0c327fc1d2b20c681da061059c33eb885d0a",
+   "html_bytes": 137379
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "155552e6cf0b5aba09f71784480dc6fc3731da325b084225f536afe6d82ad234",
-   "html_bytes": 172594
+   "html_sha256": "6de8a7463f2eadaf4d85d194d05d792a25f8ff68ab85f5391b1cbd6137202595",
+   "html_bytes": 172595
   }
  }
 }
