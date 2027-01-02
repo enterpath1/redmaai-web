@@ -2,23 +2,24 @@
  "schema": "redma_extra_sites_v2_quinella",
  "date": "20270102",
  "date_label": "2027년 1월 2일 (토)",
- "collected_at_kst": "2027-01-02 11:45:00",
- "collected_label": "11:45 KST",
+ "collected_at_kst": "2027-01-02 12:29:33",
+ "collected_label": "12:29 KST",
  "method": "복승 적중 = 1·2순위가 실제 1·2착(순서 무관) / 복승 환수율 = 복승 적중 경주의 공식 복승 배당(qnl) 합 ÷ 대조 경주 수 × 100 (미적중 0) / 보조: 단승 적중 = 1순위가 1착, 3착 안 = 1순위가 1~3착 이내, 단승 환수율 = 단승 적중 경주 공식 단승 배당 합 ÷ 대조 경주 수 × 100. 사이트 자체 표기 수치는 사용하지 않고 공식 확정 결과와 1:1 대조. 상위 2두가 공개된 소스만 복승 기준 집계(quinella_eligible).",
  "official": {
   "data_file": "/workspace/web/redmaai-web/data/redma_ranking_20270102.json",
-  "generated_at_kst": "2027-01-02 11:44:47",
-  "updated_label": "11:44 KST",
+  "generated_at_kst": "2027-01-02 12:29:13",
+  "updated_label": "12:29 KST",
   "races_total": 17,
-  "races_finished": 3,
+  "races_finished": 4,
   "same_md_races": [
    "서울 1R",
    "서울 2R",
-   "서울 3R"
+   "서울 3R",
+   "제주 1R"
   ],
   "odds_source": "한국마사회 공식 경주성적 상세 (race.kra.co.kr)",
-  "odds_fetched_at_kst": "2027-01-02 11:44:47",
-  "qnl_races": 2
+  "odds_fetched_at_kst": "2027-01-02 12:29:13",
+  "qnl_races": 4
  },
  "sites": [
   {
@@ -27,7 +28,7 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "desc": "경주마다 AI 1순위 한 마리 (17경주 전체 공개 · 전체 공개 2경주)",
    "status": "ok",
-   "n": 3,
+   "n": 4,
    "quinella_eligible": false,
    "combo_hits": null,
    "combo_n": 0,
@@ -37,12 +38,12 @@
    "combo_return_sum": null,
    "combo_odds_missing": [],
    "win_hits": 1,
-   "win_pct": 33.3,
-   "place_hits": 2,
-   "place_pct": 66.7,
+   "win_pct": 25.0,
+   "place_hits": 3,
+   "place_pct": 75.0,
    "top3_cover_hits": null,
    "top3_cover_pct": null,
-   "return_pct": 166.7,
+   "return_pct": 125.0,
    "return_sum": 5.0,
    "races": [
     {
@@ -64,6 +65,27 @@
      "official_winner": {
       "chul_no": 1,
       "hr_name": "실버트러스"
+     }
+    },
+    {
+     "key": "jj-1",
+     "meet": "제주",
+     "rc_no": 1,
+     "st_time": "12:05",
+     "picks": [
+      10
+     ],
+     "pick_name": "은빛여우",
+     "pick_prob": null,
+     "identity_ok": true,
+     "win": false,
+     "combo": null,
+     "place": true,
+     "win_odds_hit": 0.0,
+     "combo_odds_hit": 0.0,
+     "official_winner": {
+      "chul_no": 9,
+      "hr_name": "청라여신"
      }
     },
     {
@@ -110,11 +132,6 @@
     }
    ],
    "pending_races": [
-    {
-     "meet": "제주",
-     "rc_no": 1,
-     "pick_name": "은빛여우"
-    },
     {
      "meet": "제주",
      "rc_no": 2,
@@ -183,13 +200,14 @@
    ],
    "identity_mismatch": [],
    "meets_covered": [
-    "서울"
+    "서울",
+    "제주"
    ],
    "sample_note": "1순위만 공개 — 복승 기준 집계 불가 (2두 미공개)",
    "excluded_reason": "1두만 공개 — 복승(1·2순위) 기준 집계 불가",
-   "collected_at_kst": "11:45 KST",
+   "collected_at_kst": "12:29 KST",
    "source": "live",
-   "source_html_sha256": "74ecb7fe0d55b3cb5cef1b7f5cb0c5fad9b3571a33f752dd45b133bfcf406bdc",
+   "source_html_sha256": "9808b7843a692ab0cbe89c3e0b6a65cdcc01ae339eb2d538f3ac6a1f2499c679",
    "site_claim_ignored": {
     "trifecta_rate_pct": 6.5
    },
@@ -301,7 +319,7 @@
        "rank_pred": 1,
        "chul_no": 4,
        "hr_name": "명성파티",
-       "win_prob": 38.8,
+       "win_prob": 40,
        "final_rank": null,
        "win_odds": null
       },
@@ -309,7 +327,7 @@
        "rank_pred": 2,
        "chul_no": 3,
        "hr_name": "세이브퀸",
-       "win_prob": 22.2,
+       "win_prob": 25.5,
        "final_rank": null,
        "win_odds": null
       },
@@ -317,7 +335,7 @@
        "rank_pred": 3,
        "chul_no": 2,
        "hr_name": "원모타임",
-       "win_prob": 16,
+       "win_prob": 15.4,
        "final_rank": null,
        "win_odds": null
       },
@@ -325,23 +343,23 @@
        "rank_pred": 4,
        "chul_no": 9,
        "hr_name": "라비타",
-       "win_prob": 12,
+       "win_prob": 9.6,
        "final_rank": null,
        "win_odds": null
       },
       {
        "rank_pred": 5,
-       "chul_no": 6,
-       "hr_name": "델타대천",
+       "chul_no": 8,
+       "hr_name": "천마누비",
        "win_prob": 3.3,
        "final_rank": null,
        "win_odds": null
       },
       {
        "rank_pred": 6,
-       "chul_no": 8,
-       "hr_name": "천마누비",
-       "win_prob": 3.2,
+       "chul_no": 6,
+       "hr_name": "델타대천",
+       "win_prob": 2.3,
        "final_rank": null,
        "win_odds": null
       },
@@ -349,7 +367,7 @@
        "rank_pred": 7,
        "chul_no": 7,
        "hr_name": "에너지파워",
-       "win_prob": 2.1,
+       "win_prob": 1.8,
        "final_rank": null,
        "win_odds": null
       },
@@ -357,7 +375,7 @@
        "rank_pred": 8,
        "chul_no": 5,
        "hr_name": "골든볼",
-       "win_prob": 1.4,
+       "win_prob": 1.5,
        "final_rank": null,
        "win_odds": null
       },
@@ -365,7 +383,7 @@
        "rank_pred": 9,
        "chul_no": 1,
        "hr_name": "알파피메일",
-       "win_prob": 1,
+       "win_prob": 0.7,
        "final_rank": null,
        "win_odds": null
       }
@@ -400,10 +418,10 @@
      "hr_name": "은빛여우",
      "win_prob": null,
      "full_public": false,
-     "site_final_rank": null,
+     "site_final_rank": 3,
      "site_top1_hit": null,
      "site_top3_hit": null,
-     "site_win_odds": null
+     "site_win_odds": 3.8
     },
     {
      "race_id": 28506,
@@ -468,7 +486,7 @@
      "rc_no": 4,
      "chul_no": 4,
      "hr_name": "명성파티",
-     "win_prob": 38.8,
+     "win_prob": 40,
      "full_public": true,
      "site_final_rank": null,
      "site_top1_hit": null,
@@ -617,7 +635,7 @@
     }
    ],
    "site_flag_check": {
-    "agree": 0,
+    "agree": 1,
     "disagree": 0,
     "site_unfinished": 16
    }
@@ -638,15 +656,15 @@
    "url": "https://kyungjureading.co.kr/weekly",
    "source": "live",
    "error": null,
-   "html_sha256": "74ecb7fe0d55b3cb5cef1b7f5cb0c5fad9b3571a33f752dd45b133bfcf406bdc",
-   "html_bytes": 137248
+   "html_sha256": "9808b7843a692ab0cbe89c3e0b6a65cdcc01ae339eb2d538f3ac6a1f2499c679",
+   "html_bytes": 137245
   },
   "oddscast": {
    "url": "https://oddscast.bet/",
    "source": "live",
    "error": "parse: ValueError: oddscast: '오늘의 AI 마스터 픽' card not found",
-   "html_sha256": "ad60268ef9001fe50bd257c3f34f7da7e148d3b69e3fc3148f15d26e2ef3877f",
-   "html_bytes": 172501
+   "html_sha256": "155552e6cf0b5aba09f71784480dc6fc3731da325b084225f536afe6d82ad234",
+   "html_bytes": 172594
   }
  }
 }
