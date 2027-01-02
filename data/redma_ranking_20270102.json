@@ -2,15 +2,15 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270102,
  "date_label": "2027년 1월 2일 (토)",
- "generated_at_kst": "2027-01-02 16:40:48",
- "updated_label": "16:40 KST",
- "result_fetched_at_kst": "2027-01-02 16:39:44",
+ "generated_at_kst": "2027-01-02 16:45:32",
+ "updated_label": "16:45 KST",
+ "result_fetched_at_kst": "2027-01-02 16:44:38",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 18:23 수집",
  "summary": {
   "races_total": 17,
-  "races_finished": 13,
-  "races_pending": 4,
+  "races_finished": 14,
+  "races_pending": 3,
   "targets_total": 46,
   "targets": {
    "전문위원": 9,
@@ -1816,9 +1816,7 @@
      "win_odds_hit": 0.0
     }
    }
-  }
- ],
- "pending_races": [
+  },
   {
    "key": "jj-5",
    "meet": "제주",
@@ -1827,8 +1825,128 @@
    "rc_dist": 1610,
    "n_entries": 10,
    "rc_name": "일반",
-   "status": "결과 대기"
-  },
+   "result": [
+    {
+     "ord": 1,
+     "chul_no": 1,
+     "hr_name": "월평천하",
+     "jk_name": "문현진",
+     "rc_time": 143.3,
+     "win_odds": 11.6
+    },
+    {
+     "ord": 2,
+     "chul_no": 9,
+     "hr_name": "절대적",
+     "jk_name": "전현준",
+     "rc_time": 143.5,
+     "win_odds": 8.6
+    },
+    {
+     "ord": 3,
+     "chul_no": 4,
+     "hr_name": "철옹성",
+     "jk_name": "박재희",
+     "rc_time": 143.9,
+     "win_odds": 49.3
+    }
+   ],
+   "win_odds": 11.6,
+   "notes": [],
+   "horse_names": {
+    "1": "월평천하",
+    "2": "별빛누리",
+    "3": "황해군",
+    "4": "철옹성",
+    "5": "완벽세대",
+    "6": "멋지다",
+    "7": "일단고",
+    "8": "천하제패",
+    "9": "절대적",
+    "10": "태왕건"
+   },
+   "picks": {
+    "consensus": {
+     "picks": [
+      3,
+      5,
+      8,
+      7,
+      6
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false,
+     "win_odds_hit": 0.0
+    },
+    "info_a": {
+     "picks": [
+      1,
+      10,
+      5,
+      6,
+      3,
+      8,
+      9,
+      7,
+      2,
+      4
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false,
+     "win_odds_hit": 11.6
+    },
+    "info_b": {
+     "picks": [
+      5,
+      6,
+      3,
+      7,
+      10,
+      1
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false,
+     "win_odds_hit": 0.0
+    },
+    "info_c": {
+     "picks": [
+      8,
+      3,
+      5,
+      7,
+      1,
+      9
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false,
+     "win_odds_hit": 0.0
+    },
+    "quant_v2": {
+     "picks": [
+      1,
+      5,
+      8,
+      3,
+      9
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false,
+     "win_odds_hit": 11.6
+    }
+   }
+  }
+ ],
+ "pending_races": [
   {
    "key": "sl-10",
    "meet": "서울",
@@ -1862,278 +1980,20 @@
  ],
  "info_ranking": [
   {
-   "key": "info_b",
-   "label": "정보 사이트 B",
-   "desc": "공개 예상 목록 상위 5두 (17경주 전체)",
-   "order": 2,
-   "n": 13,
-   "win_hits": 5,
-   "win_pct": 38.5,
-   "combo_hits": 1,
-   "combo_pct": 7.7,
-   "place_hits": 12,
-   "place_pct": 92.3,
-   "top3_cover_hits": 8,
-   "top3_cover_pct": 61.5,
-   "return_pct": 130.0,
-   "races": [
-    {
-     "key": "sl-1",
-     "meet": "서울",
-     "rc_no": 1,
-     "st_time": "10:35",
-     "picks": [
-      1,
-      2,
-      5,
-      11,
-      4,
-      8
-     ],
-     "win": true,
-     "combo": false,
-     "place": true,
-     "top3_cover": true
-    },
-    {
-     "key": "sl-2",
-     "meet": "서울",
-     "rc_no": 2,
-     "st_time": "11:00",
-     "picks": [
-      10,
-      5,
-      7,
-      9,
-      3,
-      1
-     ],
-     "win": true,
-     "combo": false,
-     "place": true,
-     "top3_cover": false
-    },
-    {
-     "key": "sl-3",
-     "meet": "서울",
-     "rc_no": 3,
-     "st_time": "11:25",
-     "picks": [
-      1,
-      6,
-      10,
-      2,
-      9,
-      11
-     ],
-     "win": false,
-     "combo": false,
-     "place": true,
-     "top3_cover": true
-    },
-    {
-     "key": "jj-1",
-     "meet": "제주",
-     "rc_no": 1,
-     "st_time": "12:05",
-     "picks": [
-      10,
-      7,
-      4,
-      1,
-      6,
-      8
-     ],
-     "win": false,
-     "combo": false,
-     "place": true,
-     "top3_cover": true
-    },
-    {
-     "key": "sl-4",
-     "meet": "서울",
-     "rc_no": 4,
-     "st_time": "12:40",
-     "picks": [
-      3,
-      7,
-      9,
-      2,
-      6,
-      4
-     ],
-     "win": false,
-     "combo": false,
-     "place": true,
-     "top3_cover": true
-    },
-    {
-     "key": "sl-5",
-     "meet": "서울",
-     "rc_no": 5,
-     "st_time": "13:10",
-     "picks": [
-      6,
-      7,
-      4,
-      3,
-      5,
-      11
-     ],
-     "win": false,
-     "combo": true,
-     "place": true,
-     "top3_cover": false
-    },
-    {
-     "key": "jj-2",
-     "meet": "제주",
-     "rc_no": 2,
-     "st_time": "13:35",
-     "picks": [
-      9,
-      8,
-      7,
-      10,
-      2,
-      4
-     ],
-     "win": false,
-     "combo": false,
-     "place": false,
-     "top3_cover": true
-    },
-    {
-     "key": "sl-6",
-     "meet": "서울",
-     "rc_no": 6,
-     "st_time": "14:00",
-     "picks": [
-      1,
-      8,
-      4,
-      7,
-      2,
-      10
-     ],
-     "win": true,
-     "combo": false,
-     "place": true,
-     "top3_cover": false
-    },
-    {
-     "key": "sl-7",
-     "meet": "서울",
-     "rc_no": 7,
-     "st_time": "14:30",
-     "picks": [
-      3,
-      2,
-      11,
-      7,
-      6,
-      4
-     ],
-     "win": true,
-     "combo": false,
-     "place": true,
-     "top3_cover": false
-    },
-    {
-     "key": "jj-3",
-     "meet": "제주",
-     "rc_no": 3,
-     "st_time": "14:55",
-     "picks": [
-      8,
-      7,
-      2,
-      5,
-      3,
-      9
-     ],
-     "win": false,
-     "combo": false,
-     "place": true,
-     "top3_cover": true
-    },
-    {
-     "key": "sl-8",
-     "meet": "서울",
-     "rc_no": 8,
-     "st_time": "15:20",
-     "picks": [
-      6,
-      3,
-      9,
-      2,
-      1,
-      10
-     ],
-     "win": true,
-     "combo": false,
-     "place": true,
-     "top3_cover": false
-    },
-    {
-     "key": "jj-4",
-     "meet": "제주",
-     "rc_no": 4,
-     "st_time": "15:45",
-     "picks": [
-      8,
-      3,
-      2,
-      9,
-      6,
-      5
-     ],
-     "win": false,
-     "combo": false,
-     "place": true,
-     "top3_cover": true
-    },
-    {
-     "key": "sl-9",
-     "meet": "서울",
-     "rc_no": 9,
-     "st_time": "16:10",
-     "picks": [
-      5,
-      2,
-      10,
-      4,
-      6,
-      8
-     ],
-     "win": false,
-     "combo": false,
-     "place": true,
-     "top3_cover": true
-    }
-   ],
-   "rank": 1,
-   "sample_note": "",
-   "meets_covered": [
-    "서울",
-    "제주"
-   ]
-  },
-  {
    "key": "info_a",
    "label": "정보 사이트 A",
    "desc": "공개 예상 순위 상위 5두 (17경주 전체)",
    "order": 1,
-   "n": 13,
-   "win_hits": 4,
-   "win_pct": 30.8,
+   "n": 14,
+   "win_hits": 5,
+   "win_pct": 35.7,
    "combo_hits": 2,
-   "combo_pct": 15.4,
-   "place_hits": 8,
-   "place_pct": 61.5,
+   "combo_pct": 14.3,
+   "place_hits": 9,
+   "place_pct": 64.3,
    "top3_cover_hits": 5,
-   "top3_cover_pct": 38.5,
-   "return_pct": 83.8,
+   "top3_cover_pct": 35.7,
+   "return_pct": 160.7,
    "races": [
     {
      "key": "sl-1",
@@ -2419,6 +2279,304 @@
       7,
       3,
       9
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false
+    },
+    {
+     "key": "jj-5",
+     "meet": "제주",
+     "rc_no": 5,
+     "st_time": "16:35",
+     "picks": [
+      1,
+      10,
+      5,
+      6,
+      3,
+      8,
+      9,
+      7,
+      2,
+      4
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false
+    }
+   ],
+   "rank": 1,
+   "sample_note": "",
+   "meets_covered": [
+    "서울",
+    "제주"
+   ]
+  },
+  {
+   "key": "info_b",
+   "label": "정보 사이트 B",
+   "desc": "공개 예상 목록 상위 5두 (17경주 전체)",
+   "order": 2,
+   "n": 14,
+   "win_hits": 5,
+   "win_pct": 35.7,
+   "combo_hits": 1,
+   "combo_pct": 7.1,
+   "place_hits": 12,
+   "place_pct": 85.7,
+   "top3_cover_hits": 8,
+   "top3_cover_pct": 57.1,
+   "return_pct": 120.7,
+   "races": [
+    {
+     "key": "sl-1",
+     "meet": "서울",
+     "rc_no": 1,
+     "st_time": "10:35",
+     "picks": [
+      1,
+      2,
+      5,
+      11,
+      4,
+      8
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
+    },
+    {
+     "key": "sl-2",
+     "meet": "서울",
+     "rc_no": 2,
+     "st_time": "11:00",
+     "picks": [
+      10,
+      5,
+      7,
+      9,
+      3,
+      1
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false
+    },
+    {
+     "key": "sl-3",
+     "meet": "서울",
+     "rc_no": 3,
+     "st_time": "11:25",
+     "picks": [
+      1,
+      6,
+      10,
+      2,
+      9,
+      11
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
+    },
+    {
+     "key": "jj-1",
+     "meet": "제주",
+     "rc_no": 1,
+     "st_time": "12:05",
+     "picks": [
+      10,
+      7,
+      4,
+      1,
+      6,
+      8
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
+    },
+    {
+     "key": "sl-4",
+     "meet": "서울",
+     "rc_no": 4,
+     "st_time": "12:40",
+     "picks": [
+      3,
+      7,
+      9,
+      2,
+      6,
+      4
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
+    },
+    {
+     "key": "sl-5",
+     "meet": "서울",
+     "rc_no": 5,
+     "st_time": "13:10",
+     "picks": [
+      6,
+      7,
+      4,
+      3,
+      5,
+      11
+     ],
+     "win": false,
+     "combo": true,
+     "place": true,
+     "top3_cover": false
+    },
+    {
+     "key": "jj-2",
+     "meet": "제주",
+     "rc_no": 2,
+     "st_time": "13:35",
+     "picks": [
+      9,
+      8,
+      7,
+      10,
+      2,
+      4
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": true
+    },
+    {
+     "key": "sl-6",
+     "meet": "서울",
+     "rc_no": 6,
+     "st_time": "14:00",
+     "picks": [
+      1,
+      8,
+      4,
+      7,
+      2,
+      10
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false
+    },
+    {
+     "key": "sl-7",
+     "meet": "서울",
+     "rc_no": 7,
+     "st_time": "14:30",
+     "picks": [
+      3,
+      2,
+      11,
+      7,
+      6,
+      4
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false
+    },
+    {
+     "key": "jj-3",
+     "meet": "제주",
+     "rc_no": 3,
+     "st_time": "14:55",
+     "picks": [
+      8,
+      7,
+      2,
+      5,
+      3,
+      9
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
+    },
+    {
+     "key": "sl-8",
+     "meet": "서울",
+     "rc_no": 8,
+     "st_time": "15:20",
+     "picks": [
+      6,
+      3,
+      9,
+      2,
+      1,
+      10
+     ],
+     "win": true,
+     "combo": false,
+     "place": true,
+     "top3_cover": false
+    },
+    {
+     "key": "jj-4",
+     "meet": "제주",
+     "rc_no": 4,
+     "st_time": "15:45",
+     "picks": [
+      8,
+      3,
+      2,
+      9,
+      6,
+      5
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
+    },
+    {
+     "key": "sl-9",
+     "meet": "서울",
+     "rc_no": 9,
+     "st_time": "16:10",
+     "picks": [
+      5,
+      2,
+      10,
+      4,
+      6,
+      8
+     ],
+     "win": false,
+     "combo": false,
+     "place": true,
+     "top3_cover": true
+    },
+    {
+     "key": "jj-5",
+     "meet": "제주",
+     "rc_no": 5,
+     "st_time": "16:35",
+     "picks": [
+      5,
+      6,
+      3,
+      7,
+      10,
+      1
      ],
      "win": false,
      "combo": false,
@@ -2614,16 +2772,16 @@
    "label": "정보 사이트 C",
    "desc": "공개 예상 목록 상위 5두 (17경주 전체)",
    "order": 3,
-   "n": 13,
+   "n": 14,
    "win_hits": 1,
-   "win_pct": 7.7,
+   "win_pct": 7.1,
    "combo_hits": 1,
-   "combo_pct": 7.7,
+   "combo_pct": 7.1,
    "place_hits": 7,
-   "place_pct": 53.8,
+   "place_pct": 50.0,
    "top3_cover_hits": 6,
-   "top3_cover_pct": 46.2,
-   "return_pct": 38.5,
+   "top3_cover_pct": 42.9,
+   "return_pct": 35.7,
    "races": [
     {
      "key": "sl-1",
@@ -2858,6 +3016,24 @@
      "combo": false,
      "place": true,
      "top3_cover": true
+    },
+    {
+     "key": "jj-5",
+     "meet": "제주",
+     "rc_no": 5,
+     "st_time": "16:35",
+     "picks": [
+      8,
+      3,
+      5,
+      7,
+      1,
+      9
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false
     }
    ],
    "rank": 4,
@@ -2872,16 +3048,16 @@
    "label": "공개 컨센서스 통합",
    "desc": "전문가 의견·인기도·공개 예상 목록을 모은 통합 순위(예상지 컨센서스)",
    "order": 0,
-   "n": 13,
+   "n": 14,
    "win_hits": 1,
-   "win_pct": 7.7,
+   "win_pct": 7.1,
    "combo_hits": 0,
    "combo_pct": 0.0,
    "place_hits": 5,
-   "place_pct": 38.5,
+   "place_pct": 35.7,
    "top3_cover_hits": 7,
-   "top3_cover_pct": 53.8,
-   "return_pct": 20.0,
+   "top3_cover_pct": 50.0,
+   "return_pct": 18.6,
    "races": [
     {
      "key": "sl-1",
@@ -3103,6 +3279,23 @@
      "combo": false,
      "place": true,
      "top3_cover": false
+    },
+    {
+     "key": "jj-5",
+     "meet": "제주",
+     "rc_no": 5,
+     "st_time": "16:35",
+     "picks": [
+      3,
+      5,
+      8,
+      7,
+      6
+     ],
+     "win": false,
+     "combo": false,
+     "place": false,
+     "top3_cover": false
     }
    ],
    "rank": 5,
@@ -3244,16 +3437,16 @@
     "speed_baseline_roi_pct": 79.02
    },
    "today": {
-    "n": 13,
-    "win_hits": 4,
-    "win_pct": 30.8,
+    "n": 14,
+    "win_hits": 5,
+    "win_pct": 35.7,
     "combo_hits": 1,
-    "combo_pct": 7.7,
-    "place_hits": 11,
-    "place_pct": 84.6,
+    "combo_pct": 7.1,
+    "place_hits": 12,
+    "place_pct": 85.7,
     "top3_cover_hits": 6,
-    "top3_cover_pct": 46.2,
-    "return_pct": 83.8,
+    "top3_cover_pct": 42.9,
+    "return_pct": 160.7,
     "races": [
      {
       "key": "sl-1",
@@ -3488,6 +3681,24 @@
       "place": true,
       "top3_cover": true,
       "prob_first": 23.31
+     },
+     {
+      "key": "jj-5",
+      "meet": "제주",
+      "rc_no": 5,
+      "st_time": "16:35",
+      "picks": [
+       1,
+       5,
+       8,
+       3,
+       9
+      ],
+      "win": true,
+      "combo": false,
+      "place": true,
+      "top3_cover": false,
+      "prob_first": 20.88
      }
     ]
    }
