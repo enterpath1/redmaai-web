@@ -1,7 +1,7 @@
 {
   "schema": "redma_ai_booster_reviews_v1",
   "app": "레드마 AI",
-  "generated_at": "2027-01-02 11:43",
+  "generated_at": "2027-01-02 12:28",
   "bet_unit": 10000,
   "review_time": "18:31",
   "badge_rule": {
@@ -15,7 +15,7 @@
     "picks_csv": "work_redma_analyzer/redma_picks_20261225.csv",
     "results_cache": "work_redma_analyzer/cache/results/*.json (실제 1~3착 보강, 선택)",
     "confirmed_odds": "odds_cache/confirmed_odds.json — 한국마사회 공식 경주성적 상세(race.kra.co.kr) '배당률' 표의 확정 배당률(단승식·복승식·쌍승식·삼복승식)",
-    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 손익·환수율은 복승 3구멍(3두 박스 · 구멍당 10,000원 = 경주당 30,000원) 기준으로 정산 — 실제 1·2착(순서 무관) 두 마번이 우리 3두 픽 안에 모두 있으면 복승 확정 배당 × 10,000원 환수, 미적중 0원. 단승·쌍승·삼복승은 기본 손익에서 제외(픽 적중 배지는 참고 지표). 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2027-01-02 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 2/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+    "note": "테스트 구간(2026-08-08~2026-12-20, 60경마일 990경주)의 실측 CSV에서 계산했습니다. 손익·환수율은 복승 3구멍(3두 박스 · 구멍당 10,000원 = 경주당 30,000원) 기준으로 정산 — 실제 1·2착(순서 무관) 두 마번이 우리 3두 픽 안에 모두 있으면 복승 확정 배당 × 10,000원 환수, 미적중 0원. 단승·쌍승·삼복승은 기본 손익에서 제외(픽 적중 배지는 참고 지표). 복기 배지는 캐시의 실제 1~3착으로만 계산하고, 착순 기록이 빠진 경주는 그 배지를 비워 둡니다(지어내지 않음). 최근 5경마일 핵심 4경주(20경주)의 행별 확정 배당(win_odds·qnl_odds·exa_odds·tla_odds)은 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 '배당률' 표에서 옮겼고, 경주성적정보 OpenAPI 캐시의 1~3착·winOdds·plcOdds와 교차 확인한 경주만 채웠습니다. 확인되지 않으면 null(배지 옆 '미제공'). 2027-01-02 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 4/17경주 · 핵심 4경주 1/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
   },
   "cumulative": {
     "days": 60,
@@ -107,27 +107,27 @@
       "races_total": 17,
       "meets_summary": "서울 12경주 · 제주 5경주",
       "kpi": {
-        "races": 0,
+        "races": 1,
         "hits": 0,
-        "hit_rate_pct": null,
+        "hit_rate_pct": 0.0,
         "top3_cover_hits": 0,
-        "top3_cover_pct": null,
-        "stake": 0,
+        "top3_cover_pct": 0.0,
+        "stake": 30000,
         "return": 0,
-        "roi_pct": null,
-        "net_profit": 0,
+        "roi_pct": 0.0,
+        "net_profit": -30000,
         "basis": "복승 3구멍(3두 박스)"
       },
       "all": {
-        "races": 2,
+        "races": 4,
         "hits": 2,
-        "hit_rate_pct": 100.0,
+        "hit_rate_pct": 50.0,
         "top3_cover_hits": 2,
-        "top3_cover_pct": 100.0,
-        "stake": 60000,
+        "top3_cover_pct": 50.0,
+        "stake": 120000,
         "return": 238000,
-        "roi_pct": 396.67,
-        "net_profit": 178000,
+        "roi_pct": 198.33,
+        "net_profit": 118000,
         "basis": "복승 3구멍(3두 박스)"
       },
       "core4": [
@@ -218,105 +218,179 @@
           "pick_no": 1,
           "pick_name": "콰이어트런던",
           "pick_prob_pct": 31.4,
-          "second_no": 6,
-          "second_name": "마이티포인트",
-          "second_prob_pct": 18.74,
-          "third_no": 2,
-          "third_name": "아름다운빛",
-          "third_prob_pct": 12.59,
-          "quinella": "1-6",
-          "trio": "1-6-2",
-          "margin_pp": 12.66,
+          "pick_odds": 2.3,
+          "pick_top3": [
+            {
+              "ord": 1,
+              "chul_no": 1,
+              "name": "콰이어트런던"
+            },
+            {
+              "ord": 2,
+              "chul_no": 6,
+              "name": "마이티포인트"
+            },
+            {
+              "ord": 3,
+              "chul_no": 2,
+              "name": "아름다운빛"
+            }
+          ],
+          "ord": 2,
+          "hit": 0,
+          "place_hit": 1,
+          "top3": [
+            1,
+            6,
+            2
+          ],
+          "top3_cover": 0,
+          "profit": -30000,
+          "stake": 30000,
+          "return": 0,
+          "q3_hit": 0,
+          "q3": {
+            "hit": false,
+            "qnl_odds": 10.8,
+            "win_pair": [
+              9,
+              1
+            ],
+            "stake": 30000,
+            "return": 0,
+            "profit": -30000
+          },
+          "winner_no": 9,
+          "winner_name": "레전드매치",
+          "winner_odds": 8.2,
+          "result_top3": [
+            {
+              "ord": 1,
+              "chul_no": 9,
+              "hr_name": "레전드매치",
+              "win_odds": 8.2,
+              "place_odds": 2.2
+            },
+            {
+              "ord": 2,
+              "chul_no": 1,
+              "hr_name": "콰이어트런던",
+              "win_odds": 2.3,
+              "place_odds": 1.2
+            },
+            {
+              "ord": 3,
+              "chul_no": 10,
+              "hr_name": "로드투퍼펙트",
+              "win_odds": 19.2,
+              "place_odds": 3.1
+            }
+          ],
           "core_score": 64.33,
-          "warning": null,
-          "status": "pending"
+          "top3_complete": true,
+          "badges": {
+            "dan": false,
+            "ssang": false,
+            "bok": false,
+            "sam": false
+          },
+          "odds": {
+            "win_odds": 8.2,
+            "plc_odds": 2.2,
+            "exa_odds": 34.9,
+            "qnl_odds": 10.8,
+            "tla_odds": 30.4,
+            "odds_source": "한국마사회 공식 경주성적 상세(race.kra.co.kr) '배당률' 표 확정 배당률",
+            "odds_source_url": "https://race.kra.co.kr/raceScore/ScoretableDetailList.do?Act=04&Sub=1&meet=1&realRcDate=20270102&realRcNo=3"
+          },
+          "status": "done"
         }
       ],
-      "takeaway": "실시간 반영 중 — 확정 2/17경주 · 핵심 4경주 0/4 완료: 복승 3구멍 0/0 적중 · 베팅 0원 → 환수 0원 · 손익 +0원 · 환수율 —",
+      "takeaway": "실시간 반영 중 — 확정 4/17경주 · 핵심 4경주 1/4 완료: 복승 3구멍 0/1 적중 · 베팅 30,000원 → 환수 0원 · 손익 -30,000원 · 환수율 0%",
       "q3": {
         "basis": "복승 3구멍(3두 박스)",
         "holes": 3,
         "hole_unit": 10000,
         "stake_per_race": 30000,
         "core4": {
-          "races": 0,
+          "races": 1,
           "hits": 0,
-          "hit_rate_pct": null,
+          "hit_rate_pct": 0.0,
           "top3_cover_hits": 0,
-          "top3_cover_pct": null,
-          "stake": 0,
+          "top3_cover_pct": 0.0,
+          "stake": 30000,
           "return": 0,
-          "roi_pct": null,
-          "net_profit": 0,
+          "roi_pct": 0.0,
+          "net_profit": -30000,
           "basis": "복승 3구멍(3두 박스)"
         },
         "all": {
-          "races": 2,
+          "races": 4,
           "hits": 2,
-          "hit_rate_pct": 100.0,
+          "hit_rate_pct": 50.0,
           "top3_cover_hits": 2,
-          "top3_cover_pct": 100.0,
-          "stake": 60000,
+          "top3_cover_pct": 50.0,
+          "stake": 120000,
           "return": 238000,
-          "roi_pct": 396.67,
-          "net_profit": 178000,
+          "roi_pct": 198.33,
+          "net_profit": 118000,
           "basis": "복승 3구멍(3두 박스)"
         }
       },
       "delta": {
-        "hit_rate_pp": null,
-        "roi_pp": null,
+        "hit_rate_pp": -50.0,
+        "roi_pp": -198.33,
         "badge_pp": {
-          "dan": null,
-          "ssang": null,
-          "bok": null,
-          "sam": null
+          "dan": 0.0,
+          "ssang": 0.0,
+          "bok": -50.0,
+          "sam": -25.0
         }
       },
       "badge_counts": {
         "races": 4,
-        "races_with_top3": 0,
+        "races_with_top3": 1,
         "dan": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         },
         "ssang": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         },
         "bok": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         },
         "sam": {
           "hits": 0,
-          "decided": 0
+          "decided": 1
         }
       },
       "all_badge_counts": {
         "races": 17,
-        "races_with_top3": 2,
+        "races_with_top3": 4,
         "dan": {
           "hits": 0,
-          "decided": 2
+          "decided": 4
         },
         "ssang": {
           "hits": 0,
-          "decided": 2
+          "decided": 4
         },
         "bok": {
           "hits": 2,
-          "decided": 2
+          "decided": 4
         },
         "sam": {
           "hits": 1,
-          "decided": 2
+          "decided": 4
         }
       },
-      "live_updated_at": "2027-01-02 11:44 KST",
-      "races_completed": 2,
-      "core4_completed": 0,
-      "note_tail": "2027-01-02 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 2/17경주 · 핵심 4경주 0/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
+      "live_updated_at": "2027-01-02 12:29 KST",
+      "races_completed": 4,
+      "core4_completed": 1,
+      "note_tail": "2027-01-02 경주는 경주 종료 직후 실시간 수집(sync_live_results.py)으로 확정된 경주부터 반영합니다(현재 확정 4/17경주 · 핵심 4경주 1/4 완료). 완료 경주는 한국마사회 공식 경주성적 상세(race.kra.co.kr)의 확정 배당률과 경주성적정보 OpenAPI의 1~3착·winOdds·plcOdds를 교차 확인한 값만 채우고, 아직 끝나지 않은 경주는 '진행 대기'로 둡니다."
     },
     {
       "date": "20270101",
