@@ -30814,17 +30814,21 @@ function opsOnOpen(){
   };
 
   function applyRedgameSettings(state){
+    var external = !state;   /* 인자 없이 호출 = DB 로드 · 실시간 · 페이지 초기 등 바깥에서 온 갱신 */
     state = state ? normalize(state) : resolveState();
     window.REDGAME_STATE = state;
     renderGrid(state);
     if(typeof window.redgameNavRefresh === 'function'){ try{ window.redgameNavRefresh(); }catch(e){} }
     if(typeof window.megaSyncAdmin === 'function'){ try{ window.megaSyncAdmin(); }catch(e){} }
+    /* 어드민에서 아직 저장하지 않은 편집이 없으면 편집본도 최신 상태로 맞춘다 — DB 설정이 늦게 도착하거나 다른 기기에서 바뀌어도 패널이 옛 상태로 남아 덮어쓰지 않게 (2027-01-02) */
+    if(external && !draftDirty){ draft = normalize(state); try{ renderRedgameAdmin(); }catch(e){} }
     return state;
   }
   window.applyRedgameSettings = applyRedgameSettings;
 
   /* ---------- 어드민 '레드겜 관리' (atab-14) ---------- */
   var draft = null;   /* 편집 중 상태 — [💾 저장하고 홈페이지 반영]을 눌러야 홈페이지·DB에 반영 */
+  var draftDirty = false;   /* 어드민에서 토글·순서·복원을 눌러 아직 저장하지 않은 편집이 있는지 */
 
   function currentAdminState(){
     if(!draft) draft = normalize(window.REDGAME_STATE || resolveState());
@@ -30871,10 +30875,25 @@ function opsOnOpen(){
   }
   window.renderRedgameAdmin = renderRedgameAdmin;
 
+  /* 패널을 열 때 DB의 최신 'redgame' 설정을 한 번 더 읽어 온다 — 페이지를 오래 열어 둔 뒤에도 패널이 DB와 어긋나지 않게 (2027-01-02) */
+  function refreshRedgameFromDb(){
+    try{
+      if(typeof sb === 'undefined' || !sb) return;
+      var q = sb.from('redma_site_settings').select('value').eq('key', SETTINGS_KEY).maybeSingle();
+      Promise.resolve(q).then(function(res){
+        if(!res || res.error || !res.data || !res.data.value || !Array.isArray(res.data.value.order)) return;
+        SUPA.settings = SUPA.settings || {};
+        SUPA.settings[SETTINGS_KEY] = res.data.value;
+        applyRedgameSettings();
+      }).catch(function(){});
+    }catch(e){}
+  }
   window.redgameAdminOnOpen = function(){
     draft = normalize(window.REDGAME_STATE || resolveState());
+    draftDirty = false;
     hideWarn();
     renderRedgameAdmin();
+    refreshRedgameFromDb();
   };
   window.redgameAdminToggle = function(id, el){
     var st = currentAdminState();
@@ -30891,6 +30910,7 @@ function opsOnOpen(){
     } else {
       st.on[id] = false;
     }
+    draftDirty = true;
     renderRedgameAdmin();
   };
   window.redgameAdminMove = function(id, dir){
@@ -30898,11 +30918,13 @@ function opsOnOpen(){
     var i = st.order.indexOf(id), j = i + (Number(dir) || 0);
     if(i < 0 || j < 0 || j >= st.order.length) return;
     var t = st.order[i]; st.order[i] = st.order[j]; st.order[j] = t;
+    draftDirty = true;
     hideWarn();
     renderRedgameAdmin();
   };
   window.redgameAdminReset = function(){
     draft = defaultState();
+    draftDirty = true;
     hideWarn();
     renderRedgameAdmin();
     if(typeof demoToast === 'function') demoToast('기본 6종으로 되돌렸습니다 — [💾 저장하고 홈페이지 반영]을 누르면 적용됩니다.');
@@ -30924,11 +30946,13 @@ function opsOnOpen(){
     writeLocal(payload);
     applyRedgameSettings(payload);
     draft = normalize(payload);
+    draftDirty = false;
     hideWarn();
     renderRedgameAdmin();
     if(dbOk){
       if(typeof demoToast === 'function') demoToast('💾 저장 완료 — 홈페이지 레드겜 · 메가메뉴 · 모바일 ☰ 메뉴에 반영되었습니다.');
     } else if(triedDb){
+      showWarn('⚠️ DB 저장 실패 — 이 브라우저(localStorage)에만 저장했습니다. (' + dbErr + ')');
       if(typeof demoToast === 'function') demoToast('⚠️ DB 저장 실패 — 이 브라우저(localStorage)에만 저장했습니다.');
       console.warn('redgame settings db save failed', dbErr);
     } else {
