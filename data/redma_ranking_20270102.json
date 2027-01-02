@@ -2,9 +2,9 @@
  "schema": "redma_analysis_ranking_v1",
  "date": 20270102,
  "date_label": "2027년 1월 2일 (토)",
- "generated_at_kst": "2027-01-02 17:09:51",
- "updated_label": "17:09 KST",
- "result_fetched_at_kst": "2027-01-02 17:09:39",
+ "generated_at_kst": "2027-01-02 17:15:51",
+ "updated_label": "17:15 KST",
+ "result_fetched_at_kst": "2027-01-02 17:14:42",
  "result_source": "한국마사회 경주성적정보 OpenAPI (API214_1 RaceDetailResult_1)",
  "consensus_collected": "2027-01-01 18:23 수집",
  "summary": {
@@ -1959,7 +1959,7 @@
      "chul_no": 1,
      "hr_name": "따뜻한위로",
      "jk_name": "오수철",
-     "rc_time": 0.0,
+     "rc_time": 87.6,
      "win_odds": 5.8
     },
     {
@@ -1967,7 +1967,7 @@
      "chul_no": 10,
      "hr_name": "킹스파이시",
      "jk_name": "조재로",
-     "rc_time": 0.0,
+     "rc_time": 87.7,
      "win_odds": 3.3
     },
     {
@@ -1975,7 +1975,7 @@
      "chul_no": 2,
      "hr_name": "굿최강",
      "jk_name": "루이스",
-     "rc_time": 0.0,
+     "rc_time": 88.4,
      "win_odds": 8.4
     }
    ],
